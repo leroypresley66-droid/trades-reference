@@ -25,7 +25,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.13</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.14</div>
 </header>
 <main>
 <nav id="tabs">
@@ -194,7 +194,7 @@ function thicknessMigEstimate(){
  if(!inches)return '';
  const a=Math.round(inches*1000);
  if(a<spec[0]||a>spec[1]||(w.includes('.045')&&a>145)||(w.includes('.035')&&a>145))return '';
- return 'Thickness-based MIG guideline: '+a+' A / approximately '+Math.round(a*spec[2])+' IPM. Separate estimate, not a matched voltage/current chart point; verify transfer mode on coupon. Source: Miller MIG parameter guidelines.';
+ return 'Thickness-based MIG guideline: '+a+' A / approximately '+Math.round(a*spec[2])+' IPM. Separate estimate, not a matched voltage/current chart point; verify transfer mode on coupon. ';
 }
 function fiftyAmpRows(rows){
  const sorted=rows.slice().sort((a,b)=>a[1]-b[1]), result=[];
@@ -224,7 +224,13 @@ function renderWeldTable(){
  const fragment=document.createDocumentFragment();
  let table=null, body=null;
  function addText(line){const p=document.createElement('div');p.textContent=line;p.style.margin='6px 0';fragment.appendChild(p);}
+ let original=false;
  for(const line of lines){
+ if(/^Original (chart points|reference ranges):/.test(line)){original=true;continue;}
+ if(original){
+ if(/^(Check actual|Selected position:|Travel assumes|Travel unavailable)/.test(line)){original=false;}else continue;
+ }
+ if(/^Sources?:|^Lincoln |^Illustrative ER70S-6/.test(line))continue;
  if(line==='Amps | Wire feed | Voltage | Travel')continue;
  let parts=line.split(' | ');
  if(parts.length===4&&/^\d+ A$/.test(parts[0])){
