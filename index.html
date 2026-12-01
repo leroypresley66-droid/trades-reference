@@ -26,7 +26,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.20</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.21</div>
 </header>
 <main>
 <nav id="tabs">
@@ -307,7 +307,19 @@ function selfShieldedSettings(){
  const ctwd=v('indWire').includes('.035')||v('indWire').includes('.045')?'5/8 in':'1 in';
  $('recResult').textContent=['Generic Welding Reference — Not a Qualified WPS',...fiftyAmpRows(rows).map(r=>r+' | Not available'),'CTWD: '+ctwd,'Example E71T-11 operating points; not thickness-calibrated. Check product maximum plate thickness and application restrictions.'].join('\n');return true;
 }
+function quarterInchMigReference(){
+ const v=id=>$(id).value;
+ if(v('industrialProcess')!=='GMAW short circuit'||v('industrialMaterial')!=='Carbon steel'||v('industrialThickness')!=='1/4 in'||v('indPol')!=='DCEP'||v('indPos')!=='Flat')return false;
+ const feed={'ER70S-6 .035 in':'360–380','ER70S-6 .045 in':'185–195'}[v('indWire')], volts={'100% CO2':'23–24','75% Ar / 25% CO2':'21–22'}[v('indGas')];
+ if(!feed||!volts)return false;
+ const out=$('recResult'),table=document.createElement('table');table.className='quick-settings';
+ const head=table.createTHead().insertRow();for(const t of ['Amps','Wire IPM','Volts']){const th=document.createElement('th');th.textContent=t;head.appendChild(th);}
+ const row=table.createTBody().insertRow();for(const t of ['180–190',feed,volts])row.insertCell().textContent=t;
+ const note=document.createElement('div');note.className='small';note.textContent='1/4 in carbon steel — approximate starting range. Generic Welding Reference — Not a Qualified WPS. Test weld and verify fusion.';
+ out.replaceChildren(table,note);return true;
+}
 function calculateWeldSettings(){
+ if(quarterInchMigReference())return;
  if(selfShieldedSettings()){renderWeldTable();return;}
  const p=$('industrialProcess').value,m=$('industrialMaterial').value,w=$('indWire').value,g=$('indGas').value;
  const compatible=gasCompatibility(p,m,w,g);
