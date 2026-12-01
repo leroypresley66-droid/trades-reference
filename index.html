@@ -25,7 +25,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.7</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.8</div>
 </header>
 <main>
 <nav id="tabs">
@@ -190,6 +190,8 @@ const val=id=>$(id).value, out=$('recResult'), p=val('industrialProcess'), m=val
 if(!t||!m||!w||!g||!pol){out.textContent='Select material, thickness, consumable, gas and polarity first.';return}
 const carbon=m==='Carbon steel', flat=pos==='Flat', fh=flat||pos==='Horizontal', mix=g==='75% Ar / 25% CO2', ninety=g==='90% Ar / 10% CO2';
 let r=null;
+if(carbon&&pol==='DCEP'&&p==='FCAW-G'&&fh&&g==='100% CO2'&&w==='E71T-1 .045 in'){
+out.textContent=['Generic Welding Reference — Not a Qualified WPS','Confirm E71T-1C or dual-rated wire approved for CO2.','Illustrative operating points; not thickness-calibrated. CTWD 1 in.','250 IPM | 155–185 A approx. | 22–28 V','300 IPM | 165–215 A approx. | 23–30 V','350 IPM | 190–235 A approx. | 24–31 V','400 IPM | 205–255 A approx. | 25–32 V','Ranges span two manufacturer examples; use actual wire chart to pair settings. Verify on coupon, machine duty cycle and joint.','Sources: Lincoln UltraCore 71C and HD-C operating charts.'].join('\n');return}
 if(carbon&&pol==='DCEP'&&mix&&p==='GMAW short circuit'){r=({'ER70S-6 .035 in':['80–145','17–22'], 'ER70S-6 .045 in':['110–145','18–23'],'ER70S-6 1/16 in':['165–190','20–25']})[w]}
 if(carbon&&pol==='DCEP'&&mix&&p==='FCAW-G'&&fh){r=({'E71T-1 .045 in':['150–225','22–26'],'E71T-1 1/16 in':['175–275','25–28'],'E71T-1 .052 in':['180–288','22–28','230–500','5–15']})[w]}
 if(carbon&&pol==='DCEP'&&ninety&&p==='GMAW pulsed'&&fh&&w==='ER70S-6 .045 in')r=['190–210','26–28','310–330','6–12'];
