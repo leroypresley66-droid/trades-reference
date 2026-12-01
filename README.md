@@ -5,3 +5,5 @@ Records stay in browser storage, not in ChatGPT. Export JSON backups from My Not
 Version 2.1: manufacturer chart presets; export existing backup before updating. No automatic migration across hosting origins. Existing keys retained.
 
 Version 2.65: dashboard tool search, favorites, recent tools, local calculation output history (opt-out, clear, JSON export), selected fractional length outputs and keyboard focus indicators. History stores displayed output, including warnings, not validated input records. Existing notes backup remains separate. Android and offline runtime testing pending.
+
+Version 2.66: 34 inline formula calculators with decimal and fractional inputs, explicit units, simplified equations, and fractional length results. Constants remain reference values. Formula arithmetic example tests passed; browser/device testing pending. Formula outputs are not included in automatic history yet.
