@@ -26,7 +26,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.23</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.24</div>
 </header>
 <main>
 <nav id="tabs">
@@ -320,6 +320,14 @@ function quarterInchMigReference(){
  const note=document.createElement('div');note.className='small';note.textContent=v('industrialThickness')+' carbon steel — approximate starting range. Generic Welding Reference — Not a Qualified WPS. Test weld and verify fusion.';
  out.replaceChildren(table,note);return true;
 }
+function appendRotaryFieldReference(){
+ const v=id=>$(id).value;
+ if(v('industrialProcess')!=='FCAW-G'||v('industrialMaterial')!=='Carbon steel'||v('indWire')!=='E71T-1 .045 in'||v('indGas')!=='75% Ar / 25% CO2'||v('industrialThickness')!=='3/8 in')return;
+ const d=document.createElement('details'),h=document.createElement('summary');h.textContent='Observed mechanized welding reference';d.appendChild(h);
+ const t=document.createElement('table');t.className='quick-settings';const head=t.createTHead().insertRow();for(const label of ['Amps','Wire IPM','Volts','Travel IPM']){const th=document.createElement('th');th.textContent=label;head.appendChild(th);}
+ const row=t.createTBody().insertRow();for(const val of ['227','395','29.0','~12.57'])row.insertCell().textContent=val;d.appendChild(t);
+ const n=document.createElement('p');n.className='small';n.textContent='Observed field point: 16 in STD pipe, 75/25 gas, approximately 240 seconds/revolution, 0.25 RPM, 31.43 kJ/in arc energy assuming 16 in weld-path diameter. Polarity, CTWD, exact joint and weld quality not confirmed. Not a qualified WPS or general recommended setting.';d.appendChild(n);$('recResult').appendChild(d);
+}
 function calculateWeldSettings(){
  if(quarterInchMigReference())return;
  if(selfShieldedSettings()){renderWeldTable();return;}
@@ -328,12 +336,12 @@ function calculateWeldSettings(){
  if(compatible===false){$('recResult').textContent='Gas combination not supported by this reference. Verify wire classification and machine program.';return;}
 
  if(er70s2Settings()){renderWeldTable();return;}
- if(expandedChart()){renderWeldTable();return;}
+ if(expandedChart()){renderWeldTable();appendRotaryFieldReference();return;}
  recommendIndustrial();
  const out=$('recResult'),estimate=thicknessMigEstimate();
  if(estimate)out.textContent+='\n\n'+estimate;
  if(compatible===true&&/^No supported settings/.test(out.textContent))out.textContent='Common gas option for this process; matching numeric chart not available. Verify wire and machine program.';
- renderWeldTable();
+ renderWeldTable();appendRotaryFieldReference();
 }
 function uniformRangeRows(r,w,p){
  return [r[0]+' A | '+(r[2]&&r[2]!=='Not applicable'?r[2]+' IPM':r[2]||'Not available')+' | '+r[1]+' V | '+(r[3]?r[3]+' IPM':'Not available')];
