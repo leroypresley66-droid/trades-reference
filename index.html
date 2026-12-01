@@ -26,7 +26,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.21</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.22</div>
 </header>
 <main>
 <nav id="tabs">
@@ -234,10 +234,11 @@ function renderWeldTable(){
  if(/^Sources?:|^Lincoln |^Illustrative ER70S-6|^Amps \|/.test(line))continue;
  if(/unpaired source ranges/.test(line))range=true;
  const p=line.split(' | ');
- if(p.length===4&&/^\d+ A$/.test(p[0])){rows.push(p);continue;}
+ if(p.length===4&&/^\d+(?:[–-]\d+)? A$/.test(p[0])){rows.push(p);continue;}
  if(line.trim()&&!/^Generic Welding Reference/.test(line))notes.push(line);
  }
  if(!rows.length)return;
+ if(rows.some(r=>/[–-]/.test(r[0])))range=true;
  const travel=rows.some(r=>/\d/.test(r[3])),high=rows.some(r=>Number(r[0].split(' ')[0])>350);
  const fragment=document.createDocumentFragment();
  function add(parent,tag,txt){const e=document.createElement(tag);e.textContent=txt;parent.appendChild(e);return e;}
@@ -334,13 +335,7 @@ function calculateWeldSettings(){
  renderWeldTable();
 }
 function uniformRangeRows(r,w,p){
- let [lo,hi]=r[0].split('–').map(Number), result=[];
- for(let a=Math.ceil(lo/50)*50;a<=hi;a+=50){
- let feed=r[2]||'Not available';
- if(!r[2]&&p==='GMAW short circuit')feed=estimateIndustrialWFS(w,p,a+'–'+a)||'Not available';
- result.push(a+' A | '+feed+(r[2]&&r[2]!=='Not applicable'?' IPM (range)':'')+' | '+r[1]+' V (range) | '+(r[3]?r[3]+' IPM (range)':'Not available'));
- }
- return result.length?result:['No 50 A increment within source range; retain original range.'];
+ return [r[0]+' A | '+(r[2]&&r[2]!=='Not applicable'?r[2]+' IPM':r[2]||'Not available')+' | '+r[1]+' V | '+(r[3]?r[3]+' IPM':'Not available')];
 }
 function recommendIndustrial(){
 const val=id=>$(id).value, out=$('recResult'), p=val('industrialProcess'), m=val('industrialMaterial'), w=val('indWire'), g=val('indGas'), pol=val('indPol'), pos=val('indPos'), t=val('industrialThickness');
