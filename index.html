@@ -175,6 +175,16 @@ function copySuggestion(){let x=selectedPreset;if(!x||$('sj').value!=='flat')ret
 for(let id of ['sm','sp','sc','st','sj'])$(id).addEventListener('change',updateSuggestions);updateSuggestions();
 
 function validAngle(id){let a=positive(id);if(a>90)throw Error('Angle must be at most 90 degrees');return a}function cutLength(){let n=positive('centerDist')-positive('takeout1')-positive('takeout2');if(n<=0)throw Error('Takeouts exceed available length');return n}const industrialChart=[[0.035,"GMAW spray",375,23,195],[0.035,"GMAW spray",500,29,230],[0.035,"GMAW spray",600,30,275],[0.045,"GMAW spray",350,27,285],[0.045,"GMAW spray",475,30,335],[0.045,"GMAW spray",500,30,340],[0.052,"GMAW spray",300,30,300],[0.052,"GMAW spray",320,30,320],[0.052,"GMAW spray",485,32,430],[0.0625,"GMAW spray",210,27,325],[0.0625,"GMAW spray",235,28,350],[0.0625,"GMAW spray",290,29,430],[0.035,"GMAW short circuit",100,18,80],[0.035,"GMAW short circuit",150,19,120],[0.035,"GMAW short circuit",250,22,175],[0.045,"GMAW short circuit",125,19,145],[0.045,"GMAW short circuit",150,20,165],[0.045,"GMAW short circuit",200,21,200]];
+function estimateIndustrialWFS(w,p,amps){
+const d=({'ER70S-6 .035 in':.035,'ER70S-6 .045 in':.045,'ER70S-6 1/16 in':.0625})[w];
+let rows=industrialChart.filter(r=>r[0]===d&&r[1]===p).sort((a,b)=>a[4]-b[4]);
+let basis='L-56 short-circuit CO2 chart; approximate for 75/25 gas and other brands';
+if(p==='FCAW-G'){rows=({'E71T-1 .045 in':[[0,p,300,0,140],[0,p,750,0,250]],'E71T-1 1/16 in':[[0,p,190,0,180],[0,p,375,0,430]]})[w]||[];basis='interpolation of generic FCAW reference range endpoints; endpoint pairing assumed, not measured'}
+if(rows.length<2)return null;
+let a=amps.split('–').map(Number),lo=Math.max(a[0],rows[0][4]),hi=Math.min(a[1],rows[rows.length-1][4]);if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi)return null;
+function at(n){for(let i=1;i<rows.length;i++){let l=rows[i-1],h=rows[i];if(n<=h[4])return Math.round((l[2]+(n-l[4])*(h[2]-l[2])/(h[4]-l[4]))/5)*5}return rows[rows.length-1][2]}
+return at(lo)+'–'+at(hi)+' IPM (estimated for '+lo+'–'+hi+' A; '+basis+')';
+}
 function recommendIndustrial(){
 const val=id=>$(id).value, out=$('recResult'), p=val('industrialProcess'), m=val('industrialMaterial'), w=val('indWire'), g=val('indGas'), pol=val('indPol'), pos=val('indPos'), t=val('industrialThickness');
 if(!t||!m||!w||!g||!pol){out.textContent='Select material, thickness, consumable, gas and polarity first.';return}
@@ -184,7 +194,7 @@ if(carbon&&pol==='DCEP'&&mix&&p==='GMAW short circuit'){r=({'ER70S-6 .035 in':['
 if(carbon&&pol==='DCEP'&&mix&&p==='FCAW-G'&&fh){r=({'E71T-1 .045 in':['150–225','22–26'],'E71T-1 1/16 in':['175–275','25–28'],'E71T-1 .052 in':['180–288','22–28','230–500','5–15']})[w]}
 if(carbon&&pol==='DCEP'&&ninety&&p==='GMAW pulsed'&&fh&&w==='ER70S-6 .045 in')r=['190–210','26–28','310–330','6–12'];
 if(carbon&&pol==='DCEP'&&p==='SMAW'&&fh&&g==='None'&&w==='E7018 5/32 in')r=['150–170','23–24','Not applicable','8–9'];
-if(r){out.textContent=['Generic Welding Reference — Not a Qualified WPS','Amperage: '+r[0]+' A','Voltage: '+r[1]+' V','Wire feed: '+(r[2]||'Not recorded; consult exact wire chart')+(r[2]&&r[2]!=='Not applicable'?' IPM':''),'Travel: '+(r[3]?r[3]+' IPM':'Not recorded; establish on test coupon'),'Selected position: '+pos+' — pipe position and progression require separate verification. Selected thickness: '+t+' — source ranges are not thickness-calibrated. Confirm joint, consumable suffix, position, machine program and duty cycle. Do not combine arbitrary range endpoints.'].join('\n');return}
+if(r){out.textContent=['Generic Welding Reference — Not a Qualified WPS','Amperage: '+r[0]+' A','Voltage: '+r[1]+' V','Wire feed: '+(r[2]||estimateIndustrialWFS(w,p,r[0])||'Insufficient matching data; consult consumable chart')+(r[2]&&r[2]!=='Not applicable'?' IPM':''),'Travel: '+(r[3]?r[3]+' IPM':'Not recorded; establish on test coupon'),'Selected position: '+pos+' — pipe position and progression require separate verification. Selected thickness: '+t+' — source ranges are not thickness-calibrated. Confirm joint, consumable suffix, position, machine program and duty cycle. Do not combine arbitrary range endpoints.'].join('\n');return}
 originalIndustrialChart();
 if(out.textContent.startsWith('No exact')||out.textContent.startsWith('No matching'))out.textContent='No supported settings for this combination. Check process, wire, gas and polarity. Manufacturer chart or additional reference data required; no values invented.';
 }
