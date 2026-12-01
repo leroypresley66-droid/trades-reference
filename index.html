@@ -25,7 +25,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.10</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.11</div>
 </header>
 <main>
 <nav id="tabs">
@@ -196,6 +196,16 @@ function thicknessMigEstimate(){
  if(a<spec[0]||a>spec[1]||(w.includes('.045')&&a>145)||(w.includes('.035')&&a>145))return '';
  return 'Thickness-based MIG guideline: '+a+' A / approximately '+Math.round(a*spec[2])+' IPM. Separate estimate, not a matched voltage/current chart point; verify transfer mode on coupon. Source: Miller MIG parameter guidelines.';
 }
+function fiftyAmpRows(rows){
+ const sorted=rows.slice().sort((a,b)=>a[1]-b[1]), result=[];
+ for(let a=Math.ceil(sorted[0][1]/50)*50;a<=sorted[sorted.length-1][1];a+=50){
+ let hi=sorted.findIndex(r=>r[1]>=a), b=sorted[hi], l=sorted[Math.max(0,hi-1)], f=b[1]===l[1]?0:(a-l[1])/(b[1]-l[1]);
+ let limits=r=>String(r[2]).split(/[–-]/).map(Number), lv=limits(l),bv=limits(b);
+ if(lv.length===1)lv.push(lv[0]);if(bv.length===1)bv.push(bv[0]);
+ if([...lv,...bv].some(n=>!Number.isFinite(n)))continue;
+ result.push(a+' A | ~'+Math.round((l[0]+f*(b[0]-l[0]))/5)*5+' IPM | ~'+(lv[0]+f*(bv[0]-lv[0])).toFixed(1)+'–'+(lv[1]+f*(bv[1]-lv[1])).toFixed(1)+' V'+(a>350?' — verify higher output capacity':''));
+ }return result;
+}
 function expandedChart(){
  const v=id=>$(id).value,p=v('industrialProcess'),m=v('industrialMaterial'),w=v('indWire'),g=v('indGas'),pos=v('indPos');
  if(v('indPol')!=='DCEP'||!v('industrialThickness')||!['Flat','Horizontal'].includes(pos))return false;
@@ -207,7 +217,7 @@ function expandedChart(){
  rows=[[175,145,'22–25'],[250,185,'23–28'],[300,215,'24–30'],[350,235,'25–31'],[400,255,'27–32'],[450,280,'28–33'],[500,300,'27–33'],[550,315,'28–33'],[600,335,'30–35']];source='Lincoln HD-C chart; confirm CO2-rated E71T-1C or dual-rated wire';ctwd='3/4–1 in';
  }
  if(!rows)return false;
- $('recResult').textContent=['Generic Welding Reference — Not a Qualified WPS','Published paired operating points (not thickness-calibrated). CTWD: '+ctwd,...rows.map(r=>r[0]+' IPM | '+r[1]+' A approx. | '+r[2]+' V'+(r[1]>350?' — verify higher output capacity':'')),source,'Check actual filler classification, grade, position, machine output and duty cycle; test coupon before use.'].join('\n');return true;
+ $('recResult').textContent=['Generic Welding Reference — Not a Qualified WPS','Published paired operating points (not thickness-calibrated). CTWD: '+ctwd,'50 A increments — interpolated estimates:',...fiftyAmpRows(rows),'Original chart points:',...rows.map(r=>r[0]+' IPM | '+r[1]+' A approx. | '+r[2]+' V'+(r[1]>350?' — verify higher output capacity':'')),source,'Check actual filler classification, grade, position, machine output and duty cycle; test coupon before use.'].join('\n');return true;
 }
 function calculateWeldSettings(){
  if(expandedChart())return;
