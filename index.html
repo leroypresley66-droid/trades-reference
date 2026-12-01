@@ -26,7 +26,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.29</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.30</div>
 </header>
 <main>
 <nav id="tabs">
@@ -330,7 +330,7 @@ function appendRotaryFieldReference(){
  const d=document.createElement('details'),h=document.createElement('summary');h.textContent='Observed mechanized welding reference';d.appendChild(h);
  const t=document.createElement('table');t.className='quick-settings';const head=t.createTHead().insertRow();for(const label of ['Amps','Wire IPM','Volts','Travel IPM']){const th=document.createElement('th');th.textContent=label;head.appendChild(th);}
  const row=t.createTBody().insertRow();for(const val of ['227','395','29.0','~12.57'])row.insertCell().textContent=val;d.appendChild(t);
- const n=document.createElement('p');n.className='small';n.textContent='Observed field point: 16 in STD pipe, 75/25 gas, approximately 240 seconds/revolution, 0.25 RPM, 31.43 kJ/in arc energy assuming 16 in weld-path diameter. CTWD: 1/2–3/4 in (operator reported). Polarity: DCEP. Joint: V-groove (operator confirmed). 60° groove angle; 5/32 in root opening. Fill and cap: FCAW-G stringer beads. Root: GMAW ER70S-6 .035 in, 75/25 shielding gas; root polarity: DCEP; root voltage: 19.0 V; wire feed: 205 IPM (operator reported). Root amperage, CTWD and travel speed not confirmed. Root face and weld quality not confirmed. Not a qualified WPS or general recommended setting.';d.appendChild(n);$('recResult').appendChild(d);
+ const n=document.createElement('p');n.className='small';n.textContent='Observed field point: 16 in STD pipe, 75/25 gas, approximately 240 seconds/revolution, 0.25 RPM, 31.43 kJ/in arc energy assuming 16 in weld-path diameter. CTWD: 1/2–3/4 in (operator reported). Polarity: DCEP. Joint: V-groove (operator confirmed). 60° groove angle; 5/32 in root opening. Fill and cap: FCAW-G stringer beads. Root: GMAW ER70S-6 .035 in, 75/25 shielding gas; root polarity: DCEP; root voltage: 19.0 V; wire feed: 205 IPM (operator reported). Root amperage estimated 100–130 A (nominal 115 A; heuristic 205 IPM / 1.8 IPM per amp, not measured or manufacturer-validated). At 19 V nominal arc power is 2.185 kW. Root CTWD and travel speed not confirmed; voltage alone does not determine current. Root face and weld quality not confirmed. Not a qualified WPS or general recommended setting.';d.appendChild(n);$('recResult').appendChild(d);
 }
 function calculateWeldSettings(){
  if(quarterInchMigReference())return;
