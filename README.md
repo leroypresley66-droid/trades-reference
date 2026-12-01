@@ -3,3 +3,5 @@ Extract the ZIP. For Android installation, publish all files together on an HTTP
 Records stay in browser storage, not in ChatGPT. Export JSON backups from My Notes regularly. Restore replaces records. Keep the same hosting origin for future updates. Existing file-based records do not automatically migrate to HTTPS. No code text or qualified welding settings are supplied. Calculations are reference only; verify governing WPS, codes and specifications.
 
 Version 2.1: manufacturer chart presets; export existing backup before updating. No automatic migration across hosting origins. Existing keys retained.
+
+Version 2.65: dashboard tool search, favorites, recent tools, local calculation output history (opt-out, clear, JSON export), selected fractional length outputs and keyboard focus indicators. History stores displayed output, including warnings, not validated input records. Existing notes backup remains separate. Android and offline runtime testing pending.
