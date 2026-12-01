@@ -26,7 +26,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.47</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.48</div>
 </header>
 <main>
 <nav id="tabs">
@@ -508,7 +508,7 @@ if(out.textContent.startsWith('No exact')||out.textContent.startsWith('No matchi
 }
 function originalIndustrialChart(){let out=$('recResult');out.textContent='';let d=({'ER70S-6 .035 in':.035,'ER70S-6 .045 in':.045,'ER70S-6 .052 in':.052,'ER70S-6 1/16 in':.0625})[$('indWire').value],p=$('industrialProcess').value,g=$('indGas').value;let spray=p==='GMAW spray';if($('industrialMaterial').value!=='Carbon steel'||!$('industrialThickness').value||$('industrialThickness').value==='Other'||$('indPol').value!=='DCEP'||$('indPos').value!=='Flat'||g!==(spray?'90% Ar / 10% CO2':'100% CO2')){out.textContent='No exact supported chart match. Verify product, material, thickness, gas, polarity and position. No setting generated.';return}let rows=industrialChart.filter(r=>r[0]===d&&r[1]===p);if(!rows.length){out.textContent='No matching chart data.';return}let leg=Number($('recLeg').value),eff=Number($('recEff').value),travel=$('recJoint').value==='fillet'&&leg>0&&eff>0;let lines=['Generic Welding Reference — Not a Qualified WPS','Amps | Wire feed | Voltage | Travel','50 A increments — interpolated estimates:',...fiftyAmpRows(rows.map(r=>[r[2],r[4],String(r[3])])).map(line=>line+' | Not available'),'Original chart points:','Illustrative ER70S-6 operating points from Lincoln L-56 chart — not validated for other brands or thickness-matched. Confirm exact machine output, duty cycle, WPS, joint and test coupon.','CTWD: '+(spray?(d===.0625?'1/2–1 in':'1/2–3/4 in'):(d===.035?'3/8–1/2 in':'1/2–3/4 in'))];for(let [dd,pp,w,v,a] of rows){let line=v+' V | '+a+' A approx. | '+w+' IPM wire';if(travel){let s=Math.PI*d*d/4*w*eff/(leg*leg/2);line+=' | '+s.toFixed(1)+' IPM theoretical travel';}lines.push(line)}lines.push(travel?'Travel assumes triangular equal-leg deposited cross section, no dilution/reinforcement. Validate by coupon; not a recommended production speed.':'Travel unavailable without specified fillet leg and assumed efficiency.');out.textContent=lines.join('\n')}
 function industrialRecord(){if($('wnotes').value&&!confirm('Replace unsaved setting form notes?'))return;$('wproc').value=$('industrialProcess').value;$('wmat').value=$('industrialMaterial').value;$('wthick').value=$('industrialThickness').value;$('wpos').value=$('indPos').value;$('wamp').value='';$('wvolt').value='';$('wnotes').value='Machine: '+$('industrialMachine').value+'\nWPS/chart/program: '+$('industrialSource').value+'\nEnter verified parameters and test results.';$('wnotes').value+='\nConsumable: '+$('indWire').value+'; gas: '+$('indGas').value+'; polarity: '+$('indPol').value;$('wproc').scrollIntoView({block:'center'})}
-render();filterIndustrialFillers();if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.error);
+render();filterIndustrialFillers();if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(console.error);
 </script>
 </body>
 </html>
