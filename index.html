@@ -26,7 +26,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.25</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.26</div>
 </header>
 <main>
 <nav id="tabs">
@@ -326,7 +326,7 @@ function appendRotaryFieldReference(){
  const d=document.createElement('details'),h=document.createElement('summary');h.textContent='Observed mechanized welding reference';d.appendChild(h);
  const t=document.createElement('table');t.className='quick-settings';const head=t.createTHead().insertRow();for(const label of ['Amps','Wire IPM','Volts','Travel IPM']){const th=document.createElement('th');th.textContent=label;head.appendChild(th);}
  const row=t.createTBody().insertRow();for(const val of ['227','395','29.0','~12.57'])row.insertCell().textContent=val;d.appendChild(t);
- const n=document.createElement('p');n.className='small';n.textContent='Observed field point: 16 in STD pipe, 75/25 gas, approximately 240 seconds/revolution, 0.25 RPM, 31.43 kJ/in arc energy assuming 16 in weld-path diameter. CTWD: 1/2–3/4 in (operator reported). Polarity, exact joint and weld quality not confirmed. Not a qualified WPS or general recommended setting.';d.appendChild(n);$('recResult').appendChild(d);
+ const n=document.createElement('p');n.className='small';n.textContent='Observed field point: 16 in STD pipe, 75/25 gas, approximately 240 seconds/revolution, 0.25 RPM, 31.43 kJ/in arc energy assuming 16 in weld-path diameter. CTWD: 1/2–3/4 in (operator reported). Polarity: DCEP. Joint: V-groove (operator confirmed). Groove angle, root opening, pass sequence and weld quality not confirmed. Not a qualified WPS or general recommended setting.';d.appendChild(n);$('recResult').appendChild(d);
 }
 function calculateWeldSettings(){
  if(quarterInchMigReference())return;
