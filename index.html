@@ -26,7 +26,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.45</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.46</div>
 </header>
 <main>
 <nav id="tabs">
@@ -162,7 +162,26 @@ function pgStore(){pgData[pgActive]=Object.fromEntries(pgKeys.map(k=>[k,document
 function pgSwitch(){pgStore();pgActive=document.getElementById('pg_pass').value;pgLoad();}
 function pgLoad(){for(const k of pgKeys)pgSet(document.getElementById('pgp_'+k),pgData[pgActive]?.[k]||'');}
 function pgField(){const vals={mat:'Carbon steel (exact grade unconfirmed)',thick:'3/8 in',dia:'16',sch:'STD',joint:'V-groove',angle:'60 degrees',gap:'5/32 in'};for(const [,k] of pgJoint)pgSet(document.getElementById('pg_'+k),vals[k]||'');document.getElementById('pg_method').value='Mechanized rotary';for(const k of Object.keys(pgData))delete pgData[k];pgData.Root={process:'GMAW (transfer mode unconfirmed)',wire:'ER70S-6 .035 in',gas:'75/25 Ar/CO2',pol:'DCEP',amps:'~130 (estimated)',volts:'19',wfs:'205',basis:'Operator reported; current estimated, not measured'};pgData.Fill={process:'FCAW-G',wire:'E71T-1 .045 in',gas:'75/25 Ar/CO2',pol:'DCEP',amps:'227',volts:'29',wfs:'395',travel:'12.57',ctwd:'1/2–3/4 in',tech:'Stringer',basis:'Observed fill/cap field point; quality unconfirmed'};pgData.Cap={...pgData.Fill};pgLoad();}
-function pgImport(){const v=id=>document.getElementById(id).value;calculateWeldSettings();const result=document.getElementById('recResult').textContent;const p={process:v('industrialProcess'),wire:v('indWire'),gas:v('indGas'),pol:v('indPol'),basis:'App calculator reference only; select and verify compatible paired values: '+result};pgData[pgActive]=p;for(const [k,id] of [['mat','industrialMaterial'],['thick','industrialThickness'],['pos','indPos']]){const el=document.getElementById('pg_'+k);if(!el.value)pgSet(el,v(id));}pgLoad();document.getElementById('pg_status').textContent='Reference imported; enter verified pass settings manually. No automatic selection from ranges.';}
+function pgReadCalculatorRow(table,index){
+ const headers=Array.from(table.tHead?.rows[0]?.cells||[],c=>c.textContent.trim());
+ const cells=Array.from(table.tBodies[0]?.rows[index]?.cells||[],c=>c.textContent.trim());
+ const keys={'Amps':'amps','Wire IPM':'wfs','Volts':'volts','Travel IPM':'travel'};
+ const p={};headers.forEach((h,i)=>{const val=cells[i];if(keys[h]&&val&&/\d/.test(val))p[keys[h]]=val;});return p;
+}
+function pgImport(){
+ const v=id=>document.getElementById(id).value;calculateWeldSettings();
+ const out=document.getElementById('recResult'),status=document.getElementById('pg_status'),table=Array.from(out.querySelectorAll('table')).find(t=>!t.closest('details')&&Array.from(t.tHead?.rows[0]?.cells||[]).some(c=>c.textContent.trim()==='Amps'));
+ if(!table||!table.tBodies[0]?.rows.length){status.textContent='No matching calculator settings available. Existing pass retained.';return;}
+ for(const [k,id] of [['mat','industrialMaterial'],['thick','industrialThickness'],['pos','indPos']]){const el=document.getElementById('pg_'+k);if(el.value&&el.value!==v(id)){status.textContent='Calculator '+k+' differs from procedure. Match selections before importing.';return;}}
+ const apply=index=>{
+ const p={process:v('industrialProcess'),wire:v('indWire'),gas:v('indGas'),pol:v('indPol'),...pgReadCalculatorRow(table,index),basis:'App calculator reference — preliminary; ranges are not paired endpoints; ~ indicates estimate.'};
+ const note=Array.from(out.children).find(e=>e.textContent.startsWith('CTWD:'));
+ const ctwd=note?.textContent.match(/^CTWD: (.+?) \(/)?.[1];if(v('indCTWD'))p.ctwd=v('indCTWD');else if(ctwd&&!/Verify|N\/A/i.test(ctwd))p.ctwd=ctwd;
+ pgData[pgActive]=p;for(const [k,id] of [['mat','industrialMaterial'],['thick','industrialThickness'],['pos','indPos']]){const el=document.getElementById('pg_'+k);if(!el.value)pgSet(el,v(id));}pgLoad();status.textContent='Calculator settings imported into '+pgActive+' pass. Missing values remain unknown; verify before use.';
+ };
+ if(table.tBodies[0].rows.length===1){apply(0);return;}
+ status.replaceChildren();const label=document.createElement('label');label.textContent='Choose calculator settings for '+pgActive+' pass';const select=document.createElement('select');select.add(new Option('Select settings…',''));Array.from(table.tBodies[0].rows).forEach((row,i)=>select.add(new Option(Array.from(row.cells,c=>c.textContent).join(' | '),String(i))));label.appendChild(select);status.appendChild(label);const pass=pgActive;select.onchange=()=>{if(select.value!==''&&pgActive===pass)apply(Number(select.value));};
+}
 function pgGeneric(){const el=document.getElementById('genericRefSelect');pgData[pgActive]={basis:'Generic app reference: '+el.options[el.selectedIndex].text+' — '+el.value+'; independent ranges, verify pairing'};pgLoad();document.getElementById('pg_status').textContent='Generic reference imported; complete pass fields manually.';}
 function pgSuggest(){
  pgStore();const p=pgData[pgActive],v=k=>document.getElementById('pg_'+k).value.trim(),out=document.getElementById('pg_suggestions');out.replaceChildren();
