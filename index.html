@@ -25,7 +25,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.12</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.13</div>
 </header>
 <main>
 <nav id="tabs">
@@ -219,11 +219,32 @@ function expandedChart(){
  if(!rows)return false;
  $('recResult').textContent=['Generic Welding Reference — Not a Qualified WPS','Published paired operating points (not thickness-calibrated). CTWD: '+ctwd,'50 A increments — interpolated estimates:','Amps | Wire feed | Voltage | Travel',...fiftyAmpRows(rows).map(line=>line+' | Not available'),'Original chart points:',...rows.map(r=>r[0]+' IPM | '+r[1]+' A approx. | '+r[2]+' V'+(r[1]>350?' — verify higher output capacity':'')),source,'Check actual filler classification, grade, position, machine output and duty cycle; test coupon before use.'].join('\n');return true;
 }
+function renderWeldTable(){
+ const out=$('recResult'), lines=out.textContent.split('\n');
+ const fragment=document.createDocumentFragment();
+ let table=null, body=null;
+ function addText(line){const p=document.createElement('div');p.textContent=line;p.style.margin='6px 0';fragment.appendChild(p);}
+ for(const line of lines){
+ if(line==='Amps | Wire feed | Voltage | Travel')continue;
+ let parts=line.split(' | ');
+ if(parts.length===4&&/^\d+ A$/.test(parts[0])){
+ if(!table){
+ const wrap=document.createElement('div');wrap.style.overflowX='auto';wrap.style.margin='10px 0';
+ table=document.createElement('table');table.style.width='100%';table.style.borderCollapse='collapse';table.style.fontSize='0.9rem';
+ const head=table.createTHead().insertRow();for(const label of ['Amps','Wire feed (IPM)','Voltage (V)','Travel (IPM)']){const th=document.createElement('th');th.textContent=label;th.scope='col';th.style.padding='8px 5px';th.style.borderBottom='2px solid currentColor';th.style.textAlign='left';head.appendChild(th);}
+ body=table.createTBody();wrap.appendChild(table);fragment.appendChild(wrap);
+ }
+ const row=body.insertRow();for(const part of parts){const cell=row.insertCell();cell.textContent=part;cell.style.padding='8px 5px';cell.style.borderBottom='1px solid currentColor';cell.style.verticalAlign='top';}
+ }else{table=null;body=null;if(line.trim())addText(line);}
+ }
+ out.replaceChildren(fragment);
+}
 function calculateWeldSettings(){
- if(expandedChart())return;
+ if(expandedChart()){renderWeldTable();return;}
  recommendIndustrial();
  const out=$('recResult'),estimate=thicknessMigEstimate();
  if(estimate)out.textContent+='\n\n'+estimate;
+ renderWeldTable();
 }
 function uniformRangeRows(r,w,p){
  let [lo,hi]=r[0].split('–').map(Number), result=[];
