@@ -7,3 +7,5 @@ Version 2.1: manufacturer chart presets; export existing backup before updating.
 Version 2.65: dashboard tool search, favorites, recent tools, local calculation output history (opt-out, clear, JSON export), selected fractional length outputs and keyboard focus indicators. History stores displayed output, including warnings, not validated input records. Existing notes backup remains separate. Android and offline runtime testing pending.
 
 Version 2.66: 34 inline formula calculators with decimal and fractional inputs, explicit units, simplified equations, and fractional length results. Constants remain reference values. Formula arithmetic example tests passed; browser/device testing pending. Formula outputs are not included in automatic history yet.
+
+Version 2.67: 33 nominal material density presets, custom density, shape-specific constants and source links. 308/308L is explicitly an unverified 304-density proxy. Published shape weights remain preferred. Browser testing pending.
