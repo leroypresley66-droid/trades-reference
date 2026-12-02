@@ -14,3 +14,5 @@ Version 2.68: all 34 Formula & Reference calculators have independent input and 
 
 ## Automated testing
 GitHub Actions runs Field app tests on pushes, pull requests and manual dispatch. Playwright runs seven tests in desktop Chromium and Pixel 7 mobile emulation (14 cases), with reports and failure traces retained for 14 days. Local: npm install; npx playwright install chromium; npm test (Python 3 required). This is not physical Android testing or a deployment gate; configure required checks separately. Initial workflow result not verified.
+
+Version 2.69: WPS 1-57-1 Rev. 4 linked production observations for 14 and 16 in STD, separate WPS recommendation and CTWD discrepancy warnings, XMT 400 ArcReach, and rotary speed equivalence calculator. No original WPS photo or signature published. Browser test results pending.
