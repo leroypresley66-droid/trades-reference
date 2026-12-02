@@ -11,3 +11,6 @@ Version 2.66: 34 inline formula calculators with decimal and fractional inputs, 
 Version 2.67: 33 nominal material density presets, custom density, shape-specific constants and source links. 308/308L is explicitly an unverified 304-density proxy. Published shape weights remain preferred. Browser testing pending.
 
 Version 2.68: all 34 Formula & Reference calculators have independent input and output unit selectors. Inputs convert to original formula units; material presets retain canonical density, custom density supports metric and US units. Nine conversion tests and syntax checks passed; device testing pending. Other tabs retain their existing unit controls.
+
+## Automated testing
+GitHub Actions runs Field app tests on pushes, pull requests and manual dispatch. Playwright runs seven tests in desktop Chromium and Pixel 7 mobile emulation (14 cases), with reports and failure traces retained for 14 days. Local: npm install; npx playwright install chromium; npm test (Python 3 required). This is not physical Android testing or a deployment gate; configure required checks separately. Initial workflow result not verified.
