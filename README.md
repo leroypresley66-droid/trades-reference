@@ -18,3 +18,5 @@ GitHub Actions runs Field app tests on pushes, pull requests and manual dispatch
 Version 2.69: WPS 1-57-1 Rev. 4 linked production observations for 14 and 16 in STD, separate WPS recommendation and CTWD discrepancy warnings, XMT 400 ArcReach, and rotary speed equivalence calculator. No original WPS photo or signature published. Browser test results pending.
 
 Version 2.70: matching FCAW-G calculator results include both observed production points; rotary calculator can load either point directly. Manufacturer settings remain separate; no generalized prediction from two points. Runtime tests pending.
+
+Version 2.71: removed duplicate standalone production narrative cards from Welding and Automation; matching calculator observations, relevant warnings and rotary presets retained. Runtime verification pending.
