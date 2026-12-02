@@ -9,3 +9,5 @@ Version 2.65: dashboard tool search, favorites, recent tools, local calculation 
 Version 2.66: 34 inline formula calculators with decimal and fractional inputs, explicit units, simplified equations, and fractional length results. Constants remain reference values. Formula arithmetic example tests passed; browser/device testing pending. Formula outputs are not included in automatic history yet.
 
 Version 2.67: 33 nominal material density presets, custom density, shape-specific constants and source links. 308/308L is explicitly an unverified 304-density proxy. Published shape weights remain preferred. Browser testing pending.
+
+Version 2.68: all 34 Formula & Reference calculators have independent input and output unit selectors. Inputs convert to original formula units; material presets retain canonical density, custom density supports metric and US units. Nine conversion tests and syntax checks passed; device testing pending. Other tabs retain their existing unit controls.
