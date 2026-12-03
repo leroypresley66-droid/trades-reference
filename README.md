@@ -30,3 +30,5 @@ Version 2.74: factory input wiring policy; removed XMT 400 upgraded 6 AWG duty o
 Version 2.75: standalone four-input continuous welding planner; wire speed mode restricted to recorded XMT 400 ArcReach FCAW-G setup, otherwise measured amps required. Factory rating planning only; no trip prediction.
 
 Version 2.76: searchable clickable standards access portals; individual editions remain unverified and are not represented as free full text.
+
+Version 2.77: structured preliminary WPS sheet with QW headings, layer table, HTML export and browser print, structured saved records. No qualification implied; unknowns marked to confirm. Browser print and layout testing pending.
