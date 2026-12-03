@@ -20,3 +20,5 @@ Version 2.69: WPS 1-57-1 Rev. 4 linked production observations for 14 and 16 in 
 Version 2.70: matching FCAW-G calculator results include both observed production points; rotary calculator can load either point directly. Manufacturer settings remain separate; no generalized prediction from two points. Runtime tests pending.
 
 Version 2.71: removed duplicate standalone production narrative cards from Welding and Automation; matching calculator observations, relevant warnings and rotary presets retained. Runtime verification pending.
+
+Version 2.72: added 12 STD observation (12.750 OD, 190 s/rev, 228 A, 29 V, 405 IPM) to matching welding results and both rotary calculators. Same procedure/setup assumed pending confirmation. Syntax and arithmetic checked; runtime pending.
