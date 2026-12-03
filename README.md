@@ -42,3 +42,5 @@ Version 2.80: 16 qualification cross-reference entries in code library and WPS r
 Version 2.81: three-step plain-language WPS workflow, collapsed advanced code review and paperwork, visible missing-item summary, retained formatted draft and qualification checks. Syntax checked; runtime pending.
 
 Version 2.82: historical GTAW and combination GMAW/FCAW procedure reference ranges, process/pass matching and local saved draft lookup; no automatic qualification transfer. Syntax checked; runtime pending.
+
+Version 2.83: 27 Lincoln published paired points for NR-233 and Lincore 55, seven diameter combinations, CTWD vs ESO distinction; LANL WPS index links. No PQR verification or numerical LANL WPS import. Syntax checked; runtime pending.
