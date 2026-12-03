@@ -1,6 +1,53 @@
 {
   "schemaVersion": 1,
   "domain": "fabrication",
-  "records": [],
+  "records": [
+    {
+      "id": "navy-offset",
+      "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655942/-1/-1/1/140620-N-ZZ182-6583.pdf",
+      "section": "2-15 §1.7.1",
+      "edition": "NAVEDTRA 14265A October 2010",
+      "verifiedOn": "2026-12-03",
+      "verificationStatus": "source-checked",
+      "formula": "travel=offset/sin(angle); advance=offset/tan(angle)",
+      "units": "consistent length; angle in degrees converted to radians",
+      "limitations": "Centerline geometry, fitting deductions separate; 0<angle<=90 degrees.",
+      "tests": [
+        {
+          "offset": 12,
+          "angle": 45,
+          "travel": 16.970562748477143,
+          "advance": 12
+        },
+        {
+          "offset": 12,
+          "angle": 30,
+          "travel": 24,
+          "advance": 20.784609690826528
+        }
+      ]
+    },
+    {
+      "id": "navy-miter",
+      "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
+      "section": "2-20 §2.3.1",
+      "edition": "NAVEDTRA 14251A",
+      "verifiedOn": "2026-12-03",
+      "verificationStatus": "source-checked",
+      "method": "Develop cylinder circumference into equal intervals; project axial ordinates for half the turn angle.",
+      "formula": "Derived: ordinate from short point = OD/2*(1-cos(phi))*tan(turnAngle/2); spacing=pi*OD/N",
+      "limitations": "Ideal outside surface, two-piece turn, no kerf, bevel or code design allowance.",
+      "tests": [
+        {
+          "OD": 10,
+          "turnAngle": 90,
+          "N": 16,
+          "short": 0,
+          "long": 10,
+          "spacing": 1.9634954084936207
+        }
+      ]
+    }
+  ],
   "backlog": []
 }
