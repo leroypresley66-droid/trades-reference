@@ -145,7 +145,197 @@
         }
       ],
       "limitations": "Typical manufacturer points, not WPS limits. Older guide differs at .072 100 IPM (185 A) and CTWD; retain separately."
+    },
+    {
+      "id": "esab-ds7100ultra-ca-co2-deposition",
+      "sourceUrl": "https://esab.com/ca/nam_en/products-solutions/product/filler-metals/mild-steel/gas-shielded-flux-cored-wires-fcaw-mcaw/dual-shield-7100-ultra/",
+      "section": "Specifications; Deposition Data, 100% CO2",
+      "edition": "undated Canadian product page",
+      "accessedOn": "2026-12-03",
+      "verifiedOn": "2026-12-03",
+      "verificationStatus": "source-checked",
+      "integrationStatus": "pending independent verification",
+      "process": "FCAW-G",
+      "product": "Dual Shield 7100 Ultra",
+      "classification": [
+        "E71T-9C-DH8",
+        "E71T-1C-DH8"
+      ],
+      "material": "mild steel; specific grade not stated",
+      "polarity": "DCEP",
+      "gas": "100% CO2",
+      "units": [
+        "A",
+        "V",
+        "in/min",
+        "efficiency %",
+        "lb/hr deposition"
+      ],
+      "groups": [
+        {
+          "diameter": "0.035 in",
+          "points": [
+            [
+              105,
+              24,
+              250,
+              86,
+              2.8
+            ],
+            [
+              140,
+              25,
+              400,
+              87,
+              4.6
+            ],
+            [
+              165,
+              25.5,
+              475,
+              88,
+              5.5
+            ],
+            [
+              185,
+              27,
+              550,
+              88,
+              6.3
+            ]
+          ]
+        },
+        {
+          "diameter": "0.045 in",
+          "points": [
+            [
+              192,
+              25.5,
+              300,
+              79,
+              5.5
+            ],
+            [
+              230,
+              27,
+              400,
+              82,
+              7.4
+            ],
+            [
+              275,
+              28.5,
+              500,
+              83,
+              9.6
+            ]
+          ]
+        },
+        {
+          "diameter": "0.052 in",
+          "points": [
+            [
+              150,
+              23.5,
+              150,
+              76,
+              3.6
+            ],
+            [
+              190,
+              24,
+              200,
+              78,
+              4.9
+            ],
+            [
+              250,
+              25.5,
+              300,
+              82,
+              7.7
+            ],
+            [
+              300,
+              27,
+              400,
+              83,
+              10.3
+            ]
+          ]
+        },
+        {
+          "diameter": "1/16 in",
+          "points": [
+            [
+              195,
+              24,
+              150,
+              85,
+              5.5
+            ],
+            [
+              290,
+              25.5,
+              250,
+              87,
+              9.2
+            ],
+            [
+              325,
+              26.5,
+              300,
+              86,
+              10.9
+            ],
+            [
+              352,
+              27,
+              350,
+              88,
+              13.1
+            ],
+            [
+              382,
+              28.5,
+              400,
+              87,
+              14.7
+            ]
+          ]
+        }
+      ],
+      "limitations": "Published deposition test points only; machine, grade, thickness, joint, position, transfer, CTWD and travel speed not specified for these rows. Do not join independent recommended ranges to these points. Not WPS limits; no field results. 382 A requires appropriately rated equipment.",
+      "workedTests": [
+        {
+          "input": "352 A, 27 V, assumed 10 in/min travel",
+          "expected": "57.024 kJ/in arc energy before efficiency correction",
+          "status": "arithmetic example only; not published travel speed"
+        },
+        {
+          "input": "13.1 lb/hr deposition, assumed 6.55 lb weld metal",
+          "expected": "30 min arc-on time",
+          "status": "arithmetic example only; excludes downtime"
+        }
+      ]
     }
   ],
-  "backlog": []
+  "backlog": [
+    {
+      "id": "P1-settings-paired-data",
+      "status": "pending",
+      "evidence": "ESAB deposition rows lack CTWD and travel; Lincoln MC-6 page has inconsistent first-row mass units.",
+      "nextAction": "Keep missing fields null; independently verify manufacturer data and do not interpolate across changing conditions."
+    },
+    {
+      "id": "P2-settings-material-coverage",
+      "status": "pending",
+      "nextAction": "Prioritize stainless, HSLA, aluminum, nickel and remaining specialty grades; machine-specific and field data still missing."
+    },
+    {
+      "id": "P7-settings-validation",
+      "status": "pending",
+      "nextAction": "Integration task to validate arc energy, deposition, rotation, travel, wire feed and completion time; no app tests executed."
+    }
+  ]
 }
