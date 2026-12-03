@@ -48,3 +48,5 @@ Version 2.83: 27 Lincoln published paired points for NR-233 and Lincore 55, seve
 Version 2.84: automatic WPS process-prefix numbering in pass order, local sequence ledger reserved on save, separate revision, new-number action. Device-local; no shared registry. Syntax and two numbering checks passed.
 
 Version 2.85: broadened base metal list, second metal, schedule/thickness selection from existing pipe table, progression, advisory filler/gas/thermal matching for limited grades. No universal preheat or qualification claims. Syntax checked, runtime and schedule table verification pending.
+
+Version 2.86: second thickness, one-touch limited filler/gas candidates, IIW carbon equivalent, position screening, separate duplex/superduplex reference temperatures pending supplier verification. Syntax checked; browser tests pending.
