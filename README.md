@@ -46,3 +46,5 @@ Version 2.82: historical GTAW and combination GMAW/FCAW procedure reference rang
 Version 2.83: 27 Lincoln published paired points for NR-233 and Lincore 55, seven diameter combinations, CTWD vs ESO distinction; LANL WPS index links. No PQR verification or numerical LANL WPS import. Syntax checked; runtime pending.
 
 Version 2.84: automatic WPS process-prefix numbering in pass order, local sequence ledger reserved on save, separate revision, new-number action. Device-local; no shared registry. Syntax and two numbering checks passed.
+
+Version 2.85: broadened base metal list, second metal, schedule/thickness selection from existing pipe table, progression, advisory filler/gas/thermal matching for limited grades. No universal preheat or qualification claims. Syntax checked, runtime and schedule table verification pending.
