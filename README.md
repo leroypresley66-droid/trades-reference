@@ -40,3 +40,5 @@ Version 2.79: WPS reference index with official AWS resources, partial preview, 
 Version 2.80: 16 qualification cross-reference entries in code library and WPS review, official ASME PQR form, federal pipeline and marine regulatory overlays, AWS/API route references. Not complete code text or numerical compliance engine. Syntax checked.
 
 Version 2.81: three-step plain-language WPS workflow, collapsed advanced code review and paperwork, visible missing-item summary, retained formatted draft and qualification checks. Syntax checked; runtime pending.
+
+Version 2.82: historical GTAW and combination GMAW/FCAW procedure reference ranges, process/pass matching and local saved draft lookup; no automatic qualification transfer. Syntax checked; runtime pending.
