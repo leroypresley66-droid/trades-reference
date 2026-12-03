@@ -24,3 +24,5 @@ Version 2.71: removed duplicate standalone production narrative cards from Weldi
 Version 2.72: added 12 STD observation (12.750 OD, 190 s/rev, 228 A, 29 V, 405 IPM) to matching welding results and both rotary calculators. Same procedure/setup assumed pending confirmation. Syntax and arithmetic checked; runtime pending.
 
 Version 2.73: continuous duty planning with XMT 400 ArcReach OM-295626 process/supply ratings, ambient and prior arc-on checks, optional accessory limit, complete revolutions and wire usage. No thermal trip prediction. Other model ratings retained pending exact manual review. Syntax checked; runtime pending.
+
+Version 2.74: factory input wiring policy; removed XMT 400 upgraded 6 AWG duty option, default 200–230 V single phase. Exact factory cord and model confirmation still required; other machine rating records need individual factory configuration verification.
