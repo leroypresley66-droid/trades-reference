@@ -38,3 +38,5 @@ Version 2.78: code-guided WPS development checklist, qualification route and evi
 Version 2.79: WPS reference index with official AWS resources, partial preview, API access portal and federal regulatory references. No unverified numerical qualification rules or third-party code PDF redistribution. Syntax checked; runtime pending.
 
 Version 2.80: 16 qualification cross-reference entries in code library and WPS review, official ASME PQR form, federal pipeline and marine regulatory overlays, AWS/API route references. Not complete code text or numerical compliance engine. Syntax checked.
+
+Version 2.81: three-step plain-language WPS workflow, collapsed advanced code review and paperwork, visible missing-item summary, retained formatted draft and qualification checks. Syntax checked; runtime pending.
