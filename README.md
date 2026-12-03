@@ -28,3 +28,5 @@ Version 2.73: continuous duty planning with XMT 400 ArcReach OM-295626 process/s
 Version 2.74: factory input wiring policy; removed XMT 400 upgraded 6 AWG duty option, default 200–230 V single phase. Exact factory cord and model confirmation still required; other machine rating records need individual factory configuration verification.
 
 Version 2.75: standalone four-input continuous welding planner; wire speed mode restricted to recorded XMT 400 ArcReach FCAW-G setup, otherwise measured amps required. Factory rating planning only; no trip prediction.
+
+Version 2.76: searchable clickable standards access portals; individual editions remain unverified and are not represented as free full text.
