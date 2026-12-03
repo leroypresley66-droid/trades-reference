@@ -34,3 +34,5 @@ Version 2.76: searchable clickable standards access portals; individual editions
 Version 2.77: structured preliminary WPS sheet with QW headings, layer table, HTML export and browser print, structured saved records. No qualification implied; unknowns marked to confirm. Browser print and layout testing pending.
 
 Version 2.78: code-guided WPS development checklist, qualification route and evidence fields, missing input review, persisted and printed with draft. Completeness only; no edition-specific compliance engine or qualification certification. Runtime pending.
+
+Version 2.79: WPS reference index with official AWS resources, partial preview, API access portal and federal regulatory references. No unverified numerical qualification rules or third-party code PDF redistribution. Syntax checked; runtime pending.
