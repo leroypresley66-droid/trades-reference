@@ -36,3 +36,5 @@ Version 2.77: structured preliminary WPS sheet with QW headings, layer table, HT
 Version 2.78: code-guided WPS development checklist, qualification route and evidence fields, missing input review, persisted and printed with draft. Completeness only; no edition-specific compliance engine or qualification certification. Runtime pending.
 
 Version 2.79: WPS reference index with official AWS resources, partial preview, API access portal and federal regulatory references. No unverified numerical qualification rules or third-party code PDF redistribution. Syntax checked; runtime pending.
+
+Version 2.80: 16 qualification cross-reference entries in code library and WPS review, official ASME PQR form, federal pipeline and marine regulatory overlays, AWS/API route references. Not complete code text or numerical compliance engine. Syntax checked.
