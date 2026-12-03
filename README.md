@@ -44,3 +44,5 @@ Version 2.81: three-step plain-language WPS workflow, collapsed advanced code re
 Version 2.82: historical GTAW and combination GMAW/FCAW procedure reference ranges, process/pass matching and local saved draft lookup; no automatic qualification transfer. Syntax checked; runtime pending.
 
 Version 2.83: 27 Lincoln published paired points for NR-233 and Lincore 55, seven diameter combinations, CTWD vs ESO distinction; LANL WPS index links. No PQR verification or numerical LANL WPS import. Syntax checked; runtime pending.
+
+Version 2.84: automatic WPS process-prefix numbering in pass order, local sequence ledger reserved on save, separate revision, new-number action. Device-local; no shared registry. Syntax and two numbering checks passed.
