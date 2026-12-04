@@ -318,6 +318,130 @@
           "status": "arithmetic example only; excludes downtime"
         }
       ]
+    },
+    {
+      "id": "esab-corebright308l-332-ttw",
+      "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/stainless-steel/self-shielded-flux-cored-wires-fcaw/core-bright-308l/",
+      "section": "Specifications; Deposition Data, 3/32 in rows",
+      "edition": "undated US product page",
+      "accessedOn": "2026-12-04",
+      "verifiedOn": "2026-12-04",
+      "verificationStatus": "source-checked",
+      "integrationStatus": "pending independent source verification; arithmetic ready",
+      "process": "FCAW-S",
+      "product": "CORE-BRIGHT 308L",
+      "classification": "E308LT0-3",
+      "material": "austenitic stainless; listed grades 301, 302, 304, 304L, 321, 347; test coupon grade unspecified",
+      "gas": "self-shielded",
+      "polarity": null,
+      "transfer": "spray transfer (publisher terminology)",
+      "units": [
+        "A",
+        "V",
+        "in/min",
+        "efficiency %",
+        "lb/hr deposition"
+      ],
+      "groups": [
+        {
+          "diameter": "3/32 in",
+          "ctwd": "1 in (source TTW)",
+          "points": [
+            [
+              250,
+              26,
+              112,
+              85,
+              8.4
+            ],
+            [
+              300,
+              28,
+              136,
+              85,
+              10.2
+            ],
+            [
+              350,
+              29,
+              184,
+              88,
+              13.9
+            ],
+            [
+              400,
+              30,
+              221,
+              85,
+              16.2
+            ],
+            [
+              450,
+              30,
+              273,
+              85,
+              20.6
+            ]
+          ]
+        },
+        {
+          "diameter": "3/32 in",
+          "ctwd": "1.5 in (source TTW)",
+          "points": [
+            [
+              250,
+              26,
+              133,
+              89,
+              10
+            ],
+            [
+              350,
+              29,
+              227,
+              87,
+              17.1
+            ],
+            [
+              400,
+              30,
+              302,
+              87,
+              22.7
+            ],
+            [
+              450,
+              30,
+              343,
+              87,
+              25.9
+            ]
+          ]
+        }
+      ],
+      "limitations": "Confirm TTW reference before treating as CTWD. Machine, joint, thickness, position, polarity, travel speed and thermal controls unspecified. No WPS or field validation. No interpolation. Equipment and duty cycle must support current.",
+      "conflicts": [
+        {
+          "currentA": 300,
+          "voltage": 28,
+          "ttwIn": 1.5,
+          "wfsCmMin": 402,
+          "wfsInMin": 178,
+          "reason": "402 cm/min converts to 158.27 in/min; excluded pending clarification"
+        }
+      ],
+      "workedTests": [
+        {
+          "input": "350 A, 29 V, assumed 10 in/min travel",
+          "expected": "60.9 kJ/in arc energy before thermal efficiency",
+          "status": "arithmetic checked"
+        },
+        {
+          "input": "13.9 lb/hr deposition; assumed 6.95 lb deposited mass",
+          "expected": "30 min arc-on",
+          "status": "arithmetic checked"
+        }
+      ]
     }
   ],
   "backlog": [
@@ -336,6 +460,12 @@
       "id": "P7-settings-validation",
       "status": "pending",
       "nextAction": "Integration task to validate arc energy, deposition, rotation, travel, wire feed and completion time; no app tests executed."
+    },
+    {
+      "id": "P1-corebright-ttw-unit-conflict",
+      "status": "blocked",
+      "evidence": "300 A, 1.5 in TTW row has incompatible WFS units",
+      "nextAction": "Obtain dated manufacturer datasheet and confirm polarity and TTW definition; preserve separate TTW groups."
     }
   ]
 }
