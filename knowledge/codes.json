@@ -12,7 +12,54 @@
       "type": "regulation",
       "summary": "Requires qualified personnel and procedures under specified API 1104 provisions or ASME IX, destructive qualification testing and retained procedure/test records.",
       "limitations": "Not full text of API or ASME; check incorporated editions in 192.7."
+    },
+    {
+      "id": "cfr1927-api1104-e21",
+      "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+      "section": "192.7(b)(9)",
+      "edition": "eCFR 2026-12-02",
+      "verifiedOn": "2026-12-04",
+      "verificationStatus": "source-checked",
+      "type": "regulation",
+      "access": "public full regulatory section",
+      "applicability": "US gas pipelines subject to Part 192",
+      "units": "not applicable",
+      "summary": "Displayed incorporation specifies API 1104 edition 21 (September 2013), errata 1–5 through September 2018 and addenda 1 (2014), 2 (2016); cross-references 192.225(a), 192.227(a), 192.229(b),(c), 192.241(c), appendix B.",
+      "limitations": "Not API full text. Page flags April 2026 amendments; verify effective dates and project applicability before use.",
+      "relatedIds": [
+        "cfr192225"
+      ],
+      "priority": "P1/P6",
+      "status": "pending",
+      "readiness": "regulatory reference only; no qualification decision",
+      "workedTests": [
+        {
+          "input": "API 1104 edition 22 selected for Part 192",
+          "expected": "Flag edition mismatch; require applicable regulation and amendment review."
+        }
+      ]
     }
   ],
-  "backlog": []
+  "backlog": [
+    {
+      "id": "P6-api1104-fulltext",
+      "status": "blocked",
+      "sourceUrl": "https://publications.api.org/Default.aspx",
+      "edition": "21st (2013); 22nd (2021); historical 20th (2005)",
+      "verifiedOn": "2026-12-04",
+      "evidence": "Publisher reading room login; exact edition not inspected. Publisher announcement https://www.api.org/news-policy-and-issues/news/2021/07/27/std-1104 confirms 22nd edition publication, not free text. Historical repository PDF https://law.resource.org/pub/us/cfr/ibr/inc/api/api.standard.1104.2005.pdf failed direct open despite indexed pages.",
+      "nextAction": "Verify exact 21st edition and all incorporated amendments via authorized access; do not label any as verified full text."
+    },
+    {
+      "id": "P1-api-asme-qualification-transfer",
+      "status": "pending",
+      "sourceUrl": "https://www.eng-tips.com/threads/api-1104-welding-procedures-vs-asme-sec-ix-welding-procedures.332566/",
+      "postDate": "2012-10-30",
+      "verifiedOn": "2026-12-04",
+      "evidence": "Forum discusses differences in qualification variables and specimen requirements. Historical anecdotal lead, not edition-specific authority.",
+      "applicability": "WPS/PQR cross-code lookup",
+      "corroboration": "192.7 and 192.225 establish regulatory context only; technical differences unverified.",
+      "nextAction": "Compare authorized edition-specific API and ASME text before any transfer guidance; default to no automatic equivalence."
+    }
+  ]
 }
