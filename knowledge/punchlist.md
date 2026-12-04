@@ -5,16 +5,16 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 | ID | Owner | Status | Evidence / next action |
 |---|---|---|---|
 | P1-001 | All research / integration | pending | Independently verify existing register sources and applicability; defer ESAB CO2 points and other unsupported data. |
-| P2-001 | Integration | implemented | Optional second thickness inherits first; commit 3343f416; browser regression pending. |
-| P2-002 | Integration | implemented | Confirm update of matching WPS number/revision; block ambiguous historical duplicates; preserve revisions. Commit 3343f416. |
-| P2-003 | Integration | implemented | Portable numbering ledger and structured backup restore; cross-device global uniqueness remains pending. Commit 3343f416. |
+| P2-001 | Integration | tested | Optional second thickness review and draft save passed desktop and Android emulation in run 47309962491. |
+| P2-002 | Integration | tested | Confirm update of matching WPS number/revision; block ambiguous historical duplicates; preserve revisions. Commit 3343f416; duplicate save regression passed run 47309962491. |
+| P2-003 | Integration | tested | Portable numbering ledger and structured backup restore; backup regression passed run 47309962491; cross-device global uniqueness remains pending. |
 | P2-004 | Welding research / integration | pending | Verified machine, filler, gas, thermal and technique recommendations; detailed WPS and qualification screening. |
 | P3-001 | Fabrication research | pending | Validate schedule dimensions against applicable editions of B36 standards. |
 | P3-002 | Fabrication research | pending | Fitting deductions, threaded/socket fittings, flange stud and wrench charts. |
 | P4-001 | Fabrication research | pending | Advanced saddles, offsets, laterals, wyes, reducers, miters and developed lengths. |
-| P5-001 | Mechanical research | pending | Validate densities and weights; expand mechanical calculations and thermal expansion. |
+| P5-001 | Mechanical research | pending | Prioritize commercial HVAC, chillers, boilers, hot/chilled water, radiant heating, hydronic piping, installation and commissioning; retain relevant pump, density and thermal expansion calculations. |
 | P6-001 | Code research | pending | Verify lawful full-text access, edition, section and applicability. |
-| P7-001 | Integration | implemented | WPS save/review and backup regression tests added in 9af090c8; CI pending. Previous 20/20 run 47170846102. |
+| P7-001 | Integration | tested | Fixed regex escaping in 416f77fe; cache synchronized in 778c0a19; run 47309962491 passed all 24 tests in 10.4 seconds. |
 | P7-002 | Integration | pending | Physical Android, offline/cache, deployment, all formula and geometry tests; backup/restore compatibility. |
 | P8-001 | Integration | implemented | This shared punch list. |
 | P8-002 | Integration / audit | pending | Track consumed register SHAs, handoff latency, successful runs and conflicts; keep forum leads separate until corroborated. |
@@ -22,3 +22,7 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 ## Integration queue
 
 No new numerical research integrated in this correction cycle. Verify all register provenance, prioritize pipe schedule validation, inspect new CI results and fix regressions. Keep release and cache identifiers synchronized. Local WPS numbering is not a centralized multi-device allocation service.
+
+## December 4 validation
+
+CI run [47309962491](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47309962491): 24/24 passed, desktop Chromium and Android emulation. Physical Android, independent technical validation and live deployment remain unverified.
