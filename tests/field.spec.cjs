@@ -17,3 +17,26 @@ test('duty rating lookup and unsupported wire speed',async({page})=>{const error
 
 test('WPS optional second thickness and draft update',async({page})=>{const errors=await start(page);await tab(page,'procedures');page.on('dialog',d=>d.accept(d.type()==='prompt'?'Regression draft':undefined));const result=await page.evaluate(()=>{pgField();pgSet($('pg_thick2'),'');const missing=pgReview();pgSaveRecord();pgSaveRecord();return {missing,rows:get('procedures'),output:$('pg_output').innerText};});expect(result.missing.some(x=>/second.*thickness/i.test(x))).toBe(false);expect(result.rows).toHaveLength(1);expect(result.output).toContain('PRELIMINARY DRAFT');expect(errors).toEqual([]);});
 test('WPS numbering ledger survives backup restore',async({page})=>{await start(page);await tab(page,'procedures');page.on('dialog',d=>d.accept());const result=await page.evaluate(async()=>{const data={version:3,wpsNumberLedger:{GTAW:12}};keys.forEach(k=>data[k]=get(k));data.procedures=[{title:'Draft',date:'test',text:'Draft',format:'wps-v1',fields:{number:'GTAW-005',revision:'0'},passes:{Root:{process:'GTAW'}}}];await restore({files:[new File([JSON.stringify(data)],'backup.json')],value:'x'});return {next:pgNextNumber('GTAW',get('procedures'),pgLedger()),rows:get('procedures')};});expect(result.next).toBe('GTAW-013');expect(result.rows).toHaveLength(1);});
+
+
+test('rolling offset dedicated calculator: travel, advance and invalid inputs',async({page})=>{
+ const errors=await start(page);await tab(page,'pipe');
+ const r=page.locator('#offsetResult');
+ async function run(a,b,c){for(const [id,v] of [['rise',a],['roll',b],['angle',c]])await page.locator('#'+id).fill(String(v));await page.locator('button[onclick="offset()"]').click();}
+ await run(12,9,45);await expect(r).toContainText('True offset: 15.000 in; centerline travel: 21.213 in; advance: 15.000 in');
+ await run(12,0,30);await expect(r).toContainText('centerline travel: 24.000 in; advance: 20.785 in');
+ await run(0,10,90);await expect(r).toContainText('advance: 0.000 in');
+ for(const args of [[0,0,45],[-1,2,45],[1,2,0],[1,2,91]]){await run(...args);await expect(r).toContainText('nonzero offset');}
+ await run('',9,45);await expect(r).toContainText('Enter rise, roll and angle');
+ expect(errors).toEqual([]);
+});
+test('rolling offset formula library: matching geometry and mixed output units',async({page})=>{
+ const errors=await start(page);const e=await formula(page,'Rolling offset');
+ const r=await calculate(e,[12,9,45]);await expect(r).toContainText('True offset: 15 in');await expect(r).toContainText('Travel: 21.2132034 in');await expect(r).toContainText('Advance: 15 in');
+ await e.locator('form select').nth(5).selectOption('mm');await expect(r).toContainText('Advance: 381 mm');
+ await calculate(e,[0,10,90]);await expect(r).toContainText('Advance: 0 mm');
+ await calculate(e,[0,0,45]);await expect(r).toContainText('nonzero offset');
+ await calculate(e,[-1,2,45]);await expect(r).toContainText('Enter positive values');
+ await calculate(e,[1,2,91]);await expect(r).toContainText('nonzero offset');
+ expect(errors).toEqual([]);
+});
