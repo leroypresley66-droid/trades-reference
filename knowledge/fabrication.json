@@ -47,6 +47,63 @@
           "spacing": 1.9634954084936207
         }
       ]
+    },
+    {
+      "id": "P3-rolling-offset-navy",
+      "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655942/-1/-1/1/140620-N-ZZ182-6583.pdf#page=70",
+      "edition": "NAVEDTRA 14265A",
+      "section": "2-18 §1.7.3, Figure 2-17",
+      "verifiedOn": "2026-12-04",
+      "access": "Official-host indexed page text inspected; direct PDF open failed. Full document access not confirmed.",
+      "verificationStatus": "independently validated",
+      "status": "independently validated",
+      "applicability": "Parallel pipe axes, equal-angle fittings, centerline geometry only",
+      "units": "Consistent length; degrees converted to radians",
+      "formula": "X=hypot(rise,roll); travel=X/sin(theta); advance=X*cos(theta)/sin(theta); exact zero advance at 90 degrees.",
+      "limitations": "Reject nonfinite inputs, zero resultant offset, angles <=0 or >90; no fitting takeoffs or weld gaps implied. Round only display, nearest 1/16 inch optional.",
+      "tests": [
+        {
+          "rise": 12,
+          "roll": 9,
+          "angle": 45,
+          "trueOffset": 15,
+          "travel": 21.213203435596427,
+          "advance": 15.000000000000002,
+          "units": "in"
+        },
+        {
+          "rise": 300,
+          "roll": 400,
+          "angle": 30,
+          "trueOffset": 500,
+          "travel": 1000.0000000000001,
+          "advance": 866.0254037844387,
+          "units": "mm"
+        },
+        {
+          "rise": 0,
+          "roll": 10,
+          "angle": 90,
+          "trueOffset": 10,
+          "travel": 10,
+          "advance": 0,
+          "units": "in"
+        },
+        {
+          "rise": 12,
+          "roll": 0,
+          "angle": 45,
+          "trueOffset": 12,
+          "travel": 16.970562748477143,
+          "advance": 12.000000000000002,
+          "units": "in"
+        }
+      ],
+      "dependencies": [
+        "navy-offset"
+      ],
+      "readiness": "Geometry independently checked; integration pending; direct source access limitation disclosed.",
+      "nextAction": "Compare existing rolling offset calculator and add regression cases; verify direct PDF access before claiming full manual inspection."
     }
   ],
   "backlog": []
