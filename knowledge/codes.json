@@ -38,6 +38,37 @@
           "expected": "Flag edition mismatch; require applicable regulation and amendment review."
         }
       ]
+    },
+    {
+      "id": "cfr192241-weld-inspection",
+      "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.241",
+      "section": "192.241(a)-(c)",
+      "edition": "eCFR Title 49 current through 2026-12-03",
+      "verifiedOn": "2026-12-05",
+      "verificationStatus": "source-checked",
+      "type": "regulation",
+      "access": "Public full regulatory section; authoritative but unofficial eCFR",
+      "applicability": "US gas pipelines subject to 49 CFR Part 192",
+      "units": "nominal pipe diameter inches (mm); hoop stress percent of specified minimum yield strength (SMYS)",
+      "summary": "Qualified visual inspection checks procedure compliance and weld acceptability. At hoop stress of at least 20% SMYS, NDT under 192.243 is required unless qualified visual approval and either nominal diameter below 6 in (152 mm), or hoop stress below 40% SMYS with so few welds that NDT is impractical. Acceptance references API 1104 section 9 or Appendix A; Appendix A cannot accept cracks.",
+      "limitations": "Not API 1104 full text; no defect acceptance dimensions verified. Check incorporated edition, applicable amendments, 192.243 and project requirements. No automated acceptance or NDT waiver.",
+      "relatedIds": [
+        "cfr192225",
+        "cfr1927-api1104-e21"
+      ],
+      "priority": "P1/P6",
+      "status": "pending",
+      "readiness": "Regulatory reference only; human review required",
+      "workedTests": [
+        {
+          "input": "NPS 6, hoop stress 40% SMYS",
+          "expected": "Neither stated exception applies; NDT required under 192.241(b), subject to applicable regulatory context."
+        },
+        {
+          "input": "Crack proposed for acceptance using API 1104 Appendix A",
+          "expected": "Reject that acceptance route under 192.241(c)."
+        }
+      ]
     }
   ],
   "backlog": [
