@@ -36,7 +36,7 @@ test('rolling offset formula library: matching geometry and mixed output units',
  await e.locator('form select').nth(5).selectOption('mm');await expect(r).toContainText('Advance: 381 mm');
  await calculate(e,[0,10,90]);await expect(r).toContainText('Advance: 0 mm');
  await calculate(e,[0,0,45]);await expect(r).toContainText('nonzero offset');
- await calculate(e,[-1,2,45]);await expect(r).toContainText('Enter positive values');
+ await calculate(e,[-1,2,45]);await expect(r).toContainText('Use a decimal or fraction');
  await calculate(e,[1,2,91]);await expect(r).toContainText('nonzero offset');
  expect(errors).toEqual([]);
 });
