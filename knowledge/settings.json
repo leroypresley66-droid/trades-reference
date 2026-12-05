@@ -442,6 +442,159 @@
           "status": "arithmetic checked"
         }
       ]
+    },
+    {
+      "id": "esab-ds7100ultra-2016-045-gas-ranges",
+      "sourceUrl": "https://josefgases.com/product_ref/spec-sheets/248000044.pdf",
+      "edition": "ESAB 237-en_US_FactSheet_Main-01, October 2016",
+      "section": "Recommended Welding Parameters, PDF pages 2–3",
+      "accessedOn": "2026-12-05",
+      "verifiedOn": "2026-12-05",
+      "verificationStatus": "source-checked",
+      "integrationStatus": "reference-only; pending integration review",
+      "process": "FCAW-G",
+      "product": "Dual Shield 7100 Ultra",
+      "material": "mild steel; grade unspecified",
+      "polarity": "DCEP (current ESAB Canada specifications)",
+      "evidenceType": "manufacturer recommended ranges, not discrete test points",
+      "corroboration": "https://esab.com/ca/nam_en/products-solutions/product/filler-metals/mild-steel/gas-shielded-flux-cored-wires-fcaw-mcaw/dual-shield-7100-ultra/",
+      "units": [
+        "A range",
+        "V range",
+        "in/min WFS range",
+        "in TTW range"
+      ],
+      "groups": [
+        {
+          "diameter": "0.045 in",
+          "gas": "100% CO2",
+          "ranges": [
+            [
+              [
+                135,
+                205
+              ],
+              [
+                23,
+                26
+              ],
+              [
+                150,
+                260
+              ],
+              [
+                0.375,
+                0.5
+              ]
+            ],
+            [
+              [
+                205,
+                230
+              ],
+              [
+                25,
+                27
+              ],
+              [
+                260,
+                380
+              ],
+              [
+                0.5,
+                0.75
+              ]
+            ],
+            [
+              [
+                230,
+                265
+              ],
+              [
+                26,
+                30
+              ],
+              [
+                380,
+                520
+              ],
+              [
+                0.75,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "diameter": "0.045 in",
+          "gas": "75% Ar - 25% CO2",
+          "ranges": [
+            [
+              [
+                130,
+                200
+              ],
+              [
+                22,
+                26
+              ],
+              [
+                150,
+                260
+              ],
+              [
+                0.375,
+                0.5
+              ]
+            ],
+            [
+              [
+                200,
+                225
+              ],
+              [
+                24,
+                27
+              ],
+              [
+                260,
+                380
+              ],
+              [
+                0.5,
+                0.75
+              ]
+            ],
+            [
+              [
+                225,
+                265
+              ],
+              [
+                27,
+                29
+              ],
+              [
+                380,
+                520
+              ],
+              [
+                0.75,
+                1
+              ]
+            ]
+          ]
+        }
+      ],
+      "limitations": "Dated PDF explicitly separates gas tables; current web page repeats both sets under both headings, so use dated PDF for gas assignment. Ranges are not paired exact operating points or qualified WPS limits; do not interpolate, combine with deposition points, or infer universal voltage correction. TTW source terminology retained; travel, deposition, joint, position and thermal controls unspecified.",
+      "workedTests": [
+        {
+          "input": "75/25 gas, middle range, WFS endpoints 260 and 380 in/min",
+          "expected": "660.4 and 965.2 cm/min, consistent with rounded source 660 and 965",
+          "status": "arithmetic checked; no welding trial"
+        }
+      ],
+      "readiness": "Gas-specific reference ranges only; no automatic setpoint selection."
     }
   ],
   "backlog": [
