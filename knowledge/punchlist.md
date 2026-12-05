@@ -11,6 +11,7 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 | P2-004 | Welding research / integration | pending | Verified machine, filler, gas, thermal and technique recommendations; detailed WPS and qualification screening. |
 | P3-001 | Fabrication research | pending | Validate schedule dimensions against applicable editions of B36 standards. |
 | P3-002 | Fabrication research | pending | Fitting deductions, threaded/socket fittings, flange stud and wrench charts. |
+| P3-003 | Integration | tested | Rolling offset shared geometry, advance and invalid-input handling; 8 focused calculation checks, 28/28 Playwright tests in run 47569101343; merged d3558099. Physical device and live deployment verification pending. |
 | P4-001 | Fabrication research | pending | Advanced saddles, offsets, laterals, wyes, reducers, miters and developed lengths. |
 | P5-001 | Mechanical research | pending | Prioritize commercial HVAC, chillers, boilers, hot/chilled water, radiant heating, hydronic piping, installation and commissioning; retain relevant pump, density and thermal expansion calculations. |
 | P6-001 | Code research | pending | Verify lawful full-text access, edition, section and applicability. |
@@ -26,3 +27,7 @@ No new numerical research integrated in this correction cycle. Verify all regist
 ## December 4 validation
 
 CI run [47309962491](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47309962491): 24/24 passed, desktop Chromium and Android emulation. Physical Android, independent technical validation and live deployment remain unverified.
+
+## December 5 release
+
+v2.91 merged in d3558099134a0f152c6ec9d02d64c74dddd89e57. [CI 47569101343](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47569101343): 28/28 passed in 14.7 seconds. Next: verify live release, resume ESAB gas-specific evidence, then WPS and pipefitting priorities. No new welding parameters integrated.
