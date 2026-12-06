@@ -88,10 +88,10 @@ const mutations=[
 ['duplicate ID',d=>{d.settings.records.push(d.settings.records[0]);},'duplicate ID'],
 ['missing source',d=>{delete d.settings.records[0].sourceUrl;},'missing sourceUrl'],
 ['invalid date',d=>{d.settings.records[0].verifiedOn='2026-02-30';},'invalid verification date'],
-['new incomplete record',d=>{d.settings.records.push({...d.settings.records[0],id:'validator-test-new'});},'validator-test-new: missing applicability'],
+['new incomplete record',d=>{const r={...d.settings.records[0],id:'validator-test-new'};delete r.applicability;d.settings.records.push(r);},'validator-test-new: missing applicability'],
 ['version mismatch',()=>{},'version mismatch',true],
 ['schema mismatch',d=>{d.codes.schemaVersion=2;},'invalid register structure'],
-['invalid independent claim',d=>{d.settings.records[0].verificationStatus='independently validated';delete d.settings.records[0].readiness;},'independent validation requires'],
+['invalid independent claim',d=>{d.settings.records[0].verificationStatus='independently validated';delete d.settings.records[0].readiness;delete d.settings.records[0].tests;delete d.settings.records[0].workedTests;},'independent validation requires'],
 ['empty units',d=>{d.settings.records[0].units={};},'invalid units']];
 let passed=0;
 for(const [name,change,expected,version] of mutations){const d=JSON.parse(JSON.stringify(docs));change(d);const r=validate(d,html,version?sw.replace(/trades-v\d+/,'trades-v0'):sw,legacy);if(r.errors.some(e=>e.includes(expected))){passed++;console.log('PASS '+name);}else{console.error('FAIL '+name);process.exitCode=1;}}
