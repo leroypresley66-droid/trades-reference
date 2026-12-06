@@ -39,3 +39,17 @@ CE screening rejects combined measured chemistry above 100 wt%; six focused logi
 ## December 6 v2.92 integration
 
 PR #2 merged in 149ee0fc55b9d1f26e238c519b24a680fb5d3dc3 after exact-head CI 47620344594 passed 30/30 (16.4 s). Current main app v2.92 and cache trades-v292 verified; settings and fabrication register SHAs 58f81bc1325be112f7eb80a69ff8fe2e11e99899 and d0c4913fff45c8a4b1aee239817e4f09a2c86e51 preserved. P2-004 remains pending overall; CE validation subtask tested. Post-merge CI 47677500329 queued at inspection; live deployment and physical Android checks pending. No numerical research consumed. Next: confirm post-merge CI/deployment and continue P1/P2 source verification.
+
+## December 6 deterministic validation (P7-002 / P8-002)
+
+PR [#3](https://github.com/leroypresley66-droid/trades-reference/pull/3) merged in 1d950c3294208661c49e5f4cd68f21301abdce04. Exact-head 8d29f7f3: [reference validation](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47696652564) 8/8 negative tests, 12 records, 20 disclosed legacy missing fields, zero structural errors; [browser regression](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47696652573) 30/30 in 15.8 seconds. No application or register records changed or consumed. Structural checks do not establish technical validity. Parent statuses remain pending.
+
+| Child milestone | Status | Next action |
+|---|---|---|
+| P7-002a | tested | Register structural validation and version/cache consistency; verify post-merge CI. |
+| P7-002b | pending | Live deployment and physical Android/offline checks. |
+| P8-002a | pending | Repair 20 legacy metadata omissions using source evidence; retire resolved exceptions. |
+| P8-002b | pending | Track consumed record IDs/SHAs and workstream throughput. |
+| P8-002c | pending | Confirm required-check branch protection and deployment gate availability. |
+
+Post-merge CI and deployment verification remain outstanding at this entry. No change to technical readiness or parent statuses.
