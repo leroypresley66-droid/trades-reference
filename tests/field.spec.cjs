@@ -40,3 +40,5 @@ test('rolling offset formula library: matching geometry and mixed output units',
  await calculate(e,[1,2,91]);await expect(r).toContainText('nonzero offset');
  expect(errors).toEqual([]);
 });
+
+test('carbon equivalent rejects impossible combined chemistry',async({page})=>{await start(page);await tab(page,'procedures');await page.evaluate(()=>{for(const [k,v] of Object.entries({C:60,Mn:50,Cr:0,Mo:0,V:0,Ni:0,Cu:0}))document.getElementById('pgce_'+k).value=v;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('total exceeds 100 weight percent');await page.evaluate(()=>{for(const k of ['C','Mn','Cr','Mo','V','Ni','Cu'])document.getElementById('pgce_'+k).value=0;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('IIW CE = 0.000%');});
