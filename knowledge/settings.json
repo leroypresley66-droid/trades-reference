@@ -449,8 +449,8 @@
       "edition": "ESAB 237-en_US_FactSheet_Main-01, October 2016",
       "section": "Recommended Welding Parameters, PDF pages 2–3",
       "accessedOn": "2026-12-05",
-      "verifiedOn": "2026-12-05",
-      "verificationStatus": "source-checked",
+      "verifiedOn": "2026-12-06",
+      "verificationStatus": "source-checked; original tables visually checked",
       "integrationStatus": "reference-only; pending integration review",
       "process": "FCAW-G",
       "product": "Dual Shield 7100 Ultra",
@@ -592,9 +592,22 @@
           "input": "75/25 gas, middle range, WFS endpoints 260 and 380 in/min",
           "expected": "660.4 and 965.2 cm/min, consistent with rounded source 660 and 965",
           "status": "arithmetic checked; no welding trial"
+        },
+        {
+          "input": "Six existing 0.045 in WFS ranges compared to visually checked table rows",
+          "expected": "6/6 exact endpoint matches",
+          "status": "passed; transcription check only"
         }
       ],
-      "readiness": "Gas-specific reference ranges only; no automatic setpoint selection."
+      "readiness": "Gas-specific reference ranges only; no automatic setpoint selection.",
+      "visualVerification": {
+        "date": "2026-12-06",
+        "pages": [
+          2,
+          3
+        ],
+        "result": "Visually inspected original rendered PDF tables: page 2 explicitly CO2, page 3 explicitly 75% Ar/25% CO2. All six 0.045 in rows match existing register. TTW heading retained; no CTWD equivalence established. Independent manufacturer corroboration still pending."
+      }
     }
   ],
   "backlog": [
