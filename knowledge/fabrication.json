@@ -104,6 +104,69 @@
       ],
       "readiness": "Geometry independently checked; integration pending; direct source access limitation disclosed.",
       "nextAction": "Compare existing rolling offset calculator and add regression cases; verify direct PDF access before claiming full manual inspection."
+    },
+    {
+      "id": "P3-001-b36-nps2-40-80",
+      "sourceUrl": "https://energy-steel.com/wp-content/uploads/2024/11/ASME-B36.10M.pdf#page=13",
+      "edition": "ASME B36.10M-2015",
+      "section": "Table 1, PDF page 13, NPS 2",
+      "verifiedOn": "2026-12-06",
+      "access": "Indexed table excerpt; full-text license and visual inspection not established.",
+      "corroboration": [
+        "https://www.botopsteelpipe.com/uploads/pipe-weight-chart-ASME-B36.10M.pdf#page=2",
+        "https://anowysis.com/analysis-tools/units/tables/engineering-tables/"
+      ],
+      "verificationStatus": "source-checked",
+      "applicability": "NPS 2 welded/seamless wrought steel pipe, nominal dimensions, schedules 40 and 80",
+      "units": "inches, lb/ft",
+      "outsideDiameter": 2.375,
+      "rows": [
+        {
+          "schedule": 40,
+          "wall": 0.154,
+          "id": 2.067,
+          "weight": 3.66
+        },
+        {
+          "schedule": 80,
+          "wall": 0.218,
+          "id": 1.939,
+          "weight": 5.03
+        }
+      ],
+      "formula": "ID=OD-2t; estimated mass per foot=12*pi*t*(OD-t)*0.2836",
+      "tests": [
+        {
+          "schedule": 40,
+          "check": "ID",
+          "actual": 2.067,
+          "expected": 2.067,
+          "pass": true
+        },
+        {
+          "schedule": 40,
+          "check": "weight lb/ft",
+          "actual": 3.656845606510336,
+          "expected": 3.66,
+          "pass": true
+        },
+        {
+          "schedule": 80,
+          "check": "ID",
+          "actual": 1.939,
+          "expected": 1.939,
+          "pass": true
+        },
+        {
+          "schedule": 80,
+          "check": "weight lb/ft",
+          "actual": 5.0274062875823144,
+          "expected": 5.03,
+          "pass": true
+        }
+      ],
+      "limitations": "Nominal geometry and plain-end weight only; no pressure rating, actual wall tolerance or material grade implied. Confirm governing edition and authorized source before integration.",
+      "readiness": "Independent arithmetic passed; edition/access review pending integration."
     }
   ],
   "backlog": []
