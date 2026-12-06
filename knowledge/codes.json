@@ -6,12 +6,29 @@
       "id": "cfr192225",
       "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.225",
       "section": "192.225(a)-(b)",
-      "edition": "eCFR 2026-12-01",
-      "verifiedOn": "2026-12-03",
+      "edition": "eCFR Title 49 displayed current through 2026-12-03",
+      "verifiedOn": "2026-12-06",
       "verificationStatus": "source-checked",
       "type": "regulation",
-      "summary": "Requires qualified personnel and procedures under specified API 1104 provisions or ASME IX, destructive qualification testing and retained procedure/test records.",
-      "limitations": "Not full text of API or ASME; check incorporated editions in 192.7."
+      "summary": "Qualified welders or operators must use procedures qualified under the specified API 1104 routes or ASME BPVC Section IX. Procedure test weld quality requires destructive testing under the applicable standard. Detailed procedure and qualification test records must be retained and followed.",
+      "limitations": "API 1104 section 5 route excludes Note 2 in 5.4.2.2; other listed routes are section 12 and Appendices A and B. Not full text of API or ASME; verify incorporated editions in 192.7, amendments and project applicability. No automatic qualification determination.",
+      "accessedOn": "2026-12-06",
+      "access": "Public regulatory section, authoritative but unofficial eCFR; incorporated standards not inspected",
+      "applicability": "Welding under US gas pipeline regulation 49 CFR Part 192, Subpart E",
+      "units": "Not applicable; procedural and documentation requirements",
+      "readiness": "Regulatory reference only; independent source corroboration pending",
+      "workedTests": [
+        {
+          "input": "Procedure qualification supported only by visual inspection, no destructive test evidence",
+          "expected": "Flag missing destructive qualification test evidence under 192.225(a).",
+          "check": "Direct comparison with paragraph (a); not a qualification decision."
+        },
+        {
+          "input": "Qualified procedure record lacks qualifying test results",
+          "expected": "Flag missing documentation under 192.225(b).",
+          "check": "Direct comparison with paragraph (b)."
+        }
+      ]
     },
     {
       "id": "cfr1927-api1104-e21",
