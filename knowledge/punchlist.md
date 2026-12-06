@@ -31,3 +31,7 @@ CI run [47309962491](https://github.com/leroypresley66-droid/trades-reference/ac
 ## December 5 release
 
 v2.91 merged in d3558099134a0f152c6ec9d02d64c74dddd89e57. [CI 47569101343](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47569101343): 28/28 passed in 14.7 seconds. Next: verify live release, resume ESAB gas-specific evidence, then WPS and pipefitting priorities. No new welding parameters integrated.
+
+## December 6 bounded change (P2-004)
+
+CE screening rejects combined measured chemistry above 100 wt%; six focused logic checks passed. Application commit 2a452bec; browser regression added, v2.92/cache v292 synchronized on isolated branch fix/ce-chemistry-total. No register records consumed. P2-004 remains pending overall; no qualification or preheat claims. Main baseline CI 47580486198: 28/28 passed. Release requires branch CI and deployment verification.
