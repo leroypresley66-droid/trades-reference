@@ -35,3 +35,7 @@ v2.91 merged in d3558099134a0f152c6ec9d02d64c74dddd89e57. [CI 47569101343](https
 ## December 6 bounded change (P2-004)
 
 CE screening rejects combined measured chemistry above 100 wt%; six focused logic checks passed. Application commit 2a452bec; browser regression added, v2.92/cache v292 synchronized on isolated branch fix/ce-chemistry-total. No register records consumed. P2-004 remains pending overall; no qualification or preheat claims. Main baseline CI 47580486198: 28/28 passed. Release requires branch CI and deployment verification.
+
+## December 6 v2.92 integration
+
+PR #2 merged in 149ee0fc55b9d1f26e238c519b24a680fb5d3dc3 after exact-head CI 47620344594 passed 30/30 (16.4 s). Current main app v2.92 and cache trades-v292 verified; settings and fabrication register SHAs 58f81bc1325be112f7eb80a69ff8fe2e11e99899 and d0c4913fff45c8a4b1aee239817e4f09a2c86e51 preserved. P2-004 remains pending overall; CE validation subtask tested. Post-merge CI 47677500329 queued at inspection; live deployment and physical Android checks pending. No numerical research consumed. Next: confirm post-merge CI/deployment and continue P1/P2 source verification.
