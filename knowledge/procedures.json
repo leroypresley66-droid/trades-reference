@@ -5,9 +5,9 @@
     {
       "id": "lanl-2015-fosc-8-a1-r0",
       "sourceUrl": "https://engstandards.lanl.gov/esm/welding/welding_specs/2015-FOSC-8-A1.pdf",
-      "section": "pages 1–2",
+      "section": "Page 1, base material and joint fields; page 2, technique; LANL Volume 3 index",
       "edition": "rev 0 2010-04-22",
-      "verifiedOn": "2026-12-03",
+      "verifiedOn": "2026-12-06",
       "verificationStatus": "source-checked",
       "type": "historical WPS reference",
       "process": "GTAW-P-A",
@@ -19,7 +19,42 @@
       "joint": "square butt",
       "filler": "ER316L .030 in",
       "pqrReference": "FCS-4 Wire 75-25",
-      "limitations": "Specialized helium glovebox automatic rotary application; not transferable to ordinary field welding. PQR not inspected; code edition unspecified. Reference only, no automatic recommendation."
+      "limitations": "Specialized helium glovebox automatic rotary application; not transferable to ordinary field welding. PQR not inspected; code edition unspecified. Reference only, no automatic recommendation.",
+      "accessedOn": "2026-12-06",
+      "applicability": "Historical LANL automatic rotary GTAW reference for the specific ASTM A312 316L application only; not a transferable field WPS.",
+      "units": {
+        "thicknessIn": "in",
+        "fillerDiameter": "in"
+      },
+      "access": "Official-host indexed page text and official WPS index inspected; direct PDF open failed; original page images and PQR not inspected.",
+      "corroboration": "https://engstandards.lanl.gov/ESM_Ch13_specs.html",
+      "readiness": "Reference only; no automated qualification or setpoint recommendation.",
+      "workedTests": [
+        {
+          "description": "Thickness range cross-check against official index",
+          "expected": [
+            0.062,
+            0.15
+          ],
+          "actual": [
+            0.062,
+            0.15
+          ],
+          "passed": true
+        },
+        {
+          "description": "Convert stated thickness endpoints to mm using exact 25.4 mm/in",
+          "expected": [
+            1.5748,
+            3.81
+          ],
+          "actual": [
+            1.5748,
+            3.81
+          ],
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
