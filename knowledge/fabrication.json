@@ -221,6 +221,60 @@
       "limitations": "Ideal layout geometry only; no unequal diameters, kerf, root gap, bevel, reinforcement, pressure rating or code acceptance. Not a complete developed template. Do not use NPS in place of actual OD.",
       "readiness": "Blocked for integration: three equivalent arithmetic checks pass, two of three source comparisons pass; 110-degree discrepancy unresolved and figure not visually verified.",
       "nextAction": "Inspect original Figure 2-31 and Table 2-1, corroborate geometry with an independent authoritative source and resolve discrepancy."
+    },
+    {
+      "id": "P5-001-hydronic-sensible-heat-rate",
+      "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=21",
+      "edition": "Caleffi idronics No. 12, Hydronic Fundamentals",
+      "section": "PDF pp. 21–22, formulas 5-2 and 5-3",
+      "accessedOn": "2026-12-06",
+      "verifiedOn": "2026-12-06",
+      "verificationStatus": "source-checked",
+      "applicability": "Steady single-phase liquid heat transfer across hydronic heating or chilled-water equipment.",
+      "units": "US gpm, delta degrees F, lb/ft³, Btu/(lb·°F), Btu/h",
+      "formula": "Source Q=8.01*density*cp*gpm*abs(deltaF); exact dimensional coefficient=60*231/1728=8.0208333333; approximate cold water Q=500*gpm*abs(deltaF). Inverse flow requires nonzero deltaF.",
+      "corroboration": [
+        "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_24_NA_Fundamentals%20of%20heat%20metering%20in%20hydronic%20systems.pdf#page=7"
+      ],
+      "access": "Manufacturer indexed formula text inspected; original page image not inspected.",
+      "tests": [
+        {
+          "gpm": 100,
+          "deltaF": 10,
+          "density": 62.4,
+          "cp": 1,
+          "actual": 499823.99999999994,
+          "independent": 500500,
+          "relativeDifference": 0.001350649350649467,
+          "pass": true
+        },
+        {
+          "gpm": 5,
+          "deltaF": 13,
+          "density": 61.38,
+          "cp": 0.998,
+          "actual": 31893.582005999997,
+          "independent": 31936.7173125,
+          "relativeDifference": 0.0013506493506494739,
+          "pass": true
+        },
+        {
+          "gpm": 1.5,
+          "deltaF": 18,
+          "density": 61.96,
+          "cp": 1,
+          "actual": 13400.089199999999,
+          "independent": 13418.2125,
+          "relativeDifference": 0.0013506493506494333,
+          "pass": true
+        }
+      ],
+      "conflicts": [
+        "Source coefficient 8.01 differs from exact US gallon conversion by 0.1351%; all three initial 0.1% tolerance checks failed. Retain both coefficients; subsequent 0.2% approximate-reference checks passed, not exact equivalence. Prefer exact dimensional coefficient for future calculation after review."
+      ],
+      "limitations": "500 factor is approximate for cold water, not universal for hot water or glycol. Use representative fluid properties; examples are assumed or source example values, not property lookups. No steam, latent heat, equipment selection or approved design.",
+      "readiness": "Source checked; integration pending coefficient review, independent source corroboration and app regression.",
+      "nextAction": "Compare existing hydronic calculator; verify fluid properties and zero temperature difference handling."
     }
   ],
   "backlog": []
