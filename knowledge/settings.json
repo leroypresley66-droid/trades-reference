@@ -608,6 +608,165 @@
         ],
         "result": "Visually inspected original rendered PDF tables: page 2 explicitly CO2, page 3 explicitly 75% Ar/25% CO2. All six 0.045 in rows match existing register. TTW heading retained; no CTWD equivalence established. Independent manufacturer corroboration still pending."
       }
+    },
+    {
+      "id": "esab-ds7100ultra-2016-052-gas-ranges",
+      "sourceUrl": "https://josefgases.com/product_ref/spec-sheets/248000044.pdf",
+      "edition": "ESAB 237-en_US-FactSheet_Main-01, 2016-10-26",
+      "section": "Recommended Welding Parameters, PDF pages 2–3",
+      "accessedOn": "2026-12-07",
+      "verifiedOn": "2026-12-07",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "process": "FCAW-G",
+      "product": "Dual Shield 7100 Ultra",
+      "polarity": "DCEP per existing ESAB Canada record; not independently reverified this run",
+      "applicability": "Mild steel, exact 0.052 in product, separate CO2 and 75/25 gas bands; reference only",
+      "units": [
+        "A range",
+        "V range",
+        "in/min WFS range",
+        "in TTW range"
+      ],
+      "groups": [
+        {
+          "diameter": "0.052 in",
+          "gas": "100% CO2",
+          "ranges": [
+            [
+              [
+                125,
+                235
+              ],
+              [
+                23,
+                26
+              ],
+              [
+                110,
+                230
+              ],
+              [
+                0.5,
+                0.625
+              ]
+            ],
+            [
+              [
+                235,
+                290
+              ],
+              [
+                25,
+                29
+              ],
+              [
+                230,
+                340
+              ],
+              [
+                0.625,
+                0.75
+              ]
+            ],
+            [
+              [
+                290,
+                350
+              ],
+              [
+                29,
+                31
+              ],
+              [
+                340,
+                470
+              ],
+              [
+                0.75,
+                1
+              ]
+            ]
+          ]
+        },
+        {
+          "diameter": "0.052 in",
+          "gas": "75% Ar - 25% CO2",
+          "ranges": [
+            [
+              [
+                135,
+                250
+              ],
+              [
+                22,
+                26
+              ],
+              [
+                110,
+                230
+              ],
+              [
+                0.5,
+                0.625
+              ]
+            ],
+            [
+              [
+                250,
+                295
+              ],
+              [
+                25,
+                29
+              ],
+              [
+                230,
+                340
+              ],
+              [
+                0.625,
+                0.75
+              ]
+            ],
+            [
+              [
+                295,
+                355
+              ],
+              [
+                27,
+                31
+              ],
+              [
+                340,
+                470
+              ],
+              [
+                0.75,
+                1
+              ]
+            ]
+          ]
+        }
+      ],
+      "limitations": "No exact paired setpoints, CTWD equivalence, travel speed, WPS qualification or field validation. Do not combine with deposition points. Independent manufacturer corroboration pending. Preserve .035 C25 repeated WFS conflict separately.",
+      "readiness": "Reference only; not ready for automatic selection or integration",
+      "visualVerification": {
+        "date": "2026-12-07",
+        "pages": [
+          2,
+          3
+        ],
+        "result": "Rendered pages inspected; gas headings and all six .052 rows confirmed."
+      },
+      "workedTests": [
+        {
+          "input": "Six .052 WFS bands, both endpoints converted by 2.54 cm/in",
+          "expected": "12 endpoint comparisons within 0.5 cm/min of printed rounded values",
+          "status": "passed; arithmetic only"
+        }
+      ],
+      "roadmapId": "P2-S-03"
     }
   ],
   "backlog": [
