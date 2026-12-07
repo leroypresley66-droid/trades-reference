@@ -64,7 +64,7 @@
       "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.241",
       "section": "192.241(a)-(c)",
       "edition": "eCFR Title 49 current through 2026-12-03",
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-07",
       "verificationStatus": "source-checked",
       "type": "regulation",
       "access": "Public full regulatory section; authoritative but unofficial eCFR",
@@ -87,8 +87,15 @@
         {
           "input": "Crack proposed for acceptance using API 1104 Appendix A",
           "expected": "Reject that acceptance route under 192.241(c)."
+        },
+        {
+          "input": "NPS 6, 40% SMYS, qualified visual approval, few welds",
+          "expected": "Neither exception in (b)(1) or (b)(2) applies.",
+          "check": "Independent Boolean boundary check: 6 < 6 is false; 40 < 40 is false; 40 >= 20 is true. Regulatory screening only."
         }
-      ]
+      ],
+      "accessedOn": "2026-12-07",
+      "evidence": "Direct eCFR retrieval December 7, displayed current through December 3, paragraphs (a)-(c) checked. Incorporated API text not inspected."
     }
   ],
   "backlog": [
