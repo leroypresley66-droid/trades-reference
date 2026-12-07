@@ -167,6 +167,60 @@
       ],
       "limitations": "Nominal geometry and plain-end weight only; no pressure rating, actual wall tolerance or material grade implied. Confirm governing edition and authorized source before integration.",
       "readiness": "Independent arithmetic passed; edition/access review pending integration."
+    },
+    {
+      "id": "P4-001-navy-equal-od-y-cutback",
+      "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf#page=60",
+      "edition": "NAVEDTRA 14251A",
+      "section": "§2.9.1, printed pp. 2-28–2-29, Figure 2-31 and Table 2-1",
+      "accessedOn": "2026-12-06",
+      "verifiedOn": "2026-12-06",
+      "access": "Official-host indexed text and table on PDF pages 60–61 inspected; direct PDF retrieval failed; figures not visually verified.",
+      "corroboration": [
+        "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf#page=61"
+      ],
+      "verificationStatus": "source-checked",
+      "applicability": "Coplanar equal-outside-diameter three-piece Y, adjacent branch centerlines intersect at common point; each open angle between 0 and 180 degrees, three sectors sum to 360 degrees.",
+      "units": "Actual OD and cutback in consistent length units; open angle in degrees.",
+      "formula": "Derived candidate: cutback=(OD/2)*cot(openAngle/2); equivalent=(OD/2)*tan((180-openAngle)/2).",
+      "tests": [
+        {
+          "outsideDiameter": 12,
+          "openAngle": 90,
+          "actual": 6.000000000000001,
+          "independent": 5.999999999999999,
+          "expected": 6,
+          "rounded": 6,
+          "arithmeticPass": true,
+          "sourceComparisonPass": true
+        },
+        {
+          "outsideDiameter": 12,
+          "openAngle": 110,
+          "actual": 4.20124522925826,
+          "independent": 4.201245229258259,
+          "expected": 4.125,
+          "rounded": 4.1875,
+          "arithmeticPass": true,
+          "sourceComparisonPass": false
+        },
+        {
+          "outsideDiameter": 12,
+          "openAngle": 160,
+          "actual": 1.0579618842507903,
+          "independent": 1.0579618842507899,
+          "expected": 1.0625,
+          "rounded": 1.0625,
+          "arithmeticPass": true,
+          "sourceComparisonPass": true
+        }
+      ],
+      "conflicts": [
+        "Indexed Table 2-1 gives 4 1/8 in for 110 degrees at 12 in OD; derived value 4.201245 in rounds to 4 3/16 in, outside nearest-sixteenth tolerance. Do not assume source typo; verify original page and geometry."
+      ],
+      "limitations": "Ideal layout geometry only; no unequal diameters, kerf, root gap, bevel, reinforcement, pressure rating or code acceptance. Not a complete developed template. Do not use NPS in place of actual OD.",
+      "readiness": "Blocked for integration: three equivalent arithmetic checks pass, two of three source comparisons pass; 110-degree discrepancy unresolved and figure not visually verified.",
+      "nextAction": "Inspect original Figure 2-31 and Table 2-1, corroborate geometry with an independent authoritative source and resolve discrepancy."
     }
   ],
   "backlog": []
