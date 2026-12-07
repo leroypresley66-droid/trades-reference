@@ -53,3 +53,160 @@ PR [#3](https://github.com/leroypresley66-droid/trades-reference/pull/3) merged 
 | P8-002c | pending | Confirm required-check branch protection and deployment gate availability. |
 
 Post-merge CI and deployment verification remain outstanding at this entry. No change to technical readiness or parent statuses.
+
+## December 7 expanded implementation roadmap
+
+Approved upgrade scope from the consolidated Trades Assistant review. Stable child IDs below supplement (not replace) existing P1–P8 parent IDs. All unverified items remain pending; statuses change only with links to evidence. Research owners edit only their assigned registers; integration owns application/tests/cache and this roadmap. Regression owns independent tests; audit is read-only. Where a research item requires an app change, hand it off to integration after independent validation. Do not treat a blocked source as permission to guess. Baseline main cf768b70: [reference CI](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47815878794) 8/8, 15 records, 13 actual omissions, zero structural errors; [browser CI](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47815879058) 30/30. App v2.92, cache v292. PR #3 post-merge gates passed on current main; deployment and physical Android still unverified.
+
+### Immediate reliability — P7-002
+
+Owner: Integration.
+
+- [ ] P7-R-01: Verify deployed app and service-worker version against main; retain HTTP evidence
+- [ ] P7-R-02: Test physical Android startup, calculations, saved records and offline reload (user device required)
+- [ ] P7-R-03: Verify service-worker upgrade and cache synchronization without losing user records
+- [ ] P7-R-04: Retire seven repaired metadata exceptions (PR #4 candidate; do not mark tested until CI)
+- [ ] P7-R-05: Repair remaining 13 metadata omissions via owning research streams; remove exceptions as repaired
+- [ ] P7-R-06: Verify required-check branch protection (owner settings if connector unavailable)
+- [ ] P7-R-07: Record latest post-merge CI and reconcile master punch list and rolling-offset readiness with source owner
+- [ ] P7-R-08: Retry transient connector failures once, record exact errors, distinguish blocked from unattempted work
+
+### Welding settings and equipment — P1-001/P2-004
+
+Owner: Settings research.
+
+- [ ] P2-S-01: ESAB Dual Shield 7100 Ultra C25/CO2 separate original tables; .035 repeated WFS conflict
+- [ ] P2-S-02: Independently corroborate .045 gas-specific ranges; no mixing deposition points and unpaired ranges
+- [ ] P2-S-03: Visually verify .052 and 1/16 tables, gas, diameter, polarity and TTW/CTWD definition
+- [ ] P2-S-04: Resolve CORE-BRIGHT 308L WFS unit discrepancy; verify polarity and TTW
+- [ ] P2-S-05: Resolve Lincoln NR-233 conflicting manufacturer references
+- [ ] P2-S-06: Resolve Lincoln MC-6 mass-unit discrepancy
+- [ ] P2-S-07: Industrial 350 A+ machine-specific settings and duty-cycle validation
+- [ ] P2-S-08: Expand MIG/FCAW/MCAW/GTAW/SMAW/SAW process coverage
+- [ ] P2-S-09: Filler and shielding gas selection with grade/position/joint applicability
+- [ ] P2-S-10: Carbon steel, stainless, HSLA, aluminum, nickel and specialty alloys
+- [ ] P2-S-11: Preheat, interpass, post-weld thermal controls and technique/joint guidance
+
+### Commercial/industrial HVAC and hydronics — P5-001
+
+Owner: Mechanical research.
+
+- [ ] P5-M-01: Resolve hydronic coefficient discrepancy using dimensional analysis and independent authority; fluid properties and units
+- [ ] P5-M-02: Hydronic heat transfer and inverse required GPM calculator
+- [ ] P5-M-03: Chiller capacity and chilled-water flow
+- [ ] P5-M-04: Boiler capacity and hot-water flow
+- [ ] P5-M-05: Pipe velocity and sizing
+- [ ] P5-M-06: Friction loss and total dynamic head
+- [ ] P5-M-07: Pump horsepower and efficiency
+- [ ] P5-M-08: Glycol and fluid property corrections
+- [ ] P5-M-09: Radiant heating circuits
+- [ ] P5-M-10: Thermal expansion and expansion tank estimates
+- [ ] P5-M-11: Steam and condensate
+- [ ] P5-M-12: Cooling towers
+- [ ] P5-M-13: Equipment installation, balancing and commissioning
+- [ ] P5-M-14: Reorganize mechanical UI around building systems; retain surface speed/torque/power as secondary
+
+### Pipefitting — P3-001/P3-002
+
+Owner: Fabrication research.
+
+- [ ] P3-F-01: Authorized edition-specific B36 schedules; OD, ID, wall, weight and density
+- [ ] P3-F-02: Elbow, tee and reducer center-to-end dimensions and takeoffs
+- [ ] P3-F-03: Threaded fitting deductions and engagement
+- [ ] P3-F-04: Socket-weld insertion depths and deductions
+- [ ] P3-F-05: Flange dimensions, stud lengths/diameters/count and wrench sizes
+- [ ] P3-F-06: Valve installation lengths
+- [ ] P3-F-07: Fitting-to-fitting cut length including deductions
+- [ ] P3-F-08: Pipe capacity and water-filled weight
+
+### Advanced fabrication — P4-001
+
+Owner: Fabrication research.
+
+- [ ] P4-F-01: Centered branch saddle ordinates and unequal-OD saddles
+- [ ] P4-F-02: Lateral branches
+- [ ] P4-F-03: Resolve 110-degree Y cutback conflict with original figure/table and independent authority; keep blocked until resolved
+- [ ] P4-F-04: Validated Y-connection layouts
+- [ ] P4-F-05: Segmented elbows and miters
+- [ ] P4-F-06: Concentric and eccentric reducer layouts
+- [ ] P4-F-07: Developed lengths and templates
+- [ ] P4-F-08: Root gap, kerf and fabrication allowances
+- [ ] P4-F-09: Area, volume and material weight
+
+### Welding automation — P2-004
+
+Owner: Settings research + integration.
+
+- [ ] P2-A-01: Rotary RPM and diameter/travel relationship; preserve known working examples
+- [ ] P2-A-02: Wire feed, deposition and wire consumption
+- [ ] P2-A-03: Arc-on and completion time
+- [ ] P2-A-04: Mechanized welding and rotary positioner setup
+- [ ] P2-A-05: Pass-specific references and production comparison/efficiency
+
+### Procedures and qualification — P2-004/P2-003
+
+Owner: Procedure research.
+
+- [ ] P2-W-01: Expand historical WPS with accessible supporting PQRs and explicit transfer limits
+- [ ] P2-W-02: Material, thickness, filler, joint, position and electrical screening
+- [ ] P2-W-03: Essential variables and code-specific qualification cross-references
+- [ ] P2-W-04: Heat-input screening and permanent regression tests
+- [ ] P2-W-05: Cross-device WPS numbering and revision management
+- [ ] P2-W-06: Portable records; preliminary versus qualified procedure distinction
+
+### Code library — P6-001
+
+Owner: Codes research.
+
+- [ ] P6-C-01: ASME BPVC Sections V, VIII and IX
+- [ ] P6-C-02: ASME B31.1, B31.3, B31.5 and B31.9
+- [ ] P6-C-03: ASME B16 and B36
+- [ ] P6-C-04: AWS D1.1 and API 1104
+- [ ] P6-C-05: ASHRAE, mechanical and plumbing codes
+- [ ] P6-C-06: Inspection and testing requirements
+- [ ] P6-C-07: Lawful full-text access, edition/amendment applicability; never infer requirements from catalog
+
+### Testing and technical validation — P7-002
+
+Owner: Regression + integration.
+
+- [ ] P7-T-01: Independently validate existing research before integration
+- [ ] P7-T-02: Permanent heat-input regression tests including invalid inputs
+- [ ] P7-T-03: Welding settings, duty cycle and rotary regression tests
+- [ ] P7-T-04: Fitting deductions, flange tables and pipe weight tests
+- [ ] P7-T-05: Fabrication geometry and mechanical systems regression tests
+- [ ] P7-T-06: Fractions, metric and incompatible unit coverage
+- [ ] P7-T-07: Invalid inputs and extreme values
+- [ ] P7-T-08: Backup/restore and user-record compatibility
+- [ ] P7-T-09: Service-worker upgrade and live deployment checks
+- [ ] P7-T-10: Conflict detection, structured readiness and evidence validation
+
+### Application usability — P8-002
+
+Owner: Integration.
+
+- [ ] P8-U-01: Mobile field navigation and calculator input/output readability
+- [ ] P8-U-02: Searchable and cross-referenced calculators, procedures and codes
+- [ ] P8-U-03: Saved history, frequently used materials and equipment references
+- [ ] P8-U-04: Offline functionality and user record portability/protection
+
+### Management — P8-002
+
+Owner: Integration + audit.
+
+- [ ] P8-M-01: Keep consolidated 14 daily slots and independent read-only audit
+- [ ] P8-M-02: Prioritize independently verified research; authoritative sources, forums as leads only
+- [ ] P8-M-03: Track consumed IDs/SHAs, integration latency and stable child milestone evidence
+- [ ] P8-M-04: Measure productive workstreams separately from scheduled execution
+- [ ] P8-M-05: Maintain release gates; no unsupported technical additions
+- [ ] P8-M-06: Dec 10 throughput reassessment: 80% productive target, 2 independent validations/day, 1 tested improvement/day when ready, <24h validated handoff target
+
+### Dispatch and milestones
+
+- Dec 7–8: release readiness, metadata exception ratchet, deployment/device checks (access dependent), baseline evidence.
+- Dec 8–10: remaining metadata, hydronic and welding source corroboration, heat-input regression, Dec 10 throughput review.
+- Dec 10–17: independently validated core welding, hydronics, pipe schedule and fitting tools.
+- Dec 17–31: expanded mechanical, fabrication, material and procedure references.
+- January: broader field usability and mature reference coverage. Dates are provisional, gated by evidence, not promises.
+
+On 01/13 regression: 01 independent math, 13 permanent regression handoff; 04/16 codes: existing metadata then new authorities; 05/17 settings: conflict/metadata then expansion; 06/18 procedures: corroboration then expansion; 07/19 fabrication: existing geometry/metadata then new dimensions; 09/21 integration: release gate and reliability first, then ready record; 11/23 mechanical: hydronic validation then building systems expansion. One bounded objective per occurrence; preserve original ownership and frequency. Audit tracks productive outputs and blockers against IDs. No schedule or investment changes.

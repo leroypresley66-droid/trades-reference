@@ -17,11 +17,6 @@ const legacy = {
   "esab-ds7100ultra-2016-045-gas-ranges": [
     "applicability"
   ],
-  "lanl-2015-fosc-8-a1-r0": [
-    "accessedOn",
-    "applicability",
-    "units"
-  ],
   "navy-offset": [
     "accessedOn",
     "applicability"
@@ -35,14 +30,6 @@ const legacy = {
     "accessedOn"
   ],
   "P3-001-b36-nps2-40-80": [
-    "accessedOn"
-  ],
-  "cfr192225": [
-    "accessedOn",
-    "applicability",
-    "units"
-  ],
-  "cfr1927-api1104-e21": [
     "accessedOn"
   ],
   "cfr192241-weld-inspection": [
@@ -93,6 +80,10 @@ const mutations=[
 ['schema mismatch',d=>{d.codes.schemaVersion=2;},'invalid register structure'],
 ['invalid independent claim',d=>{d.settings.records[0].verificationStatus='independently validated';delete d.settings.records[0].readiness;delete d.settings.records[0].tests;delete d.settings.records[0].workedTests;},'independent validation requires'],
 ['empty units',d=>{d.settings.records[0].units={};},'invalid units']];
+// Repaired fields must fail if removed again.
+for(const [id,field] of [["lanl-2015-fosc-8-a1-r0","accessedOn"],["lanl-2015-fosc-8-a1-r0","applicability"],["lanl-2015-fosc-8-a1-r0","units"],["cfr192225","accessedOn"],["cfr192225","applicability"],["cfr192225","units"],["cfr1927-api1104-e21","accessedOn"]]) {
+  mutations.push(['retired exception '+id+' '+field,d=>{const r=Object.values(d).flatMap(x=>x.records).find(x=>x.id===id);delete r[field];},id+': missing '+field]);
+}
 let passed=0;
 for(const [name,change,expected,version] of mutations){const d=JSON.parse(JSON.stringify(docs));change(d);const r=validate(d,html,version?sw.replace(/trades-v\d+/,'trades-v0'):sw,legacy);if(r.errors.some(e=>e.includes(expected))){passed++;console.log('PASS '+name);}else{console.error('FAIL '+name);process.exitCode=1;}}
 console.log(passed+'/'+mutations.length+' validator mutation tests passed');
