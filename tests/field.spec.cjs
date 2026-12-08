@@ -159,3 +159,15 @@ test('conditional measured-pass estimate and independent production outputs',asy
 test('CO2-only classification is not matched to C25 training reference',async({page})=>{
  await start(page);await tab(page,'automation');await page.locator('#travelClass').fill('E71T-1C');await page.locator('#travelWireDia').fill('.045');await page.locator('#travelGas').selectOption('c25');await page.getByRole('button',{name:'Find classification travel reference'}).click();await expect(page.locator('#travelClassResult')).toContainText('No matching classification');
 });
+
+test('automation joint geometry fillet and V fill with explicit pass-area transfer',async({page})=>{
+ const errors=await start(page);await tab(page,'automation');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#jointGeometryResult'),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
+ await page.locator('#planPath').selectOption('straight');await fill('planDim',100);await fill('jointLegA',.25);await fill('jointLegB',.25);await fill('jointDensity',.283);await fill('jointRate',5);await run();await expect(out).toContainText('0.0313');await expect(out).toContainText('3.125');await page.getByRole('button',{name:'Use selected pass area in deposition planner'}).click();await expect(out).toContainText('explicit selected pass share');
+ await fill('jointShare',50);await run();await page.getByRole('button',{name:'Use selected pass area in deposition planner'}).click();await expect(page.locator('#planBasis')).toHaveValue('deposition');await expect(page.locator('#planArea')).toHaveValue('0.015625');await expect(page.locator('#planValue')).toHaveValue('');
+ await page.locator('#jointGeometryType').selectOption('doubleV');for(const [id,v] of Object.entries({jointThickness:.75,jointGap:.125,jointDepthA:.25,jointDepthB:.375,jointAngleA:90,jointAngleB:60}))await fill(id,v);await run();await expect(out).toContainText('0.1250');await fill('jointDepthB',.75);await run();await expect(out).toContainText('exceed thickness');expect(errors).toEqual([]);
+});
+test('single and double U use measured width stations not assumed radius',async({page})=>{
+ await start(page);await tab(page,'automation');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const out=page.locator('#jointGeometryResult'),fill=async(id,v)=>page.locator('#'+id).fill(String(v)),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
+ await page.locator('#jointGeometryType').selectOption('singleU');for(const [id,v] of Object.entries({jointThickness:1,jointGap:0,jointDepthA:.4,jointProfileA:'0,.2,.4'}))await fill(id,v);await run();await expect(out).toContainText('0.0800');
+ await page.locator('#jointGeometryType').selectOption('doubleU');await fill('jointDepthB',.4);await fill('jointProfileB','0,.2,.4');await run();await expect(out).toContainText('0.1600');await fill('jointProfileB','0,.4,.2');await run();await expect(out).toContainText('must not decrease');
+});
