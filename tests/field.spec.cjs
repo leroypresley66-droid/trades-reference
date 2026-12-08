@@ -117,3 +117,12 @@ test('superseded calculator definitions removed without changing active behavior
  for(const name of ['heat','circ','hp'])expect(html.split('function '+name+'(').length-1).toBe(1);
  await tab(page,'mechanical');await page.locator('#torque').fill('525.2');await page.locator('#rpm').fill('1000');await page.locator('button[onclick="hp()"]').click();await expect(page.locator('#hpResult')).toHaveText('100.000');
 });
+
+test('self-shielded FCAW withholds unverified numerical recommendations',async({page})=>{
+ const errors=await start(page);await tab(page,'welding');
+ await page.evaluate(()=>{document.getElementById('industrialProcess').value='FCAW-S';document.getElementById('recResult').textContent='stale prior settings';calculateWeldSettingsCore();});
+ const out=page.locator('#recResult');await expect(out).toContainText('numerical starting settings withheld');await expect(out).not.toContainText('stale prior settings');await expect(out.locator('table')).toHaveCount(0);
+ await page.evaluate(()=>recommendIndustrial());await expect(out).toContainText('numerical starting settings withheld');
+ await expect(page.getByText('Self-shielded flux-core — reference pending',{exact:true})).toHaveCount(1);await expect(page.getByText('Self-shielded flux-core — unverified, do not use as presets',{exact:true})).toHaveCount(0);
+ expect(errors).toEqual([]);
+});
