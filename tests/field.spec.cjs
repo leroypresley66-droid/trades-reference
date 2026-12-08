@@ -138,3 +138,12 @@ test('automation reference requires exact match and confirmation',async({page})=
  await start(page);await tab(page,'automation');const out=page.locator('#planResult'),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();await page.locator('#planNps').selectOption('14');await page.locator('#planBasis').selectOption('reference');await page.locator('#planRef').selectOption('16');
  for(const [id,v] of Object.entries({planA:227,planV:29,planWfs:395}))await page.locator('#'+id).fill(String(v));await run();await expect(out).toContainText('confirm a comparable');await page.locator('#planConfirm').check();await run();await expect(out).toContainText('0.2857');await expect(out).toContainText('210.00');await page.locator('#planWfs').fill('396');await run();await expect(out).toContainText('must match');await expect(out).not.toContainText('0.2857');
 });
+
+test('classification first travel reference without brand, differences never become recommendations',async({page})=>{
+ const errors=await start(page);await tab(page,'automation');const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#travelClassResult'),run=()=>page.getByRole('button',{name:'Find classification travel reference'}).click();
+ for(const [id,v] of Object.entries({travelClass:'71t-1c-m',travelWireDia:.045,travelGasFlow:45,planV:24.5,planWfs:265}))await fill(id,v);
+ for(const [id,v] of Object.entries({travelGas:'c25',travelPass:'fill',travelPosition:'2G',travelPol:'DCEP'}))await page.locator('#'+id).selectOption(v);
+ await run();await expect(out).toContainText('Brand not required');await expect(out).toContainText('265 is outside 270–280');await expect(out).toContainText('fill/cap 8.3 IPM');await expect(out).toContainText('no automatic travel recommendation');
+ await fill('planWfs',275);await run();await expect(out).not.toContainText('Differences:');await expect(out).toContainText('Training joint');await expect(out).toContainText('no automatic travel recommendation');
+ await page.locator('#travelGas').selectOption('co2');await run();await expect(out).toContainText('No matching classification');expect(errors).toEqual([]);
+});
