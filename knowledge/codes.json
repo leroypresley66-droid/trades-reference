@@ -34,8 +34,8 @@
       "id": "cfr1927-api1104-e21",
       "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
       "section": "192.7(b)(9)",
-      "edition": "eCFR Title 49 displayed current through 2026-12-03",
-      "verifiedOn": "2026-12-07",
+      "edition": "eCFR Title 49 displayed current through 2026-12-04",
+      "verifiedOn": "2026-12-08",
       "verificationStatus": "source-checked",
       "type": "regulation",
       "access": "Public full regulatory section inspected; authoritative but unofficial eCFR; API standard text not inspected.",
@@ -54,10 +54,15 @@
           "input": "API 1104 edition 22 selected for Part 192",
           "expected": "Flag edition mismatch; require applicable regulation and amendment review.",
           "check": "Compared edition 22 with displayed paragraph (b)(9), which lists edition 21; mismatch confirmed, not a qualification determination."
+        },
+        {
+          "input": "Use Section IX incorporation in 192.7(c)(10) as authority for weld acceptance under 192.241(c)",
+          "expected": "Flag unsupported cross-reference; the displayed API entry lists 192.241(c), the Section IX entry does not.",
+          "check": "Independent set comparison of listed regulatory cross-references: three common entries; 192.241(c) only in API list. Not a technical qualification or acceptance determination."
         }
       ],
-      "accessedOn": "2026-12-07",
-      "evidence": "Fresh direct section retrieval, paragraph (b)(9), confirms edition 21 and listed errata/addenda; paragraph (a) identifies PHMSA and NARA inspection access."
+      "accessedOn": "2026-12-08",
+      "evidence": "Fresh direct section retrieval, paragraph (b)(9), confirms edition 21 and listed errata/addenda; paragraph (a) identifies PHMSA and NARA inspection access.; December 8 recheck of 192.7(b)(9) confirms same edition and amendments. Paragraph (c)(10) separately lists ASME IX 2007 for 192.225(a), 192.227(a), appendix B; no automatic equivalence. April 24 cross-reference notices remain unresolved."
     },
     {
       "id": "cfr192241-weld-inspection",
