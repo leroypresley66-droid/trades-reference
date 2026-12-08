@@ -14,9 +14,6 @@ const legacy = {
   "esab-corebright308l-332-ttw": [
     "applicability"
   ],
-  "esab-ds7100ultra-2016-045-gas-ranges": [
-    "applicability"
-  ],
   "navy-offset": [
     "accessedOn",
     "applicability"
@@ -78,7 +75,7 @@ const mutations=[
 ['invalid independent claim',d=>{d.settings.records[0].verificationStatus='independently validated';delete d.settings.records[0].readiness;delete d.settings.records[0].tests;delete d.settings.records[0].workedTests;},'independent validation requires'],
 ['empty units',d=>{d.settings.records[0].units={};},'invalid units']];
 // Repaired fields must fail if removed again.
-for(const [id,field] of [["lanl-2015-fosc-8-a1-r0","accessedOn"],["lanl-2015-fosc-8-a1-r0","applicability"],["lanl-2015-fosc-8-a1-r0","units"],["cfr192225","accessedOn"],["cfr192225","applicability"],["cfr192225","units"],["cfr1927-api1104-e21","accessedOn"],["cfr192241-weld-inspection","accessedOn"]]) {
+for(const [id,field] of [["lanl-2015-fosc-8-a1-r0","accessedOn"],["lanl-2015-fosc-8-a1-r0","applicability"],["lanl-2015-fosc-8-a1-r0","units"],["cfr192225","accessedOn"],["cfr192225","applicability"],["cfr192225","units"],["cfr1927-api1104-e21","accessedOn"],["cfr192241-weld-inspection","accessedOn"],["esab-ds7100ultra-2016-045-gas-ranges","applicability"]]) {
   mutations.push(['retired exception '+id+' '+field,d=>{const r=Object.values(d).flatMap(x=>x.records).find(x=>x.id===id);delete r[field];},id+': missing '+field]);
 }
 let passed=0;
