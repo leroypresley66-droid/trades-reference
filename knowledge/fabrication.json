@@ -30,9 +30,9 @@
     {
       "id": "navy-miter",
       "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
-      "section": "2-20 §2.3.1",
+      "section": "§2.3.0 Template for Two-Piece Turn, printed pp. 2-20–2-21, Figure 2-22; §2.5.0, p.2-22",
       "edition": "NAVEDTRA 14251A",
-      "verifiedOn": "2026-12-03",
+      "verifiedOn": "2026-12-08",
       "verificationStatus": "source-checked",
       "method": "Develop cylinder circumference into equal intervals; project axial ordinates for half the turn angle.",
       "formula": "Derived: ordinate from short point = OD/2*(1-cos(phi))*tan(turnAngle/2); spacing=pi*OD/N",
@@ -45,8 +45,124 @@
           "short": 0,
           "long": 10,
           "spacing": 1.9634954084936207
+        },
+        {
+          "OD": 10,
+          "turnAngle": 90,
+          "N": 16,
+          "point": 0,
+          "actual": 0,
+          "independent": 0,
+          "pass": true
+        },
+        {
+          "OD": 10,
+          "turnAngle": 90,
+          "N": 16,
+          "point": 4,
+          "actual": 4.999999999999998,
+          "independent": 4.999999999999999,
+          "pass": true
+        },
+        {
+          "OD": 10,
+          "turnAngle": 90,
+          "N": 16,
+          "point": 8,
+          "actual": 9.999999999999998,
+          "independent": 9.999999999999998,
+          "pass": true
+        },
+        {
+          "OD": 10,
+          "turnAngle": 90,
+          "N": 16,
+          "point": 16,
+          "actual": 0,
+          "independent": 0,
+          "pass": true
+        },
+        {
+          "OD": 12,
+          "turnAngle": 60,
+          "N": 12,
+          "point": 0,
+          "actual": 0,
+          "independent": 0,
+          "pass": true
+        },
+        {
+          "OD": 12,
+          "turnAngle": 60,
+          "N": 12,
+          "point": 3,
+          "actual": 3.464101615137754,
+          "independent": 3.464101615137754,
+          "pass": true
+        },
+        {
+          "OD": 12,
+          "turnAngle": 60,
+          "N": 12,
+          "point": 6,
+          "actual": 6.928203230275509,
+          "independent": 6.928203230275508,
+          "pass": true
+        },
+        {
+          "OD": 12,
+          "turnAngle": 60,
+          "N": 12,
+          "point": 12,
+          "actual": 0,
+          "independent": 0,
+          "pass": true
+        },
+        {
+          "OD": 4,
+          "turnAngle": 45,
+          "N": 8,
+          "point": 0,
+          "actual": 0,
+          "independent": 0,
+          "pass": true
+        },
+        {
+          "OD": 4,
+          "turnAngle": 45,
+          "N": 8,
+          "point": 2,
+          "actual": 0.82842712474619,
+          "independent": 0.8284271247461901,
+          "pass": true
+        },
+        {
+          "OD": 4,
+          "turnAngle": 45,
+          "N": 8,
+          "point": 4,
+          "actual": 1.6568542494923801,
+          "independent": 1.6568542494923804,
+          "pass": true
+        },
+        {
+          "OD": 4,
+          "turnAngle": 45,
+          "N": 8,
+          "point": 8,
+          "actual": 0,
+          "independent": 0,
+          "pass": true
         }
-      ]
+      ],
+      "accessedOn": "2026-12-08",
+      "access": "Official PDF retrieval failed; third-party public text transcription of NAVEDTRA 14251A chapter 2 inspected, original figures not verified. Access date refers to transcription, not original PDF.",
+      "corroboration": [
+        "https://www.scribd.com/document/339884384/14251A-ch2-pdf"
+      ],
+      "applicability": "Ideal cylindrical outside-surface two-piece miter development, actual OD, total turn 1–90 degrees, equal circumferential divisions; half-angle of total turn. Not pressure design or a qualified cutting/welding procedure.",
+      "units": "OD, ordinate and spacing in consistent length units; total turn and circumferential angle in degrees, convert to radians for trigonometry; N is positive integer number of divisions.",
+      "readiness": "Source-checked using transcription and independently checked projection arithmetic; original figure and independent authoritative corroboration pending. No automatic fabrication integration."
     },
     {
       "id": "P3-rolling-offset-navy",
@@ -102,19 +218,21 @@
       "dependencies": [
         "navy-offset"
       ],
-      "readiness": "Geometry independently checked; integration pending; direct source access limitation disclosed.",
-      "nextAction": "Compare existing rolling offset calculator and add regression cases; verify direct PDF access before claiming full manual inspection."
+      "readiness": "Ideal rolling offset geometry implemented and tested in v2.91, merged d3558099; browser CI 47569101343 28/28. Direct original PDF access and physical device/live deployment remain unverified; missing accessedOn retained until source access.",
+      "nextAction": "Verify source access and metadata only; no repeated integration for already tested geometry."
     },
     {
       "id": "P3-001-b36-nps2-40-80",
       "sourceUrl": "https://energy-steel.com/wp-content/uploads/2024/11/ASME-B36.10M.pdf#page=13",
       "edition": "ASME B36.10M-2015",
       "section": "Table 1, PDF page 13, NPS 2",
-      "verifiedOn": "2026-12-06",
-      "access": "Indexed table excerpt; full-text license and visual inspection not established.",
+      "verifiedOn": "2026-12-08",
+      "access": "Original B36.10M 2015 table remains indexed only; visually inspected independent manufacturer Wheatland Tube SureThread flyer WST-042720 page 2, ASTM A53 Type F table, and direct Steel and Pipe Supply table. Access date refers to manufacturer/supplier sources, not original standard.",
       "corroboration": [
         "https://www.botopsteelpipe.com/uploads/pipe-weight-chart-ASME-B36.10M.pdf#page=2",
-        "https://anowysis.com/analysis-tools/units/tables/engineering-tables/"
+        "https://anowysis.com/analysis-tools/units/tables/engineering-tables/",
+        "https://www.wheatland.com/wp-content/uploads/2017/12/SureThread-Flyer.pdf#page=2",
+        "https://steelandpipesupply.com/knowledge-center/specifications/pipe-schedule-40-80-table/"
       ],
       "verificationStatus": "source-checked",
       "applicability": "NPS 2 welded/seamless wrought steel pipe, nominal dimensions, schedules 40 and 80",
@@ -163,10 +281,23 @@
           "actual": 5.0274062875823144,
           "expected": 5.03,
           "pass": true
+        },
+        {
+          "schedule": 40,
+          "id": 2.067,
+          "weight": 3.6568456065103327,
+          "pass": true
+        },
+        {
+          "schedule": 80,
+          "id": 1.939,
+          "weight": 5.027406287582314,
+          "pass": true
         }
       ],
       "limitations": "Nominal geometry and plain-end weight only; no pressure rating, actual wall tolerance or material grade implied. Confirm governing edition and authorized source before integration.",
-      "readiness": "Independent arithmetic passed; edition/access review pending integration."
+      "readiness": "NPS 2 schedule 40/80 nominal geometry and weight corroborated against exact manufacturer product and supplier; authorized edition-specific B36 table review remains pending. No code or pressure-rating claim.",
+      "accessedOn": "2026-12-08"
     },
     {
       "id": "P4-001-navy-equal-od-y-cutback",
@@ -177,7 +308,8 @@
       "verifiedOn": "2026-12-06",
       "access": "Official-host indexed text and table on PDF pages 60–61 inspected; direct PDF retrieval failed; figures not visually verified.",
       "corroboration": [
-        "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf#page=61"
+        "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf#page=61",
+        "https://www.scribd.com/document/339884384/14251A-ch2-pdf"
       ],
       "verificationStatus": "source-checked",
       "applicability": "Coplanar equal-outside-diameter three-piece Y, adjacent branch centerlines intersect at common point; each open angle between 0 and 180 degrees, three sectors sum to 360 degrees.",
@@ -216,11 +348,12 @@
         }
       ],
       "conflicts": [
-        "Indexed Table 2-1 gives 4 1/8 in for 110 degrees at 12 in OD; derived value 4.201245 in rounds to 4 3/16 in, outside nearest-sixteenth tolerance. Do not assume source typo; verify original page and geometry."
+        "Indexed Table 2-1 gives 4 1/8 in for 110 degrees at 12 in OD; derived value 4.201245 in rounds to 4 3/16 in, outside nearest-sixteenth tolerance. Do not assume source typo; verify original page and geometry.",
+        "2026-12-08 same-edition third-party text transcription, §2.9.1 Table 2-1, independently retrieved, repeats 4 1/8 at 110°. Confirms transcription consistency, not mathematical correctness or original figure. Original PDF unavailable; remain blocked."
       ],
       "limitations": "Ideal layout geometry only; no unequal diameters, kerf, root gap, bevel, reinforcement, pressure rating or code acceptance. Not a complete developed template. Do not use NPS in place of actual OD.",
       "readiness": "Blocked for integration: three equivalent arithmetic checks pass, two of three source comparisons pass; 110-degree discrepancy unresolved and figure not visually verified.",
-      "nextAction": "Inspect original Figure 2-31 and Table 2-1, corroborate geometry with an independent authoritative source and resolve discrepancy."
+      "nextAction": "Obtain original figure or authoritative independent geometry; do not release conflicting cutback data."
     },
     {
       "id": "P5-001-hydronic-sensible-heat-rate",
