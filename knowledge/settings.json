@@ -855,25 +855,32 @@
       "nps": 16,
       "odIn": 16,
       "wallIn": 0.375,
-      "durationSec": 960,
+      "durationSec": 678.98,
       "feederVoltage": 17.9,
       "wireIpm": 181,
       "currentMeasured": null,
       "currentEstimatedA": 137.05,
       "currentBasis": "linear interpolation of L-56 CO2 points at 150 and 250 IPM; exact field wire brand and CTWD unconfirmed",
       "derived": {
-        "rpm": 0.0625,
-        "travelIpm": 3.141592653589793,
-        "wireFt": 241.33333333333334,
-        "arcEnergyKjIn": 46.85257327419867
+        "rpm": 0.08836784588647677,
+        "travelIpm": 4.441852407208167,
+        "wireFt": 170.6880277777778,
+        "arcEnergyKjIn": 33.13745854345356
       },
-      "limitations": "Photo display WFS appears 181; duration approximate; assumes continuous arc/feed, nominal OD as weld path and feeder voltage as arc voltage proxy. Not qualified WPS or duty-cycle evidence. No extrapolation or FCAW mixing.",
+      "limitations": "Stopwatch elapsed time confirmed by user; assumes one full revolution and continuous arc/feed, nominal OD as weld path, feeder voltage as arc voltage proxy. WFS appears 181; exact wire brand and CTWD unconfirmed; current CO2-derived estimate for assumed C25. Not qualified WPS or duty-cycle evidence.",
       "workedTests": [
         {
-          "input": "16 in OD, 960 s, 181 IPM, 17.9 V, estimated 137.05 A",
-          "expected": "3.14159 IPM; 241.333 ft; 46.85 kJ/in approximate"
+          "input": "16 in OD, 678.98 s, 181 IPM, 17.9 V, estimated 137.05 A",
+          "expected": {
+            "rpm": 0.08836784588647677,
+            "travelIpm": 4.441852407208167,
+            "wireFt": 170.6880277777778,
+            "arcEnergyKjIn": 33.13745854345356
+          }
         }
-      ]
+      ],
+      "previousDurationSec": 960,
+      "timingBasis": "User supplied stopwatch screenshot 11:18.98, supersedes approximate 16 minutes"
     }
   ],
   "backlog": [
