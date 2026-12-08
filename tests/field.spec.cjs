@@ -147,3 +147,15 @@ test('classification first travel reference without brand, differences never bec
  await fill('planWfs',275);await run();await expect(out).not.toContainText('Differences:');await expect(out).toContainText('Training joint');await expect(out).toContainText('no automatic travel recommendation');
  await page.locator('#travelGas').selectOption('co2');await run();await expect(out).toContainText('No matching classification');expect(errors).toEqual([]);
 });
+
+test('conditional measured-pass estimate and independent production outputs',async({page})=>{
+ const errors=await start(page);await tab(page,'automation');const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#planResult'),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ await page.locator('#planNps').selectOption('16');await page.locator('#planBasis').selectOption('ratio');
+ for(const [id,v] of Object.entries({planV:24.5,planA:200,planWfs:265,planValue:10,planRatioWfs:250,travelGasFlow:45,planDepRate:6}))await fill(id,v);
+ await run();await expect(out).toContainText('confirmation of comparable conditions');await expect(out).not.toContainText('Rotation (RPM)');await expect(out).toContainText('4.90');
+ await page.locator('#planRatioConfirm').check();await run();await expect(out).toContainText('10.60');await expect(out).toContainText('0.2109');await expect(out).toContainText('Conditional bead-volume estimate');await expect(out).toContainText('Shielding gas during arc-on');await expect(out).toContainText('Deposited metal (lb)');
+ await page.locator('#planBasis').selectOption('time');await page.locator('#planPath').selectOption('straight');await fill('planDim',40);await fill('planValue',120);await run();await expect(out).toContainText('20.00');await expect(out).toContainText('1.50');await expect(out).toContainText('0.20');await expect(out).not.toContainText('Rotation (RPM)');expect(errors).toEqual([]);
+});
+test('CO2-only classification is not matched to C25 training reference',async({page})=>{
+ await start(page);await tab(page,'automation');await page.locator('#travelClass').fill('E71T-1C');await page.locator('#travelWireDia').fill('.045');await page.locator('#travelGas').selectOption('c25');await page.getByRole('button',{name:'Find classification travel reference'}).click();await expect(page.locator('#travelClassResult')).toContainText('No matching classification');
+});
