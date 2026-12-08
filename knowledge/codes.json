@@ -101,6 +101,49 @@
       ],
       "accessedOn": "2026-12-07",
       "evidence": "Direct eCFR retrieval December 7, displayed current through December 3, paragraphs (a)-(c) checked. Incorporated API text not inspected."
+    },
+    {
+      "id": "cfr192243-ndt-sampling",
+      "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.243",
+      "edition": "eCFR Title 49 displayed current through 2026-12-04",
+      "section": "192.243(a)-(f)",
+      "accessedOn": "2026-12-08",
+      "verifiedOn": "2026-12-08",
+      "verificationStatus": "source-checked",
+      "type": "regulation",
+      "roadmapId": "P6-C-06",
+      "applicability": "US gas pipelines subject to Part 192 where NDT is required by 192.241(b); daily field butt welds, operator random selection, full circumference.",
+      "units": "percent of daily field butt welds; integer weld count",
+      "summary": "Written NDT procedures, qualified personnel and interpretation procedures required. Class 1 non-offshore minimum 10%; Class 2 minimum 15%; Class 3/4 and specified crossings, offshore and transport rights-of-way 100%, with at least 90% only where each omitted girth weld is impracticable to test. Tie-ins 100%. Daily welder sampling subject to isolated-work exception; retain specified records for pipeline life.",
+      "limitations": "Not a universal NDT percentage for process piping or structural welding. No automatic waiver, location classification, sampling approval or defect acceptance. Check 192.241, project requirements and effective amendments. API full text not inspected.",
+      "readiness": "Regulatory reference only; independent source corroboration pending",
+      "evidence": "Direct public eCFR full section retrieved; displayed date and paragraphs (a)-(f) inspected.",
+      "relatedIds": [
+        "cfr192241-weld-inspection",
+        "cfr1927-api1104-e21"
+      ],
+      "workedTests": [
+        {
+          "input": "21 daily welds, 10% applicable minimum",
+          "expected": 3,
+          "check": "Integer ceiling 3; arithmetic only, not sampling approval"
+        },
+        {
+          "input": "21 daily welds, 15% applicable minimum",
+          "expected": 4,
+          "check": "Integer ceiling 4; arithmetic only, not sampling approval"
+        },
+        {
+          "input": "21 daily welds, 90% applicable minimum",
+          "expected": 19,
+          "check": "Integer ceiling 19; arithmetic only, not sampling approval"
+        },
+        {
+          "input": "21 daily welds, 100% applicable minimum",
+          "expected": 21,
+          "check": "Integer ceiling 21; arithmetic only, not sampling approval"
+        }
+      ]
     }
   ],
   "backlog": [
