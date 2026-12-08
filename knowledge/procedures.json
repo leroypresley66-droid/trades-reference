@@ -80,7 +80,7 @@
       "limitations": "Not a transferable or approved field WPS. Supporting PQRs and applicable code editions not inspected; separate joint, fabrication and project requirements apply. Stated ranges are historical document fields, not independently established qualification limits. No automatic settings or qualification decisions.",
       "access": "Official LANL two-page PDF text directly retrieved; page images not inspected.",
       "evidence": "Page 1 states base thickness endpoints and filler classifications; page 2 identifies representative multiprocess layers and supporting-document review requirement.",
-      "readiness": "Reference only; independent source corroboration and supporting PQR review pending.",
+      "readiness": "Reference only; official index corroboration complete; supporting PQRs and independent qualification evidence not inspected.",
       "workedTests": [
         {
           "description": "Lower stated base thickness conversion",
@@ -93,7 +93,48 @@
           "expected": 38.1,
           "actual": 38.099999999999994,
           "passed": true
+        },
+        {
+          "description": "Official index vs WPS thickness endpoints (in)",
+          "expected": [
+            0.035,
+            1.5
+          ],
+          "actual": [
+            0.035,
+            1.5
+          ],
+          "passed": true
+        },
+        {
+          "description": "Official index vs WPS revision",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        },
+        {
+          "description": "Official index vs WPS process pair",
+          "expected": [
+            "GTAW",
+            "SMAW"
+          ],
+          "actual": [
+            "GTAW",
+            "SMAW"
+          ],
+          "passed": true
         }
+      ],
+      "corroboration": "https://engstandards.lanl.gov/ESM_Ch13_specs.html",
+      "corroborationEvidence": "Volume 3 index, row 2010/1000-xxxx-1: revision, issue date, process pair, P-No. 1 materials and thickness endpoints agree with historical WPS. Same issuing organization; not independent qualification evidence. Indexed text inspected 2026-12-07.",
+      "pqrReference": [
+        "Z-WS-3(X-X)",
+        "Z-WS-4(X-X)",
+        "P-WS-233",
+        "P-WS-227-1",
+        "P-WS-227-2",
+        "1-2-GTSM-1-1",
+        "P-WS-171-1"
       ]
     }
   ],
