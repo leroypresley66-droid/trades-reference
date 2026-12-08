@@ -7,7 +7,7 @@
       "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655942/-1/-1/1/140620-N-ZZ182-6583.pdf",
       "section": "2-15 §1.7.1",
       "edition": "NAVEDTRA 14265A October 2010",
-      "verifiedOn": "2026-12-03",
+      "verifiedOn": "2026-12-08",
       "verificationStatus": "source-checked",
       "formula": "travel=offset/sin(angle); advance=offset/tan(angle)",
       "units": "consistent length; angle in degrees converted to radians",
@@ -25,6 +25,13 @@
           "travel": 24,
           "advance": 20.784609690826528
         }
+      ],
+      "accessedOn": "2026-12-08",
+      "applicability": "Ideal planar offset between parallel pipe centerlines using equal nominal fitting angles, 0 < angle <= 90 degrees; calculate center-to-center geometry only, no fitting takeoffs or joint allowances.",
+      "access": "Official-host indexed PDF page 67 (printed 2-15, §1.7.1) and same-edition third-party chapter transcription inspected; original full PDF and figures not visually verified.",
+      "corroboration": [
+        "https://media.defense.gov/2014/Jun/20/2002655942/-1/-1/1/140620-N-ZZ182-6583.pdf#page=67",
+        "https://www.scribd.com/document/407690875/14265A-ch2-pdf"
       ]
     },
     {
@@ -169,8 +176,8 @@
       "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655942/-1/-1/1/140620-N-ZZ182-6583.pdf#page=70",
       "edition": "NAVEDTRA 14265A",
       "section": "2-18 §1.7.3, Figure 2-17",
-      "verifiedOn": "2026-12-04",
-      "access": "Official-host indexed page text inspected; direct PDF open failed. Full document access not confirmed.",
+      "verifiedOn": "2026-12-08",
+      "access": "Original official PDF direct open failed on December 8; same-edition chapter transcription §1.7.3 printed p.2-18 inspected. Typeset radical symbols in transcription incomplete; use previously independently validated geometry, not damaged literal formula. Access date refers to mirror text.",
       "verificationStatus": "independently validated",
       "status": "independently validated",
       "applicability": "Parallel pipe axes, equal-angle fittings, centerline geometry only",
@@ -218,8 +225,12 @@
       "dependencies": [
         "navy-offset"
       ],
-      "readiness": "Ideal rolling offset geometry implemented and tested in v2.91, merged d3558099; browser CI 47569101343 28/28. Direct original PDF access and physical device/live deployment remain unverified; missing accessedOn retained until source access.",
-      "nextAction": "Verify source access and metadata only; no repeated integration for already tested geometry."
+      "readiness": "Ideal rolling offset geometry implemented and tested in v2.91, merged d3558099; browser CI 47569101343 28/28. Original figure/direct full PDF and physical device/live deployment remain unverified.",
+      "nextAction": "Obtain original figure when available; no repeated integration or already completed calculation tests.",
+      "accessedOn": "2026-12-08",
+      "corroboration": [
+        "https://www.scribd.com/document/407690875/14265A-ch2-pdf"
+      ]
     },
     {
       "id": "P3-001-b36-nps2-40-80",
