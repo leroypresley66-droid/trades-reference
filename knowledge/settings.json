@@ -7,7 +7,7 @@
       "sourceUrl": "https://qacd10.lincolnelectric.com/en-CA/Products/innershieldnr233_fcaws",
       "section": "Typical operating procedures",
       "edition": "undated product page",
-      "verifiedOn": "2026-12-03",
+      "verifiedOn": "2026-12-08",
       "verificationStatus": "source-checked",
       "process": "FCAW-S",
       "product": "NR-233",
@@ -144,15 +144,19 @@
           ]
         }
       ],
-      "limitations": "Typical manufacturer points, not WPS limits. Older guide differs at .072 100 IPM (185 A) and CTWD; retain separately."
+      "limitations": "Typical manufacturer points, not WPS limits. Older guide differs at .072 100 IPM (185 A) and CTWD; retain separately.",
+      "accessedOn": "2026-12-08",
+      "applicability": "Exact Lincoln Innershield NR-233 self-shielded FCAW consumable, DC electrode negative, listed diameters and source CTWD; typical manufacturer operating points only. No extrapolation to another product, gas, joint or qualified WPS.",
+      "access": "Direct Canadian manufacturer product page Typical Operating Procedures and CTWD footnote retrieved December 8. Conflicting older guide remains separate.",
+      "evidence": "Current table retains .072 in 100 IPM approximate current 184 A (older guide 185 A), and footnote requires 1 in CTWD for .072 and 5/64 at 200 IPM or above. No averaging or interpolation."
     },
     {
       "id": "esab-ds7100ultra-ca-co2-deposition",
       "sourceUrl": "https://esab.com/ca/nam_en/products-solutions/product/filler-metals/mild-steel/gas-shielded-flux-cored-wires-fcaw-mcaw/dual-shield-7100-ultra/",
       "section": "Specifications; Deposition Data, 100% CO2",
       "edition": "undated Canadian product page",
-      "accessedOn": "2026-12-03",
-      "verifiedOn": "2026-12-03",
+      "accessedOn": "2026-12-08",
+      "verifiedOn": "2026-12-08",
       "verificationStatus": "source-checked",
       "integrationStatus": "pending independent verification",
       "process": "FCAW-G",
@@ -317,15 +321,17 @@
           "expected": "30 min arc-on time",
           "status": "arithmetic example only; excludes downtime"
         }
-      ]
+      ],
+      "applicability": "Exact ESAB Dual Shield 7100 Ultra gas-shielded FCAW wire, mild steel and 490 N/mm² class steel as product scope, DC electrode positive; these specific deposition test points only use 100% CO2, listed diameters. Not C25 settings, joint/position/thickness-qualified operating points or a production WPS.",
+      "access": "Direct Canadian manufacturer Specifications and 100% CO2 Deposition Data inspected. Gas-specific recommended ranges kept separate; web recommendation headings duplicate ranges."
     },
     {
       "id": "esab-corebright308l-332-ttw",
       "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/stainless-steel/self-shielded-flux-cored-wires-fcaw/core-bright-308l/",
       "section": "Specifications; Deposition Data, 3/32 in rows",
       "edition": "undated US product page",
-      "accessedOn": "2026-12-04",
-      "verifiedOn": "2026-12-04",
+      "accessedOn": "2026-12-08",
+      "verifiedOn": "2026-12-08",
       "verificationStatus": "source-checked",
       "integrationStatus": "pending independent source verification; arithmetic ready",
       "process": "FCAW-S",
@@ -428,7 +434,8 @@
           "wfsCmMin": 402,
           "wfsInMin": 178,
           "reason": "402 cm/min converts to 158.27 in/min; excluded pending clarification"
-        }
+        },
+        "December 8 repeat direct-source check: 402 cm/min divided by 2.54 = 158.2677 IPM, versus published 178 IPM; 12.47% discrepancy relative to converted value. Retain both, block row; manufacturer clarification required."
       ],
       "workedTests": [
         {
@@ -441,7 +448,10 @@
           "expected": "30 min arc-on",
           "status": "arithmetic checked"
         }
-      ]
+      ],
+      "applicability": "Exact ESAB CORE-BRIGHT 308L E308LT0-3 self-shielded stainless FCAW wire, 3/32 in deposition test rows at separately stated TTW distances; source lists austenitic stainless applications. Not transferable to a specific job or other wire; polarity and CTWD equivalence unresolved.",
+      "access": "Direct US manufacturer Specifications and Deposition Data retrieved; 300 A 1-1/2 in TTW row still lists 402 cm/min and 178 in/min. Neither value chosen.",
+      "readiness": "Reference only; conflicting row excluded from automatic recommendations, source terminology and polarity unresolved."
     },
     {
       "id": "esab-ds7100ultra-2016-045-gas-ranges",
