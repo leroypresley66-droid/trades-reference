@@ -261,3 +261,33 @@ Owner screenshots show v2.94 dashboard, recent tools and GMAW/FCAW result render
 - Show missing inputs only for outputs that cannot be solved; flag inconsistent or overdetermined inputs, invalid domains, units and ambiguous solutions. Do not infer qualification or equipment safety from estimates.
 - Apply to welding/rotary (current, voltage, wire feed, travel, arc energy, diameter, RPM, time), pipe/fabrication geometry, weights, and mechanical HVAC/hydronic (flow, delta T, load, head, pressure, power). Preserve explicit user choices and field observations.
 - Integration acceptance: forward/inverse round trips, partial inputs, blank vs zero, conflicting inputs, mixed units, unsupported interpolation, provenance propagation and desktop/mobile tests. Implement incrementally under integration ownership; no blanket completion claim.
+
+## December 8 user-approved source intake and phased modernization
+
+PR #9 merged 540df8ac829c82623221a76b5310962306b22685; exact-head reference 48154269116 (28/28, 18 records, zero gaps/errors), browser 48154269126 (46/46); post-merge reference 48182499797 (28/28, zero gaps/errors), browser 48182499938 (46/46, 25.7s), actual logs inspected. PR #8 closed. upload-artifact@v5 still emits Node 20 action warning; do not claim warning eliminated. Owner configured ruleset disabled; activation pending complete research PR transition. PR #11 replaces #10 after CI; codes register unchanged on main at branch creation. Preserve cadence.
+
+Approved expansion supplements existing roadmap; all new deliverables pending unless exact evidence states otherwise. See [source intake](source-intake-20261208.md). Keep eight proposed work areas (welding, automation, procedures, pipefitting, fabrication, mechanical, reference library, field tools); migrate stable tool identifiers before moving cards. Do not remove working tools or records. Existing P1–P8 owners remain unchanged.
+
+| ID | Owner | Status | Acceptance / next action |
+|---|---|---|---|
+| P8-I-01 | Integration | implemented on candidate | Source intake metadata only; 70 files, 61 distinct hashes; identify authoritative links and page evidence per source; no public PDF publication |
+| P1-S-02 | Integration | implemented on candidate | Withhold unverified FCAW-S numbers in active result and quick table; preserve git history/user records; restore only exact corroborated product data; regression CI pending |
+| P2-S-12 | Settings | pending | Unified product-specific dataset for Lincoln, ESAB, Kobelco, Weldcote, Thermadyne, Unibraze, Special Metals, Midalloy, Polymet and Miller; gas, position, polarity, diameter, extension, WFS/amps/volts/deposition provenance; preserve conflicts |
+| P2-S-13 | Settings | pending | Grade-specific filler/material and specialty hardfacing/cladding lookup; no blanket suitability or qualification |
+| P2-S-14 | Settings | pending | Manufacturer-specific consumable storage, SAW flux, tungsten selection and preparation; current product corroboration |
+| P2-A-06 | Integration | pending | Shared forward/inverse solver for heat, rotation, wire, deposition and time; independently solvable partial outputs, blank != zero, overdetermined conflict tests; no unsupported empirical inverse |
+| P2-A-07 | Integration | pending | Joint volume, filler/gas usage and cost, pass-specific production plans, machine/feeder/positioner profiles, measured versus estimated comparison |
+| P2-W-07 | Procedures | pending | Distinct linked WPS/PQR/WPQ/WPDS records; CWB eight-block completeness, ASME/AWS/CSA code-specific rules separate, current editions, authorization and evidence |
+| P2-W-08 | Procedures | pending | Multiprocess deposited thickness, joint drawings/pass diagrams, thermal and toughness requirements, actual test results, continuity; never infer qualification from samples |
+| P2-W-09 | Integration | pending | Linked records, revisions, exports/print, portable IDs and backward-compatible backups; preserve draft provenance on transfer |
+| P4-F-10 | Fabrication | pending | User-supplied Navy chapter original diagrams first; resolve miter and Y discrepancies independently; printable scaled saddle/lateral/reducer/miter templates with kerf and test dimensions |
+| P3-F-09 | Fabrication | pending | Flange/layout/fit-up tool selection using Mathey Dearman, Flange Wizard and Contour; do not infer pressure rating or alignment tolerance from tool catalog |
+| P5-M-15 | Mechanical | pending | Continue velocity, head and pump work, then chiller/boiler/radiant/steam/condensate/tower commissioning; retain secondary machining utilities |
+| P8-U-08 | Integration | pending | Stable tool IDs and legacy favorites/history migration BEFORE eight-category reorganization; 360/390/412px, offline and restore regression |
+| P8-U-09 | Integration | pending | Searchable materials/manufacturer/code library, cross-links and evidence status; keep measured, derived, generic, manufacturer, historical, and conflicted evidence distinct |
+| P8-U-10 | Integration | pending | Extract shared calculation modules and validated data incrementally; cache asset manifest, stable IDs and backward compatibility |
+| P8-U-11 | Integration | pending | Remove duplicate implementations only after parity tests; quarantine unsupported data, keep historical records, exclude unrelated uploads; no destructive migration |
+| P7-T-12 | Regression | pending | Permanent forward/inverse, invalid/partial/conflicting input, product and code context, source readiness, export and mobile/offline regressions |
+| P8-M-07 | Audit | pending | Track intake-to-validation-to-integration latency and actual productive outcomes; Dec 10 assessment unchanged |
+
+Execution order: release safety and source intake; product-specific settings and shared solvers; procedure records and screening; fabrication dimensions/layouts; mechanical HVAC/hydronics; field UI and modularization incrementally. Research streams continue in parallel under existing assignments, not a serial block of other domains. One bounded objective per scheduled occurrence. Do not integrate uncorroborated numerical data or historical sample qualifications.
