@@ -84,3 +84,36 @@ test('heat input independent examples and invalid inputs',async({page})=>{
  await run(-25,200,10,1);await expect(out).toContainText('positive');
  await run(25,200,10,'');await expect(out).toContainText('positive');
 });
+
+test('hydronic forward and inverse with explicit fluid models',async({page})=>{
+ const errors=await start(page);await tab(page,'mechanical');const out=page.locator('#hydResult');
+ const fill=async(id,v)=>page.locator('#'+id).fill(String(v));
+ await fill('hydDelta',20);await fill('hydLoad',100000);await page.getByRole('button',{name:'Calculate required flow',exact:true}).click();await expect(out).toContainText('10 US GPM');await expect(out).toContainText('approximate cold-water');
+ await fill('hydFlow',100);await fill('hydDelta',10);await page.getByRole('button',{name:'Calculate heat transfer',exact:true}).click();await expect(out).toContainText('500000 Btu/h');
+ await page.locator('#hydModel').selectOption('properties');await fill('hydDensity',62.4);await fill('hydCp',1);await page.getByRole('button',{name:'Calculate heat transfer',exact:true}).click();await expect(out).toContainText('500500 Btu/h');await expect(out).toContainText('supplied-property estimate');
+ await fill('hydLoad',500500);await page.getByRole('button',{name:'Calculate required flow',exact:true}).click();await expect(out).toContainText('100 US GPM');expect(errors).toEqual([]);
+});
+test('hydronic rejects missing, negative and zero inverse inputs',async({page})=>{
+ const errors=await start(page);await tab(page,'mechanical');const out=page.locator('#hydResult');
+ const fill=async(id,v)=>page.locator('#'+id).fill(String(v));
+ const heat=()=>page.getByRole('button',{name:'Calculate heat transfer',exact:true}).click();
+ const flow=()=>page.getByRole('button',{name:'Calculate required flow',exact:true}).click();
+ await heat();await expect(out).toContainText('finite nonnegative');
+ await fill('hydFlow',10);await fill('hydDelta',0);await heat();await expect(out).toContainText('0 Btu/h');
+ await fill('hydLoad',100000);await flow();await expect(out).toContainText('greater than zero');
+ await fill('hydDelta',-10);await heat();await expect(out).toContainText('finite nonnegative');
+ await fill('hydDelta',10);await page.locator('#hydModel').selectOption('properties');await heat();await expect(out).toContainText('positive fluid density');
+ await fill('hydDensity',62.4);await fill('hydCp',0);await heat();await expect(out).toContainText('positive fluid density');
+ await fill('hydCp',1);await fill('hydFlow',-10);await heat();await expect(out).toContainText('finite nonnegative');expect(errors).toEqual([]);
+});
+test('existing fitting deductions use entered dimensions and reject impossible cuts',async({page})=>{
+ await start(page);await tab(page,'pipe');
+ await page.evaluate(()=>{for(const [id,value] of Object.entries({fitDistance:30,fitTA:3,fitTB:4,fitGap:.25}))document.getElementById(id).value=value;pipeFitCalc();});
+ await expect(page.locator('#fitResult')).toContainText('22.750');
+ await page.evaluate(()=>{document.getElementById('fitDistance').value=7;pipeFitCalc();});await expect(page.locator('#fitResult')).toContainText('nonpositive cut length');
+});
+test('superseded calculator definitions removed without changing active behavior',async({page,request})=>{
+ await start(page);const html=await(await request.get('/index.html')).text();
+ for(const name of ['heat','circ','hp'])expect(html.split('function '+name+'(').length-1).toBe(1);
+ await tab(page,'mechanical');await page.locator('#torque').fill('525.2');await page.locator('#rpm').fill('1000');await page.locator('button[onclick="hp()"]').click();await expect(page.locator('#hpResult')).toHaveText('100.000');
+});

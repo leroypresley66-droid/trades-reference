@@ -65,7 +65,7 @@ Owner: Integration.
 - [ ] P7-R-01: Verify deployed app and service-worker version against main; retain HTTP evidence
 - [ ] P7-R-02: Test physical Android startup, calculations, saved records and offline reload (user device required)
 - [ ] P7-R-03: Verify service-worker upgrade and cache synchronization without losing user records
-- [ ] P7-R-04: Retire seven repaired metadata exceptions (PR #4 candidate; do not mark tested until CI)
+- [x] P7-R-04: Seven repaired exceptions retired; PR #4 merged bf7a2aeb; CI 15/15 and 30/30.
 - [ ] P7-R-05: Repair remaining 13 metadata omissions via owning research streams; remove exceptions as repaired
 - [ ] P7-R-06: Verify required-check branch protection (owner settings if connector unavailable)
 - [ ] P7-R-07: Record latest post-merge CI and reconcile master punch list and rolling-offset readiness with source owner
@@ -91,7 +91,7 @@ Owner: Settings research.
 
 Owner: Mechanical research.
 
-- [ ] P5-M-01: Resolve hydronic coefficient discrepancy using dimensional analysis and independent authority; fluid properties and units
+- [x] P5-M-01: Original Caleffi and Taco pages plus NIST conversion table visually inspected; eight checks passed; exact conversion and 500 approximation independently validated; published 8.01 retained separately.
 - [ ] P5-M-02: Hydronic heat transfer and inverse required GPM calculator
 - [ ] P5-M-03: Chiller capacity and chilled-water flow
 - [ ] P5-M-04: Boiler capacity and hot-water flow
@@ -171,7 +171,7 @@ Owner: Codes research.
 Owner: Regression + integration.
 
 - [ ] P7-T-01: Independently validate existing research before integration
-- [ ] P7-T-02: Permanent heat-input regression tests including invalid inputs
+- [x] P7-T-02: v2.93 merged e7b92e2b; heat-input regression included in 38/38 tests.
 - [ ] P7-T-03: Welding settings, duty cycle and rotary regression tests
 - [ ] P7-T-04: Fitting deductions, flange tables and pipe weight tests
 - [ ] P7-T-05: Fabrication geometry and mechanical systems regression tests
@@ -216,8 +216,16 @@ On 01/13 regression: 01 independent math, 13 permanent regression handoff; 04/16
 Scope: P1-001/P2-004 (withhold unsupported WFS extrapolation, assumed endpoint interpolation, cross-gas heuristic; retain listed reference points and explicit limits), P8-U-04/P7-T-08 (route structured procedures out of generic text editor; snapshot and best-effort rollback of record and ledger writes on restore failure), P7-T-02 (heat input regression), P8-002a (retire repaired cfr192241 access-date exception; now 12 actual omissions). No new technical data or record consumption. Six focused precommit checks passed on point formatting and storage transaction behavior. Candidate includes four new browser scenarios (38 executions expected across two projects) and one new validator mutation (16 expected); do not claim CI passed until logs inspected. Parent statuses unchanged pending full scope. After merge, record exact CI and release evidence; verify deployment/device and continue hydronic review, WPS and pipefitting validation. Backup rollback is best effort under persistent storage failure; user must export backup first. No source readiness upgraded.
 
 Additional stable audit defects (integration owner):
-- [ ] P1-S-01: Prevent unsupported WFS fallback, cross-gas estimates and automatic interpolated chart rows (candidate v2.93; CI pending).
-- [ ] P8-U-05: Protect structured WPS from generic editing (candidate v2.93; CI pending).
-- [ ] P8-U-06: Roll back partial restore on storage failure, explicitly report incomplete rollback (candidate v2.93; CI pending).
+- [x] P1-S-01: v2.93 merged e7b92e2b; unsupported fallback removed; exact-head and main CI passed.
+- [x] P8-U-05: v2.93 structured WPS protection; regression passed.
+- [x] P8-U-06: v2.93 rollback regression passed; best effort, keep backups.
 - [ ] P7-T-11: Remove duplicate superseded calculator definitions after regression verification.
 - [ ] P8-U-07: Gradually separate source-backed datasets and application modules without losing offline support.
+
+## December 8 verified release and integration handoff
+
+v2.93 PR #5 merged in e7b92e2b8e3d106fb426d2a85b8bcdad0f2d1276; exact head 13e63410 passed [reference 16/16](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47977634152) and [browser 38/38](https://github.com/leroypresley66-droid/trades-reference/actions/runs/47977634054). Post-merge [reference](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48007470629) and [browser](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48007470819) passed; latest observed c30ad985 [reference](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48044803572) 16/16, 16 records, 11 legacy gaps, 0 structural errors; [browser](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48044803691) 38/38. Deployment URL not present in README; real Android and required-check configuration unverified. Parent objectives not closed.
+
+P5-M-01: research commit f249c3a5, fabrication blob 3790f0467d30b3dac0cfdeda088ce80eff16a8b9, record P5-001-hydronic-sensible-heat-rate; independent scope exact US conversion with supplied properties and separately labeled approximate cold-water factor. Eight independent arithmetic checks pass. Historical published 8.01 remains a documented discrepancy; no property lookup or approved design. v2.94 candidate consumes this exact record and blob; P5-M-02 remains pending until CI and merge. Fifteen focused calculation/input checks passed precommit. Four new browser scenarios (46 executions expected across two projects); validator 17 expected after retiring repaired ESAB .045 applicability exception. P7-T-11 superseded heat/circ/hp definitions removed; P7-T-04 entered fitting deduction check added; dimensional tables not certified. Preserve existing tool IDs by appending the hydronic card, user records unchanged.
+
+Integration evidence queue: P3-003 rolling-offset geometry already tested in v2.91, source owner must reconcile stale readiness in fabrication register; no repeat development. Remaining 11 metadata gaps: settings 4, fabrication 7. Fabrication owner to prioritize miter source/metadata over duplicate inspection-only runs. Remaining P1/P2 manufacturer disputes, Y geometry, pipe tables, PQR and authorized code access stay pending/blocked until source evidence. Dec 10 audit remains scheduled. No change to cadence.
