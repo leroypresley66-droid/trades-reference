@@ -42,3 +42,43 @@ test('rolling offset formula library: matching geometry and mixed output units',
 });
 
 test('carbon equivalent rejects impossible combined chemistry',async({page})=>{await start(page);await tab(page,'procedures');await page.evaluate(()=>{for(const [k,v] of Object.entries({C:60,Mn:50,Cr:0,Mo:0,V:0,Ni:0,Cu:0}))document.getElementById('pgce_'+k).value=v;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('total exceeds 100 weight percent');await page.evaluate(()=>{for(const k of ['C','Mn','Cr','Mo','V','Ni','Cu'])document.getElementById('pgce_'+k).value=0;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('IIW CE = 0.000%');});
+
+test('welding reference points are not interpolated and missing WFS stays missing',async({page})=>{
+ await start(page);await tab(page,'welding');
+ const result=await page.evaluate(()=>{
+  const points=referencePointRows([[175,145,'22–25'],[250,185,'23–28']]);
+  for(const [id,v] of Object.entries({industrialMaterial:'Carbon steel',industrialThickness:'1/8 in',industrialProcess:'GMAW short circuit',indWire:'ER70S-6 .035 in',indGas:'75% Ar / 25% CO2',indPol:'DCEP',indPos:'Flat'}))document.getElementById(id).value=v;
+  recommendIndustrial();return {points,text:document.getElementById('recResult').textContent};
+ });
+ expect(result.points).toEqual(['145 A | 175 IPM | 22–25 V','185 A | 250 IPM | 23–28 V']);
+ expect(result.text).toContain('Insufficient matching data');expect(result.text).not.toContain('estimated for');expect(result.text).not.toContain('approximate for 75/25');
+});
+test('structured WPS cannot be altered through generic record editor',async({page})=>{
+ await start(page);
+ const before={title:'Protected draft',date:'test',text:'Draft',format:'wps-v1',fields:{number:'GTAW-005',revision:'0'},passes:{Root:{process:'GTAW'}}};
+ await page.evaluate(r=>{put('procedures',[r]);render();},before);await tab(page,'notes');
+ const row=page.locator('#allNotes .card').filter({hasText:'Protected draft'});await expect(row.getByRole('button',{name:'Edit',exact:true})).toHaveCount(0);
+ await row.getByRole('button',{name:'Open saved procedure'}).click();await expect(page.locator('#records')).toBeVisible();await expect(page.locator('#savedProcedures').getByRole('button',{name:'Open formatted procedure'})).toBeAttached();
+ expect(await page.evaluate(()=>get('procedures'))).toEqual([before]);
+});
+test('backup write failure rolls back record changes',async({page})=>{
+ await start(page);const result=await page.evaluate(()=>{
+  put('welds',[{notes:'original'}]);localStorage.removeItem('notes');put('procedures',[]);
+  const prior=['welds','notes','procedures'].map(k=>localStorage.getItem(k));const original=Storage.prototype.setItem;let message='';
+  Storage.prototype.setItem=function(k,v){if(k==='procedures')throw Error('simulated storage failure');return original.call(this,k,v);};
+  try{replaceStoredRecords(localStorage,[['welds','[]'],['notes','[]'],['procedures','[]']]);}catch(e){message=e.message;}finally{Storage.prototype.setItem=original;}
+  return {prior,after:['welds','notes','procedures'].map(k=>localStorage.getItem(k)),message};
+ });
+ expect(result.after).toEqual(result.prior);expect(result.message).toContain('previous records retained');
+});
+test('heat input independent examples and invalid inputs',async({page})=>{
+ await start(page);await tab(page,'welding');const out=page.locator('#heatResult');
+ const run=async(v,a,s,e)=>{for(const [id,x] of Object.entries({v,a,s,e}))await page.locator('#'+id).fill(String(x));await page.locator('button[onclick="heat()"]').click();};
+ await run(25,200,10,1);await expect(out).toHaveText('30.000');
+ await run(25,200,10,.8);await expect(out).toHaveText('24.000');
+ await run(20,150,12,.6);await expect(out).toHaveText('9.000');
+ await run(25,200,0,1);await expect(out).toContainText('positive');
+ await run(25,200,10,1.1);await expect(out).toContainText('at most 1');
+ await run(-25,200,10,1);await expect(out).toContainText('positive');
+ await run(25,200,10,'');await expect(out).toContainText('positive');
+});
