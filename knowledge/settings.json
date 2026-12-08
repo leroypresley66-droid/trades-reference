@@ -784,6 +784,96 @@
         }
       ],
       "roadmapId": "P2-S-03"
+    },
+    {
+      "id": "lincoln-l56-035-short-co2-current",
+      "sourceUrl": "https://qacd10.lincolnelectric.com/en/Products/superarcl56_gmaw?sku=ED029915",
+      "section": "Typical Operating Procedures, 0.035 in short circuit rows",
+      "edition": "undated product page",
+      "accessedOn": "2026-12-08",
+      "verifiedOn": "2026-12-08",
+      "verificationStatus": "source-checked",
+      "integrationStatus": "pending independent verification",
+      "process": "GMAW-S",
+      "product": "SuperArc L-56",
+      "classification": "ER70S-6",
+      "polarity": "DCEP",
+      "gas": "100% CO2",
+      "units": [
+        "in/min",
+        "A",
+        "V"
+      ],
+      "groups": [
+        {
+          "diameter": "0.035 in",
+          "ctwd": "3/8–1/2 in",
+          "points": [
+            [
+              100,
+              80,
+              18
+            ],
+            [
+              150,
+              120,
+              19
+            ],
+            [
+              250,
+              175,
+              22
+            ]
+          ]
+        }
+      ],
+      "limitations": "Approximate manufacturer current points. Linear interpolation only within tabulated interval; C25 use is a proxy, not a verified current relationship. Manufacturer catalog footnote 6 supports 1–2 V reduction for C25 short circuit on this product only; not a current correction.",
+      "supplementalSourceUrl": "https://device.report/m/8571fcba2a0d6043a7580c736b3d4e56ccc581e15bc7a151ac3247849314007e.pdf#page=14",
+      "workedTests": [
+        {
+          "input": "181 IPM",
+          "expected": 137.05,
+          "units": "A",
+          "status": "CO2 interpolation, not measured"
+        }
+      ]
+    },
+    {
+      "id": "field-root-16std-20261208",
+      "sourceUrl": "https://qacd10.lincolnelectric.com/en/Products/superarcl56_gmaw?sku=ED029915",
+      "section": "Typical Operating Procedures; user-supplied machine photo and approximate duration Dec 8",
+      "edition": "field observation 2026-12-08; undated proxy table",
+      "accessedOn": "2026-12-08",
+      "verificationStatus": "field-reported; current estimated; pending confirmation of display and setup",
+      "integrationStatus": "pending independent review; keep separate from FCAW points",
+      "process": "GMAW-S assumed",
+      "classification": "ER70S-6 .035 in assumed",
+      "gas": "C25 assumed",
+      "polarity": "DCEP assumed",
+      "machine": "Miller XMT 400 ArcReach / 70 Series",
+      "pass": "root",
+      "nps": 16,
+      "odIn": 16,
+      "wallIn": 0.375,
+      "durationSec": 960,
+      "feederVoltage": 17.9,
+      "wireIpm": 181,
+      "currentMeasured": null,
+      "currentEstimatedA": 137.05,
+      "currentBasis": "linear interpolation of L-56 CO2 points at 150 and 250 IPM; exact field wire brand and CTWD unconfirmed",
+      "derived": {
+        "rpm": 0.0625,
+        "travelIpm": 3.141592653589793,
+        "wireFt": 241.33333333333334,
+        "arcEnergyKjIn": 46.85257327419867
+      },
+      "limitations": "Photo display WFS appears 181; duration approximate; assumes continuous arc/feed, nominal OD as weld path and feeder voltage as arc voltage proxy. Not qualified WPS or duty-cycle evidence. No extrapolation or FCAW mixing.",
+      "workedTests": [
+        {
+          "input": "16 in OD, 960 s, 181 IPM, 17.9 V, estimated 137.05 A",
+          "expected": "3.14159 IPM; 241.333 ft; 46.85 kJ/in approximate"
+        }
+      ]
     }
   ],
   "backlog": [
