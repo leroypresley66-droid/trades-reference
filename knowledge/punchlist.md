@@ -63,10 +63,10 @@ Approved upgrade scope from the consolidated Trades Assistant review. Stable chi
 Owner: Integration.
 
 - [ ] P7-R-01: Verify deployed app and service-worker version against main; retain HTTP evidence
-- [ ] P7-R-02: Test physical Android startup, calculations, saved records and offline reload (user device required)
+- [x] P7-R-02: Owner-reported physical Android v2.94 verification, Dec 8: 7/7 checks passed; startup, calculations, saved records, backup export, airplane-mode reopen and offline operation, online recovery.
 - [ ] P7-R-03: Verify service-worker upgrade and cache synchronization without losing user records
 - [x] P7-R-04: Seven repaired exceptions retired; PR #4 merged bf7a2aeb; CI 15/15 and 30/30.
-- [ ] P7-R-05: Repair remaining 13 metadata omissions via owning research streams; remove exceptions as repaired
+- [x] P7-R-05: All 20 original omissions repaired; PR #7 merged a09d40bd; post-merge reference CI 48088559202: 28/28, 16 records, zero gaps/errors.
 - [ ] P7-R-06: Verify required-check branch protection (owner settings if connector unavailable)
 - [x] P7-R-07: v2.93 and v2.94 exact-head/post-merge evidence recorded; rolling offset readiness reconciled in fabrication 2c4a7e67 and 1f74a9d4.
 - [ ] P7-R-08: Retry transient connector failures once, record exact errors, distinguish blocked from unattempted work
@@ -186,6 +186,12 @@ Owner: Regression + integration.
 Owner: Integration.
 
 - [ ] P8-U-01: Mobile field navigation and calculator input/output readability
+  - [ ] P8-U-01a: Mobile category navigation: expose all primary categories through accessible menu or responsive wrapping; preserve dashboard search, favorites and recent history. Test 360/390/412 CSS px and physical Android.
+  - [ ] P8-U-01b: Prevent clipped selected labels (especially CTWD); responsive full-width controls or readable selected-value text; test long labels and keyboard access.
+  - [ ] P8-U-01c: Group primary calculate action, production presets and record/procedure actions; reduce vertical scrolling without hiding warnings or required inputs; test mobile touch and desktop.
+  - [ ] P8-U-01d: Clearly distinguish generic unpaired ranges, verified manufacturer paired points and observed production settings; show source/readiness and limitations adjacent to results; do not upgrade unsupported data. Coordinate P1-001/P2-S and P8-U-02.
+  - [ ] P8-U-01e: Preserve preliminary/unqualified status and provenance when sending generic settings to procedure generator, saving and exporting; regression test transfer and existing structured records; coordinate P2-W-06/P8-U-04.
+  - [ ] P8-U-01f: Add mobile regression coverage for navigation, long labels, source visibility, action layout and procedure transfer; require existing CI, version/cache consistency and owner field acceptance before marking complete.
 - [ ] P8-U-02: Searchable and cross-referenced calculators, procedures and codes
 - [ ] P8-U-03: Saved history, frequently used materials and equipment references
 - [ ] P8-U-04: Offline functionality and user record portability/protection
@@ -235,6 +241,18 @@ Integration evidence queue: P3-003 rolling-offset geometry already tested in v2.
 PR [#6](https://github.com/leroypresley66-droid/trades-reference/pull/6) merged 10099283d09e37c5357e29de32439fcb692ccf30 after exact head c4fdb50c [reference 17/17](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48086841403) and [browser 46/46](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48086841383). Live main differed only in fabrication register; merge preserved 2c4a7e67. Post-merge [reference 17/17](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48087161878), [browser 46/46](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48087161919). App/cache v294. P5-M-02 tested, no approved design claim. P7-T-04 entered fitting deduction check passed, not validation of lookup tables. Hydronic record ID and consumed blob recorded above; current fabrication blob differs only from subsequent source updates. No user records changed.
 
 P7-R-05 / P8-002a: source repair commits 2c4a7e67 (four fields), b68a0c4b (four fields), 1f74a9d4 (three fields) complete all 20 original omissions. Latest structural CI [48087644695](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48087644695): 16 records, 0 gaps, 0 errors, 17/17. Full original Navy PDF not accessible; dates explicitly denote indexed/mirror retrieval; original figures pending. Manufacturer NPS 2 corroboration does not establish authorized edition-specific ASME B36 validation. CORE-BRIGHT 402 cm/min vs 178 IPM conflict retained; Y cutback remains blocked. Current candidate removes final 11 legacy exceptions and adds 11 deletion fixtures; mark strict validator gate tested only after exact-head and post-merge evidence. P7-R-05 metadata content complete, strict enforcement pending. Live hosting address and physical device not verified; actual GitHub Pages URL unavailable and candidate endpoint retrieval failed. Required-check branch protection remains unverified. Next: pipe velocity/head/friction research; pipe fitting dimension corroboration and permanent tests; ESAB/Lincoln conflict resolution, PQR evidence, authorized standards. Maintain Dec 10 audit; no schedule changes.
+
+## December 8 PR #7 post-merge verification
+
+Merge a09d40bd760d0e72184bb47aa36b4eab90a3bbf0: actual job logs inspected for [reference CI](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48088559202) (28/28, 16 records, zero gaps/errors, cache v294) and [field CI](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48088559183) (46/46, 31.3 s). P7-R-05 tested; P7-R-07 evidence extended. Node 20 action warnings addressed on maintenance branch pending CI; application Node 22 unchanged. Physical Android subsequently passed owner checks; hosting origin confirmed, independent HTTP/cache verification and required-check settings remain pending. No technical readiness promoted.
+
+## December 8 physical Android verification (P7-R-02)
+
+Owner reported all seven checks passed on physical Android v2.94: displayed version, familiar calculation, existing records accessible, backup exported, airplane-mode reopen, offline calculators and records, and online recovery. Hosting URL supplied by owner: https://leroypresley66-droid.github.io/trades-reference/index.html. P7-R-02 tested on owner's device; P7-R-01 independent HTTP and service-worker checks, P7-R-03 upgrade transition, and P7-R-06 required checks remain pending. No restore or cross-device migration tested. Evidence is owner-reported, not independently observed.
+
+## December 8 mobile screenshot follow-up
+
+Owner screenshots show v2.94 dashboard, recent tools and GMAW/FCAW result rendering, visible warnings, horizontally clipped navigation and truncated CTWD selection. They support P7-R-02 visual evidence but do not independently validate numerical settings. Owner approved P8-U-01a–f additions above. Integration owns implementation; prioritize provenance and preliminary transfer safety, then navigation/controls/layout, with regression coverage per bounded change. Finish PR #8 release gate first; preserve existing pipe/fitting and mechanical priorities, user records, offline operation and all scheduled stream ownership. No app changes or technical readiness upgrades in this roadmap update.
 
 ## Cross-domain calculator behavior — user requirement, December 8
 
