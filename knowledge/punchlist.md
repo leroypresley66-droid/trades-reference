@@ -186,6 +186,12 @@ Owner: Regression + integration.
 Owner: Integration.
 
 - [ ] P8-U-01: Mobile field navigation and calculator input/output readability
+  - [ ] P8-U-01a: Mobile category navigation: expose all primary categories through accessible menu or responsive wrapping; preserve dashboard search, favorites and recent history. Test 360/390/412 CSS px and physical Android.
+  - [ ] P8-U-01b: Prevent clipped selected labels (especially CTWD); responsive full-width controls or readable selected-value text; test long labels and keyboard access.
+  - [ ] P8-U-01c: Group primary calculate action, production presets and record/procedure actions; reduce vertical scrolling without hiding warnings or required inputs; test mobile touch and desktop.
+  - [ ] P8-U-01d: Clearly distinguish generic unpaired ranges, verified manufacturer paired points and observed production settings; show source/readiness and limitations adjacent to results; do not upgrade unsupported data. Coordinate P1-001/P2-S and P8-U-02.
+  - [ ] P8-U-01e: Preserve preliminary/unqualified status and provenance when sending generic settings to procedure generator, saving and exporting; regression test transfer and existing structured records; coordinate P2-W-06/P8-U-04.
+  - [ ] P8-U-01f: Add mobile regression coverage for navigation, long labels, source visibility, action layout and procedure transfer; require existing CI, version/cache consistency and owner field acceptance before marking complete.
 - [ ] P8-U-02: Searchable and cross-referenced calculators, procedures and codes
 - [ ] P8-U-03: Saved history, frequently used materials and equipment references
 - [ ] P8-U-04: Offline functionality and user record portability/protection
@@ -243,3 +249,7 @@ Merge a09d40bd760d0e72184bb47aa36b4eab90a3bbf0: actual job logs inspected for [r
 ## December 8 physical Android verification (P7-R-02)
 
 Owner reported all seven checks passed on physical Android v2.94: displayed version, familiar calculation, existing records accessible, backup exported, airplane-mode reopen, offline calculators and records, and online recovery. Hosting URL supplied by owner: https://leroypresley66-droid.github.io/trades-reference/index.html. P7-R-02 tested on owner's device; P7-R-01 independent HTTP and service-worker checks, P7-R-03 upgrade transition, and P7-R-06 required checks remain pending. No restore or cross-device migration tested. Evidence is owner-reported, not independently observed.
+
+## December 8 mobile screenshot follow-up
+
+Owner screenshots show v2.94 dashboard, recent tools and GMAW/FCAW result rendering, visible warnings, horizontally clipped navigation and truncated CTWD selection. They support P7-R-02 visual evidence but do not independently validate numerical settings. Owner approved P8-U-01a–f additions above. Integration owns implementation; prioritize provenance and preliminary transfer safety, then navigation/controls/layout, with regression coverage per bounded change. Finish PR #8 release gate first; preserve existing pipe/fitting and mechanical priorities, user records, offline operation and all scheduled stream ownership. No app changes or technical readiness upgrades in this roadmap update.
