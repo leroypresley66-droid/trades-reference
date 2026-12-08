@@ -1,3 +1,7 @@
 # Shared technical knowledge base
 
 Each research task owns its domain JSON file. Records require stable id, source URL, edition/date, page or section, access and verification date, applicability, units, factual values or original formula, limitations, verification status, and worked tests where applicable. Keep conflicts separate. Do not publish proprietary documents, signatures or restricted text. Only independently verified records may be integrated. Existing app data is not automatically verified by migration. The integration task owns application code, version/cache updates and tests; research tasks do not edit application code. Fetch latest SHA before every write; on conflict re-read and reconcile. Track backlog, source gaps and integration status. Run existing Playwright tests where execution is available; report actual results and never claim unrun tests passed.
+
+## Research submission gate
+
+Prepare each register update on a dedicated research branch from fresh main. Run `node scripts/validate-reference.cjs` against the complete proposed tree before committing when execution is available. If local execution is unavailable, commit only to the isolated branch and require successful Reference validation and Field app tests on the exact PR head before merging. Never push unvalidated research directly to main. Reconcile concurrent register changes using fresh SHAs; retain evidence and limitations. Structural validation is not technical verification. Repository ruleset enforcement remains owner-dependent.
