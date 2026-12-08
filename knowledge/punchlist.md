@@ -68,7 +68,7 @@ Owner: Integration.
 - [x] P7-R-04: Seven repaired exceptions retired; PR #4 merged bf7a2aeb; CI 15/15 and 30/30.
 - [ ] P7-R-05: Repair remaining 13 metadata omissions via owning research streams; remove exceptions as repaired
 - [ ] P7-R-06: Verify required-check branch protection (owner settings if connector unavailable)
-- [ ] P7-R-07: Record latest post-merge CI and reconcile master punch list and rolling-offset readiness with source owner
+- [x] P7-R-07: v2.93 and v2.94 exact-head/post-merge evidence recorded; rolling offset readiness reconciled in fabrication 2c4a7e67 and 1f74a9d4.
 - [ ] P7-R-08: Retry transient connector failures once, record exact errors, distinguish blocked from unattempted work
 
 ### Welding settings and equipment — P1-001/P2-004
@@ -92,7 +92,7 @@ Owner: Settings research.
 Owner: Mechanical research.
 
 - [x] P5-M-01: Original Caleffi and Taco pages plus NIST conversion table visually inspected; eight checks passed; exact conversion and 500 approximation independently validated; published 8.01 retained separately.
-- [ ] P5-M-02: Hydronic heat transfer and inverse required GPM calculator
+- [x] P5-M-02: v2.94 merged 10099283; forward/inverse calculator implemented, 15 focused checks and 46/46 browser CI passed; live device/deployment unverified.
 - [ ] P5-M-03: Chiller capacity and chilled-water flow
 - [ ] P5-M-04: Boiler capacity and hot-water flow
 - [ ] P5-M-05: Pipe velocity and sizing
@@ -219,7 +219,7 @@ Additional stable audit defects (integration owner):
 - [x] P1-S-01: v2.93 merged e7b92e2b; unsupported fallback removed; exact-head and main CI passed.
 - [x] P8-U-05: v2.93 structured WPS protection; regression passed.
 - [x] P8-U-06: v2.93 rollback regression passed; best effort, keep backups.
-- [ ] P7-T-11: Remove duplicate superseded calculator definitions after regression verification.
+- [x] P7-T-11: v2.94 removed duplicate heat, circumference and horsepower functions; regression suite passed.
 - [ ] P8-U-07: Gradually separate source-backed datasets and application modules without losing offline support.
 
 ## December 8 verified release and integration handoff
@@ -229,3 +229,9 @@ v2.93 PR #5 merged in e7b92e2b8e3d106fb426d2a85b8bcdad0f2d1276; exact head 13e63
 P5-M-01: research commit f249c3a5, fabrication blob 3790f0467d30b3dac0cfdeda088ce80eff16a8b9, record P5-001-hydronic-sensible-heat-rate; independent scope exact US conversion with supplied properties and separately labeled approximate cold-water factor. Eight independent arithmetic checks pass. Historical published 8.01 remains a documented discrepancy; no property lookup or approved design. v2.94 candidate consumes this exact record and blob; P5-M-02 remains pending until CI and merge. Fifteen focused calculation/input checks passed precommit. Four new browser scenarios (46 executions expected across two projects); validator 17 expected after retiring repaired ESAB .045 applicability exception. P7-T-11 superseded heat/circ/hp definitions removed; P7-T-04 entered fitting deduction check added; dimensional tables not certified. Preserve existing tool IDs by appending the hydronic card, user records unchanged.
 
 Integration evidence queue: P3-003 rolling-offset geometry already tested in v2.91, source owner must reconcile stale readiness in fabrication register; no repeat development. Remaining 11 metadata gaps: settings 4, fabrication 7. Fabrication owner to prioritize miter source/metadata over duplicate inspection-only runs. Remaining P1/P2 manufacturer disputes, Y geometry, pipe tables, PQR and authorized code access stay pending/blocked until source evidence. Dec 10 audit remains scheduled. No change to cadence.
+
+## December 8 v2.94 release and completed metadata remediation
+
+PR [#6](https://github.com/leroypresley66-droid/trades-reference/pull/6) merged 10099283d09e37c5357e29de32439fcb692ccf30 after exact head c4fdb50c [reference 17/17](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48086841403) and [browser 46/46](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48086841383). Live main differed only in fabrication register; merge preserved 2c4a7e67. Post-merge [reference 17/17](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48087161878), [browser 46/46](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48087161919). App/cache v294. P5-M-02 tested, no approved design claim. P7-T-04 entered fitting deduction check passed, not validation of lookup tables. Hydronic record ID and consumed blob recorded above; current fabrication blob differs only from subsequent source updates. No user records changed.
+
+P7-R-05 / P8-002a: source repair commits 2c4a7e67 (four fields), b68a0c4b (four fields), 1f74a9d4 (three fields) complete all 20 original omissions. Latest structural CI [48087644695](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48087644695): 16 records, 0 gaps, 0 errors, 17/17. Full original Navy PDF not accessible; dates explicitly denote indexed/mirror retrieval; original figures pending. Manufacturer NPS 2 corroboration does not establish authorized edition-specific ASME B36 validation. CORE-BRIGHT 402 cm/min vs 178 IPM conflict retained; Y cutback remains blocked. Current candidate removes final 11 legacy exceptions and adds 11 deletion fixtures; mark strict validator gate tested only after exact-head and post-merge evidence. P7-R-05 metadata content complete, strict enforcement pending. Live hosting address and physical device not verified; actual GitHub Pages URL unavailable and candidate endpoint retrieval failed. Required-check branch protection remains unverified. Next: pipe velocity/head/friction research; pipe fitting dimension corroboration and permanent tests; ESAB/Lincoln conflict resolution, PQR evidence, authorized standards. Maintain Dec 10 audit; no schedule changes.
