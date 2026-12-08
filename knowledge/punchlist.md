@@ -63,7 +63,7 @@ Approved upgrade scope from the consolidated Trades Assistant review. Stable chi
 Owner: Integration.
 
 - [ ] P7-R-01: Verify deployed app and service-worker version against main; retain HTTP evidence
-- [ ] P7-R-02: Test physical Android startup, calculations, saved records and offline reload (user device required)
+- [x] P7-R-02: Owner-reported physical Android v2.94 verification, Dec 8: 7/7 checks passed; startup, calculations, saved records, backup export, airplane-mode reopen and offline operation, online recovery.
 - [ ] P7-R-03: Verify service-worker upgrade and cache synchronization without losing user records
 - [x] P7-R-04: Seven repaired exceptions retired; PR #4 merged bf7a2aeb; CI 15/15 and 30/30.
 - [x] P7-R-05: All 20 original omissions repaired; PR #7 merged a09d40bd; post-merge reference CI 48088559202: 28/28, 16 records, zero gaps/errors.
@@ -238,4 +238,8 @@ P7-R-05 / P8-002a: source repair commits 2c4a7e67 (four fields), b68a0c4b (four 
 
 ## December 8 PR #7 post-merge verification
 
-Merge a09d40bd760d0e72184bb47aa36b4eab90a3bbf0: actual job logs inspected for [reference CI](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48088559202) (28/28, 16 records, zero gaps/errors, cache v294) and [field CI](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48088559183) (46/46, 31.3 s). P7-R-05 tested; P7-R-07 evidence extended. Node 20 action warnings addressed on maintenance branch pending CI; application Node 22 unchanged. Physical Android, confirmed hosting origin and required-check settings remain pending. No technical readiness promoted.
+Merge a09d40bd760d0e72184bb47aa36b4eab90a3bbf0: actual job logs inspected for [reference CI](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48088559202) (28/28, 16 records, zero gaps/errors, cache v294) and [field CI](https://github.com/leroypresley66-droid/trades-reference/actions/runs/48088559183) (46/46, 31.3 s). P7-R-05 tested; P7-R-07 evidence extended. Node 20 action warnings addressed on maintenance branch pending CI; application Node 22 unchanged. Physical Android subsequently passed owner checks; hosting origin confirmed, independent HTTP/cache verification and required-check settings remain pending. No technical readiness promoted.
+
+## December 8 physical Android verification (P7-R-02)
+
+Owner reported all seven checks passed on physical Android v2.94: displayed version, familiar calculation, existing records accessible, backup exported, airplane-mode reopen, offline calculators and records, and online recovery. Hosting URL supplied by owner: https://leroypresley66-droid.github.io/trades-reference/index.html. P7-R-02 tested on owner's device; P7-R-01 independent HTTP and service-worker checks, P7-R-03 upgrade transition, and P7-R-06 required checks remain pending. No restore or cross-device migration tested. Evidence is owner-reported, not independently observed.
