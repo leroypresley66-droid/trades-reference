@@ -253,3 +253,11 @@ Owner reported all seven checks passed on physical Android v2.94: displayed vers
 ## December 8 mobile screenshot follow-up
 
 Owner screenshots show v2.94 dashboard, recent tools and GMAW/FCAW result rendering, visible warnings, horizontally clipped navigation and truncated CTWD selection. They support P7-R-02 visual evidence but do not independently validate numerical settings. Owner approved P8-U-01a–f additions above. Integration owns implementation; prioritize provenance and preliminary transfer safety, then navigation/controls/layout, with regression coverage per bounded change. Finish PR #8 release gate first; preserve existing pipe/fitting and mechanical priorities, user records, offline operation and all scheduled stream ownership. No app changes or technical readiness upgrades in this roadmap update.
+
+## Cross-domain calculator behavior — user requirement, December 8
+
+- Use any sufficient combination of known inputs to solve supported unknowns, including inverse equations. Return independently solvable outputs even if other inputs are missing. Never interpret blank as zero.
+- Distinguish measured, user-entered, verified reference, derived and estimated values; propagate assumptions and uncertainty to dependent outputs. Prefer exact applicable reference data; bounded interpolation only where supported. Never silently substitute incompatible gas, material or equipment data.
+- Show missing inputs only for outputs that cannot be solved; flag inconsistent or overdetermined inputs, invalid domains, units and ambiguous solutions. Do not infer qualification or equipment safety from estimates.
+- Apply to welding/rotary (current, voltage, wire feed, travel, arc energy, diameter, RPM, time), pipe/fabrication geometry, weights, and mechanical HVAC/hydronic (flow, delta T, load, head, pressure, power). Preserve explicit user choices and field observations.
+- Integration acceptance: forward/inverse round trips, partial inputs, blank vs zero, conflicting inputs, mixed units, unsupported interpolation, provenance propagation and desktop/mobile tests. Implement incrementally under integration ownership; no blanket completion claim.
