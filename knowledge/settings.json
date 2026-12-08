@@ -901,6 +901,129 @@
         "arcEnergyKjIn": "kJ/in"
       },
       "readiness": "Reference only; pending independent review; no automatic recommendations."
+    },
+    {
+      "id": "kobelco-frontiarc711-2022-045-deposition",
+      "roadmapId": "P2-S-12/P2-A-06",
+      "sourceUrl": "https://www.kobelcowelding.com/wp-content/uploads/brochures/Frontiarc-711-2022.pdf#page=2",
+      "section": "PDF p.2, Recommended welding conditions and deposition rate",
+      "edition": "October 2022",
+      "accessedOn": "2026-12-08",
+      "verifiedOn": "2026-12-08",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "integrationStatus": "pending independent technical validation",
+      "process": "FCAW-G",
+      "product": "Kobelco FRONTIARC-711",
+      "classification": [
+        "E71T-1C H8",
+        "E71T-1M H8",
+        "E71T-12C H8",
+        "E71T-12M H8"
+      ],
+      "material": "carbon steel; specific base grade not established by operating table",
+      "polarity": "DCEP (older manufacturer sheet, uploaded copy)",
+      "applicability": "Exact .045 in FRONTIARC-711, 3/4 in wire stick-out; table voltages for 100% CO2; manufacturer gives 2 V lower for 75% Ar/25% CO2. Not CTWD. Classification-family comparison only until exact product/setup confirmed.",
+      "units": {
+        "diameter": "in",
+        "wireFeed": "in/min",
+        "current": "A",
+        "voltage": "V",
+        "deposition": "lb/hr",
+        "stickOut": "in"
+      },
+      "points": [
+        {
+          "wfs": 140,
+          "amps": 120,
+          "voltageCO2": [
+            23,
+            26
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            21,
+            24
+          ],
+          "deposition": 4,
+          "stickOut": 0.75
+        },
+        {
+          "wfs": 200,
+          "amps": 160,
+          "voltageCO2": [
+            25,
+            28
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            23,
+            26
+          ],
+          "deposition": 6,
+          "stickOut": 0.75
+        },
+        {
+          "wfs": 290,
+          "amps": 200,
+          "voltageCO2": [
+            27,
+            30
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            25,
+            28
+          ],
+          "deposition": 8,
+          "stickOut": 0.75
+        },
+        {
+          "wfs": 330,
+          "amps": 220,
+          "voltageCO2": [
+            27,
+            30
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            25,
+            28
+          ],
+          "deposition": 9,
+          "stickOut": 0.75
+        },
+        {
+          "wfs": 400,
+          "amps": 250,
+          "voltageCO2": [
+            28,
+            30
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            26,
+            28
+          ],
+          "deposition": 10.5,
+          "stickOut": 0.75
+        }
+      ],
+      "evidenceType": "published approximate paired settings and deposition rows",
+      "limitations": "Gas-specific voltage adjustment applies only to this product. No separately measured C25 current or deposition curve, travel speed, bead area, pass-specific range or qualification; do not assume CO2 deposition rate independently validated for C25. Do not extrapolate or treat ranges as a class-wide mapping. Uploaded historical version says voltage measured at feeder. Historical and 2022 sources differ for 1/16 in 190 IPM stick-out, excluded here. At 265 IPM neither .045 neighboring row is an exact match. Weldcote .045 ranges and Lincoln 71A85/HD-M paired data are different products; do not pool them.",
+      "readiness": "Reference only pending independent technical validation, not automatic setpoint recommendation.",
+      "workedTests": [
+        {
+          "input": "Five .045 rows from uploaded older FRONTIARC-711 p2 compared with manufacturer October 2022 p2",
+          "expected": "5/5 WFS/current/voltage/deposition rows equal; all 3/4 in stick-out",
+          "status": "passed visual transcription comparison; same manufacturer not independent welding trial"
+        },
+        {
+          "input": "290 IPM, 27–30 V CO2",
+          "expected": "25–28 V using source-specific 2 V adjustment",
+          "status": "arithmetic checked; no C25 travel inference"
+        },
+        {
+          "input": "8 lb/hr, user-supplied deposited area 0.05 in², density .283 lb/in³",
+          "expected": 9.422850412249705,
+          "status": "illustrative mass balance only; not a prescribed travel speed"
+        }
+      ],
+      "corroboration": "User-uploaded historical FRONTIARC-711 three-page brochure p2, visually inspected; manufacturer 2022 PDF p2 visually inspected. Both agree in .045 rows."
     }
   ],
   "backlog": [
