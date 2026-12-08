@@ -210,3 +210,14 @@ Owner: Integration + audit.
 - January: broader field usability and mature reference coverage. Dates are provisional, gated by evidence, not promises.
 
 On 01/13 regression: 01 independent math, 13 permanent regression handoff; 04/16 codes: existing metadata then new authorities; 05/17 settings: conflict/metadata then expansion; 06/18 procedures: corroboration then expansion; 07/19 fabrication: existing geometry/metadata then new dimensions; 09/21 integration: release gate and reliability first, then ready record; 11/23 mechanical: hydronic validation then building systems expansion. One bounded objective per occurrence; preserve original ownership and frequency. Audit tracks productive outputs and blockers against IDs. No schedule or investment changes.
+
+## December 7 audit corrective release candidate — v2.93
+
+Scope: P1-001/P2-004 (withhold unsupported WFS extrapolation, assumed endpoint interpolation, cross-gas heuristic; retain listed reference points and explicit limits), P8-U-04/P7-T-08 (route structured procedures out of generic text editor; snapshot and best-effort rollback of record and ledger writes on restore failure), P7-T-02 (heat input regression), P8-002a (retire repaired cfr192241 access-date exception; now 12 actual omissions). No new technical data or record consumption. Six focused precommit checks passed on point formatting and storage transaction behavior. Candidate includes four new browser scenarios (38 executions expected across two projects) and one new validator mutation (16 expected); do not claim CI passed until logs inspected. Parent statuses unchanged pending full scope. After merge, record exact CI and release evidence; verify deployment/device and continue hydronic review, WPS and pipefitting validation. Backup rollback is best effort under persistent storage failure; user must export backup first. No source readiness upgraded.
+
+Additional stable audit defects (integration owner):
+- [ ] P1-S-01: Prevent unsupported WFS fallback, cross-gas estimates and automatic interpolated chart rows (candidate v2.93; CI pending).
+- [ ] P8-U-05: Protect structured WPS from generic editing (candidate v2.93; CI pending).
+- [ ] P8-U-06: Roll back partial restore on storage failure, explicitly report incomplete rollback (candidate v2.93; CI pending).
+- [ ] P7-T-11: Remove duplicate superseded calculator definitions after regression verification.
+- [ ] P8-U-07: Gradually separate source-backed datasets and application modules without losing offline support.
