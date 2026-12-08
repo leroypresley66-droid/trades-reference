@@ -448,8 +448,8 @@
       "sourceUrl": "https://josefgases.com/product_ref/spec-sheets/248000044.pdf",
       "edition": "ESAB 237-en_US_FactSheet_Main-01, October 2016",
       "section": "Recommended Welding Parameters, PDF pages 2–3",
-      "accessedOn": "2026-12-05",
-      "verifiedOn": "2026-12-06",
+      "accessedOn": "2026-12-08",
+      "verifiedOn": "2026-12-08",
       "verificationStatus": "source-checked; original tables visually checked",
       "integrationStatus": "reference-only; pending integration review",
       "process": "FCAW-G",
@@ -597,6 +597,11 @@
           "input": "Six existing 0.045 in WFS ranges compared to visually checked table rows",
           "expected": "6/6 exact endpoint matches",
           "status": "passed; transcription check only"
+        },
+        {
+          "input": "Recompare six existing .045 in rows against rendered 2016 PDF pp.2–3, all four range columns",
+          "expected": "6/6 exact row matches",
+          "status": "passed 2026-12-08; transcription only, not independent manufacturer or field validation"
         }
       ],
       "readiness": "Gas-specific reference ranges only; no automatic setpoint selection.",
@@ -607,7 +612,9 @@
           3
         ],
         "result": "Visually inspected original rendered PDF tables: page 2 explicitly CO2, page 3 explicitly 75% Ar/25% CO2. All six 0.045 in rows match existing register. TTW heading retained; no CTWD equivalence established. Independent manufacturer corroboration still pending."
-      }
+      },
+      "applicability": "Exact Dual Shield 7100 Ultra 0.045 in mild-steel FCAW-G wire, separate 100% CO2 and 75% Ar/25% CO2 ranges. Manufacturer lists general structural fabrication, railcar and earth-moving equipment applications (2016 fact sheet p.1); no specific base grade, joint or thickness qualification inferred.",
+      "roadmapId": "P2-S-02"
     },
     {
       "id": "esab-ds7100ultra-2016-052-gas-ranges",
