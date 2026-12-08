@@ -227,17 +227,18 @@
       "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=21",
       "edition": "Caleffi idronics No. 12, Hydronic Fundamentals",
       "section": "PDF pp. 21–22, formulas 5-2 and 5-3",
-      "accessedOn": "2026-12-07",
-      "verifiedOn": "2026-12-07",
-      "verificationStatus": "source-checked",
+      "accessedOn": "2026-12-08",
+      "verifiedOn": "2026-12-08",
+      "verificationStatus": "independently validated",
       "applicability": "Steady single-phase liquid heat transfer across hydronic heating or chilled-water equipment.",
       "units": "US gpm, delta degrees F, lb/ft³, Btu/(lb·°F), Btu/h",
       "formula": "Source Q=8.01*density*cp*gpm*abs(deltaF); exact dimensional coefficient=60*231/1728=8.0208333333; approximate cold water Q=500*gpm*abs(deltaF). Inverse flow requires nonzero deltaF.",
       "corroboration": [
         "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_24_NA_Fundamentals%20of%20heat%20metering%20in%20hydronic%20systems.pdf#page=7",
-        "https://www.tacocomfort.com/wp-content/uploads/2019/08/TD10_selecting_circulators_2015.pdf#page=1"
+        "https://www.tacocomfort.com/wp-content/uploads/2019/08/TD10_selecting_circulators_2015.pdf#page=1",
+        "https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf#page=18"
       ],
-      "access": "Manufacturer indexed formula text inspected; original page image not inspected.",
+      "access": "Original Caleffi PDF printed p.21 (formula 5-2, 5-3, Fig 5-5) and Taco TD10 2015-08-03 PDF p.1 visually inspected on 2026-12-08. NIST HB44 2024 Appendix C p.C-18 visually checked for exact gallon and cubic-foot factors.",
       "tests": [
         {
           "gpm": 100,
@@ -288,23 +289,96 @@
           "actual": 100000,
           "expected": 100000,
           "pass": true
+        },
+        {
+          "check": "exact US volumetric coefficient vs metric-volume mass balance",
+          "flow": 100,
+          "deltaF": 10,
+          "density": 62.4,
+          "cp": 1,
+          "actual": 500500,
+          "expected": 500500,
+          "pass": true
+        },
+        {
+          "check": "exact US volumetric coefficient vs metric-volume mass balance",
+          "flow": 5,
+          "deltaF": 13,
+          "density": 61.38,
+          "cp": 0.998,
+          "actual": 31936.717312500004,
+          "expected": 31936.7173125,
+          "pass": true
+        },
+        {
+          "check": "exact US volumetric coefficient vs metric-volume mass balance",
+          "flow": 1.5,
+          "deltaF": 18,
+          "density": 61.96,
+          "cp": 1,
+          "actual": 13418.212500000001,
+          "expected": 13418.212499999998,
+          "pass": true
+        },
+        {
+          "check": "exact US volumetric coefficient vs metric-volume mass balance",
+          "flow": 10,
+          "deltaF": 20,
+          "density": 62.4,
+          "cp": 1,
+          "actual": 100100,
+          "expected": 100100,
+          "pass": true
+        },
+        {
+          "check": "exact US volumetric coefficient vs metric-volume mass balance",
+          "flow": 0,
+          "deltaF": 20,
+          "density": 62.4,
+          "cp": 1,
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "exact US volumetric coefficient vs metric-volume mass balance",
+          "flow": 10,
+          "deltaF": 0,
+          "density": 62.4,
+          "cp": 1,
+          "actual": 0,
+          "expected": 0,
+          "pass": true
+        },
+        {
+          "check": "inverse exact mass balance",
+          "actual": 9.99000999000999,
+          "expected": 9.99000999000999,
+          "pass": true
+        },
+        {
+          "check": "Taco TD10 water approximation, example 1",
+          "actual": 10,
+          "expected": 10,
+          "pass": true
         }
       ],
       "conflicts": [
-        "Source coefficient 8.01 differs from exact US gallon conversion by 0.1351%; all three initial 0.1% tolerance checks failed. Retain both coefficients; subsequent 0.2% approximate-reference checks passed, not exact equivalence. Prefer exact dimensional coefficient for future calculation after review."
+        "Source coefficient 8.01 differs from exact US gallon conversion by 0.1351%; all three initial 0.1% tolerance checks failed. Retain both coefficients; subsequent 0.2% approximate-reference checks passed, not exact equivalence. Prefer exact dimensional coefficient for future calculation after review.",
+        "Original Caleffi printed p.21 confirms 8.01 and 500, but example prose interchanges formula numbers. Exact US-unit conversion is 60*231/1728 = 8.020833333333333; no assertion that the publisher intended a typo. Preserve published 8.01 as a distinct historical formula, do not use it in exact-conversion mode."
       ],
       "limitations": "500 factor is approximate for cold water, not universal for hot water or glycol. Use representative fluid properties; examples are assumed or source example values, not property lookups. No steam, latent heat, equipment selection or approved design.",
-      "readiness": "Cold-water inverse estimate independently corroborated; exact coefficient independently derived and round-trip checked. Retain source-checked overall pending integration review of 8.01 discrepancy and input validation.",
-      "nextAction": "Integration review exact dimensional formula separately from published approximate coefficients; implement forward/inverse with finite positive density and cp, nonnegative flow/load, reject zero delta T for inverse; add browser tests.",
+      "readiness": "Independently validated only for exact dimensional sensible-heat calculation with user-supplied representative fluid properties and the separately labeled approximate cold-water factor 500. Integration eligible for these two modes, not publisher 8.01, property tables, pump selection or approved design.",
+      "nextAction": "Integrate forward and inverse calculation with explicit units, input validation, clear approximation labels, and regression tests. Track consumed record ID and register SHA.",
       "independentReview": {
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "roadmapId": "P5-M-01",
         "sourceUrl": "https://www.tacocomfort.com/wp-content/uploads/2019/08/TD10_selecting_circulators_2015.pdf#page=1",
         "edition": "Taco Technical Data TD10, Selecting Circulators, 2015 filename",
         "section": "PDF page 1, Formula 1 and Example 1",
-        "access": "Indexed manufacturer excerpt inspected; original page image not inspected.",
-        "evidence": "Independent manufacturer confirms inverse cold-water estimate, 100000 Btu/h at 20 F gives 10 US gpm. Exact dimensional inverse gives 9.99000999000999 gpm with assumed density 62.4 lb/ft³ and cp 1 Btu/lb°F. Exact conversion 60*231/1728; independent mass balance agrees. Taco corroborates approximate 500 only, not Caleffi 8.01. No glycol constants adopted.",
-        "limitations": "Use actual fluid properties; no pump selection or approved design. Reject zero delta T for inverse flow; implementation tests pending."
+        "access": "Original Taco and Caleffi page images and NIST conversion table visually inspected",
+        "evidence": "Exact US gallon is 231 cubic inches; cubic foot is 1728 cubic inches. Independent liter-based conversion uses 3.785411784 L/gal and 28.316846592 L/ft³. Eight checks passed; Taco 100000 Btu/h at 20°F gives 10 US gpm under approximate water model.",
+        "limitations": "Exact conversion factor does not make assumed fluid properties or equipment sizing exact. Published 8.01 difference retained; no automatic fluid properties."
       }
     }
   ],
