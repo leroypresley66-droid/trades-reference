@@ -47,7 +47,9 @@ test('welding reference points are not interpolated and missing WFS stays missin
  await start(page);await tab(page,'welding');
  const result=await page.evaluate(()=>{
   const points=referencePointRows([[175,145,'22–25'],[250,185,'23–28']]);
-  for(const [id,v] of Object.entries({industrialMaterial:'Carbon steel',industrialThickness:'1/8 in',industrialProcess:'GMAW short circuit',indWire:'ER70S-6 .035 in',indGas:'75% Ar / 25% CO2',indPol:'DCEP',indPos:'Flat'}))document.getElementById(id).value=v;
+  const selections={industrialMaterial:'Carbon steel',industrialProcess:'GMAW short circuit',industrialThickness:'1/8 in',indWire:'ER70S-6 .035 in',indGas:'75% Ar / 25% CO2',indPol:'DCEP',indPos:'Flat'};
+  for(const [id,v] of Object.entries(selections)){const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));}
+  for(const [id,v] of Object.entries(selections))if(document.getElementById(id).value!==v)throw Error('Fixture selection missing: '+id);
   recommendIndustrial();return {points,text:document.getElementById('recResult').textContent};
  });
  expect(result.points).toEqual(['145 A | 175 IPM | 22–25 V','185 A | 250 IPM | 23–28 V']);
@@ -58,7 +60,7 @@ test('structured WPS cannot be altered through generic record editor',async({pag
  const before={title:'Protected draft',date:'test',text:'Draft',format:'wps-v1',fields:{number:'GTAW-005',revision:'0'},passes:{Root:{process:'GTAW'}}};
  await page.evaluate(r=>{put('procedures',[r]);render();},before);await tab(page,'notes');
  const row=page.locator('#allNotes .card').filter({hasText:'Protected draft'});await expect(row.getByRole('button',{name:'Edit',exact:true})).toHaveCount(0);
- await row.getByRole('button',{name:'Open saved procedure'}).click();await expect(page.locator('#records')).toBeVisible();await expect(page.locator('#savedProcedures').getByRole('button',{name:'Open formatted procedure'})).toBeAttached();
+ await row.getByRole('button',{name:'Open saved procedure'}).click();await expect(page.locator('#records')).toBeVisible();const saved=page.locator('#savedProcedures details').filter({hasText:'Protected draft'});await saved.locator('summary').click();await expect(saved.getByRole('button',{name:'Open formatted procedure'})).toBeVisible();
  expect(await page.evaluate(()=>get('procedures'))).toEqual([before]);
 });
 test('backup write failure rolls back record changes',async({page})=>{
