@@ -1,0 +1,150 @@
+'use strict';
+
+const procedureTableDrafts = (() => {
+  const fields = [
+    ['test','Test / procedure ID'], ['process','Process'], ['size','Size / schedule'],
+    ['wall','Wall / SDR'], ['filler','Filler metal'], ['notes','Table notes']
+  ];
+  const catalog = procedureTestSheets.flatMap(sheet => sheet.rows.split('\n').map(line => ({
+    ...Object.fromEntries(line.split('|').map((value,i) => [fields[i][0],value])),
+    source: 'User-supplied test table · ' + sheet.file
+  })));
+  const form = $('testDraftForm'), picker = $('testDraftChoice'), output = $('testDraftOutput');
+  const custom = 'custom';
+  let current = null;
+  const inputs = new Map();
+  const missing = 'Not specified';
+  const value = text => text && text !== '—' ? text : missing;
+
+  for (const [i,row] of catalog.entries()) {
+    picker.add(new Option(row.test + ' · ' + row.size + ' · ' + row.process,String(i)));
+  }
+  picker.add(new Option('Enter another procedure…',custom));
+  for (const [key,name] of fields) {
+    const label = document.createElement('label'), input = document.createElement('input');
+    label.append(name,input);
+    $('testDraftFields').append(label);
+    inputs.set(key,input);
+  }
+
+  function panel(title, entries) {
+    const box = document.createElement('section'), heading = document.createElement('h3');
+    box.className = 'wpsPanel';
+    heading.textContent = title;
+    box.append(heading);
+    for (const [label,text] of entries) {
+      const line = document.createElement('p'), strong = document.createElement('b');
+      strong.textContent = label + ' · ';
+      line.append(strong,value(text));
+      box.append(line);
+    }
+    return box;
+  }
+
+  function renderDraft() {
+    const row = current;
+    output.replaceChildren();
+    $('testDraftActions').hidden = !row?.test || !row?.process;
+    if ($('testDraftActions').hidden) return;
+    const sheet = document.createElement('article'), title = document.createElement('h2');
+    sheet.className = 'wpsSheet';
+    title.textContent = row.test + ' · ' + row.process + ' procedure draft';
+    const notice = document.createElement('p');
+    notice.className = 'wpsNotice';
+    notice.textContent = 'Preliminary planning draft · approval and test instructions required';
+    sheet.append(title,notice,panel('Test coupon',[
+      ['Size / schedule',row.size],['Wall / SDR',row.wall],['Process',row.process],
+      ['Filler metal as listed',row.filler],['Notes as listed',row.notes]
+    ]));
+    const notes = row.notes || '';
+    const arc = /^(TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW)(?:[ /+-]+(?:TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW))*$/i.test(row.process);
+    if (arc) {
+      const positions = notes.match(/\b[1-6][GF]\b/gi)?.join(' and ');
+      const sequence = /half tig \/ fill & cap stick/i.test(notes) ? notes : '';
+      const progression = /root-down \/ balance-up|downhill/i.exec(notes)?.[0];
+      const gas = notes.match(/\d+%\s*Argon\s*\/\s*\d+%\s*CO2/i)?.[0];
+      sheet.append(panel('Setup and passes',[
+        ['Position',positions],['Progression',progression],['Pass sequence',sequence],
+        ['Joint / backing',notes.match(/Backing Ring|Aluminum Chill Ring|Aluminum J-Bevel|Narrow Groove|Structural Fillet/i)?.[0]],
+        ['Shielding gas',gas]
+      ]));
+      if (row.test === 'UA-86' && row.process === 'TIG/STICK' && row.filler.includes('E71T-1')) {
+        sheet.append(panel('Source discrepancy',[['Confirm with the test center','The row lists TIG/STICK alongside ER70S-2 or E71T-1. Confirm the intended process and filler before assigning passes.']]));
+      }
+    }
+    const process = row.process.toUpperCase();
+    if (arc) {
+      sheet.append(panel('Variables requiring a procedure source',[
+        ['Base material specification / grade',''],['Joint dimensions and root opening',''],
+        ['Electrode / wire diameter',''],['Current / polarity',''],['Voltage / travel speed',''],
+        ['Preheat / interpass limits','']
+      ]));
+    } else if (process === 'BCW') {
+      sheet.append(panel('Plastic fusion setup',[
+        ['Pipe material designation',''],['Fusion equipment / method details',''],['Facing and alignment',''],
+        ['Heater temperature',''],['Fusion pressure and timing',''],['Cooling time','']
+      ]));
+    } else if (['BRAZING','SOLDER'].includes(process)) {
+      sheet.append(panel(process === 'BRAZING' ? 'Brazing setup' : 'Soldering setup',[
+        ['Tube / fitting materials',''],['Joint clearance',''],['Flux',''],
+        ['Heating method',/Manual Torch Brazing/i.test(notes) ? 'Manual torch' : ''],
+        ['Heating limits','']
+      ]));
+    }
+    sheet.append(panel('Procedure review',[
+      ['Governing document / edition',''],['Examination and acceptance criteria',''],
+      ['Additional details entered by the user',row.details],
+      ['Source',row.source],
+      ['Qualification evidence','Not supplied with this draft']
+    ]));
+    output.append(sheet);
+  }
+
+  function selectRow() {
+    const isCustom = picker.value === custom;
+    $('testDraftFields').hidden = !isCustom;
+    current = isCustom ? {source:'User-entered table row'} : picker.value === '' ? null : {...catalog[Number(picker.value)]};
+    for (const input of inputs.values()) input.value = '';
+    $('testDraftDetails').value = '';
+    $('testDraftDetailsGroup').hidden = !current;
+    $('testDraftStatus').textContent = '';
+    renderDraft();
+  }
+
+  picker.addEventListener('change',selectRow);
+  form.addEventListener('input',event => {
+    if (!current || event.target === picker) return;
+    if (picker.value === custom) {
+      for (const [key,input] of inputs) current[key] = input.value.trim();
+    }
+    current.details = $('testDraftDetails').value.trim();
+    $('testDraftStatus').textContent = '';
+    renderDraft();
+  });
+  $('testDraftSave').onclick = () => {
+    if (!current?.test || !current.process) return;
+    const title = current.test + ' · ' + [current.size,current.process].filter(Boolean).join(' · ');
+    const rows = get('procedures');
+    rows.push({...current, title, date:new Date().toLocaleString(), format:'table-draft-v1', text:output.innerText});
+    put('procedures',rows);
+    render();
+    $('testDraftStatus').textContent = 'Saved in Welding Records: ' + title;
+  };
+  $('testDraftDownload').onclick = () => pgFile(output.innerHTML,'Test procedure draft','test-procedure-draft.html');
+  function open(saved) {
+    document.querySelector('#tabs button[data-tab="procedures"]').click();
+    $('testDraftPanel').open = true;
+    const i = catalog.findIndex(row => row.source === saved.source && fields.every(([key]) => row[key] === saved[key]));
+    picker.value = i < 0 ? custom : String(i);
+    selectRow();
+    current = Object.fromEntries(fields.map(([key])=>[key,saved[key] || '']));
+    current.source = saved.source;
+    current.details = saved.details || '';
+    for (const [key,input] of inputs) input.value = current[key];
+    $('testDraftDetails').value = current.details;
+    renderDraft();
+    $('testDraftPanel').scrollIntoView({block:'start'});
+  }
+  selectRow();
+  return {open};
+})();
