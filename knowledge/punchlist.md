@@ -325,3 +325,7 @@ Exact B31.9 lookup opens scan page 13 (printed page 1, §900) of the 88-page 201
 ## December 9 edition readers — P6-C-01 through P6-C-07
 
 Inventory and read the original document by code and edition. Public scan records specify the archive item, original PDF and number of leaves. The federal PDFs preserve the complete identified sections and printed pages of the 2025 CFR, sourced from the GovInfo URLs in the app. Users can also read multiple authorized PDF volumes locally, optionally retain them on their device by code, and remove saved copies. The device PDF shelf is separate from the existing field-record backup. Keep publication, legal adoption, amendments and availability distinct. For additional volumes or amendments, verify the same edition and label each component. Leave full-text gaps explicit.
+
+## In-document PDF lookup — P8-U-09 / P6-C-07
+
+v2.104 adds phrase and paragraph-number lookup within the open public or on-device PDF. Results navigate to the source page in that document. Search coverage depends on the PDF text layer. Image-only archive readers still use scan navigation. Desktop and Android emulation exercise multi-page matches, missed terms and switching to a different local volume.

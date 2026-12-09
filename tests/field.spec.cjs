@@ -291,3 +291,33 @@ test('complete regulatory PDF and separate local volumes render in the app', asy
   await pdf.getByRole('button', {name:'Read saved PDF'}).click();
   await expect(pdf.locator('canvas')).toHaveAttribute('aria-label',/192-241.pdf, page 1/);
 });
+
+test('finds text in the open PDF and clears results when switching volumes', async ({page}) => {
+  await start(page);
+  await tab(page, 'codes');
+  await page.locator('#codeLibrarySearch').fill('49 CFR 195.3 2025');
+  const pdf = page.locator('#codeSearchResults trades-pdf-reader').first();
+  const find = pdf.getByRole('searchbox', {name:'Find in this PDF'});
+  const status = pdf.locator('[data-find-status]');
+  const pages = pdf.getByLabel('Matching pages');
+  await find.fill('  scada   displays  ');
+  await find.press('Enter');
+  await expect(status).toContainText('matching page');
+  await expect(pdf.locator('canvas')).toHaveAttribute('aria-label', /page 2$/);
+  await find.fill('195.3');
+  await find.press('Enter');
+  await expect(status).toContainText('matching pages.');
+  await pages.selectOption('2');
+  await expect(pdf.locator('canvas')).toHaveAttribute('aria-label', /page 2$/);
+  await find.fill('unfindable987654');
+  await find.press('Enter');
+  await expect(status).toContainText('No matches');
+  await expect(pages).toBeHidden();
+  await pdf.locator('input[type=file]').setInputFiles(require('path').resolve(__dirname, '../documents/cfr-2025/192-241.pdf'));
+  await expect(pdf.locator('canvas')).toHaveAttribute('aria-label', /192-241.pdf, page 1$/);
+  await expect(find).toHaveValue('');
+  await expect(status).toHaveText('');
+  await find.fill('inspection');
+  await find.press('Enter');
+  await expect(status).toContainText('matching page');
+});
