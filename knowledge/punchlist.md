@@ -125,7 +125,7 @@ Owner: Fabrication research.
 
 - [ ] P4-F-01: Centered branch saddle ordinates and unequal-OD saddles
 - [ ] P4-F-02: Lateral branches
-- [ ] P4-F-03: Resolve 110-degree Y cutback conflict with original figure/table and independent authority; keep blocked until resolved
+- [x] P4-F-03: Equal-OD Y quarter-line geometry resolved for Pipefitting in v2.106. Figure 2-31, Table 2-1 and an independent miter development checked. The 110° printed value remains historical only. See P4-001-navy-equal-od-y-cutback.
 - [ ] P4-F-04: Validated Y-connection layouts
 - [ ] P4-F-05: Segmented elbows and miters
 - [ ] P4-F-06: Concentric and eccentric reducer layouts
