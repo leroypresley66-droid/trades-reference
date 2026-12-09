@@ -491,3 +491,21 @@ test('process and both metals drive explicit pass filler choices',async({page})=
   await expect(choices).toContainText('ER309L');
   await expect(choices).not.toContainText('ER70S');
 });
+
+test('CO2 root fills a linked reference row without replacing entered values',async({page})=>{
+  await start(page);await tab(page,'procedures');
+  for(const [id,value] of Object.entries({pg_mat:'Carbon steel',pgp_process:'GMAW short circuit',pgp_wire:'ER70S-6 .035 in',pgp_gas:'100% CO2',pgp_pol:'DCEP'}))
+    await page.locator('#'+id).selectOption(value);
+  await page.getByRole('button',{name:'Fill supported blanks for this pass'}).click();
+  await expect(page.locator('#pgp_ctwd')).toHaveValue('3/8–1/2 in');
+  await page.getByRole('button',{name:'150 IPM · 19 V · ≈120 A'}).click();
+  for(const [key,value] of Object.entries({volts:'19',wfs:'150',amps:'120',gas:'100% CO2',travel:'',flow:'30–50 CFH (product reference range)'}))
+    await expect(page.locator('#pgp_'+key)).toHaveValue(value);
+  await expect(page.locator('#pgp_basis')).toHaveValue(/Lincoln SuperArc L-56/);
+  await page.locator('#pg_pass').selectOption('Fill');
+  await expect(page.locator('#pgp_wfs')).toHaveValue('');
+  await page.locator('#pg_pass').selectOption('Root');
+  await expect(page.locator('#pgp_wfs')).toHaveValue('150');
+  await page.locator('#pgp_gas').selectOption('75/25 Ar/CO2');
+  await expect(page.locator('#pg_chartChoices button')).toHaveCount(0);
+});
