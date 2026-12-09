@@ -339,3 +339,5 @@ v2.104 adds phrase and paragraph-number lookup within the open public or on-devi
 | P3-rolling-offset-navy | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Pipe → Rolling offset | rolling offset dedicated calculator: travel, advance and invalid inputs |
 
 P5-M-05 covers average velocity and inverse flow at a supplied actual inside diameter. Pipe sizing limits and friction remain separate research items. The release commit and exact-head test runs are recorded in issue #20.
+
+P4-F-01 — v2.107 Pipefitting branch saddle ordinates support centered and signed lateral offsets, preset and custom open angles, and full-wrap tangent limits. Uses the near-side OD intersection and a common sampled-station reference. Browser checks compare all station marks with an independent cylinder intersection, including mirrored offsets and an obtuse angle. Header openings, wall penetration and weld preparation are separate layouts.
