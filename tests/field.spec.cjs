@@ -252,3 +252,42 @@ test('B31.9 opens the historical scan in place, navigates and respects an explic
   await input.fill('ASME section 9');
   await expect(results.locator('.code-reader img')).toHaveAttribute('src', /gov.law.asme.bpvc.ix.2010\/page\/n6_w1200.jpg$/);
 });
+
+test('edition readers cover code families and preserve edition boundaries', async ({page}) => {
+  await page.route('https://archive.org/**', route => route.abort());
+  await start(page);
+  await tab(page, 'codes');
+  const input = page.locator('#codeLibrarySearch');
+  const result = page.locator('#codeSearchResults article').first();
+  for (const [query, edition] of [['NEC','2017'], ['API 1104','2005'], ['ASME B31.3','2020'], ['BPVC Section I','2010'], ['NFPA 70E','2024']]) {
+    await input.fill(query);
+    await expect(result.locator('details.code-reader[open] summary')).toContainText(edition);
+  }
+  await input.fill('ASME section 8 division 2');
+  await expect(result.locator('trades-pdf-reader summary')).toContainText('VIII Division 2');
+  await input.fill('B31.1 2026');
+  await expect(page.locator('#codeSearchResults .code-reader')).toHaveCount(0);
+});
+
+test('complete regulatory PDF and separate local volumes render in the app', async ({page}) => {
+  await start(page);
+  await tab(page,'codes');
+  await page.locator('#codeLibrarySearch').fill('49 CFR 192.7 2025');
+  const pdf=page.locator('#codeSearchResults trades-pdf-reader').first();
+  await expect(pdf.locator('canvas')).toBeVisible();
+  await pdf.getByRole('button',{name:'Next',exact:true}).click();
+  await expect(pdf.locator('canvas')).toHaveAttribute('aria-label',/page 2$/);
+  const dir=require('path').resolve(__dirname,'../documents/cfr-2025');
+  await pdf.locator('input[type=file]').setInputFiles([dir+'/192-241.pdf',dir+'/195-3.pdf']);
+  await expect(pdf.locator('canvas')).toHaveAttribute('aria-label',/192-241.pdf, page 1/);
+  await pdf.locator('[data-files] select').selectOption('1');
+  await expect(pdf.locator('canvas')).toHaveAttribute('aria-label',/195-3.pdf, page 1/);
+  await pdf.getByRole('button', {name:'Save selected PDFs on this device'}).click();
+  await expect(pdf.locator('[data-storage]')).toContainText('Saved on this device');
+  await page.reload();
+  await tab(page,'codes');
+  await page.locator('#codeLibrarySearch').fill('49 CFR 192.7 2025');
+  await expect(pdf.locator('[data-saved] select option')).toHaveCount(2);
+  await pdf.getByRole('button', {name:'Read saved PDF'}).click();
+  await expect(pdf.locator('canvas')).toHaveAttribute('aria-label',/192-241.pdf, page 1/);
+});

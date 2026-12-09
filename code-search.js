@@ -11,6 +11,7 @@
       .replace(/\b(asme|bpvc)\s+(\d+)\b/g, '$1 section $2')
       .replace(/\bsection\s+(\d+)\b/g, (whole, number) =>
         sections[number - 1] ? 'section ' + sections[number - 1] : whole)
+      .replace(/\b(?:section|bpvc)\s+i\b/g, 'sectionone')
       .replace(/\b(?:section|bpvc)\s+(?=[ivx]+\b)/g, '')
       .replace(/\b(qw|b31|d1)\s*[-.]?\s*(\d+)/g, '$1$2')
       .replace(/\b(nfpa|api)\s*(?=\d)/g, '$1 ')
@@ -28,10 +29,13 @@
     return [...group.querySelectorAll('.codeLibraryEntry')].map(node => {
       const title = node.querySelector('strong')?.textContent || node.querySelector('p').firstChild.textContent;
       const body = [...node.querySelector('p').childNodes].map(child => child.textContent).join(' ');
+      const descriptor = node.dataset;
+      const edition = codeEditions[descriptor.archive];
+      const identifier = descriptor.standard || '';
       return {
-        node, heading,
+        node, heading, identifier,
         title: new Set(terms(title)),
-        words: new Set(terms([family, heading, body, node.dataset.keywords].join(' ')))
+        words: new Set(terms([family, heading, body, identifier, edition?.year, descriptor.edition, identifier && 'code pdf', node.dataset.keywords].join(' ')))
       };
     });
   });
@@ -39,23 +43,15 @@
   function matches(value) {
     const words = [...new Set(terms(value))];
     if (!words.length) return [];
-    return entries.filter(entry => words.every(word => entry.words.has(word)))
-      .sort((a, b) => words.filter(word => b.title.has(word)).length -
-                      words.filter(word => a.title.has(word)).length);
-  }
-
-  const documents = {
-    b319: {
-      title: 'ASME B31.9-2014', year: '2014', item: 'pub.cfr.asme.b31.09.2014',
-      file: 'asme.b31.09.2014.pdf', pages: 88, start: 13,
-      bookmarks: [['Cover', 1], ['Contents', 5], ['Scope · §900', 13], ['Design · §901', 21]]
-    },
-    ix: {
-      title: 'ASME BPVC Section IX-2010', year: '2010', item: 'gov.law.asme.bpvc.ix.2010',
-      file: 'asme.bpvc.ix.2010.pdf', pages: 357, start: 7,
-      bookmarks: [['Title page', 3], ['Contents', 7]]
+    function score(entry) {
+      let value = words.filter(word => entry.title.has(word)).length * 3;
+      const info = entry.node.dataset;
+      if (info.archive || info.publicPdf || info.onlinePdf) value++;
+      return value;
     }
-  };
+    return entries.filter(entry => words.every(word => entry.words.has(word)))
+      .sort((a, b) => score(b) - score(a));
+  }
 
   function makeReader(doc, expanded) {
     const reader = document.createElement('details');
@@ -80,7 +76,8 @@
       const jumps = document.createElement('select');
       jumps.setAttribute('aria-label', 'Jump to a section of ' + doc.title);
       jumps.add(new Option('Jump to…', ''));
-      doc.bookmarks.forEach(([name, page]) => jumps.add(new Option(name, String(page))));
+      const bookmarks = doc.bookmarks || [['Cover', 1]];
+      bookmarks.forEach(([name, page]) => jumps.add(new Option(name, String(page))));
       const view = document.createElement('div');
       view.className = 'scan-view';
       const status = document.createElement('p');
@@ -94,14 +91,14 @@
       pdf.rel = 'noopener noreferrer';
       pdf.textContent = 'Original PDF · ' + doc.title;
       reader.append(jumps, controls, status, retry, view, pdf);
-      let current = doc.start;
+      let current = doc.start || 1;
       function show(page) {
         if (!Number.isInteger(page) || page < 1 || page > doc.pages) return;
         current = page;
         number.value = String(page);
         prev.disabled = page === 1;
         next.disabled = page === doc.pages;
-        jumps.value = doc.bookmarks.some(([, p]) => p === page) ? String(page) : '';
+        jumps.value = bookmarks.some(([, p]) => p === page) ? String(page) : '';
         retry.hidden = true;
         status.textContent = 'Loading scan page ' + page + '…';
         const image = document.createElement('img');
@@ -131,13 +128,53 @@
   }
 
   function attachReader(container, entry, search, first) {
-    const doc = documents[entry.node.dataset.reader];
-    if (!doc) return;
+    if (!entry.identifier) return;
+    const info = entry.node.dataset;
+    const doc = codeEditions[info.archive];
     const years = search.match(/\b(?:19|20)\d{2}\b/g) || [];
-    if (years.length && !years.includes(doc.year)) return;
     const words = terms(search);
-    const specific = words.includes('b319') || words.includes('ix');
-    container.append(makeReader(doc, first && specific));
+    const designator = terms(entry.identifier).filter(w => !['asme', 'bpvc', 'aws', 'api', 'nfpa', 'cfr'].includes(w));
+    const exact = first && (designator.length > 0 && designator.every(w => words.includes(w)) ||
+      (entry.identifier === 'NFPA 70' && words.includes('nec')));
+    if (doc && (!years.length || years.includes(doc.year))) container.append(makeReader(doc, exact));
+
+    if (info.onlinePdf && (!years.length || years.includes(info.edition))) {
+      const panel = document.createElement('details');
+      panel.className = 'pdf-reader';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Read ' + entry.identifier + ' · ' + info.edition + ' archived PDF';
+      panel.append(summary);
+      panel.open = exact;
+      panel.ontoggle = () => {
+        if (!panel.open || panel.querySelector('iframe')) return;
+        if (!navigator.pdfViewerEnabled) {
+          if (!panel.querySelector('p')) {
+            const message = document.createElement('p');
+            message.textContent = 'Save the original PDF above, then choose it in the on-device reader below.';
+            panel.append(message);
+          }
+          return;
+        }
+        const frame = document.createElement('iframe');
+        frame.title = summary.textContent;
+        frame.className = 'public-pdf-frame';
+        frame.referrerPolicy = 'no-referrer';
+        frame.src = info.onlinePdf;
+        panel.append(frame);
+      };
+      container.append(panel);
+    }
+    const pdf = document.createElement('trades-pdf-reader');
+    pdf.dataset.standard = entry.identifier;
+    if (info.publicPdf && (!years.length || years.includes(info.edition))) {
+      pdf.dataset.source = info.publicPdf;
+      pdf.dataset.title = 'Read ' + entry.identifier + ' · ' + info.edition + ' annual edition';
+      if (exact) pdf.setAttribute('expanded', '');
+    } else {
+      pdf.dataset.title = 'Read your PDF · ' + entry.identifier;
+      if (!doc && !info.onlinePdf) pdf.dataset.access = 'Public full text for this edition has yet to be verified.';
+    }
+    container.append(pdf);
   }
 
   function answer(entry, search, first) {
@@ -155,6 +192,12 @@
     groups.forEach(group => { group.hidden = active; });
     byId('historicalCodeNote').hidden = active;
     byId('codeSearchResults').replaceChildren(...found.map((entry, i) => answer(entry, query.value, i === 0)));
+    if (active && !found.length) {
+      const reader = document.createElement('trades-pdf-reader');
+      reader.dataset.title = 'Read a PDF from this device';
+      reader.dataset.standard = query.value.trim().toUpperCase();
+      byId('codeSearchResults').append(reader);
+    }
     byId('codeSearchStatus').textContent = !active ? '' : found.length
       ? found.length + (found.length === 1 ? ' matching reference' : ' matching references')
       : 'No matching answer in the saved references. Try a code number, clause, or a shorter topic.';
