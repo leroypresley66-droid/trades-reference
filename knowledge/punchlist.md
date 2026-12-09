@@ -321,3 +321,7 @@ Search code references by a question, topic or identifier from Codes & Sources o
 ## December 9 historical code reader — P6-C-01 / P6-C-02 / P6-C-07
 
 Exact B31.9 lookup opens scan page 13 (printed page 1, §900) of the 88-page 2014 edition from the Public.Resource.Org Internet Archive item. The 2025 result identifies catalog scope and access separately. Section IX exposes the historical 2010 scan starting at its contents. Stream each original page on demand, with edition labels, page/section navigation, zoom, retry and original PDF access. Check the edition adopted for the job. Source items are pub.cfr.asme.b31.09.2014 and gov.law.asme.bpvc.ix.2010.
+
+## December 9 edition readers — P6-C-01 through P6-C-07
+
+Inventory and read the original document by code and edition. Public scan records specify the archive item, original PDF and number of leaves. The federal PDFs preserve the complete identified sections and printed pages of the 2025 CFR, sourced from the GovInfo URLs in the app. Users can also read multiple authorized PDF volumes locally, optionally retain them on their device by code, and remove saved copies. The device PDF shelf is separate from the existing field-record backup. Keep publication, legal adoption, amendments and availability distinct. For additional volumes or amendments, verify the same edition and label each component. Leave full-text gaps explicit.
