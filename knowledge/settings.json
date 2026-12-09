@@ -156,8 +156,8 @@
       "section": "Specifications; Deposition Data, 100% CO2",
       "edition": "undated Canadian product page",
       "accessedOn": "2026-12-08",
-      "verifiedOn": "2026-12-08",
-      "verificationStatus": "source-checked",
+      "verifiedOn": "2026-12-09",
+      "verificationStatus": "source-checked; original tables visually checked",
       "integrationStatus": "pending independent verification",
       "process": "FCAW-G",
       "product": "Dual Shield 7100 Ultra",
@@ -309,7 +309,7 @@
           ]
         }
       ],
-      "limitations": "Published deposition test points only; machine, grade, thickness, joint, position, transfer, CTWD and travel speed not specified for these rows. Do not join independent recommended ranges to these points. Not WPS limits; no field results. 382 A requires appropriately rated equipment.",
+      "limitations": "Published deposition test points only; machine, grade, thickness, joint, position, transfer, CTWD and travel speed not specified for these rows. Do not join independent recommended ranges to these points. Not WPS limits; no field results. 382 A requires appropriately rated equipment. Older ESO table voltage conflicts remain unresolved; no C25 deposition or travel inference.",
       "workedTests": [
         {
           "input": "352 A, 27 V, assumed 10 in/min travel",
@@ -320,10 +320,18 @@
           "input": "13.1 lb/hr deposition, assumed 6.55 lb weld metal",
           "expected": "30 min arc-on time",
           "status": "arithmetic example only; excludes downtime"
+        },
+        {
+          "input": "2016 .045 CO2 PDF p2 versus existing Canadian points, all five columns",
+          "expected": "3/3 identical",
+          "actual": 3,
+          "status": "passed visual comparison; not independent technical trial"
         }
       ],
       "applicability": "Exact ESAB Dual Shield 7100 Ultra gas-shielded FCAW wire, mild steel and 490 N/mm² class steel as product scope, DC electrode positive; these specific deposition test points only use 100% CO2, listed diameters. Not C25 settings, joint/position/thickness-qualified operating points or a production WPS.",
-      "access": "Direct Canadian manufacturer Specifications and 100% CO2 Deposition Data inspected. Gas-specific recommended ranges kept separate; web recommendation headings duplicate ranges."
+      "access": "Direct Canadian manufacturer Specifications and 100% CO2 Deposition Data inspected. Gas-specific recommended ranges kept separate; web recommendation headings duplicate ranges.",
+      "corroboration": "https://josefgases.com/product_ref/spec-sheets/248000044.pdf#page=2",
+      "corroborationEvidence": "ESAB October 2016 fact sheet PDF p2 visually inspected: 3/3 .045 CO2 rows match Canadian record exactly; same manufacturer, not independent trial. p3 visually confirms repeated .035 C25 WFS bands; not corrected by inference. Older ESAB sheet https://www.gasandsupply.com/docs/ESA_1233269223_cor-1034_dual_shield_7100_ultra_data.pdf#page=2 (printed p14) visually checked: 300 IPM 192 A 25 V and 500 IPM 275 A 28 V, versus 25.5 and 28.5 in 2016 CO2 table; older parameter table has no gas heading and uses ESO, so cannot establish equivalent gas/CTWD or overwrite newer values."
     },
     {
       "id": "esab-corebright308l-332-ttw",
