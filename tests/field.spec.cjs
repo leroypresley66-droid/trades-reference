@@ -375,3 +375,48 @@ test('Y cutbacks use actual OD and adjacent sectors, retaining the printed discr
   await card.locator('#yBC').fill('90'); await run();
   await expect(out).toContainText('less than 180°');
 });
+
+test('branch saddle layouts support custom angles, signed offsets and full-wrap limits', async ({page}) => {
+  await start(page);
+  await tab(page,'pipe');
+  const card = page.locator('#ordinateCard'), result = card.locator('#ordResult');
+  await card.locator('#ordHeaderOD').fill('10'); await card.locator('#ordBranchOD').fill('4');
+  await card.locator('#ordCount').selectOption('8');
+  const run = () => card.getByRole('button',{name:'Generate ordinates'}).click();
+  function inches(text) {
+    return text.split(' ').reduce((sum, part) => {
+      const [n,d] = part.split('/').map(Number);
+      return sum + n / (d || 1);
+    }, 0);
+  }
+  async function check(angle, offset) {
+    await run();
+    const marks = (await result.locator('tbody tr td:last-child').allTextContents()).map(inches);
+    expect(marks.length).toBe(9);
+    // Shoot each branch generator from above until it first hits the header cylinder.
+    const a = angle*Math.PI/180;
+    const hits = Array.from({length:8}, (_,i) => {
+      const t = i*Math.PI/4, y = offset+2*Math.sin(t);
+      let low = -2*Math.cos(t)*Math.cos(a)/Math.sin(a), high = low+10/Math.sin(a);
+      for (let j=0; j<60; j++) {
+        const s=(low+high)/2, z=s*Math.sin(a)+2*Math.cos(t)*Math.cos(a);
+        if (y*y+z*z > 25) high=s; else low=s;
+      }
+      return (low+high)/2;
+    });
+    const top=Math.max(...hits);
+    marks.forEach((v,i)=>expect(Math.abs(v-(top-hits[i%8]))).toBeLessThanOrEqual(1/32+1e-7));
+    return marks;
+  }
+  await check(90,0);
+  await card.locator('#ordAngle').selectOption('custom'); await card.locator('#ordCustomAngle').fill('67.5');
+  await card.locator('#ordPosition').selectOption('offset'); await card.locator('#ordOffset').fill('2');
+  const right=await check(67.5,2);
+  await card.locator('#ordOffset').fill('-2'); await expect(result).toBeEmpty();
+  const left=await check(67.5,-2);
+  expect(left[2]).toBe(right[6]); expect(left[6]).toBe(right[2]); expect(right[2]).not.toBe(right[6]);
+  await card.locator('#ordCustomAngle').fill('120'); await card.locator('#ordOffset').fill('3'); await check(120,3);
+  await card.locator('#ordOffset').fill('3.001'); await run(); await expect(result).toContainText('at most 3 in');
+  await card.locator('#ordPosition').selectOption('centered'); await check(120,0);
+  await card.locator('#ordCustomAngle').fill('180'); await run(); await expect(result).toContainText('less than 180');
+});
