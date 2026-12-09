@@ -570,3 +570,58 @@ test('stainless stick reference excludes incompatible joints and consumables acr
   await page.getByRole('button',{name:'Fill supported blanks for this pass'}).click();
   await expect(page.locator('#pgp_amps')).toHaveValue('');
 });
+
+test('all supplied test rows generate distinct offline-ready planning drafts',async({page})=>{
+  await start(page);
+  await tab(page,'procedures');
+  await page.locator('#testDraftPanel summary').click();
+  const choice=page.getByLabel('Test or custom procedure');
+  const labels=await choice.locator('option').allTextContents();
+  expect(labels).toHaveLength(93);
+  expect(new Set(labels).size).toBe(labels.length);
+  const out=page.locator('#testDraftOutput');
+  const summary=await choice.evaluate(select=>[...select.options].slice(1,-1).map(option=>{
+    select.value=option.value;
+    select.dispatchEvent(new Event('change'));
+    const view=document.querySelector('#testDraftOutput');
+    return [view.querySelector('h2')?.textContent,view.textContent.includes('Qualification evidence')];
+  }));
+  expect(summary.every(([heading,hasReview])=>heading&&hasReview)).toBeTruthy();
+  const select=async id=>choice.selectOption({label:labels.find(l=>l.startsWith(id+' ·'))});
+  await select('UA-5');
+  await expect(out).toContainText('Pass sequence · Not specified');
+  await select('UA-69');
+  await expect(out).toContainText('Pass sequence · Half Tig / Fill & Cap Stick');
+  await select('UA-86');
+  await expect(out).toContainText('Source discrepancy');
+  await select('UA-99');
+  await expect(out).toContainText('Position · 2G and 5G');
+  await select('UA-79');
+  await expect(out).toContainText('Shielding gas · 90% Argon / 10% CO2');
+  await choice.selectOption({label:'PE-1 · 12" · BCW'});
+  await expect(out).toContainText('SDR-11');
+  await expect(out).not.toContainText('electrical settings');
+  await select('SS-1');
+  await expect(out).toContainText('ASTM B32 Solder');
+  await select('UA-50');
+  await expect(out).toContainText('Manual Torch Brazing');
+});
+test('custom six-column procedure saves, reopens and downloads without invented settings',async({page})=>{
+  await start(page);await tab(page,'procedures');
+  await page.locator('#testDraftPanel summary').click();
+  await page.getByLabel('Test or custom procedure').selectOption('custom');
+  const fields=page.locator('#testDraftFields');
+  for(const [label,text] of [['Test / procedure ID','Shop A'],['Process','TIG/STICK'],['Size / schedule','6" Sch80'],['Wall / SDR','.432"'],['Filler metal','ER70S-2 / E7018'],['Table notes','Restricted access']])
+    await fields.getByLabel(label,{exact:true}).fill(text);
+  await page.getByLabel('Additional confirmed details (optional)').fill('Verify against drawing A before release.');
+  await page.getByRole('button',{name:'Save draft copy'}).click();
+  await page.reload();await tab(page,'records');
+  await page.locator('#savedProcedures summary').filter({hasText:'Shop A'}).click();
+  await page.getByRole('button',{name:'Open test draft'}).click();
+  await expect(page.locator('#testDraftOutput')).toContainText('Verify against drawing A');
+  await expect(page.locator('#testDraftOutput')).toContainText('Pass sequence · Not specified');
+  await expect(fields.getByLabel('Wall / SDR')).toHaveValue('.432"');
+  const download=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Download draft'}).click();
+  expect((await download).suggestedFilename()).toMatch(/\.html$/);
+});
