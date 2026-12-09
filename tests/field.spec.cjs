@@ -354,3 +354,24 @@ test('hydronic velocity record reaches the Mechanical calculator in US and metri
   await submit.click();
   await expect(result).toContainText('positive inside diameter');
 });
+
+test('Y cutbacks use actual OD and adjacent sectors, retaining the printed discrepancy', async ({page}) => {
+  await start(page);
+  await tab(page,'pipe');
+  const card = page.locator('#yCutbackCard'), out = card.locator('#yResult');
+  const run = () => card.getByRole('button',{name:'Calculate cutbacks'}).click();
+  await card.locator('#yOD').fill('12');
+  await card.locator('#yAB').fill('90');
+  await card.locator('#yBC').fill('160');
+  await run();
+  for (const [i,text] of ['A–B90°6 in6','B–C160°1.0579619 in1 1/16','C–A110°4.2012452 in4 3/16'].entries()) {
+    await expect(out.locator('tbody tr').nth(i)).toHaveText(text);
+  }
+  await card.locator('#yUnit').selectOption('mm');
+  await expect(out).toBeEmpty();
+  await card.locator('#yOD').fill('304.8'); await run();
+  const metric = 152.4 * (1 + Math.cos(110*Math.PI/180)) / Math.sin(110*Math.PI/180);
+  await expect(out).toContainText(Number(metric.toPrecision(8)) + ' mm');
+  await card.locator('#yBC').fill('90'); await run();
+  await expect(out).toContainText('less than 180°');
+});

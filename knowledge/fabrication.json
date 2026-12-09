@@ -315,18 +315,29 @@
       "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf#page=60",
       "edition": "NAVEDTRA 14251A",
       "section": "§2.9.1, printed pp. 2-28–2-29, Figure 2-31 and Table 2-1",
-      "accessedOn": "2026-12-06",
-      "verifiedOn": "2026-12-06",
-      "access": "Official-host indexed text and table on PDF pages 60–61 inspected; direct PDF retrieval failed; figures not visually verified.",
+      "accessedOn": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "access": "Visually inspected Figure 2-31 and Table 2-1, printed 2-28 and 2-29, in the same-edition chapter reproduction (PDF pp. 27–28, Online-PDH, SHA-256 a7103f1535fc32e73c903b2086456abd70be9c36c49a2c957838867341b4e563). Official indexed table agrees. No publisher erratum verified.",
       "corroboration": [
         "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf#page=61",
-        "https://www.scribd.com/document/339884384/14251A-ch2-pdf"
+        "https://www.scribd.com/document/339884384/14251A-ch2-pdf",
+        "https://www.online-pdh.com/file.php/519/LSS_SG_Online-PDH_.pdf#page=27",
+        "https://room.accuwrightmechanical.com/stretchout/how-to/pipe-miter-cut"
       ],
-      "verificationStatus": "source-checked",
+      "verificationStatus": "independently validated",
       "applicability": "Coplanar equal-outside-diameter three-piece Y, adjacent branch centerlines intersect at common point; each open angle between 0 and 180 degrees, three sectors sum to 360 degrees.",
       "units": "Actual OD and cutback in consistent length units; open angle in degrees.",
-      "formula": "Derived candidate: cutback=(OD/2)*cot(openAngle/2); equivalent=(OD/2)*tan((180-openAngle)/2).",
-      "tests": [
+      "formula": "Quarter-line axial setback = (actual OD / 2) / tan(open sector / 2). Each pair shares one mark; each leg uses its two neighboring pair marks.",
+      "conflicts": [
+        "Indexed Table 2-1 gives 4 1/8 in for 110 degrees at 12 in OD; derived value 4.201245 in rounds to 4 3/16 in, outside nearest-sixteenth tolerance. Do not assume source typo; verify original page and geometry.",
+        "2026-12-08 same-edition third-party text transcription, §2.9.1 Table 2-1, independently retrieved, repeats 4 1/8 at 110°. Confirms transcription consistency, not mathematical correctness or original figure. Original PDF unavailable; remain blocked."
+      ],
+      "limitations": "Ideal layout geometry only; no unequal diameters, kerf, root gap, bevel, reinforcement, pressure rating or code acceptance. Not a complete developed template. Do not use NPS in place of actual OD.",
+      "readiness": "Independently validated for ideal quarter-line geometry only. At actual OD 12 in and open sector 110°, 4.201245 in rounds to 4 3/16 in. The printed 4 1/8 in is retained as conflicting source evidence and excluded from calculator outputs.",
+      "nextAction": "If an official correction is located, append it to the historical table comparison.",
+      "historicalAccess": "Official-host indexed text and table on PDF pages 60–61 inspected; direct PDF retrieval failed; figures not visually verified.",
+      "independentCheck": "Intersect the facing outside wall lines in plan. For radius R and angle a, their intersection (x,R) satisfies x*sin(a) - R*cos(a) = R. Separately, Accuwright Mechanical, The formula, gives the single-miter long-point ordinate; the 90-degree quarter-line distance is R*tan(cut angle from square). The Navy alternate method uses cut angle (180-a)/2. Neither check establishes why the printed value differs.",
+      "historicalSourceComparisons": [
         {
           "outsideDiameter": 12,
           "openAngle": 90,
@@ -358,13 +369,43 @@
           "sourceComparisonPass": true
         }
       ],
-      "conflicts": [
-        "Indexed Table 2-1 gives 4 1/8 in for 110 degrees at 12 in OD; derived value 4.201245 in rounds to 4 3/16 in, outside nearest-sixteenth tolerance. Do not assume source typo; verify original page and geometry.",
-        "2026-12-08 same-edition third-party text transcription, §2.9.1 Table 2-1, independently retrieved, repeats 4 1/8 at 110°. Confirms transcription consistency, not mathematical correctness or original figure. Original PDF unavailable; remain blocked."
-      ],
-      "limitations": "Ideal layout geometry only; no unequal diameters, kerf, root gap, bevel, reinforcement, pressure rating or code acceptance. Not a complete developed template. Do not use NPS in place of actual OD.",
-      "readiness": "Blocked for integration: three equivalent arithmetic checks pass, two of three source comparisons pass; 110-degree discrepancy unresolved and figure not visually verified.",
-      "nextAction": "Obtain original figure or authoritative independent geometry; do not release conflicting cutback data."
+      "workedTests": [
+        {
+          "outsideDiameter": 12,
+          "unit": "in",
+          "openAngle": 90,
+          "expected": 6.0,
+          "actual": 6.000000000000001
+        },
+        {
+          "outsideDiameter": 12,
+          "unit": "in",
+          "openAngle": 110,
+          "expected": 4.201245229258259,
+          "actual": 4.201245229258259
+        },
+        {
+          "outsideDiameter": 12,
+          "unit": "in",
+          "openAngle": 160,
+          "expected": 1.0579618842507905,
+          "actual": 1.0579618842507903
+        },
+        {
+          "outsideDiameter": 304.8,
+          "unit": "mm",
+          "openAngle": 110,
+          "expected": 106.71162882315978,
+          "actual": 106.71162882315978
+        },
+        {
+          "outsideDiameter": 12,
+          "unit": "in",
+          "openAngle": 120,
+          "expected": 3.4641016151377557,
+          "actual": 3.4641016151377557
+        }
+      ]
     },
     {
       "id": "P5-001-hydronic-sensible-heat-rate",

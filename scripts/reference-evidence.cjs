@@ -45,7 +45,17 @@ function heatCheck(t) {
   return close(t.actual, values[t.check]) && close(t.expected, values[t.check]);
 }
 
+function yCutbackCheck(t) {
+  if (!Number.isFinite(t.outsideDiameter) || !(t.outsideDiameter > 0) ||
+      !(t.openAngle > 0 && t.openAngle < 180) || !['in', 'mm'].includes(t.unit)) return false;
+  const angle = t.openAngle * Math.PI / 180;
+  const radius = t.outsideDiameter / 2;
+  // Project the calculated wall intersection onto the adjacent pipe's inward normal.
+  return close(t.actual, t.expected) && close(t.actual * Math.sin(angle) - radius * Math.cos(angle), radius);
+}
+
 const checks = new Map([
+  ['P4-001-navy-equal-od-y-cutback', yCutbackCheck],
   ['P3-rolling-offset-navy', offsetCheck],
   ['P5-001-hydronic-sensible-heat-rate', heatCheck],
   ['P5-M-05-actual-id-flow-velocity', velocityCheck]
