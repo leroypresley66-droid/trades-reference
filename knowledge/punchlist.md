@@ -347,3 +347,5 @@ P4-F-01 — v2.108 adds a first-piece measurement list for the existing branch O
 P8-U-01c/f · v2.109 procedure generator. Joint setup, weld passes and draft review have direct navigation. Second material, preparation and temperature fields have labeled groups. Draft actions sit together above the output. Browser coverage exercises field retention and a mixed-process draft.
 
 P2-W / P8-U-01 · v2.110 adds opt-in filler shortlists keyed by process, both base metals and pass. The full selector remains available. FCAW root selections prompt a joint-detail review. Mixed-process and dissimilar-metal choices have browser coverage.
+
+P2-W / P8-U-01 · v2.111. Fill supported empty fields together and retain entered values and data basis per pass. Lincoln L-56 .035 in short-circuit CO2 exact catalog rows use settings record lincoln-l56-035-short-co2-current; checked all three points against manufacturer table. Row selection confirms product. Gas flow uses the separately labeled product range from Lincoln’s L-56 sheet p. 1. Travel and joint-specific qualification remain separate.
