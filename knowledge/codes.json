@@ -179,6 +179,49 @@
       ],
       "limitations": "Bibliographic reference only; no clause requirements, service limits, installation rules, jurisdiction adoption or project applicability inferred. Obtain authorized governing edition before design/inspection decisions.",
       "readiness": "Catalog lookup only, not normative code logic."
+    },
+    {
+      "id": "uscg-power-boiler-boundary-2025",
+      "roadmapId": "P6-C-02",
+      "type": "Job boundary checklist",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol2/pdf/CFR-2025-title46-vol2-part52.pdf",
+      "edition": "46 CFR Title 46 volume 2, revised October 1, 2025. Section I (2019) and B31.1 (2016) as incorporated for the listed provisions.",
+      "section": "Part 52 PDF pp. 2, 7 (§§52.01-1(a), 52.01-105(a)–(c)); Part 56 PDF pp. 4, 9 (§§56.01-2, 56.01-3, 56.01-5).",
+      "accessedOn": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "verificationStatus": "source-checked",
+      "units": "Nominal pipe size (NPS inches) for the steam stop valve example.",
+      "applicability": "US Coast Guard marine power boilers subject to these parts. Confirm vessel applicability, construction date and controlling regulatory revision with the responsible authority. Land-based boiler jobs need a separate jurisdiction check.",
+      "summary": "Trace each boiler connection against the applicable Section I PG-58/59 configuration and the Coast Guard modifications. Part 56 also applies to boiler external piping. Section 56.01-3(b) limits incorporation of B31.1 external-piping provisions. Piping beyond Section I jurisdiction follows the applicable Part 56 requirements.",
+      "corroboration": [
+        "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol2/pdf/CFR-2025-title46-vol2-part56.pdf",
+        "https://www.govinfo.gov/content/pkg/FR-2024-06-12/pdf/2024-10341.pdf",
+        "https://www.asme.org/getmedia/b2326a46-6ddd-4665-af2f-13006871ba33/BPVC_OrderForm_2025.pdf"
+      ],
+      "publisherEdition": "ASME’s 2025 order form lists BPVC 2025 and B31.1-2024. These are publisher offerings only.",
+      "fieldChecklist": [
+        "Record vessel, authority, job date, governing regulatory text, contract editions, changes and exceptions. Reconcile discrepancies before marking the boundary.",
+        "Trace the tagged nozzle, service, connection type, valve sequence and common-header connections on the approved P&ID and isometric. Mark the exact terminal joint and valve IDs against the applicable authorized figure. Retain the revision and boundary determination.",
+        "For boiler external piping follow §52.01-105(b) links to design conditions and its exception, stress calculations, examination, radiography-related fittings and thread restrictions. Carry assigned weld and inspection responsibilities across the interface.",
+        "Retain the component/material trace, applicable procedure and welder qualifications, examination and acceptance records, pressure-test limits and signed turnover records as specified by the controlling job documents."
+      ],
+      "evidence": "The 2025 government PDFs independently identify the two incorporation editions and the cross-reference between Parts 52 and 56. The June 2024 final rule also identifies the PG-58/59 route and steam stop-valve bypass trigger. The bypass example checks a valve detail only; it cannot locate the terminal joint.",
+      "workedTests": [
+        {
+          "check": "Marine steam stop valve NPS 6, §52.01-105(c) bypass trigger only",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "check": "Marine steam stop valve NPS 8, §52.01-105(c) bypass trigger only",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      ],
+      "limitations": "Annual regulatory snapshot. Contract, subsequent amendments, project effective dates, valve arrangement and licensed PG-58/59 figures are open. Qualification ranges, material acceptance, test pressures and a project boundary require separate verification.",
+      "readiness": "Research handoff for jurisdiction screening and field-document checklist. Exact job boundary remains open."
     }
   ],
   "backlog": [
