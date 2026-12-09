@@ -447,3 +447,24 @@ test('first-piece saddle records retain calculated and fitted marks after reload
   expect(saved.text).toContain('Station 16 closes at 0');
   expect(saved.text).toContain('CL to flange face along branch 18 in');
 });
+
+test('procedure shortcuts and grouped setup retain entries across passes',async({page})=>{
+  await start(page);
+  await tab(page,'procedures');
+  const nav=page.getByRole('navigation',{name:'Procedure sections'});
+  const second=page.locator('#pg_mat2');
+  await expect(second).toBeHidden();
+  await page.getByText('Second base metal or thickness',{exact:true}).click();
+  await second.selectOption({label:'ASTM A105'});
+  await nav.getByText('Weld passes').click();
+  await expect(page.locator('#pg-passes')).toBeInViewport();
+  await page.locator('#pgp_process').selectOption({label:'FCAW-G'});
+  await page.locator('#pg_pass').selectOption({label:'Fill'});
+  await page.locator('#pgp_process').selectOption({label:'SMAW'});
+  await page.locator('#pg_pass').selectOption({label:'Root'});
+  await expect(page.locator('#pgp_process')).toHaveValue('FCAW-G');
+  await nav.getByText('Draft review').click();
+  await page.getByRole('button',{name:'Build WPS draft'}).click();
+  const draft=page.locator('#pg_output');
+  for(const value of ['ASTM A105','FCAW-G','SMAW']) await expect(draft).toContainText(value);
+});
