@@ -622,6 +622,6 @@ test('custom six-column procedure saves, reopens and downloads without invented 
   await expect(page.locator('#testDraftOutput')).toContainText('Pass sequence · Not specified');
   await expect(fields.getByLabel('Wall / SDR')).toHaveValue('.432"');
   const download=page.waitForEvent('download');
-  await page.getByRole('button',{name:'Download draft'}).click();
-  expect((await download).suggestedFilename()).toMatch(/\.html$/);
+  await page.getByRole('button',{name:'Download test draft',exact:true}).click();
+  expect((await download).suggestedFilename()).toBe('test-procedure-draft.html');
 });
