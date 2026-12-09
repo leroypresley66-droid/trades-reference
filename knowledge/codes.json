@@ -144,6 +144,41 @@
           "check": "Integer ceiling 21; arithmetic only, not sampling approval"
         }
       ]
+    },
+    {
+      "id": "asme-b31-9-2025-catalog",
+      "roadmapId": "P6-C-02/P6-C-07",
+      "sourceUrl": "https://webstore.ansi.org/standards/asme/asmeb312025-2593597",
+      "section": "Public catalog description; no normative clauses",
+      "edition": "ASME B31.9-2025",
+      "accessedOn": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "verificationStatus": "source-checked",
+      "type": "catalog reference",
+      "units": "not applicable; no numerical limits extracted",
+      "applicability": "Building services piping in industrial, commercial, institutional, public and multi-unit residential buildings, within building/property scope described by catalog; distinct from B31.1 range.",
+      "summary": "2025 building-services piping edition; addresses system design through testing. NBS identifies it as superseding 2020.",
+      "corroboration": [
+        "https://www.thenbs.com/PublicationIndex/documents/details?DocId=349328&Pub=ASME",
+        "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=109159"
+      ],
+      "evidence": "ANSI catalog and NBS publication index agree on 2025 edition/title/scope; DLA confirms general scope but 2024 reaffirmation is not evidence of adoption of 2025 edition. Direct ASME product page returned 404; ASME listing search snippet identified 2025 but live listing did not expose B31.9 text. Full text not accessed.",
+      "workedTests": [
+        {
+          "check": "ANSI and NBS edition/title",
+          "expected": "2025 Building Services Piping",
+          "actual": "2025 Building Services Piping",
+          "passed": true
+        },
+        {
+          "check": "NBS supersession",
+          "expected": "2020 superseded",
+          "actual": "2020 superseded",
+          "passed": true
+        }
+      ],
+      "limitations": "Bibliographic reference only; no clause requirements, service limits, installation rules, jurisdiction adoption or project applicability inferred. Obtain authorized governing edition before design/inspection decisions.",
+      "readiness": "Catalog lookup only, not normative code logic."
     }
   ],
   "backlog": [
