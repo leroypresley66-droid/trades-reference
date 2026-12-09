@@ -1032,6 +1032,78 @@
         }
       ],
       "corroboration": "User-uploaded historical FRONTIARC-711 three-page brochure p2, visually inspected; manufacturer 2022 PDF p2 visually inspected. Both agree in .045 rows."
+    },
+    {
+      "id": "lincoln-techrod-308-308l-16-smaw-202508",
+      "roadmapId": "P2-S-08",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/47ad80ca660543058a6387ee6d0d866e?v=a5963e22#page=1",
+      "edition": "Lincoln Electric C14.10.112, August 2025",
+      "section": "Sheet 1, Typical Applications, Welding Positions, Typical Operating Procedures and footnote 4",
+      "accessedOn": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "process": "SMAW",
+      "product": "Lincoln Electric Tech-Rod 308/308L-16",
+      "classification": [
+        "E308-16",
+        "E308L-16"
+      ],
+      "materialGrades": [
+        "302",
+        "304",
+        "304L"
+      ],
+      "applicability": "Same-grade wrought stainless matches from the listed grades. Exclude downhill progression. The publisher also lists CF-8 castings, outside this lookup.",
+      "polarities": [
+        "DCEP",
+        "AC"
+      ],
+      "preferredPolarity": "DCEP",
+      "units": {
+        "diameter": "in",
+        "current": "A"
+      },
+      "currentRanges": [
+        {
+          "diameterIn": 0.09375,
+          "minA": 40,
+          "maxA": 70
+        },
+        {
+          "diameterIn": 0.125,
+          "minA": 60,
+          "maxA": 100
+        },
+        {
+          "diameterIn": 0.15625,
+          "minA": 90,
+          "maxA": 140
+        },
+        {
+          "diameterIn": 0.1875,
+          "minA": 120,
+          "maxA": 185
+        }
+      ],
+      "corroboration": {
+        "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=257",
+        "section": "Consumables catalog, printed F-2, Tech-Rod 308/308L-16, Typical Operating Procedures",
+        "scope": "Second publication from the same manufacturer agrees on both polarities at all four sizes."
+      },
+      "limitations": "Typical electrode operating ranges. Joint, pass suitability, thickness, voltage, travel, temperatures and procedure qualification are unspecified. No automatic midpoint or dissimilar-metal recommendation.",
+      "readiness": "Source checked for displaying a product-specific current range. Integration review and browser tests pending.",
+      "workedTests": [
+        {
+          "input": "Type 304 to 304, SMAW, flat, exact Tech-Rod product, 1/8 in, DCEP",
+          "expected": "60 to 100 A as a range",
+          "actual": "60 to 100 A from the source row"
+        },
+        {
+          "input": "Same inputs with vertical-down progression",
+          "expected": "Exclude this product",
+          "actual": "Publisher excludes vertical down"
+        }
+      ]
     }
   ],
   "backlog": [
