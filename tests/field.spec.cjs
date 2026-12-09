@@ -590,6 +590,7 @@ test('all supplied test rows generate distinct offline-ready planning drafts',as
   const select=async id=>choice.selectOption({label:labels.find(l=>l.startsWith(id+' ·'))});
   await select('UA-5');
   await expect(out).toContainText('Pass sequence from table · Not specified');
+  await expect(out).toContainText('Typical industry pass sequence');
   await expect(out).toContainText('Root · TIG');
   await expect(out).toContainText('Hot pass · TIG');
   await page.getByLabel('TIG-to-fill handoff').selectOption('after-hot');
@@ -604,7 +605,7 @@ test('all supplied test rows generate distinct offline-ready planning drafts',as
   await expect(out).not.toContainText('Source discrepancy');
   await expect(out).toContainText('Cap · Stick');
   await select('UA-17');
-  await expect(out).not.toContainText('Shop pass plan');
+  await expect(out).not.toContainText('Typical industry pass sequence');
   await expect(page.getByLabel('TIG-to-fill handoff')).toBeHidden();
   await select('UA-99');
   await expect(out).toContainText('Position · 2G and 5G');

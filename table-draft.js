@@ -85,8 +85,9 @@ const procedureTableDrafts = (() => {
       const split = row.handoff === 'after-partial' ? 'TIG partial fill, then ' + partner.toLowerCase() + ' for the remaining fill' :
         row.handoff === 'after-hot' ? partner + ' begins fill after the TIG hot pass' :
         listedSequence ? notes : 'Confirm whether TIG runs partial fill before switching to ' + partner.toLowerCase();
-      sheet.append(panel('Shop pass plan',[
-        ['Root','TIG'],['Hot pass','TIG'],['Fill',split],['Cap',partner]
+      sheet.append(panel('Typical industry pass sequence',[
+        ['Root','TIG'],['Hot pass','TIG'],['Fill',split],['Cap',partner],
+        ['Confirm the handoff','Follow the applicable WPS or test instructions.']
       ]));
     }
     const process = row.process.toUpperCase();
