@@ -19,6 +19,7 @@ Owner-approved candidate discovery sources, December 8, 2026. Accessibility and 
 | SRC-013 | Shop Floor Talk | https://www.shopfloortalk.com/forums/forumdisplay.php?f=25 | Community | fabrication, settings, procedures | Unverified |
 | SRC-014 | Welding Forums | https://weldingforums.com/forums/mig-tig-stick-welding.19/ | Community | settings, procedures | Unverified |
 | SRC-015 | Feedspot welding forums | https://forums.feedspot.com/welding_forums/ | Discovery | settings, procedures, fabrication | Retrieved 2026-12-08; directory updated 2026-07-02 |
+| SRC-016 | Metal Work Forums | https://metalworkforums.com/home/forum/metalwork-forums | Community | fabrication, settings, procedures | Direct retrieval failed 2026-12-08; retry pending |
 
 Use relevant sources selectively within the existing bounded workstream. Community, instruction and discovery sources are leads only; verify against exact manufacturer technical publications, lawful edition-specific standards or independently checked evidence. Manufacturer education is not qualification; manufacturer technical claims require product-specific applicability and independent checks. Preserve conflicts, exact article URLs, dates and limitations in the assigned register only when evidence requirements are met. Do not bypass access restrictions. Do not increase cadence or displace authoritative mechanical HVAC/hydronics research. Follow knowledge/README.md and release gates. Add future sources here through isolated documentation PRs; record access status only after actual retrieval.
 
