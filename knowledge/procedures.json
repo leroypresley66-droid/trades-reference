@@ -136,6 +136,117 @@
         "1-2-GTSM-1-1",
         "P-WS-171-1"
       ]
+    },
+    {
+      "id": "nasa-a36-fcaw-aws-revb-2024",
+      "roadmapId": "P2-W-01/P2-W-08",
+      "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=8",
+      "section": "SSTD pp.8–12, WPS 8.1 and PQR 8.2",
+      "edition": "SSTD-8070-0137-WELD Rev B effective 2024-10-07; PQR AWS D1.1:2010, dated 2014-02-03",
+      "accessedOn": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "verificationStatus": "source-checked",
+      "type": "historical linked WPS/PQR reference",
+      "applicability": "NASA SSC structural carbon steel; semi-automatic FCAW; flat position only, with the joint and thermal controls in the published WPS. Not process piping or automatic rotary qualification.",
+      "units": {
+        "thickness": "in",
+        "wireDiameter": "in",
+        "travel": "in/min",
+        "voltage": "V",
+        "wireFeed": "in/min",
+        "gasFlow": "ft³/h",
+        "temperature": "°F",
+        "tensile": "psi"
+      },
+      "wps": {
+        "record": "NASA-A36-FCAW-AWS",
+        "revision": "B",
+        "joint": "single V groove with backing; attachment also depicts bevel",
+        "positions": [
+          "1G",
+          "1F"
+        ],
+        "diameterIn": [
+          0.045,
+          0.052
+        ],
+        "gas": "75% Ar/25% CO2",
+        "gasFlowCfh": [
+          30,
+          60
+        ],
+        "polarity": "DCEP",
+        "ctwdIn": [
+          0.5,
+          1
+        ],
+        "volts": [
+          24.5,
+          30
+        ],
+        "rootTravelIpm": [
+          5,
+          12
+        ],
+        "subsequentTravelIpm": [
+          8,
+          20
+        ],
+        "minimumPreheatInterpassF": 320,
+        "maxInterpassF": 500
+      },
+      "pqr": {
+        "record": "NASA-A36-FCAW(A)",
+        "base": "ASTM A36",
+        "couponThicknessIn": 1.25,
+        "joint": "backed single V",
+        "includedAngleDeg": 45,
+        "rootGapIn": 0.25,
+        "rootFaceIn": 0.125,
+        "position": "1G",
+        "wireClass": "E71T-1M",
+        "wireDiameterIn": 0.052,
+        "gas": "75/25",
+        "gasFlowCfh": 40,
+        "ctwdIn": 0.75,
+        "wireFeedIpm": [
+          155,
+          275
+        ],
+        "volts": [
+          24.5,
+          30
+        ],
+        "travelIpm": [
+          8,
+          15
+        ],
+        "polarity": "DCEP",
+        "tensilePsi": [
+          78096,
+          78167
+        ],
+        "sideBends": "four reported acceptable",
+        "ndt": "RT, MT, VT reported acceptable"
+      },
+      "workedTests": [
+        {
+          "input": "PQR tensile 71028 lb / .9095 in²",
+          "expected": 78096,
+          "actual": 78095.65695437054,
+          "passed": true
+        },
+        {
+          "input": "PQR tensile 70835 lb / .9062 in²",
+          "expected": 78167,
+          "actual": 78167.07128669167,
+          "passed": true
+        }
+      ],
+      "evidence": "Official PDF pages 8–12 visually inspected; WPS identifies supporting PQR, which includes coupon variables and test summary. Arithmetic independently recalculated tensile stress from reported loads/areas. No signatures or personal identifiers reproduced.",
+      "corroboration": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0137-WELD",
+      "limitations": "Public NASA catalog currently displays Rev A 2019; linked PDF displays Rev B 2024; verify applicable revision with issuing office. PQR ranges are aggregate, not paired pass points; pass attachment not retrieved. No heat input without actual current; no transfer to .045 rotary, pressure piping, unbacked root or another contractor. Not independently established qualification.",
+      "readiness": "Historical evidence only; do not use for automatic setpoints or qualification."
     }
   ],
   "backlog": []
