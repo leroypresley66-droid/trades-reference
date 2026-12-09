@@ -300,7 +300,7 @@ test('finds text in the open PDF and clears results when switching volumes', asy
   const find = pdf.getByRole('searchbox', {name:'Find in this PDF'});
   const status = pdf.locator('[data-find-status]');
   const pages = pdf.getByLabel('Matching pages');
-  await find.fill('  scada  ');
+  await find.fill('  scada   displays  ');
   await find.press('Enter');
   await expect(status).toContainText('matching page');
   await expect(pdf.locator('canvas')).toHaveAttribute('aria-label', /page 2$/);
