@@ -217,7 +217,8 @@ test('home search shows the code answer offline and carries the query into Codes
     await page.locator('#fieldSearch').fill('ASME section 9');
     const answer = page.locator('#fieldCodeMatch');
     await expect(answer).toContainText('Section IX covers qualification');
-    await answer.getByRole('button').click();
+    await expect(answer.getByRole('button', {name:'Retry page'})).toBeVisible();
+    await answer.getByRole('button', {name:'Open code lookup'}).click();
     await expect(page.locator('#codeLibrarySearch')).toHaveValue('ASME section 9');
     await expect(page.locator('#codeSearchResults article').first()).toContainText('WPQ');
   } finally {
