@@ -40,7 +40,7 @@ UA-34|TIG|2" Sch10|.109"|ERNiCrMo-10|Nickel Alloy Test
 UA-35|TIG|2" Sch80|.218"|ERNiCrMo-10|Nickel Alloy Test
 UA-36|MIG/FCAW|2-3/4" OD|.625"|ER70S-6 / E71-T1|—
 UA-37|TIG|6" Sch120|.562"|ER70S-6|Machine Weld`},
-  {file:'24514.png', rows:`UA-38|TIG|2" Sch5|.065"|—|Manual Fusion
+  {file:'24514.png', corrections:{'UA-86':'Filler metals corrected by the table contributor, December 9, 2026'}, rows:`UA-38|TIG|2" Sch5|.065"|—|Manual Fusion
 UA-39|MIG|6" Sch80|.432"|ER308Si|1G Rolled
 UA-41|TIG|2" Sch80|.218"|ER309|Stainless Alloy Test
 UA-42|TIG/STICK|2" XXS|.436"|ER309 / E309|Stainless Alloy Test
@@ -75,7 +75,7 @@ UA-79|MIG|6" Sch80|.432"|Er70S-3 or 6|90% Argon / 10% CO2
 UA-80|TIG|6" Sch80|.432"|ER70S-6 or ER309|Tip-Tig
 UA-81|STICK|2" XXS|.436"|E7010-A1 / E7016-A1|—
 UA-85|MIG|2-3/4" OD|.625"|ER70S-6|90% Argon / 10% CO2
-UA-86|TIG/STICK|6" Sch80|.432"|ER70S-2 or E71T-1|1G Rolled
+UA-86|TIG/STICK|6" Sch80|.432"|ER70S-2 / E7018|1G Rolled
 UA-87|STICK|6" Sch40|.28"|E6010 / E7018|2 Coupons (2G & 5G)
 UA-91|TIG/STICK|2" XXS|.436"|ER90S-B9 / E9018-B9|9% Chrome
 UA-92|TIG|2" Sch40|.154"|ERTi-2|—

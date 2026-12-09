@@ -593,7 +593,11 @@ test('all supplied test rows generate distinct offline-ready planning drafts',as
   await select('UA-69');
   await expect(out).toContainText('Pass sequence · Half Tig / Fill & Cap Stick');
   await select('UA-86');
-  await expect(out).toContainText('Source discrepancy');
+  await expect(out).toContainText('Filler metal as listed · ER70S-2 / E7018');
+  await expect(out).toContainText('1G Rolled');
+  await expect(out).toContainText('corrected by the table contributor');
+  await expect(out).not.toContainText('E71T-1');
+  await expect(out).not.toContainText('Source discrepancy');
   await select('UA-99');
   await expect(out).toContainText('Position · 2G and 5G');
   await select('UA-79');

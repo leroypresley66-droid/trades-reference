@@ -5,10 +5,11 @@ const procedureTableDrafts = (() => {
     ['test','Test / procedure ID'], ['process','Process'], ['size','Size / schedule'],
     ['wall','Wall / SDR'], ['filler','Filler metal'], ['notes','Table notes']
   ];
-  const catalog = procedureTestSheets.flatMap(sheet => sheet.rows.split('\n').map(line => ({
-    ...Object.fromEntries(line.split('|').map((value,i) => [fields[i][0],value])),
-    source: 'User-supplied test table · ' + sheet.file
-  })));
+  const catalog = procedureTestSheets.flatMap(sheet => sheet.rows.split('\n').map(line => {
+    const row = Object.fromEntries(line.split('|').map((value,i) => [fields[i][0],value]));
+    row.source = ['User-supplied test table', sheet.file, sheet.corrections?.[row.test]].filter(Boolean).join(' · ');
+    return row;
+  }));
   const form = $('testDraftForm'), picker = $('testDraftChoice'), output = $('testDraftOutput');
   const custom = 'custom';
   let current = null;
@@ -68,9 +69,7 @@ const procedureTableDrafts = (() => {
         ['Joint / backing',notes.match(/Backing Ring|Aluminum Chill Ring|Aluminum J-Bevel|Narrow Groove|Structural Fillet/i)?.[0]],
         ['Shielding gas',gas]
       ]));
-      if (row.test === 'UA-86' && row.process === 'TIG/STICK' && row.filler.includes('E71T-1')) {
-        sheet.append(panel('Source discrepancy',[['Confirm with the test center','The row lists TIG/STICK alongside ER70S-2 or E71T-1. Confirm the intended process and filler before assigning passes.']]));
-      }
+
     }
     const process = row.process.toUpperCase();
     if (arc) {
