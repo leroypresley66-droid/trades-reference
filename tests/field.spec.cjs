@@ -468,3 +468,26 @@ test('procedure shortcuts and grouped setup retain entries across passes',async(
   const draft=page.locator('#pg_output');
   for(const value of ['ASTM A105','FCAW-G','SMAW']) await expect(draft).toContainText(value);
 });
+
+test('process and both metals drive explicit pass filler choices',async({page})=>{
+  await start(page);await tab(page,'procedures');
+  await page.locator('#pg_mat').selectOption('Carbon steel');
+  await page.locator('#pgp_process').selectOption('SMAW');
+  const choices=page.getByLabel('Filler options for this pass');
+  await expect(choices).toContainText('E6010');
+  await expect(page.locator('#pgp_wire')).toHaveValue('');
+  await choices.selectOption('E6010 1/8 in');
+  await expect(page.locator('#pgp_wire')).toHaveValue('E6010 1/8 in');
+  await page.locator('#pg_pass').selectOption('Fill');
+  await page.locator('#pgp_process').selectOption('SMAW');
+  await expect(choices).not.toContainText('E6010');
+  await page.locator('#pg_pass').selectOption('Root');
+  await expect(page.locator('#pgp_wire')).toHaveValue('E6010 1/8 in');
+  await page.locator('#pgp_process').selectOption('FCAW-G');
+  await expect(page.locator('#pg_guided')).toContainText('backgouging');
+  await page.getByText('Second base metal or thickness',{exact:true}).click();
+  await page.locator('#pg_mat2').selectOption('Stainless steel 304/304L');
+  await page.locator('#pgp_process').selectOption('GTAW');
+  await expect(choices).toContainText('ER309L');
+  await expect(choices).not.toContainText('ER70S');
+});
