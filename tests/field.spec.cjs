@@ -182,3 +182,45 @@ test('vessel measured J profiles and closed square groove transfer guard',async(
  await page.locator('#jointGeometryType').selectOption('doubleJ');for(const [id,v] of Object.entries({jointThickness:1,jointGap:0,jointDepthA:.4,jointDepthB:.5,jointProfileA:'0,.1,.2',jointProfileB:'0,.1,.3'}))await fill(id,v);await run();await expect(out).toContainText('0.1025');
  await page.locator('#jointGeometryType').selectOption('square');await expect(page.locator('#jointDepthA')).not.toBeVisible();await fill('jointThickness',.5);await fill('jointGap',.125);await run();await expect(out).toContainText('0.0625');await fill('jointGap',0);await fill('jointShare',100);await run();await expect(out).toContainText('Zero nominal opening');await page.getByRole('button',{name:'Use selected pass area in deposition planner'}).click();await expect(out).toContainText('Zero nominal pass area cannot be transferred');
 });
+
+test('code lookup answers plain questions, keeps clause numbers distinct and resets', async ({ page }) => {
+  await start(page);
+  await tab(page, 'codes');
+  const input = page.locator('#codeLibrarySearch');
+  const first = page.locator('#codeSearchResults article').first();
+  for (const text of ['Asme section 9', 'What does ASME Section IX cover?', 'BPVC IX']) {
+    await input.fill(text);
+    await expect(first).toContainText('the WPS gives the instructions');
+    await expect(first.getByRole('link', {name: 'ASME Section IX catalog'})).toBeVisible();
+  }
+  await input.fill('ASME section 9 QW 406');
+  await expect(first).toContainText('Preheat and interpass');
+  await input.fill('B31.1');
+  await expect(first).toContainText('Power piping');
+  await expect(page.locator('#codeSearchResults')).not.toContainText('B31.11');
+  await input.fill('NFPA70');
+  await expect(first).toContainText('National Electrical Code');
+  await input.fill('ASME IX QW-99999');
+  await expect(page.locator('#codeSearchStatus')).toContainText('No matching answer');
+  await expect(page.locator('#codeSearchResults article')).toHaveCount(0);
+  await input.fill('');
+  await expect(page.locator('#codes .codeLibraryGroup').first()).toBeVisible();
+});
+
+test('home search shows the code answer offline and carries the query into Codes', async ({page, context}) => {
+  await start(page);
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  try {
+    await page.reload();
+    await page.locator('#fieldSearch').fill('ASME section 9');
+    const answer = page.locator('#fieldCodeMatch');
+    await expect(answer).toContainText('Section IX covers qualification');
+    await answer.getByRole('button').click();
+    await expect(page.locator('#codeLibrarySearch')).toHaveValue('ASME section 9');
+    await expect(page.locator('#codeSearchResults article').first()).toContainText('WPQ');
+  } finally {
+    await context.setOffline(false);
+  }
+});
