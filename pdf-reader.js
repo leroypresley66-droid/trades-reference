@@ -33,6 +33,10 @@ class TradesPdfReader extends HTMLElement {
       <button type="button" data-open>Read saved PDF</button><button type="button" data-remove>Remove saved copy</button></div>
       <p class="small" data-storage role="status"></p><p data-page-status role="status"></p><div class="pdf-pages" hidden>
       <strong class="pdf-name"></strong>
+      <form data-find><label>Find in this PDF <input type="search" required placeholder="Phrase or paragraph number"></label>
+      <button>Find pages</button></form>
+      <p class="small" data-find-status role="status"></p>
+      <label data-matches hidden>Matching pages <select></select></label>
       <form class="page-controls"><button type="button" data-prev>Previous</button>
       <label>PDF page <input type="number" min="1" step="1" required></label>
       <span></span><button>Go</button><button type="button" data-next>Next</button>
@@ -101,7 +105,14 @@ class TradesPdfReader extends HTMLElement {
     };
     get('[data-prev]').onclick = () => this.displayPage(this.page - 1);
     get('[data-next]').onclick = () => this.displayPage(this.page + 1);
-    get('form').onsubmit = event => {
+    const find = get('[data-find]');
+    find.onsubmit = event => {
+      event.preventDefault();
+      this.findPages(find.querySelector('input').value);
+    };
+    find.oninput = () => this.clearMatches();
+    get('[data-matches] select').onchange = event => this.displayPage(Number(event.target.value));
+    get('.page-controls').onsubmit = event => {
       event.preventDefault();
       this.displayPage(get('input[type=number]').valueAsNumber);
     };
@@ -119,7 +130,59 @@ class TradesPdfReader extends HTMLElement {
     this.documentPdf = null;
   }
 
+  clearMatches() {
+    this.searchId = (this.searchId || 0) + 1;
+    this.querySelector('[data-matches] select').replaceChildren();
+    this.querySelector('[data-matches]').hidden = true;
+    this.querySelector('[data-find-status]').textContent = '';
+  }
+
+  async findPages(rawQuery) {
+    this.clearMatches();
+    const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+    const query = normalize(rawQuery);
+    const doc = this.documentPdf;
+    if (!query || !doc) return;
+    const searchId = this.searchId;
+    const active = () => this.isConnected && this.documentPdf === doc && this.searchId === searchId;
+    const status = this.querySelector('[data-find-status]');
+    const label = this.querySelector('[data-matches]');
+    const matches = label.querySelector('select');
+    let unreadable = 0;
+    let empty = 0;
+    status.textContent = 'Searching ' + doc.numPages + ' pages…';
+    for (let number = 1; number <= doc.numPages; number++) {
+      let content;
+      try {
+        const page = await doc.getPage(number);
+        if (!active()) return;
+        content = await page.getTextContent();
+      } catch {
+        if (!active()) return;
+        unreadable++;
+        continue;
+      }
+      if (!active()) return;
+      const text = normalize(content.items.map(item => item.str || '').join(' '));
+      if (!text) empty++;
+      if (!text.includes(query)) continue;
+      matches.add(new Option('Page ' + number, String(number)));
+      if (matches.length === 1) {
+        label.hidden = false;
+        this.displayPage(number);
+      }
+    }
+    if (!active()) return;
+    const count = matches.length;
+    status.textContent = count ? count + (count === 1 ? ' matching page.' : ' matching pages.')
+      : 'No matches in searchable text.';
+    if (empty) status.textContent += ' Pages without searchable text: ' + empty + '.';
+    if (unreadable) status.textContent += ' Pages that could not be searched: ' + unreadable + '.';
+  }
+
   async loadPdf(file) {
+    this.clearMatches();
+    this.querySelector('[data-find] input').value = '';
     const serial = this.serial = (this.serial || 0) + 1;
     this.loading = true;
     this.task?.destroy().catch(() => {});
