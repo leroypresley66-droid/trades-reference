@@ -524,6 +524,62 @@
         "evidence": "Exact US gallon is 231 cubic inches; cubic foot is 1728 cubic inches. Independent liter-based conversion uses 3.785411784 L/gal and 28.316846592 L/ft³. Eight checks passed; Taco 100000 Btu/h at 20°F gives 10 US gpm under approximate water model.",
         "limitations": "Exact conversion factor does not make assumed fluid properties or equipment sizing exact. Published 8.01 difference retained; no automatic fluid properties."
       }
+    },
+    {
+      "id": "P5-M-05-actual-id-flow-velocity",
+      "roadmapId": "P5-M-05/P5-M-15",
+      "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=25",
+      "edition": "Caleffi idronics No. 12 Hydronic Fundamentals",
+      "section": "Printed/PDF p25, formula 5-5",
+      "accessedOn": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "verificationStatus": "independently validated",
+      "applicability": "Average velocity of steady liquid flow in a full round hydronic pipe with known actual inside diameter; positive diameter, nonnegative flow magnitude.",
+      "units": {
+        "flow": "US gal/min",
+        "insideDiameter": "in",
+        "velocity": "ft/s"
+      },
+      "formula": "Exact v=K*Q/d², K=4*231/(720*pi); Q=v*d²/K; d=sqrt(K*Q/v) only for positive Q and v. Published rounded K=0.408; keep exact calculation separate.",
+      "coefficient": 0.40849768726919805,
+      "corroboration": "https://www.caleffi.com/en-us/blog/5-physical-operating-conditions-hydronic-systems",
+      "evidence": "Formula 5-5 original page visually inspected; publisher HTML agrees. Independent SI volumetric continuity check uses exact 0.003785411784 m³/US gal, 0.0254 m/in and 0.3048 m/ft. All four cases compare exact US and SI methods and forward/inverse round trip.",
+      "workedTests": [
+        {
+          "gpm": 5,
+          "idIn": 0.811,
+          "velocityFtS": 3.10540249793756,
+          "independentFtS": 3.1054024979375603,
+          "inverseGpm": 5,
+          "passed": true
+        },
+        {
+          "gpm": 20,
+          "idIn": 2.067,
+          "velocityFtS": 1.9122234709987453,
+          "independentFtS": 1.9122234709987458,
+          "inverseGpm": 20,
+          "passed": true
+        },
+        {
+          "gpm": 100,
+          "idIn": 4.026,
+          "velocityFtS": 2.5202409331224715,
+          "independentFtS": 2.5202409331224715,
+          "inverseGpm": 100,
+          "passed": true
+        },
+        {
+          "gpm": 0,
+          "idIn": 1,
+          "velocityFtS": 0,
+          "independentFtS": 0,
+          "inverseGpm": 0,
+          "passed": true
+        }
+      ],
+      "limitations": "Assumed diameters in examples are explicit inputs, not schedule lookup. 0.408 rounded, no friction/head, allowable flow or pump design inferred. Do not use NPS as ID. Zero flow yields zero velocity at positive ID; zero/negative diameter invalid; inverse diameter indeterminate at zero flow and velocity. Published velocity guidance is not a universal code or design limit.",
+      "readiness": "Eligible for integration review only for exact forward/inverse volumetric continuity with user-supplied actual ID; no pipe schedule or sizing recommendation."
     }
   ],
   "backlog": []
