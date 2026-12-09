@@ -204,7 +204,7 @@ test('code lookup answers plain questions, keeps clause numbers distinct and res
   await expect(page.locator('#codeSearchStatus')).toContainText('No matching answer');
   await expect(page.locator('#codeSearchResults article')).toHaveCount(0);
   await input.fill('');
-  await expect(page.locator('.codeLibraryGroup').first()).toBeVisible();
+  await expect(page.locator('#codes .codeLibraryGroup').first()).toBeVisible();
 });
 
 test('home search shows the code answer offline and carries the query into Codes', async ({page, context}) => {
