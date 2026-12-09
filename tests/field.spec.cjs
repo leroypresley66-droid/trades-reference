@@ -321,3 +321,36 @@ test('finds text in the open PDF and clears results when switching volumes', asy
   await find.press('Enter');
   await expect(status).toContainText('matching page');
 });
+
+test('hydronic velocity record reaches the Mechanical calculator in US and metric units', async ({page}) => {
+  await start(page);
+  await tab(page, 'mechanical');
+  const record = require('../knowledge/fabrication.json').records.find(r => r.id === 'P5-M-05-actual-id-flow-velocity');
+  const card = page.locator('[data-record-id="' + record.id + '"]');
+  const submit = card.getByRole('button', {name:'Calculate'});
+  const result = card.locator('output');
+  for (const row of record.workedTests) {
+    await card.locator('#hvMode').selectOption('velocity');
+    await card.locator('#hvId').fill(String(row.idIn));
+    await card.locator('#hvValue').fill(String(row.gpm));
+    await submit.click();
+    await expect(result).toHaveText(Number(row.velocityFtS.toPrecision(8)) + ' ft/s');
+    await card.locator('#hvMode').selectOption('flow');
+    await card.locator('#hvValue').fill(String(row.velocityFtS));
+    await submit.click();
+    await expect(result).toHaveText(row.gpm + ' US gpm');
+  }
+  await card.locator('#hvUnits').selectOption('metric');
+  await expect(result).toHaveText('');
+  await card.locator('#hvId').fill('100');
+  await card.locator('#hvValue').fill('1');
+  await submit.click();
+  await expect(result).toHaveText('7.8539816 L/s');
+  await card.locator('#hvMode').selectOption('velocity');
+  await card.locator('#hvValue').fill('7.853981633974483');
+  await submit.click();
+  await expect(result).toHaveText('1 m/s');
+  await card.locator('#hvId').fill('0');
+  await submit.click();
+  await expect(result).toContainText('positive inside diameter');
+});
