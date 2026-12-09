@@ -22,6 +22,7 @@ Owner-approved candidate discovery sources, December 8, 2026. Accessibility and 
 | SRC-016 | Metal Work Forums | https://metalworkforums.com/home/forum/metalwork-forums | Community | fabrication, settings, procedures | Direct retrieval failed 2026-12-08; retry pending |
 | SRC-017 | Welding Classroom Forum | https://weldingclassroom.com/weldingclassroom-forum | Community / educational discovery | settings, procedures | Unverified |
 | SRC-018 | PolyTech Forum Welding | https://www.polytechforum.com/welding | Community / historical discussion | settings, procedures, fabrication | Unverified |
+| SRC-019 | Weld Projects Forums | https://weldprojects.com/forums/ | Community / project-based discovery | fabrication, procedures, settings | Unverified |
 
 Use relevant sources selectively within the existing bounded workstream. Community, instruction and discovery sources are leads only; verify against exact manufacturer technical publications, lawful edition-specific standards or independently checked evidence. Manufacturer education is not qualification; manufacturer technical claims require product-specific applicability and independent checks. Preserve conflicts, exact article URLs, dates and limitations in the assigned register only when evidence requirements are met. Do not bypass access restrictions. Do not increase cadence or displace authoritative mechanical HVAC/hydronics research. Follow knowledge/README.md and release gates. Add future sources here through isolated documentation PRs; record access status only after actual retrieval.
 
