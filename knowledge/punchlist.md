@@ -329,3 +329,13 @@ Inventory and read the original document by code and edition. Public scan record
 ## In-document PDF lookup — P8-U-09 / P6-C-07
 
 v2.104 adds phrase and paragraph-number lookup within the open public or on-device PDF. Results navigate to the source page in that document. Search coverage depends on the PDF text layer. Image-only archive readers still use scan navigation. Desktop and Android emulation exercise multi-page matches, missed terms and switching to a different local volume.
+
+### Research integration evidence in v2.105
+
+| Register ID | Source blob (fabrication.json) | App consumer | Browser regression |
+|---|---|---|---|
+| P5-M-05-actual-id-flow-velocity | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Mechanical → Hydronic pipe velocity and flow | hydronic velocity record reaches the Mechanical calculator in US and metric units |
+| P5-001-hydronic-sensible-heat-rate | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Mechanical → Hydronic heat transfer & required GPM | hydronic forward and inverse with explicit fluid models |
+| P3-rolling-offset-navy | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Pipe → Rolling offset | rolling offset dedicated calculator: travel, advance and invalid inputs |
+
+P5-M-05 covers average velocity and inverse flow at a supplied actual inside diameter. Pipe sizing limits and friction remain separate research items. The release commit and exact-head test runs are recorded in issue #20.

@@ -33,7 +33,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.104</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.105</div>
 </header>
 <main>
 <nav id="tabs">
@@ -48,7 +48,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 </nav>
 
 <section id="dashboard"><div class="card" id="fieldFinder"><h2>Find a field tool</h2><label for="fieldSearch">Search tools and references</label><input id="fieldSearch" type="search" placeholder="e.g. flange, offset, TIG" autocomplete="off"><div id="fieldCodeMatch" hidden></div><div id="fieldMatches" class="field-list" aria-live="polite"></div><h3>Favorites</h3><div id="fieldFavorites" class="field-list"></div><h3>Recently opened</h3><div id="fieldRecent" class="field-list"></div></div><div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Machine duty cycle">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Preliminary procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.104</p></div><div class="card">
+<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Machine duty cycle">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Preliminary procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.105</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -125,6 +125,18 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <h2>Mechanical Notes</h2>
 <textarea id="mnote" rows="5" placeholder="HVAC, hydronics, equipment installation, torque, conversions..."></textarea>
 <button onclick="saveNote('Mechanical')">Save note</button>
+</div>
+<div class="card" id="hydVelocityCard" data-record-id="P5-M-05-actual-id-flow-velocity">
+<h2>Hydronic pipe velocity and flow</h2>
+<p class="small">Use the actual inside diameter of a full round pipe. The result is average water or fluid velocity, or the flow required for an entered velocity.</p>
+<label>Units<select id="hvUnits"><option value="us">US · inches, US gpm, ft/s</option><option value="metric">Metric · mm, L/s, m/s</option></select></label>
+<label>Calculate<select id="hvMode"><option value="velocity">Velocity from flow</option><option value="flow">Flow from velocity</option></select></label>
+<form id="hvForm"><div class="grid">
+<label><span id="hvIdLabel">Actual inside diameter (in)</span><input id="hvId" type="number" step="any" required></label>
+<label><span id="hvValueLabel">Flow (US gpm)</span><input id="hvValue" type="number" step="any" min="0" required></label>
+</div><button>Calculate</button></form><output class="result" id="hvResult" aria-live="polite"></output>
+<p class="small">Continuity equation · flow = cross-sectional area × average velocity.
+<a href="https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=25" target="_blank" rel="noopener noreferrer">Caleffi idronics 12, p. 25, formula 5-5</a></p>
 </div>
 <div class="card" id="hydronicCard"><h2>Hydronic heat transfer &amp; required GPM</h2><p class="small">Commercial and industrial chilled-water, boiler and liquid hydronic circuits. Preliminary sensible-heat estimates only; not equipment selection or an approved design.</p><div class="grid"><label>Calculation model<select id="hydModel"><option value="water">Approximate cold water (factor 500)</option><option value="properties">Supplied fluid properties (exact unit conversion)</option></select></label><label>Temperature difference magnitude (°F)<input id="hydDelta" type="number" min="0" step="any"></label><label>Flow (US GPM)<input id="hydFlow" type="number" min="0" step="any"></label><label>Heat transfer magnitude (Btu/h)<input id="hydLoad" type="number" min="0" step="any"></label><label>Fluid density (lb/ft³), properties mode<input id="hydDensity" type="number" min="0" step="any"></label><label>Specific heat (Btu/lb·°F), properties mode<input id="hydCp" type="number" min="0" step="any"></label></div><button onclick="hydronicCalculate('heat')">Calculate heat transfer</button><button onclick="hydronicCalculate('flow')">Calculate required flow</button><p id="hydResult" class="result" aria-live="polite">—</p><p class="small">Cold-water mode uses the approximate 500 factor. For hot water or glycol, use representative density and specific heat at operating conditions; no fluid-property presets supplied. Exact US-unit conversion uses 60 × 231 ÷ 1728. Use absolute temperature difference; inverse requires a nonzero difference. No steam or phase change.</p><details><summary>Calculation basis and sources</summary><p>Heat rate = factor × GPM × |ΔT|. Required GPM = heat rate ÷ (factor × |ΔT|). The property factor is 60 × 231 ÷ 1728 × density × specific heat. Caleffi prints 8.01 rather than the exact conversion 8.020833…; the discrepancy is retained in the research record, not applied to the exact-unit mode.</p><p><a href="https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=21">Caleffi idronics 12, p.21, formulas 5-2/5-3</a> · <a href="https://www.tacocomfort.com/wp-content/uploads/2019/08/TD10_selecting_circulators_2015.pdf#page=1">Taco TD10, p.1, formula 1 (2015)</a> · <a href="https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf#page=18">NIST HB44 (2024), C-18</a></p><p class="small">Research ID: P5-001-hydronic-sensible-heat-rate; source review 2026-12-08.</p></details></div>
 </section>
@@ -456,6 +468,41 @@ function saveNote(type){let val=type==="Pipefitting"?$("pnote").value:$("mnote")
 const keys=['welds','codes','notes','automation','procedures'];
 function positive(id){let n=Number($(id).value);if(!Number.isFinite(n)||n<=0)throw Error('Enter positive values');return n}
 function calc(id,fn){try{let n=fn();if(!Number.isFinite(n))throw Error('Invalid result');$(id).textContent=n.toFixed(3)}catch(e){$(id).textContent=e.message}}
+function setupHydronicVelocity() {
+  const units = $('hvUnits'), mode = $('hvMode'), diameter = $('hvId'), quantity = $('hvValue'), result = $('hvResult');
+  function updateLabels() {
+    const us = units.value === 'us';
+    $('hvIdLabel').textContent = us ? 'Actual inside diameter (in)' : 'Actual inside diameter (mm)';
+    $('hvValueLabel').textContent = mode.value === 'velocity'
+      ? (us ? 'Flow (US gpm)' : 'Flow (L/s)') : (us ? 'Average velocity (ft/s)' : 'Average velocity (m/s)');
+    result.textContent = '';
+  }
+  units.onchange = () => { diameter.value = ''; quantity.value = ''; updateLabels(); };
+  mode.onchange = () => { quantity.value = ''; updateLabels(); };
+  $('hvForm').oninput = () => { result.textContent = ''; };
+  $('hvForm').onsubmit = event => {
+    event.preventDefault();
+    const us = units.value === 'us';
+    const d = diameter.valueAsNumber * (us ? 0.0254 : 0.001);
+    const q = quantity.valueAsNumber;
+    if (!(d > 0) || !Number.isFinite(d) || !(q >= 0) || !Number.isFinite(q)) {
+      result.textContent = 'Enter a positive inside diameter and a nonnegative flow or velocity.';
+      return;
+    }
+    const area = Math.PI * (d / 2) ** 2;
+    const flowScale = us ? 0.003785411784 / 60 : 0.001;
+    const lengthScale = us ? 0.3048 : 1;
+    const forward = mode.value === 'velocity';
+    const value = forward ? q * flowScale / area / lengthScale : q * lengthScale * area / flowScale;
+    if (!Number.isFinite(area) || area === 0 || !Number.isFinite(value) || (q > 0 && value === 0)) {
+      result.textContent = 'Inputs are outside the supported range.';
+      return;
+    }
+    const unit = forward ? (us ? 'ft/s' : 'm/s') : (us ? 'US gpm' : 'L/s');
+    result.textContent = Number(value.toPrecision(8)) + ' ' + unit;
+  };
+}
+setupHydronicVelocity();
 function hydronicEstimate(direction,model,quantity,delta,rho,cp){
  if(!['heat','flow'].includes(direction)||!['water','properties'].includes(model))throw Error('Select a calculation mode.');
  if(!Number.isFinite(quantity)||quantity<0||!Number.isFinite(delta)||delta<0)throw Error('Enter finite nonnegative load or flow and temperature difference.');
