@@ -341,3 +341,5 @@ v2.104 adds phrase and paragraph-number lookup within the open public or on-devi
 P5-M-05 covers average velocity and inverse flow at a supplied actual inside diameter. Pipe sizing limits and friction remain separate research items. The release commit and exact-head test runs are recorded in issue #20.
 
 P4-F-01 — v2.107 Pipefitting branch saddle ordinates support centered and signed lateral offsets, preset and custom open angles, and full-wrap tangent limits. Uses the near-side OD intersection and a common sampled-station reference. Browser checks compare all station marks with an independent cylinder intersection, including mirrored offsets and an obtuse angle. Header openings, wall penetration and weld preparation are separate layouts.
+
+P4-F-01 — v2.108 adds a first-piece measurement list for the existing branch OD saddle. Fold stations around the branch, record optional as-fit cutbacks and finished measurement, and save a named calculated/as-fit list through My Notes and its existing backup. Owner's shop workflow; no field-measured pattern supplied.

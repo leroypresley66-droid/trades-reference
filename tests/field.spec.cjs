@@ -420,3 +420,30 @@ test('branch saddle layouts support custom angles, signed offsets and full-wrap 
   await card.locator('#ordPosition').selectOption('centered'); await check(120,0);
   await card.locator('#ordCustomAngle').fill('180'); await run(); await expect(result).toContainText('less than 180');
 });
+
+test('first-piece saddle records retain calculated and fitted marks after reload', async ({page}) => {
+  await start(page);
+  await tab(page,'pipe');
+  const card = page.locator('#ordinateCard');
+  await card.locator('#ordCount').selectOption('16');
+  await card.getByRole('button',{name:'Generate ordinates'}).click();
+  await expect(card.locator('#ordGuide svg')).toHaveCount(2);
+  await card.locator('#ordAdjust summary').click();
+  const marks = card.locator('#ordFitRows tbody tr');
+  await expect(marks).toHaveCount(16);
+  const calc = await marks.nth(3).locator('td').nth(1).textContent();
+  await card.getByLabel('Piece or template name').fill('Lateral A');
+  const asFit = card.getByRole('textbox',{name:'As-fit station 3',exact:true});
+  await asFit.fill('1/0');
+  await card.locator('#ordSave').click();
+  await expect(card.locator('#ordStatus')).toContainText('station 3');
+  await asFit.fill('1 3/8');
+  await card.getByLabel('Finished measurement').fill('CL to flange face along branch 18 in');
+  await card.locator('#ordSave').click();
+  await expect(card.locator('#ordSave')).toBeDisabled();
+  await page.reload();
+  const saved = await page.evaluate(()=>JSON.parse(localStorage.getItem('notes')).at(-1));
+  expect(saved.text).toContain('3 | '+calc+' | 1 3/8 | 1 3/8');
+  expect(saved.text).toContain('Station 16 closes at 0');
+  expect(saved.text).toContain('CL to flange face along branch 18 in');
+});
