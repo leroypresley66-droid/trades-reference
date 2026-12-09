@@ -317,3 +317,7 @@ User notes one-square-edge groove preparations are also used, especially vessels
 ## December 9 code lookup — P6-C-01 / P8-002
 
 Search code references by a question, topic or identifier from Codes & Sources or the home field search. The Section IX overview identifies WPS, PQR and WPQ with ASME sources. Keep scope summaries, historical index entries and form guidance labeled. Added offline and mobile regression cases for the reported “Asme section 9” query, exact clause numbers, missing results and clearing the search.
+
+## December 9 historical code reader — P6-C-01 / P6-C-02 / P6-C-07
+
+Exact B31.9 lookup opens scan page 13 (printed page 1, §900) of the 88-page 2014 edition from the Public.Resource.Org Internet Archive item. The 2025 result identifies catalog scope and access separately. Section IX exposes the historical 2010 scan starting at its contents. Stream each original page on demand, with edition labels, page/section navigation, zoom, retry and original PDF access. Check the edition adopted for the job. Source items are pub.cfr.asme.b31.09.2014 and gov.law.asme.bpvc.ix.2010.

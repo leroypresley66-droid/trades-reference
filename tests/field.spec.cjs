@@ -224,3 +224,30 @@ test('home search shows the code answer offline and carries the query into Codes
     await context.setOffline(false);
   }
 });
+
+test('B31.9 opens the historical scan in place, navigates and respects an explicit edition', async ({page}) => {
+  const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a1F8AAAAASUVORK5CYII=', 'base64');
+  await page.route('https://archive.org/download/**/page/*.jpg', route => route.fulfill({contentType:'image/png', body:pixel}));
+  await start(page);
+  await tab(page, 'codes');
+  const input = page.locator('#codeLibrarySearch');
+  await input.fill('B31.9 code');
+  const results = page.locator('#codeSearchResults');
+  const reader = results.locator('.code-reader').first();
+  const scan = reader.locator('img');
+  await expect(scan).toHaveAttribute('src', /n12_w1200.jpg$/);
+  await reader.getByRole('button', {name:'Next',exact:true}).click();
+  await expect(scan).toHaveAttribute('src', /n13_w1200.jpg$/);
+  await reader.getByRole('combobox').selectOption('5');
+  await expect(scan).toHaveAttribute('src', /n4_w1200.jpg$/);
+  await reader.getByRole('spinbutton').fill('88');
+  await reader.getByRole('button', {name:'Go',exact:true}).click();
+  await expect(reader.getByRole('button', {name:'Next',exact:true})).toBeDisabled();
+  await reader.getByRole('button', {name:'Zoom'}).click();
+  await expect(reader.getByRole('button', {name:'Zoom'})).toHaveAttribute('aria-pressed','true');
+  await input.fill('ASME B31.9 2025');
+  await expect(results).toContainText('full text requires authorized access');
+  await expect(results.locator('.code-reader')).toHaveCount(0);
+  await input.fill('ASME section 9');
+  await expect(results.locator('.code-reader img')).toHaveAttribute('src', /gov.law.asme.bpvc.ix.2010\/page\/n6_w1200.jpg$/);
+});
