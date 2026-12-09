@@ -345,3 +345,5 @@ P4-F-01 — v2.107 Pipefitting branch saddle ordinates support centered and sign
 P4-F-01 — v2.108 adds a first-piece measurement list for the existing branch OD saddle. Fold stations around the branch, record optional as-fit cutbacks and finished measurement, and save a named calculated/as-fit list through My Notes and its existing backup. Owner's shop workflow; no field-measured pattern supplied.
 
 P8-U-01c/f · v2.109 procedure generator. Joint setup, weld passes and draft review have direct navigation. Second material, preparation and temperature fields have labeled groups. Draft actions sit together above the output. Browser coverage exercises field retention and a mixed-process draft.
+
+P2-W / P8-U-01 · v2.110 adds opt-in filler shortlists keyed by process, both base metals and pass. The full selector remains available. FCAW root selections prompt a joint-detail review. Mixed-process and dissimilar-metal choices have browser coverage.
