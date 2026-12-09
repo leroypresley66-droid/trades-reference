@@ -1104,6 +1104,79 @@
           "actual": "Publisher excludes vertical down"
         }
       ]
+    },
+    {
+      "id": "lincoln-techrod-316-316l-16-smaw-202508",
+      "roadmapId": "P2-S-08",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/10c7170642a84b5daf9dbefb844754c0?v=6ca6ba80#page=1",
+      "edition": "Lincoln Electric publication C14.10.110, August 2025",
+      "section": "Page 1, Welding Positions, Typical Applications and Typical Operating Procedures, footnote 5. Publication date on page 2.",
+      "accessedOn": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "process": "SMAW",
+      "product": "Lincoln Electric Tech-Rod 316/316L-16",
+      "classification": [
+        "E316-16",
+        "E316L-16"
+      ],
+      "materialGrades": [
+        "316",
+        "316L"
+      ],
+      "applicability": "Same-grade 316 or 316L austenitic stainless steel with this exact electrode. Exclude vertical-down welding.",
+      "polarities": [
+        "DCEP",
+        "AC"
+      ],
+      "preferredPolarity": "DCEP",
+      "units": {
+        "diameter": "in",
+        "current": "A"
+      },
+      "currentRanges": [
+        {
+          "diameterIn": 0.09375,
+          "minA": 40,
+          "maxA": 70
+        },
+        {
+          "diameterIn": 0.125,
+          "minA": 60,
+          "maxA": 100
+        },
+        {
+          "diameterIn": 0.15625,
+          "minA": 90,
+          "maxA": 140
+        },
+        {
+          "diameterIn": 0.1875,
+          "minA": 120,
+          "maxA": 185
+        }
+      ],
+      "corroboration": {
+        "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=8b8b9e0c#page=266",
+        "section": "Lincoln consumables catalog, F-11, Tech-Rod 316/316L-16, Typical Operating Procedures",
+        "scope": "Same-publisher catalog cross-check at all four sizes for each polarity. No independent weld trial."
+      },
+      "limitations": "Ranges for this specific covered electrode. A range does not supply a pass setpoint, voltage, travel speed, preheat, interpass limit, service suitability or WPS qualification. Keep the separate 308/308L-16 product record even where the numbers coincide.",
+      "readiness": "Product-specific reference candidate for integration review and UI testing.",
+      "workedTests": [
+        {
+          "input": "316L to 316L, flat SMAW, 5/32 inch Tech-Rod 316/316L-16, AC",
+          "expected": "90–140 A",
+          "actual": "90–140 A in the sheet and catalog",
+          "passed": true
+        },
+        {
+          "input": "Convert 5/32 inch to mm using 25.4 mm/in",
+          "expected": "4.0 mm at the sheet precision of 0.1 mm",
+          "actual": "3.96875 mm, rounded to 4.0 mm",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
