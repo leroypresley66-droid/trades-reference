@@ -590,7 +590,9 @@ test('all supplied test rows generate distinct offline-ready planning drafts',as
   const select=async id=>choice.selectOption({label:labels.find(l=>l.startsWith(id+' ·'))});
   await select('UA-1');
   for (const fact of ['3/32 in E6010 · 40–80 A','1/8 in E6010 · 75–125 A','5/32 in E6010 · 110–170 A','DCEP','6G fixed','No target in the test sheet']) await expect(out).toContainText(fact);
-  await expect(out.locator('a')).toHaveAttribute('href',/ua1\.pdf#page=3$/);
+  await expect(out.getByRole('link',{name:/United Association/})).toHaveAttribute('href',/ua1\.pdf#page=3$/);
+  await expect(out.getByRole('link',{name:/qualification record/})).toHaveAttribute('href',/ua1\.pdf#page=4$/);
+  for(const fact of ['6.625 in actual OD','2.875 in OD and larger','Up to 0.560 in','With or without backing','F-Number 3']) await expect(out).toContainText(fact);
   await select('UA-2');
   await expect(out).toContainText('110–160 A');
   await select('UA-5');

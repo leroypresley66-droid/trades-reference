@@ -98,6 +98,14 @@ SS-1|Solder|1-1/2" Tube|—|ASTM B32 Solder|Solder Test`}
 // Each entry applies only to the matching catalog coupon. Values in a pass stay together.
 const uaTestSettings = {
   'UA-1': {
+    qualification:[
+      ['Test coupon','6.625 in actual OD; 0.280 in deposited weld metal; no backing'],
+      ['Pipe diameter range','2.875 in OD and larger'],
+      ['Deposited weld metal thickness','Up to 0.560 in'],
+      ['Backing range','With or without backing'],
+      ['Filler and progression','F-Number 3; downhill'],
+      ['Positions','6G test; the form lists all positions in the qualified range']
+    ],
     position:'6G fixed', sequence:'E6010 throughout, downhill', gas:'No external shielding gas (SMAW)',
     settings:[
       ['3/32 in E6010','40–80 A · DCEP'],

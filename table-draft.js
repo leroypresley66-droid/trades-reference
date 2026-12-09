@@ -75,6 +75,14 @@ const procedureTableDrafts = (() => {
       source.textContent = 'United Association · ' + row.test + ' · August 2024 · page 3';
       settings.append(source);
       sheet.append(settings);
+      if (reference.qualification) {
+        const ranges = panel('Qualification ranges after a successful test',reference.qualification);
+        const recordLink = document.createElement('a');
+        recordLink.href = source.href.replace('#page=3','#page=4');
+        recordLink.textContent = 'UA welder qualification record · page 4';
+        ranges.append(recordLink);
+        sheet.append(ranges);
+      }
     }
     const notes = row.notes || '';
     const arc = /^(TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW)(?:[ /+-]+(?:TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW))*$/i.test(row.process);
