@@ -42,8 +42,18 @@ const procedureTableDrafts = (() => {
     return box;
   }
 
+  function tigPartner(process) {
+    const match = /^(?:TIG|GTAW)\s*[/+-]\s*(STICK|SMAW|FCAW(?:-[GS])?|FLUX[ -]?CORE(?:D)?)$/i.exec(process || '');
+    if (match) return /^(STICK|SMAW)$/i.test(match[1]) ? 'Stick' : 'Flux-core';
+  }
+
   function renderDraft() {
     const row = current;
+    const partner = tigPartner(row?.process);
+    const listedSequence = /half tig \/ fill & cap stick/i.test(row?.notes || '');
+    $('testDraftHandoffGroup').hidden = !partner || listedSequence;
+    if (row && (!partner || listedSequence)) delete row.handoff;
+    $('testDraftHandoff').value = row?.handoff || '';
     output.replaceChildren();
     $('testDraftActions').hidden = !row?.test || !row?.process;
     if ($('testDraftActions').hidden) return;
@@ -59,20 +69,28 @@ const procedureTableDrafts = (() => {
     ]));
     const notes = row.notes || '';
     const arc = /^(TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW)(?:[ /+-]+(?:TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW))*$/i.test(row.process);
-    if (arc) {
+    if (arc || partner) {
       const positions = notes.match(/\b[1-6][GF]\b/gi)?.join(' and ');
-      const sequence = /half tig \/ fill & cap stick/i.test(notes) ? notes : '';
+      const sequence = listedSequence ? notes : '';
       const progression = /root-down \/ balance-up|downhill/i.exec(notes)?.[0];
       const gas = notes.match(/\d+%\s*Argon\s*\/\s*\d+%\s*CO2/i)?.[0];
       sheet.append(panel('Setup and passes',[
-        ['Position',positions],['Progression',progression],['Pass sequence',sequence],
+        ['Position',positions],['Progression',progression],['Pass sequence from table',sequence],
         ['Joint / backing',notes.match(/Backing Ring|Aluminum Chill Ring|Aluminum J-Bevel|Narrow Groove|Structural Fillet/i)?.[0]],
         ['Shielding gas',gas]
       ]));
 
     }
+    if (partner) {
+      const split = row.handoff === 'after-partial' ? 'TIG partial fill, then ' + partner.toLowerCase() + ' for the remaining fill' :
+        row.handoff === 'after-hot' ? partner + ' begins fill after the TIG hot pass' :
+        listedSequence ? notes : 'Confirm whether TIG runs partial fill before switching to ' + partner.toLowerCase();
+      sheet.append(panel('Shop pass plan',[
+        ['Root','TIG'],['Hot pass','TIG'],['Fill',split],['Cap',partner]
+      ]));
+    }
     const process = row.process.toUpperCase();
-    if (arc) {
+    if (arc || partner) {
       sheet.append(panel('Variables requiring a procedure source',[
         ['Base material specification / grade',''],['Joint dimensions and root opening',''],
         ['Electrode / wire diameter',''],['Current / polarity',''],['Voltage / travel speed',''],
@@ -116,6 +134,7 @@ const procedureTableDrafts = (() => {
     if (picker.value === custom) {
       for (const [key,input] of inputs) current[key] = input.value.trim();
     }
+    if (event.target === $('testDraftHandoff')) current.handoff = event.target.value;
     current.details = $('testDraftDetails').value.trim();
     $('testDraftStatus').textContent = '';
     renderDraft();
@@ -139,6 +158,7 @@ const procedureTableDrafts = (() => {
     current = Object.fromEntries(fields.map(([key])=>[key,saved[key] || '']));
     current.source = saved.source;
     current.details = saved.details || '';
+    if (saved.handoff) current.handoff = saved.handoff;
     for (const [key,input] of inputs) input.value = current[key];
     $('testDraftDetails').value = current.details;
     renderDraft();

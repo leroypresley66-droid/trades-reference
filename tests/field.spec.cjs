@@ -589,15 +589,23 @@ test('all supplied test rows generate distinct offline-ready planning drafts',as
   expect(summary.every(([heading,hasReview])=>heading&&hasReview)).toBeTruthy();
   const select=async id=>choice.selectOption({label:labels.find(l=>l.startsWith(id+' ·'))});
   await select('UA-5');
-  await expect(out).toContainText('Pass sequence · Not specified');
+  await expect(out).toContainText('Pass sequence from table · Not specified');
+  await expect(out).toContainText('Root · TIG');
+  await expect(out).toContainText('Hot pass · TIG');
+  await page.getByLabel('TIG-to-fill handoff').selectOption('after-hot');
+  await expect(out).toContainText('Stick begins fill after the TIG hot pass');
   await select('UA-69');
-  await expect(out).toContainText('Pass sequence · Half Tig / Fill & Cap Stick');
+  await expect(out).toContainText('Pass sequence from table · Half Tig / Fill & Cap Stick');
   await select('UA-86');
   await expect(out).toContainText('Filler metal as listed · ER70S-2 / E7018');
   await expect(out).toContainText('1G Rolled');
   await expect(out).toContainText('corrected by the table contributor');
   await expect(out).not.toContainText('E71T-1');
   await expect(out).not.toContainText('Source discrepancy');
+  await expect(out).toContainText('Cap · Stick');
+  await select('UA-17');
+  await expect(out).not.toContainText('Shop pass plan');
+  await expect(page.getByLabel('TIG-to-fill handoff')).toBeHidden();
   await select('UA-99');
   await expect(out).toContainText('Position · 2G and 5G');
   await select('UA-79');
@@ -615,15 +623,18 @@ test('custom six-column procedure saves, reopens and downloads without invented 
   await page.locator('#testDraftPanel summary').click();
   await page.getByLabel('Test or custom procedure').selectOption('custom');
   const fields=page.locator('#testDraftFields');
-  for(const [label,text] of [['Test / procedure ID','Shop A'],['Process','TIG/STICK'],['Size / schedule','6" Sch80'],['Wall / SDR','.432"'],['Filler metal','ER70S-2 / E7018'],['Table notes','Restricted access']])
+  for(const [label,text] of [['Test / procedure ID','Shop A'],['Process','GTAW/FCAW-G'],['Size / schedule','6" Sch80'],['Wall / SDR','.432"'],['Filler metal',''],['Table notes','Restricted access']])
     await fields.getByLabel(label,{exact:true}).fill(text);
+  await page.getByLabel('TIG-to-fill handoff').selectOption('after-partial');
   await page.getByLabel('Additional confirmed details (optional)').fill('Verify against drawing A before release.');
   await page.getByRole('button',{name:'Save draft copy'}).click();
   await page.reload();await tab(page,'records');
   await page.locator('#savedProcedures summary').filter({hasText:'Shop A'}).click();
   await page.getByRole('button',{name:'Open test draft'}).click();
   await expect(page.locator('#testDraftOutput')).toContainText('Verify against drawing A');
-  await expect(page.locator('#testDraftOutput')).toContainText('Pass sequence · Not specified');
+  await expect(page.locator('#testDraftOutput')).toContainText('Pass sequence from table · Not specified');
+  await expect(page.locator('#testDraftOutput')).toContainText('TIG partial fill, then flux-core for the remaining fill');
+  await expect(page.getByLabel('TIG-to-fill handoff')).toHaveValue('after-partial');
   await expect(fields.getByLabel('Wall / SDR')).toHaveValue('.432"');
   const download=page.waitForEvent('download');
   await page.getByRole('button',{name:'Download test draft',exact:true}).click();
