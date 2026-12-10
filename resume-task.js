@@ -3,6 +3,8 @@
   const key = 'tradesLastTaskV1';
   // Parent selectors precede the fields whose options, labels or units they control.
   const tools = {
+    trimElbowCard: ['trimBasis','trimSize','trimUnit','trimInside','trimOutside','trimAngle'],
+    miterCard: ['miterUnit','miterOD','miterTurn','miterPieces','miterRadius','miterDivisions'],
     fitCard: ['fitUnits','fitNps','fitA','fitB','fitAdjustmentA','fitDepthA','fitTA',
       'fitAdjustmentB','fitDepthB','fitTB','fitDistance','fitGap'],
     weldSettingsCard: ['industrialMachine','industrialProcess','industrialMaterial','industrialThickness',
@@ -14,6 +16,11 @@
   function read() {
     try {
       const draft = JSON.parse(localStorage.getItem(key));
+      if (draft?.card === 'trimElbowCard' && draft.values && !Object.hasOwn(draft.values, 'trimBasis')) {
+        // The original trim calculator stored only measured arcs.
+        draft.values.trimBasis = 'measured';
+        draft.values.trimSize = '';
+      }
       if (draft && Object.hasOwn(tools, draft.card) && draft.values &&
           tools[draft.card].every(id => typeof draft.values[id] === 'string') &&
           (draft.card !== 'weldSettingsCard' || $('fieldRemember').checked)) return draft;

@@ -29,7 +29,7 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 | P2-W-08 · UA-10 | Drafts and exports show the packet instruction, blank-form deposits and the backed F-1 through F-4 SMAW range supported by Section IX (2025), QW-433. | The UA summary discrepancy is recorded in the [procedure register](procedures.json). Job eligibility depends on the signed qualification record, applicable edition and WPS. |
 | P3-F-03/04 · Takeoffs | Class 3000 Anvil 2111/2150 elbows, 2114 tee run and both 2117/2154 full couplings cover 12 listed NPS sizes. Bonney Forge A105 threaded tee branch ends cover 12 sizes using the vertical A dimension. Each end has its own fit-up input. | Anvil 2114 branch needs its own dimensioned source. Other socket fitting types and authorized B36 schedule coverage remain open. |
 | P5-M-05/06 · Hydronics | Actual-bore velocity and inverse flow are available. [PR #51](https://github.com/leroypresley66-droid/trades-reference/pull/51) delivered straight-pipe Darcy head. | Add sizing criteria, fitting and equipment losses and total dynamic head. Pump and glycol items remain open. |
-| P6-C-04/07 and P4-F-05 · Source access | The API 1104 edition/amendment check and original Navy miter figure are still outstanding. | Obtain authorized edition-specific evidence and corroborate the miter drawing before expanding guidance. |
+| P6-C-04/07 and P4-F-05 · Source access | The API 1104 edition/amendment check and visual sign-off on the original Navy miter figure are outstanding. The v2.128 geometry is independently supported by the TNB cut-angle/cutback formulas and Jackson Safety segment-length example. | Obtain authorized edition-specific evidence and visually check Figure 2-22 before using it for a scaled template. |
 
 The Dec 10 throughput review found 12 of 14 slots productive and zero duplicate scheduled entries. All seven scheduled research submissions reached main. The Dec 9 09:00 and 11:00 slots have no matched scheduled entries. Manual recovery has its own [ledger entry](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7585251392). The Dec 10 repeat-slot check is separate.
 
@@ -136,7 +136,7 @@ Owner: Fabrication research.
 - [ ] P4-F-02: Lateral branches
 - [x] P4-F-03: Equal-OD Y quarter-line geometry resolved for Pipefitting in v2.106. Figure 2-31, Table 2-1 and an independent miter development checked. The 110° printed value remains historical only. See P4-001-navy-equal-od-y-cutback.
 - [ ] P4-F-04: Validated Y-connection layouts
-- [ ] P4-F-05: Segmented elbows and miters
+- [x] P4-F-05: v2.128 Pipefitting miter layout for equal-OD, equal-turn segmented elbows. The v2.129 existing-elbow calculator estimates throat and heel marks from NPS, long or short radius and the retained angle. A measured-arc option supports fittings with different dimensions. Straight-pipe results include cut angles, full-wrap station marks and optional radius-based piece lengths in inches or millimetres. Printable scaled templates remain under P4-F-10.
 - [ ] P4-F-06: Concentric and eccentric reducer layouts
 - [ ] P4-F-07: Developed lengths and templates
 - [ ] P4-F-08: Root gap, kerf and fabrication allowances
