@@ -1104,6 +1104,207 @@
           "actual": "Publisher excludes vertical down"
         }
       ]
+    },
+    {
+      "id": "esab-ds7100ultra-2016-1over16-gas-ranges",
+      "roadmapId": "P2-S-03",
+      "sourceUrl": "https://josefgases.com/product_ref/spec-sheets/248000044.pdf",
+      "edition": "ESAB 237-en_US-FactSheet_Main-01, 2016-10-26",
+      "section": "Recommended Welding Parameters, pp. 2–3. Page 2 ends inside the CO2 table. Page 3 continues CO2, then starts a separately labeled 75/25 table.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "process": "FCAW-G",
+      "product": "ESAB Dual Shield 7100 Ultra",
+      "diameter": "1/16 in (nominal 1.6 mm)",
+      "polarity": "DCEP, ESAB Canada product Specifications, Welding Current: DC+.",
+      "applicability": "Manufacturer operating bands for the named mild-steel wire and shielding mixture. Each row associates four ranges. Selecting a particular point within a range requires additional evidence.",
+      "units": [
+        "current range A",
+        "voltage range V",
+        "wire feed range in/min",
+        "tip-to-work range in"
+      ],
+      "groups": [
+        {
+          "gas": "100% CO2",
+          "ranges": [
+            [
+              [
+                165,
+                270
+              ],
+              [
+                25,
+                28
+              ],
+              [
+                110,
+                200
+              ],
+              [
+                0.625,
+                0.75
+              ]
+            ],
+            [
+              [
+                270,
+                345
+              ],
+              [
+                27,
+                30
+              ],
+              [
+                200,
+                300
+              ],
+              [
+                0.75,
+                1
+              ]
+            ],
+            [
+              [
+                345,
+                415
+              ],
+              [
+                28,
+                32
+              ],
+              [
+                300,
+                420
+              ],
+              [
+                1,
+                1.25
+              ]
+            ]
+          ]
+        },
+        {
+          "gas": "75% Ar / 25% CO2",
+          "ranges": [
+            [
+              [
+                185,
+                285
+              ],
+              [
+                24,
+                28
+              ],
+              [
+                110,
+                200
+              ],
+              [
+                0.625,
+                0.75
+              ]
+            ],
+            [
+              [
+                285,
+                340
+              ],
+              [
+                27,
+                30
+              ],
+              [
+                200,
+                300
+              ],
+              [
+                0.75,
+                1
+              ]
+            ],
+            [
+              [
+                340,
+                400
+              ],
+              [
+                28,
+                32
+              ],
+              [
+                300,
+                420
+              ],
+              [
+                1,
+                1.25
+              ]
+            ]
+          ]
+        }
+      ],
+      "corroboration": [
+        {
+          "url": "https://esab.com/ca/nam_en/products-solutions/product/filler-metals/mild-steel/gas-shielded-flux-cored-wires-fcaw-mcaw/dual-shield-7100-ultra/",
+          "section": "Specifications and Recommended Welding Parameters. DC+ verified. The web table repeats 1/16-inch rows under both gas headings; use the dated PDF for gas assignment."
+        },
+        {
+          "url": "https://d347awuzx0kdse.cloudfront.net/arcweld/product-download/35ru12247v_ds.pdf?v=9cf526b1d1d1919804bdfc2b2480cc0532588c85",
+          "section": "ESAB product sheet, Recommended Welding Parameters pp. 2–3. All six bands agree with the dated sheet. A second copy of manufacturer evidence; revision date unresolved."
+        },
+        {
+          "url": "https://www.cigweld.com.au/wp-content/uploads/ESAB-Robust-Feed-AVS-Operating-Manual-V1-2021-1.pdf#page=28",
+          "section": "ESAB manual 0446 679 001 (2021), printed p. 28. Defines TTW as tip to work. Use for terminology only."
+        }
+      ],
+      "workedTests": [
+        {
+          "check": "WFS in/min to cm/min",
+          "printedMetricEndpointsByBand": [
+            [
+              279,
+              508
+            ],
+            [
+              508,
+              762
+            ],
+            [
+              762,
+              1067
+            ]
+          ],
+          "tolerance": 0.5,
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "check": "TTW in to mm",
+          "printedMetricEndpointsByBand": [
+            [
+              16,
+              19
+            ],
+            [
+              19,
+              25.4
+            ],
+            [
+              25.4,
+              31.75
+            ]
+          ],
+          "tolerance": 0.5,
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        }
+      ],
+      "limitations": "Position, joint, pass, travel, WPS and machine-specific output are unresolved for individual bands. No calculated amperage setpoints, endpoint pairing, deposition-rate inference or blanket cross-gas adjustment. TTW is a tip-to-work distance, distinct from bare wire extension.",
+      "readiness": "Eligible for gas-specific range display after integration review; automatic recommendations require matched operating points."
     }
   ],
   "backlog": [
