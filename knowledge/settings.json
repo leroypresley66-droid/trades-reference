@@ -794,6 +794,186 @@
       "roadmapId": "P2-S-03"
     },
     {
+      "id": "esab-ds7100ultra-035-gas-ranges-conflict",
+      "roadmapId": "P2-S-01",
+      "sourceUrl": "https://esab.com/ca/nam_en/products-solutions/product/filler-metals/mild-steel/gas-shielded-flux-cored-wires-fcaw-mcaw/dual-shield-7100-ultra/",
+      "edition": "Undated ESAB Canada product page accessed 2026-12-10; compared with ESAB 237-en_US-FactSheet_Main-01 dated 2016-10-26.",
+      "section": "Specifications; Recommended Welding Parameters, 0.035 in rows for 100% CO2 and 75% Ar / 25% CO2; rendered fact-sheet PDF pp. 2-3.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "integrationStatus": "CO2 ranges reference-only; all 0.035 in C25 rows blocked from automatic selection pending an authoritative correction",
+      "process": "FCAW-G",
+      "product": "Dual Shield 7100 Ultra",
+      "material": "mild steel and 490 N/mm2 class high-tensile steel as stated by the current product page; specific grade not stated",
+      "applicability": "Exact ESAB Dual Shield 7100 Ultra 0.035 in gas-shielded FCAW wire, DCEP, and only the gas-specific manufacturer ranges reproduced here. The CO2 ranges are source-checked references. The 75% Ar / 25% CO2 rows are retained solely to document the publisher conflict and are not selectable settings.",
+      "polarity": "DCEP",
+      "evidenceType": "manufacturer recommended ranges, not paired setpoints or qualification limits",
+      "units": [
+        "A range",
+        "V range",
+        "in/min WFS range",
+        "in TTW range"
+      ],
+      "groups": [
+        {
+          "diameter": "0.035 in",
+          "gas": "100% CO2",
+          "readiness": "source-checked reference ranges; no automatic setpoint selection",
+          "ranges": [
+            [
+              [
+                110,
+                135
+              ],
+              [
+                23,
+                25
+              ],
+              [
+                220,
+                330
+              ],
+              [
+                0.375,
+                0.5
+              ]
+            ],
+            [
+              [
+                135,
+                160
+              ],
+              [
+                24,
+                28
+              ],
+              [
+                330,
+                440
+              ],
+              [
+                0.5,
+                0.625
+              ]
+            ],
+            [
+              [
+                160,
+                185
+              ],
+              [
+                26,
+                30
+              ],
+              [
+                440,
+                550
+              ],
+              [
+                0.625,
+                0.75
+              ]
+            ]
+          ]
+        }
+      ],
+      "publishedConflictRows": [
+        {
+          "diameter": "0.035 in",
+          "gas": "75% Ar - 25% CO2",
+          "currentA": [
+            115,
+            145
+          ],
+          "voltageV": [
+            23,
+            25
+          ],
+          "wfsIpm": [
+            440,
+            550
+          ],
+          "ttwIn": [
+            0.375,
+            0.5
+          ],
+          "readiness": "blocked-conflict"
+        },
+        {
+          "diameter": "0.035 in",
+          "gas": "75% Ar - 25% CO2",
+          "currentA": [
+            145,
+            165
+          ],
+          "voltageV": [
+            24,
+            27
+          ],
+          "wfsIpm": [
+            440,
+            550
+          ],
+          "ttwIn": [
+            0.5,
+            0.625
+          ],
+          "readiness": "blocked-conflict"
+        },
+        {
+          "diameter": "0.035 in",
+          "gas": "75% Ar - 25% CO2",
+          "currentA": [
+            165,
+            190
+          ],
+          "voltageV": [
+            25,
+            30
+          ],
+          "wfsIpm": [
+            440,
+            550
+          ],
+          "ttwIn": [
+            0.625,
+            0.75
+          ],
+          "readiness": "blocked-conflict"
+        }
+      ],
+      "conflictResolution": "The current ESAB page and rendered 2016 ESAB fact sheet both print 440-550 IPM for all three 0.035 in C25 bands. The metric equivalents are internally consistent with that repeated imperial range, so this is not a unit-conversion transcription error. ESAB's technical guidance states that, at the same wire-feed speed in CV operation, longer stickout reduces current; the published rows instead increase their current ranges as TTW increases. Because these are unpaired ranges, that comparison does not prove the intended corrected values. Preserve the printed rows as evidence, exclude all three from automatic recommendations, and require a corrected ESAB publication or written manufacturer clarification before promotion.",
+      "corroboration": [
+        "https://pdiimages.praxair.com/PDIB2CImages/product-pdf/ESA_Dual_Shield_7100_Ultra.pdf#page=2",
+        "https://www.gasandsupply.com/docs/ESA_1317670252_cor-1089_-_dual_shield_7100_ultra_data_sheet.pdf#page=3",
+        "https://esab.com/gb/eur_en/esab-university/blogs/fine-tuning-performance-mastering-mig-welding-machine-settings/"
+      ],
+      "corroborationEvidence": "The dated 2016 ESAB fact sheet visually reproduces the three repeated C25 WFS bands. The older ESAB COR-1089 09/2011 sheet visually supports the three 0.035 in CO2 bands but provides no 0.035 in C25 table, so it cannot supply a correction. ESAB's current technical article supplies the directional CTWD/current check only; it is not product-specific replacement data.",
+      "workedTests": [
+        {
+          "input": "Three CO2 WFS bands, six endpoints multiplied by 2.54 cm/in",
+          "expected": "6/6 converted endpoints within 0.5 cm/min of the printed metric values",
+          "actual": "6/6 converted endpoints within 0.5 cm/min",
+          "passed": true
+        },
+        {
+          "input": "Three C25 rows, each printed as 440-550 IPM / 1118-1397 cm/min",
+          "expected": "6/6 unit conversions pass but only 1 unique WFS band remains across 3 TTW/current rows",
+          "actual": "6/6 unit conversions passed; 1 unique WFS band across 3 rows",
+          "passed": true
+        },
+        {
+          "input": "Treat a repeated C25 WFS band as a paired automatic setpoint range",
+          "expected": "blocked because the source offers unpaired ranges and no authoritative correction",
+          "actual": "blocked because the source offers unpaired ranges and no authoritative correction",
+          "passed": true
+        }
+      ],
+      "limitations": "No corrected 0.035 in C25 WFS bands, exact paired setpoints, travel speed, joint, position, thickness, preheat/interpass control, equipment limit, field trial or WPS qualification were established. TTW is retained as printed and is not silently renamed CTWD. Do not apply a universal gas-voltage correction or copy the CO2 WFS bands into the C25 rows.",
+      "readiness": "CO2 gas-specific reference ranges are source-checked. The 0.035 in C25 rows are conflict evidence only and must remain unavailable to automatic settings or procedure suggestions."
+    },
+    {
       "id": "lincoln-l56-035-short-co2-current",
       "sourceUrl": "https://qacd10.lincolnelectric.com/en/Products/superarcl56_gmaw?sku=ED029915",
       "section": "Typical Operating Procedures, 0.035 in short circuit rows",
