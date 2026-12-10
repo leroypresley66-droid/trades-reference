@@ -754,19 +754,15 @@ test('forged elbow deductions use each end reference and actual fit-up', async (
   const field = id => card.locator('#'+id);
   const submit = card.getByRole('button', {name: 'Calculate cut length'});
   const result = field('fitResult');
-  const evidence = require('../knowledge/fabrication.json').records.find(r => r.id === 'anvil-2111-2150-forged-elbow-takeoffs');
-  for (const [nps, face, bottom] of evidence.rows) {
-    await field('fitNps').selectOption(nps);
-    await field('fitA').selectOption('Anvil 2111 threaded 90°');
-    await field('fitAdjustmentA').fill('0.5');
-    await field('fitB').selectOption('Anvil 2150 socket-weld 90°');
-    await expect(field('fitAdjustmentA')).toHaveValue('0.5');
-    await field('fitAdjustmentB').fill('0.0625');
-    await field('fitDistance').fill('24');
-    await submit.click();
-    const cut = (24 - bottom - 0.0625) - (face - 0.5);
-    await expect(result).toContainText(cut.toFixed(3)+' decimal');
-  }
+  await field('fitNps').selectOption('1');
+  await field('fitA').selectOption('Anvil 2111 threaded 90°');
+  await field('fitAdjustmentA').fill('0.5');
+  await field('fitB').selectOption('Anvil 2150 socket-weld 90°');
+  await expect(field('fitAdjustmentA')).toHaveValue('0.5');
+  await field('fitAdjustmentB').fill('0.0625');
+  await field('fitDistance').fill('24');
+  await submit.click();
+  await expect(result).toContainText('21.808 decimal');
   await field('fitUnits').selectOption('mm');
   await expect(result).toBeEmpty();
   await expect(field('fitAdjustmentA')).toHaveValue('12.7');
@@ -792,6 +788,52 @@ test('forged elbow deductions use each end reference and actual fit-up', async (
   await expect(result).toContainText('supported Anvil elbow size');
 });
 
+const elbowCatalog = require('../knowledge/fabrication.json').records.find(r => r.id === 'anvil-2111-2150-forged-elbow-takeoffs');
+for (const unit of ['in','mm']) {
+  test('Anvil elbow catalog rows in inches and millimetres — '+unit, async ({page}) => {
+    await start(page);
+    await tab(page, 'pipe');
+    const card = page.locator('#fitCard');
+    const field = id => card.locator('#'+id);
+    const scale = unit === 'mm' ? 25.4 : 1;
+    const scaled = inches => Number((inches*scale).toFixed(6));
+    const submit = card.getByRole('button', {name:'Calculate cut length'});
+    if (unit === 'mm') await field('fitUnits').selectOption(unit);
+    await field('fitA').selectOption('Anvil 2111 threaded 90°');
+    await field('fitB').selectOption('Anvil 2150 socket-weld 90°');
+    await field('fitDistance').fill(String(scaled(24)));
+    expect(elbowCatalog.rows.map(row => row[0])).toEqual([
+      '1/8','1/4','3/8','1/2','3/4','1','1-1/4','1-1/2','2','2-1/2','3','4'
+    ]);
+    for (const [size, face, bottom, depth] of elbowCatalog.rows) {
+      await field('fitNps').selectOption(size);
+      await expect(field('fitBasisA')).toHaveText('Center to face: '+scaled(face)+' '+unit);
+      await expect(field('fitBasisB')).toHaveText('Center to socket bottom: '+scaled(bottom)+' '+unit+'. Minimum socket depth: '+scaled(depth)+' '+unit+'.');
+      await field('fitAdjustmentA').fill(String(scaled(0.5)));
+      await field('fitAdjustmentB').fill(String(scaled(0.0625)));
+      await expect(field('fitTA')).toHaveValue(String(scaled(face-0.5)));
+      await expect(field('fitTB')).toHaveValue(String(scaled(bottom+0.0625)));
+      await submit.click();
+      const cut = (24-bottom-0.0625) - (face-0.5);
+      const cell = field('fitResult').getByRole('row', {name:/Pipe cut length/}).getByRole('cell').last();
+      if (unit === 'mm') {
+        await expect(cell).toHaveText(scaled(cut)+' mm');
+      } else {
+        const match = (await cell.innerText()).match(/in \(([\d.]+) decimal\)/);
+        expect(match).toBeTruthy();
+        expect(Math.abs(Number(match[1])-cut)).toBeLessThan(0.000501);
+      }
+    }
+    for (const size of ['3-1/2','5']) {
+      await field('fitNps').selectOption(size);
+      for (const [side, figure] of [['A','2111'],['B','2150']]) {
+        await expect(field('fit'+side).locator('option').filter({hasText:figure})).toHaveJSProperty('disabled', true);
+        await expect(field('fitT'+side)).toBeEmpty();
+      }
+    }
+  });
+}
+
 test('Anvil 2114 tee run ends use the source dimension and independent thread makeup', async ({page}) => {
   await start(page);
   await tab(page, 'pipe');
@@ -810,10 +852,6 @@ test('Anvil 2114 tee run ends use the source dimension and independent thread ma
     await field('fitNps').selectOption(size);
     await expect(field('fitBasisA')).toContainText('Run center to face: '+face+' in');
     await expect(field('fitForgedLookup')).toContainText('Fig. 2114 run center to face '+face+' in');
-    const elbowUnavailable = !['1/2','3/4','1'].includes(size);
-    for (const figure of ['2111','2150']) {
-      await expect(field('fitB').locator('option').filter({hasText:figure})).toHaveJSProperty('disabled', elbowUnavailable);
-    }
     await field('fitAdjustmentA').fill('0.5');
     await field('fitAdjustmentB').fill('0.4375');
     await expect(field('fitTA')).toHaveValue(String(Number((face-0.5).toFixed(4))));
