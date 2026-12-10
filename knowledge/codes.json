@@ -299,6 +299,53 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "asme-section-i-p4a-boundary-evidence-2023",
+      "roadmapId": "P6-C-02",
+      "type": "Job boundary evidence checklist",
+      "sourceUrl": "https://www.asme.org/getmedia/4dab6e11-9045-4708-92a1-e6340376e1b6/bpvc_i_p-4a-2023-1.pdf",
+      "edition": "ASME BPVC Section I Form P-4A, revision 07/23; two-page public form.",
+      "section": "Page 1, items 1-9 and shop certificates; page 2, items 10-11 and field fabrication, assembly and inspection certificates.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "units": "Page 2 specifies psig in the field assembly inspection certificate. Items 5, 8 and 11 do not preprint units. Preserve the stated units on the executed report and resolve any missing units before comparing values.",
+      "applicability": "Document screening for fabricated piping reported under ASME BPVC Section I. Confirm that the job, boiler and piping are within the governing Section I scope and that the form revision is accepted for the construction edition and jurisdiction.",
+      "summary": "Use the executed P-4A as controlled evidence of which fabricated piping was reported under Section I. It identifies the installation, piping service, boiler and piping registration numbers, design conditions, Section I year/addenda/code cases, described piping, shop and field fabrication, hydrostatic tests, certificate holders and Authorized Inspector certifications. Reconcile those identifiers to the approved isometric, P&ID, master boiler data report and physical tags before locating the boundary.",
+      "publisherEdition": "The ASME data-report index accessed December 10, 2026 lists P-4A under BPVC Section I and links this 07/23 form. The index labels revised or new 2025 forms with an asterisk; P-4A is not marked revised. This observation does not establish jurisdictional acceptance of the form for a particular job.",
+      "adoption": "Open. Establish the jurisdiction, legally adopted or incorporated edition, effective date, amendments and exceptions separately.",
+      "contractEdition": "Open until the purchase specification, contract, approved design documents and executed report agree on the controlling Section I year/addenda/code cases.",
+      "fieldChecklist": [
+        "Obtain a complete, legible executed P-4A, including every continuation page. Record its P-4A ID, manufacturer, purchaser, installation location, piping and boiler registration numbers, service, shop order and purchaser order.",
+        "Confirm that item 6 states the Section I year, any addenda and code cases. Reconcile that edition with the jurisdictional and contract editions before using the report as boundary evidence.",
+        "Match the item 7 piping description and material identifications, item 10 field-fabrication description and report identifiers to the current approved isometric, P&ID, line list, weld map, physical tags and master boiler data report. Mark the exact first and last reported components and joints on the drawing.",
+        "Verify that applicable shop, field-fabrication and field-assembly certificates identify the certificate holder and designator, and that the applicable Authorized Inspector certificates and commission information are complete.",
+        "Retain the shop and field hydrostatic-test entries with the test package. Check the field assembly inspection pressure in psig against the applicable test record, including its units. A pressure entry alone does not establish the physical boundary or prove that every drawing revision was included.",
+        "If the report description, drawing revision, registration number, service, terminal component or certificate chain is missing or inconsistent, classify the boundary as unresolved and obtain a disposition from the responsible certificate holder, Authorized Inspector or authority having jurisdiction."
+      ],
+      "corroboration": [
+        "https://www.asme.org/codes-standards/publications-information/asme-data-report-forms",
+        "https://www.asme.org/codes-standards/find-codes-standards/b31-1-power-piping",
+        "https://www.nationalboard.org/PrintPage.aspx?pageID=9&title=Data%20Reports"
+      ],
+      "evidence": "The official ASME form supplies the controlled identifiers and certifications. ASME’s public B31.1 scope includes boiler-external piping for the power boilers and high-temperature water boilers it describes. The applicable construction edition and job documents are needed to locate a specific boundary. The National Board data-report page states that 2025-code items require current forms from January 1, 2026 and that outdated forms submitted for registration are returned; therefore form currency must be checked rather than assumed.",
+      "workedTests": [
+        {
+          "input": "Executed P-4A has matching boiler registration, service, Section I edition, piping description, isometric revision, field certificates and inspector certification; the described terminal joint is marked on the controlled isometric.",
+          "expected": "P-4A evidence chain complete for boundary review; submit the marked boundary for responsible-party confirmation.",
+          "actual": "P-4A evidence chain complete for boundary review; submit the marked boundary for responsible-party confirmation.",
+          "passed": true
+        },
+        {
+          "input": "P-4A identifies main steam service but the piping description cannot be matched to the current isometric revision or a terminal joint.",
+          "expected": "Boundary unresolved; do not infer a terminal weld or valve from the form title or service alone.",
+          "actual": "Boundary unresolved; do not infer a terminal weld or valve from the form title or service alone.",
+          "passed": true
+        }
+      ],
+      "limitations": "Form P-4A records fabricated piping; it is not a substitute for PG-58/PG-59 boundary rules, the governing B31.1 edition, jurisdictional amendments, approved design drawings or responsible-party acceptance. The public form contains no universal terminal joint, valve arrangement, material acceptance limit, NDE extent, qualification range or test pressure. No reproduction of proprietary code text is included.",
+      "readiness": "Research handoff for job-document screening. Integration may present it as a checklist only after preserving the unresolved-boundary warning."
     }
   ],
   "backlog": [
