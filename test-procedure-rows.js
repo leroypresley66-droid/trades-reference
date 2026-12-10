@@ -1,0 +1,95 @@
+// User-supplied test tables. Six source columns per row, in image order.
+// Keep alternatives, trade designations and coupon notes as printed.
+const procedureTestSheets = [
+  {file:'24513.png', rows:`UA-1|STICK|6" Sch40|.280"|E6010|Downhill
+UA-2|STICK|6" Sch40|.280"|E6010 / E7018|—
+UA-3A|TIG/STICK|6" XXS|.864"|ER80S-B6 / E8018-B6|5% Chrome
+UA-5|TIG/STICK|6" Sch40|.280"|ER70S-2 / E7018|—
+UA-6|TIG/STICK|2" XXS|.436"|ER70S-2 / E7018 / E309|—
+UA-8|STICK|2" Sch80|.218"|E6010|—
+UA-9T|TIG/STICK|6" XXS|.864"|ER70S-2 / E7018|—
+UA-10|TIG/STICK|2" Sch80|.218"|ER70S-2 / E7018|—
+UA-11|TIG/STICK|6" Sch80|.432"|ER70S-2 / E7018|—
+UA-12|MIG|6" XXS|.864"|ER70S-6|—
+UA-12W|MIG|6" Sch80|.432"|ER70S-3 / ER70S-6|—
+UA-13|TIG|1/2" OD tube|.065"|—|Manual Fusion
+UA-14|TIG|2" Sch10|.109"|—|Manual Fusion
+UA-15|TIG|2" Sch80|.218"|ER70S-2|—
+UA-16|TIG|1/2" Sch80|.147"|ER70S-2|Small Diameter
+UA-17|MIG/FCAW|6" XXS|.864"|ER70S-6 / E71-T1|—
+UA-17W|MIG/FCAW|6" Sch80|.432"|ER70S-6 / E71-T1|—
+UA-18|STICK|2" Sch160|.344"|E7018|—
+UA-18A|TIG|.750 OD|.065"|—|Automatic Orbital
+UA-19|STICK|2" Sch160|.344"|E6010 / E7018|—
+UA-20|FCAW|6" Sch80|.432"|E71-T1|Backing Ring
+UA-21|STICK|2" XXS|.436"|E6010 / E7018|—
+UA-22|TIG/STICK|2" XXS|.436"|ER70S-2 / E7018|—
+UA-23|STICK|6" XXS|.864"|E6010 / E7018|—
+UA-24|STICK|6" Sch120|.562"|E6010 / E7018|—
+UA-25|TIG|2" XXS|.436"|ER70S-2|—
+UA-26|TIG/STICK|2" Sch160|.344"|ER70S-2 or 3 / E7018|—
+UA-27|MIG|6" Sch80|.432"|ER70S-6|Root-Down / Balance-Up
+UA-28|STICK|6" Sch80|.432"|E6010 / E7018|—
+UA-29|STICK|6" Sch80|.432"|E6010 / E7018|Restricted Access Test
+UA-30|MIG/FCAW|6" Sch80|.432"|ER70S-6 / E71-T1|1G Rolled
+UA-31B|TIG|6" Sch40|.280"|ER5356|Aluminum Chill Ring
+UA-31J|TIG|6" Sch40|.280"|ER5356|Aluminum J-Bevel
+UA-32|STICK|6" Sch80|.432"|E6010|—
+UA-33|TIG|2" Sch40|.154"|ERNiCrMo-10|Nickel Alloy Test
+UA-34|TIG|2" Sch10|.109"|ERNiCrMo-10|Nickel Alloy Test
+UA-35|TIG|2" Sch80|.218"|ERNiCrMo-10|Nickel Alloy Test
+UA-36|MIG/FCAW|2-3/4" OD|.625"|ER70S-6 / E71-T1|—
+UA-37|TIG|6" Sch120|.562"|ER70S-6|Machine Weld`},
+  {file:'24514.png', corrections:{'UA-86':'UA packet supersedes the earlier table correction'}, rows:`UA-38|TIG|2" Sch5|.065"|—|Manual Fusion
+UA-39|MIG|6" Sch80|.432"|ER308Si|1G Rolled
+UA-41|TIG|2" Sch80|.218"|ER309|Stainless Alloy Test
+UA-42|TIG/STICK|2" XXS|.436"|ER309 / E309|Stainless Alloy Test
+UA-43|TIG/STICK|6" XXS|.864"|ER309 / E309|Stainless Alloy Test
+UA-44|TIG|10" Sch100|.719"|ER309|Narrow Groove Test
+UA-45|TIG|2" Sch10|.109"|ER308Si|Stainless Alloy Test
+UA-46|STICK|2" Sch160|.344"|E309|Stainless Alloy Test
+UA-47|TIG|6" Sch80|.432"|ER70S-6|Machine Weld
+UA-48|TIG|10" Sch100|.719"|ER309|Remote Video
+UA-50|Brazing|3/4" Tube|.045"|BCuP 2–7|Manual Torch Brazing
+UA-51|Brazing|1-1/2" Tube|.060"|BCuP 2–7|Manual Torch Brazing
+UA-52|Brazing|1-1/2" Tube|.060"|BCuP 2–7|Brazer Qual Renewal
+UA-60|STICK|2-3/4" OD|.625"|E6010 / E7018|
+UA-61|TIG/STICK|2-3/4" OD|.625"|ER309 / E309-16|Stainless Alloy Test
+UA-62|TIG/STICK|2-3/4" OD|.625"|ER70S-2 / E309-16|—
+UA-63|TIG/STICK|2-3/4" OD|.625"|ER70S-2 / E7018|—
+UA-64|STICK|2-3/4" OD|.625"|E7018|—
+UA-66|TIG|2 3/4" OD|.625"|ERNiCr-3|Nickel Alloy Test
+UA-67|GTAW|2-3/4" OD|.625"|ER70S-2|—
+UA-68|STICK|2-3/4" OD|.625"|E6010 / E7018|Root-Down / Balance-Up
+UA-69|TIG/STICK|2-3/4" OD|.625"|ER70S-2 / E7018|Half Tig / Fill & Cap Stick
+UA-70|STICK|Pipe + Plate|.154"|E7018|Structural Fillet
+UA-71|MIG|6" Sch80|.432"|ER70S-3 or 6|—
+UA-72|MIG|6" Sch80|.432"|ER70S-2 or 3|1G Rolled
+UA-73|STICK|6" Sch80|.432"|E6010 / E7018|Flip-Flop
+UA-74|TIG|6" Sch10|.134"|ER308L / ER316L|Orbital
+UA-75|TIG|6" Sch10|.134"|ER308L / ER316L|Orbital
+UA-76|STICK|2" XXS|.436"|E6010 / E7018|Two Coupons (2G & 5G)
+UA-77|TIG/STICK|10" Sch160|1.125"|ER70S-2 / E7018|Local Pays Coupon Costs
+UA-78|TIG-STICK|2-3/4" OD|.625"|ERNiCr-3|Nickel Alloy Test
+UA-79|MIG|6" Sch80|.432"|Er70S-3 or 6|90% Argon / 10% CO2
+UA-80|TIG|6" Sch80|.432"|ER70S-6 or ER309|Tip-Tig
+UA-81|STICK|2" XXS|.436"|E7010-A1 / E7016-A1|—
+UA-85|MIG|2-3/4" OD|.625"|ER70S-6|90% Argon / 10% CO2
+UA-86|TIG/FCAW|6" Sch80|.432"|ER70S-2 / E71T-1|1G Rolled
+UA-87|STICK|6" Sch40|.28"|E6010 / E7018|2 Coupons (2G & 5G)
+UA-91|TIG/STICK|2" XXS|.436"|ER90S-B9 / E9018-B9|9% Chrome
+UA-92|TIG|2" Sch40|.154"|ERTi-2|—
+UA-93|TIG|4" Sch5|.083"|—|Manual Fusion
+UA-94|TIG/STICK|2-3/4" OD|.625"|ER70S-2 / E7018|Restricted Access Test`},
+  {file:'24515.png', rows:`UA-99|STICK|6" Sch80|.432"|E6010 / E7018|Two Cupons (2G & 5G)
+UA-100|STICK|4" Sch80|.337"|E6010 / E7018|2G Only Test
+UA-101|MIG/FCAW|6" XXS|.864"|ER70S-6 / E71-T1|Flip-Flop (2G & 5G)
+UA-102|MIG/FCAW|8" Sch40|.322"|ER308LSi / E308LT1|Flip-Flop (2G & 5G)
+UA-103|MIG/FCAW|6" Sch80|.432"|ER70S-6 / E71-T1|Two Coupons (2G & 5G)
+PE-1|BCW|2"|SDR-11|—|Plastic Fusion Welding
+PE-2|BCW|4"|SDR-11|—|Plastic Fusion Welding
+PE-3|BCW|6"|SDR-11|—|Plastic Fusion Welding
+PE-4|BCW|8"|SDR-11|—|Plastic Fusion Welding
+PE-5|BCW|12"|SDR-11|—|Plastic Fusion Welding
+SS-1|Solder|1-1/2" Tube|—|ASTM B32 Solder|Solder Test`}
+];

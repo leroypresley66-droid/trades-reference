@@ -222,6 +222,83 @@
       ],
       "limitations": "Annual regulatory snapshot. Contract, subsequent amendments, project effective dates, valve arrangement and licensed PG-58/59 figures are open. Qualification ranges, material acceptance, test pressures and a project boundary require separate verification.",
       "readiness": "Research handoff for jurisdiction screening and field-document checklist. Exact job boundary remains open."
+    },
+    {
+      "id": "ok-downstream-welded-steam-screen-2025",
+      "roadmapId": "P6-C-02",
+      "type": "Job boundary checklist",
+      "sourceUrl": "https://oklahoma.gov/content/dam/ok/en/labor/documents/safety-and-health/safety-standards/bpv/2025-docs/Boiler%20and%20Pressure%20Vessel%20Safety%20Act%20and%20Rules%207-11-25.pdf",
+      "edition": "Oklahoma Department of Labor 2025 Act and Rules compilation, program effective date July 11, 2025.",
+      "section": "40 O.S. §141.4(C), printed p. 7 (PDF 14); OAC 380:25-1-2 definition, p. 21 (PDF 28); 380:25-3-4(1), p. 26 (PDF 33); 380:25-9-1 through -4, p. 60 (PDF 67).",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "units": "Operating pressure in psig (gauge).",
+      "applicability": "Oklahoma, land-based steam lines under the state Act, fabricated or repaired by welding. Establish jurisdiction, exemptions, project date and work category first.",
+      "summary": "Screen a welded steam line for Subchapter 9 using its operating pressure and its documented position relative to Section I. Both operation above 15 psig and location outside Section I are necessary. The rule supplies no universal terminal weld or valve.",
+      "publisherEdition": "ASME catalogs checked: BPVC.I-2025 and B31.1-2026. Publisher designations only.",
+      "adoption": "OAC 380:25-3-4(1) identifies Section I and IX among the BPVC sections adopted by edition/addenda/code-case language. Confirm the numbered editions, effective dates, amendments and exceptions applicable on the job date. Subchapter 9 does not identify a numbered B31.1 edition.",
+      "contractEdition": "Open until established by the project specification and reconciled with the authority having jurisdiction.",
+      "fieldChecklist": [
+        "Trace the steam outlet from the tagged nozzle on the approved piping and instrumentation diagram and isometric. Identify outlet connection, isolation valves, shared header and terminal joint. Retain the marked-up drawing, governing edition and applicable Section I boundary figure, plus the responsible designer or inspector’s disposition of any ambiguity.",
+        "Record operating pressure, medium, weld scope and shop location. For work within Subchapter 9, verify Labor Department welder certification and the specific Section IX certification provision for out-of-state shop welding. Make documentation and the construction standard available onsite to the inspectors.",
+        "Map welds to welder stencils; retain visual and leakage inspection findings and reviewed documentation. Verify approval and procedure coverage before relying on an owner/user inspection agency.",
+        "Use the governing construction document and project requirements to identify material traceability, WPS/PQR, examination extent and acceptance criteria, and pressure-test conditions. Retain the test record and dispositions with the weld map for turnover."
+      ],
+      "limitations": "This screen addresses Subchapter 9 only. A negative or unresolved result does not establish exemption or permission to fabricate. The precise Section I/B31.1 interface, material acceptance, NDE extent and test pressure need job-specific evidence. State PDF has 76 pages, selected provisions checked; no claim of complete in-app coverage or ASME reproduction rights.",
+      "corroboration": [
+        "https://oklahoma.gov/labor/safety-and-health/safety-standards/boiler-pressure-vessels/rules-and-regulations.html",
+        "https://oksenate.gov/sites/default/files/2022-05/os40.pdf#page=210",
+        "https://www.asme.org/codes-standards/find-codes-standards/b31-1-power-piping/2026/pdf",
+        "https://www.asme.org/codes-standards/bpvc-standards/bpvc-2025"
+      ],
+      "readiness": "Research handoff for state applicability screening. Exact job boundary remains open.",
+      "workedTests": [
+        {
+          "input": {
+            "operatingPsig": 15,
+            "outsideSectionI": true,
+            "steam": true,
+            "welded": true
+          },
+          "expected": "outside threshold",
+          "actual": "outside threshold",
+          "passed": true
+        },
+        {
+          "input": {
+            "operatingPsig": 16,
+            "outsideSectionI": true,
+            "steam": true,
+            "welded": true
+          },
+          "expected": "screen positive",
+          "actual": "screen positive",
+          "passed": true
+        },
+        {
+          "input": {
+            "operatingPsig": 16,
+            "outsideSectionI": false,
+            "steam": true,
+            "welded": true
+          },
+          "expected": "inside Section I",
+          "actual": "inside Section I",
+          "passed": true
+        },
+        {
+          "input": {
+            "operatingPsig": 16,
+            "outsideSectionI": null,
+            "steam": true,
+            "welded": true
+          },
+          "expected": "boundary unresolved",
+          "actual": "boundary unresolved",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [

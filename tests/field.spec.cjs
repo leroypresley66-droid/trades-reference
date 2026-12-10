@@ -509,3 +509,177 @@ test('CO2 root fills a linked reference row without replacing entered values',as
   await page.locator('#pgp_gas').selectOption('75/25 Ar/CO2');
   await expect(page.locator('#pg_chartChoices button')).toHaveCount(0);
 });
+
+test('stainless stick lookup follows rod size and saves a sourced draft', async ({page}) => {
+  await start(page);
+  await tab(page,'procedures');
+  await page.locator('#pg_mat').selectOption('Stainless 304');
+  await page.locator('#pgp_process').selectOption('SMAW');
+  await page.locator('#pg_pos').selectOption('Flat');
+  const rod = page.getByLabel('Lincoln Tech-Rod electrode size');
+  const product = 'Lincoln Electric Tech-Rod 308/308L-16 ';
+  await rod.selectOption(product+'1/8 in');
+  await expect(page.locator('#pg_chartChoices')).toContainText('60–100 A');
+  await page.getByRole('button',{name:'Fill supported blanks for this pass'}).click();
+  const amps = page.locator('#pgp_amps');
+  await expect(amps).toHaveValue('60–100 A (manufacturer range)');
+  await expect(page.locator('#pgp_pol')).toHaveValue('DCEP');
+  await rod.selectOption(product+'5/32 in');
+  await expect(amps).toHaveValue('90–140 A (manufacturer range)');
+  await amps.selectOption('100');
+  await page.locator('#pgp_pol').selectOption('AC');
+  await rod.selectOption(product+'1/8 in');
+  await expect(amps).toHaveValue('100');
+  await expect(page.locator('#pgp_pol')).toHaveValue('AC');
+  page.once('dialog', dialog=>dialog.accept('Shop stainless draft'));
+  await page.getByRole('button',{name:'Save draft',exact:true}).click();
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('procedures')).at(-1));
+  expect(saved.passes.Root.amps).toBe('100');
+  expect(saved.passes.Root.basis).toContain('C14.10.112');
+  await page.reload();
+  await tab(page,'records');
+  await page.getByText(/Shop stainless draft —/).click();
+  await page.getByRole('button',{name:'Open formatted procedure'}).click();
+  await expect(amps).toHaveValue('100');
+  await expect(page.locator('#pg_output')).toContainText(product+'1/8 in');
+  await page.locator('#pg_pos').selectOption('Vertical downhill');
+  await expect(rod).toHaveCount(0);
+  await expect(page.locator('#pg_chartChoices')).toBeEmpty();
+  await expect(amps).toHaveValue('100');
+  await expect(page.locator('#pgp_basis')).toHaveValue('');
+});
+
+test('stainless stick reference excludes incompatible joints and consumables across passes', async ({page}) => {
+  await start(page);await tab(page,'procedures');
+  await page.locator('#pg_mat').selectOption('Stainless steel 304/304L');
+  await page.locator('#pgp_process').selectOption('SMAW');
+  await page.locator('#pg_pos').selectOption('Flat');
+  const rod=page.getByLabel('Lincoln Tech-Rod electrode size');
+  await rod.selectOption({label:'Lincoln Electric Tech-Rod 308/308L-16 3/32 in'});
+  await page.getByRole('button',{name:'Fill supported blanks for this pass'}).click();
+  await page.locator('#pg_pass').selectOption('Fill');
+  await page.getByText('Second base metal or thickness',{exact:true}).click();
+  await page.locator('#pg_mat2').selectOption('Stainless steel 316/316L');
+  await page.locator('#pg_pass').selectOption('Root');
+  await expect(page.locator('#pgp_amps')).toHaveValue('');
+  await expect(page.locator('#pgp_pol')).toHaveValue('');
+  await expect(rod).toHaveCount(0);
+  await page.locator('#pg_mat2').selectOption('');
+  await page.locator('#pgp_wire').selectOption('E7018 1/8 in');
+  await expect(page.locator('#pg_chartChoices')).toBeEmpty();
+  await page.getByRole('button',{name:'Fill supported blanks for this pass'}).click();
+  await expect(page.locator('#pgp_amps')).toHaveValue('');
+});
+
+test('all supplied test rows generate distinct offline-ready planning drafts',async({page})=>{
+  await start(page);
+  await tab(page,'procedures');
+  await page.locator('#testDraftPanel summary').click();
+  const choice=page.getByLabel('Test or custom procedure');
+  const labels=await choice.locator('option').allTextContents();
+  expect(labels).toHaveLength(93);
+  expect(new Set(labels).size).toBe(labels.length);
+  const out=page.locator('#testDraftOutput');
+  const coverage=await choice.evaluate(select=>[...select.options].slice(1,-1).map(option=>{
+    select.value=option.value;
+    select.dispatchEvent(new Event('change'));
+    const view=document.querySelector('#testDraftOutput');
+    return {title:view.querySelector('h2').textContent,links:view.querySelectorAll('a').length,
+      hasSettings:/Current \(A\)|Wire feed|Heater|Flux|Current \/ polarity/i.test(view.textContent)};
+  }));
+  expect(coverage.every(row=>row.links===2 && row.hasSettings)).toBeTruthy();
+  expect(new Set(coverage.map(row=>row.title)).size).toBe(91);
+  const select=async id=>choice.selectOption({label:labels.find(l=>l.startsWith(id+' ·'))});
+  const expected = {
+    'UA-1':['F-3: optional. F-1 and F-2: required.','3/32" 40–80; 1/8" 75–125; 5/32" 110–170'],
+    'UA-2':['E6010 3/32" or 1/8"','3/32" 70–100; 1/8" 115–165; 5/32" 150–220'],
+    'UA-79':['1G rolled','.035" 90–100 - .045" 100–130','15–18','.035" 27–33 - .045" 27–35'],
+    'UA-86':['Root (GTAW)','ER70S-2 1/8"','75–175','Balance (FCAW)','E71T-1 .045"','140–430','200–500','22–32']
+  };
+  for (const [id,facts] of Object.entries(expected)) {
+    await select(id);
+    const filePromise=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Download test draft',exact:true}).click();
+    const file=await filePromise;
+    const html=await require('node:fs/promises').readFile(await file.path(),'utf8');
+    const exported=await page.evaluate(markup=>new DOMParser().parseFromString(markup,'text/html').body.textContent,html);
+    for (const fact of facts) {
+      await expect(out).toContainText(fact);
+      expect(exported).toContain(fact);
+    }
+    if(id==='UA-86') expect(exported).not.toContain('E7018');
+    if(id==='UA-79') expect(exported).not.toContain('RMD');
+  }
+  await select('UA-71');
+  await expect(out.getByRole('link',{name:/test specification/i})).toHaveAttribute('href',/jpqt71\.pdf#page=1/);
+  await select('PE-5');
+  await expect(out).toContainText('12" SDR 11');
+  await expect(out).toContainText('400–450 °F');
+  await select('UA-52');
+  await expect(out).toContainText('Vertical up');
+  await select('UA-69');
+  await expect(out).toContainText('0.3125"');
+  await expect(page.getByLabel('TIG-to-fill handoff')).toBeHidden();
+});
+
+test('base metal and process narrow packet choices and discard stale selections',async({page})=>{
+  await start(page);await tab(page,'procedures');await page.locator('#testDraftPanel summary').click();
+  const choice=page.getByLabel('Test or custom procedure');
+  await page.locator('#packetMetal').selectOption('SA-106');
+  await page.locator('#packetProcess').selectOption('TIG/FCAW');
+  await expect(page.locator('#testDraftOutput h2')).toContainText('UA-86');
+  await page.locator('#packetMetal').selectOption('SB-861');
+  await expect(page.locator('#testDraftOutput')).toBeEmpty();
+  await expect(page.locator('#packetMatches')).toContainText('No packet');
+  await page.locator('#packetProcess').selectOption('TIG');
+  await expect(page.locator('#testDraftOutput h2')).toContainText('UA-92');
+  await page.locator('#packetMetal').selectOption('SA-106');
+  await expect(choice).toHaveValue('');
+  await expect(page.locator('#testDraftOutput')).toBeEmpty();
+});
+test('custom six-column procedure saves, reopens and downloads without invented settings',async({page})=>{
+  await start(page);await tab(page,'procedures');
+  await page.locator('#testDraftPanel summary').click();
+  await page.getByLabel('Test or custom procedure').selectOption('custom');
+  const fields=page.locator('#testDraftFields');
+  for(const [label,text] of [['Test / procedure ID','Shop A'],['Process','GTAW/FCAW-G'],['Size / schedule','6" Sch80'],['Wall / SDR','.432"'],['Filler metal',''],['Table notes','Restricted access']])
+    await fields.getByLabel(label,{exact:true}).fill(text);
+  await page.getByLabel('TIG-to-fill handoff').selectOption('after-partial');
+  await page.getByLabel('Additional confirmed details (optional)').fill('Verify against drawing A before release.');
+  await page.getByRole('button',{name:'Save draft copy'}).click();
+  await page.reload();await tab(page,'records');
+  await page.locator('#savedProcedures summary').filter({hasText:'Shop A'}).click();
+  await page.getByRole('button',{name:'Open test draft'}).click();
+  await expect(page.locator('#testDraftOutput')).toContainText('Verify against drawing A');
+  await expect(page.locator('#testDraftOutput')).toContainText('Pass sequence from table · Not specified');
+  await expect(page.locator('#testDraftOutput')).toContainText('TIG partial fill, then flux-core for the remaining fill');
+  await expect(page.getByLabel('TIG-to-fill handoff')).toHaveValue('after-partial');
+  await expect(fields.getByLabel('Wall / SDR')).toHaveValue('.432"');
+  const download=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Download test draft',exact:true}).click();
+  expect((await download).suggestedFilename()).toBe('test-procedure-draft.html');
+});
+test('UA-1 test settings survive offline save and reopen and stay out of custom rows',async({page,context})=>{
+  await start(page);
+  await page.evaluate(async()=>{
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
+  });
+  await context.setOffline(true);
+  await page.reload();
+  await tab(page,'procedures');
+  await page.locator('#testDraftPanel summary').click();
+  await page.getByLabel('Test or custom procedure').selectOption({label:'UA-1 · 6" Sch40 · STICK'});
+  await page.getByRole('button',{name:'Save draft copy'}).click();
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('procedures')).at(-1));
+  expect(saved.text).toContain('75–125');
+  await tab(page,'records');
+  await page.locator('#savedProcedures summary').filter({hasText:'UA-1 ·'}).click();
+  await page.getByRole('button',{name:'Open test draft'}).click();
+  await expect(page.locator('#testDraftOutput')).toContainText('110–170');
+  await page.getByLabel('Test or custom procedure').selectOption('custom');
+  const fields=page.locator('#testDraftFields');
+  await fields.getByLabel('Test / procedure ID').fill('UA-1');
+  await fields.getByLabel('Process',{exact:true}).fill('STICK');
+  await expect(page.locator('#testDraftOutput')).not.toContainText('75–125');
+});
