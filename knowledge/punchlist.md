@@ -136,7 +136,7 @@ Owner: Fabrication research.
 - [ ] P4-F-02: Lateral branches
 - [x] P4-F-03: Equal-OD Y quarter-line geometry resolved for Pipefitting in v2.106. Figure 2-31, Table 2-1 and an independent miter development checked. The 110° printed value remains historical only. See P4-001-navy-equal-od-y-cutback.
 - [ ] P4-F-04: Validated Y-connection layouts
-- [x] P4-F-05: v2.128 Pipefitting miter layout for equal-OD, equal-turn segmented elbows. A separate existing-elbow calculator scales measured inside and outside 90° arcs to the desired retained turn. Straight-pipe results include cut angles, full-wrap station marks and optional radius-based piece lengths in inches or millimetres. Printable scaled templates remain under P4-F-10.
+- [x] P4-F-05: v2.128 Pipefitting miter layout for equal-OD, equal-turn segmented elbows. The v2.129 existing-elbow calculator estimates throat and heel marks from NPS, long or short radius and the retained angle. A measured-arc option supports fittings with different dimensions. Straight-pipe results include cut angles, full-wrap station marks and optional radius-based piece lengths in inches or millimetres. Printable scaled templates remain under P4-F-10.
 - [ ] P4-F-06: Concentric and eccentric reducer layouts
 - [ ] P4-F-07: Developed lengths and templates
 - [ ] P4-F-08: Root gap, kerf and fabrication allowances

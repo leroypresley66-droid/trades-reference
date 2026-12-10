@@ -1235,6 +1235,7 @@ test('trim an existing elbow by measured arcs and retained angle, independent of
   await tab(page,'pipe');
   await page.getByRole('link',{name:'Trim an existing 90° elbow'}).click();
   const card=page.locator('#trimElbowCard'), run=card.locator('.calcAction');
+  await card.locator('#trimBasis').selectOption('measured');
   await card.locator('#trimInside').fill('9');
   await card.locator('#trimOutside').fill('18');
   await card.locator('#trimAngle').fill('35');
@@ -1267,4 +1268,45 @@ test('trim an existing elbow by measured arcs and retained angle, independent of
   await tab(page,'notes');
   await page.locator('#jobFolders summary').click();
   await expect(page.locator('#jobFolders')).toContainText('88.9 mm');
+});
+
+test('trim marks from pipe size and retained angle with long or short radius',async({page})=>{
+  await start(page);
+  await tab(page,'pipe');
+  const card=page.locator('#trimElbowCard'), run=card.locator('.calcAction');
+  const result=card.locator('#trimElbowResult'), rows=result.locator('tbody tr');
+  await expect(card.locator('#trimInside')).toBeHidden();
+  await card.locator('#trimSize').selectOption('4');
+  await card.locator('#trimAngle').fill('30');
+  await run.click();
+  await expect(rows.first()).toContainText('1.9634954 in (≈ 1 15/16 in)');
+  await expect(rows.last()).toContainText('4.3196899 in (≈ 4 5/16 in)');
+  await card.locator('#trimBasis').selectOption('sr');
+  await expect(result).toBeEmpty();
+  await run.click();
+  await expect(rows.first()).toContainText('0.91629786 in');
+  await expect(rows.last()).toContainText('3.2724923 in');
+  await card.locator('#trimUnit').selectOption('mm');
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await run.click();
+  await expect(rows.last()).toContainText('83.121306 mm');
+  await card.locator('#trimSize').selectOption('1/2');
+  await run.click();
+  await expect(result).toContainText('No catalog dimension');
+  await card.locator('#trimBasis').selectOption('lr');
+  await run.click();
+  await expect(result).toContainText('Assumed centerline radius 1.5 in');
+});
+
+test('resume an older measured elbow trim draft',async({page})=>{
+  await start(page);
+  await page.evaluate(()=>localStorage.setItem('tradesLastTaskV1', JSON.stringify({
+    card:'trimElbowCard',values:{trimUnit:'in',trimInside:'9',trimOutside:'18',trimAngle:'35'}
+  })));
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await expect(page.locator('#trimBasis')).toHaveValue('measured');
+  await page.locator('#trimElbowForm .calcAction').click();
+  await expect(page.locator('#trimElbowResult tbody tr').last()).toContainText('7 in');
 });
