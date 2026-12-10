@@ -623,6 +623,80 @@
       "readiness": "Eligible for integration review only for exact forward/inverse volumetric continuity with user-supplied actual ID; no pipe schedule or sizing recommendation."
     },
     {
+      "id": "P5-M-05-hydronic-velocity-guidance",
+      "roadmapId": "P5-M-05",
+      "publisher": "Caleffi North America, Inc.",
+      "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=25",
+      "edition": "idronics No. 12, Hydronic Fundamentals, January 2013",
+      "section": "Printed/PDF p. 25, Selecting a Pipe Size and Figure 5-9",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "independently validated",
+      "applicability": "Preliminary sizing check for water-filled hydronic distribution piping when actual inside diameter and design flow are known. Caleffi associates 2 ft/s with moving entrained air bubbles in vertical piping and 4 ft/s with avoiding noticeable flow noise.",
+      "units": {
+        "velocity": "ft/s",
+        "flow": "US gal/min",
+        "insideDiameter": "in"
+      },
+      "guidance": {
+        "lowerVelocityFtS": 2,
+        "upperVelocityFtS": 4,
+        "lowerBasis": "Publisher guidance for entraining and moving air bubbles, including downward.",
+        "upperBasis": "Publisher guidance for minimizing noticeable flow noise."
+      },
+      "formula": "Use the existing exact continuity relation Q=v*d²/K with K=4*231/(720*pi), actual inside diameter d in inches, velocity v in ft/s and Q in US gpm. The source prints the rounded form v=0.408Q/d².",
+      "corroboration": {
+        "publisher": "Taco Comfort Solutions",
+        "sourceUrl": "https://www.tacocomfort.com/wp-content/uploads/2022/09/109_Hydronics-Step-by-Step-Cheat-Sheet.pdf#page=2",
+        "edition": "Hydronics Step-by-Step Cheat Sheet, document undated; publisher URL path 2022/09",
+        "section": "PDF p. 2, Pipe Sizing Guidelines",
+        "evidence": "Taco separately identifies a minimum 2 ft/s and maximum 4 ft/s basis for its listed pipe-sizing ranges and states that the ranges are sized to eliminate velocity noise."
+      },
+      "evidence": "Caleffi original PDF cover, disclaimer and printed p. 25 were read on 2026-12-10. The cover identifies January 2013. The page states the 2 to 4 ft/s selection range and the distinct air-removal and noise rationales. This is publisher design guidance, not a code requirement.",
+      "workedTests": [
+        {
+          "case": "Caleffi Figure 5-9 one-inch Type M copper row",
+          "insideDiameterIn": 1.055,
+          "velocityFtS": 2,
+          "expected": 5.449357657031344,
+          "actual": 5.449357657031344,
+          "expectedPublishedGpm": 5.5,
+          "comparison": "Rounds to the publisher table value at one decimal place.",
+          "passed": true
+        },
+        {
+          "case": "Caleffi Figure 5-9 one-inch Type M copper row",
+          "insideDiameterIn": 1.055,
+          "velocityFtS": 4,
+          "expected": 10.898715314062688,
+          "actual": 10.898715314062688,
+          "expectedPublishedGpm": 10.9,
+          "comparison": "Rounds to the publisher table value at one decimal place.",
+          "passed": true
+        },
+        {
+          "case": "Existing calculator boundary check with user-entered actual ID",
+          "insideDiameterIn": 0.811,
+          "velocityFtS": 2,
+          "expected": 3.2201944857845177,
+          "actual": 3.2201944857845186,
+          "independentMetricVelocityMS": 0.6096,
+          "passed": true
+        },
+        {
+          "case": "Existing calculator boundary check with user-entered actual ID",
+          "insideDiameterIn": 0.811,
+          "velocityFtS": 4,
+          "expected": 6.4403889715690354,
+          "actual": 6.440388971569037,
+          "independentMetricVelocityMS": 1.2192,
+          "passed": true
+        }
+      ],
+      "limitations": "The 2 to 4 ft/s range is publisher guidance, not a universal code limit or an approved design. It does not replace project criteria, manufacturer limits, pressure-drop calculations, erosion/corrosion review, water-quality limits, or acoustic requirements. Some common piping and hydraulic-separation applications use lower maximum velocities. Do not infer pipe ID from nominal size. The Taco table is corroboration only and does not establish exact IDs or all pipe materials.",
+      "readiness": "Ready for integration review as a clearly labeled advisory check beside the actual-ID velocity calculator. Do not auto-select pipe size or block values outside the range."
+    },
+    {
       "id": "psi-16-air-01-r1-item8-elbow-takeoff",
       "roadmapId": "P3-F-02",
       "publisher": "Piping Service Inc.",
