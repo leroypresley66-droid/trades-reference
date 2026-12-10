@@ -3,6 +3,7 @@
   const key = 'tradesLastTaskV1';
   // Parent selectors precede the fields whose options, labels or units they control.
   const tools = {
+    offset45Card: ['offset45Mode','offset45Unit','offset45Size','offset45Distance','offset45A','offset45B','offset45Gap'],
     offsetLayoutCard: ['layoutUnit','layoutRise','layoutRun','layoutSize','layoutBasis','layoutGap'],
     trimElbowCard: ['trimBasis','trimSize','trimUnit','trimInside','trimOutside','trimAngle'],
     miterCard: ['miterUnit','miterOD','miterTurn','miterPieces','miterRadius','miterDivisions'],
