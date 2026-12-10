@@ -825,7 +825,7 @@ test('Anvil 2114 tee run ends use the source dimension and independent thread ma
   await expect(field('fitAdjustmentA')).toHaveValue('12.7');
   await expect(field('fitAdjustmentB')).toBeEmpty();
   await field('fitNps').selectOption('2');
-  await expect(field('fitA').locator('option').filter({hasText:'2114'})).toBeDisabled();
+  await expect(field('fitA').locator('option').filter({hasText:'2114'})).toHaveJSProperty('disabled', true);
   await submit.click();
   await expect(field('fitResult')).toContainText('supported Anvil tee size');
 });
