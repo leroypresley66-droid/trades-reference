@@ -1,4 +1,6 @@
 (() => {
+  const decimal = n => Number(n.toPrecision(8)).toString();
+  const formatLength = (n, unit) => unit === 'in' ? decimal(n) + ' in (≈ ' + ordinateFraction(n) + ' in)' : decimal(n) + ' mm';
   const form = $('miterForm'), result = $('miterResult'), units = $('miterUnit');
   form.addEventListener('input', () => result.replaceChildren());
   form.addEventListener('change', () => result.replaceChildren());
@@ -36,8 +38,7 @@
       result.textContent = 'Dimensions are outside the supported range.';
       return;
     }
-    const decimal = n => Number(n.toPrecision(8)).toString();
-    const length = n => unit === 'in' ? decimal(n) + ' in (≈ ' + ordinateFraction(n) + ' in)' : decimal(n) + ' mm';
+    const length = n => formatLength(n, unit);
     function paragraph(text) {
       const p = document.createElement('p');
       p.textContent = text;
@@ -49,7 +50,7 @@
       result.append(holder);
       pipeTable(id, headers, rows);
     }
-    paragraph((pieces - 1) + (pieces === 2 ? ' joint' : ' joints') + ' · Turn per joint ' +
+    paragraph(pieces + ' pieces · ' + (pieces - 1) + (pieces === 2 ? ' weld joint' : ' weld joints') + ' · Turn per joint ' +
       decimal(jointAngle) + '° · Cut each mating end ' + decimal(cutAngle) + '° from square.');
     paragraph('Short-to-long rise ' + length(rise) + ' · Full wrap ' + length(wrap) +
       ' · Station spacing ' + length(wrap / divisions) + '.');
@@ -71,5 +72,33 @@
       rows.push([i, decimal(wrap * (i / divisions)), length(profile)]);
     }
     table('miterStations', ['Station','Around OD (' + unit + ')','Axial mark'], rows);
+  };
+
+  const trimForm = $('trimElbowForm'), trimResult = $('trimElbowResult');
+  trimForm.addEventListener('input', () => trimResult.replaceChildren());
+  trimForm.addEventListener('change', () => trimResult.replaceChildren());
+  $('trimUnit').addEventListener('change', () => {
+    $('trimInside').value = $('trimOutside').value = '';
+    trimForm.querySelectorAll('.trimUnit').forEach(label => label.textContent = $('trimUnit').value);
+  });
+  trimForm.onsubmit = event => {
+    event.preventDefault();
+    const inside = $('trimInside').valueAsNumber, outside = $('trimOutside').valueAsNumber;
+    const angle = $('trimAngle').valueAsNumber, unit = $('trimUnit').value;
+    if (!(inside > 0 && outside > inside) || !Number.isSafeInteger(Math.round(outside * 16))) {
+      trimResult.textContent = 'Enter positive measured arcs. The outside arc must be longer than the inside arc.';
+      return;
+    }
+    if (!(angle > 0 && angle <= 90)) {
+      trimResult.textContent = 'Enter an angle to keep greater than 0° and up to 90°.';
+      return;
+    }
+    const rows = [['Inside (throat)',inside], ['Outside (heel)',outside]].map(([label,arc]) =>
+      [label, decimal(arc / 90), formatLength(arc * (angle / 90), unit)]);
+    pipeTable('trimElbowResult', ['Curve',unit + ' per degree','Mark from kept end'], rows);
+    const note = document.createElement('p');
+    note.textContent = angle === 90 ? 'Keep the full 90° bend. No trim is required.' :
+      'Keep ' + decimal(angle) + '°. From the start of the curve at the end you are keeping, measure each mark along its own arc. Lay out the cut plane through both marks, square to the local pipe centerline.';
+    trimResult.prepend(note);
   };
 })();

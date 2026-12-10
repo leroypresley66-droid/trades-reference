@@ -1162,7 +1162,7 @@ test('most recent weld task retains the preset and joint details and honors the 
 test('miter layout gives full-wrap marks and tangent segment lengths in both units',async({page})=>{
   await start(page);
   await page.locator('#fieldSearch').fill('miter');
-  await page.locator('#fieldMatches').getByRole('button',{name:/^Mitered fitting/}).click();
+  await page.locator('#fieldMatches').getByRole('button',{name:/^Mitered elbow from straight pipe/}).click();
   const card=page.locator('#miterCard'), run=card.getByRole('button',{name:'Calculate miter layout'});
   await card.locator('#miterOD').fill('10');
   await run.click();
@@ -1173,6 +1173,10 @@ test('miter layout gives full-wrap marks and tangent segment lengths in both uni
     expect(parseFloat(await stations.nth(i).locator('td').nth(2).innerText())).toBeCloseTo(value,7);
   }
   expect(parseFloat(await stations.last().locator('td').nth(1).innerText())).toBeCloseTo(10*Math.PI,5);
+  await card.locator('#miterPieces').fill('4');
+  await run.click();
+  await expect(card.locator('#miterResult')).toContainText('4 pieces · 3 weld joints');
+  await expect(card.locator('#miterResult')).toContainText('15° from square');
   await card.locator('#miterPieces').fill('3');
   await card.locator('#miterOD').fill('4.5');
   await card.locator('#miterRadius').fill('6');
@@ -1205,7 +1209,7 @@ test('miter resumes and saves a recalculated layout offline',async({page,context
   await page.setViewportSize({width:360,height:800});
   await start(page);
   await tab(page,'pipe');
-  await page.getByRole('link',{name:'Mitered fitting calculator'}).click();
+  await page.getByRole('link',{name:'Fabricate a mitered elbow from straight pipe'}).click();
   const card=page.locator('#miterCard');
   await card.locator('#miterOD').fill('6.625');
   await card.locator('#miterRadius').fill('9');
@@ -1224,4 +1228,43 @@ test('miter resumes and saves a recalculated layout offline',async({page,context
   await tab(page,'notes');
   await page.locator('#jobFolders summary').click();
   await expect(page.locator('#jobFolders')).toContainText('22.5° from square');
+});
+
+test('trim an existing elbow by measured arcs and retained angle, independent of segmented layout',async({page,context})=>{
+  await start(page);
+  await tab(page,'pipe');
+  await page.getByRole('link',{name:'Trim an existing 90° elbow'}).click();
+  const card=page.locator('#trimElbowCard'), run=card.locator('.calcAction');
+  await card.locator('#trimInside').fill('9');
+  await card.locator('#trimOutside').fill('18');
+  await card.locator('#trimAngle').fill('35');
+  await run.click();
+  const rows=card.locator('#trimElbowResult tbody tr');
+  await expect(rows.nth(0)).toContainText('3.5 in (≈ 3 1/2 in)');
+  await expect(rows.nth(1)).toContainText('7 in');
+  await expect(rows.nth(1).locator('td').nth(1)).toHaveText('0.2');
+  await card.locator('#trimAngle').fill('90');
+  await run.click();
+  await expect(card.locator('#trimElbowResult')).toContainText('No trim is required');
+  await card.locator('#trimUnit').selectOption('mm');
+  await expect(card.locator('#trimElbowResult')).toBeEmpty();
+  await card.locator('#trimInside').fill('228.6');
+  await card.locator('#trimOutside').fill('200');
+  await run.click();
+  await expect(card.locator('#trimElbowResult')).toContainText('outside arc must be longer');
+  await card.locator('#trimOutside').fill('457.2');
+  await card.locator('#trimAngle').fill('35');
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await run.click();
+  await expect(rows.nth(0)).toContainText('88.9 mm');
+  await expect(rows.nth(1)).toContainText('177.8 mm');
+  await card.getByRole('button',{name:'Save to job'}).click();
+  await page.locator('#jobName').fill('Elbow trim');
+  await page.locator('#jobSubmit').click();
+  await tab(page,'notes');
+  await page.locator('#jobFolders summary').click();
+  await expect(page.locator('#jobFolders')).toContainText('88.9 mm');
 });
