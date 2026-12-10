@@ -913,6 +913,265 @@
           "independentCheck": "From the left tee center, pipe ends lie at 25.4 and 277.8125 mm. Their difference is 252.4125 mm = 9.9375 in."
         }
       ]
+    },
+    {
+      "id": "anvil-2117-full-threaded-coupling",
+      "roadmapId": "P3-F-03",
+      "publisher": "ASC Engineered Solutions",
+      "sourceUrl": "https://www.asc-es.com/resource/2117%20Couplings%20%26%202119%20Half%20Couplings%20Data%20Sheet#page=1",
+      "edition": "PS-SUB-2117-2119-v02, 2023-04-28",
+      "section": "Page 1, upper Fig. 2117 drawing and W inch column.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "independently validated",
+      "applicability": "Measure from the midpoint of the full coupling body to the near end face along the pipe axis. Deduct W/2 minus actual axial thread makeup.",
+      "units": "NPS; dimensions in inches. Calculator converts inch values at 25.4 mm/in.",
+      "columns": [
+        "NPS",
+        "overall W (in)"
+      ],
+      "rows": [
+        [
+          "1/8",
+          1.25
+        ],
+        [
+          "1/4",
+          1.38
+        ],
+        [
+          "3/8",
+          1.5
+        ],
+        [
+          "1/2",
+          1.88
+        ],
+        [
+          "3/4",
+          2.0
+        ],
+        [
+          "1",
+          2.38
+        ],
+        [
+          "1-1/4",
+          2.62
+        ],
+        [
+          "1-1/2",
+          3.12
+        ],
+        [
+          "2",
+          3.38
+        ],
+        [
+          "2-1/2",
+          3.62
+        ],
+        [
+          "3",
+          4.25
+        ],
+        [
+          "4",
+          4.75
+        ]
+      ],
+      "limitations": "Equal full coupling only. Require positive makeup shorter than half the body for this layout.",
+      "readiness": "Verified for the fitting takeoff calculator.",
+      "tests": [
+        {
+          "input": "NPS 1, W 2.38 in. From the midpoint go 1.19 in to the face and back 0.50 in to the pipe end.",
+          "expected": 0.69,
+          "actual": 0.69,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "anvil-2154-full-socket-coupling",
+      "roadmapId": "P3-F-04",
+      "publisher": "ASC Engineered Solutions",
+      "sourceUrl": "https://www.asc-es.com/resource/2154%20Couplings%20Data%20Sheet#page=1",
+      "edition": "PS-SUB-2154-v01, 2021-12-08",
+      "section": "Page 1, Fig. 2154 section, E between socket bottoms and J minimum depth, inch columns.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "independently validated",
+      "applicability": "Use the midpoint between the two socket bottoms as the layout datum. Deduct E/2 plus the specified clearance. To mark the datum from the near face, add the measured near socket depth to E/2.",
+      "units": "NPS; dimensions in inches. Calculator converts inch values at 25.4 mm/in.",
+      "columns": [
+        "NPS",
+        "distance E between socket bottoms (in)",
+        "minimum socket depth J (in)"
+      ],
+      "rows": [
+        [
+          "1/8",
+          0.25,
+          0.38
+        ],
+        [
+          "1/4",
+          0.25,
+          0.38
+        ],
+        [
+          "3/8",
+          0.25,
+          0.38
+        ],
+        [
+          "1/2",
+          0.38,
+          0.38
+        ],
+        [
+          "3/4",
+          0.38,
+          0.5
+        ],
+        [
+          "1",
+          0.5,
+          0.5
+        ],
+        [
+          "1-1/4",
+          0.5,
+          0.5
+        ],
+        [
+          "1-1/2",
+          0.5,
+          0.5
+        ],
+        [
+          "2",
+          0.62,
+          0.62
+        ],
+        [
+          "2-1/2",
+          0.62,
+          0.62
+        ],
+        [
+          "3",
+          0.62,
+          0.75
+        ],
+        [
+          "4",
+          0.75,
+          0.75
+        ]
+      ],
+      "limitations": "The drawing gives minimum socket depth. Do not use J as the actual depth or E as body length.",
+      "readiness": "Verified for the fitting takeoff calculator.",
+      "tests": [
+        {
+          "input": "NPS 1, E 0.50 in. The pipe ends 1/16 in short of the near bottom, 0.25 in from the web midpoint.",
+          "expected": 0.3125,
+          "actual": 0.3125,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "bonney-forge-3000-threaded-tee-branch",
+      "roadmapId": "P3-F-03",
+      "publisher": "Bonney Forge",
+      "sourceUrl": "https://cad.bonneyforge.com/viewitems/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded",
+      "edition": "Online CAD catalog, carbon steel A105 Class 3000 threaded equal tee, revision undated",
+      "section": "Tee-Threaded-DIM drawing, vertical A arrow from run axis to branch face; Class 3000 item page Dimensions, A in inches.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "independently validated",
+      "applicability": "Use the run centerline and measure along the branch. Deduct A minus actual final axial thread makeup.",
+      "units": "NPS; dimensions in inches. Calculator converts inch values at 25.4 mm/in.",
+      "columns": [
+        "NPS",
+        "branch center-to-face A (in)"
+      ],
+      "rows": [
+        [
+          "1/8",
+          0.875
+        ],
+        [
+          "1/4",
+          0.96875
+        ],
+        [
+          "3/8",
+          1.125
+        ],
+        [
+          "1/2",
+          1.3125
+        ],
+        [
+          "3/4",
+          1.5
+        ],
+        [
+          "1",
+          1.75
+        ],
+        [
+          "1-1/4",
+          2.0
+        ],
+        [
+          "1-1/2",
+          2.375
+        ],
+        [
+          "2",
+          2.5
+        ],
+        [
+          "2-1/2",
+          3.25
+        ],
+        [
+          "3",
+          3.75
+        ],
+        [
+          "4",
+          4.5
+        ]
+      ],
+      "limitations": "Applies only to the named manufacturer and series. Anvil Fig. 2114 run dimensions are separately sourced.",
+      "readiness": "Verified for the fitting takeoff calculator.",
+      "tests": [
+        {
+          "input": "NPS 1/8, branch face 7/8 in from run axis. Pipe end at 7/8 minus 1/4 in actual makeup.",
+          "expected": 0.625,
+          "actual": 0.625,
+          "passed": true
+        }
+      ],
+      "drawingUrl": "https://cad.bonneyforge.com/ImgMedium/Tee-Threaded-DIM.JPG",
+      "itemUrls": {
+        "1/8": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-8-46",
+        "1/4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-4-46",
+        "3/8": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-8-46",
+        "1/2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-2-46",
+        "3/4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-4-46",
+        "1": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-46",
+        "1-1/4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-1-4-46",
+        "1-1/2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-1-2-46",
+        "2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-2-46",
+        "2-1/2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-2-1-2-46",
+        "3": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-46",
+        "4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-4-46"
+      }
     }
   ],
   "backlog": []
