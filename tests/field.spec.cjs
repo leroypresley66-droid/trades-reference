@@ -802,13 +802,33 @@ test('Anvil 2114 tee run ends use the source dimension and independent thread ma
   const record = require('../knowledge/fabrication.json').records.find(r => r.id === 'anvil-2114-threaded-tee-run-takeoff');
   await field('fitA').selectOption(tee);
   await field('fitB').selectOption(tee);
+  expect(record.rows.map(([size]) => size)).toEqual([
+    '1/8','1/4','3/8','1/2','3/4','1','1-1/4','1-1/2','2','2-1/2','3','4'
+  ]);
+  await field('fitDistance').fill('12');
   for (const [size, face] of record.rows) {
     await field('fitNps').selectOption(size);
     await expect(field('fitBasisA')).toContainText('Run center to face: '+face+' in');
+    await expect(field('fitForgedLookup')).toContainText('Fig. 2114 run center to face '+face+' in');
+    const elbowUnavailable = !['1/2','3/4','1'].includes(size);
+    for (const figure of ['2111','2150']) {
+      await expect(field('fitB').locator('option').filter({hasText:figure})).toHaveJSProperty('disabled', elbowUnavailable);
+    }
     await field('fitAdjustmentA').fill('0.5');
     await field('fitAdjustmentB').fill('0.4375');
     await expect(field('fitTA')).toHaveValue(String(Number((face-0.5).toFixed(4))));
     await expect(field('fitTB')).toHaveValue(String(Number((face-0.4375).toFixed(4))));
+    const clearSpan = 12 - 2*face;
+    const cut = clearSpan + 0.9375;
+    await submit.click();
+    const cutCell = field('fitResult').getByRole('row', {name:/Pipe cut length/}).getByRole('cell').last();
+    const inchResult = (await cutCell.innerText()).match(/in \(([\d.]+) decimal\)/);
+    expect(inchResult).toBeTruthy();
+    expect(Math.abs(Number(inchResult[1])-cut)).toBeLessThan(0.000501);
+    await field('fitUnits').selectOption('mm');
+    await submit.click();
+    await expect(cutCell).toHaveText(Number((cut*25.4).toFixed(6))+' mm');
+    await field('fitUnits').selectOption('in');
   }
   await field('fitNps').selectOption('3/4');
   await field('fitDistance').fill('12');
@@ -824,7 +844,7 @@ test('Anvil 2114 tee run ends use the source dimension and independent thread ma
   await field('fitB').selectOption('Anvil 2150 socket-weld 90°');
   await expect(field('fitAdjustmentA')).toHaveValue('12.7');
   await expect(field('fitAdjustmentB')).toBeEmpty();
-  await field('fitNps').selectOption('2');
+  await field('fitNps').selectOption('3-1/2');
   await expect(field('fitA').locator('option').filter({hasText:'2114'})).toHaveJSProperty('disabled', true);
   await submit.click();
   await expect(field('fitResult')).toContainText('supported Anvil tee size');
