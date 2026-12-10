@@ -28,13 +28,18 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 #fieldSearch{font-size:16px} .field-list{display:grid;gap:6px;margin-top:8px}.field-entry{display:flex;gap:6px;align-items:center}.field-entry button:first-child{flex:1;text-align:left}.field-entry button{min-height:44px}.field-history-item{border-top:1px solid #aaa;padding:8px 0;overflow-wrap:anywhere}.field-history-item pre{max-height:12em;overflow:auto}.field-fraction{font-size:.9rem;margin-top:4px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2684ff;outline-offset:2px} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .wpsSheet{background:#fff;color:#171717;padding:12px;font:13px Arial,sans-serif;overflow-wrap:anywhere}.wpsSheet h2{text-align:center;font-size:19px;margin:6px 0}.wpsSheet h3{font-size:13px;text-align:center;background:#eee;margin:0;padding:5px;border-bottom:1px solid #333}.wpsSheet table{width:100%;border-collapse:collapse;color:#171717;background:#fff;font-size:12px}.wpsSheet td,.wpsSheet th{border:1px solid #333;padding:5px;vertical-align:top;color:#171717;background:#fff}.wpsSheet .wpsPanel{border:1px solid #333;min-width:0}.wpsSheet .wpsPanel p{margin:5px 7px}.wpsSheet .wpsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.wpsSheet .wpsTriple{grid-template-columns:repeat(3,minmax(0,1fr))}.wpsSheet .wpsScroll{overflow-x:auto}.wpsSheet .wpsScroll table{min-width:680px}.wpsSheet .wpsNotice{font-weight:bold;text-align:center;padding:6px;border:1px solid #333}@media(max-width:600px){.wpsSheet .wpsGrid,.wpsSheet .wpsTriple{grid-template-columns:1fr}}@media print{body.wpsPrinting *{visibility:hidden}body.wpsPrinting #pg_output,body.wpsPrinting #pg_output *{visibility:visible}body.wpsPrinting #pg_output{position:absolute;left:0;top:0;width:100%;padding:0} .wpsSheet .wpsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wpsSheet .wpsTriple{grid-template-columns:repeat(3,minmax(0,1fr))}.wpsSheet .wpsScroll{overflow:visible}.wpsSheet .wpsScroll table{min-width:0;font-size:9px}.wpsSheet .wpsPanel,.wpsSheet tr{break-inside:avoid}}trades-pdf-reader [hidden] { display: none !important; }
 .pgNav{display:flex;flex-wrap:wrap;gap:.5rem}.pgNav a{padding:.6rem .75rem;border:1px solid currentColor;border-radius:.4rem;color:inherit}.pgGroup{margin:.65rem 0}.pgGroup summary{padding:.5rem 0;cursor:pointer}#procedures h3[id]{scroll-margin-top:5rem}
+#fitCard .fitEnds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+#fitCard fieldset{min-width:0;margin:0;padding:10px 12px;border:1px solid #888;border-radius:8px}
+#fitCard legend{font-weight:700;padding:0 5px}#fitCard fieldset label+label{margin-top:8px}
+#fitCard #fitResult tbody tr:last-child{font-size:1.12em;font-weight:700}
+@media(max-width:600px){#fitCard .fitEnds{grid-template-columns:1fr}}
 </style>
 <style>.code-reader {margin:12px 0}.code-reader summary {cursor:pointer;font-weight:650;padding:8px 0}.code-reader .page-controls {display:flex;align-items:center;flex-wrap:wrap;gap:6px}.page-controls label {display:inline-flex;align-items:center;gap:5px}.page-controls input {width:5em}.scan-view {overflow:auto;max-height:72vh}.scan-view img {display:block;width:100%;height:auto}.scan-view.zoomed img {width:1200px;max-width:none}.pdf-reader{margin:12px 0}.pdf-reader summary{cursor:pointer;padding:8px 0}.pdf-reader canvas{display:block;width:100%;height:auto}.pdf-reader .zoomed canvas{width:1400px;max-width:none}.pdf-reader .page-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.public-pdf-frame{width:100%;height:70vh;border:0}</style>
 </head>
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.122</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.123</div>
 </header>
 <main>
 <nav id="tabs">
@@ -49,7 +54,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 </nav>
 
 <section id="dashboard"><div class="card" id="fieldFinder"><h2>Find a field tool</h2><label for="fieldSearch">Search tools and references</label><input id="fieldSearch" type="search" placeholder="e.g. flange, offset, TIG" autocomplete="off"><div id="fieldCodeMatch" hidden></div><div id="fieldMatches" class="field-list" aria-live="polite"></div><h3>Favorites</h3><div id="fieldFavorites" class="field-list"></div><h3>Recently opened</h3><div id="fieldRecent" class="field-list"></div></div><div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Machine duty cycle">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Preliminary procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.122</p></div><div class="card">
+<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Machine duty cycle">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Preliminary procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.123</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -124,18 +129,16 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <label>Finished measurement (optional)<input id="ordFinished" maxlength="240" placeholder="e.g. Header centerline to flange face, along branch, 18 in"></label>
 <button type="button" id="ordSave">Save list to My Notes</button>
 <p id="ordStatus" role="status"></p></details></section><p class="small">Sizes above 24 in are actual OD presets, not certified nominal pipe dimensions. Override with measured OD when needed. Set-on branch OD against header OD. Choose a reference arrow along the header and measure the angle from it to the branch pointing outward. Sight down the branch from its free end: put 0° on the side facing back along the header arrow, then number clockwise. Use a square reference line on the branch with enough end stock. At each station measure the listed ordinate from that line toward the header end. Zero is the shortest listed station. Allow separately for bevel, root gap and fit-up.</p></div>
-<div class="card" id="fitCard"><h2>Fitting takeoff and cut length</h2><p class="small">Weld neck flange lookup: Class 150 raised face only, length through hub (face to weld end). <a href="https://kssvalve.com/wp-content/uploads/2023/12/ASME-B16.5-2013-.pdf#page=177">B16.5-2013 Table II-8</a>. Other classes not covered; select Custom for other flange dimensions.</p><p class="small">Select NPS to see all supported fitting takeoffs immediately.</p><div id="fitLookupResult"></div><p id="fitForgedLookup" class="small"></p><div class="grid"><label>Input and output units<select id="fitUnits"><option value="in">Inches</option><option value="mm">Millimetres</option></select></label><label>NPS<select id="fitNps"><option>1/8</option><option>1/4</option><option>3/8</option><option selected>1/2</option><option>3/4</option><option>1</option><option>1-1/4</option><option>1-1/2</option><option>2</option><option>2-1/2</option><option>3</option><option>3-1/2</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label><label>First fitting<select id="fitA" onchange="pipeFitDefaults('A')"></select></label><label>Second fitting<select id="fitB" onchange="pipeFitDefaults('B')"></select></label><div id="fitJointA" hidden><p id="fitBasisA" class="small"></p>
+<div class="card" id="fitCard"><h2>Fitting takeoff and cut length</h2><div class="grid"><label>Input and output units<select id="fitUnits"><option value="in">Inches</option><option value="mm">Millimetres</option></select></label><label>NPS<select id="fitNps"><option>1/8</option><option>1/4</option><option>3/8</option><option selected>1/2</option><option>3/4</option><option>1</option><option>1-1/4</option><option>1-1/2</option><option>2</option><option>2-1/2</option><option>3</option><option>3-1/2</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label></div><div class="fitEnds"><fieldset><legend>First end</legend><label>First fitting<select id="fitA" onchange="pipeFitDefaults('A')"></select></label><div id="fitJointA" hidden><p id="fitBasisA" class="small"></p>
 <label><span id="fitAdjustmentLabelA"></span> (<span class="fitUnit">in</span>)<input type="number" step="any" min="0" id="fitAdjustmentA"></label>
-<label id="fitDepthLabelA" hidden>Measured socket depth, if needed (<span class="fitUnit">in</span>)<input type="number" step="any" min="0" id="fitDepthA"></label></div>
-<label>First effective takeoff (<span class="fitUnit">in</span>)<input id="fitTA" type="number" step="any" min="0"></label><div id="fitJointB" hidden><p id="fitBasisB" class="small"></p>
+<label id="fitDepthLabelA" hidden>Measured socket depth, if needed (<span class="fitUnit">in</span>)<input type="number" step="any" min="0" id="fitDepthA"></label></div><label>First effective takeoff (<span class="fitUnit">in</span>)<input id="fitTA" type="number" step="any" min="0"></label></fieldset><fieldset><legend>Second end</legend><label>Second fitting<select id="fitB" onchange="pipeFitDefaults('B')"></select></label><div id="fitJointB" hidden><p id="fitBasisB" class="small"></p>
 <label><span id="fitAdjustmentLabelB"></span> (<span class="fitUnit">in</span>)<input type="number" step="any" min="0" id="fitAdjustmentB"></label>
-<label id="fitDepthLabelB" hidden>Measured socket depth, if needed (<span class="fitUnit">in</span>)<input type="number" step="any" min="0" id="fitDepthB"></label></div>
-<label>Second effective takeoff (<span class="fitUnit">in</span>)<input id="fitTB" type="number" step="any" min="0"></label><label>Reference-to-reference distance (<span class="fitUnit">in</span>)<input id="fitDistance" type="number" step="any"></label><label>Additional joint gaps at other ends (<span class="fitUnit">in</span>)<input id="fitGap" type="number" step="any" value="0"></label></div><button onclick="pipeFitCalc()">Calculate cut length</button><div id="fitResult" aria-live="polite"></div>
-<details><summary>Anvil elbow and threaded tee dimensions</summary>
+<label id="fitDepthLabelB" hidden>Measured socket depth, if needed (<span class="fitUnit">in</span>)<input type="number" step="any" min="0" id="fitDepthB"></label></div><label>Second effective takeoff (<span class="fitUnit">in</span>)<input id="fitTB" type="number" step="any" min="0"></label></fieldset></div><div class="grid"><label>Reference-to-reference distance (<span class="fitUnit">in</span>)<input id="fitDistance" type="number" step="any"></label><label>Additional joint gaps at other ends (<span class="fitUnit">in</span>)<input id="fitGap" type="number" step="any" value="0"></label></div><button onclick="pipeFitCalc()">Calculate cut length</button><div id="fitResult" aria-live="polite"></div>
+<details><summary>Look up fitting dimensions</summary><div id="fitLookupResult"></div><p id="fitForgedLookup" class="small"></p><p class="small">Weld neck flange lookup: Class 150 raised face only, length through hub (face to weld end). <a href="https://kssvalve.com/wp-content/uploads/2023/12/ASME-B16.5-2013-.pdf#page=177">B16.5-2013 Table II-8</a>. Other classes not covered; select Custom for other flange dimensions.</p></details><details><summary>Manufacturer drawings and measurement points</summary>
 <p>Anvil Class 3000 Fig. 2111 threaded 90° elbows, Fig. 2150 socket-weld 90° elbows and Fig. 2114 equal tee run ends cover all 12 listed sizes from NPS ⅛ through 4. Nominal inch dimensions are the calculation basis. Confirm the fitting and fit-up against your job documents.</p>
 <p>Use Fig. 2114 for either straight-through run port. Its drawing does not dimension the branch takeoff. Enter the actual makeup for each threaded end.</p>
 <p>Threaded deduction = center-to-face A minus final axial thread makeup. Socket-weld deduction = center-to-bottom A plus the specified axial clearance. Enter each clearance once. If clearance reaches the listed minimum socket depth, use the measured depth to verify positive insertion.</p>
-<a href="https://www.asc-es.com/resource/2111%2090%C2%BA%20Elbows%2C%202112%2045%C2%BA%20Elbows%2C%20%26%202114%20Tees%20Submittal#page=1">Anvil Figs. 2111 and 2114, p. 1</a> · <a href="https://www.asc-es.com/resource/2150%2090%C2%BA%20Elbow%20Data%20Sheet#page=1">Anvil Fig. 2150, p. 1</a></details><p class="small">Buttweld elbow and equal tee dimensions from ASME B16.9 reference tables (2007 LR, 2018 SR, 2001 equal tees). Fractions rounded to nearest 1/16; decimal values retained for calculations. Confirm governing edition and actual fitting. Reducing tees, other flanges and valves require actual catalog dimensions; valve face-to-face is not automatically center-to-end. <a href="https://www.szjlin.com/static/upload/file/20210111/1610336087127470.pdf#page=29">LR source</a> · <a href="https://files.engineering.com/files/cbce8d77-24c9-42f7-b96d-41651c7296f7/ASME-B16.9-2018.pdf#page=20">SR source</a> · <a href="https://naftgah.com/wp-content/uploads/2024/03/asme_b169-2001.pdf#page=36">Tee source</a>.</p></div>
+<a href="https://www.asc-es.com/resource/2111%2090%C2%BA%20Elbows%2C%202112%2045%C2%BA%20Elbows%2C%20%26%202114%20Tees%20Submittal#page=1">Anvil Figs. 2111 and 2114, p. 1</a> · <a href="https://www.asc-es.com/resource/2150%2090%C2%BA%20Elbow%20Data%20Sheet#page=1">Anvil Fig. 2150, p. 1</a> · <a href="https://www.asc-es.com/resource/2117%20Couplings%20%26%202119%20Half%20Couplings%20Data%20Sheet#page=1">Anvil 2117</a> · <a href="https://www.asc-es.com/resource/2154%20Couplings%20Data%20Sheet#page=1">Anvil 2154</a> · <a href="https://cad.bonneyforge.com/viewitems/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded">Bonney Forge sizes</a> · <a href="https://cad.bonneyforge.com/ImgMedium/Tee-Threaded-DIM.JPG">Bonney Forge branch drawing</a></details><p class="small">Buttweld elbow and equal tee dimensions from ASME B16.9 reference tables (2007 LR, 2018 SR, 2001 equal tees). Fractions rounded to nearest 1/16; decimal values retained for calculations. Confirm governing edition and actual fitting. Reducing tees, other flanges and valves require actual catalog dimensions; valve face-to-face is not automatically center-to-end. <a href="https://www.szjlin.com/static/upload/file/20210111/1610336087127470.pdf#page=29">LR source</a> · <a href="https://files.engineering.com/files/cbce8d77-24c9-42f7-b96d-41651c7296f7/ASME-B16.9-2018.pdf#page=20">SR source</a> · <a href="https://naftgah.com/wp-content/uploads/2024/03/asme_b169-2001.pdf#page=36">Tee source</a>.</p></div>
 <div class="card"><h2>Pipe weight per foot</h2><div class="grid"><label>NPS<select id="weightNps"><option>1/2</option><option>3/4</option><option>1</option><option>1-1/4</option><option>1-1/2</option><option>2</option><option>2-1/2</option><option>3</option><option>3-1/2</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label><label>Schedule<select id="weightSch"><option>STD</option><option>40</option><option>80</option><option>10S</option><option>Custom wall</option></select></label><label>Material<select id="weightMat"><option value=".283">Carbon steel</option><option value=".289">304 stainless</option><option value=".29">316 stainless</option><option value=".0975">Aluminum</option><option value=".323">Copper</option></select></label><label>Custom wall (in)<input id="weightWall" type="number" step="any"></label><label>Length (ft)<input id="weightLength" type="number" step="any" value="1"></label></div><button onclick="pipeWeight()">Calculate weight</button><div id="weightResult"></div><p class="small">Theoretical bare empty pipe, nominal dimensions and approximate densities. Schedule dimensions are reference values; confirm material standard and actual wall, especially non-steel pipe.</p></div><div class="card"><h2>Generic pipe joint reference</h2><p>Educational only; engineering drawings and applicable code govern. Typical bevel example: 30–45 degrees per side. Socket weld fit-up example: approximately 1/16 in axial clearance before welding. For equal-leg ideal fillets, theoretical throat = 0.707 × leg size.</p><label>Fillet leg (in)<input type="number" min="0" step="any" id="genericLeg"></label><button type="button" onclick="var n=Number(document.getElementById('genericLeg').value);document.getElementById('genericThroat').textContent=n>0?(n*Math.SQRT1_2).toFixed(4)+' in theoretical throat':'Enter a positive leg size'">Calculate throat</button><p id="genericThroat" aria-live="polite"></p></div><div class="card"><h2>Straight offset travel (in)</h2><div class="grid"><label>Offset (in)<input id="offsetRise" type="number" step="any"></label><label>Fitting angle (degrees)<input id="offsetAngle" type="number" step="any"></label></div><button onclick="calc('straightResult',()=>positive('offsetRise')/Math.sin(validAngle('offsetAngle')*Math.PI/180))">Calculate</button><p id="straightResult" aria-live="polite">—</p><p class="small">Centerline travel; fitting takeouts not included.</p></div><div class="card"><h2>Cut length between fitting centers (in)</h2><div class="grid"><label>Center-to-center distance (in)<input id="centerDist" type="number" step="any"></label><label>First fitting takeout (in)<input id="takeout1" type="number" step="any"></label><label>Second fitting takeout (in)<input id="takeout2" type="number" step="any"></label></div><button onclick="calc('cutResult',()=>cutLength())">Calculate</button><p id="cutResult" aria-live="polite">—</p><p class="small">Use actual fitting takeouts and account for joint gaps separately.</p></div>
 <div class="card">
 <h2>Pipe Circumference</h2>
@@ -362,32 +365,76 @@ const teeRunFaces = {
   '3/4': 1.50, '1': 1.75, '1-1/4': 2.00, '1-1/2': 2.38,
   '2': 2.50, '2-1/2': 3.25, '3': 3.75, '4': 4.50
 };
-const fitTypes=['None',threadedElbow,threadedTeeRun,socketElbow,'90° LR elbow','90° SR elbow','45° LR elbow','Tee run','Tee branch','Reducing tee','Weld neck flange','Slip-on flange','Socket weld flange','Gate valve','Globe valve','Ball valve','Check valve','Butterfly valve','Custom'];
+const threadedCoupling = 'Anvil 2117 threaded full coupling';
+const socketCoupling = 'Anvil 2154 socket-weld full coupling';
+const threadedBranch = 'Bonney Forge threaded tee — branch';
+const couplingDimensions = {
+  '1/8': {bodyLength: 1.25, webLength: 0.25, minDepth: 0.38},
+  '1/4': {bodyLength: 1.38, webLength: 0.25, minDepth: 0.38},
+  '3/8': {bodyLength: 1.5, webLength: 0.25, minDepth: 0.38},
+  '1/2': {bodyLength: 1.88, webLength: 0.38, minDepth: 0.38},
+  '3/4': {bodyLength: 2.0, webLength: 0.38, minDepth: 0.5},
+  '1': {bodyLength: 2.38, webLength: 0.5, minDepth: 0.5},
+  '1-1/4': {bodyLength: 2.62, webLength: 0.5, minDepth: 0.5},
+  '1-1/2': {bodyLength: 3.12, webLength: 0.5, minDepth: 0.5},
+  '2': {bodyLength: 3.38, webLength: 0.62, minDepth: 0.62},
+  '2-1/2': {bodyLength: 3.62, webLength: 0.62, minDepth: 0.62},
+  '3': {bodyLength: 4.25, webLength: 0.62, minDepth: 0.75},
+  '4': {bodyLength: 4.75, webLength: 0.75, minDepth: 0.75}
+};
+const branchFaces = {
+  '1/8': 0.875, '1/4': 0.96875, '3/8': 1.125, '1/2': 1.3125,
+  '3/4': 1.5, '1': 1.75, '1-1/4': 2.0, '1-1/2': 2.375,
+  '2': 2.5, '2-1/2': 3.25, '3': 3.75, '4': 4.5
+};
+const fitTypes=['None',threadedElbow,threadedTeeRun,threadedBranch,threadedCoupling,socketElbow,socketCoupling,'90° LR elbow','90° SR elbow','45° LR elbow','Tee run','Tee branch','Reducing tee','Weld neck flange','Slip-on flange','Socket weld flange','Gate valve','Globe valve','Ball valve','Check valve','Butterfly valve','Custom'];
 const fitLookup={'90° LR elbow':[1.5,1.5,1.5,1.88,2.25,3,3.75,4.5,5.25,6,7.5,9,12,15,18,21,24,27,30,36],'45° LR elbow':[.62,.75,.88,1,1.12,1.38,1.75,2,2.25,2.5,3.12,3.75,5,6.25,7.5,8.75,10,11.25,12.5,15],'90° SR elbow':[null,null,1,1.25,1.5,2,2.5,3,3.5,4,5,6,8,10,12,14,16,18,20,24],'Tee run':[1,1.12,1.5,1.88,2.25,2.5,3,3.38,3.75,4.12,4.88,5.62,7,8.5,10,11,12,13.5,15,17]};fitLookup['Tee branch']=fitLookup['Tee run'];
 const wn150={"1":2.19,"2":2.5,"3":2.69,"4":2.94,"5":3.44,"6":3.44,"8":3.94,"10":3.94,"12":4.44,"14":4.94,"16":4.94,"18":5.44,"20":5.62,"24":5.94,"1/2":1.88,"3/4":2.06,"1-1/4":2.25,"1-1/2":2.44,"2-1/2":2.69,"3-1/2":2.75};fitLookup['Weld neck flange']=pipeSizes.map(n=>wn150[n]??null);
 function fitScale() { return $('fitUnits').value === 'mm' ? 25.4 : 1; }
 function fitDisplay(value) { return Number(value.toPrecision(12)); }
-function isThreadedFit(type) { return type === threadedElbow || type === threadedTeeRun; }
-function nominalFitDimension(size, type) {
-  if (type === threadedTeeRun) return teeRunFaces[size];
-  const elbow = forgedElbows[size];
-  return type === socketElbow ? elbow?.bottom : elbow?.elbowFace;
+function isThreadedFit(type) { return [threadedElbow, threadedTeeRun, threadedBranch, threadedCoupling].includes(type); }
+function isSocketFit(type) { return type === socketElbow || type === socketCoupling; }
+function socketMinDepth(size, type) {
+  return (type === socketCoupling ? couplingDimensions : forgedElbows)[size]?.minDepth;
 }
+function nominalFitDimension(size, type) {
+  const coupling = couplingDimensions[size];
+  switch (type) {
+    case threadedCoupling: return coupling && coupling.bodyLength / 2;
+    case socketCoupling: return coupling && coupling.webLength / 2;
+    case threadedBranch: return branchFaces[size];
+    case threadedTeeRun: return teeRunFaces[size];
+    case threadedElbow: return forgedElbows[size]?.elbowFace;
+    case socketElbow: return forgedElbows[size]?.bottom;
+  }
+}
+const fitBasisLabels = {
+  [threadedElbow]: 'Center to face',
+  [threadedTeeRun]: 'Run center to face',
+  [threadedBranch]: 'Run centerline to branch face',
+  [threadedCoupling]: 'Body midpoint to entry face',
+  [socketElbow]: 'Center to socket bottom',
+  [socketCoupling]: 'Midpoint between socket bottoms to entry-side bottom'
+};
 function updateFitEnd(side) {
   const type = $('fit'+side).value, out = $('fitT'+side);
-  const threaded = isThreadedFit(type), socket = type === socketElbow;
+  const threaded = isThreadedFit(type), socket = isSocketFit(type);
   if (!threaded && !socket) return;
   const size = $('fitNps').value, scale = fitScale();
   const nominal = nominalFitDimension(size, type);
   out.value = '';
-  if (nominal == null) throw Error('Select a supported Anvil '+(type === threadedTeeRun ? 'tee' : 'elbow')+' size or enter a verified takeoff under Custom.');
+  if (nominal == null) {
+    const fitting = type === threadedBranch ? 'Bonney Forge tee' : type === threadedTeeRun ? 'Anvil tee' :
+      [threadedCoupling, socketCoupling].includes(type) ? 'Anvil coupling' : 'Anvil elbow';
+    throw Error('Select a supported '+fitting+' size or enter a verified takeoff under Custom.');
+  }
   const adjustment = $('fitAdjustment'+side).valueAsNumber;
   if (!(adjustment > 0)) throw Error(threaded ? 'Enter the final axial thread makeup.' : 'Enter the specified positive socket clearance.');
   const end = nominal * scale + (threaded ? -adjustment : adjustment);
   if (threaded && end <= 0) throw Error('Thread makeup must be shorter than the center-to-face dimension.');
   if (socket) {
     const depth = $('fitDepth'+side);
-    if ((depth.value !== '' || adjustment >= forgedElbows[size].minDepth * scale) && !(depth.valueAsNumber > adjustment))
+    if ((depth.value !== '' || adjustment >= socketMinDepth(size,type) * scale) && !(depth.valueAsNumber > adjustment))
       throw Error('Confirm positive pipe insertion with a measured socket depth greater than the clearance.');
   }
   if (!Number.isFinite(end)) throw Error('Dimension is outside the supported range.');
@@ -399,8 +446,8 @@ function pipeFitDefaults(changedSide) {
   for (const side of changedSide === 'A' || changedSide === 'B' ? [changedSide] : ['A','B']) {
     const select = $('fit'+side), out = $('fitT'+side);
     for (const option of select.options)
-      if (isThreadedFit(option.value) || option.value === socketElbow) option.disabled = nominalFitDimension(size, option.value) == null;
-    const threaded = isThreadedFit(select.value), socket = select.value === socketElbow;
+      if (isThreadedFit(option.value) || isSocketFit(option.value)) option.disabled = nominalFitDimension(size, option.value) == null;
+    const threaded = isThreadedFit(select.value), socket = isSocketFit(select.value);
     $('fitJoint'+side).hidden = !(threaded || socket);
     $('fitDepthLabel'+side).hidden = !socket;
     $('fitAdjustment'+side).value = $('fitDepth'+side).value = '';
@@ -409,9 +456,13 @@ function pipeFitDefaults(changedSide) {
       out.value = '';
       $('fitAdjustmentLabel'+side).textContent = threaded ? 'Final axial thread makeup' : 'Specified socket clearance';
       const nominal = nominalFitDimension(size, select.value);
-      $('fitBasis'+side).textContent = nominal == null ? 'Size outside this fitting series selection.' : threaded
-        ? (select.value === threadedTeeRun ? 'Run center to face: ' : 'Center to face: ')+fitDisplay(nominal*scale)+' '+unit
-        : 'Center to socket bottom: '+fitDisplay(row.bottom*scale)+' '+unit+'. Minimum socket depth: '+fitDisplay(row.minDepth*scale)+' '+unit+'.';
+      let basis = 'Size outside this fitting series selection.';
+      if (nominal != null) {
+        basis = fitBasisLabels[select.value]+': '+fitDisplay(nominal*scale)+' '+unit;
+        if (socket) basis += '. Minimum socket depth: '+fitDisplay(socketMinDepth(size,select.value)*scale)+' '+unit+'.';
+        if (select.value === socketCoupling) basis += ' Mark this midpoint from the entry face using the measured socket depth plus '+fitDisplay(nominal*scale)+' '+unit+'.';
+      }
+      $('fitBasis'+side).textContent = basis;
     } else {
       const value = select.value === 'None' ? 0 : fitLookup[select.value]?.[n];
       out.value = value == null ? '' : fitDisplay(value*scale);
@@ -423,6 +474,11 @@ function pipeFitDefaults(changedSide) {
   if (row) dimensions.push('Fig. 2111 center to face '+fitDisplay(row.elbowFace*scale)+' '+unit);
   if (teeRunFaces[size] != null) dimensions.push('Fig. 2114 run center to face '+fitDisplay(teeRunFaces[size]*scale)+' '+unit);
   if (row) dimensions.push('Fig. 2150 center to socket bottom '+fitDisplay(row.bottom*scale)+' '+unit);
+  const coupling = couplingDimensions[size];
+  if (coupling) {
+    dimensions.push('Fig. 2117 body length '+fitDisplay(coupling.bodyLength*scale)+' '+unit);
+    dimensions.push('Fig. 2154 between socket bottoms '+fitDisplay(coupling.webLength*scale)+' '+unit);
+  }
   $('fitForgedLookup').textContent = dimensions.length
     ? 'Anvil Class 3000 nominal dimensions for NPS '+size+': '+dimensions.join(', ')+'. Select a fitting to calculate its effective takeoff.'
     : '';
