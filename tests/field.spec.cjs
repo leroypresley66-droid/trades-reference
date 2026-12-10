@@ -584,15 +584,18 @@ test('all supplied test rows generate distinct offline-ready planning drafts',as
     select.value=option.value;
     select.dispatchEvent(new Event('change'));
     const view=document.querySelector('#testDraftOutput');
-    return {title:view.querySelector('h2').textContent,links:view.querySelectorAll('a').length,
+    return {id:option.textContent.split(' · ')[0],title:view.querySelector('h2').textContent,links:view.querySelectorAll('a').length,
       hasSettings:/Current \(A\)|Wire feed|Heater|Flux|Current \/ polarity/i.test(view.textContent)};
   }));
-  expect(coverage.every(row=>row.links===2 && row.hasSettings)).toBeTruthy();
+  expect(coverage.every(row=>row.links===(row.id==='UA-10' ? 3 : 2) && row.hasSettings)).toBeTruthy();
   expect(new Set(coverage.map(row=>row.title)).size).toBe(91);
   const select=async id=>choice.selectOption({label:labels.find(l=>l.startsWith(id+' ·'))});
   const expected = {
     'UA-1':['F-3: optional. F-1 and F-2: required.','3/32" 40–80; 1/8" 75–125; 5/32" 110–170'],
     'UA-2':['E6010 3/32" or 1/8"','3/32" 70–100; 1/8" 115–165; 5/32" 150–220'],
+    'UA-10':['3/32" of ER70S-2','E7018 (F-4), deposited over GTAW weld metal',
+      '0.093 in on the form; up to 0.186 in','0.125 in on the form; up to 0.250 in',
+      'F-1 through F-4 with backing only','QW-433','signed welder qualification record'],
     'UA-79':['1G rolled','.035" 90–100 - .045" 100–130','15–18','.035" 27–33 - .045" 27–35'],
     'UA-86':['Root (GTAW)','ER70S-2 1/8"','75–175','Balance (FCAW)','E71T-1 .045"','140–430','200–500','22–32']
   };
@@ -608,6 +611,10 @@ test('all supplied test rows generate distinct offline-ready planning drafts',as
       expect(exported).toContain(fact);
     }
     if(id==='UA-86') expect(exported).not.toContain('E7018');
+    if(id==='UA-10') {
+      await expect(out.getByRole('link',{name:/ASME BPVC Section IX/})).toHaveAttribute('href',/^https:\/\/www\.asme\.org\//);
+      expect(exported).toContain('Qualification evidence · Not supplied with this draft');
+    }
     if(id==='UA-79') expect(exported).not.toContain('RMD');
   }
   await select('UA-71');

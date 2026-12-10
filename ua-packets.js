@@ -164,6 +164,17 @@ const uaPackets = {
         ["Polarity", "DCEP"],
       ]},
     ],
+    qualification: [
+      ["GTAW deposit", "0.093 in on the form; up to 0.186 in"],
+      ["SMAW deposit", "0.125 in on the form; up to 0.250 in"],
+      ["SMAW test electrode and backing", "E7018 (F-4), deposited over GTAW weld metal"],
+      ["SMAW performance range", "F-1 through F-4 with backing only (ASME BPVC Section IX, 2025, QW-433, p. 205)"],
+      ["For job use", "Verify the signed welder qualification record, applicable Section IX edition and job WPS."],
+    ],
+    codeReference: {
+      label: "ASME BPVC Section IX · 2025 edition",
+      url: "https://www.asme.org/codes-standards/find-codes-standards/bpvc-ix-bpvc-section-ix-welding-brazing-fusing-qualifications/2025/print-book",
+    },
     coupon: "NPS 2, Sch. 80 Thickness: 0.218\" Wall",
   },
   "UA-100": {

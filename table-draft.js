@@ -109,6 +109,13 @@ const procedureTableDrafts = (() => {
       };
       documentLink(reference.file,reference.page,'UA test specification · ' + row.test);
       documentLink(reference.recordFile || reference.file,reference.recordPage,'Welder or operator qualification record');
+      if (reference.codeReference) {
+        const line = document.createElement('p'), link = document.createElement('a');
+        link.href = reference.codeReference.url;
+        link.textContent = reference.codeReference.label;
+        line.append(link);
+        sources.append(line);
+      }
       sheet.append(sources);
     } else {
       sheet.append(panel('Test coupon',[
