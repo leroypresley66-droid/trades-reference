@@ -774,6 +774,55 @@
           "independentCheck": "Two pipe-end positions in mm from the first fitting center. Subtract coordinates and convert to inches."
         }
       ]
+    },
+    {
+      "id": "anvil-2114-threaded-tee-run-takeoff",
+      "roadmapId": "P3-F-03",
+      "publisher": "ASC Engineered Solutions",
+      "sourceUrl": "https://www.asc-es.com/resource/2111%2090%C2%BA%20Elbows%2C%202112%2045%C2%BA%20Elbows%2C%20%26%202114%20Tees%20Submittal#page=1",
+      "edition": "Anvil submittal PS-SUB-2101-2102-2114-v01, 2021-11-23",
+      "section": "PF-2.17, page 1 of 3, lower drawing and table for Figure 2114. A spans the branch centerline to the run end face. H spans the outside of the body.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "independently validated",
+      "applicability": "Straight pipe between opposing run ports of equal-size Anvil Figure 2114 Class 3000 threaded tees. Nominal layout example.",
+      "units": "Pipe size is NPS. Manufacturer A and example lengths are in inches.",
+      "columns": [
+        "NPS",
+        "run center-to-face A (in)"
+      ],
+      "rows": [
+        [
+          "1/2",
+          1.31
+        ],
+        [
+          "3/4",
+          1.5
+        ],
+        [
+          "1",
+          1.75
+        ]
+      ],
+      "method": "Subtract the two center-to-face distances from center spacing to get the clear face span. Add the actual final thread makeup at each end to obtain pipe end-to-end length.",
+      "corroboration": "USMC-hosted FM 3-34.471, chapter 6, paragraphs 6-17 through 6-21 and Figure 6-4, https://www.marines.mil/Portals/1/MCRP%203-17.7E%20z.pdf#page=125",
+      "fieldLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/71116/how-much-do-you-guys-add-to-lenghts-for-threaded-pipe",
+        "section": "July 2003 reply titled Confusing statement....",
+        "reported": "Contributor used NPS 3/4 and 12 in center spacing to illustrate a nominal-size deduction. Only size and spacing carry into this example. The contributor did not identify Anvil fittings or measured engagement."
+      },
+      "limitations": "The manufacturer drawing gives no final thread makeup or separately dimensioned branch outlet length. Verify the actual fitting and both end allowances for a job. Other figures, reducing tees and socket ends are outside this record. Redistribution terms unverified; publisher drawing linked only.",
+      "readiness": "Integration candidate for run-end tee selection alongside the existing elbow controls. Require separate end makeup inputs.",
+      "tests": [
+        {
+          "input": "Two NPS 3/4 tee run ends at 12 in centers. Teaching assumptions only: 1/2 in left makeup and 7/16 in right makeup.",
+          "expected": 9.9375,
+          "actual": 9.9375,
+          "passed": true,
+          "independentCheck": "From the left tee center, pipe ends lie at 25.4 and 277.8125 mm. Their difference is 252.4125 mm = 9.9375 in."
+        }
+      ]
     }
   ],
   "backlog": []
