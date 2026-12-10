@@ -247,6 +247,146 @@
       "corroboration": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0137-WELD",
       "limitations": "Public NASA catalog currently displays Rev A 2019; linked PDF displays Rev B 2024; verify applicable revision with issuing office. PQR ranges are aggregate, not paired pass points; pass attachment not retrieved. No heat input without actual current; no transfer to .045 rotary, pressure piping, unbacked root or another contractor. Not independently established qualification.",
       "readiness": "Historical evidence only; do not use for automatic setpoints or qualification."
+    },
+    {
+      "id": "ua-86-member-test-gtaw-fcaw-202408",
+      "roadmapId": "P2-W-08",
+      "type": "UA member test worksheet and blank welder performance record",
+      "edition": "UA-86, 08/2024",
+      "sourceUrl": "https://legacy.uanet.org/pdfaccess/pdf/ua86.pdf#page=3",
+      "section": "PDF p. 3, joint, test position and process conditions; p. 4, UA-86 welder qualification form, actual and range columns",
+      "accessedOn": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "verificationStatus": "source-checked",
+      "sourceFileSha256": "8901fac95eb462338ad7c3ef786ce3a2e764575ec9bdeb47d0d37352ad779e01",
+      "applicability": "UA member test preparation for the August 2024 rolled GTAW/FCAW coupon. Matching requires this packet, both processes and the coupon details. Base metal or test number alone is insufficient.",
+      "coupon": {
+        "baseMetal": "SA-106 (grade unspecified)",
+        "nps": 6,
+        "schedule": "80",
+        "wallIn": 0.432,
+        "position": "1G rolled on a foot-controlled turntable",
+        "joint": "Open single V",
+        "bevelPerSideDeg": [
+          30,
+          40
+        ],
+        "landIn": [
+          0,
+          0.125
+        ],
+        "rootOpeningIn": [
+          0.0625,
+          0.125
+        ],
+        "maxMisalignmentIn": 0.0625,
+        "minPreheatF": 50
+      },
+      "passes": [
+        {
+          "stage": "root",
+          "process": "GTAW",
+          "filler": "ER70S-2",
+          "fillerDiameterIn": 0.125,
+          "depositIn": 0.125,
+          "currentA": [
+            75,
+            175
+          ],
+          "polarity": "DCEN",
+          "currentControl": "foot pedal",
+          "shielding": "argon",
+          "shieldingFlowCfh": [
+            8,
+            35
+          ],
+          "backingGas": "prohibited",
+          "tungsten": "EWTh-2 or EWCe-2, 1/8 in",
+          "cupNumber": [
+            4,
+            12
+          ]
+        },
+        {
+          "stage": "balance",
+          "process": "FCAW-G",
+          "filler": "E71T-1",
+          "wireDiameterIn": 0.045,
+          "depositInFromForm": 0.307,
+          "currentA": [
+            140,
+            430
+          ],
+          "volts": [
+            22,
+            32
+          ],
+          "wireFeedInPerMin": [
+            200,
+            500
+          ],
+          "polarity": "DCEP",
+          "transfer": "spray",
+          "ctwdIn": [
+            0.375,
+            0.875
+          ],
+          "shielding": "75% argon / 25% carbon dioxide",
+          "shieldingFlowCfh": [
+            15,
+            40
+          ]
+        }
+      ],
+      "form": {
+        "sourceUrl": "https://legacy.uanet.org/pdfaccess/pdf/ua86.pdf#page=4",
+        "kind": "blank performance record; no individual test result",
+        "asPrinted": {
+          "maxGTAWDepositIn": 0.25,
+          "maxFCAWDepositIn": 0.614,
+          "minimumPipeODIn": 2.875,
+          "position": "flat",
+          "gtawBacking": "optional",
+          "fcawBacking": "required"
+        }
+      },
+      "corroboration": "https://legacy.uanet.org/pdf/cert/welder/qual_ranges.pdf#page=6",
+      "corroborationEvidence": "The UA summary row identifies GTAW/FCAW, lists separate 0.250 and 0.614 in deposit limits and identifies the rolled test. Page 4 independently supplies the two deposit thicknesses within the same packet.",
+      "conflict": "The user-supplied row identified TIG/stick and E7018. The contributor subsequently elected to use the published packet. For new UA-86 drafts the packet governs: GTAW followed by FCAW-G. Preserve previously saved entries and their provenance. The v2.115 attribution of SMAW settings to this packet is incorrect.",
+      "limitations": "Published independent ranges within one process do not establish paired machine setpoints. No GTAW voltage, travel speed, numerical maximum interpass temperature or hot-pass assignment established. Blank qualification form and code reference confer no qualification. UA restricts use to member testing; no production WPS use.",
+      "readiness": "Use the packet processes and settings for new UA-86 test drafts. Replace the source-inconsistent UA-86 browser expectations. Saved or custom TIG/SMAW drafts must not inherit these packet values. A blank performance record is not evidence that a welder passed.",
+      "workedTests": [
+        {
+          "description": "Remaining deposited thickness agrees with the FCAW column of the blank form",
+          "input": "0.432 in wall minus 0.125 in GTAW",
+          "expected": 0.307,
+          "actual": 0.307,
+          "passed": true
+        },
+        {
+          "description": "Root deposit doubled reproduces the printed GTAW range for this test",
+          "input": "2 × 0.125 in",
+          "expected": 0.25,
+          "actual": 0.25,
+          "passed": true
+        },
+        {
+          "description": "Balance deposit doubled reproduces the printed FCAW range for this test",
+          "input": "2 × 0.307 in",
+          "expected": 0.614,
+          "actual": 0.614,
+          "passed": true
+        }
+      ],
+      "units": {
+        "current": "A",
+        "potential": "V",
+        "linearDimensions": "in",
+        "wireFeed": "in/min",
+        "gasFlow": "ft³/h",
+        "preheat": "°F",
+        "bevel": "degrees per side"
+      }
     }
   ],
   "backlog": []
