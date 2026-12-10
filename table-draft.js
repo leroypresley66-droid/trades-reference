@@ -17,10 +17,37 @@ const procedureTableDrafts = (() => {
   const missing = 'Not specified';
   const value = text => text && text !== '—' ? text : missing;
 
-  for (const [i,row] of catalog.entries()) {
-    picker.add(new Option(row.test + ' · ' + row.size + ' · ' + row.process,String(i)));
+  const metal = $('packetMetal'), processFilter = $('packetProcess');
+  const metalNames = {'SA-106':'Carbon steel · SA-106','SA-312':'Stainless steel · SA-312',
+    'SB-241 Alloy Type 6061':'Aluminum · 6061','SB-861':'Titanium · SB-861',
+    'SB-75 Seamless Tube':'Copper · SB-75'};
+  const processNames = {TIG:'TIG (GTAW)',STICK:'Stick (SMAW)',MIG:'MIG (GMAW)',
+    BCW:'Polyethylene butt fusion','TIG/STICK':'TIG / stick','TIG/FCAW':'TIG / flux-core','MIG/FCAW':'MIG / flux-core'};
+  const processKey = row => row.process === 'GTAW' ? 'TIG' : row.process;
+  const metalKey = row => uaPackets[row.test].base;
+  function fillFilter(select, keys, names) {
+    for (const key of [...new Set(keys)].sort()) select.add(new Option(names[key] || key,key));
   }
-  picker.add(new Option('Enter another procedure…',custom));
+  fillFilter(metal,catalog.map(metalKey),metalNames);
+  fillFilter(processFilter,catalog.map(processKey),processNames);
+  function refreshChoices() {
+    picker.replaceChildren(new Option('Select a test…',''));
+    const matches = [];
+    for (const [index,row] of catalog.entries()) {
+      if (metal.value && metalKey(row) !== metal.value) continue;
+      if (processFilter.value && processKey(row) !== processFilter.value) continue;
+      matches.push(index);
+      const suffix = (metal.value || processFilter.value) ? ' · ' + uaPackets[row.test].position : '';
+      picker.add(new Option(row.test + ' · ' + row.size + ' · ' + row.process + suffix,String(index)));
+    }
+    picker.add(new Option('Enter another procedure…',custom));
+    if (matches.length === 1) picker.value = String(matches[0]);
+    $('packetMatches').textContent = !matches.length ? 'No packet matches this combination.' :
+      matches.length === 1 ? 'One matching packet.' : matches.length + ' matching packets.';
+    selectRow();
+  }
+  metal.addEventListener('change',refreshChoices);
+  processFilter.addEventListener('change',refreshChoices);
   for (const [key,name] of fields) {
     const label = document.createElement('label'), input = document.createElement('input');
     label.append(name,input);
@@ -49,7 +76,7 @@ const procedureTableDrafts = (() => {
 
   function renderDraft() {
     const row = current;
-    const reference = picker.value !== custom && row ? uaTestSettings[row.test] : null;
+    const reference = picker.value !== custom && row ? uaPackets[row.test] : null;
     const partner = reference ? null : tigPartner(row?.process);
     const listedSequence = /half tig \/ fill & cap stick/i.test(row?.notes || '');
     $('testDraftHandoffGroup').hidden = !partner || listedSequence;
@@ -64,38 +91,43 @@ const procedureTableDrafts = (() => {
     const notice = document.createElement('p');
     notice.className = 'wpsNotice';
     notice.textContent = reference ? 'UA member test preparation only · use the test center’s applicable issue' : 'Preliminary planning draft · approval and test instructions required';
-    sheet.append(title,notice,panel('Test coupon',[
-      ['Size / schedule',row.size],['Wall / SDR',row.wall],['Process',row.process],
-      ['Filler metal as listed',row.filler],['Notes as listed',row.notes]
-    ]));
+    sheet.append(title,notice);
     if (reference) {
-      const settings = panel('Machine settings · UA test sheet',reference.settings);
-      const source = document.createElement('a');
-      source.href = 'https://legacy.uanet.org/pdfaccess/pdf/ua' + row.test.slice(3) + '.pdf#page=3';
-      source.textContent = 'United Association · ' + row.test + ' · August 2024 · page 3';
-      settings.append(source);
-      sheet.append(settings);
-      if (reference.qualification) {
-        const ranges = panel('Qualification ranges after a successful test',reference.qualification);
-        const recordLink = document.createElement('a');
-        recordLink.href = source.href.replace('#page=3','#page=4');
-        recordLink.textContent = 'UA welder qualification record · page 4';
-        ranges.append(recordLink);
-        sheet.append(ranges);
-      }
+      sheet.append(panel('Test coupon',[
+        ['Base metal',reference.base],['Coupon',reference.coupon],['Process',row.process],
+        ['Position',reference.position],...reference.setup
+      ]));
+      for (const pass of reference.passes) sheet.append(panel(pass.stage,pass.values));
+      if (reference.qualification) sheet.append(panel('Qualification ranges on the blank form',reference.qualification));
+      const sources = panel('Test documents',[['Test sheet revision',reference.revision]]);
+      const documentLink = (file,page,label) => {
+        const line = document.createElement('p'), link = document.createElement('a');
+        link.href = 'https://legacy.uanet.org/pdfaccess/pdf/' + file + '.pdf#page=' + page;
+        link.textContent = label + ' · page ' + page;
+        line.append(link);
+        sources.append(line);
+      };
+      documentLink(reference.file,reference.page,'UA test specification · ' + row.test);
+      documentLink(reference.recordFile || reference.file,reference.recordPage,'Welder or operator qualification record');
+      sheet.append(sources);
+    } else {
+      sheet.append(panel('Test coupon',[
+        ['Size / schedule',row.size],['Wall / SDR',row.wall],['Process',row.process],
+        ['Filler metal as listed',row.filler],['Notes as listed',row.notes]
+      ]));
     }
     const notes = row.notes || '';
     const arc = /^(TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW)(?:[ /+-]+(?:TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW))*$/i.test(row.process);
-    if (arc || partner) {
+    if (!reference && (arc || partner)) {
       const positions = notes.match(/\b[1-6][GF]\b/gi)?.join(' and ');
       const sequence = listedSequence ? notes : '';
       const progression = /root-down \/ balance-up|downhill/i.exec(notes)?.[0];
       const gas = notes.match(/\d+%\s*Argon\s*\/\s*\d+%\s*CO2/i)?.[0];
       sheet.append(panel('Setup and passes',[
-        ['Position',reference?.position || positions],['Progression',reference?.progression || progression],
-        [reference ? 'Pass sequence from UA test sheet' : 'Pass sequence from table', reference?.sequence || sequence],
-        ['Joint / backing',reference ? 'Single-V groove, open root without backing' : notes.match(/Backing Ring|Aluminum Chill Ring|Aluminum J-Bevel|Narrow Groove|Structural Fillet/i)?.[0]],
-        ['Shielding gas',reference?.gas || gas]
+        ['Position',positions],['Progression',progression],
+        ['Pass sequence from table',sequence],
+        ['Joint / backing',notes.match(/Backing Ring|Aluminum Chill Ring|Aluminum J-Bevel|Narrow Groove|Structural Fillet/i)?.[0]],
+        ['Shielding gas',gas]
       ]));
 
     }
@@ -109,24 +141,18 @@ const procedureTableDrafts = (() => {
       ]));
     }
     const process = row.process.toUpperCase();
-    if (reference) {
-      sheet.append(panel('Test coupon setup',[
-        ['Base material','SA-106; grade not given on the test sheet'],
-        ['Bevel','35° ±5°'],['Root opening',reference.gap || '1/16–1/8 in'],
-        ['Minimum preheat','50 °F'],['Travel speed','No numerical travel speed in the test sheet.']
-      ]));
-    } else if (arc || partner) {
+    if (!reference && (arc || partner)) {
       sheet.append(panel('Variables requiring a procedure source',[
         ['Base material specification / grade',''],['Joint dimensions and root opening',''],
         ['Electrode / wire diameter',''],['Current / polarity',''],['Voltage / travel speed',''],
         ['Preheat / interpass limits','']
       ]));
-    } else if (process === 'BCW') {
+    } else if (!reference && process === 'BCW') {
       sheet.append(panel('Plastic fusion setup',[
         ['Pipe material designation',''],['Fusion equipment / method details',''],['Facing and alignment',''],
         ['Heater temperature',''],['Fusion pressure and timing',''],['Cooling time','']
       ]));
-    } else if (['BRAZING','SOLDER'].includes(process)) {
+    } else if (!reference && ['BRAZING','SOLDER'].includes(process)) {
       sheet.append(panel(process === 'BRAZING' ? 'Brazing setup' : 'Soldering setup',[
         ['Tube / fitting materials',''],['Joint clearance',''],['Flux',''],
         ['Heating method',/Manual Torch Brazing/i.test(notes) ? 'Manual torch' : ''],
@@ -134,9 +160,9 @@ const procedureTableDrafts = (() => {
       ]));
     }
     sheet.append(panel('Procedure review',[
-      ['Governing document / edition',''],['Examination and acceptance criteria',reference ? 'See the linked test packet for inspection and acceptance requirements.' : ''],
+      ...(!reference ? [['Governing document / edition','']] : []),['Examination and acceptance criteria',reference ? 'See the linked test packet for inspection and acceptance requirements.' : ''],
       ['Additional details entered by the user',row.details],
-      ['Source',row.source],
+      ['Source',reference ? 'United Association · ' + row.test : row.source],
       ['Qualification evidence','Not supplied with this draft']
     ]));
     output.append(sheet);
@@ -178,6 +204,9 @@ const procedureTableDrafts = (() => {
     document.querySelector('#tabs button[data-tab="procedures"]').click();
     $('testDraftPanel').open = true;
     const i = catalog.findIndex(row => row.source === saved.source && fields.every(([key]) => row[key] === saved[key]));
+    metal.value = '';
+    processFilter.value = '';
+    refreshChoices();
     picker.value = i < 0 ? custom : String(i);
     selectRow();
     current = Object.fromEntries(fields.map(([key])=>[key,saved[key] || '']));
@@ -189,6 +218,6 @@ const procedureTableDrafts = (() => {
     renderDraft();
     $('testDraftPanel').scrollIntoView({block:'start'});
   }
-  selectRow();
+  refreshChoices();
   return {open};
 })();

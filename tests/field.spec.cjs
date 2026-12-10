@@ -580,55 +580,62 @@ test('all supplied test rows generate distinct offline-ready planning drafts',as
   expect(labels).toHaveLength(93);
   expect(new Set(labels).size).toBe(labels.length);
   const out=page.locator('#testDraftOutput');
-  const summary=await choice.evaluate(select=>[...select.options].slice(1,-1).map(option=>{
+  const coverage=await choice.evaluate(select=>[...select.options].slice(1,-1).map(option=>{
     select.value=option.value;
     select.dispatchEvent(new Event('change'));
     const view=document.querySelector('#testDraftOutput');
-    return [view.querySelector('h2')?.textContent,view.textContent.includes('Qualification evidence')];
+    return {title:view.querySelector('h2').textContent,links:view.querySelectorAll('a').length,
+      hasSettings:/Current \(A\)|Wire feed|Heater|Flux|Current \/ polarity/i.test(view.textContent)};
   }));
-  expect(summary.every(([heading,hasReview])=>heading&&hasReview)).toBeTruthy();
+  expect(coverage.every(row=>row.links===2 && row.hasSettings)).toBeTruthy();
+  expect(new Set(coverage.map(row=>row.title)).size).toBe(91);
   const select=async id=>choice.selectOption({label:labels.find(l=>l.startsWith(id+' ·'))});
-  await select('UA-1');
-  for (const fact of ['3/32 in E6010 · 40–80 A','1/8 in E6010 · 75–125 A','5/32 in E6010 · 110–170 A','DCEP','6G fixed','No target in the test sheet']) await expect(out).toContainText(fact);
-  await expect(out.getByRole('link',{name:/United Association/})).toHaveAttribute('href',/ua1\.pdf#page=3$/);
-  await expect(out.getByRole('link',{name:/qualification record/})).toHaveAttribute('href',/ua1\.pdf#page=4$/);
-  for(const fact of ['6.625 in actual OD','2.875 in OD and larger','Up to 0.560 in','With or without backing','F-Number 3']) await expect(out).toContainText(fact);
-  await select('UA-2');
-  await expect(out).toContainText('110–160 A');
-  await select('UA-5');
-  await expect(out).not.toContainText('Machine settings · UA test sheet');
-  await expect(out).toContainText('Pass sequence from table · Not specified');
-  await expect(out).toContainText('Typical industry pass sequence');
-  await expect(out).toContainText('Root · TIG');
-  await expect(out).toContainText('Hot pass · TIG');
-  await page.getByLabel('TIG-to-fill handoff').selectOption('after-hot');
-  await expect(out).toContainText('Stick begins fill after the TIG hot pass');
+  const expected = {
+    'UA-1':['F-3: optional. F-1 and F-2: required.','3/32" 40–80; 1/8" 75–125; 5/32" 110–170'],
+    'UA-2':['E6010 3/32" or 1/8"','3/32" 70–100; 1/8" 115–165; 5/32" 150–220'],
+    'UA-79':['1G rolled','.035" 90–100 - .045" 100–130','15–18','.035" 27–33 - .045" 27–35'],
+    'UA-86':['Root (GTAW)','ER70S-2 1/8"','75–175','Balance (FCAW)','E71T-1 .045"','140–430','200–500','22–32']
+  };
+  for (const [id,facts] of Object.entries(expected)) {
+    await select(id);
+    const filePromise=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Download test draft',exact:true}).click();
+    const file=await filePromise;
+    const html=await require('node:fs/promises').readFile(await file.path(),'utf8');
+    const exported=await page.evaluate(markup=>new DOMParser().parseFromString(markup,'text/html').body.textContent,html);
+    for (const fact of facts) {
+      await expect(out).toContainText(fact);
+      expect(exported).toContain(fact);
+    }
+    if(id==='UA-86') expect(exported).not.toContain('E7018');
+    if(id==='UA-79') expect(exported).not.toContain('RMD');
+  }
+  await select('UA-71');
+  await expect(out.getByRole('link',{name:/test specification/i})).toHaveAttribute('href',/jpqt71\.pdf#page=1/);
+  await select('PE-5');
+  await expect(out).toContainText('12" SDR 11');
+  await expect(out).toContainText('400–450 °F');
+  await select('UA-52');
+  await expect(out).toContainText('Vertical up');
   await select('UA-69');
-  await expect(out).toContainText('Pass sequence from table · Half Tig / Fill & Cap Stick');
-  await select('UA-86');
-  await expect(out).toContainText('Filler metal as listed · ER70S-2 / E7018');
-  await expect(out).toContainText('1G Rolled');
-  await expect(out).toContainText('corrected by the table contributor');
-  await expect(out).not.toContainText('E71T-1');
-  await expect(out).not.toContainText('Source discrepancy');
-  await expect(out).toContainText('GTAW root only; SMAW for the remaining passes');
-  await expect(out).toContainText('80–175 A, DCEN');
+  await expect(out).toContainText('0.3125"');
   await expect(page.getByLabel('TIG-to-fill handoff')).toBeHidden();
-  await select('UA-17');
-  await expect(out).not.toContainText('Typical industry pass sequence');
-  await expect(page.getByLabel('TIG-to-fill handoff')).toBeHidden();
-  await select('UA-99');
-  await expect(out).toContainText('Position · 2G and 5G');
-  await select('UA-79');
-  await expect(out).toContainText('16–19.7 V and 100–150 in/min');
-  await expect(out).toContainText('0.95–1.05 arc-length setting');
-  await choice.selectOption({label:'PE-1 · 12" · BCW'});
-  await expect(out).toContainText('SDR-11');
-  await expect(out).not.toContainText('electrical settings');
-  await select('SS-1');
-  await expect(out).toContainText('ASTM B32 Solder');
-  await select('UA-50');
-  await expect(out).toContainText('Manual Torch Brazing');
+});
+
+test('base metal and process narrow packet choices and discard stale selections',async({page})=>{
+  await start(page);await tab(page,'procedures');await page.locator('#testDraftPanel summary').click();
+  const choice=page.getByLabel('Test or custom procedure');
+  await page.locator('#packetMetal').selectOption('SA-106');
+  await page.locator('#packetProcess').selectOption('TIG/FCAW');
+  await expect(page.locator('#testDraftOutput h2')).toContainText('UA-86');
+  await page.locator('#packetMetal').selectOption('SB-861');
+  await expect(page.locator('#testDraftOutput')).toBeEmpty();
+  await expect(page.locator('#packetMatches')).toContainText('No packet');
+  await page.locator('#packetProcess').selectOption('TIG');
+  await expect(page.locator('#testDraftOutput h2')).toContainText('UA-92');
+  await page.locator('#packetMetal').selectOption('SA-106');
+  await expect(choice).toHaveValue('');
+  await expect(page.locator('#testDraftOutput')).toBeEmpty();
 });
 test('custom six-column procedure saves, reopens and downloads without invented settings',async({page})=>{
   await start(page);await tab(page,'procedures');
@@ -665,14 +672,14 @@ test('UA-1 test settings survive offline save and reopen and stay out of custom 
   await page.getByLabel('Test or custom procedure').selectOption({label:'UA-1 · 6" Sch40 · STICK'});
   await page.getByRole('button',{name:'Save draft copy'}).click();
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('procedures')).at(-1));
-  expect(saved.text).toContain('75–125 A');
+  expect(saved.text).toContain('75–125');
   await tab(page,'records');
   await page.locator('#savedProcedures summary').filter({hasText:'UA-1 ·'}).click();
   await page.getByRole('button',{name:'Open test draft'}).click();
-  await expect(page.locator('#testDraftOutput')).toContainText('110–170 A');
+  await expect(page.locator('#testDraftOutput')).toContainText('110–170');
   await page.getByLabel('Test or custom procedure').selectOption('custom');
   const fields=page.locator('#testDraftFields');
   await fields.getByLabel('Test / procedure ID').fill('UA-1');
   await fields.getByLabel('Process',{exact:true}).fill('STICK');
-  await expect(page.locator('#testDraftOutput')).not.toContainText('75–125 A');
+  await expect(page.locator('#testDraftOutput')).not.toContainText('75–125');
 });
