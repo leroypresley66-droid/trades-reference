@@ -887,3 +887,53 @@ test('Anvil 2114 tee run ends use the source dimension and independent thread ma
   await submit.click();
   await expect(field('fitResult')).toContainText('supported Anvil tee size');
 });
+
+const couplingRegister = require('../knowledge/fabrication.json').records;
+const catalogRows = id => new Map(couplingRegister.find(record => record.id === id).rows.map(([size,...row]) => [size,row]));
+const fullThreaded = catalogRows('anvil-2117-full-threaded-coupling');
+const fullSocket = catalogRows('anvil-2154-full-socket-coupling');
+const branchTee = catalogRows('bonney-forge-3000-threaded-tee-branch');
+for (const unit of ['in','mm']) {
+  for (const kind of ['threaded coupling','socket coupling','tee branch']) {
+    test('Manufacturer cut lengths — '+kind+' in '+unit, async ({page}) => {
+      await start(page);
+      await tab(page,'pipe');
+      const card = page.locator('#fitCard');
+      const f = id => card.locator('#'+id);
+      const scale = unit === 'in' ? 1 : 25.4;
+      const scaled = n => Number((n*scale).toFixed(7));
+      if (unit === 'mm') await f('fitUnits').selectOption(unit);
+      const socket = kind === 'socket coupling';
+      const endB = socket ? 'Anvil 2154 socket-weld full coupling' : kind === 'tee branch'
+        ? 'Bonney Forge threaded tee — branch' : 'Anvil 2117 threaded full coupling';
+      await f('fitA').selectOption('Anvil 2111 threaded 90°');
+      await f('fitB').selectOption(endB);
+      await f('fitDistance').fill(String(scaled(24)));
+      expect(fullThreaded.size).toBe(12);
+      for (const [size,face] of elbowCatalog.rows) {
+        await f('fitNps').selectOption(size);
+        const [length] = fullThreaded.get(size), [web,minDepth] = fullSocket.get(size);
+        const [branch] = branchTee.get(size);
+        await f('fitAdjustmentA').fill(String(scaled(0.25)));
+        await f('fitAdjustmentB').fill(String(scaled(socket ? 0.0625 : 0.375)));
+        const leftEnd = face - 0.25;
+        const rightEnd = socket ? 24 - web/2 - 0.0625 :
+          24 - (kind === 'tee branch' ? branch : length/2) + 0.375;
+        if (socket) await expect(f('fitBasisB')).toContainText('Minimum socket depth: '+scaled(minDepth)+' '+unit);
+        await expect(f('fitTB')).toHaveValue(String(scaled(24-rightEnd)));
+        await card.getByRole('button',{name:'Calculate cut length'}).click();
+        const cell = f('fitResult').getByRole('row',{name:/Pipe cut length/}).getByRole('cell').last();
+        const cut = rightEnd - leftEnd;
+        if (unit === 'mm') await expect(cell).toHaveText(scaled(cut)+' mm');
+        else {
+          const actual = (await cell.innerText()).match(/\(([\d.]+) decimal\)/);
+          expect(actual).toBeTruthy();
+          expect(Math.abs(Number(actual[1])-cut)).toBeLessThan(0.000501);
+        }
+      }
+      await f('fitNps').selectOption('3-1/2');
+      await expect(f('fitB').locator('option').filter({hasText:endB})).toHaveJSProperty('disabled',true);
+      await expect(f('fitTB')).toBeEmpty();
+    });
+  }
+}
