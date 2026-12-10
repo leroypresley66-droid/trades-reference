@@ -3,7 +3,8 @@
   const key = 'tradesLastTaskV1';
   // Parent selectors precede the fields whose options, labels or units they control.
   const tools = {
-    offset45Card: ['offset45Mode','offset45Unit','offset45Size','offset45Distance','offset45A','offset45B','offset45Gap'],
+    rollingCard: ['rollUnit','angle','rollSeries','rollSize','rise','roll','rollSide','rollA','rollB','rollGap'],
+    offset45Card: ['offset45Mode','offset45Unit','offset45Series','offset45Size','offset45Distance','offset45A','offset45B','offset45Gap'],
     offsetLayoutCard: ['layoutUnit','layoutRise','layoutRun','layoutSize','layoutBasis','layoutGap'],
     trimElbowCard: ['trimBasis','trimSize','trimUnit','trimInside','trimOutside','trimAngle'],
     miterCard: ['miterUnit','miterOD','miterTurn','miterPieces','miterRadius','miterDivisions'],
@@ -18,6 +19,15 @@
   function read() {
     try {
       const draft = JSON.parse(localStorage.getItem(key));
+      if (draft?.card === 'offset45Card' && draft.values && !Object.hasOwn(draft.values, 'offset45Series')) {
+        const v = draft.values;
+        v.offset45Series = shaw45;
+        if (v.offset45Size === '3/4') {
+          for (const id of ['offset45A','offset45B']) {
+            if (+v[id] === (v.offset45Unit === 'mm' ? 11.1125 : 0.4375)) v[id] = '';
+          }
+        }
+      }
       if (draft?.card === 'trimElbowCard' && draft.values && !Object.hasOwn(draft.values, 'trimBasis')) {
         // The original trim calculator stored only measured arcs.
         draft.values.trimBasis = 'measured';
