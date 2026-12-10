@@ -115,7 +115,7 @@ function renderJobFolders() {
     }
   };
 
-  for (const [cardId, resultId] of [['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['weldSettingsCard','recResult']]) {
+  for (const [cardId, resultId] of [['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['weldSettingsCard','recResult']]) {
     const card = $(cardId), result = $(resultId);
     const weld = cardId === 'weldSettingsCard';
     const save = document.createElement('button'), message = document.createElement('span');
