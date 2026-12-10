@@ -659,6 +659,71 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P5-M-06-darcy-straight-pipe-head",
+      "roadmapId": "P5-M-06",
+      "sourceUrl": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf",
+      "edition": "US Department of Energy, DOE-HDBK-1012/3-92, Volume 3, Rev. 0",
+      "section": "HT-03, Head Loss, pp. 32–33, Equation 3-14 and worked example.",
+      "verifiedOn": "2026-12-09",
+      "accessedOn": "2026-12-09",
+      "verificationStatus": "independently validated",
+      "readiness": "Straight-pipe calculation evidence ready for integration review.",
+      "applicability": "Distributed friction in a full, constant-ID, round hydronic pipe carrying steady, fully developed, single-phase incompressible flow. Use the Darcy friction factor for the actual operating point.",
+      "formula": "h_f = f_D (L / D) v² / (2 g)",
+      "units": "f_D dimensionless; actual pipe length L and bore D in matching units; mean speed v in ft/s or m/s; gravitational acceleration g in ft/s² or m/s² respectively; h_f in ft or m of flowing liquid.",
+      "limitations": "Supply the Darcy factor independently at each operating condition. The two training cases hold it fixed solely to isolate velocity dependence. Fanning factors require conversion to Darcy factors. Component, equipment, and elevation terms are outside this straight-pipe calculation. The published example supplies f=0.012; its Reynolds-number calculation is outside this validation.",
+      "communityLead": {
+        "url": "https://forum.heatinghelp.com/discussion/109819/100-feet-of-pipe-is-how-much-head",
+        "attribution": "Rocky_3, opening post, May 2007",
+        "report": "Asked how to estimate head for 100 feet of concealed piping including fittings. Only the length motivates the original examples. Bore, velocities and friction factor are assumed training inputs; no universal fittings allowance is adopted."
+      },
+      "corroboration": "US-unit head checked independently in SI via pressure drop = Darcy factor × length/bore × dynamic pressure, then divided by fluid specific weight. The separate handbook example checks the published rounded output.",
+      "tests": [
+        {
+          "input": {
+            "lengthFt": 100,
+            "insideDiameterIn": 1,
+            "velocityFtS": 2,
+            "darcyFactor": 0.025,
+            "gFtS2": 32.174,
+            "checkDensityKgM3": 998
+          },
+          "expected": 1.8648598247031767,
+          "actual": 1.8648598247031765,
+          "pressureDropPa": 5563.0340352,
+          "passed": true
+        },
+        {
+          "input": {
+            "lengthFt": 100,
+            "insideDiameterIn": 1,
+            "velocityFtS": 4,
+            "darcyFactor": 0.025,
+            "gFtS2": 32.174,
+            "checkDensityKgM3": 998
+          },
+          "expected": 7.459439298812707,
+          "actual": 7.459439298812706,
+          "pressureDropPa": 22252.1361408,
+          "passed": true
+        },
+        {
+          "input": {
+            "lengthFt": 100,
+            "insideDiameterIn": 20,
+            "velocityFtS": 5.35,
+            "darcyFactor": 0.012,
+            "gFtS2": 32.17
+          },
+          "basis": "DOE rounded head using its supplied velocity and factor; compare to two decimal places.",
+          "unroundedFt": 0.32030152315822186,
+          "expected": 0.32,
+          "actual": 0.32,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
