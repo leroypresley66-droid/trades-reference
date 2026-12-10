@@ -93,3 +93,50 @@ PE-1|BCW|8"|SDR-11|—|Plastic Fusion Welding
 PE-1|BCW|12"|SDR-11|—|Plastic Fusion Welding
 SS-1|Solder|1-1/2" Tube|—|ASTM B32 Solder|Solder Test`}
 ];
+
+// Original planning summaries of UA member test sheets (August 2024, PDF page 3).
+// Each entry applies only to the matching catalog coupon. Values in a pass stay together.
+const uaTestSettings = {
+  'UA-1': {
+    qualification:[
+      ['Test coupon','6.625 in actual OD; 0.280 in deposited weld metal; no backing'],
+      ['Pipe diameter range','2.875 in OD and larger'],
+      ['Deposited weld metal thickness','Up to 0.560 in'],
+      ['Backing range','With or without backing'],
+      ['Filler and progression','F-Number 3; downhill'],
+      ['Positions','6G test; the form lists all positions in the qualified range']
+    ],
+    position:'6G fixed', sequence:'E6010 throughout, downhill', gas:'No external shielding gas (SMAW)',
+    settings:[
+      ['3/32 in E6010','40–80 A · DCEP'],
+      ['1/8 in E6010','75–125 A · DCEP'],
+      ['5/32 in E6010','110–170 A · DCEP'],
+      ['Welding voltage','No target in the test sheet. Set current on the stick machine; arc length affects running voltage.']
+    ]
+  },
+  'UA-2': {
+    position:'6G fixed', progression:'Uphill', sequence:'E6010 root, E7018 fill', gas:'No external shielding gas (SMAW)',
+    settings:[
+      ['Root · E6010','3/32 in: 40–80 A; 1/8 in: 75–125 A; 5/32 in: 110–170 A. DCEP.'],
+      ['Fill · E7018','3/32 in: 65–100 A; 1/8 in: 110–160 A; 5/32 in: 150–220 A. DCEP.'],
+      ['Welding voltage','No target in the test sheet.']
+    ]
+  },
+  'UA-79': {
+    position:'6G fixed', progression:'Root downhill; remaining passes uphill', sequence:'RMD root, pulsed GMAW for remaining passes', gas:'90% argon / 10% CO₂',
+    settings:[
+      ['Wire for all passes','0.035 in ER70S-3 or ER70S-6'],
+      ['Root · RMD','16–19.7 V and 100–150 in/min wire feed'],
+      ['Remaining passes · pulsed GMAW','0.95–1.05 arc-length setting and 140–180 in/min wire feed. The arc-length setting is not volts.'],
+      ['Current','No amperage target in the test sheet.']
+    ], gap:'3/32–1/8 in'
+  },
+  'UA-86': {
+    position:'1G rolled', progression:'Uphill', sequence:'GTAW root only; SMAW for the remaining passes', gas:'GTAW: 100% argon at 15–35 CFH; SMAW: no external gas',
+    settings:[
+      ['Root · GTAW / ER70S-2','3/32 in filler; 80–175 A, DCEN'],
+      ['Remaining passes · SMAW / E7018','3/32 or 1/8 in electrodes; sheet lists 80–190 A for SMAW without separate size ranges. DCEP.'],
+      ['Welding voltage','No target in the test sheet.']
+    ], gap:'0–1/8 in'
+  }
+};

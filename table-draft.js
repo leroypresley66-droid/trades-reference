@@ -49,7 +49,8 @@ const procedureTableDrafts = (() => {
 
   function renderDraft() {
     const row = current;
-    const partner = tigPartner(row?.process);
+    const reference = picker.value !== custom && row ? uaTestSettings[row.test] : null;
+    const partner = reference ? null : tigPartner(row?.process);
     const listedSequence = /half tig \/ fill & cap stick/i.test(row?.notes || '');
     $('testDraftHandoffGroup').hidden = !partner || listedSequence;
     if (row && (!partner || listedSequence)) delete row.handoff;
@@ -62,11 +63,27 @@ const procedureTableDrafts = (() => {
     title.textContent = row.test + ' · ' + row.process + ' procedure draft';
     const notice = document.createElement('p');
     notice.className = 'wpsNotice';
-    notice.textContent = 'Preliminary planning draft · approval and test instructions required';
+    notice.textContent = reference ? 'UA member test preparation only · use the test center’s applicable issue' : 'Preliminary planning draft · approval and test instructions required';
     sheet.append(title,notice,panel('Test coupon',[
       ['Size / schedule',row.size],['Wall / SDR',row.wall],['Process',row.process],
       ['Filler metal as listed',row.filler],['Notes as listed',row.notes]
     ]));
+    if (reference) {
+      const settings = panel('Machine settings · UA test sheet',reference.settings);
+      const source = document.createElement('a');
+      source.href = 'https://legacy.uanet.org/pdfaccess/pdf/ua' + row.test.slice(3) + '.pdf#page=3';
+      source.textContent = 'United Association · ' + row.test + ' · August 2024 · page 3';
+      settings.append(source);
+      sheet.append(settings);
+      if (reference.qualification) {
+        const ranges = panel('Qualification ranges after a successful test',reference.qualification);
+        const recordLink = document.createElement('a');
+        recordLink.href = source.href.replace('#page=3','#page=4');
+        recordLink.textContent = 'UA welder qualification record · page 4';
+        ranges.append(recordLink);
+        sheet.append(ranges);
+      }
+    }
     const notes = row.notes || '';
     const arc = /^(TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW)(?:[ /+-]+(?:TIG|STICK|MIG|FCAW|GTAW|GMAW|SMAW|SAW))*$/i.test(row.process);
     if (arc || partner) {
@@ -75,9 +92,10 @@ const procedureTableDrafts = (() => {
       const progression = /root-down \/ balance-up|downhill/i.exec(notes)?.[0];
       const gas = notes.match(/\d+%\s*Argon\s*\/\s*\d+%\s*CO2/i)?.[0];
       sheet.append(panel('Setup and passes',[
-        ['Position',positions],['Progression',progression],['Pass sequence from table',sequence],
-        ['Joint / backing',notes.match(/Backing Ring|Aluminum Chill Ring|Aluminum J-Bevel|Narrow Groove|Structural Fillet/i)?.[0]],
-        ['Shielding gas',gas]
+        ['Position',reference?.position || positions],['Progression',reference?.progression || progression],
+        [reference ? 'Pass sequence from UA test sheet' : 'Pass sequence from table', reference?.sequence || sequence],
+        ['Joint / backing',reference ? 'Single-V groove, open root without backing' : notes.match(/Backing Ring|Aluminum Chill Ring|Aluminum J-Bevel|Narrow Groove|Structural Fillet/i)?.[0]],
+        ['Shielding gas',reference?.gas || gas]
       ]));
 
     }
@@ -91,7 +109,13 @@ const procedureTableDrafts = (() => {
       ]));
     }
     const process = row.process.toUpperCase();
-    if (arc || partner) {
+    if (reference) {
+      sheet.append(panel('Test coupon setup',[
+        ['Base material','SA-106; grade not given on the test sheet'],
+        ['Bevel','35° ±5°'],['Root opening',reference.gap || '1/16–1/8 in'],
+        ['Minimum preheat','50 °F'],['Travel speed','No numerical travel speed in the test sheet.']
+      ]));
+    } else if (arc || partner) {
       sheet.append(panel('Variables requiring a procedure source',[
         ['Base material specification / grade',''],['Joint dimensions and root opening',''],
         ['Electrode / wire diameter',''],['Current / polarity',''],['Voltage / travel speed',''],
@@ -110,7 +134,7 @@ const procedureTableDrafts = (() => {
       ]));
     }
     sheet.append(panel('Procedure review',[
-      ['Governing document / edition',''],['Examination and acceptance criteria',''],
+      ['Governing document / edition',''],['Examination and acceptance criteria',reference ? 'See the linked test packet for inspection and acceptance requirements.' : ''],
       ['Additional details entered by the user',row.details],
       ['Source',row.source],
       ['Qualification evidence','Not supplied with this draft']
