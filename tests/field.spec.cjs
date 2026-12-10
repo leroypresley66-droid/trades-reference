@@ -791,3 +791,41 @@ test('forged elbow deductions use each end reference and actual fit-up', async (
   await submit.click();
   await expect(result).toContainText('supported Anvil elbow size');
 });
+
+test('Anvil 2114 tee run ends use the source dimension and independent thread makeup', async ({page}) => {
+  await start(page);
+  await tab(page, 'pipe');
+  const card = page.locator('#fitCard');
+  const field = id => card.locator('#'+id);
+  const submit = card.getByRole('button', {name:'Calculate cut length'});
+  const tee = 'Anvil 2114 threaded tee — run end';
+  const record = require('../knowledge/fabrication.json').records.find(r => r.id === 'anvil-2114-threaded-tee-run-takeoff');
+  await field('fitA').selectOption(tee);
+  await field('fitB').selectOption(tee);
+  for (const [size, face] of record.rows) {
+    await field('fitNps').selectOption(size);
+    await expect(field('fitBasisA')).toContainText('Run center to face: '+face+' in');
+    await field('fitAdjustmentA').fill('0.5');
+    await field('fitAdjustmentB').fill('0.4375');
+    await expect(field('fitTA')).toHaveValue(String(Number((face-0.5).toFixed(4))));
+    await expect(field('fitTB')).toHaveValue(String(Number((face-0.4375).toFixed(4))));
+  }
+  await field('fitNps').selectOption('3/4');
+  await field('fitDistance').fill('12');
+  await field('fitAdjustmentA').fill('0.5');
+  await submit.click();
+  await expect(field('fitResult')).toContainText('Enter the final axial thread makeup');
+  await field('fitAdjustmentB').fill('0.4375');
+  await submit.click();
+  await expect(field('fitResult')).toContainText('9 15/16 in');
+  await field('fitUnits').selectOption('mm');
+  await submit.click();
+  await expect(field('fitResult')).toContainText('252.4125 mm');
+  await field('fitB').selectOption('Anvil 2150 socket-weld 90°');
+  await expect(field('fitAdjustmentA')).toHaveValue('12.7');
+  await expect(field('fitAdjustmentB')).toBeEmpty();
+  await field('fitNps').selectOption('2');
+  await expect(field('fitA').locator('option').filter({hasText:'2114'})).toBeDisabled();
+  await submit.click();
+  await expect(field('fitResult')).toContainText('supported Anvil tee size');
+});
