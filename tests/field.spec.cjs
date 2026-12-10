@@ -683,3 +683,59 @@ test('UA-1 test settings survive offline save and reopen and stay out of custom 
   await fields.getByLabel('Process',{exact:true}).fill('STICK');
   await expect(page.locator('#testDraftOutput')).not.toContainText('75–125');
 });
+
+test('Darcy friction head matches reference cases in US and metric units', async ({page, context}) => {
+  await start(page);
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await tab(page, 'formulas');
+  await page.locator('#formulaSearch').fill('Darcy');
+  await page.getByRole('button', {name: 'Open friction calculator'}).click();
+  const card = page.locator('#mechanical [data-record-id="P5-M-06-darcy-straight-pipe-head"]');
+  await expect(card).toBeVisible();
+  const result = card.locator('output');
+  const submit = card.getByRole('button', {name: 'Calculate head loss'});
+  const length = card.locator('#darcyLength'), bore = card.locator('#darcyBore');
+  const speed = card.locator('#darcySpeed'), factor = card.locator('#darcyFactor');
+
+  await length.fill('100');
+  await bore.fill('1');
+  await factor.fill('0.025');
+  await speed.fill('2');
+  await submit.click();
+  await expect(result).toHaveText('1.86486 ft of fluid head');
+  await speed.fill('4');
+  await expect(result).toBeEmpty();
+  await submit.click();
+  await expect(result).toHaveText('7.459439 ft of fluid head');
+
+  await bore.fill('20');
+  await factor.fill('0.012');
+  await speed.fill('5.35');
+  await submit.click();
+  expect(parseFloat(await result.innerText())).toBeCloseTo(0.32, 2);
+
+  await card.locator('#darcyUnits').selectOption('metric');
+  await expect(result).toBeEmpty();
+  await expect(bore).toHaveValue('');
+  await expect(factor).toHaveValue('0.012');
+  await length.fill('30.48');
+  await bore.fill('25.4');
+  await speed.fill('0.6096');
+  await factor.fill('0.025');
+  await submit.click();
+  await expect(result).toContainText(' m of fluid head');
+  expect(parseFloat(await result.innerText())).toBeCloseTo(1.8648598247 * 0.3048, 6);
+  await speed.fill('0');
+  await submit.click();
+  await expect(result).toHaveText('0 m of fluid head');
+  await bore.fill('0');
+  await submit.click();
+  await expect(result).toContainText('positive inside diameter');
+  await bore.fill('25.4');
+  await factor.fill('');
+  await submit.click();
+  await expect(result).toContainText('Darcy factor');
+});
