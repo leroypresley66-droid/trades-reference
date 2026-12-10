@@ -1158,3 +1158,70 @@ test('most recent weld task retains the preset and joint details and honors the 
   await page.reload();
   await expect(page.locator('#resumeTask')).toBeHidden();
 });
+
+test('miter layout gives full-wrap marks and tangent segment lengths in both units',async({page})=>{
+  await start(page);
+  await page.locator('#fieldSearch').fill('miter');
+  await page.locator('#fieldMatches').getByRole('button',{name:/^Mitered fitting/}).click();
+  const card=page.locator('#miterCard'), run=card.getByRole('button',{name:'Calculate miter layout'});
+  await card.locator('#miterOD').fill('10');
+  await run.click();
+  await expect(card.locator('#miterResult')).toContainText('45° from square');
+  const stations=card.locator('#miterStations tbody tr');
+  await expect(stations).toHaveCount(17);
+  for (const [i,value] of [[0,0],[4,5],[8,10],[12,5],[16,0]]) {
+    expect(parseFloat(await stations.nth(i).locator('td').nth(2).innerText())).toBeCloseTo(value,7);
+  }
+  expect(parseFloat(await stations.last().locator('td').nth(1).innerText())).toBeCloseTo(10*Math.PI,5);
+  await card.locator('#miterPieces').fill('3');
+  await card.locator('#miterOD').fill('4.5');
+  await card.locator('#miterRadius').fill('6');
+  await run.click();
+  await expect(card.locator('#miterResult')).toContainText('22.5° from square');
+  const lengths=card.locator('#miterLengths tbody tr');
+  // tan(22.5 degrees) = sqrt(2) - 1. Intersect the 45-degree bisector with the throat and heel lines.
+  for(const [i,r] of [[0,3.75],[1,6],[2,8.25]]){
+    const cells=lengths.nth(i).locator('td');
+    expect(parseFloat(await cells.nth(1).innerText())).toBeCloseTo(r*(Math.SQRT2-1),6);
+    expect(parseFloat(await cells.nth(2).innerText())).toBeCloseTo(2*r*(Math.SQRT2-1),6);
+  }
+  await card.locator('#miterUnit').selectOption('mm');
+  await expect(card.locator('#miterResult')).toBeEmpty();
+  await expect(card.locator('#miterOD')).toHaveValue('');
+  await card.locator('#miterOD').fill('114.3');
+  await card.locator('#miterRadius').fill('152.4');
+  await run.click();
+  expect(parseFloat(await lengths.nth(1).locator('td').nth(2).innerText())).toBeCloseTo(304.8*(Math.SQRT2-1),5);
+  await card.locator('#miterRadius').fill('57.15');
+  await run.click();
+  await expect(card.locator('#miterResult')).toContainText('positive throat');
+  await card.locator('#miterTurn').fill('180');
+  await card.locator('#miterPieces').fill('2');
+  await run.click();
+  await expect(card.locator('#miterResult')).toContainText('Add another piece');
+});
+
+test('miter resumes and saves a recalculated layout offline',async({page,context})=>{
+  await page.setViewportSize({width:360,height:800});
+  await start(page);
+  await tab(page,'pipe');
+  await page.getByRole('link',{name:'Mitered fitting calculator'}).click();
+  const card=page.locator('#miterCard');
+  await card.locator('#miterOD').fill('6.625');
+  await card.locator('#miterRadius').fill('9');
+  await card.locator('#miterPieces').fill('3');
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await expect(card.locator('#miterOD')).toHaveValue('6.625');
+  await card.locator('.calcAction').click();
+  await expect(card.locator('#miterStations tbody tr')).toHaveCount(17);
+  expect(await card.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  await card.getByRole('button',{name:'Save to job'}).click();
+  await page.locator('#jobName').fill('Return elbow');
+  await page.locator('#jobSubmit').click();
+  await tab(page,'notes');
+  await page.locator('#jobFolders summary').click();
+  await expect(page.locator('#jobFolders')).toContainText('22.5° from square');
+});

@@ -3,6 +3,7 @@
   const key = 'tradesLastTaskV1';
   // Parent selectors precede the fields whose options, labels or units they control.
   const tools = {
+    miterCard: ['miterUnit','miterOD','miterTurn','miterPieces','miterRadius','miterDivisions'],
     fitCard: ['fitUnits','fitNps','fitA','fitB','fitAdjustmentA','fitDepthA','fitTA',
       'fitAdjustmentB','fitDepthB','fitTB','fitDistance','fitGap'],
     weldSettingsCard: ['industrialMachine','industrialProcess','industrialMaterial','industrialThickness',
