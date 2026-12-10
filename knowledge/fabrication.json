@@ -621,6 +621,44 @@
       ],
       "limitations": "Assumed diameters in examples are explicit inputs, not schedule lookup. 0.408 rounded, no friction/head, allowable flow or pump design inferred. Do not use NPS as ID. Zero flow yields zero velocity at positive ID; zero/negative diameter invalid; inverse diameter indeterminate at zero flow and velocity. Published velocity guidance is not a universal code or design limit.",
       "readiness": "Eligible for integration review only for exact forward/inverse volumetric continuity with user-supplied actual ID; no pipe schedule or sizing recommendation."
+    },
+    {
+      "id": "psi-16-air-01-r1-item8-elbow-takeoff",
+      "roadmapId": "P3-F-02",
+      "publisher": "Piping Service Inc.",
+      "sourceUrl": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+      "section": "Sheet 1 of 1, 14-inch run between reducer item 11 and expansion joint item 16; A234-WPB fittings, item 8.",
+      "edition": "Spool 16-AIR-01, job 10-070, control 15, revision 1. Title block drawn date 2010-05-11.",
+      "accessedOn": "2026-12-09",
+      "verifiedOn": "2026-12-09",
+      "verificationStatus": "independently validated",
+      "readiness": "Print-reading training example for integration review.",
+      "applicability": "Read one 14-inch elbow takeoff from the publisher’s sample assembly isometric. The quantity covers the whole sheet.",
+      "units": "Fittings counted in pieces; nominal pipe size in inches. Linear dimensions on the drawing use feet and inches.",
+      "method": "Trace the 14-inch line from the reducing fitting to the expansion joint. Tally each distinct turn labeled item 8 once. Check its size, angle and radius description in the material list. The 8-inch elbow and 6-inch short-radius elbow have different item numbers.",
+      "limitations": "The drawing omits an explicit center-to-end dimension for item 8 and a joint gap for this check. The count alone cannot establish a pipe cut length. Reproduction permission was not established; retain the publisher link only.",
+      "tests": [
+        {
+          "input": [
+            {
+              "location": "turn after the 16 x 14 reducer",
+              "item": 8
+            },
+            {
+              "location": "rightmost turn in the 14-inch run",
+              "item": 8
+            },
+            {
+              "location": "lower turn returning toward the expansion joint",
+              "item": 8
+            }
+          ],
+          "quantityBasis": "Bill of materials item 8: 14-inch 90-degree long-radius elbow, standard wall.",
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
