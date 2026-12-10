@@ -194,7 +194,7 @@ Owner: Regression + integration.
 
 Owner: Integration.
 
-- [ ] P8-U-01: Mobile field navigation and calculator input/output readability. v2.123 groups the two takeoff ends separately on phones. Owner approved Home, Tools and Records navigation, consistent calculator layouts, and job-based records. v2.124 implements the navigation and exposes the existing records and backup controls. Job folders, resumable inputs and cross-calculator layouts remain open.
+- [ ] P8-U-01: Mobile field navigation and calculator input/output readability. v2.123 groups the two takeoff ends separately on phones. Owner approved Home, Tools and Records navigation, consistent calculator layouts, and job-based records. v2.124 implements the navigation and exposes the existing records and backup controls. v2.125 standardizes the primary action and result on fitting takeoffs, 350 A+ weld settings and hydronic velocity/flow. Job folders, Save to job, resumable inputs and physical handset review remain open.
   - [ ] P8-U-01a: Mobile category navigation: expose all primary categories through accessible menu or responsive wrapping; preserve dashboard search, favorites and recent history. Test 360/390/412 CSS px and physical Android.
   - [ ] P8-U-01b: Prevent clipped selected labels (especially CTWD); responsive full-width controls or readable selected-value text; test long labels and keyboard access.
   - [ ] P8-U-01c: Group primary calculate action, production presets and record/procedure actions; reduce vertical scrolling without hiding warnings or required inputs; test mobile touch and desktop.

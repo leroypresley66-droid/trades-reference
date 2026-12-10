@@ -960,3 +960,36 @@ test('bottom navigation, spool search and backup are reachable on narrow screens
   expect(bar.x+bar.width).toBeLessThanOrEqual(360);
   expect(bar.y+bar.height).toBe(740);
 });
+
+test('field calculator actions and results on phone widths', async ({page}) => {
+  await start(page);
+  for (const [id,section] of [['fitCard','pipe'],['weldSettingsCard','welding'],['hydVelocityCard','mechanical']]) {
+    await tab(page,section);
+    const card = page.locator('#'+id);
+    for (const width of [360,390,412]) {
+      await page.setViewportSize({width,height:844});
+      const action = await card.locator('.calcAction').boundingBox();
+      expect(action.x).toBeGreaterThanOrEqual(0);
+      expect(action.x+action.width).toBeLessThanOrEqual(width);
+      expect(action.height).toBeGreaterThanOrEqual(44);
+    }
+    if (id === 'fitCard') {
+      await card.locator('#fitDistance').fill('24');
+      await card.locator('.calcAction').click();
+      await expect(card.locator('#fitResult tbody tr').first()).toContainText('Pipe cut length');
+    } else if (id === 'weldSettingsCard') {
+      await card.locator('.calcAction').click();
+      await expect(card.locator('#recResult')).not.toBeEmpty();
+      await expect(card.locator('#recResult + .warn')).toContainText('qualified procedure');
+      await card.locator('#industrialThickness').selectOption('1/2 in');
+      await expect(card.locator('#recResult')).toBeEmpty();
+    } else {
+      await card.locator('#hvMode').selectOption('flow');
+      await card.locator('#hvId').fill('1');
+      await card.locator('#hvValue').fill('2');
+      await card.getByRole('button',{name:'Calculate flow'}).click();
+      await expect(card.locator('#hvResultLabel')).toHaveText('Required flow');
+      await expect(card.locator('#hvResult')).toContainText('US gpm');
+    }
+  }
+});
