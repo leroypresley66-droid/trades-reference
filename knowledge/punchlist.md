@@ -24,10 +24,10 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 
 | Work | Current evidence | Next action |
 |---|---|---|
-| P7-R-03 · Android upgrade | Physical v2.94 checks passed. Published v2.117 passed offline on Android emulation. [Release evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7585251392) | On an existing handset installation, verify an upgrade with saved records, offline reopen and backup export. |
+| P7-R-03 · Android upgrade | Closed for v2.114 → v2.119. The owner confirmed an offline reopen on the existing handset, access to a pre-upgrade record and a new backup download. With 0.811 in ID the phone showed 3.1054025 ft/s at 5 gpm and 6.210805 ft/s at 10 gpm. | Repeat on a future release if the upgrade or storage mechanism changes. |
 | P2-S-01–06 · Welding source conflicts | ESAB .045, .052 and 1/16-inch gas ranges have source records. The Lincoln 316/316L and ESAB 1/16-inch records both reached main. [Review and merges](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7585251392) | Resolve the .035 C25 repeat, .052 independent corroboration, CORE-BRIGHT wire-feed units, NR-233 source differences and MC-6 mass units. Keep unmatched ranges separate from paired settings. |
 | P2-W-08 · UA-10 | Drafts and exports show the packet instruction, blank-form deposits and the backed F-1 through F-4 SMAW range supported by Section IX (2025), QW-433. | The UA summary discrepancy is recorded in the [procedure register](procedures.json). Job eligibility depends on the signed qualification record, applicable edition and WPS. |
-| P3-F-03/04 · Takeoffs | First supported threaded and socket-weld elbows are Anvil 2111 and 2150, Class 3000, NPS ½, ¾ and 1. The Pipefitting calculator uses the two distinct A dimensions and requires individual end allowances. [Fabrication evidence](fabrication.json) | Expand other sizes, tees and couplings only after checking their own dimensions and reference points. Authorized B36 schedule coverage remains open. |
+| P3-F-03/04 · Takeoffs | Class 3000 Anvil Fig. 2111 threaded elbows, Fig. 2150 socket-weld elbows and [Fig. 2114 threaded tee run ends](https://github.com/leroypresley66-droid/trades-reference/pull/54) cover NPS ½, ¾ and 1. Each end has its own fit-up input. | Verify branch outlets, other sizes and couplings against their own drawings. Authorized B36 schedule coverage remains open. |
 | P5-M-05/06 · Hydronics | Actual-bore velocity and inverse flow are available. [PR #51](https://github.com/leroypresley66-droid/trades-reference/pull/51) delivered straight-pipe Darcy head. | Add sizing criteria, fitting and equipment losses and total dynamic head. Pump and glycol items remain open. |
 | P6-C-04/07 and P4-F-05 · Source access | The API 1104 edition/amendment check and original Navy miter figure are still outstanding. | Obtain authorized edition-specific evidence and corroborate the miter drawing before expanding guidance. |
 
@@ -56,7 +56,7 @@ PR [#3](https://github.com/leroypresley66-droid/trades-reference/pull/3) merged 
 | Child milestone | Status | Next action |
 |---|---|---|
 | P7-002a | tested | Register structural validation and version/cache consistency; verify post-merge CI. |
-| P7-002b | pending | Live deployment and physical Android/offline checks. |
+| P7-002b | tested through v2.119 | Published release and physical Android upgrade/offline checks recorded under P7-R-03. |
 | P8-002a | tested | All 20 legacy exceptions retired. See the December 8 PR #7 release evidence below. |
 | P8-002b | pending | Track consumed record IDs/SHAs and workstream throughput. |
 | P8-002c | tested | Active [main branch rules](https://github.com/leroypresley66-droid/trades-reference/rules/29051780) and verified Pages deployment. |
@@ -73,7 +73,7 @@ Owner: Integration.
 
 - [x] P7-R-01: Published v2.117, version/cache checks, HTTP content and offline run verified. [Release evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7585251392)
 - [x] P7-R-02: Owner-reported physical Android v2.94 verification, Dec 8: 7/7 checks passed; startup, calculations, saved records, backup export, airplane-mode reopen and offline operation, online recovery.
-- [ ] P7-R-03: Verify service-worker upgrade and cache synchronization without losing user records
+- [x] P7-R-03: Physical Android upgrade from v2.114 to v2.119 verified by the owner on Dec 10. Existing records, offline reopen, changed-input calculation and backup export passed.
 - [x] P7-R-04: Seven repaired exceptions retired; PR #4 merged bf7a2aeb; CI 15/15 and 30/30.
 - [x] P7-R-05: All 20 original omissions repaired; PR #7 merged a09d40bd; post-merge reference CI 48088559202: 28/28, 16 records, zero gaps/errors.
 - [x] P7-R-06: Default-branch ruleset 29051780 active with required reference-validation and browser-tests checks. [Ruleset](https://github.com/leroypresley66-droid/trades-reference/rules/29051780)
@@ -121,7 +121,7 @@ Owner: Fabrication research.
 
 - [ ] P3-F-01: Authorized edition-specific B36 schedules; OD, ID, wall, weight and density
 - [ ] P3-F-02: Elbow, tee and reducer center-to-end dimensions and takeoffs
-- [ ] P3-F-03: Fig. 2111 threaded elbow deductions implemented for three sizes with actual final makeup. Other fittings and sizes remain open.
+- [ ] P3-F-03: Fig. 2111 elbows and Fig. 2114 tee run ends implemented for three sizes with independent final axial thread makeup. Tee branch dimensions, couplings and other sizes remain open.
 - [ ] P3-F-04: Fig. 2150 socket-weld elbow deductions implemented for three sizes with specified clearance. Other fittings and sizes remain open.
 - [ ] P3-F-05: Flange dimensions, stud lengths/diameters/count and wrench sizes
 - [ ] P3-F-06: Valve installation lengths
@@ -343,6 +343,7 @@ v2.104 adds phrase and paragraph-number lookup within the open public or on-devi
 
 | Register ID | Source blob (fabrication.json) | App consumer | Browser regression |
 |---|---|---|---|
+| anvil-2114-threaded-tee-run-takeoff | 5672e17b13b7d1cf5dd8315eb78c78dee5c934c9 | Pipefitting → Fitting takeoff and cut length → Anvil 2114 threaded tee — run end | Anvil 2114 tee run ends use the source dimension and independent thread makeup |
 | P5-M-06-darcy-straight-pipe-head | 44a26d238550d458ecf17663a139a9bef3f1d274 | Mechanical → Straight-pipe friction head and searchable formula | Darcy friction head matches reference cases in US and metric units |
 | P5-M-05-actual-id-flow-velocity | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Mechanical → Hydronic pipe velocity and flow | hydronic velocity record reaches the Mechanical calculator in US and metric units |
 | P5-001-hydronic-sensible-heat-rate | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Mechanical → Hydronic heat transfer & required GPM | hydronic forward and inverse with explicit fluid models |
