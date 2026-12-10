@@ -739,3 +739,48 @@ test('Darcy friction head matches reference cases in US and metric units', async
   await submit.click();
   await expect(result).toContainText('Darcy factor');
 });
+
+test('forged elbow deductions use each end reference and actual fit-up', async ({page}) => {
+  await start(page);
+  await tab(page, 'pipe');
+  const card = page.locator('#fitCard');
+  const field = id => card.locator('#'+id);
+  const submit = card.getByRole('button', {name: 'Calculate cut length'});
+  const result = field('fitResult');
+  const evidence = require('../knowledge/fabrication.json').records.find(r => r.id === 'anvil-2111-2150-forged-elbow-takeoffs');
+  for (const [nps, face, bottom] of evidence.rows) {
+    await field('fitNps').selectOption(nps);
+    await field('fitA').selectOption('Anvil 2111 threaded 90°');
+    await field('fitAdjustmentA').fill('0.5');
+    await field('fitB').selectOption('Anvil 2150 socket-weld 90°');
+    await expect(field('fitAdjustmentA')).toHaveValue('0.5');
+    await field('fitAdjustmentB').fill('0.0625');
+    await field('fitDistance').fill('24');
+    await submit.click();
+    const cut = (24 - bottom - 0.0625) - (face - 0.5);
+    await expect(result).toContainText(cut.toFixed(3)+' decimal');
+  }
+  await field('fitUnits').selectOption('mm');
+  await expect(result).toBeEmpty();
+  await expect(field('fitAdjustmentA')).toHaveValue('12.7');
+  await expect(field('fitDistance')).toHaveValue('609.6');
+  await submit.click();
+  await expect(result).toContainText('553.9105 mm');
+  await field('fitAdjustmentA').fill('');
+  await submit.click();
+  await expect(result).toContainText('thread makeup');
+  await field('fitAdjustmentA').fill('12.7');
+  await field('fitAdjustmentB').fill('12.7');
+  await submit.click();
+  await expect(result).toContainText('measured socket depth');
+  await field('fitDepthB').fill('13.2');
+  await submit.click();
+  await expect(result).toContainText('Pipe cut length');
+  await field('fitGap').fill('1');
+  await submit.click();
+  await expect(result).toContainText('already included');
+  await field('fitNps').selectOption('6');
+  await expect(field('fitAdjustmentA')).toBeEmpty();
+  await submit.click();
+  await expect(result).toContainText('supported Anvil elbow size');
+});
