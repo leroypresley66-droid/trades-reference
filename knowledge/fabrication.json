@@ -724,6 +724,56 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "anvil-2111-2150-forged-elbow-takeoffs",
+      "roadmapId": "P3-F-03 / P3-F-04",
+      "sourceUrl": "https://www.asc-es.com/resource/2111%2090%C2%BA%20Elbows%2C%202112%2045%C2%BA%20Elbows%2C%20%26%202114%20Tees%20Submittal#page=1",
+      "edition": "ASC Engineered Solutions, Anvil Figure 2111 v01 (2021-11-23) and Figure 2150 v01 (2021-12-08).",
+      "section": "First page of each product sheet, sectional drawing and inch columns for NPS 1/2, 3/4 and 1. Figure 2111 dimension A ends at the threaded face. Figure 2150 dimension A ends at the socket bottom and J is minimum socket depth.",
+      "socketSourceUrl": "https://www.asc-es.com/resource/2150%2090%C2%BA%20Elbow%20Data%20Sheet#page=1",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "independently validated",
+      "applicability": "Nominal layout for the specified Anvil Class 3000 forged 90-degree elbows. Use each end’s actual thread makeup or the specified socket clearance.",
+      "units": "Source inch dimensions; metric calculator values use 25.4 mm/in.",
+      "columns": [
+        "NPS",
+        "2111 center to face A (in)",
+        "2150 center to socket bottom A (in)",
+        "2150 minimum socket depth J (in)"
+      ],
+      "rows": [
+        [
+          "1/2",
+          1.31,
+          0.62,
+          0.38
+        ],
+        [
+          "3/4",
+          1.5,
+          0.75,
+          0.5
+        ],
+        [
+          "1",
+          1.75,
+          0.88,
+          0.5
+        ]
+      ],
+      "limitations": "Product- and size-specific. Nominal A dimensions do not establish achieved thread engagement. J is a minimum, and socket clearance is job-specific. No pressure, thread assembly, or fit-up acceptance determination.",
+      "readiness": "Pipefitting cut-length calculator; separate each end deduction and add other joint gaps only once.",
+      "tests": [
+        {
+          "input": "24 in center spacing, NPS 1. Fig. 2111 with 0.5 in assumed makeup; Fig. 2150 with 0.0625 in assumed clearance.",
+          "expected": 21.8075,
+          "actual": 21.8075,
+          "passed": true,
+          "independentCheck": "Two pipe-end positions in mm from the first fitting center. Subtract coordinates and convert to inches."
+        }
+      ]
     }
   ],
   "backlog": []

@@ -20,9 +20,18 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 | P8-001 | Integration | implemented | This shared punch list. |
 | P8-002 | Integration / audit | pending | Track consumed register SHAs, handoff latency, successful runs and conflicts; keep forum leads separate until corroborated. |
 
-## Integration queue
+## Current integration queue · December 10
 
-No new numerical research integrated in this correction cycle. Verify all register provenance, prioritize pipe schedule validation, inspect new CI results and fix regressions. Keep release and cache identifiers synchronized. Local WPS numbering is not a centralized multi-device allocation service.
+| Work | Current evidence | Next action |
+|---|---|---|
+| P7-R-03 · Android upgrade | Physical v2.94 checks passed. Published v2.117 passed offline on Android emulation. [Release evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7585251392) | On an existing handset installation, verify an upgrade with saved records, offline reopen and backup export. |
+| P2-S-01–06 · Welding source conflicts | ESAB .045, .052 and 1/16-inch gas ranges have source records. The Lincoln 316/316L and ESAB 1/16-inch records both reached main. [Review and merges](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7585251392) | Resolve the .035 C25 repeat, .052 independent corroboration, CORE-BRIGHT wire-feed units, NR-233 source differences and MC-6 mass units. Keep unmatched ranges separate from paired settings. |
+| P2-W-08 · UA-10 | [PR #52](https://github.com/leroypresley66-droid/trades-reference/pull/52) merged the reviewed process-deposit record. | Use the packet instruction and blank-form values separately in new drafts and exports. Retain the unresolved filler-group scope and existing saved drafts. |
+| P3-F-03/04 · Takeoffs | First supported threaded and socket-weld elbows are Anvil 2111 and 2150, Class 3000, NPS ½, ¾ and 1. The Pipefitting calculator uses the two distinct A dimensions and requires individual end allowances. [Fabrication evidence](fabrication.json) | Expand other sizes, tees and couplings only after checking their own dimensions and reference points. Authorized B36 schedule coverage remains open. |
+| P5-M-05/06 · Hydronics | Actual-bore velocity and inverse flow are available. [PR #51](https://github.com/leroypresley66-droid/trades-reference/pull/51) delivered straight-pipe Darcy head. | Add sizing criteria, fitting and equipment losses and total dynamic head. Pump and glycol items remain open. |
+| P6-C-04/07 and P4-F-05 · Source access | The API 1104 edition/amendment check and original Navy miter figure are still outstanding. | Obtain authorized edition-specific evidence and corroborate the miter drawing before expanding guidance. |
+
+The Dec 10 throughput review found 12 of 14 slots productive and zero duplicate scheduled entries. All seven scheduled research submissions reached main. The Dec 9 09:00 and 11:00 slots have no matched scheduled entries. Manual recovery has its own [ledger entry](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7585251392). The Dec 10 repeat-slot check is separate.
 
 ## December 4 validation
 
@@ -48,9 +57,9 @@ PR [#3](https://github.com/leroypresley66-droid/trades-reference/pull/3) merged 
 |---|---|---|
 | P7-002a | tested | Register structural validation and version/cache consistency; verify post-merge CI. |
 | P7-002b | pending | Live deployment and physical Android/offline checks. |
-| P8-002a | pending | Repair 20 legacy metadata omissions using source evidence; retire resolved exceptions. |
+| P8-002a | tested | All 20 legacy exceptions retired. See the December 8 PR #7 release evidence below. |
 | P8-002b | pending | Track consumed record IDs/SHAs and workstream throughput. |
-| P8-002c | pending | Confirm required-check branch protection and deployment gate availability. |
+| P8-002c | tested | Active [main branch rules](https://github.com/leroypresley66-droid/trades-reference/rules/29051780) and verified Pages deployment. |
 
 Post-merge CI and deployment verification remain outstanding at this entry. No change to technical readiness or parent statuses.
 
@@ -62,12 +71,12 @@ Approved upgrade scope from the consolidated Trades Assistant review. Stable chi
 
 Owner: Integration.
 
-- [ ] P7-R-01: Verify deployed app and service-worker version against main; retain HTTP evidence
+- [x] P7-R-01: Published v2.117, version/cache checks, HTTP content and offline run verified. [Release evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7585251392)
 - [x] P7-R-02: Owner-reported physical Android v2.94 verification, Dec 8: 7/7 checks passed; startup, calculations, saved records, backup export, airplane-mode reopen and offline operation, online recovery.
 - [ ] P7-R-03: Verify service-worker upgrade and cache synchronization without losing user records
 - [x] P7-R-04: Seven repaired exceptions retired; PR #4 merged bf7a2aeb; CI 15/15 and 30/30.
 - [x] P7-R-05: All 20 original omissions repaired; PR #7 merged a09d40bd; post-merge reference CI 48088559202: 28/28, 16 records, zero gaps/errors.
-- [ ] P7-R-06: Verify required-check branch protection (owner settings if connector unavailable)
+- [x] P7-R-06: Default-branch ruleset 29051780 active with required reference-validation and browser-tests checks. [Ruleset](https://github.com/leroypresley66-droid/trades-reference/rules/29051780)
 - [x] P7-R-07: v2.93 and v2.94 exact-head/post-merge evidence recorded; rolling offset readiness reconciled in fabrication 2c4a7e67 and 1f74a9d4.
 - [ ] P7-R-08: Retry transient connector failures once, record exact errors, distinguish blocked from unattempted work
 
@@ -95,8 +104,8 @@ Owner: Mechanical research.
 - [x] P5-M-02: v2.94 merged 10099283; forward/inverse calculator implemented, 15 focused checks and 46/46 browser CI passed; live device/deployment unverified.
 - [ ] P5-M-03: Chiller capacity and chilled-water flow
 - [ ] P5-M-04: Boiler capacity and hot-water flow
-- [ ] P5-M-05: Pipe velocity and sizing
-- [ ] P5-M-06: Friction loss and total dynamic head
+- [ ] P5-M-05: Actual-ID velocity and inverse flow delivered. Sizing criteria remain open.
+- [ ] P5-M-06: Straight-pipe Darcy head delivered. Component losses and total dynamic head remain open.
 - [ ] P5-M-07: Pump horsepower and efficiency
 - [ ] P5-M-08: Glycol and fluid property corrections
 - [ ] P5-M-09: Radiant heating circuits
@@ -112,8 +121,8 @@ Owner: Fabrication research.
 
 - [ ] P3-F-01: Authorized edition-specific B36 schedules; OD, ID, wall, weight and density
 - [ ] P3-F-02: Elbow, tee and reducer center-to-end dimensions and takeoffs
-- [ ] P3-F-03: Threaded fitting deductions and engagement
-- [ ] P3-F-04: Socket-weld insertion depths and deductions
+- [ ] P3-F-03: Fig. 2111 threaded elbow deductions implemented for three sizes with actual final makeup. Other fittings and sizes remain open.
+- [ ] P3-F-04: Fig. 2150 socket-weld elbow deductions implemented for three sizes with specified clearance. Other fittings and sizes remain open.
 - [ ] P3-F-05: Flange dimensions, stud lengths/diameters/count and wrench sizes
 - [ ] P3-F-06: Valve installation lengths
 - [ ] P3-F-07: Fitting-to-fitting cut length including deductions
@@ -150,7 +159,7 @@ Owner: Procedure research.
 - [ ] P2-W-01: Expand historical WPS with accessible supporting PQRs and explicit transfer limits
 - [ ] P2-W-02: Material, thickness, filler, joint, position and electrical screening
 - [ ] P2-W-03: Essential variables and code-specific qualification cross-references
-- [ ] P2-W-04: Heat-input screening and permanent regression tests
+- [ ] P2-W-04: Permanent arc-energy regression delivered under P7-T-02. Complete the remaining procedure-specific screening with applicable pass evidence.
 - [ ] P2-W-05: Cross-device WPS numbering and revision management
 - [ ] P2-W-06: Portable records; preliminary versus qualified procedure distinction
 
@@ -205,7 +214,7 @@ Owner: Integration + audit.
 - [ ] P8-M-03: Track consumed IDs/SHAs, integration latency and stable child milestone evidence
 - [ ] P8-M-04: Measure productive workstreams separately from scheduled execution
 - [ ] P8-M-05: Maintain release gates; no unsupported technical additions
-- [ ] P8-M-06: Dec 10 throughput reassessment: 80% productive target, 2 independent validations/day, 1 tested improvement/day when ready, <24h validated handoff target
+- [x] P8-M-06: Dec 10 first-day reassessment complete. Recorded attempts and productive runs were both 12/14 (85.7%). The operating target is 100% attempted and at least 85% productive. [Occurrence ledger](https://github.com/leroypresley66-droid/trades-reference/issues/20)
 
 ### Dispatch and milestones
 
@@ -330,7 +339,7 @@ Inventory and read the original document by code and edition. Public scan record
 
 v2.104 adds phrase and paragraph-number lookup within the open public or on-device PDF. Results navigate to the source page in that document. Search coverage depends on the PDF text layer. Image-only archive readers still use scan navigation. Desktop and Android emulation exercise multi-page matches, missed terms and switching to a different local volume.
 
-### Research integration evidence in v2.105
+### Research integration evidence by app control
 
 | Register ID | Source blob (fabrication.json) | App consumer | Browser regression |
 |---|---|---|---|
