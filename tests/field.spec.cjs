@@ -1,6 +1,11 @@
 const {test,expect}=require('@playwright/test');
 async function start(page){const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/index.html');await expect(page.locator('#fieldSearch')).toBeVisible();return errors;}
-async function tab(page,id){await page.locator('#tabs [data-tab="'+id+'"]').click();}
+async function tab(page,id){
+  const primary = id === 'dashboard' ? 'dashboard' : ['records','notes'].includes(id) ? 'notes' : 'toolDirectory';
+  await page.locator('#fieldNav [data-screen="'+primary+'"]').click();
+  if (id === 'records') await page.locator('#openWeldRecords').click();
+  if (primary === 'toolDirectory') await page.locator('#tabs [data-tab="'+id+'"]').click();
+}
 async function formula(page,name){await tab(page,'formulas');const entry=page.locator('#formulas .formulaEntry').filter({has:page.getByText(name,{exact:true})});await entry.locator('summary').click();return entry;}
 async function calculate(entry,values){const inputs=entry.locator('form input');for(let i=0;i<values.length;i++)await inputs.nth(i).fill(String(values[i]));await entry.getByRole('button',{name:'Calculate',exact:true}).click();return entry.locator('form .result');}
 test('startup, every tab and formula initialization',async({page})=>{const errors=await start(page);for(const id of ['welding','records','procedures','automation','pipe','mechanical','formulas','codes','notes','dashboard']){await tab(page,id);await expect(page.locator('#'+id)).toBeVisible();}await expect(page.locator('#formulas .formulaEntry form')).toHaveCount(34);expect(errors).toEqual([]);});
@@ -937,3 +942,21 @@ for (const unit of ['in','mm']) {
     });
   }
 }
+
+test('bottom navigation, spool search and backup are reachable on narrow screens', async ({page}) => {
+  await page.setViewportSize({width:360,height:740});
+  await start(page);
+  const active = page.locator('#fieldNav [aria-current="page"]');
+  await expect(active).toHaveText('Home');
+  await page.locator('#fieldSearch').fill('cut a spool');
+  await page.locator('#fieldMatches').getByRole('button',{name:/^Fitting takeoff and cut length/}).click();
+  await expect(active).toHaveText('Tools');
+  await tab(page,'notes');
+  await expect(page.getByRole('button',{name:'Export backup',exact:true})).toBeVisible();
+  await expect(active).toHaveText('Records');
+  await tab(page,'dashboard');
+  await expect(page.locator('#fieldRecent')).toContainText('Fitting takeoff and cut length');
+  const bar = await page.locator('#fieldNav').boundingBox();
+  expect(bar.x+bar.width).toBeLessThanOrEqual(360);
+  expect(bar.y+bar.height).toBe(740);
+});
