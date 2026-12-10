@@ -993,3 +993,81 @@ test('field calculator actions and results on phone widths', async ({page}) => {
     }
   }
 });
+
+test('job folders save offline and survive old and current backup round trips', async ({page,context}) => {
+  const fs = require('node:fs/promises');
+  await page.setViewportSize({width:360,height:800});
+  await start(page);
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await tab(page,'notes');
+  await page.getByRole('button',{name:'Create job folder'}).click();
+  await page.locator('#jobName').fill('Boiler room');
+  await page.locator('#jobSubmit').click();
+  await expect(page.locator('#jobFolders')).toContainText('Boiler room (0)');
+  const old = {version:2, welds:[{process:'FCAW-G',notes:'Existing weld'}], notes:[], codes:[], automation:[]};
+  page.on('dialog',dialog => dialog.accept());
+  async function restoreFile(data) {
+    await page.locator('#notes input[type=file]').setInputFiles({
+      name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))
+    });
+    await expect(page.locator('#notes input[type=file]')).toHaveValue('');
+  }
+  async function exportFile() {
+    const download = page.waitForEvent('download');
+    await page.getByRole('button',{name:'Export backup'}).click();
+    return JSON.parse(await fs.readFile(await (await download).path(),'utf8'));
+  }
+  await restoreFile(old);
+  await expect(page.locator('#allNotes')).toContainText('Existing weld');
+  await expect(page.locator('#jobFolders')).toContainText('Boiler room (0)');
+  await tab(page,'mechanical');
+  const save = page.locator('#hydVelocityCard').getByRole('button',{name:'Save to job'});
+  await page.locator('#hvId').fill('.811');
+  await page.locator('#hvValue').fill('5');
+  await page.locator('#hvCalculate').click();
+  await save.click();
+  await page.locator('#jobSubmit').click();
+  await expect(page.locator('#hydVelocityCard')).toContainText('Saved to Boiler room.');
+  await page.locator('#hvValue').fill('10');
+  await expect(save).toBeHidden();
+  await page.reload();
+  await tab(page,'notes');
+  await page.locator('#jobFolders summary').click();
+  await expect(page.locator('#jobFolders')).toContainText('3.1054025 ft/s');
+  await expect(page.locator('#jobFolders')).toContainText('Flow (US gpm): 5');
+  const exported = await exportFile();
+  expect(exported.welds).toEqual(old.welds);
+  expect(exported.version).toBe(4);
+  expect(exported.jobFolders[0].entries).toHaveLength(1);
+  await restoreFile({...exported, jobFolders:[]});
+  await expect(page.locator('#jobFolders summary')).toHaveCount(0);
+  await restoreFile(exported);
+  expect(await exportFile()).toEqual(exported);
+  await restoreFile({...exported, welds:[], jobFolders:[{id:'broken'}]});
+  expect(await exportFile()).toEqual(exported);
+});
+
+test('save fitting and weld snapshots with both ends and qualification intact', async ({page}) => {
+  await start(page);
+  await tab(page,'pipe');
+  await page.locator('#fitDistance').fill('24');
+  await page.locator('#fitCard .calcAction').click();
+  await page.locator('#fitCard').getByRole('button',{name:'Save to job'}).click();
+  await page.locator('#jobName').fill('Header');
+  await page.locator('#jobSubmit').click();
+  await expect(page.locator('#fitCard')).toContainText('Saved to Header.');
+  await tab(page,'welding');
+  await page.getByRole('button',{name:'Load 16 in rotary fill/cap'}).click();
+  await page.locator('#weldSettingsCard').getByRole('button',{name:'Save to job'}).click();
+  await page.locator('#jobSubmit').click();
+  await tab(page,'notes');
+  await page.locator('#jobFolders summary').click();
+  const jobs = page.locator('#jobFolders');
+  await expect(jobs).toContainText('Header (2)');
+  await expect(jobs).toContainText('Pipe cut length');
+  await expect(jobs).toContainText('Second effective takeoff');
+  await expect(jobs).toContainText('Not a qualified WPS');
+  await expect(jobs).toContainText('Process: FCAW-G');
+});
