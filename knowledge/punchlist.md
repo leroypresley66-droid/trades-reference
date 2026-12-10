@@ -27,7 +27,7 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 | P7-R-03 · Android upgrade | Closed for v2.114 → v2.119. The owner confirmed an offline reopen on the existing handset, access to a pre-upgrade record and a new backup download. With 0.811 in ID the phone showed 3.1054025 ft/s at 5 gpm and 6.210805 ft/s at 10 gpm. | Repeat on a future release if the upgrade or storage mechanism changes. |
 | P2-S-01–06 · Welding source conflicts | ESAB .045, .052 and 1/16-inch gas ranges have source records. The Lincoln 316/316L and ESAB 1/16-inch records both reached main. [Review and merges](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7585251392) | Resolve the .035 C25 repeat, .052 independent corroboration, CORE-BRIGHT wire-feed units, NR-233 source differences and MC-6 mass units. Keep unmatched ranges separate from paired settings. |
 | P2-W-08 · UA-10 | Drafts and exports show the packet instruction, blank-form deposits and the backed F-1 through F-4 SMAW range supported by Section IX (2025), QW-433. | The UA summary discrepancy is recorded in the [procedure register](procedures.json). Job eligibility depends on the signed qualification record, applicable edition and WPS. |
-| P3-F-03/04 · Takeoffs | Class 3000 Anvil Fig. 2111 threaded elbows, Fig. 2150 socket-weld elbows and [Fig. 2114 threaded tee run ends](https://github.com/leroypresley66-droid/trades-reference/pull/54) cover NPS ½, ¾ and 1. Each end has its own fit-up input. | Verify branch outlets, other sizes and couplings against their own drawings. Authorized B36 schedule coverage remains open. |
+| P3-F-03/04 · Takeoffs | Class 3000 Anvil Fig. 2114 threaded tee run ends cover [all 12 catalog sizes](https://github.com/leroypresley66-droid/trades-reference/pull/57), NPS ⅛ through 4. Fig. 2111 threaded and Fig. 2150 socket-weld elbows cover ½, ¾ and 1. Each end has its own fit-up input. | Verify branch outlets, further elbow sizes and couplings against their own drawings. Authorized B36 schedule coverage remains open. |
 | P5-M-05/06 · Hydronics | Actual-bore velocity and inverse flow are available. [PR #51](https://github.com/leroypresley66-droid/trades-reference/pull/51) delivered straight-pipe Darcy head. | Add sizing criteria, fitting and equipment losses and total dynamic head. Pump and glycol items remain open. |
 | P6-C-04/07 and P4-F-05 · Source access | The API 1104 edition/amendment check and original Navy miter figure are still outstanding. | Obtain authorized edition-specific evidence and corroborate the miter drawing before expanding guidance. |
 
@@ -121,7 +121,7 @@ Owner: Fabrication research.
 
 - [ ] P3-F-01: Authorized edition-specific B36 schedules; OD, ID, wall, weight and density
 - [ ] P3-F-02: Elbow, tee and reducer center-to-end dimensions and takeoffs
-- [ ] P3-F-03: Fig. 2111 elbows and Fig. 2114 tee run ends implemented for three sizes with independent final axial thread makeup. Tee branch dimensions, couplings and other sizes remain open.
+- [ ] P3-F-03: Fig. 2114 tee run ends support all 12 published sizes. Fig. 2111 elbows cover three sizes. Each end requires actual final axial thread makeup. Tee branch dimensions, additional elbow sizes and couplings remain open.
 - [ ] P3-F-04: Fig. 2150 socket-weld elbow deductions implemented for three sizes with specified clearance. Other fittings and sizes remain open.
 - [ ] P3-F-05: Flange dimensions, stud lengths/diameters/count and wrench sizes
 - [ ] P3-F-06: Valve installation lengths
@@ -343,7 +343,7 @@ v2.104 adds phrase and paragraph-number lookup within the open public or on-devi
 
 | Register ID | Source blob (fabrication.json) | App consumer | Browser regression |
 |---|---|---|---|
-| anvil-2114-threaded-tee-run-takeoff | 5672e17b13b7d1cf5dd8315eb78c78dee5c934c9 | Pipefitting → Fitting takeoff and cut length → Anvil 2114 threaded tee — run end | Anvil 2114 tee run ends use the source dimension and independent thread makeup |
+| anvil-2114-threaded-tee-run-takeoff | 72ac014c6b00268a20d643ebe2c5ae5187e00b6f | Pipefitting → Fitting takeoff and cut length → Anvil 2114 threaded tee — run end | Anvil 2114 tee run ends use the source dimension and independent thread makeup |
 | P5-M-06-darcy-straight-pipe-head | 44a26d238550d458ecf17663a139a9bef3f1d274 | Mechanical → Straight-pipe friction head and searchable formula | Darcy friction head matches reference cases in US and metric units |
 | P5-M-05-actual-id-flow-velocity | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Mechanical → Hydronic pipe velocity and flow | hydronic velocity record reaches the Mechanical calculator in US and metric units |
 | P5-001-hydronic-sensible-heat-rate | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Mechanical → Hydronic heat transfer & required GPM | hydronic forward and inverse with explicit fluid models |
