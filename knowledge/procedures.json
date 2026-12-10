@@ -417,7 +417,11 @@
         },
         "SMAW": {
           "printedActualDepositIn": 0.125,
-          "printedMaximumDepositIn": 0.25
+          "printedMaximumDepositIn": 0.25,
+          "actualFNumber": 4,
+          "printedRangeFNumbers": [1, 2, 3, 4],
+          "actualBacking": "GTAW weld metal",
+          "rangeRequiresBacking": true
         }
       },
       "corroboration": {
@@ -425,9 +429,15 @@
         "section": "Qualification Ranges for UA Weld Tests, PDF p. 2 of 7, UA-10 row. Edition/date not established.",
         "finding": "Both process-specific maximum deposits agree with the packet form."
       },
-      "conflict": "The form includes F-1 through F-4 in its SMAW range. The summary lists F-3 and F-4. Refer scope questions to the issuing program and suppress automatic filler-group eligibility for this test.",
+      "conflict": "The blank form includes F-1 through F-4 with backing in its SMAW range. The separate UA summary lists F-3 and F-4 with backing. The 2025 QW-433 comparison supports the form for this backed test. The public UA packet does not identify the applicable Section IX edition or explain the summary omission.",
+      "sectionIXComparison": {
+        "edition": "ASME BPVC Section IX, 2025",
+        "sourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/bpvc-ix-bpvc-section-ix-welding-brazing-fusing-qualifications/2025/print-book",
+        "section": "QW-433, printed p. 205, qualified-with column for F-No. 4 with backing.",
+        "finding": "The column marks F-1, F-2, F-3 and F-4 with backing. The without-backing rows are blank for all four in that column. This compares welder performance scope. It neither changes the test electrode nor authorizes a job WPS."
+      },
       "limitations": "The fractional GTAW instruction and the decimal on the form differ by 0.00075 in. Retain each as printed. The doubled deposits below check this particular form only. The blank form supplies no individual test result. Use only for UA member test preparation. No production WPS, arc voltage or travel speed established.",
-      "readiness": "Integration can display the process-specific instruction and printed deposits separately in UA-10 drafts and link the publisher pages. Preserve saved and custom drafts.",
+      "readiness": "Display the instruction, blank-form deposits and backed SMAW performance range in UA-10 drafts and exports. Confirm job eligibility from the signed qualification record, applicable code edition and governing WPS.",
       "workedTests": [
         {
           "description": "Printed deposits sum to coupon wall",
