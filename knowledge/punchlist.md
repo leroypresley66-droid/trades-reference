@@ -334,6 +334,7 @@ v2.104 adds phrase and paragraph-number lookup within the open public or on-devi
 
 | Register ID | Source blob (fabrication.json) | App consumer | Browser regression |
 |---|---|---|---|
+| P5-M-06-darcy-straight-pipe-head | 44a26d238550d458ecf17663a139a9bef3f1d274 | Mechanical → Straight-pipe friction head and searchable formula | Darcy friction head matches reference cases in US and metric units |
 | P5-M-05-actual-id-flow-velocity | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Mechanical → Hydronic pipe velocity and flow | hydronic velocity record reaches the Mechanical calculator in US and metric units |
 | P5-001-hydronic-sensible-heat-rate | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Mechanical → Hydronic heat transfer & required GPM | hydronic forward and inverse with explicit fluid models |
 | P3-rolling-offset-navy | 8a0bde04f1189915a9bf56688f4a734dd8c412c8 | Pipe → Rolling offset | rolling offset dedicated calculator: travel, advance and invalid inputs |
