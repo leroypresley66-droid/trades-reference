@@ -35,26 +35,42 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 @media(max-width:600px){#fitCard .fitEnds{grid-template-columns:1fr}}
 </style>
 <style>.code-reader {margin:12px 0}.code-reader summary {cursor:pointer;font-weight:650;padding:8px 0}.code-reader .page-controls {display:flex;align-items:center;flex-wrap:wrap;gap:6px}.page-controls label {display:inline-flex;align-items:center;gap:5px}.page-controls input {width:5em}.scan-view {overflow:auto;max-height:72vh}.scan-view img {display:block;width:100%;height:auto}.scan-view.zoomed img {width:1200px;max-width:none}.pdf-reader{margin:12px 0}.pdf-reader summary{cursor:pointer;padding:8px 0}.pdf-reader canvas{display:block;width:100%;height:auto}.pdf-reader .zoomed canvas{width:1400px;max-width:none}.pdf-reader .page-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.public-pdf-frame{width:100%;height:70vh;border:0}</style>
+<style>
+main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+#fieldNav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,160px));justify-content:center;gap:6px;margin:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:#18181b}
+#fieldNav button{min-height:48px;background:#27272a;color:#fafafa;border:1px solid #71717a;font-weight:650}
+#fieldNav button[aria-current=page]{background:#e6fffa;color:#134e4a;border:2px solid #14b8a6}
+#toolDirectory #tabs{position:static;background:transparent;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));white-space:normal;overflow:visible}
+#toolDirectory #tabs button{min-height:56px;text-align:left;font-weight:650}
+#tabs [hidden]{display:none}
+body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:white;color:black;text-decoration:underline}
+@media print{#fieldNav{display:none}main{padding-bottom:0}}
+</style>
 </head>
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.123</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.124</div>
 </header>
 <main>
-<nav id="tabs">
-<button data-tab="dashboard" class="active">Dashboard</button>
+<nav id="fieldNav" aria-label="Main navigation">
+<button type="button" data-screen="dashboard" aria-current="page">Home</button>
+<button type="button" data-screen="toolDirectory">Tools</button>
+<button type="button" data-screen="notes">Records</button>
+</nav>
+<section id="toolDirectory" class="hidden"><h2>Tools</h2><nav id="tabs" aria-label="Trade and reference tools">
+<button hidden data-tab="dashboard" class="active">Dashboard</button>
 <button data-tab="welding">Welding</button>
-<button data-tab="records">Welding Records</button>
+<button hidden data-tab="records">Welding Records</button>
 <button data-tab="procedures">Generic Welding Procedures</button>
 <button data-tab="automation">Automation</button><button data-tab="pipe">Pipefitting</button>
 <button data-tab="mechanical">Mechanical</button><button data-tab="formulas">Formulas &amp; Reference</button>
 <button data-tab="codes">Codes & Sources</button>
-<button data-tab="notes">My Notes</button>
-</nav>
+<button hidden data-tab="notes">My Notes</button>
+</nav></section>
 
 <section id="dashboard"><div class="card" id="fieldFinder"><h2>Find a field tool</h2><label for="fieldSearch">Search tools and references</label><input id="fieldSearch" type="search" placeholder="e.g. flange, offset, TIG" autocomplete="off"><div id="fieldCodeMatch" hidden></div><div id="fieldMatches" class="field-list" aria-live="polite"></div><h3>Favorites</h3><div id="fieldFavorites" class="field-list"></div><h3>Recently opened</h3><div id="fieldRecent" class="field-list"></div></div><div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Machine duty cycle">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Preliminary procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.123</p></div><div class="card">
+<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Machine duty cycle">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Preliminary procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.124</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -129,7 +145,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 <label>Finished measurement (optional)<input id="ordFinished" maxlength="240" placeholder="e.g. Header centerline to flange face, along branch, 18 in"></label>
 <button type="button" id="ordSave">Save list to My Notes</button>
 <p id="ordStatus" role="status"></p></details></section><p class="small">Sizes above 24 in are actual OD presets, not certified nominal pipe dimensions. Override with measured OD when needed. Set-on branch OD against header OD. Choose a reference arrow along the header and measure the angle from it to the branch pointing outward. Sight down the branch from its free end: put 0° on the side facing back along the header arrow, then number clockwise. Use a square reference line on the branch with enough end stock. At each station measure the listed ordinate from that line toward the header end. Zero is the shortest listed station. Allow separately for bevel, root gap and fit-up.</p></div>
-<div class="card" id="fitCard"><h2>Fitting takeoff and cut length</h2><div class="grid"><label>Input and output units<select id="fitUnits"><option value="in">Inches</option><option value="mm">Millimetres</option></select></label><label>NPS<select id="fitNps"><option>1/8</option><option>1/4</option><option>3/8</option><option selected>1/2</option><option>3/4</option><option>1</option><option>1-1/4</option><option>1-1/2</option><option>2</option><option>2-1/2</option><option>3</option><option>3-1/2</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label></div><div class="fitEnds"><fieldset><legend>First end</legend><label>First fitting<select id="fitA" onchange="pipeFitDefaults('A')"></select></label><div id="fitJointA" hidden><p id="fitBasisA" class="small"></p>
+<div class="card" id="fitCard" data-search-terms="cut a spool cut pipe to length"><h2>Fitting takeoff and cut length</h2><div class="grid"><label>Input and output units<select id="fitUnits"><option value="in">Inches</option><option value="mm">Millimetres</option></select></label><label>NPS<select id="fitNps"><option>1/8</option><option>1/4</option><option>3/8</option><option selected>1/2</option><option>3/4</option><option>1</option><option>1-1/4</option><option>1-1/2</option><option>2</option><option>2-1/2</option><option>3</option><option>3-1/2</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option></select></label></div><div class="fitEnds"><fieldset><legend>First end</legend><label>First fitting<select id="fitA" onchange="pipeFitDefaults('A')"></select></label><div id="fitJointA" hidden><p id="fitBasisA" class="small"></p>
 <label><span id="fitAdjustmentLabelA"></span> (<span class="fitUnit">in</span>)<input type="number" step="any" min="0" id="fitAdjustmentA"></label>
 <label id="fitDepthLabelA" hidden>Measured socket depth, if needed (<span class="fitUnit">in</span>)<input type="number" step="any" min="0" id="fitDepthA"></label></div><label>First effective takeoff (<span class="fitUnit">in</span>)<input id="fitTA" type="number" step="any" min="0"></label></fieldset><fieldset><legend>Second end</legend><label>Second fitting<select id="fitB" onchange="pipeFitDefaults('B')"></select></label><div id="fitJointB" hidden><p id="fitBasisB" class="small"></p>
 <label><span id="fitAdjustmentLabelB"></span> (<span class="fitUnit">in</span>)<input type="number" step="any" min="0" id="fitAdjustmentB"></label>
@@ -266,7 +282,7 @@ input,select,textarea{width:100%;box-sizing:border-box;padding:9px;margin-top:5p
 
 <section id="notes" class="hidden">
 <div class="card">
-<h2>Saved Reference Notes</h2><p>Backups are local JSON files. Export before restoring, clearing browser data or changing devices. No automatic cloud backup.</p>
+<h2>Saved Reference Notes</h2><button type="button" id="openWeldRecords" onclick="showFieldScreen('records')">Welding records and saved procedures</button><p>Backups are local JSON files. Export before restoring, clearing browser data or changing devices. No automatic cloud backup.</p>
 <label>Search all records<input id="search" oninput="render()" placeholder="Material, WPS, code, machine..."></label><button onclick="backup()">Export backup</button><label>Restore backup (replaces records)<input type="file" accept=".json" onchange="restore(this)"></label><div id="allNotes"></div>
 </div>
 </section>
@@ -983,12 +999,19 @@ function rotaryFieldCalc(){
 const $=id=>document.getElementById(id);
 const get=k=>JSON.parse(localStorage.getItem(k)||"[]");
 const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
- $(""+b.dataset.tab).classList.remove("hidden");
- document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active")); b.classList.add("active");
- render();
-});
+function showFieldScreen(id) {
+  document.querySelectorAll('main>section').forEach(section => section.classList.toggle('hidden', section.id !== id));
+  const primary = id === 'dashboard' ? 'dashboard' : ['notes','records'].includes(id) ? 'notes' : 'toolDirectory';
+  document.querySelectorAll('#fieldNav button').forEach(button => {
+    if (button.dataset.screen === primary) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('#tabs button').forEach(button => button.classList.toggle('active', button.dataset.tab === id));
+  render();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('#fieldNav button').forEach(button => button.onclick = () => showFieldScreen(button.dataset.screen));
+document.querySelectorAll('#tabs button').forEach(button => button.onclick = () => showFieldScreen(button.dataset.tab));
 function saveWeld(){let x=get("welds");x.push({date:new Date().toLocaleString(),process:$("wproc").value,material:$("wmat").value,thickness:$("wthick").value,position:$("wpos").value,amps:$("wamp").value,voltage:$("wvolt").value,notes:$("wnotes").value});put("welds",x);render()}
 function saveCode(){let x=get("codes");x.push({date:new Date().toLocaleString(),org:$("org").value,code:$("code").value,edition:$("edition").value,section:$("section").value,url:$("url").value,notes:$("cnotes").value});put("codes",x);render()}
 function saveNote(type){let val=type==="Pipefitting"?$("pnote").value:$("mnote").value;let x=get("notes");x.push({date:new Date().toLocaleString(),type,text:val});put("notes",x);render()}
@@ -1431,7 +1454,7 @@ function initFieldFinder(){
  try{const p=JSON.parse(localStorage.getItem(key)||'null');if(p&&typeof p==='object'){for(const k of ['favorites','recent','history'])if(Array.isArray(p[k]))state[k]=p[k];state.enabled=p.enabled!==false;}}catch(e){}
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(e){get('fieldStatus').textContent='Local storage unavailable; changes may not persist.';}};
  const tools=[];
- document.querySelectorAll('main>section:not(#dashboard)').forEach(sec=>{const tab=document.querySelector('#tabs [data-tab="'+sec.id+'"]');if(!tab)return;sec.querySelectorAll('.card').forEach((card,i)=>{const h=card.querySelector('h2,h3,summary');if(!h)return;tools.push({id:sec.id+':'+i,title:h.textContent.trim(),tab:tab.textContent.trim(),card,sec,search:(h.textContent+' '+tab.textContent+' '+card.textContent).toLowerCase()});});});
+ document.querySelectorAll('main>section:not(#dashboard)').forEach(sec=>{const tab=document.querySelector('#tabs [data-tab="'+sec.id+'"]');if(!tab)return;sec.querySelectorAll('.card').forEach((card,i)=>{const h=card.querySelector('h2,h3,summary');if(!h)return;tools.push({id:sec.id+':'+i,title:h.textContent.trim(),tab:tab.textContent.trim(),card,sec,search:(h.textContent+' '+tab.textContent+' '+(card.dataset.searchTerms||'')+' '+card.textContent).toLowerCase()});});});
  const byId=id=>tools.find(t=>t.id===id);
  function open(t){document.querySelector('#tabs [data-tab="'+t.sec.id+'"]').click();if(t.card.tagName==='DETAILS')t.card.open=true;for(let p=t.card.parentElement;p&&p!==t.sec;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;t.card.scrollIntoView({block:'start'});state.recent=[t.id,...state.recent.filter(x=>x!==t.id)].slice(0,8);save();draw();}
  function list(id,items,empty){const el=get(id);el.replaceChildren();if(!items.length){const p=document.createElement('p');p.className='small';p.textContent=empty;el.append(p);return;}for(const t of items){const row=document.createElement('div');row.className='field-entry';const b=document.createElement('button');b.type='button';b.textContent=t.title+' · '+t.tab;b.onclick=()=>open(t);const star=document.createElement('button');star.type='button';const active=state.favorites.includes(t.id);star.textContent=active?'★':'☆';star.setAttribute('aria-label',(active?'Remove favorite: ':'Add favorite: ')+t.title);star.setAttribute('aria-pressed',String(active));star.onclick=()=>{state.favorites=active?state.favorites.filter(x=>x!==t.id):[...state.favorites,t.id];save();draw();};row.append(b,star);el.append(row);}}
@@ -1454,7 +1477,7 @@ function set(id){const el=$(id),v=p.weld?.[id];if(typeof v==='string'&&Array.fro
 if(remember.checked&&p.weld){['industrialMachine','industrialProcess','industrialMaterial','industrialThickness'].forEach(set);filterIndustrialFillers();set('indWire');quickGas();['indGas','indPol','indCTWD','indPos'].forEach(set)}
 theme.onchange=()=>{document.body.dataset.fieldTheme=theme.value;save()};remember.onchange=save;ids.forEach(id=>$(id).addEventListener('change',save));$('fieldClear').onclick=()=>{remember.checked=false;save();$('fieldStatus').textContent='Remembered selections cleared; current form unchanged.'};
 document.querySelectorAll('[data-field-tab]').forEach(b=>b.onclick=()=>{document.querySelector('#tabs button[data-tab="'+b.dataset.fieldTab+'"]').click();const section=$(b.dataset.fieldTab),h=Array.from(section.querySelectorAll('h2,h3')).find(h=>h.textContent.startsWith(b.dataset.fieldHeading));if(h){const target=h.closest('.card')||h;if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView({block:'start'})}else window.scrollTo(0,0)});
-document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{window.scrollTo(0,0);b.scrollIntoView({block:'nearest',inline:'nearest'})}));
+
 $('fieldUpdate').onclick=async()=>{const status=$('fieldStatus');if(!('serviceWorker'in navigator)){status.textContent='Offline updates not supported by this browser.';return}try{const reg=await navigator.serviceWorker.getRegistration();if(!reg){status.textContent='Offline cache not registered.';return}await reg.update();status.textContent=reg.waiting||reg.installing?'Update found; reopen app after installation.':'Update check completed. Reopen app to load any newly activated version.'}catch(e){status.textContent='Update check failed; check internet connection.'}};
 }
 pgLoadStickRecord();pgPassChoices();initPipeTools();render();filterIndustrialFillers();initFieldMode();initFormulaCalculators();initMaterialWeights();initFieldFinder();if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(console.error);
