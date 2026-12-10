@@ -387,6 +387,77 @@
         "preheat": "°F",
         "bevel": "degrees per side"
       }
+    },
+    {
+      "id": "ua-10-member-test-process-deposits-201806",
+      "roadmapId": "P2-W-08",
+      "type": "UA test specification and blank welder performance record",
+      "sourceUrl": "https://legacy.uanet.org/pdfaccess/pdf/ua10.pdf#page=3",
+      "edition": "United Association UA-10, revision 06.2018",
+      "section": "PDF p. 2 inspection hold point 6, p. 3 initial and balance welding conditions, p. 4 deposited weld thickness and filler metal F-number rows (actual and range columns).",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "applicability": "UA member test preparation for the fixed 6G SA-106 NPS 2 Schedule 80 coupon with 0.218 in wall. Manual uphill GTAW followed by SMAW.",
+      "units": {
+        "thickness": "in"
+      },
+      "testInstruction": {
+        "gtawFiller": "ER70S-2",
+        "initialDepositIn": "3/32",
+        "smawFiller": "E7018",
+        "remainingDeposit": "Balance of groove",
+        "hotPass": "Page 2 calls for inspection before and after the hot pass. Page 3 assigns processes by deposited thickness and does not identify which process makes the hot pass."
+      },
+      "blankPerformanceForm": {
+        "sourceUrl": "https://legacy.uanet.org/pdfaccess/pdf/ua10.pdf#page=4",
+        "GTAW": {
+          "printedActualDepositIn": 0.093,
+          "printedMaximumDepositIn": 0.186
+        },
+        "SMAW": {
+          "printedActualDepositIn": 0.125,
+          "printedMaximumDepositIn": 0.25
+        }
+      },
+      "corroboration": {
+        "sourceUrl": "https://legacy.uanet.org/pdf/cert/welder/qual_ranges.pdf#page=2",
+        "section": "Qualification Ranges for UA Weld Tests, PDF p. 2 of 7, UA-10 row. Edition/date not established.",
+        "finding": "Both process-specific maximum deposits agree with the packet form."
+      },
+      "conflict": "The form includes F-1 through F-4 in its SMAW range. The summary lists F-3 and F-4. Refer scope questions to the issuing program and suppress automatic filler-group eligibility for this test.",
+      "limitations": "The fractional GTAW instruction and the decimal on the form differ by 0.00075 in. Retain each as printed. The doubled deposits below check this particular form only. The blank form supplies no individual test result. Use only for UA member test preparation. No production WPS, arc voltage or travel speed established.",
+      "readiness": "Integration can display the process-specific instruction and printed deposits separately in UA-10 drafts and link the publisher pages. Preserve saved and custom drafts.",
+      "workedTests": [
+        {
+          "description": "Printed deposits sum to coupon wall",
+          "input": "0.093 + 0.125",
+          "expected": 0.218,
+          "actual": 0.218,
+          "passed": true
+        },
+        {
+          "description": "Reproduce printed GTAW maximum",
+          "input": "2 × 0.093",
+          "expected": 0.186,
+          "actual": 0.186,
+          "passed": true
+        },
+        {
+          "description": "Reproduce printed SMAW maximum",
+          "input": "2 × 0.125",
+          "expected": 0.25,
+          "actual": 0.25,
+          "passed": true
+        },
+        {
+          "description": "Difference between instruction and form",
+          "input": "3/32 − 0.093",
+          "expected": 0.00075,
+          "actual": 0.00075,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
