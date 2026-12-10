@@ -13,7 +13,8 @@
   card.addEventListener('input',clearResult);
   card.addEventListener('change',clearResult);
   angle.addEventListener('input', () => {
-    size.disabled = series.disabled = angle.valueAsNumber !== 45;
+    series.disabled = angle.valueAsNumber !== 45;
+    size.disabled = series.disabled || series.value === 'measured';
     size.value = first.value = second.value = '';
     $('rollNotice').textContent = '';
   });

@@ -1,12 +1,18 @@
 function setupElbow45Picker(series, size, unit, first, second, notice) {
   for (const [key,label] of Object.entries(elbow45Labels)) series.add(new Option(label,key));
+  series.add(new Option('Measured takeouts · other fitting','measured'));
   for (const nps of pipeSizes) size.add(new Option(nps,nps));
   function fill() {
     const inches = fitLookup[series.value]?.[pipeSizes.indexOf(size.value)];
     first.value = second.value = inches == null ? '' : fitDisplay(inches * (unit.value === 'mm' ? 25.4 : 1));
     notice.textContent = elbow45Notice(series.value,size.value);
   }
-  series.addEventListener('change',fill);
+  series.addEventListener('change', () => {
+    const manual = series.value === 'measured';
+    size.disabled = manual || series.disabled;
+    if (manual) size.value = '';
+    fill();
+  });
   size.addEventListener('change',fill);
 }
 (() => {

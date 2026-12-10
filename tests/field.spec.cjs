@@ -1471,3 +1471,18 @@ test('older Shaw draft preserves a measured override and asks to confirm the dis
   await expect(page.locator('#offset45B')).toHaveValue('0.5');
   await expect(page.locator('#offset45Notice')).toContainText('7/16');
 });
+
+test('other fitting series takes measured dimensions without requiring a pipe NPS',async({page})=>{
+  await start(page);
+  await tab(page,'pipe');
+  const card=page.locator('#offset45Card');
+  await card.locator('#offset45Size').selectOption('3/4');
+  await card.locator('#offset45Series').selectOption('measured');
+  await expect(card.locator('#offset45Size')).toBeDisabled();
+  await expect(card.locator('#offset45A')).toBeEmpty();
+  await card.locator('#offset45A').fill('1');
+  await card.locator('#offset45B').fill('1.5');
+  await card.locator('#offset45Distance').fill('10');
+  await card.locator('.calcAction').click();
+  await expect(card.locator('#offset45Result')).toContainText('11.642 in');
+});
