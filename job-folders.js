@@ -26,6 +26,58 @@ function withJobLock(change) {
   return navigator.locks ? navigator.locks.request('trades-job-folders', change) : change();
 }
 
+// Older entries stored the displayed measurement labels and select-option text.
+function jobInputLabel(field) {
+  const label = field.labels?.[0]?.cloneNode(true);
+  if (!label) return '';
+  label.querySelectorAll('input, select').forEach(control => control.remove());
+  const end = field.closest('fieldset')?.querySelector('legend')?.textContent;
+  return (end ? end + ' · ' : '') + label.textContent.trim();
+}
+
+function useJobEntry(entry, cardId, folder) {
+  const task = calculatorTasks.valid(entry.task) ? entry.task : null;
+  const labels = new Map();
+  const review = [];
+  if (!task) {
+    for (const line of entry.inputs.split('\n')) {
+      const split = line.indexOf(': ');
+      if (split < 0) { if (line) review.push(line); continue; }
+      labels.set(line.slice(0, split), line.slice(split+2));
+    }
+  }
+  const oldShaw = !task && cardId === 'offset45Card' && !labels.has('45° elbow series');
+  const measuredTrim = !task && cardId === 'trimElbowCard' && !labels.has('Elbow type') &&
+    [...labels.keys()].some(label => label.startsWith('Full 90° inside arc'));
+  function readValue(field) {
+    if (task) return task.values[field.id];
+    if (oldShaw && field.id === 'offset45Series') return shaw45;
+    if (measuredTrim && field.id === 'trimBasis') return 'measured';
+    const label = jobInputLabel(field);
+    const text = labels.get(label);
+    if (text === undefined) return '';
+    labels.delete(label);
+    if (oldShaw && ['offset45A','offset45B'].includes(field.id) &&
+        oldShawDefault($('offset45Size').value, $('offset45Unit').value, text)) {
+      review.push(label);
+      return '';
+    }
+    if (field.tagName !== 'SELECT') return text;
+    const key = text === 'Weldbend STD 45° LR elbow' ? weldbend45 : text;
+    const option = Array.from(field.options).find(option => option.textContent === text || option.value === key);
+    if (option) return option.value;
+    review.push(label + ': ' + text);
+    return '';
+  }
+  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id);
+  review.push(...unavailable, ...labels.keys());
+  calculatorTasks.remember(cardId);
+  const note = $(cardId).querySelector('.jobCopyNote');
+  note.hidden = false;
+  note.textContent = 'Starting from ' + folder.name + '. Calculate to save a new copy.';
+  if (review.length) note.textContent += ' Review saved inputs that could not be matched: ' + review.join(', ') + '.';
+}
+
 function renderJobFolders() {
   const container = $('jobFolders');
   const query = $('search').value.trim().toLowerCase();
@@ -51,6 +103,15 @@ function renderJobFolders() {
       snapshot.className = 'jobSnapshot';
       snapshot.textContent = [entry.date, entry.result, entry.inputs].join('\n\n');
       item.append(title, snapshot);
+      const cardId = calculatorTasks.valid(entry.task) ? entry.task.card :
+        calculatorTasks.cardIds.find(id => $(id).querySelector('h2').textContent === entry.title);
+      if (cardId) {
+        const reuse = document.createElement('button');
+        reuse.type = 'button';
+        reuse.textContent = 'Use as starting point';
+        reuse.onclick = () => useJobEntry(entry, cardId, folder);
+        item.append(reuse);
+      }
       row.append(item);
     }
     container.append(row);
@@ -66,7 +127,7 @@ function renderJobFolders() {
     name.required = create;
     $('jobError').textContent = '';
   }
-  function open(entry, feedback) {
+  function open(entry, feedback, sourceFolder) {
     pending = entry;
     status = feedback;
     select.replaceChildren();
@@ -74,8 +135,9 @@ function renderJobFolders() {
       for (const folder of readJobFolders()) select.add(new Option(folder.name, folder.id));
     }
     select.add(new Option('New job folder…', ''));
+    if (sourceFolder) select.value = Array.from(select.options).some(option => option.value === sourceFolder) ? sourceFolder : '';
     $('jobSelectLabel').hidden = !entry;
-    $('jobHeading').textContent = entry ? 'Save to job' : 'Create job folder';
+    $('jobHeading').textContent = entry ? (sourceFolder ? 'Save new copy to job' : 'Save to job') : 'Create job folder';
     $('jobSubmit').textContent = entry ? 'Save' : 'Create';
     name.value = '';
     chooseFolder();
@@ -115,10 +177,14 @@ function renderJobFolders() {
     }
   };
 
-  for (const [cardId, resultId] of [['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['weldSettingsCard','recResult']]) {
+  for (const [cardId, resultId] of [['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['weldSettingsCard','recResult']]) {
     const card = $(cardId), result = $(resultId);
     const weld = cardId === 'weldSettingsCard';
     const save = document.createElement('button'), message = document.createElement('span');
+    const copyNote = document.createElement('p');
+    copyNote.className = 'small jobCopyNote';
+    copyNote.hidden = true;
+    card.querySelector('summary').after(copyNote);
     save.type = 'button';
     save.textContent = 'Save to job';
     save.hidden = true;
@@ -132,6 +198,7 @@ function renderJobFolders() {
     }
     new MutationObserver(() => {
       save.hidden = !hasResult();
+      save.textContent = calculatorTasks.sourceFolder(cardId) ? 'Save as new copy' : 'Save to job';
       message.textContent = '';
     }).observe(result, {childList:true, subtree:true, characterData:true});
     save.onclick = () => {
@@ -139,17 +206,16 @@ function renderJobFolders() {
       const inputs = [];
       for (const field of card.querySelectorAll('input, select')) {
         if (!field.value || field.closest('[hidden]') || field.id === 'mfgPairSelect') continue;
-        const label = field.labels?.[0]?.cloneNode(true);
+        const label = jobInputLabel(field);
         if (!label) continue;
-        label.querySelectorAll('input, select').forEach(control => control.remove());
-        const end = field.closest('fieldset')?.querySelector('legend')?.textContent;
         const value = field.selectedOptions?.[0]?.textContent || field.value;
-        inputs.push((end ? end + ' · ' : '') + label.textContent.trim() + ': ' + value);
+        inputs.push(label + ': ' + value);
       }
       const notes = weld ? anchor.textContent : card.querySelector('#hvResultLabel')?.textContent;
       const resultText = weld ? [result.innerText, notes] : [notes, result.innerText];
       open({title:card.querySelector('h2').textContent, date:new Date().toISOString(),
-        inputs:inputs.join('\n'), result:resultText.filter(Boolean).join('\n')}, message);
+        inputs:inputs.join('\n'), result:resultText.filter(Boolean).join('\n'),
+        task:calculatorTasks.capture(cardId)}, message, calculatorTasks.sourceFolder(cardId));
     };
   }
   $('search').addEventListener('input', renderJobFolders);

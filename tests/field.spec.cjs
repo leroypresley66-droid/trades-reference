@@ -1,12 +1,16 @@
 const {test,expect}=require('@playwright/test');
 async function start(page){const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/index.html');await expect(page.locator('#fieldSearch')).toBeVisible();return errors;}
-async function tab(page,id){
+async function tab(page,id,field){
   const primary = id === 'dashboard' ? 'dashboard' : ['records','notes'].includes(id) ? 'notes' : 'toolDirectory';
   await page.locator('#fieldNav [data-screen="'+primary+'"]').click();
   if (id === 'records') await page.locator('#openWeldRecords').click();
   if (primary === 'toolDirectory') await page.locator('#tabs [data-tab="'+id+'"]').click();
+  if (field) {
+    const card=page.locator('#'+id+' details.card').filter({has:page.locator(field)});
+    if (!await card.evaluate(el=>el.open)) await card.locator(':scope > summary').click();
+  }
 }
-async function formula(page,name){await tab(page,'formulas');const entry=page.locator('#formulas .formulaEntry').filter({has:page.getByText(name,{exact:true})});await entry.locator('summary').click();return entry;}
+async function formula(page,name){await tab(page,'formulas');const entry=page.locator('#formulas .formulaEntry').filter({has:page.getByText(name,{exact:true})});await entry.locator('xpath=..').locator(':scope > summary').click();await entry.locator(':scope > summary').click();return entry;}
 async function calculate(entry,values){const inputs=entry.locator('form input');for(let i=0;i<values.length;i++)await inputs.nth(i).fill(String(values[i]));await entry.getByRole('button',{name:'Calculate',exact:true}).click();return entry.locator('form .result');}
 test('startup, every tab and formula initialization',async({page})=>{const errors=await start(page);for(const id of ['welding','records','procedures','automation','pipe','mechanical','formulas','codes','notes','dashboard']){await tab(page,id);await expect(page.locator('#'+id)).toBeVisible();}await expect(page.locator('#formulas .formulaEntry form')).toHaveCount(34);expect(errors).toEqual([]);});
 test('circle area with mixed units and output conversion',async({page})=>{await start(page);const e=await formula(page,'Circle area');await e.locator('form select').nth(0).selectOption('mm');const r=await calculate(e,[50.8]);await expect(r).toContainText('3.14159265 in²');await e.locator('form select').nth(1).selectOption('cm²');await expect(r).toContainText('20.268');});
@@ -16,16 +20,16 @@ test('search and favorite persistence',async({page})=>{await start(page);await p
 test('offline cached reload and calculation',async({page,context})=>{await start(page);await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);await context.setOffline(true);try{await page.reload();const e=await formula(page,'Square area');await expect(await calculate(e,[4])).toContainText('16 in²');}finally{await context.setOffline(false);}});
 test('cache version matches app',async({request})=>{const html=await (await request.get('/index.html')).text();const sw=await (await request.get('/sw.js')).text();const version=html.match(/v(\d+)\.(\d+)/);expect(version).not.toBeNull();expect(sw).toContain('trades-v'+version[1]+version[2]);});
 
-test('rotary production calculations and invalid efficiency',async({page})=>{const errors=await start(page);await tab(page,'automation');await page.evaluate(()=>{for(const [id,v] of Object.entries({autoDia:12.75,autoSec:190,autoAmps:228,autoVolts:29,autoWfs:405,autoThermal:''}))document.getElementById(id).value=v;rotaryFieldCalc();});const r=page.locator('#autoFieldResult');await expect(r).toContainText('12.65');await expect(r).toContainText('31.36');await expect(r).toContainText('106.88');await page.evaluate(()=>{document.getElementById('autoThermal').value=1.1;rotaryFieldCalc();});await expect(r).toContainText('at most 1');expect(errors).toEqual([]);});
+test('rotary production calculations and invalid efficiency',async({page})=>{const errors=await start(page);await tab(page,'automation','#autoDia');await page.evaluate(()=>{for(const [id,v] of Object.entries({autoDia:12.75,autoSec:190,autoAmps:228,autoVolts:29,autoWfs:405,autoThermal:''}))document.getElementById(id).value=v;rotaryFieldCalc();});const r=page.locator('#autoFieldResult');await expect(r).toContainText('12.65');await expect(r).toContainText('31.36');await expect(r).toContainText('106.88');await page.evaluate(()=>{document.getElementById('autoThermal').value=1.1;rotaryFieldCalc();});await expect(r).toContainText('at most 1');expect(errors).toEqual([]);});
 test('carbon equivalent calculation and missing chemistry',async({page})=>{const errors=await start(page);await tab(page,'procedures');await page.evaluate(()=>{for(const [k,v] of Object.entries({C:.2,Mn:1.2,Cr:.1,Mo:.05,V:.05,Ni:.15,Cu:.15}))document.getElementById('pgce_'+k).value=v;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toHaveText(/IIW CE = 0.460%/);await page.evaluate(()=>{document.getElementById('pgce_C').value='';pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('Enter all seven');expect(errors).toEqual([]);});
-test('duty rating lookup and unsupported wire speed',async({page})=>{const errors=await start(page);await tab(page,'welding');await page.evaluate(()=>{for(const [id,v] of Object.entries({dutyMachine:'Miller XMT 400 ArcReach',dutySupply:'1low',dutyMode:'amps',dutyV:29,dutyA:228}))document.getElementById(id).value=v;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('4 minutes');await page.evaluate(()=>{document.getElementById('dutyMode').value='wire';document.getElementById('dutyA').value=600;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('No matching measured');expect(errors).toEqual([]);});
+test('duty rating lookup and unsupported wire speed',async({page})=>{const errors=await start(page);await tab(page,'welding','#dutyMachine');await page.evaluate(()=>{for(const [id,v] of Object.entries({dutyMachine:'Miller XMT 400 ArcReach',dutySupply:'1low',dutyMode:'amps',dutyV:29,dutyA:228}))document.getElementById(id).value=v;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('4 minutes');await page.evaluate(()=>{document.getElementById('dutyMode').value='wire';document.getElementById('dutyA').value=600;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('No matching measured');expect(errors).toEqual([]);});
 
 test('WPS optional second thickness and draft update',async({page})=>{const errors=await start(page);await tab(page,'procedures');page.on('dialog',d=>d.accept(d.type()==='prompt'?'Regression draft':undefined));const result=await page.evaluate(()=>{pgField();pgSet($('pg_thick2'),'');const missing=pgReview();pgSaveRecord();pgSaveRecord();return {missing,rows:get('procedures'),output:$('pg_output').innerText};});expect(result.missing.some(x=>/second.*thickness/i.test(x))).toBe(false);expect(result.rows).toHaveLength(1);expect(result.output).toContain('PRELIMINARY DRAFT');expect(errors).toEqual([]);});
 test('WPS numbering ledger survives backup restore',async({page})=>{await start(page);await tab(page,'procedures');page.on('dialog',d=>d.accept());const result=await page.evaluate(async()=>{const data={version:3,wpsNumberLedger:{GTAW:12}};keys.forEach(k=>data[k]=get(k));data.procedures=[{title:'Draft',date:'test',text:'Draft',format:'wps-v1',fields:{number:'GTAW-005',revision:'0'},passes:{Root:{process:'GTAW'}}}];await restore({files:[new File([JSON.stringify(data)],'backup.json')],value:'x'});return {next:pgNextNumber('GTAW',get('procedures'),pgLedger()),rows:get('procedures')};});expect(result.next).toBe('GTAW-013');expect(result.rows).toHaveLength(1);});
 
 
 test('rolling offset dedicated calculator: travel, advance and invalid inputs',async({page})=>{
- const errors=await start(page);await tab(page,'pipe');
+ const errors=await start(page);await tab(page,'pipe','#rise');
  const r=page.locator('#offsetResult');
  async function run(a,b,c){for(const [id,v] of [['rise',a],['roll',b],['angle',c]])await page.locator('#'+id).fill(String(v));await page.locator('button[onclick="offset()"]').click();}
  await run(12,9,45);await expect(r).toContainText('True offset: 15.000 in; centerline travel: 21.213 in; advance: 15.000 in');
@@ -49,7 +53,7 @@ test('rolling offset formula library: matching geometry and mixed output units',
 test('carbon equivalent rejects impossible combined chemistry',async({page})=>{await start(page);await tab(page,'procedures');await page.evaluate(()=>{for(const [k,v] of Object.entries({C:60,Mn:50,Cr:0,Mo:0,V:0,Ni:0,Cu:0}))document.getElementById('pgce_'+k).value=v;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('total exceeds 100 weight percent');await page.evaluate(()=>{for(const k of ['C','Mn','Cr','Mo','V','Ni','Cu'])document.getElementById('pgce_'+k).value=0;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('IIW CE = 0.000%');});
 
 test('welding reference points are not interpolated and missing WFS stays missing',async({page})=>{
- await start(page);await tab(page,'welding');
+ await start(page);await tab(page,'welding','#industrialMachine');
  const result=await page.evaluate(()=>{
   const points=referencePointRows([[175,145,'22–25'],[250,185,'23–28']]);
   const selections={industrialMaterial:'Carbon steel',industrialProcess:'GMAW short circuit',industrialThickness:'1/8 in',indWire:'ER70S-6 .035 in',indGas:'75% Ar / 25% CO2',indPol:'DCEP',indPos:'Flat'};
@@ -79,7 +83,7 @@ test('backup write failure rolls back record changes',async({page})=>{
  expect(result.after).toEqual(result.prior);expect(result.message).toContain('previous records retained');
 });
 test('heat input independent examples and invalid inputs',async({page})=>{
- await start(page);await tab(page,'welding');const out=page.locator('#heatResult');
+ await start(page);await tab(page,'welding','#heatResult');const out=page.locator('#heatResult');
  const run=async(v,a,s,e)=>{for(const [id,x] of Object.entries({v,a,s,e}))await page.locator('#'+id).fill(String(x));await page.locator('button[onclick="heat()"]').click();};
  await run(25,200,10,1);await expect(out).toHaveText('30.000');
  await run(25,200,10,.8);await expect(out).toHaveText('24.000');
@@ -91,7 +95,7 @@ test('heat input independent examples and invalid inputs',async({page})=>{
 });
 
 test('hydronic forward and inverse with explicit fluid models',async({page})=>{
- const errors=await start(page);await tab(page,'mechanical');const out=page.locator('#hydResult');
+ const errors=await start(page);await tab(page,'mechanical','#hydDelta');const out=page.locator('#hydResult');
  const fill=async(id,v)=>page.locator('#'+id).fill(String(v));
  await fill('hydDelta',20);await fill('hydLoad',100000);await page.getByRole('button',{name:'Calculate required flow',exact:true}).click();await expect(out).toContainText('10 US GPM');await expect(out).toContainText('approximate cold-water');
  await fill('hydFlow',100);await fill('hydDelta',10);await page.getByRole('button',{name:'Calculate heat transfer',exact:true}).click();await expect(out).toContainText('500000 Btu/h');
@@ -99,7 +103,7 @@ test('hydronic forward and inverse with explicit fluid models',async({page})=>{
  await fill('hydLoad',500500);await page.getByRole('button',{name:'Calculate required flow',exact:true}).click();await expect(out).toContainText('100 US GPM');expect(errors).toEqual([]);
 });
 test('hydronic rejects missing, negative and zero inverse inputs',async({page})=>{
- const errors=await start(page);await tab(page,'mechanical');const out=page.locator('#hydResult');
+ const errors=await start(page);await tab(page,'mechanical','#hydDelta');const out=page.locator('#hydResult');
  const fill=async(id,v)=>page.locator('#'+id).fill(String(v));
  const heat=()=>page.getByRole('button',{name:'Calculate heat transfer',exact:true}).click();
  const flow=()=>page.getByRole('button',{name:'Calculate required flow',exact:true}).click();
@@ -112,7 +116,7 @@ test('hydronic rejects missing, negative and zero inverse inputs',async({page})=
  await fill('hydCp',1);await fill('hydFlow',-10);await heat();await expect(out).toContainText('finite nonnegative');expect(errors).toEqual([]);
 });
 test('existing fitting deductions use entered dimensions and reject impossible cuts',async({page})=>{
- await start(page);await tab(page,'pipe');
+ await start(page);await tab(page,'pipe','#fitDistance');
  await page.evaluate(()=>{for(const [id,value] of Object.entries({fitDistance:30,fitTA:3,fitTB:4,fitGap:.25}))document.getElementById(id).value=value;pipeFitCalc();});
  await expect(page.locator('#fitResult')).toContainText('22.750');
  await page.evaluate(()=>{document.getElementById('fitDistance').value=7;pipeFitCalc();});await expect(page.locator('#fitResult')).toContainText('nonpositive cut length');
@@ -120,11 +124,11 @@ test('existing fitting deductions use entered dimensions and reject impossible c
 test('superseded calculator definitions removed without changing active behavior',async({page,request})=>{
  await start(page);const html=await(await request.get('/index.html')).text();
  for(const name of ['heat','circ','hp'])expect(html.split('function '+name+'(').length-1).toBe(1);
- await tab(page,'mechanical');await page.locator('#torque').fill('525.2');await page.locator('#rpm').fill('1000');await page.locator('button[onclick="hp()"]').click();await expect(page.locator('#hpResult')).toHaveText('100.000');
+ await tab(page,'mechanical','#torque');await page.locator('#torque').fill('525.2');await page.locator('#rpm').fill('1000');await page.locator('button[onclick="hp()"]').click();await expect(page.locator('#hpResult')).toHaveText('100.000');
 });
 
 test('self-shielded FCAW withholds unverified numerical recommendations',async({page})=>{
- const errors=await start(page);await tab(page,'welding');
+ const errors=await start(page);await tab(page,'welding','#industrialMachine');
  await page.evaluate(()=>{document.getElementById('industrialProcess').value='FCAW-S';document.getElementById('recResult').textContent='stale prior settings';calculateWeldSettingsCore();});
  const out=page.locator('#recResult');await expect(out).toContainText('numerical starting settings withheld');await expect(out).not.toContainText('stale prior settings');await expect(out.locator('table')).toHaveCount(0);
  await page.evaluate(()=>recommendIndustrial());await expect(out).toContainText('numerical starting settings withheld');
@@ -133,19 +137,19 @@ test('self-shielded FCAW withholds unverified numerical recommendations',async({
 });
 
 test('suggested automation speed uses applicable basis rather than volts and wire speed alone',async({page})=>{
- const errors=await start(page);await tab(page,'automation');const out=page.locator('#planResult'),fill=async(id,v)=>page.locator('#'+id).fill(String(v)),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ const errors=await start(page);await tab(page,'automation','#planResult');const out=page.locator('#planResult'),fill=async(id,v)=>page.locator('#'+id).fill(String(v)),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
  await page.locator('#planNps').selectOption('16');await fill('planV',24.5);await fill('planWfs',265);await run();await expect(out).toContainText('alone do not establish travel speed');await expect(out).not.toContainText('Rotation (RPM)');
  await fill('planA',200);await fill('planValue',30);await run();await expect(out).toContainText('9.80');await expect(out).toContainText('0.1950');await expect(out).toContainText('not a recommended target');
  await page.locator('#planBasis').selectOption('time');await fill('planValue',240);await run();await expect(out).toContainText('12.57');await expect(out).toContainText('0.2500');
  await page.locator('#planPath').selectOption('straight');await fill('planDim',40);await fill('planValue',120);await run();await expect(out).toContainText('20.00');await expect(out).not.toContainText('Rotation (RPM)');expect(errors).toEqual([]);
 });
 test('automation reference requires exact match and confirmation',async({page})=>{
- await start(page);await tab(page,'automation');const out=page.locator('#planResult'),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();await page.locator('#planNps').selectOption('14');await page.locator('#planBasis').selectOption('reference');await page.locator('#planRef').selectOption('16');
+ await start(page);await tab(page,'automation','#planResult');const out=page.locator('#planResult'),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();await page.locator('#planNps').selectOption('14');await page.locator('#planBasis').selectOption('reference');await page.locator('#planRef').selectOption('16');
  for(const [id,v] of Object.entries({planA:227,planV:29,planWfs:395}))await page.locator('#'+id).fill(String(v));await run();await expect(out).toContainText('confirm a comparable');await page.locator('#planConfirm').check();await run();await expect(out).toContainText('0.2857');await expect(out).toContainText('210.00');await page.locator('#planWfs').fill('396');await run();await expect(out).toContainText('must match');await expect(out).not.toContainText('0.2857');
 });
 
 test('classification first travel reference without brand, differences never become recommendations',async({page})=>{
- const errors=await start(page);await tab(page,'automation');const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#travelClassResult'),run=()=>page.getByRole('button',{name:'Find classification travel reference'}).click();
+ const errors=await start(page);await tab(page,'automation','#planResult');const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#travelClassResult'),run=()=>page.getByRole('button',{name:'Find classification travel reference'}).click();
  for(const [id,v] of Object.entries({travelClass:'71t-1c-m',travelWireDia:.045,travelGasFlow:45,planV:24.5,planWfs:265}))await fill(id,v);
  for(const [id,v] of Object.entries({travelGas:'c25',travelPass:'fill',travelPosition:'2G',travelPol:'DCEP'}))await page.locator('#'+id).selectOption(v);
  await run();await expect(out).toContainText('Brand not required');await expect(out).toContainText('265 is outside 270–280');await expect(out).toContainText('fill/cap 8.3 IPM');await expect(out).toContainText('no automatic travel recommendation');
@@ -154,7 +158,7 @@ test('classification first travel reference without brand, differences never bec
 });
 
 test('conditional measured-pass estimate and independent production outputs',async({page})=>{
- const errors=await start(page);await tab(page,'automation');const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#planResult'),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ const errors=await start(page);await tab(page,'automation','#planResult');const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#planResult'),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
  await page.locator('#planNps').selectOption('16');await page.locator('#planBasis').selectOption('ratio');
  for(const [id,v] of Object.entries({planV:24.5,planA:200,planWfs:265,planValue:10,planRatioWfs:250,travelGasFlow:45,planDepRate:6}))await fill(id,v);
  await run();await expect(out).toContainText('confirmation of comparable conditions');await expect(out).not.toContainText('Rotation (RPM)');await expect(out).toContainText('4.90');
@@ -162,28 +166,28 @@ test('conditional measured-pass estimate and independent production outputs',asy
  await page.locator('#planBasis').selectOption('time');await page.locator('#planPath').selectOption('straight');await fill('planDim',40);await fill('planValue',120);await run();await expect(out).toContainText('20.00');await expect(out).toContainText('1.50');await expect(out).toContainText('0.20');await expect(out).not.toContainText('Rotation (RPM)');expect(errors).toEqual([]);
 });
 test('CO2-only classification is not matched to C25 training reference',async({page})=>{
- await start(page);await tab(page,'automation');await page.locator('#travelClass').fill('E71T-1C');await page.locator('#travelWireDia').fill('.045');await page.locator('#travelGas').selectOption('c25');await page.getByRole('button',{name:'Find classification travel reference'}).click();await expect(page.locator('#travelClassResult')).toContainText('No matching classification');
+ await start(page);await tab(page,'automation','#planResult');await page.locator('#travelClass').fill('E71T-1C');await page.locator('#travelWireDia').fill('.045');await page.locator('#travelGas').selectOption('c25');await page.getByRole('button',{name:'Find classification travel reference'}).click();await expect(page.locator('#travelClassResult')).toContainText('No matching classification');
 });
 
 test('automation joint geometry fillet and V fill with explicit pass-area transfer',async({page})=>{
- const errors=await start(page);await tab(page,'automation');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#jointGeometryResult'),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
+ const errors=await start(page);await tab(page,'automation','#planResult');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#jointGeometryResult'),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
  await page.locator('#planPath').selectOption('straight');await fill('planDim',100);await fill('jointLegA',.25);await fill('jointLegB',.25);await fill('jointDensity',.283);await fill('jointRate',5);await run();await expect(out).toContainText('0.0313');await expect(out).toContainText('3.125');await page.getByRole('button',{name:'Use selected pass area in deposition planner'}).click();await expect(out).toContainText('explicit selected pass share');
  await fill('jointShare',50);await run();await page.getByRole('button',{name:'Use selected pass area in deposition planner'}).click();await expect(page.locator('#planBasis')).toHaveValue('deposition');await expect(page.locator('#planArea')).toHaveValue('0.015625');await expect(page.locator('#planValue')).toHaveValue('');
  await page.locator('#jointGeometryType').selectOption('doubleV');for(const [id,v] of Object.entries({jointThickness:.75,jointGap:.125,jointDepthA:.25,jointDepthB:.375,jointAngleA:90,jointAngleB:60}))await fill(id,v);await run();await expect(out).toContainText('0.1250');await fill('jointDepthB',.75);await run();await expect(out).toContainText('exceed thickness');expect(errors).toEqual([]);
 });
 test('single and double U use measured width stations not assumed radius',async({page})=>{
- await start(page);await tab(page,'automation');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const out=page.locator('#jointGeometryResult'),fill=async(id,v)=>page.locator('#'+id).fill(String(v)),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
+ await start(page);await tab(page,'automation','#planResult');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const out=page.locator('#jointGeometryResult'),fill=async(id,v)=>page.locator('#'+id).fill(String(v)),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
  await page.locator('#jointGeometryType').selectOption('singleU');for(const [id,v] of Object.entries({jointThickness:1,jointGap:0,jointDepthA:.4,jointProfileA:'0,.2,.4'}))await fill(id,v);await run();await expect(out).toContainText('0.0800');
  await page.locator('#jointGeometryType').selectOption('doubleU');await fill('jointDepthB',.4);await fill('jointProfileB','0,.2,.4');await run();await expect(out).toContainText('0.1600');await fill('jointProfileB','0,.4,.2');await run();await expect(out).toContainText('must not decrease');
 });
 
 test('vessel one-sided bevel and K geometry use independent angles',async({page})=>{
- const errors=await start(page);await tab(page,'automation');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#jointGeometryResult'),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
+ const errors=await start(page);await tab(page,'automation','#planResult');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#jointGeometryResult'),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
  await page.locator('#jointGeometryType').selectOption('singleBevel');for(const [id,v] of Object.entries({jointThickness:.5,jointGap:.0625,jointDepthA:.375,jointAngleA:45}))await fill(id,v);await run();await expect(out).toContainText('0.1016');await expect(page.locator('#jointAngleAText')).toContainText('bevel angle from square');await fill('jointAngleA',90);await run();await expect(out).toContainText('less than 90 degrees');
  await page.locator('#jointGeometryType').selectOption('doubleBevel');for(const [id,v] of Object.entries({jointThickness:1,jointGap:.125,jointDepthA:.25,jointDepthB:.5,jointAngleA:45,jointAngleB:30}))await fill(id,v);await run();await expect(out).toContainText('0.2284');expect(errors).toEqual([]);
 });
 test('vessel measured J profiles and closed square groove transfer guard',async({page})=>{
- await start(page);await tab(page,'automation');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#jointGeometryResult'),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
+ await start(page);await tab(page,'automation','#planResult');await page.getByText('Joint preparation and weld volume',{exact:true}).click();const fill=async(id,v)=>page.locator('#'+id).fill(String(v)),out=page.locator('#jointGeometryResult'),run=()=>page.getByRole('button',{name:'Calculate joint fill',exact:true}).click();
  await page.locator('#jointGeometryType').selectOption('doubleJ');for(const [id,v] of Object.entries({jointThickness:1,jointGap:0,jointDepthA:.4,jointDepthB:.5,jointProfileA:'0,.1,.2',jointProfileB:'0,.1,.3'}))await fill(id,v);await run();await expect(out).toContainText('0.1025');
  await page.locator('#jointGeometryType').selectOption('square');await expect(page.locator('#jointDepthA')).not.toBeVisible();await fill('jointThickness',.5);await fill('jointGap',.125);await run();await expect(out).toContainText('0.0625');await fill('jointGap',0);await fill('jointShare',100);await run();await expect(out).toContainText('Zero nominal opening');await page.getByRole('button',{name:'Use selected pass area in deposition planner'}).click();await expect(out).toContainText('Zero nominal pass area cannot be transferred');
 });
@@ -329,7 +333,7 @@ test('finds text in the open PDF and clears results when switching volumes', asy
 
 test('hydronic velocity record reaches the Mechanical calculator in US and metric units', async ({page}) => {
   await start(page);
-  await tab(page, 'mechanical');
+  await tab(page, 'mechanical','#hvMode');
   const record = require('../knowledge/fabrication.json').records.find(r => r.id === 'P5-M-05-actual-id-flow-velocity');
   const card = page.locator('[data-record-id="' + record.id + '"]');
   const submit = card.getByRole('button', {name:'Calculate'});
@@ -362,7 +366,7 @@ test('hydronic velocity record reaches the Mechanical calculator in US and metri
 
 test('Y cutbacks use actual OD and adjacent sectors, retaining the printed discrepancy', async ({page}) => {
   await start(page);
-  await tab(page,'pipe');
+  await tab(page,'pipe','#yResult');
   const card = page.locator('#yCutbackCard'), out = card.locator('#yResult');
   const run = () => card.getByRole('button',{name:'Calculate cutbacks'}).click();
   await card.locator('#yOD').fill('12');
@@ -383,7 +387,7 @@ test('Y cutbacks use actual OD and adjacent sectors, retaining the printed discr
 
 test('branch saddle layouts support custom angles, signed offsets and full-wrap limits', async ({page}) => {
   await start(page);
-  await tab(page,'pipe');
+  await tab(page,'pipe','#ordHeaderOD');
   const card = page.locator('#ordinateCard'), result = card.locator('#ordResult');
   await card.locator('#ordHeaderOD').fill('10'); await card.locator('#ordBranchOD').fill('4');
   await card.locator('#ordCount').selectOption('8');
@@ -428,7 +432,7 @@ test('branch saddle layouts support custom angles, signed offsets and full-wrap 
 
 test('first-piece saddle records retain calculated and fitted marks after reload', async ({page}) => {
   await start(page);
-  await tab(page,'pipe');
+  await tab(page,'pipe','#ordHeaderOD');
   const card = page.locator('#ordinateCard');
   await card.locator('#ordCount').selectOption('16');
   await card.getByRole('button',{name:'Generate ordinates'}).click();
@@ -704,6 +708,7 @@ test('Darcy friction head matches reference cases in US and metric units', async
   await page.reload();
   await tab(page, 'formulas');
   await page.locator('#formulaSearch').fill('Darcy');
+  await page.getByText('Darcy–Weisbach straight-pipe head loss',{exact:true}).click();
   await page.getByRole('button', {name: 'Open friction calculator'}).click();
   const card = page.locator('#mechanical [data-record-id="P5-M-06-darcy-straight-pipe-head"]');
   await expect(card).toBeVisible();
@@ -754,7 +759,7 @@ test('Darcy friction head matches reference cases in US and metric units', async
 
 test('forged elbow deductions use each end reference and actual fit-up', async ({page}) => {
   await start(page);
-  await tab(page, 'pipe');
+  await tab(page, 'pipe','#fitDistance');
   const card = page.locator('#fitCard');
   const field = id => card.locator('#'+id);
   const submit = card.getByRole('button', {name: 'Calculate cut length'});
@@ -797,7 +802,7 @@ const elbowCatalog = require('../knowledge/fabrication.json').records.find(r => 
 for (const unit of ['in','mm']) {
   test('Anvil elbow catalog rows in inches and millimetres — '+unit, async ({page}) => {
     await start(page);
-    await tab(page, 'pipe');
+    await tab(page, 'pipe','#fitDistance');
     const card = page.locator('#fitCard');
     const field = id => card.locator('#'+id);
     const scale = unit === 'mm' ? 25.4 : 1;
@@ -841,7 +846,7 @@ for (const unit of ['in','mm']) {
 
 test('Anvil 2114 tee run ends use the source dimension and independent thread makeup', async ({page}) => {
   await start(page);
-  await tab(page, 'pipe');
+  await tab(page, 'pipe','#fitDistance');
   const card = page.locator('#fitCard');
   const field = id => card.locator('#'+id);
   const submit = card.getByRole('button', {name:'Calculate cut length'});
@@ -902,7 +907,7 @@ for (const unit of ['in','mm']) {
   for (const kind of ['threaded coupling','socket coupling','tee branch']) {
     test('Manufacturer cut lengths — '+kind+' in '+unit, async ({page}) => {
       await start(page);
-      await tab(page,'pipe');
+      await tab(page,'pipe','#fitDistance');
       const card = page.locator('#fitCard');
       const f = id => card.locator('#'+id);
       const scale = unit === 'in' ? 1 : 25.4;
@@ -965,6 +970,7 @@ test('field calculator actions and results on phone widths', async ({page}) => {
   await start(page);
   for (const [id,section] of [['fitCard','pipe'],['weldSettingsCard','welding'],['hydVelocityCard','mechanical']]) {
     await tab(page,section);
+    await page.locator('#'+id+' > summary').click();
     const card = page.locator('#'+id);
     for (const width of [360,390,412]) {
       await page.setViewportSize({width,height:844});
@@ -1022,7 +1028,7 @@ test('job folders save offline and survive old and current backup round trips', 
   await restoreFile(old);
   await expect(page.locator('#allNotes')).toContainText('Existing weld');
   await expect(page.locator('#jobFolders')).toContainText('Boiler room (0)');
-  await tab(page,'mechanical');
+  await tab(page,'mechanical','#hvMode');
   const save = page.locator('#hydVelocityCard').getByRole('button',{name:'Save to job'});
   await page.locator('#hvId').fill('.811');
   await page.locator('#hvValue').fill('5');
@@ -1051,14 +1057,14 @@ test('job folders save offline and survive old and current backup round trips', 
 
 test('save fitting and weld snapshots with both ends and qualification intact', async ({page}) => {
   await start(page);
-  await tab(page,'pipe');
+  await tab(page,'pipe','#fitDistance');
   await page.locator('#fitDistance').fill('24');
   await page.locator('#fitCard .calcAction').click();
   await page.locator('#fitCard').getByRole('button',{name:'Save to job'}).click();
   await page.locator('#jobName').fill('Header');
   await page.locator('#jobSubmit').click();
   await expect(page.locator('#fitCard')).toContainText('Saved to Header.');
-  await tab(page,'welding');
+  await tab(page,'welding','#industrialMachine');
   await page.getByRole('button',{name:'Load 16 in rotary fill/cap'}).click();
   await page.locator('#weldSettingsCard').getByRole('button',{name:'Save to job'}).click();
   await page.locator('#jobSubmit').click();
@@ -1077,7 +1083,7 @@ test('Home resumes an unfinished metric hydronic task offline and keeps its inpu
   await start(page);
   const resume = page.getByRole('button',{name:'Resume last task'});
   await expect(resume).toBeHidden();
-  await tab(page,'mechanical');
+  await tab(page,'mechanical','#hvMode');
   await page.locator('#hvUnits').selectOption('metric');
   await page.locator('#hvMode').selectOption('flow');
   await page.locator('#hvId').fill('50');
@@ -1102,7 +1108,7 @@ test('Home resumes an unfinished metric hydronic task offline and keeps its inpu
 
 test('resume restores two fitting ends in order and preserves manual takeoff edits', async ({page}) => {
   await start(page);
-  await tab(page,'pipe');
+  await tab(page,'pipe','#fitDistance');
   const field = id => page.locator('#'+id);
   await field('fitUnits').selectOption('mm');
   await field('fitA').selectOption('Anvil 2111 threaded 90°');
@@ -1132,9 +1138,9 @@ test('resume restores two fitting ends in order and preserves manual takeoff edi
 
 test('most recent weld task retains the preset and joint details and honors the welding opt-out', async ({page}) => {
   await start(page);
-  await tab(page,'mechanical');
+  await tab(page,'mechanical','#hvMode');
   await page.locator('#hvId').fill('1');
-  await tab(page,'welding');
+  await tab(page,'welding','#industrialMachine');
   await page.getByRole('button',{name:'Load 16 in rotary fill/cap'}).click();
   await page.locator('#weldSettingsCard summary').filter({hasText:'Optional joint'}).click();
   await page.locator('#recJoint').selectOption('fillet');
@@ -1153,7 +1159,7 @@ test('most recent weld task retains the preset and joint details and honors the 
   await tab(page,'dashboard');
   await page.locator('#fieldRemember').uncheck();
   await expect(page.locator('#resumeTask')).toBeHidden();
-  await tab(page,'welding');
+  await tab(page,'welding','#industrialMachine');
   await page.locator('#industrialSource').fill('Private');
   await page.reload();
   await expect(page.locator('#resumeTask')).toBeHidden();
@@ -1272,7 +1278,7 @@ test('trim an existing elbow by measured arcs and retained angle, independent of
 
 test('trim marks from pipe size and retained angle with long or short radius',async({page})=>{
   await start(page);
-  await tab(page,'pipe');
+  await tab(page,'pipe','#trimAngle');
   const card=page.locator('#trimElbowCard'), run=card.locator('.calcAction');
   const result=card.locator('#trimElbowResult'), rows=result.locator('tbody tr');
   await expect(card.locator('#trimInside')).toBeHidden();
@@ -1309,4 +1315,311 @@ test('resume an older measured elbow trim draft',async({page})=>{
   await expect(page.locator('#trimBasis')).toHaveValue('measured');
   await page.locator('#trimElbowForm .calcAction').click();
   await expect(page.locator('#trimElbowResult tbody tr').last()).toContainText('7 in');
+});
+
+test('unknown-angle offset uses horizontal reference, matching trim marks and two root gaps',async({page,context})=>{
+  await start(page);
+  await tab(page,'pipe');
+  await page.getByRole('link',{name:'Unknown-angle offset'}).click();
+  const card=page.locator('#offsetLayoutCard'), result=card.locator('.calcReadout');
+  const run=card.getByRole('button',{name:'Calculate offset'});
+  const value=label=>result.getByRole('row').filter({hasText:label}).locator('td').last();
+  await card.locator('#layoutRise').fill('24');
+  await card.locator('#layoutRun').fill('36');
+  await card.locator('#layoutSize').selectOption('6');
+  await card.locator('#layoutGap').fill('0.125');
+  await run.click();
+  await expect(value('Angle to keep')).toContainText('33.69');
+  await expect(value('Inside trim')).toContainText('3 3/8 in');
+  await expect(value('Outside trim')).toContainText('7 1/4 in');
+  await expect(value('Straight pipe')).toContainText('37 9/16 in');
+  await card.locator('#layoutRise').fill('36');
+  await card.locator('#layoutRun').fill('24');
+  await expect(result).toBeEmpty();
+  await run.click();
+  await expect(value('Angle to keep')).toHaveText('56.31°');
+  await card.locator('#layoutBasis').selectOption('sr');
+  await card.locator('#layoutUnit').selectOption('mm');
+  await expect(card.locator('#layoutRise')).toBeEmpty();
+  await expect(card.locator('#layoutGap')).toBeEmpty();
+  await card.locator('#layoutRise').fill('609.6');
+  await card.locator('#layoutRun').fill('0');
+  await card.locator('#layoutGap').fill('3.175');
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await run.click();
+  await expect(value('Angle to keep')).toHaveText('90°');
+  await expect(value('Straight pipe')).toHaveText('298.45 mm');
+  await expect(card.getByRole('button',{name:'Save to job'})).toBeVisible();
+  await card.locator('#layoutRise').fill('311.15');
+  await run.click();
+  await expect(result).toContainText('No straight pipe fits');
+  await card.locator('#layoutSize').selectOption('1/2');
+  await run.click();
+  await expect(result).toContainText('No catalog radius');
+});
+
+test('45° offset tape options reproduce the workbook and preserve measured takeouts offline',async({page,context})=>{
+  await start(page);
+  await tab(page,'pipe');
+  await page.getByRole('link',{name:'45° offset cut length'}).click();
+  const card=page.locator('#offset45Card'), output=card.locator('.calcReadout');
+  const run=card.getByRole('button',{name:'Calculate cut length'});
+  const mode=card.locator('#offset45Mode'), tape=card.locator('#offset45Distance');
+  await expect(card.locator('#offset45CenterGuide')).toBeVisible();
+  await expect(card.locator('#offset45FaceGuide')).toBeHidden();
+  await mode.selectOption('face');
+  await expect(card.locator('#offset45FaceGuide')).toBeVisible();
+  await expect(card.locator('#offset45CenterGuide')).toBeHidden();
+  await card.locator('#offset45Series').selectOption('Shaw stainless 45° LR elbow');
+  await card.locator('#offset45Size').selectOption('2');
+  await expect(card.locator('#offset45A')).toHaveValue('1.375');
+  await expect(card.locator('#offset45B')).toHaveValue('1.375');
+  await card.locator('#offset45Gap').fill('0.125');
+  await tape.fill('33.75');
+  await run.click();
+  const workbook=await output.locator('tbody tr td:last-child').allTextContents();
+  expect(workbook).toEqual(['40.841 in (≈ 40 13/16 in)','43.841 in (≈ 43 13/16 in)','31 in (≈ 31 in)']);
+  await mode.selectOption('center');
+  await expect(tape).toBeEmpty();
+  await expect(output).toBeEmpty();
+  await tape.fill('31');
+  await run.click();
+  expect(await output.locator('tbody tr td:last-child').allTextContents()).toEqual(workbook);
+  await card.locator('#offset45B').fill('1.5');
+  await card.locator('#offset45Unit').selectOption('mm');
+  await expect(card.locator('#offset45B')).toHaveValue('38.1');
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await run.click();
+  await expect(output).toContainText('1034.18 mm');
+  await expect(card.getByRole('button',{name:'Save to job'})).toBeVisible();
+  await mode.selectOption('face');
+  await tape.fill('60');
+  await run.click();
+  await expect(output).toContainText('must exceed');
+  await tape.fill('80');
+  await run.click();
+  await expect(output).toContainText('No straight pipe fits');
+});
+
+test('shared 45° elbow takeouts by series and Audel mirrored rolling spool',async({page,context})=>{
+  await start(page);
+  await tab(page,'pipe','#fitDistance');
+  await page.locator('#offset45Card > summary').click();
+  const weldbend='45° LR elbow', shaw='Shaw stainless 45° LR elbow';
+  await page.locator('#fitNps').selectOption('3/4');
+  await page.locator('#fitA').selectOption(weldbend);
+  await page.locator('#offset45Size').selectOption('3/4');
+  for (const id of ['fitTA','offset45A','offset45B']) await expect(page.locator('#'+id)).toHaveValue('0.75');
+  await page.locator('#fitUnits').selectOption('mm');
+  await page.locator('#offset45Unit').selectOption('mm');
+  for (const id of ['fitTA','offset45A']) await expect(page.locator('#'+id)).toHaveValue('19.05');
+  await page.locator('#fitA').selectOption(shaw);
+  await page.locator('#offset45Series').selectOption(shaw);
+  for (const id of ['fitTA','offset45A']) await expect(page.locator('#'+id)).toBeEmpty();
+  for (const id of ['fit45Notice','offset45Notice']) await expect(page.locator('#'+id)).toContainText('7/16');
+  await page.locator('#fitNps').selectOption('2');
+  await page.locator('#offset45Size').selectOption('2');
+  for (const id of ['fitTA','offset45A']) await expect(page.locator('#'+id)).toHaveValue('34.925');
+
+  await page.getByRole('link',{name:'Rolling offset spool cut'}).click();
+  const card=page.locator('#rollingCard'), run=card.locator('.calcAction');
+  const value=label=>card.getByRole('row').filter({hasText:label}).locator('td').last();
+  await card.locator('#rise').fill('12');
+  await card.locator('#roll').fill('9');
+  await card.locator('#rollSeries').selectOption(shaw);
+  await card.locator('#rollSize').selectOption('2');
+  await card.locator('#rollGap').fill('0.125');
+  const xs=[];
+  for (const side of ['right','left']) {
+    await card.locator('#rollSide').selectOption(side);
+    await run.click();
+    await expect(value('Straight pipe cut length')).toHaveText('18.213 in (≈ 18 3/16 in)');
+    await expect(value('Centerline travel')).toContainText('21.213 in');
+    await expect(value('Forward advance')).toContainText('15 in');
+    await expect(value('Roll from vertical')).toContainText('36.87° '+side);
+    xs.push(Number(await card.locator('#rollEnd').getAttribute('cx')));
+  }
+  expect(xs[0]).toBeGreaterThan(120);
+  expect(xs[1]).toBeLessThan(120);
+  expect(xs[0]+xs[1]).toBeCloseTo(240);
+  await card.locator('#rollUnit').selectOption('mm');
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await run.click();
+  await expect(value('Straight pipe cut length')).toContainText('462.615 mm');
+  await expect(value('Roll from vertical')).toContainText('left');
+  await card.locator('#angle').fill('30');
+  await expect(card.locator('#rollSize')).toBeDisabled();
+  await expect(card.locator('#rollA')).toBeEmpty();
+  await card.locator('#rollA').fill('500');
+  await card.locator('#rollB').fill('500');
+  await run.click();
+  await expect(card.locator('#offsetResult')).toContainText('No straight pipe fits');
+});
+
+test('older Shaw draft preserves a measured override and asks to confirm the disputed default',async({page})=>{
+  await start(page);
+  await page.evaluate(()=>localStorage.setItem('tradesLastTaskV1',JSON.stringify({
+    card:'offset45Card',values:{offset45Mode:'center',offset45Unit:'in',offset45Size:'3/4',
+      offset45Distance:'31',offset45A:'0.4375',offset45B:'0.5',offset45Gap:'0.125'}
+  })));
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await expect(page.locator('#offset45Series')).toHaveValue('Shaw stainless 45° LR elbow');
+  await expect(page.locator('#offset45A')).toBeEmpty();
+  await expect(page.locator('#offset45B')).toHaveValue('0.5');
+  await expect(page.locator('#offset45Notice')).toContainText('7/16');
+});
+
+test('other fitting series takes measured dimensions without requiring a pipe NPS',async({page})=>{
+  await start(page);
+  await tab(page,'pipe','#offset45Size');
+  const card=page.locator('#offset45Card');
+  await card.locator('#offset45Size').selectOption('3/4');
+  await card.locator('#offset45Series').selectOption('measured');
+  await expect(card.locator('#offset45Size')).toBeDisabled();
+  await expect(card.locator('#offset45A')).toBeEmpty();
+  await card.locator('#offset45A').fill('1');
+  await card.locator('#offset45B').fill('1.5');
+  await card.locator('#offset45Distance').fill('10');
+  await card.locator('.calcAction').click();
+  await expect(card.locator('#offset45Result')).toContainText('11.642 in');
+});
+
+test('fillet weld throat opens in Welding from an existing favorite',async({page})=>{
+  await start(page);
+  await page.evaluate(()=>localStorage.setItem('tradesFieldToolsV1',JSON.stringify({favorites:['pipe:8']})));
+  await page.reload();
+  await page.locator('#fieldFavorites').getByRole('button',{name:'Fillet weld throat · Welding'}).click();
+  const leg=page.locator('#welding #genericLeg');
+  await expect(leg).toBeVisible();
+  await leg.fill('0.25');
+  await page.getByRole('button',{name:'Calculate throat'}).click();
+  await expect(page.locator('#genericThroat')).toHaveText('0.1768 in theoretical throat');
+  await tab(page,'pipe');
+  await expect(page.getByRole('heading',{name:'Pipe joint fit-up'})).toBeVisible();
+  await expect(page.locator('#pipe #genericLeg')).toHaveCount(0);
+});
+
+test('collapsed tools keep work and open from a formula search',async({page})=>{
+  await start(page);
+  await tab(page,'pipe');
+  const trim=page.locator('#trimElbowCard');
+  const title=trim.locator(':scope > summary');
+  await expect(trim.locator('#trimAngle')).toBeHidden();
+  await title.focus();
+  await page.keyboard.press('Enter');
+  await trim.locator('#trimAngle').fill('37');
+  await title.click();
+  await expect(trim.locator('#trimAngle')).toBeHidden();
+  await title.click();
+  await expect(trim.locator('#trimAngle')).toHaveValue('37');
+  await tab(page,'formulas');
+  await expect(page.locator('#formulas details[open]')).toHaveCount(0);
+  await page.locator('#formulaSearch').fill('circle area');
+  await page.getByText('Circle area',{exact:true}).click();
+  const circle=page.locator('.formulaEntry').filter({has:page.getByText('Circle area',{exact:true})});
+  await expect(await calculate(circle,[2])).toContainText('3.14159');
+  await tab(page,'dashboard');
+  await page.locator('#fieldSearch').fill('square area');
+  await page.locator('#fieldMatches').getByRole('button',{name:'Square area · Formulas & Reference'}).click();
+  const square=page.locator('.formulaEntry').filter({has:page.getByText('Square area',{exact:true})});
+  await expect(await calculate(square,[4])).toContainText('16 in²');
+});
+
+for (const legacy of [false,true]) {
+  test('offline rolling offset copy preserves its source · '+(legacy?'older text snapshot':'structured snapshot'),async({page,context})=>{
+    await start(page);
+    await tab(page,'notes');
+    await page.getByRole('button',{name:'Create job folder'}).click();
+    await page.locator('#jobName').fill('Other work');
+    await page.locator('#jobSubmit').click();
+    await tab(page,'pipe','#rise');
+    const card=page.locator('#rollingCard');
+    await card.locator('#rise').fill('12');
+    await card.locator('#roll').fill('9');
+    await card.locator('#rollSide').selectOption('left');
+    await card.locator('#rollSize').selectOption('2');
+    await card.locator('#rollA').fill('1.375');
+    await card.locator('#rollB').fill('1.375');
+    await card.locator('#rollGap').fill('0.125');
+    await card.locator('.calcAction').click();
+    await card.getByRole('button',{name:'Save to job'}).click();
+    await page.locator('#jobSelect').selectOption('');
+    await page.locator('#jobName').fill('Boiler header');
+    await page.locator('#jobSubmit').click();
+    await expect(card).toContainText('Saved to Boiler header.');
+    const original=await page.evaluate(legacy=>{
+      const folders=get('jobFolders');
+      const entry=folders[1].entries[0];
+      if(legacy){delete entry.task;put('jobFolders',folders);}
+      return entry;
+    },legacy);
+    expect(original.result).toContain('18.213 in');
+    await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+    await context.setOffline(true);
+    await page.reload();
+    await tab(page,'notes');
+    await page.locator('#jobFolders summary').filter({hasText:'Boiler header'}).click();
+    await page.getByRole('button',{name:'Use as starting point'}).click();
+    await expect(card.locator('#roll')).toHaveValue('9');
+    await expect(card.locator('#rollSide')).toHaveValue('left');
+    await expect(card.locator('#rollA')).toHaveValue('1.375');
+    await expect(card.locator('#offsetResult')).toBeEmpty();
+    await expect(card.locator('.jobCopyNote')).not.toContainText('could not be matched');
+    await card.locator('#roll').fill('11');
+    await page.reload();
+    await page.getByRole('button',{name:'Resume last task'}).click();
+    await expect(card.locator('#roll')).toHaveValue('11');
+    await card.locator('.calcAction').click();
+    await card.getByRole('button',{name:'Save as new copy'}).click();
+    await expect(page.locator('#jobSelect option:checked')).toHaveText('Boiler header');
+    await page.locator('#jobCancel').click();
+    expect(await page.evaluate(()=>get('jobFolders')[1].entries)).toEqual([original]);
+    await card.getByRole('button',{name:'Save as new copy'}).click();
+    await page.locator('#jobSubmit').click();
+    await expect(card).toContainText('Saved to Boiler header.');
+    await page.reload();
+    const folders=await page.evaluate(()=>get('jobFolders'));
+    expect(folders[0].entries).toHaveLength(0);
+    expect(folders[1].entries).toHaveLength(2);
+    expect(folders[1].entries[0]).toEqual(original);
+    expect(folders[1].entries[1].task.values.roll).toBe('11');
+    expect(folders[1].entries[1].result).not.toBe(original.result);
+    await tab(page,'notes');
+    await page.locator('#jobFolders summary').filter({hasText:'Boiler header (2)'}).click();
+    await page.locator('#jobFolders .card').filter({hasText:'18.213 in'}).getByRole('button',{name:'Use as starting point'}).click();
+    await expect(card.locator('#roll')).toHaveValue('9');
+  });
+}
+
+test('older measured trim and pre-series offset job entries reopen with their original basis',async({page})=>{
+  await start(page);
+  const entries=[
+    {title:'Trim an existing 90° elbow',inputs:'Length unit: Inches\nFull 90° inside arc (in): 5.5\nFull 90° outside arc (in): 11\nAngle to keep (degrees): 45'},
+    {title:'45° offset cut length',inputs:'What did you measure?: Centerline offset\nCenterline offset (in): 31\nNominal pipe size (NPS, inches): 3/4\nFirst elbow takeout (in): 0.4375\nSecond elbow takeout (in): 0.5\nRoot gap at each spool end (in): 0\nLength unit: Inches'}
+  ].map(entry=>({...entry,date:'2026-12-01',result:'Original snapshot'}));
+  await page.evaluate(entries=>put('jobFolders',[{id:'old',name:'Older work',entries}]),entries);
+  await page.reload();
+  await tab(page,'notes');
+  await page.locator('#jobFolders summary').click();
+  const jobs=page.locator('#jobFolders .card');
+  await jobs.filter({hasText:entries[0].title}).getByRole('button',{name:'Use as starting point'}).click();
+  await expect(page.locator('#trimBasis')).toHaveValue('measured');
+  await expect(page.locator('#trimInside')).toHaveValue('5.5');
+  await expect(page.locator('#trimOutside')).toHaveValue('11');
+  await tab(page,'notes');
+  await jobs.filter({hasText:entries[1].title}).getByRole('button',{name:'Use as starting point'}).click();
+  await expect(page.locator('#offset45Series')).toHaveValue('Shaw stainless 45° LR elbow');
+  await expect(page.locator('#offset45A')).toHaveValue('');
+  await expect(page.locator('#offset45B')).toHaveValue('0.5');
+  expect(await page.evaluate(()=>get('jobFolders')[0].entries)).toEqual(entries);
 });

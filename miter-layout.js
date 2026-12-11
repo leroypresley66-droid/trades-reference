@@ -76,7 +76,21 @@
 
   const trimForm = $('trimElbowForm'), trimResult = $('trimElbowResult');
   const basis = $('trimBasis'), size = $('trimSize');
-  for (const nps of pipeSizes) size.add(new Option(nps, nps));
+  for (const nps of pipeSizes) {
+    size.add(new Option(nps, nps));
+    $('layoutSize').add(new Option(nps, nps));
+  }
+
+  function elbowGeometry(nps, type) {
+    const index = pipeSizes.indexOf(nps);
+    const fitting = type === 'sr' ? '90° SR elbow' : '90° LR elbow';
+    return {fitting, radius:fitLookup[fitting][index], od:pipeOD[index]};
+  }
+
+  // Input angle in radians. Radius, OD and returned surface marks share one unit.
+  function surfaceMarks(angle, radius, od) {
+    return [angle * (radius - od / 2), angle * (radius + od / 2)];
+  }
   function showTrimInputs() {
     const measured = basis.value === 'measured';
     for (const field of [size, $('trimInside'), $('trimOutside')]) {
@@ -108,16 +122,12 @@
         return;
       }
     } else {
-      const index = pipeSizes.indexOf(size.value);
-      const fitting = basis.value === 'sr' ? '90° SR elbow' : '90° LR elbow';
-      const radius = fitLookup[fitting][index], od = pipeOD[index];
+      const {fitting, radius, od} = elbowGeometry(size.value, basis.value);
       if (!(radius > od / 2)) {
         trimResult.textContent = 'No catalog dimension listed for this size and elbow type. Use measured 90° arcs.';
         return;
       }
-      const quarterCircle = Math.PI / 2 * (unit === 'mm' ? 25.4 : 1);
-      inside = quarterCircle * (radius - od / 2);
-      outside = quarterCircle * (radius + od / 2);
+      [inside, outside] = surfaceMarks(Math.PI / 2, radius, od).map(mark => mark * (unit === 'mm' ? 25.4 : 1));
       geometry = 'NPS ' + size.value + ' · ' + fitting + ' · OD ' + od + ' in · Assumed centerline radius ' + radius + ' in. Verify the fitting before cutting. ';
     }
     const rows = [['Inside (throat)',inside], ['Outside (heel)',outside]].map(([label,arc]) =>
@@ -127,5 +137,58 @@
     note.textContent = geometry + (angle === 90 ? 'Keep the full 90° bend. No trim is required.' :
       'Keep ' + decimal(angle) + '°. From the start of the curve at the end you are keeping, measure each mark along its own arc. Lay out the cut plane through both marks, square to the local pipe centerline.');
     trimResult.prepend(note);
+  };
+
+  const layoutForm = $('offsetLayoutForm'), layoutResult = $('offsetLayoutResult');
+  layoutForm.addEventListener('input', () => layoutResult.replaceChildren());
+  layoutForm.addEventListener('change', () => layoutResult.replaceChildren());
+  $('layoutUnit').addEventListener('change', () => {
+    $('layoutRise').value = $('layoutRun').value = '';
+    const gap = $('layoutGap');
+    if (gap.valueAsNumber !== 0) gap.value = '';
+    layoutForm.querySelectorAll('.layoutUnit').forEach(label => label.textContent = $('layoutUnit').value);
+  });
+  layoutForm.onsubmit = event => {
+    event.preventDefault();
+    const rise = $('layoutRise').valueAsNumber, run = $('layoutRun').valueAsNumber;
+    const gap = $('layoutGap').valueAsNumber, unit = $('layoutUnit').value;
+    if (!(rise > 0 && run >= 0 && gap >= 0)) {
+      layoutResult.textContent = 'Enter a positive rise, a horizontal run of zero or more, and the gap at each end.';
+      return;
+    }
+    const {radius, od} = elbowGeometry($('layoutSize').value, $('layoutBasis').value);
+    if (!(radius > od / 2)) {
+      layoutResult.textContent = 'No catalog radius is available for this pipe size and elbow type.';
+      return;
+    }
+    const travel = Math.hypot(rise, run);
+    if (!Number.isSafeInteger(Math.round(travel * 16))) {
+      layoutResult.textContent = 'Dimensions are outside the supported range.';
+      return;
+    }
+    const scale = unit === 'mm' ? 25.4 : 1;
+    const angle = Math.atan2(rise, run), degrees = angle * 180 / Math.PI;
+    const takeout = radius * scale * Math.tan(angle / 2);
+    const cut = travel - 2 * takeout - 2 * gap;
+    if (cut <= 4 * Number.EPSILON * travel) {
+      layoutResult.textContent = 'No straight pipe fits between the elbows with these dimensions and root gaps.';
+      return;
+    }
+    const [inside, outside] = surfaceMarks(angle, radius * scale, od * scale);
+    const length = value => unit === 'in'
+      ? Number(value.toFixed(3)) + ' in (≈ ' + ordinateFraction(value) + ' in)'
+      : Number(value.toFixed(2)) + ' mm';
+    pipeTable('offsetLayoutResult', ['Layout measurement','Value'], [
+      ['Angle to keep on each elbow', Number(degrees.toFixed(2)) + '°'],
+      ['Inside trim mark (throat)', length(inside)],
+      ['Outside trim mark (heel)', length(outside)],
+      ['Straight pipe cut length', length(cut)],
+      ['Centerline travel', length(travel)],
+      ['Takeout per elbow', length(takeout)]
+    ]);
+    const note = document.createElement('p');
+    note.textContent = 'Both elbows keep the same angle and turn in opposite directions. On each elbow, start at the kept end of the curve and measure along the throat and heel. ' +
+      'Based on OD ' + decimal(od * scale) + ' ' + unit + ', centerline radius ' + decimal(radius * scale) + ' ' + unit + ', and ' + decimal(gap) + ' ' + unit + ' gap per end.';
+    layoutResult.append(note);
   };
 })();
