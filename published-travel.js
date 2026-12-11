@@ -69,7 +69,7 @@ const publishedTravel = (() => {
   }
   function sourceNote(row) {
     const p = document.createElement('p'), link = document.createElement('a');
-    const gas = {c25:'75% Ar / 25% CO₂',co2:'100% CO₂',c10:'90% Ar / 10% CO₂',none:'No shielding gas',either:'CO₂ or 75–80% Ar / balance CO₂'}[row.gas];
+    const gas = {c25:'75% Ar / 25% CO₂',co2:'100% CO₂',c10:'90% Ar / 10% CO₂',c15:'85% Ar / 15% CO₂',none:'No shielding gas',either:'CO₂ or 75–80% Ar / balance CO₂'}[row.gas];
     const dia = row.dia === undefined ? .045 : row.dia;
     const conditions = [processFor(row),row.product,row.label,dia && dia+' in',gas,row.position,
       row.v && range(row.v)+' V',row.feed && range(row.feed)+' IPM wire feed',row.amps && range(row.amps)+' A',

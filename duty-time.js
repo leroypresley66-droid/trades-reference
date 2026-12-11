@@ -1,29 +1,10 @@
 // Each current estimate uses a specific consumable or the operator's recorded XMT setup.
-const dutyCurrentProfiles = {
-  field() {
-    const points = [timed14Cap,...productionPoints].sort((a,b)=>a.w-b.w || b.a-a.a);
-    // At an identical wire speed retain the higher observed load for planning.
-    return points.filter((p,i)=>!i || p.w!==points[i-1].w).map(p=>[p.w,p.a,p.v,p.feederV??p.v]);
-  },
-  ultra() {
-    const current=[125,150,165,190,205,225,245,265,280];
-    return ultraCoreRates.map(([w,minV,maxV],i)=>[w,current[i],minV,maxV]);
-  },
-  solid() {return [[100,80,18,18],[150,120,19,19],[250,175,22,22]];}
-};
-
 function dutyWireEstimate(profile,wfs,voltage) {
-  const rows=dutyCurrentProfiles[profile]();
-  // The recorded 499 IPM pass is also a comparison for the rounded 500 IPM dial setting.
-  const rounded=profile==='field' && wfs===500;
-  const feed=rounded?499:wfs;
-  if(feed<rows[0][0] || feed>rows[rows.length-1][0])return {range:[rows[0][0],rows[rows.length-1][0]]};
-  const i=rows.findIndex(row=>row[0]>=feed),hi=rows[i],lo=hi[0]===feed?hi:rows[i-1];
-  const fraction=lo===hi?0:(feed-lo[0])/(hi[0]-lo[0]);
-  const blend=k=>lo[k]+fraction*(hi[k]-lo[k]);
-  const minV=blend(2),maxV=blend(3);
-  return {amps:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:voltage>=minV-.05 && voltage<=maxV+.05,
-    rounded,interpolated:lo!==hi,lowFeed:lo[0],highFeed:hi[0]};
+  if(profile!=='field')return lookupWireRows(wireCharts[profile].rows,wfs,voltage);
+  const points=[timed14Cap,...productionPoints].sort((a,b)=>a.w-b.w || b.a-a.a);
+  const rows=points.filter((p,i)=>!i || p.w!==points[i-1].w).map(p=>[p.w,p.a,p.v,p.feederV??p.v]);
+  const rounded=wfs===500;
+  return {...lookupWireRows(rows,rounded?499:wfs,voltage),rounded};
 }
 
 function dutyCalculate() {
@@ -45,10 +26,9 @@ function dutyCalculate() {
     const voltageRange=[...new Set([estimate.minV,estimate.maxV].map(n=>+n.toFixed(1)))].join('–');
     line('Estimated current: about '+amps+' A from '+profileName()+' ('+feed+', '+voltageRange+' V).'+(estimate.rounded?' Using the recorded 499 IPM pass for 500 IPM.':''));
     if(!comparable)line('The reference voltage differs from '+volts+' V. Actual running current may differ.');
-    if(profile==='ultra')link('https://qacd10.lincolnelectric.com/en/Products/ultracore71a85_fcawg?sku=ED031886','Lincoln UltraCore operating data');
-    if(profile==='solid')link('https://images.thdstatic.com/catalog/pdfImages/9f/9f4ce029-e229-404b-bdff-fe0b0d658819.pdf#page=2','Lincoln SuperArc operating data');
+    if(profile!=='field')link(wireCharts[profile].source,'Manufacturer wire operating data');
   }
-  function profileName(){return {field:'field readings',ultra:'the UltraCore 71A85 chart',solid:'the L-56 chart'}[profile];}
+  function profileName(){return profile==='field'?'field readings':wireCharts[profile].product;}
   if(!rows){line('No published rating on file for this machine and input supply. Check its nameplate or manual.');if(d?.source)link(d.source,'Machine documentation');return;}
   const rated=dutyPoint(rows,amps,volts);
   // OM-295626 §4-9 uses logarithmic axes. Read the straight 8 AWG single-phase

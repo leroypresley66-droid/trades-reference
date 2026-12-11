@@ -12,6 +12,19 @@ const processExamples = (() => {
     context:'AWS D1.8 qualification test, lot F000852301, ¾-inch stickout.',source:'Hobart certificate, Aug 16 2024, PDF p. 2',
     url:'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/product-approvals/AWSD1.8-Hobart_FabCO_Excel-Arc_71_3LotsDDesignator_All.pdf#page=2'};
   return [
+    {...h,id:'excel3g400',label:'3G high heat · 2 passes / 2 layers',position:'3G',v:[25],feed:[400],amps:[225],speed:[5],
+      context:'AWS D1.8 qualification test, lot F000852302, ¾-inch stickout.'},
+    {...h,id:'excel1g470',label:'1G low heat · 10 passes / 5 layers',position:'1G',v:[25],feed:[470],amps:[250],speed:[13.5],
+      context:'AWS D1.8 qualification test, lot F000852302, ¾-inch stickout.'},
+    {id:'quantum045',process:'GMAW',product:'Hobart Quantum Arc 6',wires:['ER70S6','70S6'],dia:.045,gas:'co2',polarity:'DCEP',
+      label:'Undiluted weld metal test',v:[30.2],feed:[460],amps:[281.3],speed:[14.6],
+      context:'Certificate test with ⅝-inch electrode extension. Pass and position unspecified.',
+      source:'Hobart Quantum Arc 6 certificate, p. 1',url:'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/certifications/Quantum_Arc_6TypCert.pdf#page=1'},
+    ...[{id:'fab86high',label:'1G high heat · 9 passes / 4 layers',feed:[420],amps:[275],speed:[6]},
+        {id:'fab86low',label:'1G low heat · 16 passes / 6 layers',feed:[400],amps:[280],speed:[17]}].map(point=>({
+      ...point,process:'MCAW',product:'Hobart FabCOR 86R',wires:['E70C6M','E70C6MH4'],dia:.045,gas:'c15',polarity:'DCEP',position:'1G',v:[28.5],
+      context:'AWS D1.8 qualification test, lot K61125, ¾-inch stickout.',
+      source:'Hobart FabCOR 86R certificate, p. 1',url:'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/product-approvals/AWSD1.8-Hobart_FabCOR_86R_3LotsDDesignator_All.pdf#page=1'})),
     {...h,id:'hobart3g',label:'3G high heat · 8 passes / 4 layers',position:'3G',v:[25],feed:[380],amps:[225],speed:[4.1]},
     {...h,id:'hobart1g',label:'1G low heat · 20 passes / 7 layers',position:'1G',v:[25],feed:[450],amps:[250],speed:[14]},
     {...nr,id:'nrQuarter',label:'¼-inch leg on 5/16-inch plate',speed:[14]},
