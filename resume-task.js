@@ -74,6 +74,7 @@
     if (!draft) { show(null); return; }
     const card = $(draft.card);
     showFieldScreen(card.closest('section').id);
+    card.open = true;
     restoring = true;
     try {
       for (const id of tools[draft.card]) {
