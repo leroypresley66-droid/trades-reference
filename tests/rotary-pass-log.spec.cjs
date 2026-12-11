@@ -1,0 +1,141 @@
+const {test,expect} = require('@playwright/test');
+const fs = require('node:fs/promises');
+
+async function start(page) {
+  await page.goto('/index.html');
+  await page.locator('#fieldNav [data-screen=toolDirectory]').click();
+  await page.locator('#tabs [data-tab=automation]').click();
+  await page.locator('#openRotaryLog').click();
+}
+async function reopen(page,folder) {
+  await page.locator('#fieldNav [data-screen=notes]').click();
+  const job = page.locator('#jobFolders details').filter({has:page.getByText(folder+' (1)',{exact:true})});
+  if (!await job.evaluate(el=>el.open)) await job.locator('summary').click();
+  await job.getByRole('button',{name:'Open pass log'}).click();
+}
+const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('jobFolders')));
+
+test('record a root and multiple fill passes offline, resume from the job and back up the log',async({page,context})=>{
+  await start(page);
+  await page.evaluate(()=>navigator.serviceWorker.ready);
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  const form = page.locator('#rotaryLogForm'), stage = form.locator('[name=stage]');
+  await page.locator('#logWeld').fill('Spool 4 / J2');
+  await page.locator('#logWps').fill('Shop WPS rev 4');
+  await stage.selectOption('Root');
+  await form.locator('[name=process]').selectOption('GMAW');
+  await form.locator('[name=diameter]').fill('16');
+  await form.locator('[name=revTime]').fill('16:00');
+  await form.locator('[name=passTime]').fill('18:00');
+  await form.locator('[name=notes]').fill('Root complete');
+  await page.locator('#logSave').click();
+  await page.locator('#jobName').fill('Boiler header');
+  await page.locator('#jobSubmit').click();
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 2');
+  const [original] = await saved(page);
+  expect(original.entries[0].result).toContain('0.0625 RPM · 3.1416 in/min');
+  expect(original.entries[0].result).toContain('Total pass time: 1080 s');
+  await page.reload();
+  await reopen(page,'Boiler header');
+  await expect(page.locator('#rotaryPassList')).toContainText('Root complete');
+  await stage.selectOption('Fill');
+  await form.locator('[name=process]').selectOption('FCAW-G');
+  await form.locator('[name=revTime]').fill('3:10');
+  await page.locator('#logSettings summary').click();
+  await form.locator('[name=volts]').fill('24.5');
+  await form.locator('[name=wfs]').fill('265');
+  await form.locator('[name=filler]').fill('E71T-1C/M');
+  await form.locator('[name=wire]').fill('.045');
+  await form.locator('[name=gas]').fill('75/25');
+  await form.locator('[name=gasFlow]').fill('45');
+  await form.locator('[name=ctwd]').fill('5/8');
+  await form.locator('[name=amps]').fill('200');
+  await page.locator('#logSave').click();
+  await expect(page.locator('#rotaryLogStatus')).toContainText('measured or estimated');
+  await form.locator('[name=ampSource]').selectOption('Estimated');
+  await page.locator('#logSave').click();
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 3');
+  await stage.selectOption('Fill');
+  await form.locator('[name=passTime]').fill('150');
+  await page.locator('#logSave').click();
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 4');
+  const [job] = await saved(page);
+  expect(job.entries).toHaveLength(1);
+  const log = job.entries[0].passLog;
+  expect(log.passes[0]).toEqual(original.entries[0].passLog.passes[0]);
+  expect(log.passes.map(p=>p.stage)).toEqual(['Root','Fill','Fill']);
+  expect(job.entries[0].result).toContain('200 A (estimated)');
+  expect(job.entries[0].result.split('Pass 3')[1]).not.toContain('RPM');
+  await page.reload();
+  await reopen(page,'Boiler header');
+  await expect(page.locator('#rotaryPassList p')).toHaveCount(3);
+  await page.locator('#fieldNav [data-screen=notes]').click();
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button',{name:'Export backup',exact:true}).click();
+  const data = JSON.parse(await fs.readFile(await (await pending).path(),'utf8'));
+  expect(data.jobFolders[0].entries[0].passLog).toEqual(log);
+  page.on('dialog',d=>d.accept());
+  await page.locator('#notes input[type=file]').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+  await expect(page.locator('#notes input[type=file]')).toHaveValue('');
+  await reopen(page,'Boiler header');
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 4');
+});
+
+test('cancelling save retains the pass and a new weld has a separate job log',async({page})=>{
+  await start(page);
+  const form=page.locator('#rotaryLogForm'), stage=form.locator('[name=stage]');
+  await page.locator('#logWeld').fill('W1');
+  await stage.selectOption('Cap');
+  await form.locator('[name=diameter]').fill('12 3/8');
+  await form.locator('[name=unit]').selectOption('mm');
+  await expect(form.locator('[name=diameter]')).toHaveValue('314.325');
+  await form.locator('[name=revTime]').fill('3:75');
+  await page.locator('#logSave').click();
+  await expect(page.locator('#rotaryLogStatus')).toContainText('m:ss');
+  await form.locator('[name=revTime]').fill('180');
+  await page.locator('#logSave').click();
+  await page.locator('#jobCancel').click();
+  await expect(stage).toHaveValue('Cap');
+  expect(await saved(page)).toBeNull();
+  await page.locator('#logSave').click();
+  await page.locator('#jobName').fill('Job A');
+  await page.locator('#jobSubmit').click();
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 2');
+  const [first] = await saved(page);
+  await page.locator('#newRotaryLog').click();
+  await expect(page.locator('#logWeld')).toHaveValue('');
+  await expect(stage).toHaveValue('');
+  await page.locator('#logWeld').fill('W2');
+  await stage.selectOption('Root');
+  await page.locator('#logSave').click();
+  await page.locator('#jobSelect').selectOption('');
+  await page.locator('#jobName').fill('Job B');
+  await page.locator('#jobSubmit').click();
+  await expect(page.locator('#rotaryLogStatus')).toHaveText('Pass 1 saved to Job B.');
+  const [a,b] = await saved(page);
+  expect(a).toEqual(first);
+  expect(b.entries[0].passLog.weld).toBe('W2');
+});
+
+test('two open tabs append to the same job without replacing earlier passes',async({page,context})=>{
+  await start(page);
+  await page.locator('#logWeld').fill('Header J1');
+  await page.locator('#rotaryLogForm [name=stage]').selectOption('Root');
+  await page.locator('#logSave').click();
+  await page.locator('#jobName').fill('Header');
+  await page.locator('#jobSubmit').click();
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 2');
+  const other = await context.newPage();
+  await other.goto('/index.html');
+  await reopen(other,'Header');
+  for (const [tab,note] of [[page,'First entry'],[other,'Second entry']]) {
+    await tab.locator('#rotaryLogForm [name=stage]').selectOption('Fill');
+    await tab.locator('#rotaryLogForm [name=notes]').fill(note);
+  }
+  await Promise.all([page.locator('#logSave').click(),other.locator('#logSave').click()]);
+  await expect.poll(async()=>(await saved(page))[0].entries[0].passLog.passes.length).toBe(3);
+  const passes=(await saved(page))[0].entries[0].passLog.passes;
+  expect(passes[0].stage).toBe('Root');
+  expect(passes.slice(1).map(p=>p.notes).sort()).toEqual(['First entry','Second entry']);
+});
