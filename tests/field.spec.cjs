@@ -1918,9 +1918,12 @@ test('expanded wire charts share paired data across duty and rotary calculators 
  await expect(out).toContainText('measured deposited fraction');await page.locator('#planModelFactor').fill('.9');await expect(out).toContainText('17.49 in/min');
  await page.locator('#travelGas').selectOption('c25');await expect(out).toContainText('setup differs');await expect(out).not.toContainText('Estimated travel:');
  await page.locator('#travelGas').selectOption('');await page.locator('#planWfs').fill('');await page.locator('#planV').fill('');
- for(const [proc,id,speed] of [['FCAW-G','excel1g470','13.50'],['GMAW','quantum045','14.60'],['MCAW','fab86low','17.00']]){
+ for(const [proc,id,speed] of [['FCAW-G','csfMixHigh','4.60'],['FCAW-G','csfCo2Low','10.20'],['FCAW-G','excel1g470','13.50'],['GMAW','quantum045','14.60'],['MCAW','fab86low','17.00']]){
    await page.locator('#planProcess').selectOption(proc);await page.locator('#planBasis').selectOption('published');await page.locator('#publishedRow').selectOption(id);
    await expect(out).toContainText(speed+' in/min');
  }
+ await page.locator('#planProcess').selectOption('FCAW-G');await page.locator('#publishedRow').selectOption('csfMixLow');
+ await page.locator('#travelGas').selectOption('c25');await expect(out).toContainText('10.20 in/min');await expect(out).toContainText('certificate omits wire feed');
+ await page.locator('#travelGas').selectOption('co2');await expect(out).toContainText('differs from this baseline');await expect(out.locator('table')).toHaveCount(0);
  expect(errors).toEqual([]);
 });

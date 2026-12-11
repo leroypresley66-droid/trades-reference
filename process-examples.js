@@ -11,7 +11,14 @@ const processExamples = (() => {
   const h = {process:'FCAW-G',product:'Hobart FabCO Excel-Arc 71',gas:'c25',dia:.045,polarity:'DCEP',
     context:'AWS D1.8 qualification test, lot F000852301, ¾-inch stickout.',source:'Hobart certificate, Aug 16 2024, PDF p. 2',
     url:'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/product-approvals/AWSD1.8-Hobart_FabCO_Excel-Arc_71_3LotsDDesignator_All.pdf#page=2'};
+  const chosun={process:'FCAW-G',product:'Chosun CSF-71T',dia:.045,polarity:'DCEP',v:[26],
+    context:'Lot F71TA00001193, 20 mm CTWD. The certificate omits wire feed speed.',
+    source:'Chosun Vina certificate CSV-2002-090',url:'https://www.washingtonalloy.com/wp-content/uploads/2020/12/csf-71t.pdf'};
   return [
+    {...chosun,id:'csfCo2High',gas:'co2',position:'3G',label:'CO₂ · 3G high heat · 8 passes / 4 layers',amps:[220],speed:[4.7]},
+    {...chosun,id:'csfCo2Low',gas:'co2',position:'1G',label:'CO₂ · 1G low heat · 14 passes / 8 layers',amps:[210],speed:[10.2]},
+    {...chosun,id:'csfMixHigh',gas:'ar75to85',position:'3G',label:'75–85% Ar · 3G high heat · 8 passes / 4 layers',amps:[220],speed:[4.6],url:chosun.url+'#page=2'},
+    {...chosun,id:'csfMixLow',gas:'ar75to85',position:'1G',label:'75–85% Ar · 1G low heat · 14 passes / 7 layers',amps:[210],speed:[10.2],url:chosun.url+'#page=2'},
     {...h,id:'excel3g400',label:'3G high heat · 2 passes / 2 layers',position:'3G',v:[25],feed:[400],amps:[225],speed:[5],
       context:'AWS D1.8 qualification test, lot F000852302, ¾-inch stickout.'},
     {...h,id:'excel1g470',label:'1G low heat · 10 passes / 5 layers',position:'1G',v:[25],feed:[470],amps:[250],speed:[13.5],
