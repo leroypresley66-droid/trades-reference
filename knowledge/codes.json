@@ -346,6 +346,72 @@
       ],
       "limitations": "Form P-4A records fabricated piping; it is not a substitute for PG-58/PG-59 boundary rules, the governing B31.1 edition, jurisdictional amendments, approved design drawings or responsible-party acceptance. The public form contains no universal terminal joint, valve arrangement, material acceptance limit, NDE extent, qualification range or test pressure. No reproduction of proprietary code text is included.",
       "readiness": "Research handoff for job-document screening. Integration may present it as a checklist only after preserving the unresolved-boundary warning."
+    },
+    {
+      "id": "va-chesapeake-sprinkler-annual-tag-report-2021",
+      "roadmapId": "P6-C-06",
+      "type": "Inspection and record turnover checklist",
+      "sourceUrl": "https://law.lis.virginia.gov/admincode/title13/agency5/chapter52/section210/",
+      "edition": "Virginia 2021 Statewide Fire Prevention Code, effective January 18, 2024. Chesapeake local amendments to the 2021 SFPC, city-published 40-page PDF.",
+      "section": "13VAC5-52-210(A)(13), SFPC §901.6.3.2 (DHCD amendment PDF p. 73, printed p. 61); Chesapeake Chapter 9, §901.6.3, PDF p. 28.",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "source-checked",
+      "units": "Elapsed days for the Chesapeake submission example. Tag fields and notification are documentary checks.",
+      "applicability": "Existing water-based sprinkler systems in Chesapeake, Virginia, subject to the named rules. The tag screen applies after completion of an annual inspection or test required by §901.6.1. Confirm system category, local jurisdiction, approvals, and the current rules for the actual site.",
+      "publisherEdition": "NFPA lists the 2026 edition of NFPA 25 as current. The app's existing historical reader is labeled NFPA 25-2011.",
+      "adoption": "Virginia §103.1 incorporates 2021 IFC as amended. Virginia §102.4 applies Chapter 80 standards only to the extent referenced. The ICC's 2021 IFC Chapter 80 line for Table 901.6.1 lists NFPA 25-2020. The Virginia Chapter 80 amendments inspected do not replace that listing. The in-force local records amendment is linked by Chesapeake Fire Code Enforcement.",
+      "contractEdition": "Job contract edition, permit basis and any local approvals or modifications are open. Record those separately from the maintenance code.",
+      "summary": "Virginia calls for an annual tag or sticker in the specified visible location after the qualifying inspection or test. Chesapeake separately requires the inspecting company to submit a complete legible required report to the fire code official through an approved method within 10 days of completion. The responsible party must immediately notify the official of a noncompliant system.",
+      "fieldChecklist": [
+        "Identify the riser or system and verify the work type, governing edition, and responsible authority. Use the current applicable maintenance standard to determine inspection scope. Verify construction acceptance separately against the approved building permit, installation standard and test package.",
+        "Check the annual tag for both the organization and the person who did the work, when it was done, what was done and the result. Verify placement near the main control valve or in a visible location approved by the fire code official.",
+        "Retain the underlying report and submission receipt or confirmation, with completion and submission dates. If the system is noncompliant, record who notified the fire code official and when. A timely report cannot stand in for that immediate notice."
+      ],
+      "corroboration": [
+        "https://cityofchesapeake.net/DocumentCenter/View/20327/2021-Local-Amendments-to-Virginia-Fire-Prevention-Code-PDF?bidId=#page=28",
+        "https://cityofchesapeake.net/290/Fire-Code",
+        "https://www.dhcd.virginia.gov/sites/default/files/DocX/building-codes-regulations/archive-codes/2021/2021-virginia-statewide-fire-prevention-code.pdf#page=73",
+        "https://law.lis.virginia.gov/admincode/title13/agency5/chapter52/section30/",
+        "https://law.lis.virginia.gov/admincode/title13/agency5/chapter52/section680/",
+        "https://shop.iccsafe.org/media/wysiwyg/material/3400S21-Sample.pdf#page=10",
+        "https://www.nfpa.org/codes-and-standards/fire-protection/25",
+        "https://link.nfpa.org/free-access/publications/25/2020"
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://www.reddit.com/r/FireSprinklers/comments/1g05ggr",
+        "date": "2024-10-09",
+        "reported": "Contributors described different tag and notification practices in their own jurisdictions. The discussion motivated checking local report routing. No forum tag color or deadline was carried into this record."
+      },
+      "evidence": "The Virginia General Assembly text and DHCD amendment PDF agree on the tag. Chesapeake Fire Code Enforcement links its own amendment PDF and §901.6.3 supplies the local reporting and notice requirements. The state and city PDFs were downloaded and the relevant pages read. The ICC published Chapter 80 excerpt supports the referenced edition mapping. The authorized NFPA reader endpoint returned a shell without the actual 2020 clauses.",
+      "workedTests": [
+        {
+          "input": "Training inspection December 1; complete visible tag and legible report via approved method December 4; no noncompliance.",
+          "expected": "tag ready; report within 10 days; no special notice trigger",
+          "actual": "tag ready; report within 10 days; no special notice trigger",
+          "passed": true
+        },
+        {
+          "input": "Same training case, with result missing from tag.",
+          "expected": "tag incomplete; timely report does not cure tag",
+          "actual": "tag incomplete; timely report does not cure tag",
+          "passed": true
+        },
+        {
+          "input": "Training inspection December 1, complete tag and report filed December 15.",
+          "expected": "tag ready; report late at 14 elapsed days",
+          "actual": "tag ready; report late at 14 elapsed days",
+          "passed": true
+        },
+        {
+          "input": "Training inspection December 1 identifies noncompliance. Report filed December 4 but no immediate notice.",
+          "expected": "timely report; immediate notice unresolved",
+          "actual": "timely report; immediate notice unresolved",
+          "passed": true
+        }
+      ],
+      "limitations": "This checklist addresses tag contents, placement and Chesapeake report routing. It does not set NFPA 25 component frequencies, test pressures, retention duration, impairment classification, contractor qualifications or acceptance criteria. Verify those from the controlling edition and job documents. No proprietary standard text or images reproduced.",
+      "readiness": "Source-backed reference handoff. State and local reporting evidence is ready for review. NFPA 25-2020 full-text reader access is unverified."
     }
   ],
   "backlog": [
