@@ -60,8 +60,9 @@ const publishedTravel = (() => {
     const wire = /^(?:E)?71T1(CM|C\/M|C|M)?(?:H[48])?$/.exec(key);
     if (key && (row.wires ? !row.wires.includes(key) : !wire)) return false;
     if (x.wireDia != null && x.wireDia !== (row.dia === undefined ? .045 : row.dia)) return false;
-    const gas = row.gas === 'either' ? x.gas : row.gas;
+    const gas = ['either','ar75to85'].includes(row.gas) ? x.gas : row.gas;
     if (x.gas && gas && gas !== x.gas || gas === 'co2' && wire?.[1] === 'M' || gas === 'c25' && wire?.[1] === 'C') return false;
+    if (row.gas === 'ar75to85' && (wire?.[1] === 'C' || x.gas && !['c25','c15'].includes(x.gas))) return false;
     if (row.gas === 'either' && x.gas && !['c25','co2'].includes(x.gas)) return false;
     if (row.position && x.position && row.position !== x.position || row.passes && x.pass && !row.passes.includes(x.pass)) return false;
     if (x.polarity && (row.polarity || processFor(row)==='FCAW-G') && x.polarity !== (row.polarity || 'DCEP')) return false;
@@ -69,7 +70,7 @@ const publishedTravel = (() => {
   }
   function sourceNote(row) {
     const p = document.createElement('p'), link = document.createElement('a');
-    const gas = {c25:'75% Ar / 25% CO₂',co2:'100% CO₂',c10:'90% Ar / 10% CO₂',none:'No shielding gas',either:'CO₂ or 75–80% Ar / balance CO₂'}[row.gas];
+    const gas = {c25:'75% Ar / 25% CO₂',co2:'100% CO₂',c10:'90% Ar / 10% CO₂',c15:'85% Ar / 15% CO₂',none:'No shielding gas',ar75to85:'75–85% Ar / balance CO₂ (exact blend unspecified)',either:'CO₂ or 75–80% Ar / balance CO₂'}[row.gas];
     const dia = row.dia === undefined ? .045 : row.dia;
     const conditions = [processFor(row),row.product,row.label,dia && dia+' in',gas,row.position,
       row.v && range(row.v)+' V',row.feed && range(row.feed)+' IPM wire feed',row.amps && range(row.amps)+' A',
@@ -95,8 +96,7 @@ const publishedTravel = (() => {
     }
     out.append(details);
   }
-  function calculate(out,x) {
-    const row = rows.find(r=>r.id===selector.value);
+  function calculate(out,x,row=rows.find(r=>r.id===selector.value)) {
     if (!row) { out.textContent='Choose a published pass or test.'; return; }
     out.replaceChildren(sourceNote(row));
     const note = document.createElement('p'); out.append(note);

@@ -1885,3 +1885,45 @@ test('every travel planner field offers native choices offline and accepts custo
  await page.locator('#planBasis').selectOption('rpm');await expect(picker('planValue').getByRole('option',{name:'240',exact:true})).toHaveCount(0);
  await page.locator('#planProcess').selectOption('SMAW');await expect(picker('planWfs')).toBeDisabled();
 });
+
+test('expanded wire charts share paired data across duty and rotary calculators offline',async({page,context})=>{
+ const errors=await start(page);await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);await page.reload();await tab(page,'welding','#dutyMachine');
+ const duty=page.locator('#dutyResult');
+ for(const [profile,feed,volts,amps] of [['lincoln71','500','30','245'],['front25','290','25','200'],['frontCO2','290','27','200'],['excelFlat','500','27','260'],
+     ['ns115cf','450','31','268.2'],['hynAll','300','25','185'],['hynFlat','440','28','235'],['s717All','300','24','185'],['s717Flat','430','27','235'],
+     ['s70Short','305','26','220'],['s70Long','405','29','255'],['l56short45','150','20','165'],['l56spray35','500','29','230'],['l56spray45','500','30','340'],['fab45','420','28','300']]){
+   await page.locator('#dutyWire').selectOption(profile);await page.locator('#dutyV').fill(volts);await page.locator('#dutyA').fill(feed);
+   await expect(duty).toContainText('about '+amps+' A');
+ }
+ await page.locator('#dutyWire').selectOption('ultra');await page.locator('#dutyV').fill('35');await page.locator('#dutyA').fill('500');
+ await expect(duty).toContainText('27–32 V');await expect(duty).toContainText('Current-only estimate');
+ await tab(page,'automation','#planResult');const out=page.locator('#planResult'),chart=page.locator('#planWireChart');
+ await page.locator('#planNps').selectOption('14');await page.locator('#planModel summary').click();await page.locator('#planModelArea').fill('0.04');
+ for(const [proc,profile,feed,volts,speed] of [['FCAW-G','front25','290','25','11.78'],['MCAW','fab45','420','28','16.49']]){
+   await page.locator('#planProcess').selectOption(proc);await chart.selectOption(profile);await page.locator('#planV').fill(volts);
+   await page.locator('#planWfs').fill(feed);await expect(out).toContainText(speed+' in/min');await expect(out).toContainText('RPM');
+ }
+ await page.locator('#planV').fill('35');await expect(out).toContainText('outside the reference');await expect(out).not.toContainText('Estimated travel:');
+ await page.locator('#planWfs').fill('800');await expect(out).toContainText('240–725 IPM');
+ await chart.selectOption('s70Long');await page.locator('#planWfs').fill('405');await page.locator('#planV').fill('29');
+ await expect(out).toContainText('255 A');await expect(out).toContainText('Enter your measured deposited metal rate');await expect(out).not.toContainText('Estimated travel:');
+ await page.locator('#planDepRate').fill('10');await expect(out).toContainText('14.72 in/min');await expect(out).toContainText('your measured 10 lb/hr');
+ await page.locator('#planWfs').fill('330');await expect(out).toContainText('360–405 IPM');
+ await page.locator('#planDepRate').fill('');
+ await page.locator('#planProcess').selectOption('GMAW');await expect(chart).toHaveValue('');await chart.selectOption('ns115cf');
+ await page.locator('#planWfs').fill('450');await page.locator('#planV').fill('31');await expect(out).toContainText('12.50 in/min');
+ await expect(out).toContainText('268.2 A');await expect(out).toContainText('0.2842 RPM');await chart.selectOption('l56spray45');
+ await page.locator('#planWfs').fill('500');await page.locator('#planV').fill('30');await expect(out).toContainText('13.2 lb/hr melt-off');
+ await expect(out).toContainText('measured deposited fraction');await page.locator('#planModelFactor').fill('.9');await expect(out).toContainText('17.49 in/min');
+ await page.locator('#travelGas').selectOption('c25');await expect(out).toContainText('setup differs');await expect(out).not.toContainText('Estimated travel:');
+ await page.locator('#travelGas').selectOption('');await page.locator('#planWfs').fill('');await page.locator('#planV').fill('');
+ for(const [proc,id,speed] of [['FCAW-G','csfMixHigh','4.60'],['FCAW-G','csfCo2Low','10.20'],['FCAW-G','excel1g470','13.50'],['GMAW','quantum045','14.60'],['MCAW','fab86low','17.00']]){
+   await page.locator('#planProcess').selectOption(proc);await page.locator('#planBasis').selectOption('published');await page.locator('#publishedRow').selectOption(id);
+   await expect(out).toContainText(speed+' in/min');
+ }
+ await page.locator('#planProcess').selectOption('FCAW-G');await page.locator('#publishedRow').selectOption('csfMixLow');
+ await page.locator('#travelGas').selectOption('c25');await expect(out).toContainText('10.20 in/min');await expect(out).toContainText('certificate omits wire feed');
+ await page.locator('#travelGas').selectOption('co2');await expect(out).toContainText('differs from this baseline');await expect(out.locator('table')).toHaveCount(0);
+ expect(errors).toEqual([]);
+});
