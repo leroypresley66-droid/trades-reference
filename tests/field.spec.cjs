@@ -161,13 +161,13 @@ test('voltage and wire feed suggest rotation from timed field passes', async ({p
  await expect(result).toContainText('0.1597');
  await page.locator('#planWfs').fill('183');
  await calculate();
- await expect(result).toContainText('No timed pass matches');
- await expect(result).not.toContainText('Rotation (RPM)');
+ await expect(result).toContainText('Approximate travel scaled');
+ await expect(result).toContainText('4.35');
  await page.locator('#planV').fill('29');
  await page.locator('#planWfs').fill('395');
  await calculate();
- await expect(result).toContainText('Several recorded passes');
- await expect(result).not.toContainText('Rotation (RPM)');
+ await expect(result).toContainText('average of scaled field observations');
+ await expect(result).toContainText('13.61');
 });
 
 test('automation reference requires exact match and confirmation',async({page})=>{
@@ -1706,4 +1706,41 @@ test('fitting comparison applies either end and reopens a measured job offline',
   await page.locator('#offset45Size').selectOption('2');
   for (const id of ['fitTA','offset45A']) await expect(page.locator('#'+id)).toHaveValue('34.925');
   expect(errors).toEqual([]);
+});
+
+test('wire estimates update offline for timed, scaled, and custom wire inputs',async({page,context})=>{
+ await start(page);
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);
+ await page.reload();
+ await tab(page,'automation','#planResult');
+ const out=page.locator('#planResult');
+ const fill=(id,value)=>page.locator('#'+id).fill(value);
+ const row=name=>out.getByRole('row').filter({has:page.getByRole('cell',{name,exact:true})}).locator('td').last();
+ await fill('travelClass','ER70S-6');
+ await fill('planV','18');
+ await fill('planWfs','200');
+ await expect(row('Travel (IPM)')).toHaveText('4.76');
+ await expect(out).toContainText('Approximate travel scaled');
+ await page.locator('#planNps').selectOption('16');
+ await expect(row('Rotation (RPM)')).toHaveText('0.0946');
+ await fill('planWfs','182');
+ await expect(out).toContainText('Timed field observation');
+ await fill('travelClass','E71T-1C/M');
+ await expect(out).toContainText('fill/cap');
+ await expect(out).not.toContainText('ER70S-6 root');
+ await fill('travelClass','custom wire');
+ await expect(out).toContainText('Approximate travel from wire volume');
+ await expect(out).toContainText('assumed');
+ await fill('travelWireDia','0.04');
+ await page.locator('#planModel summary').click();
+ await fill('planModelArea','0.02');
+ await fill('planModelFactor','0.8');
+ await expect(row('Travel (IPM)')).toHaveText('9.15');
+ await page.locator('#planPath').selectOption('straight');
+ await expect(row('Rotation (RPM)')).toHaveCount(0);
+ await fill('planModelArea','0');
+ await expect(out).toContainText('positive finite values');
+ await fill('planWfs','');
+ await expect(out).toBeEmpty();
 });
