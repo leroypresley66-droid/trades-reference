@@ -41,7 +41,7 @@ const activeJob=(()=>{
   function choose(id){
     localStorage.setItem(key,id);
     $('homeJobStatus').textContent='';
-    render(readJobFolders());
+    renderJobFolders();
   }
   jobs.onchange=()=>{logs.replaceChildren();circuits.replaceChildren();choose(jobs.value);};
   $('homeJobNew').onclick=()=>jobFolderPicker.open(null,$('homeJobStatus'),null,folder=>choose(folder.id));
@@ -84,11 +84,12 @@ const activeJob=(()=>{
     if(circuits.querySelector('option[value="draft"]'))circuits.value='draft';
   });
   window.addEventListener('storage',event=>{
-    if(event.key===key || event.key?.startsWith('tradesCircuitDraft:'))render(readJobFolders());
+    if(event.key===key)renderJobFolders();
+    else if(event.key?.startsWith('tradesCircuitDraft:'))render(readJobFolders());
   });
   function selectLog(folderId,logId){
     if(jobs.value===folderId)logs.value=logId;
   }
   function blankInJob(id){openCircuit(true,readJobFolders().find(f=>f.id===id)||null);}
-  return {render,finishCircuit,selectLog,blankInJob,currentId:()=>jobs.value};
+  return {render,choose,finishCircuit,selectLog,blankInJob,currentId:()=>jobs.value};
 })();

@@ -8,7 +8,12 @@ function validateJobFolders(folders) {
       throw Error('Invalid job folder in backup.');
     }
     ids.add(folder.id);
+    const spoolIds = new Set();
     for (const entry of folder.entries) {
+      if (entry?.spool) {
+        if (!spoolCutList.valid(entry.spool) || spoolIds.has(entry.spool.id)) throw Error('Invalid spool cut list in backup.');
+        spoolIds.add(entry.spool.id);
+      }
       if (entry?.passLog && !rotaryPassLog.valid(entry.passLog)) throw Error('Invalid rotary pass log in backup.');
       if (!entry || !['title','date','result','inputs'].every(key => typeof entry[key] === 'string')) {
         throw Error('Invalid saved calculation in backup.');
@@ -96,6 +101,7 @@ function renderJobFolders() {
   container.replaceChildren();
   const folders=readJobFolders();
   activeJob.render(folders);
+  spoolCutList.render(folders);
   for (const folder of folders) {
     const matchFolder = folder.name.toLowerCase().includes(query);
     const entries = folder.entries.filter(entry => matchFolder ||
@@ -118,7 +124,13 @@ function renderJobFolders() {
       item.append(title, snapshot);
       const cardId = calculatorTasks.valid(entry.task) ? entry.task.card :
         calculatorTasks.cardIds.find(id => $(id).querySelector('h2').textContent === entry.title);
-      if (entry.passLog) {
+      if (entry.spool) {
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.textContent = 'Open spool cut list';
+        open.onclick = () => spoolCutList.open(folder.id,entry.spool.id);
+        item.append(open);
+      } else if (entry.passLog) {
         const resume = document.createElement('button');
         resume.type = 'button';
         resume.textContent = 'Open pass log';
