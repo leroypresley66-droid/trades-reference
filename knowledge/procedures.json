@@ -59,10 +59,10 @@
     {
       "id": "lanl-2010-1000-xxxx-1-r1",
       "sourceUrl": "https://engstandards.lanl.gov/esm/welding/welding_specs/2010-1000-xxxx-1.pdf",
-      "section": "Pages 1–2, base material, filler metals and supporting PQR fields",
+      "section": "WPS p. 1, JOINT and Supporting PQR fields; p. 2, Comments and Weld Layer Details. GWS 1-06 Rev. 1, §5(A)–(C) and Attachment 2, sheet 1 of 3, lower open-butt detail.",
       "edition": "Revision 1, July 20, 2005; print October 28, 2025",
       "accessedOn": "2026-12-07",
-      "verifiedOn": "2026-12-07",
+      "verifiedOn": "2026-12-11",
       "verificationStatus": "source-checked",
       "type": "historical WPS reference",
       "process": "Manual GTAW and SMAW",
@@ -78,7 +78,7 @@
       },
       "applicability": "Historical LANL multiprocess carbon steel pipe, plate, sheet and shapes reference; document lists butt and fillet joints and references separate fabrication standards.",
       "limitations": "Not a transferable or approved field WPS. Supporting PQRs and applicable code editions not inspected; separate joint, fabrication and project requirements apply. Stated ranges are historical document fields, not independently established qualification limits. No automatic settings or qualification decisions.",
-      "access": "Official LANL two-page PDF text directly retrieved; page images not inspected.",
+      "access": "Original LANL WPS PDF text and both page images inspected December 11, 2026. Original GWS 1-06 procedure and Attachment 2 text and first page image inspected. Historical document access dates are retained.",
       "evidence": "Page 1 states base thickness endpoints and filler classifications; page 2 identifies representative multiprocess layers and supporting-document review requirement.",
       "readiness": "Reference only; official index corroboration complete; supporting PQRs and independent qualification evidence not inspected.",
       "workedTests": [
@@ -123,6 +123,24 @@
             "SMAW"
           ],
           "passed": true
+        },
+        {
+          "description": "Training fit-up on the Attachment 2 open-butt detail, R=1/8 in and M=1/32 in. Compare its no-backing arrangement to WPS p. 1.",
+          "expected": "Dimension screen passes. WPS applicability remains on hold for backing mismatch.",
+          "actual": "Dimension screen passes. WPS applicability remains on hold for backing mismatch.",
+          "passed": true
+        },
+        {
+          "description": "Training fit-up on the same detail, R=1/8 in and M=3/32 in.",
+          "expected": "Dimension screen fails the M limit by 1/32 in.",
+          "actual": "Dimension screen fails the M limit by 1/32 in.",
+          "passed": true
+        },
+        {
+          "description": "Training boundary cases at R=1/16 in and R=3/16 in, each with M=1/16 in.",
+          "expected": "Both dimension screens pass at the stated limits.",
+          "actual": "Both dimension screens pass at the stated limits.",
+          "passed": true
         }
       ],
       "corroboration": "https://engstandards.lanl.gov/ESM_Ch13_specs.html",
@@ -135,7 +153,37 @@
         "P-WS-227-2",
         "1-2-GTSM-1-1",
         "P-WS-171-1"
-      ]
+      ],
+      "roadmapId": "P2-W-02",
+      "drawingEvidence": {
+        "publisher": "Los Alamos National Laboratory",
+        "document": "Engineering Standards Manual ISD 341-2, Chapter 13, GWS 1-06 Weld Joint Design, Attachment 2",
+        "revision": "Rev. 1, October 27, 2006",
+        "sheet": "1 of 3, Open Butt - No Backing, Welded 1 Side",
+        "sourceUrl": "https://engstandards.lanl.gov/esm/welding/vol1/GWS%201-06-Att.2-R1.pdf#page=1",
+        "units": "in",
+        "applicability": "Historical generic full-penetration joint detail in the LANL program. Applicability depends on the approved design, fabrication procedure, construction code and selected welding technique sheet.",
+        "shownDimensions": "Root opening R from 1/16 through 3/16 in and the indicated offset M up to 1/16 in.",
+        "missingDimensions": "This detail does not dimension the bevel angle or root face. Obtain the controlling requirements in the approved joint detail and selected procedure. No drawing number separate from the attachment identifier appears on the sheet.",
+        "reuse": "Link to the original publisher sheet. Figure redistribution permission was not established."
+      },
+      "fitupScreen": {
+        "question": "If the root opening is in range on a no-backing joint drawing, can the historical GTAW/SMAW WPS be selected?",
+        "basis": "https://engstandards.lanl.gov/esm/welding/vol1/GWS%201-06%20Procedure-R1.pdf#page=3",
+        "wpsBackingAsPrinted": "Strap, ring or back weld. Page 1 also calls for backgrinding on double-sided joints.",
+        "decision": "A dimensional match is only a drawing check. For a one-side open butt with no backing, the cited WPS backing field leaves a mismatch. Obtain an applicable approved WPS and supporting evidence before release.",
+        "fieldChecklist": [
+          "Compare the exact approved joint detail and WPS revision. Record side of access, backing condition, root opening, wall offset, and any required root face and bevel angle.",
+          "Retain the tagged fit-up record, applicable WPS and supporting PQR identifiers. Resolve a backing mismatch through the responsible welding authority and reference the disposition in the work package."
+        ]
+      },
+      "fieldObservation": {
+        "sourceUrl": "https://www.forum.weldingtipsandtricks.com/viewtopic.php?t=6181",
+        "author": "Otto Nobedder",
+        "date": "2014-10-17",
+        "observation": "Contributor described different root-face choices depending on whether the WPS specifies a land, in a stainless GTAW discussion. The observation prompted checking the drawing and WPS together.",
+        "limits": "Reported field experience. It supplies no dimensions or procedure authorization for the LANL carbon-steel example."
+      }
     },
     {
       "id": "nasa-a36-fcaw-aws-revb-2024",
