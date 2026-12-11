@@ -136,6 +136,7 @@ function renderJobFolders() {
     }
     select.add(new Option('New job folder…', ''));
     if (sourceFolder) select.value = Array.from(select.options).some(option => option.value === sourceFolder) ? sourceFolder : '';
+    else if (entry?.task?.card === 'headCard') select.value = '';
     $('jobSelectLabel').hidden = !entry;
     $('jobHeading').textContent = entry ? (sourceFolder ? 'Save new copy to job' : 'Save to job') : 'Create job folder';
     $('jobSubmit').textContent = entry ? 'Save' : 'Create';

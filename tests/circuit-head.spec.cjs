@@ -99,3 +99,72 @@ test('metric flow handoff, component units, missing data and stale ratings', asy
   await expect(result).toContainText('Add at least one');
   await expect(save).toBeHidden();
 });
+
+test('new blank worksheet saves an independent circuit to a second job offline', async ({page, context}) => {
+  await mechanical(page);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.locator('#headCard > summary').click();
+
+  const card = page.locator('#headCard');
+  const row = card.locator('fieldset').first();
+  const calculate = card.getByRole('button', {name:'Calculate total head'});
+  const save = card.getByRole('button', {name:'Save to job', exact:true});
+  const folders = page.locator('#jobFolders');
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('jobFolders')));
+  async function enterComponent(name, flow, unit, drop) {
+    await page.locator('#headFlow').fill(flow);
+    await row.locator('[name=item]').fill(name);
+    await row.locator('select').selectOption(unit);
+    await row.locator('[name=drop]').fill(drop);
+    await row.locator('[name=rating]').fill(flow);
+    await row.locator('[name=source]').fill(name + ' curve');
+  }
+  async function saveJob(name) {
+    await save.click();
+    await expect(page.locator('#jobSelect')).toHaveValue('');
+    await page.locator('#jobName').fill(name);
+    await page.locator('#jobSubmit').click();
+    await expect(page.locator('#jobDialog')).toBeHidden();
+  }
+  await enterComponent('Boiler coil','20','psi','2');
+  await page.locator('#headDensity').fill('62.4');
+  await calculate.click();
+  await saveJob('Boiler Room');
+  const [original] = await saved();
+  await page.locator('#fieldNav [data-screen="notes"]').click();
+  await folders.getByText('Boiler Room (1)', {exact:true}).click();
+  await folders.getByRole('button', {name:'Use as starting point'}).click();
+  await calculate.click();
+  await expect(card.getByRole('button', {name:'Save as new copy'})).toBeVisible();
+
+  await card.getByRole('button', {name:'New blank worksheet'}).click();
+  await expect(page.locator('#headFlow')).toBeFocused();
+  await expect(page.locator('#headFlow')).toHaveValue('');
+  await expect(page.locator('#headDensity')).toHaveValue('');
+  await expect(card.locator('.jobCopyNote')).toBeHidden();
+  await expect(card.locator('fieldset')).toHaveCount(1);
+  await expect(row.locator('select')).toHaveValue('pipe');
+  for (const field of await row.locator('input').all()) await expect(field).toHaveValue('');
+  await expect(page.locator('#headResult')).toBeEmpty();
+  await expect(save).toBeHidden();
+
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await expect(page.locator('#headFlow')).toHaveValue('');
+  await enterComponent('Chiller evaporator','40','ft','8');
+  await calculate.click();
+  await saveJob('Chiller Loop');
+  await page.reload();
+  await page.locator('#fieldNav [data-screen="notes"]').click();
+  const [boiler, chiller] = await saved();
+  expect(boiler).toEqual(original);
+  expect(chiller.entries).toHaveLength(1);
+  expect(chiller.id).not.toBe(boiler.id);
+  for (const [name,total] of [['Boiler Room','4.615385 ft of head at 20 US GPM'],['Chiller Loop','8 ft of head at 40 US GPM']]) {
+    const folder = folders.locator('details').filter({hasText:name});
+    await folder.locator('summary').click();
+    await expect(folder.locator('.jobSnapshot')).toContainText(total);
+  }
+});

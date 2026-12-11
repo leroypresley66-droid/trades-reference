@@ -65,6 +65,14 @@ const circuitHead = (() => {
     refresh();
     rows.dispatchEvent(new Event('input', {bubbles:true}));
   }
+  $('headBlank').onclick = () => {
+    calculatorTasks.restore('headCard', () => '');
+    const note = $('headCard').querySelector('.jobCopyNote');
+    note.hidden = true;
+    note.textContent = '';
+    calculatorTasks.remember('headCard');
+    $('headFlow').focus();
+  };
   $('headAdd').onclick = () => { const row = add(); edited(); row.elements.namedItem('item').focus(); };
   rows.addEventListener('click', event => {
     if (event.target.closest('[data-remove]')) {
