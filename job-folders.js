@@ -9,6 +9,7 @@ function validateJobFolders(folders) {
     }
     ids.add(folder.id);
     for (const entry of folder.entries) {
+      if (entry?.passLog && !rotaryPassLog.valid(entry.passLog)) throw Error('Invalid rotary pass log in backup.');
       if (!entry || !['title','date','result','inputs'].every(key => typeof entry[key] === 'string')) {
         throw Error('Invalid saved calculation in backup.');
       }
@@ -105,7 +106,13 @@ function renderJobFolders() {
       item.append(title, snapshot);
       const cardId = calculatorTasks.valid(entry.task) ? entry.task.card :
         calculatorTasks.cardIds.find(id => $(id).querySelector('h2').textContent === entry.title);
-      if (cardId) {
+      if (entry.passLog) {
+        const resume = document.createElement('button');
+        resume.type = 'button';
+        resume.textContent = 'Open pass log';
+        resume.onclick = () => rotaryPassLog.open(folder.id,entry.passLog.id);
+        item.append(resume);
+      } else if (cardId) {
         const reuse = document.createElement('button');
         reuse.type = 'button';
         reuse.textContent = 'Use as starting point';
@@ -118,16 +125,17 @@ function renderJobFolders() {
   }
 }
 
-(() => {
+const jobFolderPicker = (() => {
   const dialog = $('jobDialog'), select = $('jobSelect'), name = $('jobName');
-  let pending = null, status = null;
+  let pending = null, status = null, onSaved = null;
   function chooseFolder() {
     const create = !select.value;
     $('jobNameLabel').hidden = !create;
     name.required = create;
     $('jobError').textContent = '';
   }
-  function open(entry, feedback, sourceFolder) {
+  function open(entry, feedback, sourceFolder, afterSave) {
+    onSaved = afterSave;
     pending = entry;
     status = feedback;
     select.replaceChildren();
@@ -154,7 +162,7 @@ function renderJobFolders() {
     $('jobSubmit').disabled = true;
     try {
       const selected = select.value, entered = name.value.trim(), entry = pending;
-      const savedName = await withJobLock(() => {
+      const savedFolder = await withJobLock(() => {
         const folders = readJobFolders();
         let folder = folders.find(item => item.id === selected);
         if (!selected) {
@@ -166,11 +174,12 @@ function renderJobFolders() {
         if (!folder) throw Error('This job folder has changed. Reopen the folder picker.');
         if (entry) folder.entries.push(entry);
         put('jobFolders', folders);
-        return folder.name;
+        return {id:folder.id, name:folder.name};
       });
       renderJobFolders();
       dialog.close();
-      if (status) status.textContent = 'Saved to ' + savedName + '.';
+      if (status) status.textContent = 'Saved to ' + savedFolder.name + '.';
+      if (onSaved) onSaved(savedFolder);
     } catch (error) {
       $('jobError').textContent = error.message;
     } finally {
@@ -224,4 +233,5 @@ function renderJobFolders() {
     if (event.key === 'jobFolders' || event.key === null) renderJobFolders();
   });
   renderJobFolders();
+  return {open};
 })();
