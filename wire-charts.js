@@ -10,6 +10,10 @@ const wireCharts = (() => {
     source:'https://images.thdstatic.com/catalog/pdfImages/9f/9f4ce029-e229-404b-bdff-fe0b0d658819.pdf#page=2'};
   const fab={product:'Hobart FabCOR 86R',process:'MCAW',gas:'c10',flat:true,
     source:'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabcor86R.pdf#page=2'};
+  const selectHyn={product:'Select-Arc Select 71T-HYN',process:'FCAW-G',dia:.045,gas:'c25',source:'https://select-arc.com/products/select-71t-hyn/'};
+  const select717={product:'Select-Arc Select 717',process:'FCAW-G',dia:.045,gas:'c10',source:'https://select-arc.com/products/select-717/'};
+  const select70={product:'Select-Arc Select 70C-6',process:'MCAW',dia:.045,gas:'c25',flat:true,source:'https://select-arc.com/products/select-70c-6/'};
+  const short='all positions · ½–⅝ in CTWD',flatShort='flat/horizontal · ½–⅝ in CTWD',flatLong='flat/horizontal · ⅝–¾ in CTWD';
   const ultraAmps=[125,150,165,190,205,225,245,265,280];
   return {
     ultra:{product:'Lincoln UltraCore 71A85',process:'FCAW-G',dia:.045,gas:'c25',detail:'1 in CTWD',
@@ -22,6 +26,12 @@ const wireCharts = (() => {
     front25:{...front,gas:'c25',detail:front.detail+' · Kobelco C25 adjustment −2 V',rows:frontRows.map(([w,a,lo,hi,r])=>[w,a,lo-2,hi-2,r])},
     frontCO2:{...front,gas:'co2',rows:frontRows},
     excelFlat:{...excel,flat:true,detail:'flat/horizontal · ¾ in CTWD',rows:[[500,260,27,27,8.9],[590,300,29,29,12.3]]},
+    hynAll:{...selectHyn,detail:short,rows:[[200,145,22,22],[235,160,23,23],[300,185,25,25]]},
+    hynFlat:{...selectHyn,flat:true,detail:flatLong,rows:[[375,215,26,26],[440,235,28,28]]},
+    s717All:{...select717,detail:short,rows:[[235,160,22,22],[300,185,24,24]]},
+    s717Flat:{...select717,flat:true,detail:flatLong,rows:[[375,215,25,25],[430,235,27,27]]},
+    s70Short:{...select70,detail:flatShort,rows:[[260,200,25,25],[305,220,26,26]]},
+    s70Long:{...select70,detail:flatLong,rows:[[360,240,27.5,27.5],[405,255,29,29]]},
     solid:{...l56,dia:.035,gas:'co2',detail:'short circuit · ⅜–½ in CTWD',rows:[[100,80,18,18,1.6],[150,120,19,19,2.4],[250,175,22,22,4.0]]},
     l56short45:{...l56,dia:.045,gas:'co2',detail:'short circuit · ½–¾ in CTWD',rows:[[125,145,19,19,3.4],[150,165,20,20,4],[200,200,21,21,5.4]]},
     l56spray35:{...l56,dia:.035,gas:'c10',detail:'spray · ½–¾ in CTWD',rows:[[375,195,23,23,6],[500,230,29,29,8],[600,275,30,30,9.6]]},
@@ -53,22 +63,24 @@ function rotaryWireChart(out,x,chart) {
   if ((x.process && x.process!==chart.process) || (x.gas && x.gas!==chart.gas) || (x.wireDia!=null && x.wireDia!==chart.dia) ||
       (x.polarity && x.polarity!=='DCEP') || (chart.flat && x.position && !['1G','2G'].includes(x.position)) ||
       (family && (!classification[chart.process].test(family) || (chart.gas==='co2' && /71T1M(H[48])?$/.test(family)) ||
-      (chart.gas==='c25' && /71T1C(H[48])?$/.test(family)))) || (product && !key(chart.product).endsWith(product))) {
+      (chart.gas!=='co2' && /71T1C(H[48])?$/.test(family)))) || (product && !key(chart.product).endsWith(product))) {
     line('The entered setup differs from this chart. Match the wire, gas, process, position and polarity or select another chart.');return;
   }
   if(!x.wfs || !x.volts){line('Enter positive arc voltage and wire feed.');return;}
   const point=lookupWireRows(chart.rows,x.wfs,x.volts);
   if(point.range){line('Chart coverage: '+point.range.join('–')+' IPM.');return;}
   line((point.interpolated?'Interpolated chart comparison':'Published chart point')+' at '+x.wfs+' IPM: '+point.amps+' A, '+
-    [...new Set([point.minV,point.maxV].map(v=>+v.toFixed(2)))].join('–')+' V, '+Number(point.rate.toFixed(2))+' lb/hr '+(chart.melt?'melt-off.':'deposited.'));
+    [...new Set([point.minV,point.maxV].map(v=>+v.toFixed(2)))].join('–')+' V'+
+    (point.rate==null?'.':', '+Number(point.rate.toFixed(2))+' lb/hr '+(chart.melt?'melt-off.':'deposited.')));
   if(!point.comparable){line('Entered voltage is outside the reference at this wire feed. Travel from this chart is unavailable.');return;}
+  if(point.rate==null && !(x.depositionRate>0)){line('Enter your measured deposited metal rate (lb/hr) and deposited pass area to estimate travel.');return;}
   if(!(x.modelArea>0)){line('Enter the deposited area of this pass under Bead estimate assumptions to calculate travel.');return;}
   if(chart.melt && !(x.modelFactor>0 && x.modelFactor<=1)){line('Enter the measured deposited fraction of the solid wire (greater than 0 and up to 1) under Bead estimate assumptions.');return;}
-  const deposited=point.rate*(chart.melt?x.modelFactor:1);
+  const deposited=point.rate==null?x.depositionRate:point.rate*(chart.melt?x.modelFactor:1);
   const plan=solveAutomationPlan({...x,basis:'travel',value:deposited/(60*.283*x.modelArea)});
   line('Estimated travel: '+plan.speed.toFixed(2)+' in/min'+(plan.rpm==null?'':' · '+plan.rpm.toFixed(4)+' RPM')+
     (plan.seconds==null?'':' · '+plan.seconds.toFixed(2)+' s per '+(x.path==='straight'?'weld':'revolution'))+'.');
-  line('Based on '+x.modelArea+' in² of deposited bead per pass and a steel density of 0.283 lb/in³.');
+  line('Based on '+(point.rate==null?'your measured '+deposited+' lb/hr, ':'')+x.modelArea+' in² of deposited bead per pass and a steel density of 0.283 lb/in³.');
 }
 for(const [id,chart] of Object.entries(wireCharts)) $('dutyWire').add(new Option(wireChartLabel(chart),id));
 function populateTravelCharts(){
