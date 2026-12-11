@@ -2,11 +2,8 @@
 let branchMaster;
 
 function branchInches(raw) {
-  const value = raw.trim();
-  if (/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) return Number(value);
-  const fraction = /^(?:(\d+)[ -])?(\d+)\/(\d+)$/.exec(value);
-  if (!fraction || Number(fraction[3]) === 0) return NaN;
-  return Number(fraction[1] || 0) + Number(fraction[2]) / Number(fraction[3]);
+  const n = parseLayoutLength(raw);
+  return n >= 0 ? n : NaN;
 }
 
 function showBranchMaster(geometry, rows) {
