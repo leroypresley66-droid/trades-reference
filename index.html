@@ -1293,7 +1293,7 @@ function observedTravel(x) {
  if ((!x.process || x.process==='GMAW') && root && (!pass || pass === 'root') && wireDia == null) points.push(rootSpeedObservation);
  if ((!x.process || x.process==='FCAW-G') && (!x.gas || x.gas==='c25') && (!x.polarity || x.polarity==='DCEP') && flux && (!pass || pass === 'fill' || pass === 'cap') && (wireDia == null || wireDia === .045)) {
    points.push(...productionPoints);
-   if (pass==='cap' && !/71T1C(?:H[48])?$/.test(key)) points.push(timed14Cap);
+   if (['fill','cap'].includes(pass) && !/71T1C(?:H[48])?$/.test(key)) points.push(timed14Cap);
  }
  if (!points.length || modelArea != null || modelFactor != null) {
    const diameter = wireDia ?? .045, area = modelArea ?? .03125, factor = modelFactor ?? 1;
@@ -1314,9 +1314,9 @@ function observedTravel(x) {
  const reference = points.map(p=>(p.nps || p.d)+(p===timed14Cap?' in at ':' in STD at ')+p.v+' V / '+p.w+' IPM').join(' and ');
  const isRoot = points.includes(rootSpeedObservation);
  const measuredCap = points.includes(timed14Cap);
- const setup = measuredCap ? '0.045-inch E71T-1 cap, 75/25 Ar/CO₂, reported '+timed14Cap.a+' A. Two cap beads in 14:05.97 total, one rotation per bead. Speed is the two-bead average' : isRoot ? 'ER70S-6 root (11:36.87 per revolution; wire diameter unrecorded)' : '0.045-inch E71T-1 family fill/cap';
+ const setup = measuredCap ? '0.045-inch E71T-1, 75/25 Ar/CO₂, reported '+timed14Cap.a+' A. Two cap beads in 14:05.97 total, one rotation per bead. The operator confirmed the fill ran at the same speed' : isRoot ? 'ER70S-6 root (11:36.87 per revolution; wire diameter unrecorded)' : '0.045-inch E71T-1 family fill/cap';
  const exact = points.length === 1 && voltageGap === 0 && feedGap === 0 && (!measuredCap || x.amps==null || x.amps===timed14Cap.a);
- const why = exact ? 'Timed field observation' : points.length > 1 ? 'Approximate travel, average of scaled field observations' : 'Approximate travel scaled from a timed pass';
+ const why = exact ? (measuredCap && pass==='fill' ? 'Operator-confirmed fill speed from timed caps' : 'Timed field observation') : points.length > 1 ? 'Approximate travel, average of scaled field observations' : 'Approximate travel scaled from a timed pass';
  return {speed, why:why+' · '+setup+' · '+reference+'.'+(exact ? '' :
    ' Scaled by entered feed / observed feed, assuming comparable wire, deposition efficiency and deposited bead area. Voltage selects the reference.')};
 }
