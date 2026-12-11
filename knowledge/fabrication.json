@@ -1172,6 +1172,142 @@
         "3": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-46",
         "4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-4-46"
       }
+    },
+    {
+      "id": "P5-M-11-condensate-flash-mass-fraction",
+      "roadmapId": "P5-M-11",
+      "type": "Steam and condensate field calculation",
+      "sourceUrl": "https://www.tlv.com/steam-info/steam-theory/steam-basics/flash-steam",
+      "section": "TLV, What causes Flash Steam? and Calculating the % Flash Steam Generated. Spirax Sarco, Examples 14.6.1 and 14.6.3; Fundamentals of Steam Quick Start Guide, PDF p. 7.",
+      "edition": "Undated publisher web notes and Spirax quick-start guide steam-table extract, accessed 2026-12-10.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "units": {
+        "enthalpy": "kJ/kg consistently throughout",
+        "pressureInExample": "bar gauge, as labeled by publisher",
+        "massFlow": "kg/h or lb/h",
+        "fraction": "kg flash vapor per kg inlet liquid; multiply by 100 for % by mass"
+      },
+      "applicability": "Preliminary flash-vapor estimate for a liquid condensate stream throttled to a known lower pressure. Assumes negligible heat/work and kinetic/potential-energy change across the restriction and equilibrium at the outlet pressure. Obtain inlet liquid enthalpy from actual state; saturation at inlet pressure applies only when the liquid is saturated.",
+      "formula": {
+        "fraction": "x = (h_in - h_f,out) / h_fg,out",
+        "flashMassRate": "m_flash = x × m_in",
+        "remainingLiquidRate": "m_liquid = (1 - x) × m_in",
+        "variables": "h_in is inlet liquid specific enthalpy. h_f,out is saturated-liquid enthalpy and h_fg,out is latent enthalpy at the outlet pressure. m_in is the condensate mass rate.",
+        "bounds": "For h_in ≤ h_f,out, there is zero equilibrium flash vapor; reject invalid latent heat or negative mass flow. Use the mixture equation within the liquid–vapor region. A value above 1 calls for state/input review rather than a liquid-condensate estimate."
+      },
+      "fieldQuestion": "How much flash vapor can hot condensate produce at a receiver, and can a visible plume identify a leaking trap?",
+      "fieldChecklist": [
+        "Record the inlet liquid temperature and pressure, the receiver or local discharge pressure, and the condensate mass flow. Keep gauge and absolute pressure references explicit when selecting steam-table properties.",
+        "If liquid reaches the trap below saturation temperature, use its actual enthalpy. At a known outlet pressure, compute the theoretical fraction and multiply by measured or estimated condensate mass rate.",
+        "Compare the estimate with operating load and use the facility's approved trap-testing method to check for live steam passing. A plume alone cannot identify its source."
+      ],
+      "corroboration": [
+        "https://www.spiraxsarco.com/learn-about-steam/condensate-recovery/flash-steam",
+        "https://content.spiraxsarco.com/-/media/spiraxsarco/opco/gb/promo/campaign-documents/fundamentals_of_steam_quick_start_guide.ashx?rev=8302c8c509c44636bb3062cc292e922e#page=7"
+      ],
+      "evidence": "TLV states the throttling enthalpy balance and distinguishes a flash plume from a proven live-steam leak. Spirax example 14.6.1 provides 721, 419 and 2257 kJ/kg for the 7 barg to nominal atmosphere case. Example 14.6.3 provides 505 and 2201 kJ/kg outlet properties at 1 barg. Its quick-start steam table p. 7 gives 506 kJ/kg at 1 barg. Carry the two source inputs separately.",
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/199196/steam-coming-out-of-condensate-vent",
+        "section": "Opening post by joshua2002, December 2024",
+        "observation": "The contributor reported a visible discharge at the condensate vessel vent after a leak repair. This motivates a screening calculation; the post does not establish receiver pressure, condensate rate or a cause."
+      },
+      "access": "TLV original article and Spirax original quick-start table inspected. Spirax example page was available as indexed publisher text; separate targeted Find reported inaccessible and direct shell fetch returned HTTP 403. Sources are linked, with original explanations and no copied illustrations.",
+      "limitations": "The condensate mass rate and flash-vapor mass rate are not vent, trap or pipe sizing. Outlet pressure is an input, not a recommendation to pressurize a receiver. Mixed steam/water at the inlet, live-steam bypass, air, heat loss and non-equilibrium effects require separate evaluation. The atmospheric example uses the publisher's nominal atmospheric conditions.",
+      "readiness": "Ready for review as a source-linked worked field reference. Application publication requires separate integration and browser verification.",
+      "workedTests": [
+        {
+          "description": "Flash % by mass and kg/h at nominal atmospheric outlet",
+          "input": {
+            "inletEnthalpyKjKg": 721,
+            "condensateKgH": 250,
+            "hfOutKjKg": 419,
+            "hfgOutKjKg": 2257
+          },
+          "expected": [
+            13.38,
+            33.45
+          ],
+          "actual": [
+            13.38,
+            33.45
+          ],
+          "passed": true
+        },
+        {
+          "description": "Flash % by mass and kg/h at 1 barg, using Spirax Example 14.6.3 properties",
+          "input": {
+            "inletEnthalpyKjKg": 721,
+            "condensateKgH": 250,
+            "hfOutKjKg": 505,
+            "hfgOutKjKg": 2201
+          },
+          "expected": [
+            9.81,
+            24.53
+          ],
+          "actual": [
+            9.81,
+            24.53
+          ],
+          "passed": true
+        },
+        {
+          "description": "Zero flash at or below outlet saturated liquid enthalpy",
+          "input": {
+            "inletEnthalpyKjKg": [
+              419,
+              400
+            ],
+            "hfOutKjKg": 419,
+            "hfgOutKjKg": 2257,
+            "condensateKgH": 250
+          },
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "passed": true
+        },
+        {
+          "description": "Atmospheric case mass in kg/h, conversion of flash mass to lb/h, and outlet energy in kJ/h",
+          "input": {
+            "inletEnthalpyKjKg": 721,
+            "condensateKgH": 250,
+            "hfOutKjKg": 419,
+            "hfgOutKjKg": 2257,
+            "kgPerLb": 0.45359237
+          },
+          "expected": [
+            250,
+            73.75,
+            180250
+          ],
+          "actual": [
+            250,
+            73.75,
+            180250
+          ],
+          "passed": true
+        },
+        {
+          "description": "Alternate 1 barg outlet enthalpy from quick-start table produces different flash kg/h",
+          "input": {
+            "inletEnthalpyKjKg": 721,
+            "condensateKgH": 250,
+            "hfOutKjKg": 506,
+            "hfgOutKjKg": 2201
+          },
+          "expected": 24.42,
+          "actual": 24.42,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
