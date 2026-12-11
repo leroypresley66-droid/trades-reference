@@ -1,6 +1,8 @@
 // Each spool belongs to one job. Pieces keep the calculator inputs that produced their cut.
 const spoolCutList = (() => {
   const cards = {
+    threadCard: {result:'threadResult'},
+    offsetLayoutCard: {result:'offsetLayoutResult',unit:'layoutUnit'},
     rollingCard: {result:'offsetResult', unit:'rollUnit', ends:['rollA','rollB'], types:['rollSeries','rollSeries']},
     offset45Card: {result:'offset45Result', unit:'offset45Unit', ends:['offset45A','offset45B'], types:['offset45Series','offset45Series']},
     fitCard: {result:'fitResult', unit:'fitUnits', ends:['fitTA','fitTB'], types:['fitA','fitB']}
@@ -59,24 +61,38 @@ const spoolCutList = (() => {
   function render(folders) {
     const folder = folders.find(f => f.id === activeJob.currentId());
     const sameJob = displayedJob === folder?.id;
-    const selected = sameJob ? list.value : '';
+    const saved = entries(folder);
+    const recent = saved.reduce((last,e) => !last || e.date >= last.date ? e : last,null);
+    const remembered = folder && localStorage.getItem('tradesLastSpool:' + folder.id);
+    const selected = saved.some(e => e.spool.id === remembered) ? remembered : recent?.spool.id;
     if (!sameJob) { duplicate = null; $('spoolStatus').textContent = ''; }
     displayedJob = folder?.id || '';
     $('spoolJob').textContent = folder ? 'Job · ' + folder.name : 'Choose an active job on Home.';
-    const saved = entries(folder);
     list.replaceChildren(...saved.map(e => new Option(e.spool.name,e.spool.id)));
-    if (saved.some(e => e.spool.id === selected)) list.value = selected;
+    if (selected) list.value = selected;
     $('spoolListLabel').hidden = !saved.length;
     const pieces = $('spoolPieces');
     pieces.replaceChildren();
+    $('homeSpool').hidden = !saved.length;
     if (!saved.length) {
       if (folder) pieces.textContent = 'Calculate a cut length, then choose Add to spool cut list.';
       return;
     }
     const spool = getEntry(folder,list.value).spool;
+    const next = spool.pieces.find(p => p.state === 'Planned');
+    $('homeSpoolNext').textContent = spool.name + (next ? ' · Next cut · ' + next.mark + ' · ' + cut(next) : ' · No planned cuts left');
+    $('homeResumeSpool').onclick = () => {
+      open(folder.id,spool.id);
+      if (next) {
+        const row = Array.from(pieces.children).find(el => el.dataset.piece === next.id);
+        row?.focus();
+      }
+    };
     for (const piece of spool.pieces) {
       const row = document.createElement('div');
       row.className = 'card';
+      row.dataset.piece = piece.id;
+      row.tabIndex = -1;
       row.append(textElement('strong',piece.mark + ' · Qty ' + piece.qty + ' · ' + cut(piece)),
         textElement('p',[piece.ends,piece.orientation,piece.note].filter(Boolean).join(' · ')));
       const detail = document.createElement('details');
@@ -107,18 +123,57 @@ const spoolCutList = (() => {
           'Copying ' + piece.mark + ' from ' + spool.name + '. Adjust dimensions, calculate, then add the new piece.';
       };
       row.append(detail,label,copy);
+      if (piece.state === 'Fit checked') {
+        const ends = ['A','B'].filter(end => weldable(piece,end));
+        if (ends.length) {
+          const unit = document.createElement('input');
+          unit.type = 'number'; unit.min = '1'; unit.max = piece.qty; unit.step = '1'; unit.value = '1';
+          if (piece.qty > 1) {
+            const label = textElement('label','Piece number (1–' + piece.qty + ')');
+            label.append(unit); row.append(label);
+          }
+          for (const end of ends) {
+            const log = textElement('button','Weld log · End ' + end);
+            log.type = 'button';
+            log.onclick = () => {
+              const number = unit.valueAsNumber;
+              if (!Number.isSafeInteger(number) || number < 1 || number > piece.qty) {
+                $('spoolStatus').textContent = 'Choose a piece number from 1 to ' + piece.qty + '.';
+                unit.focus(); return;
+              }
+              rotaryPassLog.openJoint(folder.id,{spoolId:spool.id,pieceId:piece.id,number,end});
+            };
+            row.append(log);
+          }
+        }
+      }
       pieces.append(row);
     }
   }
+  function weldable(piece,end) {
+    return piece.task.card !== 'threadCard' && !(piece.task.card === 'fitCard' && isThreadedFit(piece.task.values['fit'+end]));
+  }
+  function jointInfo(folder,link) {
+    const spool = getEntry(folder,link.spoolId).spool;
+    const p = spool.pieces.find(p => p.id === link.pieceId);
+    if (!p || p.state !== 'Fit checked' || !weldable(p,link.end) || link.number > p.qty)
+      throw Error('Check the fit and piece number on the spool before starting this joint.');
+    return spool.name + ' · ' + p.mark + (p.qty > 1 ? ' #' + link.number : '') + ' · End ' + link.end;
+  }
   function open(folderId,spoolId) {
+    localStorage.setItem('tradesLastSpool:' + folderId,spoolId);
     activeJob.choose(folderId);
     showFieldScreen('pipe');
-    list.value = spoolId;
-    render(readJobFolders());
     $('spoolPanel').open = true;
     $('spoolPanel').scrollIntoView({block:'start'});
   }
-  list.onchange = () => render(readJobFolders());
+  list.onchange = () => {
+    localStorage.setItem('tradesLastSpool:' + displayedJob,list.value);
+    render(readJobFolders());
+  };
+  window.addEventListener('storage',event => {
+    if (event.key === 'tradesLastSpool:' + displayedJob) render(readJobFolders());
+  });
   function selection() {
     const folder = readJobFolders().find(f => f.id === pending.folderId);
     const entry = entries(folder).find(e => e.spool.id === picker.value);
@@ -144,14 +199,14 @@ const spoolCutList = (() => {
       if (!table) return;
       const folder = readJobFolders().find(f => f.id === activeJob.currentId());
       if (!folder) { feedback.textContent = ' Choose a job folder on Home, then return to this cut.'; return; }
-      const task = calculatorTasks.capture(cardId), unit = $(spec.unit).value;
+      const task = calculatorTasks.capture(cardId), unit = spec.unit ? $(spec.unit).value : 'in';
       const source = duplicate?.folderId === folder.id && duplicate.piece.task.card === cardId ? duplicate : null;
-      const ends = spec.ends.map((id,i) => {
+      const ends = table.dataset.ends || spec.ends.map((id,i) => {
         const type = $(spec.types[i]);
         const description = cardId === 'rollingCard' && type.disabled ? $('angle').value + '° elbow' : type.selectedOptions[0]?.textContent;
         return 'End ' + (i ? 'B' : 'A') + ' · ' + description + ' · ' + $(id).value + ' ' + unit;
       }).join(' / ');
-      const orientation = cardId === 'rollingCard' ? table.rows[table.rows.length-1].cells[1].textContent + ' looking downstream' : '';
+      const orientation = cardId === 'rollingCard' ? table.rows[table.rows.length-1].cells[1].textContent + ' looking downstream' : table.dataset.orientation || '';
       const inputs = Object.keys(task.values).map(id => $(id)).filter(el => el.value && !el.closest('[hidden]'))
         .map(el => jobInputLabel(el) + ': ' + (el.selectedOptions?.[0]?.textContent || el.value));
       inputs.push(...fittingComparison.sources(cardId));
@@ -201,5 +256,5 @@ const spoolCutList = (() => {
     } catch (error) { $('pieceError').textContent = error.message; }
     finally { $('pieceSave').disabled = false; }
   };
-  return {render,open,valid};
+  return {render,open,valid,jointInfo};
 })();

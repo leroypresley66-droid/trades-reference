@@ -8,7 +8,7 @@ const rotaryPassLog = (() => {
     if(option.value && !Array.from(processMenu.options).some(o=>o.value===option.value))processMenu.add(new Option(option.text,option.value));
   }
   const stageNames = Array.from(form.elements.stage.options, option => option.value).filter(Boolean);
-  let homeFolderId=null;
+  let homeFolderId=null, joint=null;
   let active = null, dirty = false, writing = false, previousUnit = 'in';
 
   function seconds(raw) {
@@ -51,8 +51,15 @@ const rotaryPassLog = (() => {
     if ([rpm,travel,fromTravel].some(n => n !== null && !(Number.isFinite(n) && n > 0))) throw Error('Rotation or travel is outside the supported range.');
     return {rpm,travel,fromTravel,group:groupTiming(pass)};
   }
+  function sameJoint(a,b) {
+    return a && b && a.spoolId === b.spoolId && a.pieceId === b.pieceId && a.number === b.number && a.end === b.end;
+  }
+  function validJoint(link) {
+    return link && [link.spoolId,link.pieceId,link.label].every(v => typeof v === 'string' && v.trim()) &&
+      Number.isSafeInteger(link.number) && link.number > 0 && ['A','B'].includes(link.end);
+  }
   function valid(log) {
-    return log && typeof log.id === 'string' && !!log.id && typeof log.weld === 'string' && !!log.weld.trim() &&
+    return log && (log.joint === undefined || validJoint(log.joint)) && typeof log.id === 'string' && !!log.id && typeof log.weld === 'string' && !!log.weld.trim() &&
       typeof log.wps === 'string' && Array.isArray(log.passes) && log.passes.length > 0 &&
       log.passes.every(pass => {
         if (!pass || typeof pass.date !== 'string' || !Number.isFinite(Date.parse(pass.date)) ||
@@ -90,18 +97,19 @@ const rotaryPassLog = (() => {
   }
   function entry(log) {
     return {title:'Rotary weld pass log · '+log.weld, date:log.passes[0].date, passLog:log,
-      inputs:log.wps ? 'WPS / revision: '+log.wps : '', result:describePasses(log.passes).lines.join('\n\n')};
+      inputs:[log.joint?.label,log.wps && 'WPS / revision: '+log.wps].filter(Boolean).join('\n'), result:describePasses(log.passes).lines.join('\n\n')};
   }
-  function display(log,folder) {
+  function display(log,folder,newJoint) {
+    joint=log?.joint || newJoint || null;
     homeFolderId=folder?.id||null;
     form.reset();
     previousUnit = form.elements.unit.value;
     form.elements.unit.dispatchEvent(new Event('change',{bubbles:true}));
-    $('logWeld').value = log?.weld || '';
+    $('logWeld').value = log?.weld || joint?.label || '';
     $('logWps').value = log?.wps || '';
     $('logWeld').readOnly = $('logWps').readOnly = !!log;
     active = log ? {folderId:folder.id,logId:log.id} : null;
-    $('rotaryLogLocation').textContent = folder ? 'Job folder: ' + folder.name : 'Choose a job folder when you save the first pass.';
+    $('rotaryLogLocation').textContent = folder ? 'Job folder: ' + folder.name + (joint ? ' · ' + joint.label : '') : 'Choose a job folder when you save the first pass.';
     const passes = log?.passes || [];
     const {lines,count}=describePasses(passes),last=passes.at(-1);
     if(last?.machine)applySetup(last);
@@ -144,10 +152,23 @@ const rotaryPassLog = (() => {
   }
   function openForJob(folder,logId) {
     if(writing)return;
-    if(homeFolderId===folder.id && (active?.logId||'')===(logId||'') && (dirty || !logId)){reveal();return;}
+    if(homeFolderId===folder.id && (active?.logId||'')===(logId||'') && (logId || !joint) && (dirty || !logId)){reveal();return;}
     if(logId){open(folder.id,logId);return;}
     if(dirty && !confirm('Discard the unsaved pass and start a log in '+folder.name+'?'))return;
     display(null,folder);status.textContent='';reveal();$('logWeld').focus();
+  }
+  function openJoint(folderId,link) {
+    if (writing) return;
+    const folder = readJobFolders().find(f => f.id === folderId);
+    try {
+      const label = spoolCutList.jointInfo(folder,link);
+      if (homeFolderId === folderId && sameJoint(joint,link) && dirty) { reveal(); return; }
+      const saved = folder.entries.find(e => sameJoint(e.passLog?.joint,link));
+      if (saved) { open(folderId,saved.passLog.id); return; }
+      if (dirty && !confirm('Discard the unsaved pass and open ' + label + '?')) return;
+      display(null,folder,{...link,label});
+      status.textContent = ''; reveal(); form.elements.stage.focus();
+    } catch (error) { $('spoolStatus').textContent = error.message; }
   }
   function open(folderId,logId) {
     if (writing || (dirty && !confirm('Discard the unsaved pass and open this log?'))) return;
@@ -183,7 +204,20 @@ const rotaryPassLog = (() => {
         const log = {id:crypto.randomUUID(),weld,wps,passes:[pass]};
         if(homeFolderId){
           writing=true;$('logSave').disabled=true;
-          const folder=await appendToJob(homeFolderId,entry(log));
+          let folder;
+          if (joint) {
+            const link = joint;
+            folder = await withJobLock(() => {
+              const folders = readJobFolders(), target = folders.find(f => f.id === homeFolderId);
+              spoolCutList.jointInfo(target,link);
+              if (target.entries.some(e => sameJoint(e.passLog?.joint,link)))
+                throw Error('Another pass was saved for this joint. Reopen it from the spool to review the existing log.');
+              log.joint = link;
+              target.entries.push(entry(log));
+              put('jobFolders',folders);
+              return target;
+            });
+          } else { folder=await appendToJob(homeFolderId,entry(log)); }
           display(log,folder);renderJobFolders();activeJob.selectLog(folder.id,log.id);status.textContent='Saved to '+folder.name+'.';return;
         }
         jobFolderPicker.open(entry(log),status,null,folder => {
@@ -205,5 +239,5 @@ const rotaryPassLog = (() => {
     } catch (error) { status.textContent = error.message; }
     finally { writing = false; $('logSave').disabled = false; }
   };
-  return {open,openForJob,valid,useSetup};
+  return {open,openForJob,openJoint,valid,useSetup};
 })();
