@@ -138,11 +138,38 @@ test('self-shielded FCAW withholds unverified numerical recommendations',async({
 
 test('suggested automation speed uses applicable basis rather than volts and wire speed alone',async({page})=>{
  const errors=await start(page);await tab(page,'automation','#planResult');const out=page.locator('#planResult'),fill=async(id,v)=>page.locator('#'+id).fill(String(v)),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ await page.locator('#planBasis').selectOption('energy');
  await page.locator('#planNps').selectOption('16');await fill('planV',24.5);await fill('planWfs',265);await run();await expect(out).toContainText('alone do not establish travel speed');await expect(out).not.toContainText('Rotation (RPM)');
  await fill('planA',200);await fill('planValue',30);await run();await expect(out).toContainText('9.80');await expect(out).toContainText('0.1950');await expect(out).toContainText('not a recommended target');
  await page.locator('#planBasis').selectOption('time');await fill('planValue',240);await run();await expect(out).toContainText('12.57');await expect(out).toContainText('0.2500');
  await page.locator('#planPath').selectOption('straight');await fill('planDim',40);await fill('planValue',120);await run();await expect(out).toContainText('20.00');await expect(out).not.toContainText('Rotation (RPM)');expect(errors).toEqual([]);
 });
+test('voltage and wire feed suggest rotation from timed field passes', async ({page}) => {
+ await start(page);
+ await tab(page,'automation','#planResult');
+ const result = page.locator('#planResult');
+ const calculate = () => page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ await page.locator('#planV').fill('18.0');
+ await page.locator('#planWfs').fill('182');
+ await page.locator('#planNps').selectOption('16');
+ await calculate();
+ for (const text of ['ER70S-6 root','11:36.87','4.33','0.0861','696.87']) await expect(result).toContainText(text);
+ await expect(result).not.toContainText('Arc power');
+ await page.locator('#planNps').selectOption('8');
+ await calculate();
+ await expect(result).toContainText('4.33');
+ await expect(result).toContainText('0.1597');
+ await page.locator('#planWfs').fill('183');
+ await calculate();
+ await expect(result).toContainText('No timed pass matches');
+ await expect(result).not.toContainText('Rotation (RPM)');
+ await page.locator('#planV').fill('29');
+ await page.locator('#planWfs').fill('395');
+ await calculate();
+ await expect(result).toContainText('Several recorded passes');
+ await expect(result).not.toContainText('Rotation (RPM)');
+});
+
 test('automation reference requires exact match and confirmation',async({page})=>{
  await start(page);await tab(page,'automation','#planResult');const out=page.locator('#planResult'),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();await page.locator('#planNps').selectOption('14');await page.locator('#planBasis').selectOption('reference');await page.locator('#planRef').selectOption('16');
  for(const [id,v] of Object.entries({planA:227,planV:29,planWfs:395}))await page.locator('#'+id).fill(String(v));await run();await expect(out).toContainText('confirm a comparable');await page.locator('#planConfirm').check();await run();await expect(out).toContainText('0.2857');await expect(out).toContainText('210.00');await page.locator('#planWfs').fill('396');await run();await expect(out).toContainText('must match');await expect(out).not.toContainText('0.2857');
