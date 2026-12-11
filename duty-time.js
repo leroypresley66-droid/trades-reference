@@ -18,6 +18,7 @@ function dutyCalculate() {
   const xmtSingle=machine==='Miller XMT 400 ArcReach' && ['1low','1high'].includes(supply);
   let amps=input,comparable=true;
   if(wire){
+    if(!profile){line('Select a wire setup matching your electrode and shielding gas, or enter measured amperage.');return;}
     if(profile==='field' && machine!=='Miller XMT 400 ArcReach'){line('These field readings are from the XMT 400 ArcReach. Select a matching wire chart or enter measured amperage.');return;}
     const estimate=dutyWireEstimate(profile,input,volts);
     if(!estimate.amps){line('The '+profileName()+' current data cover '+estimate.range.join('–')+' IPM. Select a matching wire setup or enter measured amperage.');if(d?.source)link(d.source,'Machine rating');return;}

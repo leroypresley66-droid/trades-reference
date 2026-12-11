@@ -56,17 +56,20 @@ function lookupWireRows(rows,feed,volts) {
   return {amps:lo===hi?lo[1]:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV-.05&&volts<=maxV+.05,
     rate:lo.length>4?blend(4):null,interpolated:lo!==hi,lowFeed:lo[0],highFeed:hi[0]};
 }
-function rotaryWireChart(out,x,chart) {
+function matchesWireSetup(chart,x) {
   const key=text=>text.toUpperCase().replace(/[^A-Z0-9]/g,'');
   const classification={GMAW:/^(ER)?70S6$/,MCAW:/^(E)?70C6M(H[48])?$/,'FCAW-G':/^(E)?71T1(CM|M|C)?(H[48])?$/};
   const family=key(x.wire), product=key(x.product);
+  return !((x.process && x.process!==chart.process) || (x.gas && x.gas!==chart.gas) || (x.wireDia!=null && x.wireDia!==chart.dia) ||
+      (x.polarity && x.polarity!=='DCEP') || (chart.flat && x.position && !['1G','2G'].includes(x.position)) ||
+      (family && (!classification[chart.process].test(family) || (chart.gas==='co2' && /71T1M(H[48])?$/.test(family)) ||
+      (chart.gas!=='co2' && /71T1C(H[48])?$/.test(family)))) || (product && !key(chart.product).endsWith(product)));
+}
+function rotaryWireChart(out,x,chart) {
   out.replaceChildren();
   const link=document.createElement('a');link.href=chart.source;link.textContent=wireChartLabel(chart);out.append(link);
   const line=text=>{const p=document.createElement('p');p.textContent=text;out.append(p);};
-  if ((x.process && x.process!==chart.process) || (x.gas && x.gas!==chart.gas) || (x.wireDia!=null && x.wireDia!==chart.dia) ||
-      (x.polarity && x.polarity!=='DCEP') || (chart.flat && x.position && !['1G','2G'].includes(x.position)) ||
-      (family && (!classification[chart.process].test(family) || (chart.gas==='co2' && /71T1M(H[48])?$/.test(family)) ||
-      (chart.gas!=='co2' && /71T1C(H[48])?$/.test(family)))) || (product && !key(chart.product).endsWith(product))) {
+  if(!matchesWireSetup(chart,x)){
     line('The entered setup differs from this chart. Match the wire, gas, process, position and polarity or select another chart.');return;
   }
   if(!x.wfs || !x.volts){line('Enter positive arc voltage and wire feed.');return;}
@@ -84,6 +87,7 @@ function rotaryWireChart(out,x,chart) {
   const plan=solveAutomationPlan({...x,basis:'travel',value:deposited/(60*.283*x.modelArea)});
   line('Estimated travel: '+plan.speed.toFixed(2)+' in/min'+(plan.rpm==null?'':' · '+plan.rpm.toFixed(4)+' RPM')+
     (plan.seconds==null?'':' · '+plan.seconds.toFixed(2)+' s per '+(x.path==='straight'?'weld':'revolution'))+'.');
+  markPlanTravel(out,'Estimated',[plan.speed],chart.product);
   line('Based on '+(point.rate==null?'your measured '+deposited+' lb/hr, ':'')+x.modelArea+' in² of deposited bead per pass and a steel density of 0.283 lb/in³.');
 }
 for(const [id,chart] of Object.entries(wireCharts)) $('dutyWire').add(new Option(wireChartLabel(chart),id));

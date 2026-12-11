@@ -127,6 +127,7 @@ const publishedTravel = (() => {
     const table = document.createElement('table'); table.className='quick-settings';
     for (const cells of results) { const tr=table.insertRow(); for (const cell of cells) tr.insertCell().textContent=cell; }
     out.prepend(table);
+    markPlanTravel(out,speeds===row.speed?'Published':'Estimated',speeds,row.product);
   }
   const procedureProcess = $('procedureTravelProcess');
   for (const proc of [...new Set(rows.map(processFor))].sort()) procedureProcess.add(new Option(proc,proc));
