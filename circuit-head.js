@@ -66,6 +66,8 @@ const circuitHead = (() => {
     rows.dispatchEvent(new Event('input', {bubbles:true}));
   }
   $('headBlank').onclick = () => {
+    const job=calculatorTasks.homeCircuitJob();
+    if(job){activeJob.blankInJob(job);return;}
     calculatorTasks.restore('headCard', () => '');
     const note = $('headCard').querySelector('.jobCopyNote');
     note.hidden = true;

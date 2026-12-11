@@ -27,6 +27,16 @@ function withJobLock(change) {
   return navigator.locks ? navigator.locks.request('trades-job-folders', change) : change();
 }
 
+async function appendToJob(folderId,entry) {
+  return withJobLock(()=>{
+    const folders=readJobFolders(),folder=folders.find(f=>f.id===folderId);
+    if(!folder)throw Error('This job folder is unavailable. Choose a job on Home.');
+    folder.entries.push(entry);
+    put('jobFolders',folders);
+    return folder;
+  });
+}
+
 // Older entries stored the displayed measurement labels and select-option text.
 function jobInputLabel(field) {
   const label = field.labels?.[0]?.cloneNode(true);
@@ -36,7 +46,7 @@ function jobInputLabel(field) {
   return (end ? end + ' · ' : '') + label.textContent.trim();
 }
 
-function useJobEntry(entry, cardId, folder) {
+function useJobEntry(entry, cardId, folder, homeJob) {
   const task = calculatorTasks.valid(entry.task) ? entry.task : null;
   const labels = new Map();
   const review = [];
@@ -70,7 +80,7 @@ function useJobEntry(entry, cardId, folder) {
     review.push(label + ': ' + text);
     return '';
   }
-  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id, task?.rows, task?.takeoutBasis);
+  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id, task?.rows, task?.takeoutBasis, homeJob);
   review.push(...unavailable, ...labels.keys());
   calculatorTasks.remember(cardId);
   const note = $(cardId).querySelector('.jobCopyNote');
@@ -84,7 +94,9 @@ function renderJobFolders() {
   const query = $('search').value.trim().toLowerCase();
   const expanded = new Set([...container.querySelectorAll('details[open]')].map(row => row.dataset.id));
   container.replaceChildren();
-  for (const folder of readJobFolders()) {
+  const folders=readJobFolders();
+  activeJob.render(folders);
+  for (const folder of folders) {
     const matchFolder = folder.name.toLowerCase().includes(query);
     const entries = folder.entries.filter(entry => matchFolder ||
       Object.values(entry).join(' ').toLowerCase().includes(query));
@@ -144,6 +156,7 @@ const jobFolderPicker = (() => {
     }
     select.add(new Option('New job folder…', ''));
     if (sourceFolder) select.value = Array.from(select.options).some(option => option.value === sourceFolder) ? sourceFolder : '';
+    else if(entry && activeJob.currentId())select.value=activeJob.currentId();
     else if (entry?.task?.card === 'headCard') select.value = '';
     $('jobSelectLabel').hidden = !entry;
     $('jobHeading').textContent = entry ? (sourceFolder ? 'Save new copy to job' : 'Save to job') : 'Create job folder';
@@ -209,9 +222,13 @@ const jobFolderPicker = (() => {
     new MutationObserver(() => {
       save.hidden = !hasResult();
       save.textContent = calculatorTasks.sourceFolder(cardId) ? 'Save as new copy' : 'Save to job';
+      if(cardId==='headCard' && calculatorTasks.homeCircuitJob()){
+        const folder=readJobFolders().find(f=>f.id===calculatorTasks.homeCircuitJob());
+        save.textContent=folder?'Save to '+folder.name:'Job folder unavailable';
+      }
       message.textContent = '';
     }).observe(result, {childList:true, subtree:true, characterData:true});
-    save.onclick = () => {
+    save.onclick = async () => {
       if (!hasResult()) return;
       const inputs = [];
       for (const field of card.querySelectorAll('input, select')) {
@@ -224,9 +241,20 @@ const jobFolderPicker = (() => {
       const notes = weld ? anchor.textContent : card.querySelector('#hvResultLabel')?.textContent;
       const resultText = weld ? [result.innerText, notes] : [notes, result.innerText];
       resultText.push(...fittingComparison.sources(cardId));
-      open({title:card.querySelector('h2').textContent, date:new Date().toISOString(),
+      const entry={title:card.querySelector('h2').textContent, date:new Date().toISOString(),
         inputs:inputs.join('\n'), result:resultText.filter(Boolean).join('\n'),
-        task:calculatorTasks.capture(cardId)}, message, calculatorTasks.sourceFolder(cardId));
+        task:calculatorTasks.capture(cardId)};
+      const destination=cardId==='headCard' && calculatorTasks.homeCircuitJob();
+      if(!destination){open(entry,message,calculatorTasks.sourceFolder(cardId));return;}
+      if(save.disabled)return;
+      save.disabled=true;
+      try{
+        const folder=await appendToJob(destination,entry);
+        activeJob.finishCircuit(destination,entry.task);
+        renderJobFolders();
+        message.textContent='Saved to '+folder.name+'.';
+      }catch(error){message.textContent=error.message;}
+      finally{save.disabled=false;}
     };
   }
   $('search').addEventListener('input', renderJobFolders);

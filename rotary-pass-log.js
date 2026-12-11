@@ -8,6 +8,7 @@ const rotaryPassLog = (() => {
     if(option.value && !Array.from(processMenu.options).some(o=>o.value===option.value))processMenu.add(new Option(option.text,option.value));
   }
   const stageNames = Array.from(form.elements.stage.options, option => option.value).filter(Boolean);
+  let homeFolderId=null;
   let active = null, dirty = false, writing = false, previousUnit = 'in';
 
   function seconds(raw) {
@@ -92,6 +93,7 @@ const rotaryPassLog = (() => {
       inputs:log.wps ? 'WPS / revision: '+log.wps : '', result:describePasses(log.passes).lines.join('\n\n')};
   }
   function display(log,folder) {
+    homeFolderId=folder?.id||null;
     form.reset();
     previousUnit = form.elements.unit.value;
     form.elements.unit.dispatchEvent(new Event('change',{bubbles:true}));
@@ -110,7 +112,7 @@ const rotaryPassLog = (() => {
     $('rotaryPassList').replaceChildren(...lines.map(text => {
       const line = document.createElement('p'); line.textContent = text; return line;
     }));
-    $('logSave').textContent = folder ? 'Save next pass' : 'Save pass to job';
+    $('logSave').textContent = log ? 'Save next pass' : folder ? 'Save to '+folder.name : 'Save pass to job';
     dirty = false;
   }
   function applySetup(setup) {
@@ -139,6 +141,13 @@ const rotaryPassLog = (() => {
     card.open = true;
     card.querySelector('summary').focus();
     card.scrollIntoView({block:'start'});
+  }
+  function openForJob(folder,logId) {
+    if(writing)return;
+    if(homeFolderId===folder.id && (active?.logId||'')===(logId||'') && (dirty || !logId)){reveal();return;}
+    if(logId){open(folder.id,logId);return;}
+    if(dirty && !confirm('Discard the unsaved pass and start a log in '+folder.name+'?'))return;
+    display(null,folder);status.textContent='';reveal();$('logWeld').focus();
   }
   function open(folderId,logId) {
     if (writing || (dirty && !confirm('Discard the unsaved pass and open this log?'))) return;
@@ -172,6 +181,11 @@ const rotaryPassLog = (() => {
       measurements(pass);
       if (!active) {
         const log = {id:crypto.randomUUID(),weld,wps,passes:[pass]};
+        if(homeFolderId){
+          writing=true;$('logSave').disabled=true;
+          const folder=await appendToJob(homeFolderId,entry(log));
+          display(log,folder);renderJobFolders();activeJob.selectLog(folder.id,log.id);status.textContent='Saved to '+folder.name+'.';return;
+        }
         jobFolderPicker.open(entry(log),status,null,folder => {
           display(log,folder); status.textContent = (Number(pass.turns)>1?pass.turns+' passes':'Pass 1')+' saved to '+folder.name+'.';
         });
@@ -191,5 +205,5 @@ const rotaryPassLog = (() => {
     } catch (error) { status.textContent = error.message; }
     finally { writing = false; $('logSave').disabled = false; }
   };
-  return {open,valid,useSetup};
+  return {open,openForJob,valid,useSetup};
 })();

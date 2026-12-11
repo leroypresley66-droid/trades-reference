@@ -19,7 +19,7 @@ const calculatorTasks = (() => {
     headCard: ['headFlow','headDensity'],
     hydVelocityCard: ['hvUnits','hvMode','hvId','hvValue']
   };
-  let restoring = false;
+  let restoring = false, homeCircuitJob = null;
   const sourceFolders = new Map();
 
   function valid(task) {
@@ -69,6 +69,10 @@ const calculatorTasks = (() => {
     const draft = capture(card);
     if (sourceFolders.has(card)) draft.sourceFolder = sourceFolders.get(card);
     try {
+      if(card==='headCard' && homeCircuitJob){
+        draft.homeJob=homeCircuitJob;
+        localStorage.setItem('tradesCircuitDraft:'+homeCircuitJob,JSON.stringify(draft));
+      }
       localStorage.setItem(key, JSON.stringify(draft));
       show(draft);
     } catch {
@@ -87,10 +91,11 @@ const calculatorTasks = (() => {
     });
   }
 
-  function restore(cardId, valueFor, jointOpen, folderId, rows, takeoutBasis) {
+  function restore(cardId, valueFor, jointOpen, folderId, rows, takeoutBasis, homeJob) {
     const card = $(cardId);
     showFieldScreen(card.closest('section').id);
     card.open = true;
+    if(cardId==='headCard')homeCircuitJob=homeJob||null;
     if (folderId) sourceFolders.set(cardId, folderId);
     else sourceFolders.delete(cardId);
     const unavailable = [];
@@ -124,7 +129,7 @@ const calculatorTasks = (() => {
   $('resumeTask').onclick = () => {
     const draft = read();
     if (!draft) { show(null); return; }
-    restore(draft.card, field => draft.values[field.id], draft.jointOpen, draft.sourceFolder, draft.rows, draft.takeoutBasis);
+    restore(draft.card, field => draft.values[field.id], draft.jointOpen, draft.sourceFolder, draft.rows, draft.takeoutBasis, draft.homeJob);
   };
 
   function clear() {
@@ -137,7 +142,14 @@ const calculatorTasks = (() => {
       if (JSON.parse(localStorage.getItem(key))?.card === 'weldSettingsCard') clear();
     } catch { show(null); }
   }
-  $('forgetTask').onclick = clear;
+  $('forgetTask').onclick = () => {
+    const task=read();
+    if(task?.card==='headCard' && task.homeJob){
+      localStorage.removeItem('tradesCircuitDraft:'+task.homeJob);
+      activeJob.render(readJobFolders());
+    }
+    clear();
+  };
   $('fieldRemember').addEventListener('change', honorWeldPreference);
   $('fieldClear').addEventListener('click', honorWeldPreference);
   window.addEventListener('storage', event => {
@@ -145,6 +157,6 @@ const calculatorTasks = (() => {
   });
   honorWeldPreference();
   show(read());
-  return {cardIds:Object.keys(tools), capture, valid, restore, remember,
+  return {homeCircuitJob:()=>homeCircuitJob,cardIds:Object.keys(tools), capture, valid, restore, remember,
     sourceFolder:card => sourceFolders.get(card)};
 })();
