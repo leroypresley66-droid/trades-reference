@@ -16,6 +16,7 @@ const calculatorTasks = (() => {
       'fitAdjustmentB','fitDepthB','fitTB','fitDistance','fitGap'],
     weldSettingsCard: ['industrialMachine','industrialProcess','industrialMaterial','industrialThickness',
       'industrialSource','indWire','indGas','indPol','indCTWD','indPos','recJoint','recLeg','recEff'],
+    headCard: ['headFlow','headDensity'],
     hydVelocityCard: ['hvUnits','hvMode','hvId','hvValue']
   };
   let restoring = false;
@@ -23,12 +24,14 @@ const calculatorTasks = (() => {
 
   function valid(task) {
     return task && Object.hasOwn(tools, task.card) && task.values &&
+      (task.card !== 'headCard' || circuitHead.validRows(task.rows)) &&
       tools[task.card].every(id => typeof task.values[id] === 'string');
   }
 
   function capture(card) {
     const values = Object.fromEntries(tools[card].map(id => [id, $(id).value]));
     const task = {card, values};
+    if (card === 'headCard') task.rows = circuitHead.capture();
     if (card === 'weldSettingsCard') task.jointOpen = $('recJoint').closest('details').open;
     return task;
   }
@@ -73,7 +76,7 @@ const calculatorTasks = (() => {
 
   for (const [card, ids] of Object.entries(tools)) {
     function onEdit(event) {
-      if (ids.includes(event.target.id)) remember(card);
+      if (card === 'headCard' || ids.includes(event.target.id)) remember(card);
     }
     $(card).addEventListener('input', onEdit);
     $(card).addEventListener('change', onEdit);
@@ -82,7 +85,7 @@ const calculatorTasks = (() => {
     });
   }
 
-  function restore(cardId, valueFor, jointOpen, folderId) {
+  function restore(cardId, valueFor, jointOpen, folderId, rows) {
     const card = $(cardId);
     showFieldScreen(card.closest('section').id);
     card.open = true;
@@ -91,6 +94,7 @@ const calculatorTasks = (() => {
     const unavailable = [];
     restoring = true;
     try {
+      if (cardId === 'headCard') circuitHead.restore(rows);
       for (const id of tools[cardId]) {
         const field = $(id);
         const value = valueFor(field);
@@ -117,7 +121,7 @@ const calculatorTasks = (() => {
   $('resumeTask').onclick = () => {
     const draft = read();
     if (!draft) { show(null); return; }
-    restore(draft.card, field => draft.values[field.id], draft.jointOpen, draft.sourceFolder);
+    restore(draft.card, field => draft.values[field.id], draft.jointOpen, draft.sourceFolder, draft.rows);
   };
 
   function clear() {

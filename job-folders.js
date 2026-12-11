@@ -69,7 +69,7 @@ function useJobEntry(entry, cardId, folder) {
     review.push(label + ': ' + text);
     return '';
   }
-  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id);
+  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id, task?.rows);
   review.push(...unavailable, ...labels.keys());
   calculatorTasks.remember(cardId);
   const note = $(cardId).querySelector('.jobCopyNote');
@@ -177,7 +177,7 @@ function renderJobFolders() {
     }
   };
 
-  for (const [cardId, resultId] of [['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['weldSettingsCard','recResult']]) {
+  for (const [cardId, resultId] of [['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['headCard','headResult'], ['weldSettingsCard','recResult']]) {
     const card = $(cardId), result = $(resultId);
     const weld = cardId === 'weldSettingsCard';
     const save = document.createElement('button'), message = document.createElement('span');
