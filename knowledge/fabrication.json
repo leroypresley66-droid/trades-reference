@@ -1172,6 +1172,80 @@
         "3": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-46",
         "4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-4-46"
       }
+    },
+    {
+      "id": "caleffi-142261a-setting-cv-component-head-2023",
+      "roadmapId": "P5-M-06",
+      "publisher": "Caleffi North America",
+      "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/01250_NA.pdf#page=5",
+      "edition": "Caleffi technical brochure 01250/23 NA, supersedes 01250/16 NA. Nine PDF pages.",
+      "section": "PDF p. 1, Dimensions and Performance; p. 2, operating principle and reference scale; p. 5, 142261A graph and table; p. 6, consolidated Cv table and flow formulas.",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "independently validated",
+      "applicability": "Estimate a manual balancing valve pressure drop at the same flow used in a closed hydronic series circuit. This example is only for Caleffi 142261A, 1 in FNPT, at the two published knob positions and for water at the reference density. It is a design-flow training example.",
+      "units": "US gpm, US Cv, differential psi or kPa, fluid density in lb/ft³, head in feet of the flowing liquid. Drawing dimensions are in inches.",
+      "values": {
+        "model": "142261A",
+        "size": "1 in FNPT",
+        "positions": [
+          {
+            "knobPosition": 2,
+            "cv": 2.6
+          },
+          {
+            "knobPosition": 4,
+            "cv": 7.5
+          }
+        ],
+        "waterDensityLbFt3": 62.4
+      },
+      "formula": {
+        "pressure": "Differential pressure (psi) = (actual fluid density / 62.4) × (flow in US gpm / setting-specific Cv)²",
+        "head": "Head (ft) = differential pressure (psi) × 144 / actual fluid density (lb/ft³)"
+      },
+      "corroboration": [
+        "https://www.caleffi.com/sites/default/files/media/external-file/Idronics%2034%20NA.pdf#page=10",
+        "https://www.caleffi.com/sites/default/files/media/file/Idronics_i35_0125-compress_0.pdf#page=44"
+      ],
+      "drawing": {
+        "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/01250_NA.pdf#page=1",
+        "number": "01250/23 NA p. 1, Dimensions, part 142261A. No separate drawing number printed.",
+        "faceToFace": "B is 3 7/16 in between the valve body end faces.",
+        "limits": "The figure gives no final connected pipe cut length, actual NPT engagement or space required for attached test instrument probes.",
+        "inspection": "Downloaded and rendered manufacturer pp. 1, 2, 5 and 6. Detail and combined tables agree on both Cv values. Link only; no figure redistribution permission confirmed."
+      },
+      "fieldUse": "Read the part code and actual knob position. Use its corresponding Cv with the component's flow. For the existing Mechanical circuit head worksheet, enter the calculated pressure drop as a psi component row at that same flow and use the stated fluid density. Verify the installed valve with the manufacturer's instrument procedure when balancing. Avoid counting the valve again if its loss is already included in a measured combined loss.",
+      "fieldObservation": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/196423/heating-device-id",
+        "author": "bburd",
+        "date": "2024-02",
+        "reported": "The contributor identified two capped tappings as differential-pressure test points for a balancing valve on a site photograph. The report supplies no verified valve model or setting. The Caleffi publication confirms the method for the specified model."
+      },
+      "limitations": "Examples use the manufacturer's reference-water basis and discrete knob positions. The 142 series sheet states ±15% accuracy; arithmetic precision is for reproducibility. Follow the manufacturer's fluid, viscosity and operating limits. This is neither a pump selection nor a commissioning acceptance criterion.",
+      "readiness": "Mechanical reference handoff for setting-specific valve pressure drop. The current worksheet accepts the pressure loss as a component input; the Cv calculation remains a manual step until an integration release.",
+      "tests": [
+        {
+          "input": "5 US gpm, 62.4 lb/ft³ water, knob 2, Cv 2.6",
+          "expected": 8.534,
+          "actual": 8.534,
+          "passed": true,
+          "independentCheck": "3.698224852 psi, equivalent to 25.498362771 kPa, both give 8.534 ft rounded in the current worksheet component-head helper."
+        },
+        {
+          "input": "5 US gpm, 62.4 lb/ft³ water, knob 4, Cv 7.5",
+          "expected": 1.026,
+          "actual": 1.026,
+          "passed": true,
+          "independentCheck": "0.444444444 psi gives 1.026 ft rounded in the current worksheet component-head helper."
+        },
+        {
+          "input": "142261A B = 3 7/16 in. Convert drawing dimension to mm.",
+          "expected": 87.3125,
+          "actual": 87.3125,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
