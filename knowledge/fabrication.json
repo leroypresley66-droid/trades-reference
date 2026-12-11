@@ -1172,6 +1172,115 @@
         "3": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-46",
         "4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-4-46"
       }
+    },
+    {
+      "id": "bray-30-31-nps4-disc-fit-201903",
+      "roadmapId": "P3-F-06",
+      "type": "Manufacturer drawing and field fit check",
+      "sourceUrl": "https://www.bray.com/docs/default-source/specifications/weights-dimensions/series-30-31-weights-dimensions.pdf#page=1",
+      "section": "PDF p. 1 (printed p. 6), NPS 4 / DN 100 rows and Series 30 Wafer and Series 31 Lug views, dimensions B and K.",
+      "edition": "Bray International SR Drawing #30/31-2/12-in, issue mark 03_2019.",
+      "verifiedOn": "2026-12-10",
+      "accessedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "applicability": "Standard Bray Series 30 wafer and Series 31 lug resilient-seated butterfly valves, NPS 4 (DN 100), from the identified reference drawing. Confirm exact ordered series, seat, facing and certified dimension drawing before spool fabrication or replacement.",
+      "units": {
+        "valveSize": "NPS in / DN mm (nominal designations)",
+        "faceToFace": "in / mm",
+        "discChord": "in / mm",
+        "boreAndMargin": "in in the worked example"
+      },
+      "dimensions": {
+        "nps": 4,
+        "dn": 100,
+        "faceToFaceBIn": 2,
+        "faceToFaceBMm": 50.8,
+        "discChordKIn": 3.57,
+        "discChordKMm": 91
+      },
+      "evidence": "On both plan views B spans the face-to-face thickness in the flow direction. K is identified by the sheet as the disc chord at the valve face. Use the nominal dimensions as two separate checks. Bray's installation manual, §§3–4, compares the fully open disc chord with the adjacent flange ID and calls for checking full rotation with the valve centered.",
+      "corroboration": [
+        "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5",
+        "https://www.bray.com/valves-actuators-controls/butterfly-valves/resilient-seated/series-30-31-resilient-seated-butterfly-valve"
+      ],
+      "fieldQuestion": "How much axial space does this specific 4 in butterfly valve occupy, and can the disc clear both adjoining bores?",
+      "fieldChecklist": [
+        "Identify the actual valve by series and size. Reserve nominal dimension B between the mating faces for the valve body. Confirm the required installed spacing, flange details and any sealing allowances from the approved drawing and applicable instructions.",
+        "Measure the smallest opening that the disc sees on each side, including restrictions at lining, flange throat or adjoining piping. Compare the smaller measured opening with dimension K in the same units. A zero or negative diametral difference fails the preliminary screen.",
+        "Check alignment and full disc travel with the valve centered under the applicable installation instructions. Also confirm flange compatibility, hardware and access for service. Equal nominal body length alone cannot approve a wafer-to-lug swap."
+      ],
+      "communityLead": {
+        "sourceUrl": "https://www.eng-tips.com/threads/gasket-dimensions-for-wafer-type-check-valve-and-butterfly-valve.515489/",
+        "section": "Post #4, 2024-01-15",
+        "observation": "Contributor mk3223 highlighted potential disc interference at an adjoining flange or gasket. This motivated the check. Bray's instructions control the listed models and any sealing decision."
+      },
+      "access": "Public two-sheet manufacturer PDF. Rendered and inspected PDF page 1 at readable resolution. The sheet marks the drawings as reference only and directs users to Bray ES drawings. No redistribution permission established; link to the original.",
+      "limitations": "No sheet tolerances, minimum installation margin, full disc sweep envelope, or order-specific bolt lengths established by this record. Worked bore values are original example inputs. Positive difference is a nominal diametral screen, with actual clearance dependent on alignment, tolerances and a full disc-travel check. Keep publisher-rounded millimetres at their stated precision.",
+      "readiness": "Source-linked identification and measurement card for review. No universal butterfly valve takeoff or swap approval.",
+      "workedTests": [
+        {
+          "description": "Convert B and K to the precision printed in the manufacturer metric table",
+          "input": {
+            "faceToFaceIn": 2,
+            "chordIn": 3.57,
+            "mmPerIn": 25.4
+          },
+          "expected": [
+            50.8,
+            91
+          ],
+          "actual": [
+            50.8,
+            91
+          ],
+          "passed": true
+        },
+        {
+          "description": "Smallest adjacent bore minus K; only a strictly positive value clears the nominal screen",
+          "input": {
+            "leftAndRightBoreIn": [
+              [
+                3.6,
+                3.65
+              ],
+              [
+                3.57,
+                3.65
+              ],
+              [
+                3.5,
+                3.65
+              ]
+            ],
+            "discChordIn": 3.57
+          },
+          "expected": {
+            "differenceIn": [
+              0.03,
+              0,
+              -0.07
+            ],
+            "passes": [
+              true,
+              false,
+              false
+            ]
+          },
+          "actual": {
+            "differenceIn": [
+              0.03,
+              0,
+              -0.07
+            ],
+            "passes": [
+              true,
+              false,
+              false
+            ]
+          },
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
