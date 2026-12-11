@@ -11,14 +11,54 @@ const spoolCutList = (() => {
   const dialog = $('spoolDialog'), list = $('spoolList'), picker = $('pieceSpool');
   const entries = folder => folder?.entries.filter(entry => entry.spool) || [];
   let displayedJob = '', pending = null, duplicate = null;
+  const selectedNumbers = new Map();
   const nonempty = value => typeof value === 'string' && !!value.trim();
+  // Older lists used one status for the whole mark. Store only exceptions to that baseline.
+  function stateOf(piece,number) {
+    return piece.unitStates?.[number] ?? piece.state;
+  }
+  function validUnitStates(piece) {
+    const map = piece.unitStates;
+    return map === undefined || (map !== null && typeof map === 'object' && !Array.isArray(map) &&
+      Object.entries(map).every(([key,state]) => {
+        const n = Number(key);
+        return Number.isSafeInteger(n) && String(n) === key && n >= 1 && n <= piece.qty && states.includes(state);
+      }));
+  }
+  function firstNumber(piece,state,skip = new Set()) {
+    if (piece.state === state) {
+      for (let n=1; n<=piece.qty; n++) {
+        if (stateOf(piece,n) === state && !skip.has(n)) return n;
+      }
+    } else {
+      let first;
+      for (const key of Object.keys(piece.unitStates || {})) {
+        const n = Number(key);
+        if (stateOf(piece,n) === state && !skip.has(n) && (!first || n < first)) first = n;
+      }
+      return first;
+    }
+  }
+  function progress(piece) {
+    if (piece.qty === 1) return stateOf(piece,1);
+    const counts = {'Planned':0,'Cut':0,'Fit checked':0};
+    counts[piece.state] = piece.qty;
+    for (const state of Object.values(piece.unitStates || {})) {
+      counts[piece.state]--;
+      counts[state]++;
+    }
+    return (piece.qty-counts.Planned)+' of '+piece.qty+' cut · '+counts['Fit checked']+' of '+piece.qty+' fit checked';
+  }
+  function unitName(piece,number) {
+    return piece.mark + (piece.qty > 1 ? ' #'+number : '');
+  }
   function valid(spool) {
     if (!nonempty(spool?.id) || !nonempty(spool.name) || !Array.isArray(spool.pieces) || !spool.pieces.length) return false;
     const ids = new Set(), marks = new Set();
     return spool.pieces.every(p => {
       if (!p || !nonempty(p.id) || ids.has(p.id) || !nonempty(p.mark) || marks.has(p.mark.toLowerCase()) ||
           !Number.isSafeInteger(p.qty) || p.qty < 1 || !Number.isFinite(p.length) || p.length <= 0 ||
-          !['in','mm'].includes(p.unit) || !states.includes(p.state) || !Object.hasOwn(cards,p.task?.card) ||
+          !['in','mm'].includes(p.unit) || !states.includes(p.state) || !validUnitStates(p) || !Object.hasOwn(cards,p.task?.card) ||
           !calculatorTasks.valid(p.task) || ![p.ends,p.orientation,p.note,p.inputs].every(v => typeof v === 'string')) return false;
       ids.add(p.id); marks.add(p.mark.toLowerCase());
       return true;
@@ -33,7 +73,7 @@ const spoolCutList = (() => {
     return el;
   }
   function pieceLine(p) {
-    return p.mark + ' · Qty ' + p.qty + ' · ' + cut(p) + ' · ' + p.state;
+    return p.mark + ' · Qty ' + p.qty + ' · ' + cut(p) + ' · ' + progress(p);
   }
   function nextMark(spool) {
     const used = new Set(spool?.pieces.map(p => p.mark.toLowerCase()));
@@ -58,6 +98,43 @@ const spoolCutList = (() => {
     if (!entry) throw Error('Spool unavailable. Reopen the list.');
     return entry;
   }
+  function nextWork(folder,spool) {
+    const work = {};
+    const logsByPiece = new Map();
+    for (const {passLog} of folder.entries) {
+      if (passLog?.joint?.spoolId !== spool.id) continue;
+      const id = passLog.joint.pieceId;
+      if (!logsByPiece.has(id)) logsByPiece.set(id,[]);
+      logsByPiece.get(id).push(passLog);
+    }
+    for (const piece of spool.pieces) {
+      for (const [key,state] of [['cut','Planned'],['fit','Cut']]) {
+        if (work[key]) continue;
+        const number = firstNumber(piece,state);
+        if (number) work[key] = {piece,number};
+      }
+      if (work.started) continue;
+      const ends = ['A','B'].filter(end=>weldable(piece,end));
+      if (!ends.length) continue;
+      const done = new Map();
+      for (const log of logsByPiece.get(piece.id) || []) {
+        const {number,end} = log.joint;
+        if (number > piece.qty || stateOf(piece,number) !== 'Fit checked' || !ends.includes(end)) continue;
+        if (!log.complete) {
+          work.started = {piece,number,end};
+          break;
+        }
+        if (!done.has(number)) done.set(number,new Set());
+        done.get(number).add(end);
+      }
+      if (work.started || work.joint) continue;
+      const finished = new Set([...done].filter(([,set])=>set.size === ends.length).map(([n])=>n));
+      const number = firstNumber(piece,'Fit checked',finished);
+      if (number) work.joint = {piece,number,end:ends.find(end=>!done.get(number)?.has(end))};
+    }
+    work.joint = work.started || work.joint;
+    return work;
+  }
   function render(folders) {
     const folder = folders.find(f => f.id === activeJob.currentId());
     const sameJob = displayedJob === folder?.id;
@@ -65,7 +142,7 @@ const spoolCutList = (() => {
     const recent = saved.reduce((last,e) => !last || e.date >= last.date ? e : last,null);
     const remembered = folder && localStorage.getItem('tradesLastSpool:' + folder.id);
     const selected = saved.some(e => e.spool.id === remembered) ? remembered : recent?.spool.id;
-    if (!sameJob) { duplicate = null; $('spoolStatus').textContent = ''; }
+    if (!sameJob) { selectedNumbers.clear(); duplicate = null; $('spoolStatus').textContent = ''; }
     displayedJob = folder?.id || '';
     $('spoolJob').textContent = folder ? 'Job · ' + folder.name : 'Choose an active job on Home.';
     list.replaceChildren(...saved.map(e => new Option(e.spool.name,e.spool.id)));
@@ -79,15 +156,28 @@ const spoolCutList = (() => {
       return;
     }
     const spool = getEntry(folder,list.value).spool;
-    const next = spool.pieces.find(p => p.state === 'Planned');
-    $('homeSpoolNext').textContent = spool.name + (next ? ' · Next cut · ' + next.mark + ' · ' + cut(next) : ' · No planned cuts left');
-    $('homeResumeSpool').onclick = () => {
+    const work = nextWork(folder,spool);
+    const next = work.cut || work.fit || work.joint;
+    function focusPiece(target) {
+      if (target) selectedNumbers.set(target.piece.id,target.number);
       open(folder.id,spool.id);
-      if (next) {
-        const row = Array.from(pieces.children).find(el => el.dataset.piece === next.id);
-        row?.focus();
-      }
-    };
+      if (target) Array.from(pieces.children).find(el=>el.dataset.piece === target.piece.id)?.focus();
+    }
+    $('homeSpoolNext').textContent = spool.name + (work.cut ? ' · Next cut · '+unitName(work.cut.piece,work.cut.number)+' · '+cut(work.cut.piece) :
+      next ? '' : ' · No open cuts, fit-ups or joints');
+    $('homeResumeSpool').onclick = () => focusPiece(next);
+    const fit = $('homeSpoolFit'), joint = $('homeSpoolJoint');
+    fit.hidden = !work.fit;
+    if (work.fit) {
+      fit.textContent = 'Next fit-up · '+unitName(work.fit.piece,work.fit.number);
+      fit.onclick = () => focusPiece(work.fit);
+    }
+    joint.hidden = !work.joint;
+    if (work.joint) {
+      const {piece,number,end} = work.joint;
+      joint.textContent = (work.started ? 'Continue joint · ' : 'Start joint · ')+unitName(piece,number)+' · End '+end;
+      joint.onclick = () => rotaryPassLog.openJoint(folder.id,{spoolId:spool.id,pieceId:piece.id,number,end});
+    }
     for (const piece of spool.pieces) {
       const row = document.createElement('div');
       row.className = 'card';
@@ -97,23 +187,59 @@ const spoolCutList = (() => {
         textElement('p',[piece.ends,piece.orientation,piece.note].filter(Boolean).join(' · ')));
       const detail = document.createElement('details');
       detail.append(textElement('summary','Measurements and takeouts'),textElement('pre',piece.inputs));
-      const label = textElement('label','Status for ' + piece.mark), state = document.createElement('select');
-      state.replaceChildren(...states.map(s => new Option(s,s)));
-      state.value = piece.state;
-      label.append(state);
-      state.onchange = async () => {
-        const value = state.value;
-        state.disabled = true;
-        try {
-          await update(folder.id,f => {
-            const entry = getEntry(f,spool.id), p = entry.spool.pieces.find(p => p.id === piece.id);
-            if (!p) throw Error('Piece unavailable. Reopen the list.');
-            p.state = value;
-            return entry;
-          });
-        } catch (error) { state.value = piece.state; $('spoolStatus').textContent = error.message; }
-        finally { state.disabled = false; }
-      };
+      row.append(detail);
+      const unit = document.createElement('input');
+      unit.type = 'number'; unit.min = '1'; unit.max = piece.qty; unit.step = '1';
+      unit.value = selectedNumbers.get(piece.id) || '1';
+      if (piece.qty > 1) {
+        row.append(textElement('p',progress(piece)));
+        const numberLabel = textElement('label','Piece number (1–'+piece.qty+')');
+        numberLabel.append(unit); row.append(numberLabel);
+      }
+      const controls = document.createElement('div');
+      function showUnit() {
+        controls.replaceChildren();
+        const number = unit.valueAsNumber;
+        if (!Number.isSafeInteger(number) || number < 1 || number > piece.qty) {
+          controls.textContent = 'Choose a piece number from 1 to '+piece.qty+'.';
+          return;
+        }
+        selectedNumbers.set(piece.id,number);
+        const label = textElement('label','Status for '+unitName(piece,number));
+        const state = document.createElement('select');
+        state.replaceChildren(...states.map(s=>new Option(s,s)));
+        state.value = stateOf(piece,number);
+        label.append(state); controls.append(label);
+        state.onchange = async () => {
+          const value = state.value;
+          state.disabled = true;
+          try {
+            await update(folder.id,f=>{
+              const entry = getEntry(f,spool.id), current = entry.spool.pieces.find(p=>p.id === piece.id);
+              if (!current || number > current.qty) throw Error('Piece unavailable. Reopen the list.');
+              if (current.qty === 1) {
+                current.state = value;
+                delete current.unitStates;
+              } else {
+                current.unitStates ??= {};
+                if (value === current.state) delete current.unitStates[number];
+                else current.unitStates[number] = value;
+              }
+              return entry;
+            });
+          } catch (error) { state.value = stateOf(piece,number); $('spoolStatus').textContent = error.message; }
+          finally { state.disabled = false; }
+        };
+        if (state.value !== 'Fit checked') return;
+        for (const end of ['A','B'].filter(end=>weldable(piece,end))) {
+          const log = textElement('button','Weld log · End '+end);
+          log.type = 'button';
+          log.onclick = () => rotaryPassLog.openJoint(folder.id,{spoolId:spool.id,pieceId:piece.id,number,end});
+          controls.append(log);
+        }
+      }
+      unit.oninput = showUnit;
+      showUnit();
       const copy = textElement('button','Duplicate piece');
       copy.type = 'button';
       copy.onclick = () => {
@@ -122,31 +248,7 @@ const spoolCutList = (() => {
         $(piece.task.card).querySelector('.jobCopyNote').textContent =
           'Copying ' + piece.mark + ' from ' + spool.name + '. Adjust dimensions, calculate, then add the new piece.';
       };
-      row.append(detail,label,copy);
-      if (piece.state === 'Fit checked') {
-        const ends = ['A','B'].filter(end => weldable(piece,end));
-        if (ends.length) {
-          const unit = document.createElement('input');
-          unit.type = 'number'; unit.min = '1'; unit.max = piece.qty; unit.step = '1'; unit.value = '1';
-          if (piece.qty > 1) {
-            const label = textElement('label','Piece number (1–' + piece.qty + ')');
-            label.append(unit); row.append(label);
-          }
-          for (const end of ends) {
-            const log = textElement('button','Weld log · End ' + end);
-            log.type = 'button';
-            log.onclick = () => {
-              const number = unit.valueAsNumber;
-              if (!Number.isSafeInteger(number) || number < 1 || number > piece.qty) {
-                $('spoolStatus').textContent = 'Choose a piece number from 1 to ' + piece.qty + '.';
-                unit.focus(); return;
-              }
-              rotaryPassLog.openJoint(folder.id,{spoolId:spool.id,pieceId:piece.id,number,end});
-            };
-            row.append(log);
-          }
-        }
-      }
+      row.append(controls,copy);
       pieces.append(row);
     }
   }
@@ -156,7 +258,7 @@ const spoolCutList = (() => {
   function jointInfo(folder,link) {
     const spool = getEntry(folder,link.spoolId).spool;
     const p = spool.pieces.find(p => p.id === link.pieceId);
-    if (!p || p.state !== 'Fit checked' || !weldable(p,link.end) || link.number > p.qty)
+    if (!p || stateOf(p,link.number) !== 'Fit checked' || !['A','B'].includes(link.end) || !weldable(p,link.end) || !Number.isSafeInteger(link.number) || link.number < 1 || link.number > p.qty)
       throw Error('Check the fit and piece number on the spool before starting this joint.');
     return spool.name + ' · ' + p.mark + (p.qty > 1 ? ' #' + link.number : '') + ' · End ' + link.end;
   }

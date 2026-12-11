@@ -82,6 +82,22 @@ test('rolling spool pieces duplicate independently and reopen in the right job o
   const pieces = data[0].entries[0].spool.pieces;
   expect(pieces.map(p=>p.task.values.rise)).toEqual(['6','6 3/8']);
   expect(pieces.every(p=>p.task.values.rollA==='2' && p.task.values.rollB==='2' && p.task.values.rollGap==='1/8')).toBe(true);
+  await rows.nth(1).getByRole('spinbutton').fill('2');
+  await expect(rows.nth(1).getByRole('combobox')).toHaveValue('Planned');
+  // v2.152 backups have a single status for the whole quantity.
+  const legacy=backup.jobFolders[0].entries[0].spool.pieces[1];
+  delete legacy.unitStates; legacy.state='Cut';
+  await page.locator('#fieldNav [data-screen=notes]').click();
+  await restore(backup);
+  const folderRow=page.locator('#jobFolders > details').filter({has:page.locator('summary',{hasText:'Pump room'})});
+  if (!await folderRow.evaluate(el=>el.open)) await folderRow.locator('summary').click();
+  await folderRow.getByRole('button',{name:'Open spool cut list'}).click();
+  await rows.nth(1).getByRole('spinbutton').fill('2');
+  await expect(rows.nth(1).getByRole('combobox')).toHaveValue('Cut');
+  await rows.nth(1).getByRole('combobox').selectOption('Fit checked');
+  await expect(rows.nth(1)).toContainText('2 of 2 cut · 1 of 2 fit checked');
+  await rows.nth(1).getByRole('spinbutton').fill('1');
+  await expect(rows.nth(1).getByRole('combobox')).toHaveValue('Cut');
 });
 test('offset and fitting cuts share a spool and reject conflicting marks offline',async({page,context})=>{
   await start(page,context); await job(page,'Header'); await pipe(page);
@@ -143,10 +159,10 @@ test('Home remembers the selected spool and threaded cuts preserve engagement of
   await page.getByLabel('Status for Piece 1').selectOption('Fit checked');
   await expect(page.getByRole('button',{name:'Weld log · End A'})).toHaveCount(0);
   await page.locator('#fieldNav [data-screen=dashboard]').click();
-  await expect(page.locator('#homeSpoolNext')).toContainText('No planned cuts left');
+  await expect(page.locator('#homeSpoolNext')).toContainText('No open cuts, fit-ups or joints');
 });
 
-test('unknown-angle spool connects separate ends and individual pipe pieces to job weld logs offline',async({page,context})=>{
+test('two risers keep separate fit-up states and Home resumes unfinished joints offline',async({page,context})=>{
   await start(page,context); await job(page,'Process water'); await pipe(page);
   const card=page.locator('#offsetLayoutCard');
   await card.locator('summary').first().click();
@@ -161,7 +177,19 @@ test('unknown-angle spool connects separate ends and individual pipe pieces to j
   await expect(row).toContainText('36.87° each, opposite turns');
   const endA=row.getByRole('button',{name:'Weld log · End A'}), endB=row.getByRole('button',{name:'Weld log · End B'});
   await expect(endA).toHaveCount(0);
-  await row.getByLabel('Status for Riser').selectOption('Fit checked');
+  await row.getByLabel('Status for Riser #1').selectOption('Cut');
+  await expect(row).toContainText('1 of 2 cut · 0 of 2 fit checked');
+  await row.getByRole('spinbutton').fill('2');
+  await row.getByLabel('Status for Riser #2').selectOption('Fit checked');
+  await expect(row).toContainText('2 of 2 cut · 1 of 2 fit checked');
+  await page.reload();
+  const fit=page.locator('#homeSpoolFit'), joint=page.locator('#homeSpoolJoint');
+  await expect(fit).toHaveText('Next fit-up · Riser #1');
+  await expect(joint).toHaveText('Start joint · Riser #2 · End A');
+  await fit.click();
+  await expect(row.getByLabel('Status for Riser #1')).toHaveValue('Cut');
+  await expect(endA).toHaveCount(0);
+  await expect(endB).toHaveCount(0);
   async function resume() {
     await page.locator('#fieldNav [data-screen=dashboard]').click();
     await page.locator('#homeResumeSpool').click();
@@ -171,21 +199,38 @@ test('unknown-angle spool connects separate ends and individual pipe pieces to j
     await page.locator('#logSave').click();
     await expect(page.locator('#rotaryLogStatus')).toContainText('saved to',{ignoreCase:true});
   }
-  await row.getByRole('spinbutton').fill('2'); await endA.click();
+  await page.locator('#fieldNav [data-screen=dashboard]').click();
+  await joint.click();
   await expect(page.locator('#logWeld')).toHaveValue('PW-3 · Riser #2 · End A');
   await page.locator('#logWeld').fill('W-17');
   await pass('Root');
   await page.reload();
-  await page.locator('#homeNextPass').click();
+  await expect(joint).toHaveText('Continue joint · Riser #2 · End A');
+  await joint.click();
   await expect(page.locator('#logWeld')).toHaveValue('W-17');
   await expect(page.locator('#rotaryLogLocation')).toContainText('Riser #2 · End A');
   await pass('Fill');
   await resume(); await row.getByRole('spinbutton').fill('2'); await endA.click();
   await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 3');
-  await resume(); await row.getByRole('spinbutton').fill('2'); await endB.click();
+  await pass('Cap');
+  await page.locator('#fieldNav [data-screen=dashboard]').click();
+  await expect(joint).toHaveText('Continue joint · Riser #2 · End A');
+  await joint.click(); await page.getByRole('button',{name:'Mark joint complete'}).click();
+  await expect(page.locator('#logSave')).toBeDisabled();
+  await page.reload();
+  await expect(fit).toHaveText('Next fit-up · Riser #1');
+  await expect(joint).toHaveText('Start joint · Riser #2 · End B');
+  await fit.click();
+  await row.getByRole('spinbutton').fill('2'); await endA.click();
+  await page.getByRole('button',{name:'Reopen joint'}).click();
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 4');
+  await page.getByRole('button',{name:'Mark joint complete'}).click();
+  await page.locator('#fieldNav [data-screen=dashboard]').click();
+  await joint.click();
   await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 1'); await pass('Root');
-  await resume(); await row.getByRole('spinbutton').fill('1'); await endA.click();
+  await resume(); await row.getByRole('spinbutton').fill('1'); await expect(endA).toHaveCount(0);
+  await row.getByLabel('Status for Riser #1').selectOption('Fit checked'); await endA.click();
   await pass('Root');
   const logs=await page.evaluate(()=>JSON.parse(localStorage.getItem('jobFolders'))[0].entries.filter(e=>e.passLog).map(e=>e.passLog));
-  expect(logs.map(l=>[l.joint.number,l.joint.end,l.passes.length])).toEqual([[2,'A',2],[2,'B',1],[1,'A',1]]);
+  expect(logs.map(l=>[l.joint.number,l.joint.end,l.passes.length])).toEqual([[2,'A',3],[2,'B',1],[1,'A',1]]);
 });

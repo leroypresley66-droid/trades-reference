@@ -59,7 +59,7 @@ const rotaryPassLog = (() => {
       Number.isSafeInteger(link.number) && link.number > 0 && ['A','B'].includes(link.end);
   }
   function valid(log) {
-    return log && (log.joint === undefined || validJoint(log.joint)) && typeof log.id === 'string' && !!log.id && typeof log.weld === 'string' && !!log.weld.trim() &&
+    return log && (log.complete === undefined || (log.joint && typeof log.complete === 'boolean')) && (log.joint === undefined || validJoint(log.joint)) && typeof log.id === 'string' && !!log.id && typeof log.weld === 'string' && !!log.weld.trim() &&
       typeof log.wps === 'string' && Array.isArray(log.passes) && log.passes.length > 0 &&
       log.passes.every(pass => {
         if (!pass || typeof pass.date !== 'string' || !Number.isFinite(Date.parse(pass.date)) ||
@@ -97,7 +97,7 @@ const rotaryPassLog = (() => {
   }
   function entry(log) {
     return {title:'Rotary weld pass log · '+log.weld, date:log.passes[0].date, passLog:log,
-      inputs:[log.joint?.label,log.wps && 'WPS / revision: '+log.wps].filter(Boolean).join('\n'), result:describePasses(log.passes).lines.join('\n\n')};
+      inputs:[log.joint?.label,log.wps && 'WPS / revision: '+log.wps].filter(Boolean).join('\n'), result:describePasses(log.passes).lines.join('\n\n')+(log.complete ? '\nJoint marked complete' : '')};
   }
   function display(log,folder,newJoint) {
     joint=log?.joint || newJoint || null;
@@ -108,13 +108,16 @@ const rotaryPassLog = (() => {
     $('logWeld').value = log?.weld || joint?.label || '';
     $('logWps').value = log?.wps || '';
     $('logWeld').readOnly = $('logWps').readOnly = !!log;
-    active = log ? {folderId:folder.id,logId:log.id} : null;
+    active = log ? {folderId:folder.id,logId:log.id,complete:!!log.complete} : null;
     $('rotaryLogLocation').textContent = folder ? 'Job folder: ' + folder.name + (joint ? ' · ' + joint.label : '') : 'Choose a job folder when you save the first pass.';
     const passes = log?.passes || [];
     const {lines,count}=describePasses(passes),last=passes.at(-1);
     if(last?.machine)applySetup(last);
     updatePreview();
-    $('rotaryNextPass').textContent = 'Pass ' + (count+1);
+    $('rotaryNextPass').textContent = log?.complete ? 'Joint marked complete' : 'Pass ' + (count+1);
+    $('jointCompletion').hidden = !log?.joint;
+    $('jointCompletion').textContent = log?.complete ? 'Reopen joint' : 'Mark joint complete';
+    $('logSave').disabled = !!log?.complete;
     $('rotaryHistory').hidden = !passes.length;
     $('rotaryHistoryLabel').textContent = 'Recorded passes ('+count+')';
     $('rotaryPassList').replaceChildren(...lines.map(text => {
@@ -178,6 +181,26 @@ const rotaryPassLog = (() => {
     if (!log) { status.textContent = 'This log is no longer in the folder.'; return; }
     display(log,folder); $('rotaryHistory').open = true; status.textContent = '';
   }
+  $('jointCompletion').onclick = async () => {
+    if (writing || !active || !joint) return;
+    if (dirty && !confirm('Discard unsaved pass edits and change the joint status?')) return;
+    const complete = !active.complete;
+    writing = true;
+    try {
+      await withJobLock(()=>{
+        const folders = readJobFolders(), folder = folders.find(f=>f.id === active.folderId);
+        const record = folder?.entries.find(e=>e.passLog?.id === active.logId);
+        if (!record?.passLog.joint) throw Error('Joint unavailable. Reopen the spool.');
+        spoolCutList.jointInfo(folder,record.passLog.joint);
+        const log = {...record.passLog,complete};
+        Object.assign(record,entry(log));
+        put('jobFolders',folders);
+        display(log,folder); renderJobFolders();
+        status.textContent = complete ? 'Joint marked complete.' : 'Joint reopened.';
+      });
+    } catch (error) { status.textContent = error.message; }
+    finally { writing = false; }
+  };
   $('openRotaryLog').onclick = reveal;
   $('newRotaryLog').onclick = () => {
     if (writing || (dirty && !confirm('Discard the unsaved pass and start a new weld log?'))) return;
@@ -230,6 +253,8 @@ const rotaryPassLog = (() => {
         const folders = readJobFolders(), folder = folders.find(f => f.id === active.folderId);
         const record = folder?.entries.find(e => e.passLog?.id === active.logId);
         if (!record) throw Error('This log is no longer in the folder. Open a saved log or start a new one.');
+        if (record.passLog.joint) spoolCutList.jointInfo(folder,record.passLog.joint);
+        if (record.passLog.complete) throw Error('Reopen the joint before saving another pass.');
         const log = {...record.passLog,passes:[...record.passLog.passes,pass]};
         Object.assign(record,entry(log));
         put('jobFolders',folders);
