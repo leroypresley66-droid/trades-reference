@@ -1,15 +1,25 @@
+function setupElbow45Picker(series, size, unit, first, second, notice) {
+  for (const [key,label] of Object.entries(elbow45Labels)) series.add(new Option(label,key));
+  series.add(new Option('Measured takeouts · other fitting','measured'));
+  for (const nps of pipeSizes) size.add(new Option(nps,nps));
+  function fill() {
+    const inches = fitLookup[series.value]?.[pipeSizes.indexOf(size.value)];
+    first.value = second.value = inches == null ? '' : fitDisplay(inches * (unit.value === 'mm' ? 25.4 : 1));
+    notice.textContent = elbow45Notice(series.value,size.value);
+  }
+  series.addEventListener('change', () => {
+    const manual = series.value === 'measured';
+    size.disabled = manual || series.disabled;
+    if (manual) size.value = '';
+    fill();
+  });
+  size.addEventListener('change',fill);
+}
 (() => {
-  // Shaw Stainless, 45° LR butt-weld elbow chart, center-to-face B in inches.
-  const takeoutByNps = {
-    '1/2':0.625, '3/4':0.4375, '1':0.875, '1-1/4':1, '1-1/2':1.125,
-    '2':1.375, '2-1/2':1.75, '3':2, '3-1/2':2.25, '4':2.5, '5':3.125,
-    '6':3.75, '8':5, '10':6.25, '12':7.5, '14':8.75, '16':10,
-    '18':11.25, '20':12.5, '24':15
-  };
   const form = $('offset45Form'), result = $('offset45Result');
   const mode = $('offset45Mode'), unit = $('offset45Unit'), size = $('offset45Size');
   const distance = $('offset45Distance'), first = $('offset45A'), second = $('offset45B'), gap = $('offset45Gap');
-  for (const nps of pipeSizes) size.add(new Option(nps, nps));
+  setupElbow45Picker($('offset45Series'), size, unit, first, second, $('offset45Notice'));
 
   function showTape() {
     const face = mode.value === 'face';
@@ -24,10 +34,6 @@
   mode.addEventListener('change', () => {
     distance.value = '';
     showTape();
-  });
-  size.addEventListener('change', () => {
-    const inches = takeoutByNps[size.value];
-    first.value = second.value = inches == null ? '' : Number((inches * (unit.value === 'mm' ? 25.4 : 1)).toFixed(6));
   });
   let previousUnit = unit.value;
   unit.addEventListener('change', () => {

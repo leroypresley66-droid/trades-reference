@@ -1367,6 +1367,7 @@ test('45° offset tape options reproduce the workbook and preserve measured take
   await mode.selectOption('face');
   await expect(card.locator('#offset45FaceGuide')).toBeVisible();
   await expect(card.locator('#offset45CenterGuide')).toBeHidden();
+  await card.locator('#offset45Series').selectOption('Shaw stainless 45° LR elbow');
   await card.locator('#offset45Size').selectOption('2');
   await expect(card.locator('#offset45A')).toHaveValue('1.375');
   await expect(card.locator('#offset45B')).toHaveValue('1.375');
@@ -1398,4 +1399,90 @@ test('45° offset tape options reproduce the workbook and preserve measured take
   await tape.fill('80');
   await run.click();
   await expect(output).toContainText('No straight pipe fits');
+});
+
+test('shared 45° elbow takeouts by series and Audel mirrored rolling spool',async({page,context})=>{
+  await start(page);
+  await tab(page,'pipe');
+  const weldbend='45° LR elbow', shaw='Shaw stainless 45° LR elbow';
+  await page.locator('#fitNps').selectOption('3/4');
+  await page.locator('#fitA').selectOption(weldbend);
+  await page.locator('#offset45Size').selectOption('3/4');
+  for (const id of ['fitTA','offset45A','offset45B']) await expect(page.locator('#'+id)).toHaveValue('0.75');
+  await page.locator('#fitUnits').selectOption('mm');
+  await page.locator('#offset45Unit').selectOption('mm');
+  for (const id of ['fitTA','offset45A']) await expect(page.locator('#'+id)).toHaveValue('19.05');
+  await page.locator('#fitA').selectOption(shaw);
+  await page.locator('#offset45Series').selectOption(shaw);
+  for (const id of ['fitTA','offset45A']) await expect(page.locator('#'+id)).toBeEmpty();
+  for (const id of ['fit45Notice','offset45Notice']) await expect(page.locator('#'+id)).toContainText('7/16');
+  await page.locator('#fitNps').selectOption('2');
+  await page.locator('#offset45Size').selectOption('2');
+  for (const id of ['fitTA','offset45A']) await expect(page.locator('#'+id)).toHaveValue('34.925');
+
+  await page.getByRole('link',{name:'Rolling offset spool cut'}).click();
+  const card=page.locator('#rollingCard'), run=card.locator('.calcAction');
+  const value=label=>card.getByRole('row').filter({hasText:label}).locator('td').last();
+  await card.locator('#rise').fill('12');
+  await card.locator('#roll').fill('9');
+  await card.locator('#rollSeries').selectOption(shaw);
+  await card.locator('#rollSize').selectOption('2');
+  await card.locator('#rollGap').fill('0.125');
+  const xs=[];
+  for (const side of ['right','left']) {
+    await card.locator('#rollSide').selectOption(side);
+    await run.click();
+    await expect(value('Straight pipe cut length')).toHaveText('18.213 in (≈ 18 3/16 in)');
+    await expect(value('Centerline travel')).toContainText('21.213 in');
+    await expect(value('Forward advance')).toContainText('15 in');
+    await expect(value('Roll from vertical')).toContainText('36.87° '+side);
+    xs.push(Number(await card.locator('#rollEnd').getAttribute('cx')));
+  }
+  expect(xs[0]).toBeGreaterThan(120);
+  expect(xs[1]).toBeLessThan(120);
+  expect(xs[0]+xs[1]).toBeCloseTo(240);
+  await card.locator('#rollUnit').selectOption('mm');
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await run.click();
+  await expect(value('Straight pipe cut length')).toContainText('462.615 mm');
+  await expect(value('Roll from vertical')).toContainText('left');
+  await card.locator('#angle').fill('30');
+  await expect(card.locator('#rollSize')).toBeDisabled();
+  await expect(card.locator('#rollA')).toBeEmpty();
+  await card.locator('#rollA').fill('500');
+  await card.locator('#rollB').fill('500');
+  await run.click();
+  await expect(card.locator('#offsetResult')).toContainText('No straight pipe fits');
+});
+
+test('older Shaw draft preserves a measured override and asks to confirm the disputed default',async({page})=>{
+  await start(page);
+  await page.evaluate(()=>localStorage.setItem('tradesLastTaskV1',JSON.stringify({
+    card:'offset45Card',values:{offset45Mode:'center',offset45Unit:'in',offset45Size:'3/4',
+      offset45Distance:'31',offset45A:'0.4375',offset45B:'0.5',offset45Gap:'0.125'}
+  })));
+  await page.reload();
+  await page.locator('#resumeTask').click();
+  await expect(page.locator('#offset45Series')).toHaveValue('Shaw stainless 45° LR elbow');
+  await expect(page.locator('#offset45A')).toBeEmpty();
+  await expect(page.locator('#offset45B')).toHaveValue('0.5');
+  await expect(page.locator('#offset45Notice')).toContainText('7/16');
+});
+
+test('other fitting series takes measured dimensions without requiring a pipe NPS',async({page})=>{
+  await start(page);
+  await tab(page,'pipe');
+  const card=page.locator('#offset45Card');
+  await card.locator('#offset45Size').selectOption('3/4');
+  await card.locator('#offset45Series').selectOption('measured');
+  await expect(card.locator('#offset45Size')).toBeDisabled();
+  await expect(card.locator('#offset45A')).toBeEmpty();
+  await card.locator('#offset45A').fill('1');
+  await card.locator('#offset45B').fill('1.5');
+  await card.locator('#offset45Distance').fill('10');
+  await card.locator('.calcAction').click();
+  await expect(card.locator('#offset45Result')).toContainText('11.642 in');
 });
