@@ -70,7 +70,7 @@ function useJobEntry(entry, cardId, folder) {
     review.push(label + ': ' + text);
     return '';
   }
-  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id, task?.rows);
+  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id, task?.rows, task?.takeoutBasis);
   review.push(...unavailable, ...labels.keys());
   calculatorTasks.remember(cardId);
   const note = $(cardId).querySelector('.jobCopyNote');
@@ -215,7 +215,7 @@ const jobFolderPicker = (() => {
       if (!hasResult()) return;
       const inputs = [];
       for (const field of card.querySelectorAll('input, select')) {
-        if (!field.value || field.closest('[hidden]') || field.id === 'mfgPairSelect') continue;
+        if (!field.value || field.closest('[hidden]') || field.closest('#fittingCompare') || field.id === 'mfgPairSelect') continue;
         const label = jobInputLabel(field);
         if (!label) continue;
         const value = field.selectedOptions?.[0]?.textContent || field.value;
@@ -223,6 +223,7 @@ const jobFolderPicker = (() => {
       }
       const notes = weld ? anchor.textContent : card.querySelector('#hvResultLabel')?.textContent;
       const resultText = weld ? [result.innerText, notes] : [notes, result.innerText];
+      resultText.push(...fittingComparison.sources(cardId));
       open({title:card.querySelector('h2').textContent, date:new Date().toISOString(),
         inputs:inputs.join('\n'), result:resultText.filter(Boolean).join('\n'),
         task:calculatorTasks.capture(cardId)}, message, calculatorTasks.sourceFolder(cardId));
