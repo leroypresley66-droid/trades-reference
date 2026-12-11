@@ -172,7 +172,7 @@ test('voltage and wire feed suggest rotation from timed field passes', async ({p
 
 test('automation reference requires exact match and confirmation',async({page})=>{
  await start(page);await tab(page,'automation','#planResult');const out=page.locator('#planResult'),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();await page.locator('#planNps').selectOption('14');await page.locator('#planBasis').selectOption('reference');await page.locator('#planRef').selectOption('16');
- for(const [id,v] of Object.entries({planA:227,planV:29,planWfs:395}))await page.locator('#'+id).fill(String(v));await run();await expect(out).toContainText('confirm a comparable');await page.locator('#planConfirm').check();await run();await expect(out).toContainText('0.2857');await expect(out).toContainText('210.00');await page.locator('#planWfs').fill('396');await run();await expect(out).toContainText('must match');await expect(out).not.toContainText('0.2857');
+ for(const [id,v] of Object.entries({planA:227,planV:29,planWfs:395}))await page.locator('#'+id).fill(String(v));await run();await expect(out).toContainText('confirm a comparable');await page.locator('#planConfirm').selectOption('yes');await run();await expect(out).toContainText('0.2857');await expect(out).toContainText('210.00');await page.locator('#planWfs').fill('396');await run();await expect(out).toContainText('must match');await expect(out).not.toContainText('0.2857');
 });
 
 test('classification first travel reference without brand, differences never become recommendations',async({page})=>{
@@ -189,7 +189,7 @@ test('conditional measured-pass estimate and independent production outputs',asy
  await page.locator('#planNps').selectOption('16');await page.locator('#planBasis').selectOption('ratio');
  for(const [id,v] of Object.entries({planV:24.5,planA:200,planWfs:265,planValue:10,planRatioWfs:250,travelGasFlow:45,planDepRate:6}))await fill(id,v);
  await run();await expect(out).toContainText('confirmation of comparable conditions');await expect(out).not.toContainText('Rotation (RPM)');await expect(out).toContainText('4.90');
- await page.locator('#planRatioConfirm').check();await run();await expect(out).toContainText('10.60');await expect(out).toContainText('0.2109');await expect(out).toContainText('Conditional bead-volume estimate');await expect(out).toContainText('Shielding gas during arc-on');await expect(out).toContainText('Deposited metal (lb)');
+ await page.locator('#planRatioConfirm').selectOption('yes');await run();await expect(out).toContainText('10.60');await expect(out).toContainText('0.2109');await expect(out).toContainText('Conditional bead-volume estimate');await expect(out).toContainText('Shielding gas during arc-on');await expect(out).toContainText('Deposited metal (lb)');
  await page.locator('#planBasis').selectOption('time');await page.locator('#planPath').selectOption('straight');await fill('planDim',40);await fill('planValue',120);await run();await expect(out).toContainText('20.00');await expect(out).toContainText('1.50');await expect(out).toContainText('0.20');await expect(out).not.toContainText('Rotation (RPM)');expect(errors).toEqual([]);
 });
 test('CO2-only classification is not matched to C25 training reference',async({page})=>{
@@ -1835,4 +1835,22 @@ test('14-inch timed caps and operator-confirmed fill share travel speed offline'
  await page.locator('#travelPass').selectOption('root'); await expect(result).not.toContainText('14:05.97');
  await page.locator('#travelPass').selectOption('cap');await page.locator('#travelGas').selectOption('co2');
  await expect(result).not.toContainText('14:05.97');
+});
+
+test('every travel planner field offers native choices offline and accepts custom readings',async({page,context})=>{
+ await start(page);await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);await page.reload();await tab(page,'automation','#planResult');
+ const picker=id=>page.locator('#'+id+'Choices');
+ const unsupported=await page.locator('#travelPlanner input').evaluateAll(inputs=>inputs.filter(input=>!document.getElementById(input.id+'Choices')).map(input=>input.id));
+ expect(unsupported).toEqual([]);
+ await page.locator('#planProcess').selectOption('FCAW-G');await page.locator('#planNps').selectOption('14');
+ await expect(picker('planDim')).toHaveValue('14');
+ for(const [id,v] of Object.entries({travelClass:'E71T-1',travelWireDia:'0.045',planV:'25.4',planWfs:'291',planA:'175'}))await picker(id).selectOption(v);
+ await page.locator('#travelPass').selectOption('fill');await expect(page.locator('#planResult')).toContainText('6.24');
+ await picker('planV').selectOption('custom');await expect(page.locator('#planV')).toBeFocused();await page.locator('#planV').fill('25.37');
+ await expect(page.locator('#planV')).toHaveValue('25.37');await picker('planV').selectOption('clear');await expect(page.locator('#planV')).toHaveValue('');
+ await picker('planDim').selectOption('12.75');await expect(page.locator('#planNps')).toHaveValue('');
+ await page.locator('#planBasis').selectOption('time');await picker('planValue').selectOption('240');await expect(page.locator('#planValue')).toHaveValue('240');
+ await page.locator('#planBasis').selectOption('rpm');await expect(picker('planValue').getByRole('option',{name:'240',exact:true})).toHaveCount(0);
+ await page.locator('#planProcess').selectOption('SMAW');await expect(picker('planWfs')).toBeDisabled();
 });
