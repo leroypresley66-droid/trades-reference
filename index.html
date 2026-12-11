@@ -38,6 +38,14 @@ details.card>summary,.formulaEntry>summary{box-sizing:border-box;min-height:44px
 details.card>summary h2{display:inline;margin:0;font-size:1.1rem}
 details.card[open]{padding-bottom:12px}
 details.formulaEntry{border-top:1px solid #8885}
+.credHome{width:100%;text-align:left;font-size:1rem;font-weight:700;padding:.8rem 1rem}
+.credDialog{width:min(36rem,100%);max-width:calc(100% - 1rem);max-height:92dvh;padding:1rem;box-sizing:border-box;border:1px solid #71717a;border-radius:12px;background:Canvas;color:CanvasText;overflow:auto}
+.credDialog::backdrop{background:#101315aa}
+.credBar,.credActions,.credRow{display:flex;align-items:center;gap:.5rem}
+.credBar{justify-content:space-between}.credBar h2{margin:.25rem 0;overflow-wrap:anywhere}.credActions{flex-wrap:wrap;margin:.5rem 0}
+.credRow{border-top:1px solid #aaa;padding:.6rem 0}.credOpen{flex:1;min-width:0;display:flex;align-items:center;gap:.8rem;text-align:left;overflow-wrap:anywhere}.credOpen img,.credPreview{width:5rem;height:3.4rem;object-fit:contain}.credOpen small{display:block}.credDialog fieldset{min-width:0;margin:.8rem 0}.credPreview{height:5rem;width:auto;max-width:100%}
+#credentialViewer{inset:0;width:100%;height:100dvh;max-width:100%;max-height:100dvh;margin:0;border:0;border-radius:0}#credentialImageArea{overflow:auto;max-height:64dvh;margin-top:.5rem}#credentialImage{display:block;max-width:100%;max-height:60dvh;margin:auto;object-fit:contain}#credentialImageArea.zoomed #credentialImage{max-width:none;max-height:none;margin:0}
+.credDialog [hidden]{display:none}.credDialog button[aria-pressed=true]{border:2px solid #0f766e;font-weight:bold}
 </style>
 <style>.code-reader {margin:12px 0}.code-reader summary {cursor:pointer;font-weight:650;padding:8px 0}.code-reader .page-controls {display:flex;align-items:center;flex-wrap:wrap;gap:6px}.page-controls label {display:inline-flex;align-items:center;gap:5px}.page-controls input {width:5em}.scan-view {overflow:auto;max-height:72vh}.scan-view img {display:block;width:100%;height:auto}.scan-view.zoomed img {width:1200px;max-width:none}.pdf-reader{margin:12px 0}.pdf-reader summary{cursor:pointer;padding:8px 0}.pdf-reader canvas{display:block;width:100%;height:auto}.pdf-reader .zoomed canvas{width:1400px;max-width:none}.pdf-reader .page-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.public-pdf-frame{width:100%;height:70vh;border:0}</style>
 <style>
@@ -73,7 +81,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.137</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.138</div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -92,10 +100,10 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <button hidden data-tab="notes">My Notes</button>
 </nav></section>
 
-<section id="dashboard"><div id="resumePanel" class="card" hidden>
+<section id="dashboard"><button type="button" class="credHome" data-open-credentials>Licenses &amp; Certifications</button><div id="resumePanel" class="card" hidden>
 <h2 id="resumeLabel"></h2><button type="button" id="resumeTask" aria-describedby="resumeLabel">Resume last task</button><button type="button" id="forgetTask">Clear draft</button>
 </div><div class="card" id="fieldFinder"><h2>Find a field tool</h2><label for="fieldSearch">Search tools and references</label><input id="fieldSearch" type="search" placeholder="e.g. flange, offset, TIG" autocomplete="off"><div id="fieldCodeMatch" hidden></div><div id="fieldMatches" class="field-list" aria-live="polite"></div><h3>Favorites</h3><div id="fieldFavorites" class="field-list"></div><h3>Recently opened</h3><div id="fieldRecent" class="field-list"></div></div><div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Continuous welding time">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Build a welding procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.137</p></div><div class="card">
+<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Continuous welding time">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Build a welding procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.138</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -449,14 +457,35 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </section>
 
 <section id="notes" class="hidden">
-<div class="card"><h2>Job folders</h2><button type="button" id="newJobFolder">Create job folder</button>
+<div class="card"><h2>Job folders</h2><button type="button" id="newJobFolder">Create job folder</button> <button type="button" data-open-credentials>Licenses &amp; Certifications</button>
 <div id="jobFolders"></div></div>
 <div class="card">
 <h2>Saved Reference Notes</h2><button type="button" id="openWeldRecords" onclick="showFieldScreen('records')">Welding records and saved procedures</button><p>Backups are local JSON files. Export before restoring, clearing browser data or changing devices. No automatic cloud backup.</p>
-<label>Search all records<input id="search" oninput="render()" placeholder="Material, WPS, code, machine..."></label><button onclick="backup()">Export backup</button><label>Restore backup (replaces records)<input type="file" accept=".json" onchange="restore(this)"></label><div id="allNotes"></div>
+<label>Search all records<input id="search" oninput="render()" placeholder="Material, WPS, code, machine..."></label><label><input type="checkbox" id="includeCredentials" autocomplete="off"> Include credentials and photos in this backup</label><button onclick="backup()">Export backup</button><span id="backupStatus" role="status"></span><label>Restore backup (replaces records)<input type="file" accept=".json" onchange="restore(this)"></label><div id="allNotes"></div>
 </div>
 </section>
 </main>
+<dialog id="credentialWallet" class="credDialog" aria-labelledby="walletHeading">
+<div class="credBar"><h2 id="walletHeading">Licenses &amp; Certifications</h2><button type="button" data-close>Close</button></div>
+<p class="small">Saved on this device. To back up cards and photos, choose “Include credentials and photos” in Records.</p>
+<button type="button" id="addCredential">Add credential</button>
+<p id="walletStatus" role="status"></p><div id="credentialList"></div>
+</dialog>
+<dialog id="credentialEditor" class="credDialog" aria-labelledby="credHeading">
+<form id="credentialForm">
+<h2 id="credHeading">Add credential</h2>
+<label>Credential name<input id="credName" required maxlength="160" autocomplete="off" placeholder="e.g. Welding certification"></label>
+<label>Expiration date (optional)<input id="credExpiry" type="date"></label>
+<div id="credPhotos"></div>
+<p id="credError" role="alert"></p><div class="credActions"><button id="saveCredential">Save credential</button><button type="button" data-close>Cancel</button></div>
+</form></dialog>
+<dialog id="credentialViewer" class="credDialog" aria-labelledby="credentialTitle">
+<div class="credBar"><h2 id="credentialTitle"></h2><button type="button" data-close>Close</button></div>
+<div class="credActions"><button id="credFrontView">Front</button><button id="credBackView">Back</button><button id="credZoom">Zoom in</button></div>
+<div id="credentialImageArea"><img id="credentialImage" alt=""></div>
+<p id="credViewExpiry"></p>
+<div class="credActions"><button id="credEdit">Edit credential</button><button id="credDelete">Delete credential</button></div><p id="credViewStatus" role="status"></p>
+</dialog>
 <dialog id="jobDialog" aria-labelledby="jobHeading">
 <form id="jobForm"><h2 id="jobHeading">Save to job</h2>
 <label id="jobSelectLabel">Job folder<select id="jobSelect"></select></label>
@@ -1347,7 +1376,25 @@ function hp(){calc('hpResult',()=>positive('torque')*positive('rpm')/5252)}
 function rollingGeometry(a,b,c){if(![a,b,c].every(Number.isFinite)||a<0||b<0||!(a||b)||c<=0||c>90)throw Error('Use nonnegative rise and roll, a nonzero offset and angle greater than 0 through 90 degrees.');const o=Math.hypot(a,b),rad=c*Math.PI/180;const t=o/Math.sin(rad),advance=c===90?0:o/Math.tan(rad);if(![o,t,advance].every(Number.isFinite))throw Error('Invalid result.');return [o,t,advance];}
 function saveAuto(){let x=get('automation');x.push({date:new Date().toISOString(),machine:$('machine').value,setup:$('setup').value});put('automation',x);render()}
 function render(){renderSavedProcedures();for(let [id,ks] of [['weldList',['welds']],['codeList',['codes']],['allNotes',keys]]){let el=$(id);el.replaceChildren();for(let k of ks)get(k).forEach((x,i)=>{if(id==='allNotes'&&!JSON.stringify(x).toLowerCase().includes($('search').value.toLowerCase()))return;let d=document.createElement('div');d.className='card';let t=document.createElement('p');t.style.whiteSpace='pre-wrap';t.textContent=k+'\n'+Object.entries(x).map(([a,b])=>a+': '+b).join('\n');d.append(t);let edit=document.createElement('button');const structured=k==='procedures'&&(x.format==='table-draft-v1'||x.format==='wps-v1'||(x.fields&&typeof x.fields==='object')||(x.passes&&typeof x.passes==='object'));edit.textContent=structured?'Open saved procedure':'Edit';edit.onclick=()=>{if(structured){document.querySelector('#tabs button[data-tab="records"]').click();$('savedProcedures').scrollIntoView({block:'start'});return;}let rows=get(k);let updated={...rows[i]};for(let field of Object.keys(updated)){if(field==='date')continue;let v=prompt(field,updated[field]);if(v===null)return;updated[field]=v}rows[i]=updated;put(k,rows);render()};let del=document.createElement('button');del.textContent='Delete';del.onclick=()=>{if(confirm('Delete record?')){let rows=get(k);rows.splice(i,1);put(k,rows);render()}};d.append(edit,del);el.append(d)})}}
-function backup(){let data={version:4,jobFolders:readJobFolders(),wpsNumberLedger:pgLedger()};keys.forEach(k=>data[k]=get(k));let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='trades-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function backup() {
+  const include = $('includeCredentials').checked;
+  $('includeCredentials').checked = false;
+  $('backupStatus').textContent = '';
+  try {
+    const data = {version:4, jobFolders:readJobFolders(), wpsNumberLedger:pgLedger()};
+    keys.forEach(key => data[key] = get(key));
+    if (include) {
+      data.credentials = await credentialWallet.exportCards();
+      data.version = 5;
+    }
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = include ? 'trades-backup-with-credentials.json' : 'trades-backup.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  } catch (error) { $('backupStatus').textContent = 'Backup failed. ' + error.message; }
+}
 function replaceStoredRecords(store,entries){const before=entries.map(([k])=>[k,store.getItem(k)]),written=[];try{for(const [k,v] of entries){store.setItem(k,v);written.push(k);}}catch(err){let failed=false;for(const k of written.reverse()){const previous=before.find(([name])=>name===k)[1];try{if(previous===null)store.removeItem(k);else store.setItem(k,previous);}catch(e){failed=true;}}if(failed)throw Error('Restore failed and rollback was incomplete. Stop editing and recover from your exported backup.');throw Error('Restore failed; previous records retained: '+(err.message||String(err)));}}
 async function restore(input) {
   try {
@@ -1370,7 +1417,9 @@ async function restore(input) {
     }
     const message = hasJobs ? 'Replace saved records and job folders? Export a backup first.'
       : 'Replace saved records? Your existing job folders will be kept.';
-    if (!confirm(message)) return;
+    const hasCards = Object.hasOwn(data, 'credentials');
+    if (!confirm(message + (hasCards ? ' Included credentials will be added to this device or updated by ID.' : ''))) return;
+    const cards = hasCards ? await credentialWallet.importCards(data.credentials) : [];
     await withJobLock(() => {
       const ledger = pgLedger();
       for (const [key,value] of Object.entries(data.wpsNumberLedger || {})) {
@@ -1380,6 +1429,7 @@ async function restore(input) {
       const entries = recordKeys.map(key => [key, JSON.stringify(data[key])]);
       entries.push(['wpsNumberLedger', JSON.stringify(ledger)]);
       if (hasJobs) entries.push(['jobFolders', JSON.stringify(data.jobFolders)]);
+      if (cards.length) return credentialWallet.restoreWithRecords(cards, entries);
       replaceStoredRecords(localStorage, entries);
     });
     pgOpenedNumber = '';
@@ -1790,5 +1840,6 @@ pgScheduleOptions();
 <script src="./circuit-head.js"></script>
 <script src="./resume-task.js"></script>
 <script src="./job-folders.js"></script>
+<script src="./credentials.js"></script>
 </body>
 </html>
