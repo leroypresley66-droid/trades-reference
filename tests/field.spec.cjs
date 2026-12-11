@@ -20,7 +20,20 @@ test('search and favorite persistence',async({page})=>{await start(page);await p
 test('offline cached reload and calculation',async({page,context})=>{await start(page);await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);await context.setOffline(true);try{await page.reload();const e=await formula(page,'Square area');await expect(await calculate(e,[4])).toContainText('16 in²');}finally{await context.setOffline(false);}});
 test('cache version matches app',async({request})=>{const html=await (await request.get('/index.html')).text();const sw=await (await request.get('/sw.js')).text();const version=html.match(/v(\d+)\.(\d+)/);expect(version).not.toBeNull();expect(sw).toContain('trades-v'+version[1]+version[2]);});
 
-test('rotary production calculations and invalid efficiency',async({page})=>{const errors=await start(page);await tab(page,'automation','#autoDia');await page.evaluate(()=>{for(const [id,v] of Object.entries({autoDia:12.75,autoSec:190,autoAmps:228,autoVolts:29,autoWfs:405,autoThermal:''}))document.getElementById(id).value=v;rotaryFieldCalc();});const r=page.locator('#autoFieldResult');await expect(r).toContainText('12.65');await expect(r).toContainText('31.36');await expect(r).toContainText('106.88');await page.evaluate(()=>{document.getElementById('autoThermal').value=1.1;rotaryFieldCalc();});await expect(r).toContainText('at most 1');expect(errors).toEqual([]);});
+test('the stationary gun section opens directly to a working rotary planner',async({page})=>{
+ const errors=await start(page);
+ await tab(page,'automation','#planResult');
+ await expect(page.getByRole('button',{name:'Calculate rotary settings',exact:true})).toHaveCount(0);
+ const firstTool=page.locator('#travelPlanner').locator('xpath=preceding-sibling::*[1]');
+ await expect(firstTool).toHaveText('Stationary gun / rotary positioner');
+ await page.locator('#planNps').selectOption('12');
+ await page.locator('#planBasis').selectOption('time');
+ await page.locator('#planValueChoices').selectOption('190');
+ await page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ await expect(page.locator('#planResult')).toContainText('12.65');
+ expect(errors).toEqual([]);
+});
+
 test('carbon equivalent calculation and missing chemistry',async({page})=>{const errors=await start(page);await tab(page,'procedures');await page.evaluate(()=>{for(const [k,v] of Object.entries({C:.2,Mn:1.2,Cr:.1,Mo:.05,V:.05,Ni:.15,Cu:.15}))document.getElementById('pgce_'+k).value=v;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toHaveText(/IIW CE = 0.460%/);await page.evaluate(()=>{document.getElementById('pgce_C').value='';pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('Enter all seven');expect(errors).toEqual([]);});
 test('duty rating lookup and unsupported wire speed',async({page})=>{const errors=await start(page);await tab(page,'welding','#dutyMachine');await page.evaluate(()=>{for(const [id,v] of Object.entries({dutyMachine:'Miller XMT 400 ArcReach',dutySupply:'1low',dutyMode:'amps',dutyV:29,dutyA:228}))document.getElementById(id).value=v;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('4 minutes');await page.evaluate(()=>{document.getElementById('dutyMode').value='wire';document.getElementById('dutyA').value=600;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('No matching measured');expect(errors).toEqual([]);});
 
