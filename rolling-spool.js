@@ -51,7 +51,7 @@
         pipeTable('offsetResult',['Measurement','Value'],[
           ['Straight pipe cut length',length(cut)],['Centerline travel',length(travel)],
           ['True offset',length(trueOffset)],['Forward advance',length(advance)],['Roll from vertical',heading]
-        ]);
+        ]).dataset.cutLength=cut;
       } else {
         const length = n => n.toFixed(3) + ' ' + unit.value;
         result.textContent = 'True offset: '+length(trueOffset)+'; centerline travel: '+length(travel)+'; advance: '+length(advance);

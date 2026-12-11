@@ -65,9 +65,9 @@ details.formulaEntry{border-top:1px solid #8885}
 <style>.code-reader {margin:12px 0}.code-reader summary {cursor:pointer;font-weight:650;padding:8px 0}.code-reader .page-controls {display:flex;align-items:center;flex-wrap:wrap;gap:6px}.page-controls label {display:inline-flex;align-items:center;gap:5px}.page-controls input {width:5em}.scan-view {overflow:auto;max-height:72vh}.scan-view img {display:block;width:100%;height:auto}.scan-view.zoomed img {width:1200px;max-width:none}.pdf-reader{margin:12px 0}.pdf-reader summary{cursor:pointer;padding:8px 0}.pdf-reader canvas{display:block;width:100%;height:auto}.pdf-reader .zoomed canvas{width:1400px;max-width:none}.pdf-reader .page-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.public-pdf-frame{width:100%;height:70vh;border:0}</style>
 <style>
 main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-#jobDialog{box-sizing:border-box;width:min(92vw,28rem);max-height:85vh;border-radius:.6rem;background:Canvas;color:CanvasText}
-#jobDialog [hidden]{display:none}
-#jobDialog::backdrop{background:rgba(0,0,0,.6)}
+#spoolDialog,#jobDialog{box-sizing:border-box;width:min(92vw,28rem);max-height:85vh;border-radius:.6rem;background:Canvas;color:CanvasText}
+#spoolPanel [hidden],#spoolDialog [hidden],#jobDialog [hidden]{display:none}
+#spoolDialog::backdrop,#jobDialog::backdrop{background:rgba(0,0,0,.6)}
 #jobFolders details{overflow-wrap:anywhere;margin-top:.7rem}
 #jobFolders summary{cursor:pointer;padding:.5rem 0}
 #headRows fieldset{min-width:0;margin:.75rem 0}
@@ -97,7 +97,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.150</div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | v2.151</div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -130,7 +130,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <button type="button" class="credHome" data-open-credentials>Licenses &amp; Certifications</button><div id="resumePanel" class="card" hidden>
 <h2 id="resumeLabel"></h2><button type="button" id="resumeTask" aria-describedby="resumeLabel">Resume last task</button><button type="button" id="forgetTask">Clear draft</button>
 </div><div class="card" id="fieldFinder"><h2>Find a field tool</h2><label for="fieldSearch">Search tools and references</label><input id="fieldSearch" type="search" placeholder="e.g. flange, offset, TIG" autocomplete="off"><div id="fieldCodeMatch" hidden></div><div id="fieldMatches" class="field-list" aria-live="polite"></div><h3>Favorites</h3><div id="fieldFavorites" class="field-list"></div><h3>Recently opened</h3><div id="fieldRecent" class="field-list"></div></div><div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Continuous welding time">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Build a welding procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.150</p></div><div class="card">
+<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Continuous welding time">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Build a welding procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.151</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -219,7 +219,9 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <details id="rotaryHistory" hidden><summary id="rotaryHistoryLabel">Recorded passes</summary><div id="rotaryPassList"></div></details>
 <button type="button" id="newRotaryLog">New weld log</button>
 </details>
-</section><section id="pipe" class="hidden"><nav aria-label="Elbow layout calculators"><a href="#rollingCard">Rolling offset spool cut</a><a href="#offset45Card">45° offset cut length</a><a href="#offsetLayoutCard">Unknown-angle offset</a><a href="#trimElbowCard">Trim an existing 90° elbow</a><a href="#miterCard">Fabricate a mitered elbow from straight pipe</a></nav><details class="card" id="yCutbackCard"><summary><h2>Three-piece Y cutbacks</h2></summary>
+</section><section id="pipe" class="hidden"><details id="spoolPanel" class="card"><summary><h2>Spool cut lists</h2></summary>
+<p id="spoolJob"></p><label id="spoolListLabel" hidden>Spool<select id="spoolList"></select></label>
+<div id="spoolPieces"></div><p id="spoolStatus" role="status"></p></details><nav aria-label="Elbow layout calculators"><a href="#rollingCard">Rolling offset spool cut</a><a href="#offset45Card">45° offset cut length</a><a href="#offsetLayoutCard">Unknown-angle offset</a><a href="#trimElbowCard">Trim an existing 90° elbow</a><a href="#miterCard">Fabricate a mitered elbow from straight pipe</a></nav><details class="card" id="yCutbackCard"><summary><h2>Three-piece Y cutbacks</h2></summary>
 <p>For three equal-OD pipes meeting in one plane at a common center. Label the legs A, B and C in order around the joint.</p>
 <form id="yForm" onsubmit="event.preventDefault(); yCutbacks()" oninput="document.getElementById('yResult').replaceChildren()">
 <label>Length unit<select id="yUnit" onchange="document.getElementById('yOD').value=''"><option>in</option><option>mm</option></select></label>
@@ -553,6 +555,13 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <p id="credViewExpiry"></p>
 <div class="credActions"><button id="credEdit">Edit credential</button><button id="credDelete">Delete credential</button></div><p id="credViewStatus" role="status"></p>
 </dialog>
+<dialog id="spoolDialog" aria-labelledby="spoolHeading"><form id="spoolForm">
+<h2 id="spoolHeading">Add to spool cut list</h2><p id="spoolDestination"></p>
+<label>Spool<select id="pieceSpool"></select></label><label id="newSpoolLabel">New spool name<input id="newSpoolName" maxlength="100"></label>
+<div class="grid"><label>Piece mark<input id="pieceMark" required maxlength="80"></label><label>Quantity<input id="pieceQty" type="number" min="1" step="1" value="1" required></label></div>
+<label>Orientation or fit-up note (optional)<input id="pieceNote" maxlength="240"></label>
+<p id="piecePreview"></p><p role="status" id="pieceError"></p><button type="submit" id="pieceSave">Save piece</button> <button type="button" id="pieceCancel">Cancel</button>
+</form></dialog>
 <dialog id="jobDialog" aria-labelledby="jobHeading">
 <form id="jobForm"><h2 id="jobHeading">Save to job</h2>
 <label id="jobSelectLabel">Job folder<select id="jobSelect"></select></label>
@@ -575,7 +584,7 @@ function filterFormulaCards(){
 }
 
 const pipeSizes=["1/2","3/4","1","1-1/4","1-1/2","2","2-1/2","3","3-1/2","4","5","6","8","10","12","14","16","18","20","24"],pipeOD=[0.84,1.05,1.315,1.66,1.9,2.375,2.875,3.5,4,4.5,5.563,6.625,8.625,10.75,12.75,14,16,18,20,24],pipeWalls={"40":[0.109,0.113,0.133,0.14,0.145,0.154,0.203,0.216,0.226,0.237,0.258,0.28,0.322,0.365,0.406,0.437,0.5,0.562,0.594,0.688],"80":[0.147,0.154,0.179,0.191,0.2,0.218,0.276,0.3,0.318,0.337,0.375,0.432,0.5,0.594,0.688,0.75,0.843,0.937,1.031,1.219],"STD":[0.109,0.113,0.133,0.14,0.145,0.154,0.203,0.216,0.226,0.237,0.258,0.28,0.322,0.365,0.375,0.375,0.375,0.375,0.375,0.375],"10S":[0.083,0.083,0.109,0.109,0.109,0.109,0.12,0.12,0.12,0.12,0.134,0.134,0.148,0.165,0.18,0.188,0.188,0.188,0.218,0.25]};
-function pipeTable(id,headers,rows){const out=$(id),t=document.createElement('table');t.className='quick-settings';const h=t.createTHead().insertRow();for(const v of headers){const c=document.createElement('th');c.textContent=v;h.append(c);}const b=t.createTBody();for(const row of rows){const tr=b.insertRow();for(const v of row)tr.insertCell().textContent=v;}out.replaceChildren(t);}
+function pipeTable(id,headers,rows){const out=$(id),t=document.createElement('table');t.className='quick-settings';const h=t.createTHead().insertRow();for(const v of headers){const c=document.createElement('th');c.textContent=v;h.append(c);}const b=t.createTBody();for(const row of rows){const tr=b.insertRow();for(const v of row)tr.insertCell().textContent=v;}out.replaceChildren(t);return t;}
 function ordinateFraction(value,den=16){const units=Math.round(Math.abs(value)*den),whole=Math.floor(units/den);let n=units%den,d=den;while(n&&n%2===0&&d%2===0){n/=2;d/=2;}return (value<0&&units?'-':'')+(whole?String(whole)+(n?' ':''):'')+(n?n+'/'+d:whole?'':'0');}
 // Preserve tape notation in the input and saved job; convert only for the calculation.
 function parseLayoutLength(raw, unit = 'in') {
@@ -855,7 +864,7 @@ function pipeFitCalc() {
     const length = d-a-b-g, unit = $('fitUnits').value;
     if (Math.min(a,b,g)<0 || length<=0) throw Error('Invalid dimensions or nonpositive cut length.');
     const cut = unit==='in' ? ordinateFraction(length)+' in ('+length.toFixed(3)+' decimal)' : fitDisplay(length)+' mm';
-    pipeTable('fitResult',['Measurement',unit==='in'?'Inches':'Millimetres'],[['Pipe cut length',cut],['Distance',d],['First takeoff',a],['Second takeoff',b],['Total takeoffs',fitDisplay(a+b)],['Joint gaps',g]]);
+    pipeTable('fitResult',['Measurement',unit==='in'?'Inches':'Millimetres'],[['Pipe cut length',cut],['Distance',d],['First takeoff',a],['Second takeoff',b],['Total takeoffs',fitDisplay(a+b)],['Joint gaps',g]]).dataset.cutLength=length;
   } catch(e) { $('fitResult').textContent=e.message; }
 }
 function pipeWeight(){try{const i=pipeSizes.indexOf($('weightNps').value),d=pipeOD[i],sch=$('weightSch').value,t=sch==='Custom wall'?layoutLength($('weightWall')):pipeWalls[sch][i],rho=Number($('weightMat').value==='custom'?$('weightCustomDensity').value:$('weightMat').value),l=Number($('weightLength').value);if(!(t>0&&t<d/2&&l>0&&rho>0&&Number.isFinite(rho)))throw Error('Enter valid wall and length.');const w=Math.PI*t*(d-t)*12*rho;pipeTable('weightResult',['Measurement','Value'],[['OD',d+' in'],['Wall',t+' in'],['ID',(d-2*t).toFixed(3)+' in'],['Weight per foot',w.toFixed(2)+' lb/ft'],['Total weight',(w*l).toFixed(2)+' lb']]);}catch(e){$('weightResult').textContent=e.message;}}
@@ -1978,6 +1987,7 @@ pgScheduleOptions();
 <script src="./resume-task.js"></script>
 <script src="./rotary-pass-log.js"></script>
 <script src="./active-job.js"></script>
+<script src="./spool-cut-list.js"></script>
 <script src="./job-folders.js"></script>
 <script src="./credentials.js"></script>
 </body>

@@ -78,6 +78,6 @@ function setupElbow45Picker(series, size, unit, first, second, notice) {
       ['Straight pipe cut length', length(cut)],
       ['Centerline travel', length(travel)],
       ['Centerline offset', length(offset)]
-    ]);
+    ]).dataset.cutLength=cut;
   };
 })();
