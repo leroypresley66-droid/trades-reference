@@ -14,6 +14,7 @@ const wireCharts = (() => {
   const select717={product:'Select-Arc Select 717',process:'FCAW-G',dia:.045,gas:'c10',source:'https://select-arc.com/products/select-717/'};
   const select70={product:'Select-Arc Select 70C-6',process:'MCAW',dia:.045,gas:'c25',flat:true,source:'https://select-arc.com/products/select-70c-6/'};
   const short='all positions · ½–⅝ in CTWD',flatShort='flat/horizontal · ½–⅝ in CTWD',flatLong='flat/horizontal · ⅝–¾ in CTWD';
+  const ns115=processExamples.find(example=>example.id==='ns115cf');
   const ultraAmps=[125,150,165,190,205,225,245,265,280];
   return {
     ultra:{product:'Lincoln UltraCore 71A85',process:'FCAW-G',dia:.045,gas:'c25',detail:'1 in CTWD',
@@ -32,6 +33,8 @@ const wireCharts = (() => {
     s717Flat:{...select717,flat:true,detail:flatLong,rows:[[375,215,25,25],[430,235,27,27]]},
     s70Short:{...select70,detail:flatShort,rows:[[260,200,25,25],[305,220,26,26]]},
     s70Long:{...select70,detail:flatLong,rows:[[360,240,27.5,27.5],[405,255,29,29]]},
+    ns115cf:{product:ns115.product,process:ns115.process,dia:ns115.dia,gas:ns115.gas,detail:'heat W65085 · ¾ in CTWD',source:ns115.url,
+      example:ns115,rows:[[ns115.feed[0],ns115.amps[0],ns115.v[0],ns115.v[0]]]},
     solid:{...l56,dia:.035,gas:'co2',detail:'short circuit · ⅜–½ in CTWD',rows:[[100,80,18,18,1.6],[150,120,19,19,2.4],[250,175,22,22,4.0]]},
     l56short45:{...l56,dia:.045,gas:'co2',detail:'short circuit · ½–¾ in CTWD',rows:[[125,145,19,19,3.4],[150,165,20,20,4],[200,200,21,21,5.4]]},
     l56spray35:{...l56,dia:.035,gas:'c10',detail:'spray · ½–¾ in CTWD',rows:[[375,195,23,23,6],[500,230,29,29,8],[600,275,30,30,9.6]]},
@@ -50,7 +53,7 @@ function lookupWireRows(rows,feed,volts) {
   const fraction=lo===hi?0:(feed-lo[0])/(hi[0]-lo[0]);
   const blend=k=>lo[k]+fraction*(hi[k]-lo[k]);
   const minV=blend(2),maxV=blend(3);
-  return {amps:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV-.05&&volts<=maxV+.05,
+  return {amps:lo===hi?lo[1]:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV-.05&&volts<=maxV+.05,
     rate:lo.length>4?blend(4):null,interpolated:lo!==hi,lowFeed:lo[0],highFeed:hi[0]};
 }
 function rotaryWireChart(out,x,chart) {
@@ -73,6 +76,7 @@ function rotaryWireChart(out,x,chart) {
     [...new Set([point.minV,point.maxV].map(v=>+v.toFixed(2)))].join('–')+' V'+
     (point.rate==null?'.':', '+Number(point.rate.toFixed(2))+' lb/hr '+(chart.melt?'melt-off.':'deposited.')));
   if(!point.comparable){line('Entered voltage is outside the reference at this wire feed. Travel from this chart is unavailable.');return;}
+  if(chart.example){publishedTravel.calculate(out,x,chart.example);return;}
   if(point.rate==null && !(x.depositionRate>0)){line('Enter your measured deposited metal rate (lb/hr) and deposited pass area to estimate travel.');return;}
   if(!(x.modelArea>0)){line('Enter the deposited area of this pass under Bead estimate assumptions to calculate travel.');return;}
   if(chart.melt && !(x.modelFactor>0 && x.modelFactor<=1)){line('Enter the measured deposited fraction of the solid wire (greater than 0 and up to 1) under Bead estimate assumptions.');return;}

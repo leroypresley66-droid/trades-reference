@@ -1891,7 +1891,7 @@ test('expanded wire charts share paired data across duty and rotary calculators 
  await context.setOffline(true);await page.reload();await tab(page,'welding','#dutyMachine');
  const duty=page.locator('#dutyResult');
  for(const [profile,feed,volts,amps] of [['lincoln71','500','30','245'],['front25','290','25','200'],['frontCO2','290','27','200'],['excelFlat','500','27','260'],
-     ['hynAll','300','25','185'],['hynFlat','440','28','235'],['s717All','300','24','185'],['s717Flat','430','27','235'],
+     ['ns115cf','450','31','268.2'],['hynAll','300','25','185'],['hynFlat','440','28','235'],['s717All','300','24','185'],['s717Flat','430','27','235'],
      ['s70Short','305','26','220'],['s70Long','405','29','255'],['l56short45','150','20','165'],['l56spray35','500','29','230'],['l56spray45','500','30','340'],['fab45','420','28','300']]){
    await page.locator('#dutyWire').selectOption(profile);await page.locator('#dutyV').fill(volts);await page.locator('#dutyA').fill(feed);
    await expect(duty).toContainText('about '+amps+' A');
@@ -1911,7 +1911,9 @@ test('expanded wire charts share paired data across duty and rotary calculators 
  await page.locator('#planDepRate').fill('10');await expect(out).toContainText('14.72 in/min');await expect(out).toContainText('your measured 10 lb/hr');
  await page.locator('#planWfs').fill('330');await expect(out).toContainText('360–405 IPM');
  await page.locator('#planDepRate').fill('');
- await page.locator('#planProcess').selectOption('GMAW');await expect(chart).toHaveValue('');await chart.selectOption('l56spray45');
+ await page.locator('#planProcess').selectOption('GMAW');await expect(chart).toHaveValue('');await chart.selectOption('ns115cf');
+ await page.locator('#planWfs').fill('450');await page.locator('#planV').fill('31');await expect(out).toContainText('12.50 in/min');
+ await expect(out).toContainText('268.2 A');await expect(out).toContainText('0.2842 RPM');await chart.selectOption('l56spray45');
  await page.locator('#planWfs').fill('500');await page.locator('#planV').fill('30');await expect(out).toContainText('13.2 lb/hr melt-off');
  await expect(out).toContainText('measured deposited fraction');await page.locator('#planModelFactor').fill('.9');await expect(out).toContainText('17.49 in/min');
  await page.locator('#travelGas').selectOption('c25');await expect(out).toContainText('setup differs');await expect(out).not.toContainText('Estimated travel:');

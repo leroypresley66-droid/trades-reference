@@ -95,8 +95,7 @@ const publishedTravel = (() => {
     }
     out.append(details);
   }
-  function calculate(out,x) {
-    const row = rows.find(r=>r.id===selector.value);
+  function calculate(out,x,row=rows.find(r=>r.id===selector.value)) {
     if (!row) { out.textContent='Choose a published pass or test.'; return; }
     out.replaceChildren(sourceNote(row));
     const note = document.createElement('p'); out.append(note);
