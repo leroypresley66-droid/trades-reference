@@ -794,6 +794,201 @@
       "roadmapId": "P2-S-03"
     },
     {
+      "id": "esab-ds7100ultra-035-gas-ranges-conflict",
+      "roadmapId": "P2-S-01",
+      "sourceUrl": "https://esab.com/ca/nam_en/products-solutions/product/filler-metals/mild-steel/gas-shielded-flux-cored-wires-fcaw-mcaw/dual-shield-7100-ultra/",
+      "edition": "Undated ESAB Canada product page accessed 2026-12-10; compared with ESAB 237-en_US-FactSheet_Main-01 dated 2016-10-26.",
+      "section": "Specifications; Recommended Welding Parameters, 0.035 in rows for 100% CO2 and 75% Ar / 25% CO2; rendered fact-sheet PDF pp. 2-3.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "integrationStatus": "Eligible for calculator display as published ranges with a repeat note. Keep exact operating points, estimated current and WPS draft population separate.",
+      "process": "FCAW-G",
+      "product": "Dual Shield 7100 Ultra",
+      "material": "mild steel and 490 N/mm2 class high-tensile steel as stated by the current product page; specific grade not stated",
+      "applicability": "ESAB Dual Shield 7100 Ultra 0.035 in FCAW-G, DCEP, and only the gas-specific ESAB ranges reproduced here. A selected tip-to-work distance can identify bands that include that distance. Show both bands at a shared endpoint. Select-Arc is a separate comparison product.",
+      "polarity": "DCEP",
+      "evidenceType": "manufacturer recommended ranges, not paired setpoints or qualification limits",
+      "units": [
+        "A range",
+        "V range",
+        "in/min WFS range",
+        "in TTW range"
+      ],
+      "groups": [
+        {
+          "diameter": "0.035 in",
+          "gas": "100% CO2",
+          "readiness": "source-checked reference ranges; no automatic setpoint selection",
+          "ranges": [
+            [
+              [
+                110,
+                135
+              ],
+              [
+                23,
+                25
+              ],
+              [
+                220,
+                330
+              ],
+              [
+                0.375,
+                0.5
+              ]
+            ],
+            [
+              [
+                135,
+                160
+              ],
+              [
+                24,
+                28
+              ],
+              [
+                330,
+                440
+              ],
+              [
+                0.5,
+                0.625
+              ]
+            ],
+            [
+              [
+                160,
+                185
+              ],
+              [
+                26,
+                30
+              ],
+              [
+                440,
+                550
+              ],
+              [
+                0.625,
+                0.75
+              ]
+            ]
+          ]
+        }
+      ],
+      "publishedConflictRows": [
+        {
+          "diameter": "0.035 in",
+          "gas": "75% Ar - 25% CO2",
+          "currentA": [
+            115,
+            145
+          ],
+          "voltageV": [
+            23,
+            25
+          ],
+          "wfsIpm": [
+            440,
+            550
+          ],
+          "ttwIn": [
+            0.375,
+            0.5
+          ],
+          "readiness": "published-range-only"
+        },
+        {
+          "diameter": "0.035 in",
+          "gas": "75% Ar - 25% CO2",
+          "currentA": [
+            145,
+            165
+          ],
+          "voltageV": [
+            24,
+            27
+          ],
+          "wfsIpm": [
+            440,
+            550
+          ],
+          "ttwIn": [
+            0.5,
+            0.625
+          ],
+          "readiness": "published-range-only"
+        },
+        {
+          "diameter": "0.035 in",
+          "gas": "75% Ar - 25% CO2",
+          "currentA": [
+            165,
+            190
+          ],
+          "voltageV": [
+            25,
+            30
+          ],
+          "wfsIpm": [
+            440,
+            550
+          ],
+          "ttwIn": [
+            0.625,
+            0.75
+          ],
+          "readiness": "published-range-only"
+        }
+      ],
+      "conflictResolution": "The current ESAB page and the 2016 fact sheet print 440-550 IPM for all three 0.035 in C25 bands. The metric equivalents agree with those endpoints to displayed precision. Keep the printed bands visible with a note that ESAB repeats the same WFS interval at different TTWs. The table varies several parameters and cannot establish a fixed-WFS current trend or a current-versus-WFS curve.",
+      "corroboration": [
+        "https://pdiimages.praxair.com/PDIB2CImages/product-pdf/ESA_Dual_Shield_7100_Ultra.pdf#page=2",
+        "https://www.gasandsupply.com/docs/ESA_1317670252_cor-1089_-_dual_shield_7100_ultra_data_sheet.pdf#page=3",
+        "https://esab.com/gb/eur_en/esab-university/blogs/fine-tuning-performance-mastering-mig-welding-machine-settings/"
+      ],
+      "corroborationEvidence": "ESAB 237-en_US-FactSheet_Main-01, 2016-10-26, PDF p. 3, visually confirms the three C25 bands and their gas heading. The older ESAB COR-1089 09/2011 sheet supports the 0.035 in CO2 bands only.",
+      "crossManufacturerComparison": {
+        "sourceUrl": "https://select-arc.com/wp-content/uploads/documents/Select%20710_Datasheet_1-17-2025_Select-Arc.pdf#page=2",
+        "edition": "Select-Arc Select 710 Product Data Sheet, rev. 2025-01-17",
+        "section": "PDF p. 2, Recommended Welding Parameters, first five rows and mixed-gas note. DCEP and E71T-1M on p. 1.",
+        "accessedOn": "2026-12-10",
+        "applicability": "Carbon-steel FCAW-G, 0.035 in, DCEP. Select-Arc prints the operating points under 100% CO2 and gives a product-specific voltage reduction of 1-1.5 V for 75-80% Ar/balance CO2. Gas-table points are not direct C25 measurements.",
+        "units": "CTWD in inches, wire feed in in/min, current in amperes, voltage in volts.",
+        "finding": "At 1/2-5/8 in CTWD the three Select 710 starting WFS values are 275, 320 and 420 IPM, all below the ESAB C25 band's 440 IPM lower endpoint. At 5/8-3/4 in the 465 IPM flat/horizontal starting point falls inside ESAB's repeated interval, while the 570 IPM point exceeds it. Select-Arc supports that CTWD as a planning range for its own wire. The partial overlap cannot establish interchangeable operating points or repair the ESAB table."
+      },
+      "workedTests": [
+        {
+          "input": "Three CO2 WFS bands, six endpoints multiplied by 2.54 cm/in",
+          "expected": "6/6 converted endpoints within 0.5 cm/min of the printed metric values",
+          "actual": "6/6 converted endpoints within 0.5 cm/min",
+          "passed": true
+        },
+        {
+          "input": "Three C25 rows, each printed as 440-550 IPM / 1118-1397 cm/min",
+          "expected": "6/6 unit conversions pass but only 1 unique WFS band remains across 3 TTW/current rows",
+          "actual": "6/6 unit conversions passed; 1 unique WFS band across 3 rows",
+          "passed": true
+        },
+        {
+          "input": "Select 710 WFS 275, 320, 420 IPM at 1/2-5/8 in and 465, 570 IPM at 5/8-3/4 in tested against ESAB's inclusive 440-550 IPM interval",
+          "expected": "0/3 overlap at 1/2-5/8 in, 1/2 overlap at 5/8-3/4 in",
+          "actual": "0/3 overlap at 1/2-5/8 in, 1/2 overlap at 5/8-3/4 in",
+          "passed": true
+        },
+        {
+          "input": "Filter ESAB's three published C25 bands by 0.5, 0.5625, and 0.625 in tip-to-work distance, inclusive endpoints",
+          "expected": "2, 1, and 2 matching bands",
+          "actual": "2, 1, and 2 matching bands",
+          "passed": true
+        }
+      ],
+      "limitations": "Use published ranges for planning. ESAB does not furnish paired C25 setpoints or the applicable thickness, joint or position in these rows. Retain the TTW label from ESAB's table. Keep Select-Arc's values and gas note attached to Select 710. No universal gas correction, inferred amperage or qualified procedure is supported.",
+      "readiness": "Eligible for source-linked calculator range comparison after integration review. Preserve the three C25 bands, their repeat note and their gas label. A 1/2-5/8 in planning CTWD may be used as an editable input, with the exact wire chart and job WPS taking precedence."
+    },
+    {
       "id": "lincoln-l56-035-short-co2-current",
       "sourceUrl": "https://qacd10.lincolnelectric.com/en/Products/superarcl56_gmaw?sku=ED029915",
       "section": "Typical Operating Procedures, 0.035 in short circuit rows",
