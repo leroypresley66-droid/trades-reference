@@ -31,6 +31,8 @@ const calculatorTasks = (() => {
   function capture(card) {
     const values = Object.fromEntries(tools[card].map(id => [id, $(id).value]));
     const task = {card, values};
+    const bases = fittingComparison.capture(card);
+    if (bases) task.takeoutBasis = bases;
     if (card === 'headCard') task.rows = circuitHead.capture();
     if (card === 'weldSettingsCard') task.jointOpen = $('recJoint').closest('details').open;
     return task;
@@ -85,7 +87,7 @@ const calculatorTasks = (() => {
     });
   }
 
-  function restore(cardId, valueFor, jointOpen, folderId, rows) {
+  function restore(cardId, valueFor, jointOpen, folderId, rows, takeoutBasis) {
     const card = $(cardId);
     showFieldScreen(card.closest('section').id);
     card.open = true;
@@ -106,6 +108,7 @@ const calculatorTasks = (() => {
         }
         field.dispatchEvent(new Event(field.tagName === 'SELECT' ? 'change' : 'input', {bubbles:true}));
       }
+      fittingComparison.restore(cardId, takeoutBasis);
       if (cardId === 'weldSettingsCard') $('recJoint').closest('details').open = jointOpen ?? Boolean($('recJoint').value);
       card.querySelector('.calcReadout').replaceChildren();
       const heading = card.querySelector('h2');
@@ -121,7 +124,7 @@ const calculatorTasks = (() => {
   $('resumeTask').onclick = () => {
     const draft = read();
     if (!draft) { show(null); return; }
-    restore(draft.card, field => draft.values[field.id], draft.jointOpen, draft.sourceFolder, draft.rows);
+    restore(draft.card, field => draft.values[field.id], draft.jointOpen, draft.sourceFolder, draft.rows, draft.takeoutBasis);
   };
 
   function clear() {
