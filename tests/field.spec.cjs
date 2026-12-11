@@ -1783,3 +1783,40 @@ test('published passes give linear travel offline, derive rotation, and keep WPS
  await expect(result).toContainText('96.00–180.00 s');
  expect(errors).toEqual([]);
 });
+
+test('process scopes, published examples and non-feed calculations work offline', async ({page,context})=>{
+ await start(page); await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true); await page.reload(); await tab(page,'automation','#planResult');
+ const proc=page.locator('#planProcess'),basis=page.locator('#planBasis'),row=page.locator('#publishedRow'),out=page.locator('#planResult');
+ const run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ for(const [process,record,speed] of [['FCAW-G','hobart1g','14.00'],['FCAW-S','nrQuarter','14.00'],
+  ['FCAW-S','nrFive','10.50'],['GMAW-P','l56','40.00'],['MCAW-P','mc6','35.00'],
+  ['SMAW','stickFill','6.30'],['GTAW orbital','orbital','5.50'],['SAW tandem','tandem','32.00']]){
+   await proc.selectOption(process);await basis.selectOption('published');await row.selectOption(record);
+   await expect(out).toContainText(speed+' in/min');await expect(out).not.toContainText('RPM');
+ }
+ await proc.selectOption('GTAW orbital');await row.selectOption('orbital');await page.locator('#planDim').fill('16');
+ await expect(out).toContainText('differs');await expect(out).not.toContainText('Calculated rotation');
+ await proc.selectOption('SMAW');await expect(page.locator('#planWfs')).toBeDisabled();
+ await basis.selectOption('time');await page.locator('#planPath').selectOption('straight');
+ await page.locator('#planDim').fill('12');await page.locator('#planValue').fill('120');await run();await expect(out).toContainText('6.00');
+ await proc.selectOption('GMAW-P');await basis.selectOption('energy');
+ await page.locator('#planV').fill('25');await page.locator('#planA').fill('200');await page.locator('#planValue').fill('30');
+ await run();await expect(out).toContainText('mean arc power');
+ await page.locator('#planPower').fill('4');await run();await expect(out).toContainText('8.00');
+});
+
+test('product-specific deposition interpolates bracketed rows only',async({page})=>{
+ await start(page);
+ const results=await page.evaluate(()=>{
+   const data={product:'Lincoln UltraCore 71A85',wire:'71T-1',wireDia:.045,volts:24.5,wfs:290,
+    process:'FCAW-G',gas:'c25',polarity:'DCEP',modelArea:.04};
+   return [ultraCoreDeposition(data),observedTravel(data).speed,...[{wfs:601},{volts:19},{gas:'co2'},{process:'MCAW'},{wire:'ER70S-6'}].map(d=>ultraCoreDeposition({...data,...d}))];
+ });
+ expect(results[0]).toBeCloseTo(5.8);expect(results[1]).toBeCloseTo(5.8/(60*.283*.04));
+ expect(results.slice(2)).toEqual([null,null,null,null,null]);
+ const wires=await page.evaluate(()=>['GTAW wire','other wire'].map(process=>observedTravel({process,wfs:100,wireDia:.04,wire:'ER308L',modelArea:.02,modelFactor:.95}).speed));
+ for(const speed of wires)expect(speed).toBeCloseTo(5.969);
+ await page.locator('#procedureTravelProcess').evaluate(el=>{el.value='SMAW';el.dispatchEvent(new Event('change'));});
+ await expect(page.locator('#procedureTravelSources')).toContainText('5.1 in/min');
+});

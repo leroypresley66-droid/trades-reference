@@ -23,7 +23,31 @@ const publishedTravel = (() => {
     {...reo,id:'fillet350',label:'Fillet · 350–400 IPM',v:[27,29],feed:[350,400],speed:[8,15]},
     {...reo,id:'fillet500',label:'Fillet · 420–500 IPM',v:[29,31],feed:[420,500],speed:[8,15]}
   ];
+  rows.push(...processExamples);
   const selector = $('publishedRow');
+  const processFor = row => row.process || 'FCAW-G';
+  function chooseProcess() {
+    const proc = $('planProcess').value, basis = $('planBasis');
+    const selected = selector.value, oldBasis = basis.value;
+    const eligible = rows.filter(row=>!proc || processFor(row)===proc);
+    selector.replaceChildren(new Option('Select baseline',''),...eligible.map(row=>new Option(row.product+' · '+row.label,row.id)));
+    if (eligible.some(r=>r.id===selected)) selector.value=selected;
+    $('planPowerLabel').hidden = !powerProcesses.includes(proc);
+    $('planWfs').disabled = nonFeedProcesses.includes(proc);
+    for (const option of basis.options) {
+      option.disabled = option.value==='settings' && nonFeedProcesses.includes(proc) ||
+        option.value==='published' && !eligible.length ||
+        option.value==='reference' && proc && proc!=='FCAW-G' ||
+        option.value==='ratio' && nonFeedProcesses.includes(proc);
+    }
+    if (basis.selectedOptions[0]?.disabled || basis.value==='settings' && nonFeedProcesses.includes(proc)) {
+      basis.value = eligible.length ? 'published' : 'time';
+    }
+    if (basis.value!==oldBasis) planBasisChanged();
+    else $('planResult').replaceChildren();
+    refreshTravelEstimate();
+  }
+  $('planProcess').addEventListener('change',chooseProcess);
   for (const row of rows) selector.add(new Option(row.product+' · '+row.label,row.id));
   const inside = (n,band) => n >= band[0] && n <= band[band.length-1];
   function range(numbers, precision) {
@@ -31,26 +55,32 @@ const publishedTravel = (() => {
   }
   function contextMatches(row,x) {
     const key = x.wire.trim().toUpperCase().replace(/[\s-]+/g,'');
+    if (x.process && processFor(row)!==x.process) return false;
+    if (row.id==='orbital' && (x.path==='straight' || x.dim!=null && Math.abs(x.dim-(x.path==='diameter'?.5:Math.PI*.5))>0.0001)) return false;
     const wire = /^(?:E)?71T1(CM|C\/M|C|M)?(?:H[48])?$/.exec(key);
-    if (key && !wire || x.wireDia != null && x.wireDia !== .045) return false;
+    if (key && (row.wires ? !row.wires.includes(key) : !wire)) return false;
+    if (x.wireDia != null && x.wireDia !== (row.dia === undefined ? .045 : row.dia)) return false;
     const gas = row.gas === 'either' ? x.gas : row.gas;
-    if (x.gas && gas !== x.gas || gas === 'co2' && wire?.[1] === 'M' || gas === 'c25' && wire?.[1] === 'C') return false;
+    if (x.gas && gas && gas !== x.gas || gas === 'co2' && wire?.[1] === 'M' || gas === 'c25' && wire?.[1] === 'C') return false;
     if (row.gas === 'either' && x.gas && !['c25','co2'].includes(x.gas)) return false;
     if (row.position && x.position && row.position !== x.position || row.passes && x.pass && !row.passes.includes(x.pass)) return false;
-    if (x.polarity && x.polarity !== 'DCEP') return false;
+    if (x.polarity && (row.polarity || processFor(row)==='FCAW-G') && x.polarity !== (row.polarity || 'DCEP')) return false;
     return true;
   }
   function sourceNote(row) {
     const p = document.createElement('p'), link = document.createElement('a');
-    const gas = {c25:'75% Ar / 25% CO₂',co2:'100% CO₂',either:'CO₂ or 75–80% Ar / balance CO₂'}[row.gas];
-    p.textContent = row.product+' · '+row.label+' · 0.045 in · '+gas+' · '+range(row.v)+' V / '+
-      range(row.feed)+' IPM wire feed · published travel '+range(row.speed)+' in/min. '+row.context+' ';
+    const gas = {c25:'75% Ar / 25% CO₂',co2:'100% CO₂',c10:'90% Ar / 10% CO₂',none:'No shielding gas',either:'CO₂ or 75–80% Ar / balance CO₂'}[row.gas];
+    const dia = row.dia === undefined ? .045 : row.dia;
+    const conditions = [processFor(row),row.product,row.label,dia && dia+' in',gas,row.position,
+      row.v && range(row.v)+' V',row.feed && range(row.feed)+' IPM wire feed',row.amps && range(row.amps)+' A',
+      'published travel '+range(row.speed)+' in/min'];
+    p.textContent = conditions.filter(Boolean).join(' · ')+'. '+row.context+' ';
     link.href = row.url; link.textContent = row.source; p.append(link);
     return p;
   }
   function compare(out,x) {
     if (!x.wire.trim() || x.volts == null || x.wfs == null) return;
-    const matches = rows.filter(r=>inside(x.volts,r.v) && inside(x.wfs,r.feed) && contextMatches(r,x));
+    const matches = rows.filter(r=>r.v && r.feed && inside(x.volts,r.v) && inside(x.wfs,r.feed) && contextMatches(r,x));
     if (!matches.length) return;
     const details = document.createElement('details'), title = document.createElement('summary');
     title.textContent = 'Published comparisons ('+matches.length+')'; details.append(title);
@@ -71,7 +101,11 @@ const publishedTravel = (() => {
     out.replaceChildren(sourceNote(row));
     const note = document.createElement('p'); out.append(note);
     if (!contextMatches(row,x)) {
-      note.textContent='The entered wire, gas, diameter, pass, position or polarity differs from this baseline. Choose a comparable baseline or use Wire settings and timed passes.'; return;
+      note.textContent='The entered process, wire, gas, geometry, pass, position or polarity differs from this baseline. Choose a comparable baseline or use Wire settings and timed passes.'; return;
+    }
+    if (row.process && ((row.amps && x.amps!=null && !inside(x.amps,row.amps)) ||
+        (row.v && x.volts!=null && !inside(x.volts,row.v)) || (row.feed && x.wfs!=null && !inside(x.wfs,row.feed)))) {
+      note.textContent='Inputs differ from this documented setup. Use a timed example, a known deposited rate or an applicable arc-energy target to calculate for your conditions.'; return;
     }
     let speeds = row.speed;
     if (row.speed.length > 1) {
@@ -79,13 +113,13 @@ const publishedTravel = (() => {
         note.textContent='Entered settings are outside this fillet WPS band.'; return;
       }
       note.textContent='Published fillet travel range. The WPS does not pair either endpoint with an individual machine setting.';
-    } else if (x.wfs != null && !inside(x.wfs,row.feed)) {
+    } else if (row.feed && x.wfs != null && !inside(x.wfs,row.feed)) {
       speeds = [...row.feed].reverse().map(feed=>row.speed[0]*(x.wfs/feed));
       note.textContent='Estimated from the published travel speed using the wire-feed ratio. Assumes comparable wire, deposited bead area and recovery.';
     } else {
       note.textContent='Travel speed from the selected published pass or test.';
     }
-    if (x.volts != null && !inside(x.volts,row.v)) note.textContent+=' Entered voltage differs from the published setting.';
+    if (row.v && x.volts != null && !inside(x.volts,row.v)) note.textContent+=' Entered voltage differs from the published setting.';
     const plans = speeds.map(value=>solveAutomationPlan({...x,basis:'travel',value}));
     const results = [['Travel speed',range(speeds,2)+' in/min']];
     if (plans[0].rpm != null) results.push(['Calculated rotation',range(plans.map(p=>p.rpm),4)+' RPM']);
@@ -94,5 +128,11 @@ const publishedTravel = (() => {
     for (const cells of results) { const tr=table.insertRow(); for (const cell of cells) tr.insertCell().textContent=cell; }
     out.prepend(table);
   }
+  const procedureProcess = $('procedureTravelProcess');
+  for (const proc of [...new Set(rows.map(processFor))].sort()) procedureProcess.add(new Option(proc,proc));
+  procedureProcess.addEventListener('change',()=>{
+    const records = rows.filter(row=>processFor(row)===procedureProcess.value);
+    $('procedureTravelSources').replaceChildren(...records.map(sourceNote));
+  });
   return {compare,calculate};
 })();
