@@ -1820,3 +1820,18 @@ test('product-specific deposition interpolates bracketed rows only',async({page}
  await page.locator('#procedureTravelProcess').evaluate(el=>{el.value='SMAW';el.dispatchEvent(new Event('change'));});
  await expect(page.locator('#procedureTravelSources')).toContainText('5.1 in/min');
 });
+
+test('14-inch timed cap average applies only to cap beads offline',async({page,context})=>{
+ await start(page);
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true); await page.reload(); await tab(page,'automation','#planResult');
+ await page.locator('#planProcess').selectOption('FCAW-G');
+ await page.locator('#planNps').selectOption('14');
+ await page.locator('#travelGas').selectOption('c25');await page.locator('#travelPass').selectOption('cap');
+ for(const [id,value] of Object.entries({travelClass:'71T-1',travelWireDia:'.045',planV:'25.4',planWfs:'291',planA:'175'})) await page.locator('#'+id).fill(value);
+ const result=page.locator('#planResult');
+ for(const text of ['Timed field observation','6.24','0.1418','14:05.97','175 A','Two cap beads']) await expect(result).toContainText(text);
+ await page.locator('#travelPass').selectOption('fill'); await expect(result).not.toContainText('14:05.97');
+ await page.locator('#travelPass').selectOption('cap');await page.locator('#travelGas').selectOption('co2');
+ await expect(result).not.toContainText('14:05.97');
+});
