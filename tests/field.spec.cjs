@@ -35,8 +35,26 @@ test('the stationary gun section opens directly to a working rotary planner',asy
 });
 
 test('carbon equivalent calculation and missing chemistry',async({page})=>{const errors=await start(page);await tab(page,'procedures');await page.evaluate(()=>{for(const [k,v] of Object.entries({C:.2,Mn:1.2,Cr:.1,Mo:.05,V:.05,Ni:.15,Cu:.15}))document.getElementById('pgce_'+k).value=v;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toHaveText(/IIW CE = 0.460%/);await page.evaluate(()=>{document.getElementById('pgce_C').value='';pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('Enter all seven');expect(errors).toEqual([]);});
-test('duty rating lookup and unsupported wire speed',async({page})=>{const errors=await start(page);await tab(page,'welding','#dutyMachine');await page.evaluate(()=>{for(const [id,v] of Object.entries({dutyMachine:'Miller XMT 400 ArcReach',dutySupply:'1low',dutyMode:'amps',dutyV:29,dutyA:228}))document.getElementById(id).value=v;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('4 minutes');await page.evaluate(()=>{document.getElementById('dutyMode').value='wire';document.getElementById('dutyA').value=600;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('No matching measured');expect(errors).toEqual([]);});
-
+test('duty time estimates amps and shows the rated-load boundary offline',async({page,context})=>{
+ const errors=await start(page);
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);await page.reload();await tab(page,'welding','#dutyMachine');
+ const out=page.locator('#dutyResult'),v=page.locator('#dutyV'),input=page.locator('#dutyA'),mode=page.locator('#dutyMode');
+ await v.fill('35');await input.fill('500');
+ await expect(out).toContainText('about 244 A');await expect(out).toContainText('Current-only estimate');
+ await expect(out).toContainText('6 minutes welding, 4 minutes cooling');await expect(out).toContainText('exceeds the duty-cycle table');
+ await v.fill('25.4');await input.fill('291');await expect(out).toContainText('about 175 A');await expect(out).toContainText('4 minutes welding');
+ await page.locator('#dutyWire').selectOption('ultra');await v.fill('25');await input.fill('275');
+ await expect(out).toContainText('about 158 A');await expect(out).toContainText('interpolated');
+ await page.locator('#dutyWire').selectOption('solid');await input.fill('150');await v.fill('19');
+ await expect(out).toContainText('about 120 A');await expect(out).toContainText('100% duty');
+ await input.fill('600');await expect(out).toContainText('100–250 IPM');await expect(out).not.toContainText('Estimated weld time');
+ await mode.selectOption('amps');await expect(input).toHaveValue('');await expect(out).toBeEmpty();
+ await v.fill('29');await input.fill('228');await expect(out).toContainText('4 minutes welding');
+ await v.fill('25');await input.fill('245');await expect(out).toContainText('6 minutes welding');
+ await input.fill('301');await expect(out).toContainText('No verified weld time');
+ expect(errors).toEqual([]);
+});
 test('WPS optional second thickness and draft update',async({page})=>{const errors=await start(page);await tab(page,'procedures');page.on('dialog',d=>d.accept(d.type()==='prompt'?'Regression draft':undefined));const result=await page.evaluate(()=>{pgField();pgSet($('pg_thick2'),'');const missing=pgReview();pgSaveRecord();pgSaveRecord();return {missing,rows:get('procedures'),output:$('pg_output').innerText};});expect(result.missing.some(x=>/second.*thickness/i.test(x))).toBe(false);expect(result.rows).toHaveLength(1);expect(result.output).toContain('PRELIMINARY DRAFT');expect(errors).toEqual([]);});
 test('WPS numbering ledger survives backup restore',async({page})=>{await start(page);await tab(page,'procedures');page.on('dialog',d=>d.accept());const result=await page.evaluate(async()=>{const data={version:3,wpsNumberLedger:{GTAW:12}};keys.forEach(k=>data[k]=get(k));data.procedures=[{title:'Draft',date:'test',text:'Draft',format:'wps-v1',fields:{number:'GTAW-005',revision:'0'},passes:{Root:{process:'GTAW'}}}];await restore({files:[new File([JSON.stringify(data)],'backup.json')],value:'x'});return {next:pgNextNumber('GTAW',get('procedures'),pgLedger()),rows:get('procedures')};});expect(result.next).toBe('GTAW-013');expect(result.rows).toHaveLength(1);});
 
