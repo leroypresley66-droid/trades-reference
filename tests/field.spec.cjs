@@ -1534,3 +1534,92 @@ test('collapsed tools keep work and open from a formula search',async({page})=>{
   const square=page.locator('.formulaEntry').filter({has:page.getByText('Square area',{exact:true})});
   await expect(await calculate(square,[4])).toContainText('16 in²');
 });
+
+for (const legacy of [false,true]) {
+  test('offline rolling offset copy preserves its source · '+(legacy?'older text snapshot':'structured snapshot'),async({page,context})=>{
+    await start(page);
+    await tab(page,'notes');
+    await page.getByRole('button',{name:'Create job folder'}).click();
+    await page.locator('#jobName').fill('Other work');
+    await page.locator('#jobSubmit').click();
+    await tab(page,'pipe','#rise');
+    const card=page.locator('#rollingCard');
+    await card.locator('#rise').fill('12');
+    await card.locator('#roll').fill('9');
+    await card.locator('#rollSide').selectOption('left');
+    await card.locator('#rollSize').selectOption('2');
+    await card.locator('#rollA').fill('1.375');
+    await card.locator('#rollB').fill('1.375');
+    await card.locator('#rollGap').fill('0.125');
+    await card.locator('.calcAction').click();
+    await card.getByRole('button',{name:'Save to job'}).click();
+    await page.locator('#jobSelect').selectOption('');
+    await page.locator('#jobName').fill('Boiler header');
+    await page.locator('#jobSubmit').click();
+    await expect(card).toContainText('Saved to Boiler header.');
+    const original=await page.evaluate(legacy=>{
+      const folders=get('jobFolders');
+      const entry=folders[1].entries[0];
+      if(legacy){delete entry.task;put('jobFolders',folders);}
+      return entry;
+    },legacy);
+    expect(original.result).toContain('18.213 in');
+    await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+    await context.setOffline(true);
+    await page.reload();
+    await tab(page,'notes');
+    await page.locator('#jobFolders summary').filter({hasText:'Boiler header'}).click();
+    await page.getByRole('button',{name:'Use as starting point'}).click();
+    await expect(card.locator('#roll')).toHaveValue('9');
+    await expect(card.locator('#rollSide')).toHaveValue('left');
+    await expect(card.locator('#rollA')).toHaveValue('1.375');
+    await expect(card.locator('#offsetResult')).toBeEmpty();
+    await expect(card.locator('.jobCopyNote')).not.toContainText('could not be matched');
+    await card.locator('#roll').fill('11');
+    await page.reload();
+    await page.getByRole('button',{name:'Resume last task'}).click();
+    await expect(card.locator('#roll')).toHaveValue('11');
+    await card.locator('.calcAction').click();
+    await card.getByRole('button',{name:'Save as new copy'}).click();
+    await expect(page.locator('#jobSelect option:checked')).toHaveText('Boiler header');
+    await page.locator('#jobCancel').click();
+    expect(await page.evaluate(()=>get('jobFolders')[1].entries)).toEqual([original]);
+    await card.getByRole('button',{name:'Save as new copy'}).click();
+    await page.locator('#jobSubmit').click();
+    await expect(card).toContainText('Saved to Boiler header.');
+    await page.reload();
+    const folders=await page.evaluate(()=>get('jobFolders'));
+    expect(folders[0].entries).toHaveLength(0);
+    expect(folders[1].entries).toHaveLength(2);
+    expect(folders[1].entries[0]).toEqual(original);
+    expect(folders[1].entries[1].task.values.roll).toBe('11');
+    expect(folders[1].entries[1].result).not.toBe(original.result);
+    await tab(page,'notes');
+    await page.locator('#jobFolders summary').filter({hasText:'Boiler header (2)'}).click();
+    await page.locator('#jobFolders .card').filter({hasText:'18.213 in'}).getByRole('button',{name:'Use as starting point'}).click();
+    await expect(card.locator('#roll')).toHaveValue('9');
+  });
+}
+
+test('older measured trim and pre-series offset job entries reopen with their original basis',async({page})=>{
+  await start(page);
+  const entries=[
+    {title:'Trim an existing 90° elbow',inputs:'Length unit: Inches\nFull 90° inside arc (in): 5.5\nFull 90° outside arc (in): 11\nAngle to keep (degrees): 45'},
+    {title:'45° offset cut length',inputs:'What did you measure?: Centerline offset\nCenterline offset (in): 31\nNominal pipe size (NPS, inches): 3/4\nFirst elbow takeout (in): 0.4375\nSecond elbow takeout (in): 0.5\nRoot gap at each spool end (in): 0\nLength unit: Inches'}
+  ].map(entry=>({...entry,date:'2026-12-01',result:'Original snapshot'}));
+  await page.evaluate(entries=>put('jobFolders',[{id:'old',name:'Older work',entries}]),entries);
+  await page.reload();
+  await tab(page,'notes');
+  await page.locator('#jobFolders summary').click();
+  const jobs=page.locator('#jobFolders .card');
+  await jobs.filter({hasText:entries[0].title}).getByRole('button',{name:'Use as starting point'}).click();
+  await expect(page.locator('#trimBasis')).toHaveValue('measured');
+  await expect(page.locator('#trimInside')).toHaveValue('5.5');
+  await expect(page.locator('#trimOutside')).toHaveValue('11');
+  await tab(page,'notes');
+  await jobs.filter({hasText:entries[1].title}).getByRole('button',{name:'Use as starting point'}).click();
+  await expect(page.locator('#offset45Series')).toHaveValue('Shaw stainless 45° LR elbow');
+  await expect(page.locator('#offset45A')).toHaveValue('');
+  await expect(page.locator('#offset45B')).toHaveValue('0.5');
+  expect(await page.evaluate(()=>get('jobFolders')[0].entries)).toEqual(entries);
+});

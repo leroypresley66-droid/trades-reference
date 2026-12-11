@@ -1,5 +1,9 @@
-// A device-local working draft is independent of job snapshots and exported records.
-(() => {
+function oldShawDefault(size, unit, value) {
+  return size === '3/4' && Number(value) === (unit === 'mm' ? 11.1125 : 0.4375);
+}
+
+// The working draft and job copies share one ordered set of editable inputs.
+const calculatorTasks = (() => {
   const key = 'tradesLastTaskV1';
   // Parent selectors precede the fields whose options, labels or units they control.
   const tools = {
@@ -15,6 +19,19 @@
     hydVelocityCard: ['hvUnits','hvMode','hvId','hvValue']
   };
   let restoring = false;
+  const sourceFolders = new Map();
+
+  function valid(task) {
+    return task && Object.hasOwn(tools, task.card) && task.values &&
+      tools[task.card].every(id => typeof task.values[id] === 'string');
+  }
+
+  function capture(card) {
+    const values = Object.fromEntries(tools[card].map(id => [id, $(id).value]));
+    const task = {card, values};
+    if (card === 'weldSettingsCard') task.jointOpen = $('recJoint').closest('details').open;
+    return task;
+  }
 
   function read() {
     try {
@@ -22,10 +39,8 @@
       if (draft?.card === 'offset45Card' && draft.values && !Object.hasOwn(draft.values, 'offset45Series')) {
         const v = draft.values;
         v.offset45Series = shaw45;
-        if (v.offset45Size === '3/4') {
-          for (const id of ['offset45A','offset45B']) {
-            if (+v[id] === (v.offset45Unit === 'mm' ? 11.1125 : 0.4375)) v[id] = '';
-          }
+        for (const id of ['offset45A','offset45B']) {
+          if (oldShawDefault(v.offset45Size, v.offset45Unit, v[id])) v[id] = '';
         }
       }
       if (draft?.card === 'trimElbowCard' && draft.values && !Object.hasOwn(draft.values, 'trimBasis')) {
@@ -33,8 +48,7 @@
         draft.values.trimBasis = 'measured';
         draft.values.trimSize = '';
       }
-      if (draft && Object.hasOwn(tools, draft.card) && draft.values &&
-          tools[draft.card].every(id => typeof draft.values[id] === 'string') &&
+      if (valid(draft) &&
           (draft.card !== 'weldSettingsCard' || $('fieldRemember').checked)) return draft;
     } catch { /* Older or inaccessible drafts leave Home usable. */ }
     return null;
@@ -47,9 +61,8 @@
 
   function remember(card) {
     if (restoring || (card === 'weldSettingsCard' && !$('fieldRemember').checked)) return;
-    const values = Object.fromEntries(tools[card].map(id => [id, $(id).value]));
-    const draft = {card, values};
-    if (card === 'weldSettingsCard') draft.jointOpen = $('recJoint').closest('details').open;
+    const draft = capture(card);
+    if (sourceFolders.has(card)) draft.sourceFolder = sourceFolders.get(card);
     try {
       localStorage.setItem(key, JSON.stringify(draft));
       show(draft);
@@ -69,21 +82,27 @@
     });
   }
 
-  $('resumeTask').onclick = () => {
-    const draft = read();
-    if (!draft) { show(null); return; }
-    const card = $(draft.card);
+  function restore(cardId, valueFor, jointOpen, folderId) {
+    const card = $(cardId);
     showFieldScreen(card.closest('section').id);
     card.open = true;
+    if (folderId) sourceFolders.set(cardId, folderId);
+    else sourceFolders.delete(cardId);
+    const unavailable = [];
     restoring = true;
     try {
-      for (const id of tools[draft.card]) {
+      for (const id of tools[cardId]) {
         const field = $(id);
-        if (field.readOnly) continue; // Fitting takeoffs derived from makeup or clearance.
-        field.value = draft.values[id];
+        const value = valueFor(field);
+        if (field.readOnly) continue; // Recalculate derived takeoffs from their inputs.
+        field.value = value;
+        if (value && (field.value !== value || field.selectedOptions?.[0]?.disabled)) {
+          unavailable.push(value);
+          field.value = '';
+        }
         field.dispatchEvent(new Event(field.tagName === 'SELECT' ? 'change' : 'input', {bubbles:true}));
       }
-      if (draft.card === 'weldSettingsCard') $('recJoint').closest('details').open = draft.jointOpen === true;
+      if (cardId === 'weldSettingsCard') $('recJoint').closest('details').open = jointOpen ?? Boolean($('recJoint').value);
       card.querySelector('.calcReadout').replaceChildren();
       const heading = card.querySelector('h2');
       heading.tabIndex = -1;
@@ -92,6 +111,13 @@
     } finally {
       restoring = false;
     }
+    return unavailable;
+  }
+
+  $('resumeTask').onclick = () => {
+    const draft = read();
+    if (!draft) { show(null); return; }
+    restore(draft.card, field => draft.values[field.id], draft.jointOpen, draft.sourceFolder);
   };
 
   function clear() {
@@ -112,4 +138,6 @@
   });
   honorWeldPreference();
   show(read());
+  return {cardIds:Object.keys(tools), capture, valid, restore, remember,
+    sourceFolder:card => sourceFolders.get(card)};
 })();
