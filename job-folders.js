@@ -212,7 +212,7 @@ const jobFolderPicker = (() => {
     }
   };
 
-  for (const [cardId, resultId] of [['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['headCard','headResult'], ['weldSettingsCard','recResult']]) {
+  for (const [cardId, resultId] of [['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['headCard','headResult'], ['weldSettingsCard','recResult']]) {
     const card = $(cardId), result = $(resultId);
     const weld = cardId === 'weldSettingsCard';
     const save = document.createElement('button'), message = document.createElement('span');

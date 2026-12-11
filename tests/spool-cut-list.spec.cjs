@@ -109,3 +109,83 @@ test('offset and fitting cuts share a spool and reject conflicting marks offline
   await page.locator('#fitDistance').fill('1'); await calculate(fit);
   await expect(fit.getByRole('button',{name:'Add to spool cut list'})).toBeHidden();
 });
+
+test('Home remembers the selected spool and threaded cuts preserve engagement offline',async({page,context})=>{
+  await start(page,context); await job(page,'Steam');
+  await expect(page.locator('#homeResumeSpool')).toBeHidden();
+  await pipe(page);
+  const card = page.locator('#threadCard');
+  await card.locator('summary').click();
+  for (const [id,v] of Object.entries({threadFaceA:'1 1/2',threadFaceB:'1 1/4',threadEngA:'1/2',threadEngB:'3/8'}))
+    await page.locator('#'+id).fill(v);
+  await calculate(card);
+  await expect(card.getByRole('button',{name:'Add to spool cut list'})).toBeHidden();
+  await page.locator('#threadDistance').fill('20');
+  await calculate(card); await add(card);
+  await expect(page.locator('#piecePreview')).toContainText('18 1/8 in');
+  await page.locator('#newSpoolName').fill('Steam 1'); await save(page);
+  await page.getByRole('button',{name:'Duplicate piece'}).click();
+  await expect(page.locator('#threadEngB')).toHaveValue('3/8');
+  await page.locator('#threadDistance').fill('24');
+  await calculate(card); await add(card);
+  await page.locator('#pieceSpool').selectOption('');
+  await page.locator('#newSpoolName').fill('Steam 2'); await save(page);
+  await page.locator('#spoolList').selectOption({label:'Steam 1'});
+  await page.locator('#fieldNav [data-screen=dashboard]').click();
+  await expect(page.locator('#homeSpoolNext')).toContainText('Steam 1 · Next cut · Piece 1 · 18 1/8 in');
+  await job(page,'Cooling');
+  await expect(page.locator('#homeResumeSpool')).toBeHidden();
+  await page.locator('#homeJob').selectOption({label:'Steam'});
+  await page.reload();
+  await page.locator('#homeResumeSpool').click();
+  await expect(page.locator('#spoolList option:checked')).toHaveText('Steam 1');
+  await expect(page.locator('#spoolPieces > .card')).toBeFocused();
+  await page.getByLabel('Status for Piece 1').selectOption('Fit checked');
+  await expect(page.getByRole('button',{name:'Weld log · End A'})).toHaveCount(0);
+  await page.locator('#fieldNav [data-screen=dashboard]').click();
+  await expect(page.locator('#homeSpoolNext')).toContainText('No planned cuts left');
+});
+
+test('unknown-angle spool connects separate ends and individual pipe pieces to job weld logs offline',async({page,context})=>{
+  await start(page,context); await job(page,'Process water'); await pipe(page);
+  const card=page.locator('#offsetLayoutCard');
+  await card.locator('summary').first().click();
+  await page.locator('#layoutUnit').selectOption('mm');
+  await page.locator('#layoutRise').fill('300'); await page.locator('#layoutRun').fill('400');
+  await page.locator('#layoutSize').selectOption('2'); await page.locator('#layoutGap').fill('2');
+  await calculate(card); await add(card);
+  await expect(page.locator('#piecePreview')).toContainText('445.2 mm');
+  await page.locator('#newSpoolName').fill('PW-3'); await page.locator('#pieceMark').fill('Riser');
+  await page.locator('#pieceQty').fill('2'); await save(page);
+  const row=page.locator('#spoolPieces > .card');
+  await expect(row).toContainText('36.87° each, opposite turns');
+  const endA=row.getByRole('button',{name:'Weld log · End A'}), endB=row.getByRole('button',{name:'Weld log · End B'});
+  await expect(endA).toHaveCount(0);
+  await row.getByLabel('Status for Riser').selectOption('Fit checked');
+  async function resume() {
+    await page.locator('#fieldNav [data-screen=dashboard]').click();
+    await page.locator('#homeResumeSpool').click();
+  }
+  async function pass(stage) {
+    await page.locator('#rotaryLogForm [name=stage]').selectOption(stage);
+    await page.locator('#logSave').click();
+    await expect(page.locator('#rotaryLogStatus')).toContainText('saved to',{ignoreCase:true});
+  }
+  await row.getByRole('spinbutton').fill('2'); await endA.click();
+  await expect(page.locator('#logWeld')).toHaveValue('PW-3 · Riser #2 · End A');
+  await page.locator('#logWeld').fill('W-17');
+  await pass('Root');
+  await page.reload();
+  await page.locator('#homeNextPass').click();
+  await expect(page.locator('#logWeld')).toHaveValue('W-17');
+  await expect(page.locator('#rotaryLogLocation')).toContainText('Riser #2 · End A');
+  await pass('Fill');
+  await resume(); await row.getByRole('spinbutton').fill('2'); await endA.click();
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 3');
+  await resume(); await row.getByRole('spinbutton').fill('2'); await endB.click();
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 1'); await pass('Root');
+  await resume(); await row.getByRole('spinbutton').fill('1'); await endA.click();
+  await pass('Root');
+  const logs=await page.evaluate(()=>JSON.parse(localStorage.getItem('jobFolders'))[0].entries.filter(e=>e.passLog).map(e=>e.passLog));
+  expect(logs.map(l=>[l.joint.number,l.joint.end,l.passes.length])).toEqual([[2,'A',2],[2,'B',1],[1,'A',1]]);
+});

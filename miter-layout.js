@@ -178,7 +178,7 @@
     const length = value => unit === 'in'
       ? Number(value.toFixed(3)) + ' in (≈ ' + ordinateFraction(value) + ' in)'
       : Number(value.toFixed(2)) + ' mm';
-    pipeTable('offsetLayoutResult', ['Layout measurement','Value'], [
+    const table = pipeTable('offsetLayoutResult', ['Layout measurement','Value'], [
       ['Angle to keep on each elbow', Number(degrees.toFixed(2)) + '°'],
       ['Inside trim mark (throat)', length(inside)],
       ['Outside trim mark (heel)', length(outside)],
@@ -186,6 +186,10 @@
       ['Centerline travel', length(travel)],
       ['Takeout per elbow', length(takeout)]
     ]);
+    table.dataset.cutLength = cut;
+    table.dataset.ends = 'Both ends · NPS ' + $('layoutSize').value + ' ' + $('layoutBasis').value.toUpperCase() +
+      ' elbow · ' + length(takeout) + ' takeout each';
+    table.dataset.orientation = Number(degrees.toFixed(2)) + '° each, opposite turns';
     const note = document.createElement('p');
     note.textContent = 'Both elbows keep the same angle and turn in opposite directions. On each elbow, start at the kept end of the curve and measure along the throat and heel. ' +
       'Based on OD ' + decimal(od * scale) + ' ' + unit + ', centerline radius ' + decimal(radius * scale) + ' ' + unit + ', and ' + decimal(gap) + ' ' + unit + ' gap per end.';
