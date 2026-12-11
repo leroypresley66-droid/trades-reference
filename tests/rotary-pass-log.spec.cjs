@@ -57,6 +57,7 @@ test('record a root and multiple fill passes offline, resume from the job and ba
   await page.locator('#logSave').click();
   await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 3');
   await stage.selectOption('Fill');
+  await form.locator('[name=travelIpm]').fill('8.3');
   await form.locator('[name=passTime]').fill('150');
   await page.locator('#logSave').click();
   await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 4');
@@ -66,6 +67,7 @@ test('record a root and multiple fill passes offline, resume from the job and ba
   expect(log.passes[0]).toEqual(original.entries[0].passLog.passes[0]);
   expect(log.passes.map(p=>p.stage)).toEqual(['Root','Fill','Fill']);
   expect(job.entries[0].result).toContain('200 A (estimated)');
+  expect(job.entries[0].result.split('Pass 3')[1]).toContain('Entered travel: 8.3 in/min');
   expect(job.entries[0].result.split('Pass 3')[1]).not.toContain('RPM');
   await page.reload();
   await reopen(page,'Boiler header');
@@ -94,6 +96,7 @@ test('cancelling save retains the pass and a new weld has a separate job log',as
   await page.locator('#logSave').click();
   await expect(page.locator('#rotaryLogStatus')).toContainText('m:ss');
   await form.locator('[name=revTime]').fill('180');
+  await form.locator('[name=travelIpm]').fill('10');
   await page.locator('#logSave').click();
   await page.locator('#jobCancel').click();
   await expect(stage).toHaveValue('Cap');
@@ -103,6 +106,7 @@ test('cancelling save retains the pass and a new weld has a separate job log',as
   await page.locator('#jobSubmit').click();
   await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 2');
   const [first] = await saved(page);
+  expect(first.entries[0].result).toContain('Calculated rotation: 0.25722 RPM');
   await page.locator('#newRotaryLog').click();
   await expect(page.locator('#logWeld')).toHaveValue('');
   await expect(stage).toHaveValue('');

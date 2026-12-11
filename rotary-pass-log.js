@@ -16,7 +16,7 @@ const rotaryPassLog = (() => {
       const time = seconds(pass[key]);
       if (pass[key] && !(Number.isFinite(time) && time > 0)) throw Error('Enter positive seconds or m:ss for ' + label + '.');
     }
-    for (const [key,label] of [['volts','voltage'],['wfs','wire feed'],['amps','current'],['gasFlow','gas flow']]) {
+    for (const [key,label] of [['travelIpm','travel speed'],['volts','voltage'],['wfs','wire feed'],['amps','current'],['gasFlow','gas flow']]) {
       if (pass[key] && !(Number.isFinite(Number(pass[key])) && Number(pass[key]) > 0)) throw Error('Enter a positive ' + label + ' or leave it blank.');
     }
     if (pass.amps && !['Measured','Estimated'].includes(pass.ampSource)) throw Error('Mark the current as measured or estimated.');
@@ -27,8 +27,10 @@ const rotaryPassLog = (() => {
     }
     const rpm = pass.revTime ? 60/seconds(pass.revTime) : null;
     const travel = rpm && pass.diameter ? Math.PI*parseLayoutLength(pass.diameter,pass.unit)*rpm : null;
-    if ([rpm,travel].some(n => n !== null && !(Number.isFinite(n) && n > 0))) throw Error('Rotation or travel is outside the supported range.');
-    return {rpm,travel};
+    const pathDiameter = pass.diameter ? parseLayoutLength(pass.diameter,pass.unit) : null;
+    const fromTravel = pass.travelIpm && pathDiameter ? Number(pass.travelIpm)*(pass.unit === 'mm' ? 25.4 : 1)/(Math.PI*pathDiameter) : null;
+    if ([rpm,travel,fromTravel].some(n => n !== null && !(Number.isFinite(n) && n > 0))) throw Error('Rotation or travel is outside the supported range.');
+    return {rpm,travel,fromTravel};
   }
   function valid(log) {
     return log && typeof log.id === 'string' && !!log.id && typeof log.weld === 'string' && !!log.weld.trim() &&
@@ -41,8 +43,9 @@ const rotaryPassLog = (() => {
   }
   const fmt = n => Number(n.toPrecision(5));
   function describe(pass,index) {
-    const {rpm,travel} = measurements(pass);
+    const {rpm,travel,fromTravel} = measurements(pass);
     const lines = ['Pass ' + (index+1) + ' · ' + [pass.stage,pass.process].filter(Boolean).join(' · ') + ' · Logged ' + new Date(pass.date).toLocaleString()];
+    if (pass.travelIpm) lines.push('Entered travel: ' + pass.travelIpm + ' in/min' + (fromTravel ? ' · Calculated rotation: '+fmt(fromTravel)+' RPM' : ''));
     if (pass.diameter) lines.push('Weld path: ' + pass.diameter + ' ' + pass.unit);
     if (rpm) lines.push('One revolution: ' + seconds(pass.revTime) + ' s · ' + fmt(rpm) + ' RPM' + (travel ? ' · ' + fmt(travel) + ' ' + pass.unit + '/min travel' : ''));
     if (pass.passTime) lines.push('Total pass time: ' + seconds(pass.passTime) + ' s');
