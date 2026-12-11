@@ -23,7 +23,8 @@
     if (previousUnit === unit.value) return;
     const scale = unit.value === 'mm' ? 25.4 : 1/25.4;
     for (const field of [rise,roll,first,second,gap]) {
-      if (Number.isFinite(field.valueAsNumber)) field.value = fitDisplay(field.valueAsNumber * scale);
+      const n = layoutLength(field, previousUnit);
+      field.value = Number.isFinite(n) ? fitDisplay(n * scale) : '';
     }
     card.querySelectorAll('.rollUnit').forEach(label => label.textContent = unit.value);
     previousUnit = unit.value;
@@ -33,15 +34,16 @@
     clearResult();
     try {
       if ([rise,roll,angle].some(field => !field.value)) throw Error('Enter rise, roll and angle.');
-      const up = rise.valueAsNumber, across = roll.valueAsNumber;
+      const up = layoutLength(rise), across = layoutLength(roll);
       const [trueOffset,travel,advance] = rollingGeometry(up,across,angle.valueAsNumber);
       if (!Number.isSafeInteger(Math.round(travel * 16))) throw Error('Dimensions are outside the supported range.');
       const side = $('rollSide').value;
       const clock = Math.atan2(across,up) * 180 / Math.PI;
       const heading = across === 0 ? 'Straight up' : clock.toFixed(2) + '° ' + side + ' of vertical';
-      if (gap.value && !(gap.valueAsNumber >= 0)) throw Error('Root gap must be zero or positive.');
-      if (size.value || first.value || second.value || gap.valueAsNumber > 0) {
-        const a = first.valueAsNumber, b = second.valueAsNumber, g = gap.valueAsNumber;
+      const g = layoutLength(gap);
+      if (gap.value && !(g >= 0)) throw Error('Root gap must be zero or positive.');
+      if (size.value || first.value || second.value || g > 0) {
+        const a = layoutLength(first), b = layoutLength(second);
         if (!(a > 0 && b > 0 && g >= 0)) throw Error('Enter both positive takeouts and the root gap at each spool end.');
         const cut = travel - a - b - 2*g;
         if (cut <= 4 * Number.EPSILON * travel) throw Error('No straight pipe fits with these takeouts and gaps.');

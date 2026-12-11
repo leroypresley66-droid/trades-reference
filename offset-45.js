@@ -40,7 +40,8 @@ function setupElbow45Picker(series, size, unit, first, second, notice) {
     if (previousUnit === unit.value) return;
     const scale = unit.value === 'mm' ? 25.4 : 1 / 25.4;
     for (const field of [distance, first, second, gap]) {
-      if (Number.isFinite(field.valueAsNumber)) field.value = Number((field.valueAsNumber * scale).toPrecision(14));
+      const n = layoutLength(field, previousUnit);
+      field.value = Number.isFinite(n) ? Number((n * scale).toPrecision(14)) : '';
     }
     form.querySelectorAll('.offset45Unit').forEach(label => label.textContent = unit.value);
     previousUnit = unit.value;
@@ -49,7 +50,7 @@ function setupElbow45Picker(series, size, unit, first, second, notice) {
   form.addEventListener('change', () => result.replaceChildren());
   form.onsubmit = event => {
     event.preventDefault();
-    const measured = distance.valueAsNumber, a = first.valueAsNumber, b = second.valueAsNumber, rootGap = gap.valueAsNumber;
+    const measured = layoutLength(distance), a = layoutLength(first), b = layoutLength(second), rootGap = layoutLength(gap);
     if (!(measured > 0 && a > 0 && b > 0 && rootGap >= 0)) {
       result.textContent = 'Enter a positive tape measurement and two positive takeouts. The gap may be zero.';
       return;
