@@ -19,7 +19,7 @@
     planDim:()=> $('planPath').value==='diameter'?diameters:lengths,
     travelClass:['ER70S-6','E71T-1','E71T-1C/M','E71T-1M','E71T-1C','E71T-8','E70C-6M',
       'ER308L','ER308LSi','ER309L','ER316L','ER4043','ER5356','E6010','E6011','E7018','E7018-1','EM12K'],
-    travelBrand:[...new Set(processExamples.map(r=>r.product).concat('Lincoln UltraCore 71A85','Hobart Excel-Arc 71'))].sort(),
+    travelBrand:[...new Set(processExamples.map(r=>r.product).concat(Object.values(wireCharts).map(chart=>chart.product),'Hobart Excel-Arc 71'))].sort(),
     travelWireDia:numbers([.023,.024,.030,.035,.040,.045,.047,.052,.0625,5/64,3/32,1/8,5/32,3/16,1/4]),
     planV:numbers(range(10,50,.5),25.4,28.4,29.6),planWfs:feeds,planRatioWfs:feeds,
     planA:numbers(range(25,600,25),85,90,95,130,165,220,227,228,235,244,265,280,750,900),
