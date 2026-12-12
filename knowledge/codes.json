@@ -462,6 +462,146 @@
       ],
       "limitations": "This checklist addresses tag contents, placement and Chesapeake report routing. It does not set NFPA 25 component frequencies, test pressures, retention duration, impairment classification, contractor qualifications or acceptance criteria. Verify those from the controlling edition and job documents. No proprietary standard text or images reproduced.",
       "readiness": "Source-backed reference handoff. State and local reporting evidence is ready for review. NFPA 25-2020 full-text reader access is unverified."
+    },
+    {
+      "id": "texas-power-boiler-blowdown-outlet-2024",
+      "roadmapId": "P6-C-02",
+      "type": "Texas power boiler blowdown discharge and boundary checklist",
+      "sourceUrl": "https://www.sos.texas.gov/texreg/pdf/backview/1122/1122adop.pdf#page=28",
+      "edition": "49 TexReg 9520, November 22, 2024; TRD-202405397, effective December 1, 2024",
+      "section": "Adopted-rules PDF p. 28 (printed 9520), 16 TAC §65.555(a)–(h) and §65.559",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "independently validated",
+      "applicability": "Texas power-boiler blowdown to a sanitary sewer and an approved separator or tank required under 16 TAC Chapter 65. Confirm the jurisdiction, boiler category, drainage destination and approvals for the actual job.",
+      "units": "Outlet water temperature °F (°C equivalent); outlet gauge pressure psig (kPa gauge equivalent). Both limits inclusive. Nameplate design pressure and hydrotest pressure are separate values.",
+      "publisherEdition": {
+        "powerPiping": "ASME lists B31.1-2026",
+        "boiler": "ASME's 2025 BPVC set includes Section I and Section VIII Division 1",
+        "sourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/b31-1-power-piping",
+        "boilerSourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/boiler-and-pressure-vessel-code-bundle",
+        "access": "Publisher listings checked. Latest complete normative text access, contents and amendments were not verified here."
+      },
+      "adoptedEdition": {
+        "jurisdiction": "Texas TDLR, 16 TAC Chapter 65",
+        "designations": "§65.555(d) specifies ASME B31.1 for blowdown piping and fittings. §65.555(g)(1) specifies ASME BPVC Section VIII Division 1 for the required separator or tank. These subsections do not print edition years.",
+        "basis": "§65.200(c) addresses new and reinstalled boiler installations using the latest revision of the applicable requirements. Confirm the applicable editions, amendments and any written variance for the actual job with TDLR or the responsible inspector.",
+        "basisUrl": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-65-200",
+        "effectiveDate": "2024-12-01",
+        "existingEquipmentDeadline": "2025-06-01 for installation or modification to achieve compliance under §65.555(h)",
+        "amendments": "Same §65.555 text compared against Cornell LII; Texas agency-linked consolidated portal unavailable during review. Check for current amendments before field reliance."
+      },
+      "contractEdition": "Record the controlling edition and amendments on the boiler, piping and receiver documents. Resolve conflicts in writing with the owner and inspection authority.",
+      "fieldQuestion": "Where do the Texas 140°F and 5 psig limits apply when power-boiler blowdown discharges to a sanitary sewer, and what records identify the boiler piping and receiving vessel boundaries?",
+      "fieldChecklist": [
+        "Trace the approved P&ID and as-built isometric from the boiler nozzle through the valve train, separator or tank, vent and liquid drain. Match valve tags and connection IDs. Establish the Section I and boiler-external-piping terminal joint from controlled job drawings and applicable ASME text, and reconcile the manufacturer and field assembly data reports where applicable. Carry unresolved boundaries to the authorized inspector.",
+        "Verify approval of the installed separator or tank. Record the vessel nameplate and manufacturer report, Section VIII Division 1 construction evidence, National Board registration and the connected boiler manufacturer's recommended minimum vessel design pressure. Verify the separator access openings or tank manway and trace the vent and drain to their approved safe points.",
+        "Identify where water leaves the separator or tank. Retain approved test procedure, instrument IDs and calibration, readings with units and gauge reference, and the location and operating condition. Apply the two outlet-water checks only at that identified location. Separately resolve the applicable sewer authority's requirements.",
+        "For turnover retain the current drawings, applicable materials and valve documentation, procedure and welder records, examination and test records, the approved inspection and acceptance basis, and the reviewed outlet evidence. Establish the required extent and criteria from the controlling code editions, construction documents and inspector."
+      ],
+      "requirements": {
+        "outletWaterTempMaxF": 140,
+        "outletWaterPressureMaxPsig": 5,
+        "separatorOrTankApproval": "Required for the stated sanitary-sewer application",
+        "designPressureBasis": "At least the connected boiler manufacturer's recommended pressure for the vessel under §65.555(g)(2)",
+        "registration": "National Board registration for the required separator or tank under §65.555(g)(3)",
+        "safety": "Trace vent and drain to safe discharge points under §65.555(f) and §65.559."
+      },
+      "drawing": {
+        "publisher": "Burnham Commercial",
+        "title": "Bottom Blowdown Separator",
+        "reference": "File identifier 09304; no drawing number or revision printed on the inspected sheet. PDF metadata creation date December 12, 2012.",
+        "sourceUrl": "https://www.burnhamcommercial.com/wp-content/uploads/2019/08/09304_BottomBlowdownSeparatorFlier_loresproof.pdf#page=1",
+        "sheet": "PDF p. 1 of 2, installation schematic",
+        "units": "Inches and °F where annotated; schematic piping runs are undimensioned.",
+        "workedCheck": "Four service paths are shown: boiler blowdown inlet, atmospheric vent, cold-water supply and sewer drain. The thermometer is shown on the liquid drain below the cold-water inlet. The sensor fittings do not represent additional discharge paths. No outlet pressure instrument is shown; obtain the approved measurement location separately.",
+        "applicability": "Illustrative product layout for recognizing the outlet, without a project boundary, receiver sizing or clearance determination.",
+        "reuse": "Link to the publisher sheet. Redistribution terms were not verified."
+      },
+      "communityLead": {
+        "sourceUrl": "https://www.eng-tips.com/threads/sizing-of-a-blow-down-tank.280630/",
+        "section": "Opening post, September 4, 2010",
+        "observation": "The contributor reported receiving a vessel-size quote for a Section I fire-tube boiler with no documented sizing basis. Use it as a reminder to retain the actual manufacturer's pressure recommendation. The historical discussion does not establish the Texas limit or approve any size."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-65-555",
+          "section": "§65.555(a)–(h) and source note",
+          "scope": "Corroborates the adopted text and effective date."
+        },
+        {
+          "sourceUrl": "https://www.tdlr.texas.gov/news/rulemaking/2024/11/22/commission-adopts-rules-20/",
+          "section": "Boiler rule adoption notice",
+          "scope": "Agency confirms new technical requirements and December 1, 2024 effective date."
+        }
+      ],
+      "limitations": "This is a document review and outlet screening checklist. It establishes neither a job-specific terminal weld nor a blanket construction or compliance determination. No vessel dimensions, pipe sizes, valve arrangement, examination percentage, test pressure, sewer approval or material substitution are derived here. Use authorized complete controlling editions and project approvals for those decisions.",
+      "readiness": "Source-linked field checklist ready for integration review, subject to normal gates.",
+      "workedTests": [
+        {
+          "description": "At both inclusive outlet limits",
+          "input": {
+            "location": "liquid outlet",
+            "f": 140,
+            "psig": 5
+          },
+          "expected": "Within both numeric limits",
+          "actual": "Within both numeric limits",
+          "passed": true
+        },
+        {
+          "description": "Outlet temperature exceeded while pressure meets limit",
+          "input": {
+            "location": "liquid outlet",
+            "f": 141,
+            "psig": 5
+          },
+          "expected": "Outlet temperature exceeds limit",
+          "actual": "Outlet temperature exceeds limit",
+          "passed": true
+        },
+        {
+          "description": "Outlet pressure exceeded while temperature meets limit",
+          "input": {
+            "location": "liquid outlet",
+            "f": 140,
+            "psig": 5.1
+          },
+          "expected": "Outlet gauge pressure exceeds limit",
+          "actual": "Outlet gauge pressure exceeds limit",
+          "passed": true
+        },
+        {
+          "description": "Measurement at vent is outside numeric outlet check",
+          "input": {
+            "location": "vent",
+            "f": 130,
+            "psig": 2
+          },
+          "expected": "Verify liquid outlet measurement location",
+          "actual": "Verify liquid outlet measurement location",
+          "passed": true
+        },
+        {
+          "description": "Temperature limit converted to Celsius",
+          "input": {
+            "f": 140
+          },
+          "expected": 60,
+          "actual": 60,
+          "passed": true
+        },
+        {
+          "description": "Gauge pressure limit converted to kPa gauge at two decimal places",
+          "input": {
+            "psig": 5,
+            "kPaPerPsi": 6.894757293
+          },
+          "expected": 34.47,
+          "actual": 34.47,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
