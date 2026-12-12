@@ -605,3 +605,118 @@ test('pipe capacity solves for metric length with either a bore or OD and wall',
   await expect(result).toContainText('Actual ID must be positive');
   await expect(card.getByRole('button',{name:'Save to job',exact:true})).toBeHidden();
 });
+
+test('B-12 planned and actual worksheet revisions preserve trimmed and missing cuts offline',async({page,context})=>{
+  test.setTimeout(100000);
+  await start(page,context);
+  await job(page,'B-12 worksheet');
+  await pipe(page);
+  const fit=page.locator('#fitCard');
+  await fit.locator('summary').first().click();
+  await page.locator('#fitNps').selectOption('3');
+  await page.locator('#fitA').selectOption('Custom');
+  await page.locator('#fitB').selectOption('Custom');
+  await page.locator('#fitTA').fill('2');
+  await page.locator('#fitTB').fill('3');
+  await page.locator('#fitGap').fill('1/4');
+
+  // The B-12 drawing supplies the four marks. Spans, takeouts and cut measurements are test data.
+  for (const [mark,span] of [['01','60'],['02','72'],['03','84'],['04','96']]) {
+    await page.locator('#fitDistance').fill(span);
+    await calculate(fit);
+    await add(fit);
+    if (mark === '01') await page.locator('#newSpoolName').fill('B-12');
+    await page.locator('#pieceMark').fill('B-12-'+mark);
+    await page.locator('#pieceSchedule').fill('80');
+    await save(page);
+  }
+
+  const home=page.locator('#fieldNav [data-screen=dashboard]');
+  const tools=page.locator('#fieldNav [data-screen=toolDirectory]');
+  const records=page.locator('#fieldNav [data-screen=notes]');
+  const fill=page.locator('#pipeFillCard');
+  const totals=page.locator('#fillWorksheetTotals');
+  const pieces=page.locator('#fillWorksheetPieces');
+
+  async function cutSheet() {
+    await home.click();
+    await page.getByRole('button',{name:'Open cut sheet'}).click();
+    await page.locator('#sawFilter').selectOption('all');
+  }
+  async function record(action,mark,length,disposition='Cut',note='') {
+    await page.locator('#sawRows').getByRole('button',{name:action+' · '+mark,exact:true}).click();
+    await page.locator('#cutActual').fill(length);
+    await page.locator('#cutDisposition').selectOption(disposition);
+    await page.locator('#cutReworkNote').fill(note);
+    await page.getByRole('button',{name:'Save cut record'}).click();
+    await expect(page.locator('#cutRecordDialog')).toBeHidden();
+  }
+  async function worksheet() {
+    await tools.click();
+    await page.locator('#tabs [data-tab=formulas]').click();
+    await page.locator('#formulaWorkflows').getByRole('button',{name:'Planned vs. actual spool'}).click();
+    await expect(page.locator('#formulas')).toBeVisible();
+    await expect(page.locator('#pipe')).toBeHidden();
+    await fill.getByRole('button',{name:'Load current spool measurements'}).click();
+  }
+  async function checkTotals(actualLength,pairedLength,coverage) {
+    const boreArea=Math.PI*1.45**2;
+    const metalArea=Math.PI*(1.75**2-1.45**2);
+    const display=value=>Number(value.toPrecision(9)).toString();
+    const gallon=value=>display(boreArea*value/231)+' US gal';
+    const loaded=value=>display(value*(metalArea*.283+boreArea*62.4/1728))+' lb';
+    await expect(totals.getByRole('row',{name:/Pipe capacity/}).getByRole('cell'))
+      .toHaveText(['Pipe capacity',gallon(291),gallon(pairedLength),gallon(actualLength)]);
+    await expect(totals.getByRole('row',{name:/Filled pipe weight/}).getByRole('cell'))
+      .toHaveText(['Filled pipe weight',loaded(291),loaded(pairedLength),loaded(actualLength)]);
+    await expect(fill.locator('#fillResult')).toContainText(coverage);
+    await expect(pieces.getByRole('row',{name:/B-12-04/})).toContainText('Missing actual length');
+  }
+  async function saveRevision(revision) {
+    await fill.getByRole('button',{name:'Save worksheet revision'}).click();
+    await expect(fill.getByRole('status').filter({hasText:'Saved revision '+revision})).toBeVisible();
+  }
+
+  await cutSheet();
+  await record('Record actual cut','B-12-01','55');
+  await record('Record actual cut','B-12-02','66.75');
+  await record('Record actual cut','B-12-03','78.75');
+  await worksheet();
+  await page.locator('#fillBasis').selectOption('wall');
+  await page.locator('#fillOd').fill('3 1/2');
+  await page.locator('#fillWall').fill('0.3');
+  await calculate(fill);
+  const partial='3 of 4 measured pieces included · 1 missing actual length · 0 in rework';
+  await checkTotals(200.5,200.25,partial);
+  await expect(pieces.getByRole('row',{name:/B-12-01/})).toContainText('+0.25 in');
+  await saveRevision(1);
+
+  await cutSheet();
+  await record('Update cut record','B-12-01','55','Rework','Trim and recheck');
+  await worksheet();
+  await calculate(fill);
+  await checkTotals(145.5,145.5,'2 of 4 measured pieces included · 1 missing actual length · 1 in rework');
+  await expect(pieces.getByRole('row',{name:/B-12-01/})).toContainText('Rework · excluded');
+
+  await cutSheet();
+  await record('Update cut record','B-12-01','54.5','Cut','Trimmed and measured');
+  await worksheet();
+  await calculate(fill);
+  await checkTotals(200,200.25,partial);
+  await expect(pieces.getByRole('row',{name:/B-12-01/})).toContainText('-0.25 in');
+  await saveRevision(2);
+
+  await page.reload();
+  for (const [revision,actualLength,delta] of [[1,200.5,'+0.25 in'],[2,200,'-0.25 in']]) {
+    await records.click();
+    const folder=page.locator('#jobFolders > details').filter({hasText:'B-12 worksheet'});
+    if (!await folder.evaluate(el=>el.open)) await folder.locator('summary').click();
+    await folder.locator('.card').filter({hasText:'Spool worksheet · B-12 · Rev '+revision})
+      .getByRole('button',{name:'Open saved calculation'}).click();
+    await expect(page.locator('#formulas')).toBeVisible();
+    await expect(page.locator('#fillOd')).toHaveValue('3 1/2');
+    await expect(page.locator('#fillWall')).toHaveValue('0.3');
+    await checkTotals(actualLength,200.25,partial);
+    await expect(pieces.getByRole('row',{name:/B-12-01/})).toContainText(delta);
+  }
+});
