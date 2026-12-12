@@ -1750,6 +1750,188 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "lincoln-l61-960-332-twin-arc-cert-20250227",
+      "roadmapId": "P2-S-08",
+      "type": "SAW consumables certificate test points",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/c0bcaa8c6abc4ab8aff9759fad056c34?v=6966ef53#page=1",
+      "edition": "Lincoln Electric Certificate of Conformance No. 56350-6 dated February 27, 2025; AWS D1.8:2021 identified on certificate",
+      "section": "PDF p. 1, electrode/flux identification and Operating Settings, High and Low Heat Input Results columns",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "independently validated",
+      "applicability": "Two specific Lincoln Electric coupon test runs using 3/32 in (2.4 mm nominal) Lincolnweld L-61 with Lincolnweld 960 flux, twin-arc DC electrode positive (DC+), 1G on 1.00 in (25 mm nominal) plate, as welded. The two rows have the same listed electrode and flux lots but different plate grades.",
+      "units": "Nominal voltage V and current A; wire feed and travel in/min and cm/min; CTWD and diameter in and mm; manufacturer-reported average heat input kJ/in and kJ/mm; preheat and interpass °F. Unit pairs are recorded at publication precision.",
+      "consumable": {
+        "process": "SAW",
+        "electrode": "Lincolnweld L-61",
+        "electrodeClassification": "EM12K",
+        "diameterIn": 0.09375,
+        "diameterMmNominal": 2.4,
+        "flux": "Lincolnweld 960",
+        "fluxClassification": "EN ISO 14174 S A AB 1 66 AC H5",
+        "fluxElectrodeClassification": "AWS A5.17 F7A2-EM12K",
+        "certificateReportedLotClasses": "Flux F2 and electrode S4 per AWS A5.01, as stated on the certificate",
+        "testPolarity": "DCEP (certificate DC+)",
+        "configuration": "Twin Arc",
+        "position": "1G",
+        "condition": "As-welded",
+        "plateThicknessIn": 1,
+        "plateThicknessMmNominal": 25
+      },
+      "operatingPoints": [
+        {
+          "label": "High heat input test",
+          "electrodeLot": "19331248",
+          "fluxLot": "19322773",
+          "baseMaterial": "ASTM A572 Grade 50",
+          "nominalVoltageV": 29.5,
+          "nominalCurrentA": 750,
+          "wireFeedInMin": 98,
+          "wireFeedCmMin": 249,
+          "travelInMin": 24,
+          "travelCmMin": 61,
+          "ctwdIn": 1.25,
+          "ctwdMm": 32,
+          "reportedAverageHeatInputKjIn": 55.3,
+          "reportedAverageHeatInputKjMm": 2.2,
+          "passes": 14,
+          "layers": 7,
+          "reportedPreheatF": 250,
+          "reportedInterpassF": 450
+        },
+        {
+          "label": "Low heat input test",
+          "electrodeLot": "19331248",
+          "fluxLot": "19322773",
+          "baseMaterial": "ASTM A36",
+          "nominalVoltageV": 28,
+          "nominalCurrentA": 500,
+          "wireFeedInMin": 56,
+          "wireFeedCmMin": 142,
+          "travelInMin": 26,
+          "travelCmMin": 66,
+          "ctwdIn": 1,
+          "ctwdMm": 25,
+          "reportedAverageHeatInputKjIn": 32.3,
+          "reportedAverageHeatInputKjMm": 1.3,
+          "passes": 28,
+          "layers": 13,
+          "reportedPreheatF": 65,
+          "reportedInterpassF": 250
+        }
+      ],
+      "unreported": {
+        "depositionRate": null,
+        "individualWireCurrent": null,
+        "wireFeedBasis": null,
+        "dutyCycle": null
+      },
+      "evidence": "Certificate Operating Settings lists nominal electrical values and separately labels average heat input. Treat the two result columns as discrete published test points. The publication does not state a current split or whether the wire-feed number is per electrode. The separate flux sheet supplies classifications for the named pairing; its AC designation does not change the certificate's DC+ setup.",
+      "corroboration": [
+        {
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/9cdaf381057d4a2f946190181ac940c7?v=9f9a2ee7#page=1",
+          "edition": "Lincoln Electric 960-EN-15/03/24",
+          "section": "PDF p. 1, Classification table",
+          "scope": "Confirms the 960/L-61 wire and flux classifications; laboratory operating rows are from the separately cited certificate."
+        },
+        {
+          "sourceUrl": "https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-the-difference-between-heat-input-and-arc-energy",
+          "section": "Arc energy and Heat input",
+          "scope": "Supports calculation from voltage, current and travel, with the distinction between electrical arc energy and efficiency-adjusted heat input."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://www.reddit.com/r/Welding/comments/1wehxny/flux_welder_turned_saw_welder_if_any_would_have/",
+        "section": "September 12, 2026 thread, author's reply about roller setup",
+        "observation": "A contributor described a rotating SAW setup and asked how to troubleshoot tracking when the tank walks. The report supplies no equipment diameter or validated procedure. It illustrates the need to keep linear travel and positioner behavior distinct; no comment settings or remedies are adopted."
+      },
+      "fieldQuestion": "Can these two SAW entries be compared in an arc-energy calculator without treating them as a tunable range or transferring them to a rotary setup?",
+      "limitations": "A manufacturer coupon certificate does not establish a production setting window, production WPS, welder qualification, single-wire settings, rotary recommendations or duty cycle. Do not interpolate or mix columns. The nominal-energy arithmetic is a rounding cross-check, not a reproduction of measurement and not a claim about per-wire energy or process efficiency. User-entered weld path and equipment data are required for rotary travel conversions.",
+      "readiness": "Reference-only discrete test observations. Integration may present the inputs and arithmetic in Welding Heat Input Calculator and show travel as a manual input example in Rotary welding speed. No preset, automatic feed/current inference, duty cycle or deposition autofill.",
+      "workedTests": [
+        {
+          "description": "High heat input test nominal electrical energy in kJ/in, compared at certificate precision",
+          "input": {
+            "amps": 750,
+            "volts": 29.5,
+            "travelInMin": 24
+          },
+          "expected": 55.3,
+          "actual": 55.3,
+          "passed": true
+        },
+        {
+          "description": "High heat input test nominal electrical energy in kJ/mm using the published rounded metric travel",
+          "input": {
+            "amps": 750,
+            "volts": 29.5,
+            "travelCmMin": 61
+          },
+          "expected": 2.2,
+          "actual": 2.2,
+          "passed": true
+        },
+        {
+          "description": "High heat input test wire feed conversion to whole cm/min",
+          "input": {
+            "inMin": 98
+          },
+          "expected": 249,
+          "actual": 249,
+          "passed": true
+        },
+        {
+          "description": "High heat input test travel conversion to whole cm/min",
+          "input": {
+            "inMin": 24
+          },
+          "expected": 61,
+          "actual": 61,
+          "passed": true
+        },
+        {
+          "description": "Low heat input test nominal electrical energy in kJ/in, compared at certificate precision",
+          "input": {
+            "amps": 500,
+            "volts": 28,
+            "travelInMin": 26
+          },
+          "expected": 32.3,
+          "actual": 32.3,
+          "passed": true
+        },
+        {
+          "description": "Low heat input test nominal electrical energy in kJ/mm using the published rounded metric travel",
+          "input": {
+            "amps": 500,
+            "volts": 28,
+            "travelCmMin": 66
+          },
+          "expected": 1.3,
+          "actual": 1.3,
+          "passed": true
+        },
+        {
+          "description": "Low heat input test wire feed conversion to whole cm/min",
+          "input": {
+            "inMin": 56
+          },
+          "expected": 142,
+          "actual": 142,
+          "passed": true
+        },
+        {
+          "description": "Low heat input test travel conversion to whole cm/min",
+          "input": {
+            "inMin": 26
+          },
+          "expected": 66,
+          "actual": 66,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
