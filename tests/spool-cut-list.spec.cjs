@@ -265,7 +265,7 @@ test('active spool saw sheet sends only the first of two risers to fit-up offlin
   await page.locator('#sawFilter').selectOption('all');
   await expect(names).toHaveText(['Riser #1','Riser #2']);
   await expect(saw.locator('.sawRow').first().getByText('Cut',{exact:true})).toBeVisible();
-  await expect(saw.getByRole('button')).toHaveCount(1);
+  await expect(saw.getByRole('button',{name:/^Mark .* cut$/})).toHaveCount(1);
   await page.reload();
   await expect(page.locator('#homeSpoolNext')).toContainText('Next cut · Riser #2');
   const fit=page.getByRole('button',{name:'Next fit-up · Riser #1'});
@@ -277,4 +277,47 @@ test('active spool saw sheet sends only the first of two risers to fit-up offlin
   await expect(saw).toHaveText('No remaining cuts on this spool.');
   await home.click(); await job(page,'Other job');
   await expect(openSheet).toBeHidden();
+});
+
+test('actual cut and trimming keep two risers on separate offline paths',async({page,context})=>{
+  await start(page,context); await job(page,'Utility room'); await pipe(page);
+  const card=page.locator('#offsetLayoutCard');
+  await card.locator('summary').first().click();
+  await page.locator('#layoutUnit').selectOption('mm');
+  await page.locator('#layoutRise').fill('300'); await page.locator('#layoutRun').fill('400');
+  await page.locator('#layoutSize').selectOption('2'); await page.locator('#layoutGap').fill('2');
+  await calculate(card); await add(card);
+  await page.locator('#newSpoolName').fill('Supply');
+  await page.locator('#pieceMark').fill('Riser'); await page.locator('#pieceQty').fill('2');
+  await page.locator('#pieceSchedule').fill('40'); await save(page);
+  const home=page.locator('#fieldNav [data-screen=dashboard]');
+  const openSheet=page.getByRole('button',{name:'Open cut sheet'});
+  await home.click(); await openSheet.click();
+  const saw=page.locator('#sawRows');
+  async function record(name,length,disposition,note='') {
+    await saw.getByRole('button',{name}).click();
+    await page.locator('#cutActual').fill(length);
+    await page.locator('#cutDisposition').selectOption(disposition);
+    await page.locator('#cutReworkNote').fill(note);
+    await page.getByRole('button',{name:'Save cut record'}).click();
+    await expect(page.locator('#cutRecordDialog')).toBeHidden();
+  }
+  await record('Record actual cut · Riser #1','448','Rework','Trim and recheck');
+  await record('Record actual cut · Riser #2','445.2','Cut');
+  await expect(saw.locator('strong')).toHaveText(['Riser #1']);
+  await expect(saw).toContainText('448 mm · 2.8 mm long');
+  await expect(saw).toContainText('Trim and recheck');
+  await page.reload();
+  await expect(page.locator('#homeSpoolNext')).toContainText('Rework · Riser #1');
+  await page.getByRole('button',{name:'Next fit-up · Riser #2'}).click();
+  await expect(page.getByLabel('Status for Riser #2')).toHaveValue('Cut');
+  await expect(page.locator('#spoolPieces')).toContainText('Actual · 445.2 mm');
+  await home.click(); await openSheet.click();
+  await expect(saw.locator('strong')).toHaveText(['Riser #1']);
+  await record('Update cut record · Riser #1','445.2','Cut','Trimmed and rechecked');
+  await expect(saw).toHaveText('No remaining cuts on this spool.');
+  await page.locator('#sawFilter').selectOption('all');
+  await expect(saw.locator('.sawRow').first()).toContainText('Initial cut · 448 mm');
+  await home.click();
+  await expect(page.getByRole('button',{name:'Next fit-up · Riser #1'})).toBeVisible();
 });
