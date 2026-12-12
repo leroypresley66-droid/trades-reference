@@ -1,7 +1,8 @@
 (() => {
   const byId = id => document.getElementById(id);
   const query = byId('codeLibrarySearch');
-  const groups = [...document.querySelectorAll('#codes .codeLibraryGroup')];
+  const browse = byId('codeLibraryBrowse');
+  const groups = [...browse.querySelectorAll('.codeLibraryGroup')];
   const sections = 'i ii iii iv v vi vii viii ix x xi xii xiii'.split(' ');
   const filler = new Set('a an and are can cover covers do does find for give how i in information is look looking me of on please show tell the to up what where which about'.split(' '));
 
@@ -22,11 +23,10 @@
   }
 
   const entries = groups.flatMap(group => {
-    const heading = group.querySelector('h3').textContent;
-    let family = '';
-    if (heading.startsWith('BPVC')) family = 'asme bpvc';
-    if (heading.startsWith('B31')) family = 'asme b31';
-    return [...group.querySelectorAll('.codeLibraryEntry')].map(node => {
+    const category = group.closest('.codeCategory').querySelector(':scope > summary').textContent;
+    const subgroup = group.querySelector(':scope > summary')?.textContent;
+    const heading = subgroup ? category + ' · ' + subgroup : category;
+    return [...group.querySelectorAll(':scope > .codeLibraryEntry')].map(node => {
       const title = node.querySelector('strong')?.textContent || node.querySelector('p').firstChild.textContent;
       const body = [...node.querySelector('p').childNodes].map(child => child.textContent).join(' ');
       const descriptor = node.dataset;
@@ -35,7 +35,7 @@
       return {
         node, heading, identifier,
         title: new Set(terms(title)),
-        words: new Set(terms([family, heading, body, identifier, edition?.year, descriptor.edition, identifier && 'code pdf', node.dataset.keywords].join(' ')))
+        words: new Set(terms([heading, body, identifier, edition?.year, descriptor.edition, identifier && 'code pdf', node.dataset.keywords].join(' ')))
       };
     });
   });
@@ -86,7 +86,7 @@
       retry.type = 'button';
       retry.textContent = 'Retry page';
       const pdf = document.createElement('a');
-      pdf.href = base + doc.file;
+      pdf.href = doc.fullPdf || base + doc.file;
       pdf.target = '_blank';
       pdf.rel = 'noopener noreferrer';
       pdf.textContent = 'Original PDF · ' + doc.title;
@@ -136,7 +136,18 @@
     const designator = terms(entry.identifier).filter(w => !['asme', 'bpvc', 'aws', 'api', 'nfpa', 'cfr'].includes(w));
     const exact = first && (designator.length > 0 && designator.every(w => words.includes(w)) ||
       (entry.identifier === 'NFPA 70' && words.includes('nec')));
-    if (doc && (!years.length || years.includes(doc.year))) container.append(makeReader(doc, exact));
+    if (doc && (!years.length || years.includes(doc.year))) {
+      if (doc.fullPdf) {
+        const pdfLink = document.createElement('a');
+        pdfLink.className = 'code-full-pdf';
+        pdfLink.href = doc.fullPdf;
+        pdfLink.target = '_blank';
+        pdfLink.rel = 'noopener noreferrer';
+        pdfLink.textContent = 'Open complete PDF · ' + doc.title + ' · ' + doc.sizeMb + ' MB';
+        container.append(pdfLink);
+      }
+      container.append(makeReader(doc, exact));
+    }
 
     if (info.onlinePdf && (!years.length || years.includes(info.edition))) {
       const panel = document.createElement('details');
@@ -189,7 +200,7 @@
   function lookup() {
     const active = Boolean(query.value.trim());
     const found = active ? matches(query.value) : [];
-    groups.forEach(group => { group.hidden = active; });
+    browse.hidden = active;
     byId('historicalCodeNote').hidden = active;
     byId('codeSearchResults').replaceChildren(...found.map((entry, i) => answer(entry, query.value, i === 0)));
     if (active && !found.length) {

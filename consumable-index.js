@@ -103,9 +103,87 @@ const consumableIndex = (() => {
       ['Size', 'Current range'], record.currentRanges.map(row => [electrodeSize(row), row.minA + '–' + row.maxA + ' A']), record.sourceUrl);
   }
 
+  // Only reviewed product/market matches may combine nominal inch and metric rows.
+  const comparisonId = 'lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310';
+  const comparisons = new Map();
+  function currentComparison(record, size, polarity) {
+    const sources = [];
+    const publications = new Set();
+    for (const table of record.sourceTables) {
+      const row = table.currentRanges.find(r => r.polarities.includes(polarity) &&
+        (r.diameterIn != null ? r.diameterIn === size.diameterIn :
+          Number.isFinite(size.nominalDiameterMm) && r.diameterMm === size.nominalDiameterMm));
+      if (!row || !Number.isFinite(row.minA) || !Number.isFinite(row.maxA) ||
+          row.minA <= 0 || row.minA > row.maxA || !table.edition || !table.sourceUrl) continue;
+      const document = table.sourceUrl.split(/[?#]/)[0];
+      if (publications.has(document) || sources.some(s => s.table.edition === table.edition || s.table.key === table.key)) continue;
+      publications.add(document);
+      sources.push({table, row});
+    }
+    if (!sources.length) return null;
+    const section = element('section', '');
+    section.append(element('strong', polarity + ' · ' + sources.length + (sources.length === 1 ? ' publication' : ' publications')));
+    if (sources.length > 1) {
+      const reference = record.calculatedReference;
+      const checked = reference.ranges.find(r => r.diameterIn === size.diameterIn);
+      if (polarity !== reference.polarity || !checked || sources.length !== checked.count ||
+          !sources.every(s => checked.sourceKeys.includes(s.table.key))) return null;
+      const lows = sources.map(s => s.row.minA);
+      const highs = sources.map(s => s.row.maxA);
+      const mean = values => +(values.reduce((a, b) => a + b, 0) / values.length).toFixed(2);
+      const low = mean(lows), high = mean(highs);
+      const start = Math.max(...lows), end = Math.min(...highs);
+      if (low !== checked.meanMinA || high !== checked.meanMaxA) return null;
+      const conflict = Math.min(...lows) !== start || Math.max(...highs) !== end;
+      section.append(element('p', 'Calculated average ' + low + '–' + high + ' A'),
+        element('p', (conflict ? 'Published ranges differ. ' : 'Published ranges agree. ') +
+          (start > end ? 'No common range.' : 'Common overlap ' + start + '–' + end + ' A')));
+    }
+    for (const {table, row} of sources) {
+      const line = element('div', row.minA + '–' + row.maxA + ' A · ');
+      const link = sourceLink(table.sourceUrl);
+      link.textContent = table.edition + (row.diameterMm ? ' · ' + row.diameterMm + ' mm' : '');
+      line.append(link);
+      section.append(line);
+    }
+    return section;
+  }
+
+  function addComparison(record) {
+    const catalog = record.sourceTables.find(t => t.key === 'catalog');
+    for (const size of catalog.currentRanges) {
+      const title = record.product + ' · E6010 ' + electrodeSize(size);
+      const panel = element('details', '');
+      panel.append(element('summary', title), element('p', record.applicability));
+      const options = new Map();
+      for (const polarity of size.polarities) {
+        const section = currentComparison(record, size, polarity);
+        if (!section) continue;
+        options.set(polarity, section);
+        panel.append(section);
+      }
+      if (!options.size) continue;
+      const note = element('p', 'Comparison only. Each publication counts once per endpoint. Follow the applicable WPS and manufacturer limits. No thickness adjustment or automatic setting.');
+      panel.append(note);
+      const label = 'E6010 ' + electrodeSize(size) + ' · Fleetweld 5P+';
+      comparisons.set(label, {title, options, note});
+      entries.push({panel, terms: normalize([title, 'SMAW stick all positions mild steel carbon steel', ...options.keys()].join(' '))});
+      results.append(panel);
+    }
+  }
+
   function showStickRange() {
     if ($('industrialProcess').value !== 'SMAW' || $('indGas').value !== 'None') return false;
     const material = $('industrialMaterial').value;
+    const wire = $('indWire').value;
+    if (material === 'Carbon steel' && wire.endsWith(' · Fleetweld 5P+')) {
+      const entry = comparisons.get(wire);
+      const section = entry?.options.get($('indPol').value);
+      const out = $('recResult');
+      if (section) out.replaceChildren(element('strong', entry.title), section.cloneNode(true), entry.note.cloneNode(true));
+      else out.textContent = 'No reviewed Fleetweld 5P+ range available for this size and polarity.';
+      return true;
+    }
     if (!material.startsWith('Stainless steel ')) return false;
     const grades = material.slice('Stainless steel '.length).split('/');
     const [classification, size] = $('indWire').value.split(' ');
@@ -139,6 +217,7 @@ const consumableIndex = (() => {
       return;
     }
     for (const record of records) {
+      if (record.id === comparisonId && record.verificationStatus.startsWith('source-checked')) addComparison(record);
       if (reviewedRods.has(record.id) && /^(source-checked|independently validated)/.test(record.verificationStatus)) {
         addRod(record);
       }

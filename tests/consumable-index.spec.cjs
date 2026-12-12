@@ -12,7 +12,7 @@ test('offline wire search and interpolation preserve the settings form', async (
   await page.locator('#browseConsumables').click();
   const query = page.locator('#consumableQuery');
   await expect(query).toBeFocused();
-  await expect(page.locator('#consumableCount')).toContainText('20 matching charts');
+  await expect(page.locator('#consumableCount')).toContainText('24 matching charts');
   await query.fill('E71T-1 .045 C25 Lincoln 71');
   const result = page.locator('#consumableResults details:visible');
   await expect(result).toHaveCount(2);
@@ -38,7 +38,7 @@ test('offline wire search and interpolation preserve the settings form', async (
 
 test('SMAW ranges match product, material, diameter, gas, polarity and position', async ({page}) => {
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toContainText('20 matching charts');
+  await expect(page.locator('#consumableCount')).toContainText('24 matching charts');
   await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
   await page.locator('#tabs [data-tab="welding"]').click();
   await page.locator('#weldSettingsCard > summary').click();
@@ -62,7 +62,7 @@ test('SMAW ranges match product, material, diameter, gas, polarity and position'
     }
   }
   await page.reload();
-  await expect(page.locator('#consumableCount')).toContainText('20 matching charts');
+  await expect(page.locator('#consumableCount')).toContainText('24 matching charts');
   await expect(page.locator('#indWire')).toHaveValue('E316L-16 3/16 in');
   await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
   await page.locator('#tabs [data-tab="welding"]').click();
@@ -78,4 +78,64 @@ test('SMAW ranges match product, material, diameter, gas, polarity and position'
   await select('indGas','100% Argon');
   await calculate.click();
   await expect(output).not.toContainText('120–185');
+});
+
+test('offline Fleetweld comparisons keep distinct editions, polarity and saved selection', async ({page, context}) => {
+  await page.goto('/index.html');
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('#consumableCount')).toContainText('24 matching charts');
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  const select = (id, value) => page.locator('#' + id).selectOption(value);
+  const calculate = page.getByRole('button', {name:'Calculate starting settings', exact:true});
+  const output = page.locator('#recResult');
+  await select('industrialProcess', 'SMAW');
+  await select('industrialMaterial', 'Carbon steel');
+  await select('industrialThickness', '3/8 in');
+  await select('indPos', 'Vertical');
+  await select('indPol', 'DCEP');
+  await select('indWire', 'E6010 1/8 in');
+  await calculate.click();
+  await expect(output).not.toContainText('Calculated average');
+  for (const [size, average, overlap, count] of [
+    ['3/32','45–77.5','50–70',2],['5/32','93.33–175','100–175',3],
+    ['3/16','140–225','140–225',2],['1/8','68.33–131.67','75–130',3]
+  ]) {
+    await select('indWire', 'E6010 ' + size + ' in · Fleetweld 5P+');
+    await select('indGas', 'None');
+    await select('indPol', 'DCEP');
+    await calculate.click();
+    await expect(output).toContainText('Calculated average ' + average + ' A');
+    await expect(output).toContainText('Common overlap ' + overlap + ' A');
+    await expect(output.locator('a')).toHaveCount(count);
+    await expect(output.locator('table')).toHaveCount(0);
+    await select('indPol', 'DCEN');
+    await calculate.click();
+    await expect(output).not.toContainText('Calculated average');
+    await expect(output).toContainText(size === '3/16' ? 'No reviewed' : 'DCEN · 1 publication');
+  }
+  await select('indPol','AC');
+  await calculate.click();
+  await expect(output).toContainText('No reviewed');
+  await select('indPol','DCEP');
+  await calculate.click();
+  await expect(output).toContainText('Published ranges differ');
+  await expect(output.locator('section div').filter({hasText:'65–130 A'})).toHaveCount(2);
+  await expect(output).toContainText('75–135 A');
+  const rendered = await output.locator('section').textContent();
+  await page.locator('#browseConsumables').click();
+  await page.locator('#consumableQuery').fill('Lincoln 5P+ 1/8 DCEP');
+  const result = page.locator('#consumableResults details:visible');
+  await expect(result).toHaveCount(1);
+  await result.locator('summary').click();
+  await expect(result.locator('section').first()).toHaveText(rendered);
+  await expect(result.locator('section').last()).toContainText('DCEN · 1 publication');
+  await page.locator('#consumableQuery').fill('5P+ 3/16 DCEN');
+  await expect(result).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('#indWire')).toHaveValue('E6010 1/8 in · Fleetweld 5P+');
+  await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
 });
