@@ -2077,7 +2077,7 @@
       ],
       "corroboration": "The catalog and European sheet both list ED010278 for nominal 3.2 × 350 mm. Despite this stock number match the European DCEP limits agree with the older guide and differ from the catalog. All three publications are from Lincoln.",
       "conflicts": [
-        "At 1/8 in DCEP the catalog gives 75–135 A and the guide gives 65–130 A. The catalog also differs at 3/32 and 5/32 in. Never combine endpoints, average them or substitute the overlap.",
+        "At 1/8 in DCEP the catalog gives 75–135 A and the guide gives 65–130 A. The catalog also differs at 3/32 and 5/32 in. Use the calculated average for comparison and keep each published range visible.",
         "DCEN appears for only the first three catalog sizes. The guide and European sheet show DCEP only. An omitted polarity is not a zero or a universal prohibition."
       ],
       "fieldObservation": {
@@ -2087,7 +2087,7 @@
         "scope": "Numerical comparison only. The post establishes neither product limits nor weld acceptance."
       },
       "limitations": "Published ranges only. No voltage, feed, travel, deposition, duty rating, thickness selection or qualification inferred. Keep the app’s stickRoot simulator case separate. No transfer to generic E6010 or Fleetweld 5P.",
-      "readiness": "Source comparison only. Show each edition separately in the index. Hold automatic settings until Lincoln confirms the applicable market, package and revision, followed by integration review and tests.",
+      "readiness": "Display calculated averages alongside the individual editions and shared intervals after integration review. Keep automatic settings on hold pending product and market confirmation.",
       "workedTests": [
         {
           "input": "1/8 in × 25.4 mm/in, exact dimension then one-decimal label in mm",
@@ -2286,8 +2286,92 @@
           "expected": "held",
           "actual": "held",
           "passed": true
+        },
+        {
+          "input": "1/8 in DCEP, three publications including two identical ranges. Calculated low, high and shared interval in A.",
+          "expected": [
+            68.33,
+            131.67,
+            75,
+            130
+          ],
+          "actual": [
+            68.33,
+            131.67,
+            75,
+            130
+          ],
+          "passed": true
         }
-      ]
+      ],
+      "calculatedReference": {
+        "label": "Calculated average",
+        "method": "Equal weight per distinct publication for each endpoint. Divide sums by publication count before rounding to two decimals. Shared interval is the intersection of the original rows.",
+        "parameter": "current",
+        "unit": "A",
+        "polarity": "DCEP",
+        "scope": "Fleetweld 5P+ only. Use the catalog's nominal metric designations for the two matching EU rows. No second DCEN source.",
+        "ranges": [
+          {
+            "diameterIn": 0.09375,
+            "sourceKeys": [
+              "catalog",
+              "guide"
+            ],
+            "count": 2,
+            "lowSumA": 90,
+            "highSumA": 155,
+            "meanMinA": 45,
+            "meanMaxA": 77.5,
+            "sharedMinA": 50,
+            "sharedMaxA": 70
+          },
+          {
+            "diameterIn": 0.125,
+            "sourceKeys": [
+              "catalog",
+              "guide",
+              "europe"
+            ],
+            "count": 3,
+            "lowSumA": 205,
+            "highSumA": 395,
+            "meanMinA": 68.33,
+            "meanMaxA": 131.67,
+            "sharedMinA": 75,
+            "sharedMaxA": 130
+          },
+          {
+            "diameterIn": 0.15625,
+            "sourceKeys": [
+              "catalog",
+              "guide",
+              "europe"
+            ],
+            "count": 3,
+            "lowSumA": 280,
+            "highSumA": 525,
+            "meanMinA": 93.33,
+            "meanMaxA": 175,
+            "sharedMinA": 100,
+            "sharedMaxA": 175
+          },
+          {
+            "diameterIn": 0.1875,
+            "sourceKeys": [
+              "catalog",
+              "guide"
+            ],
+            "count": 2,
+            "lowSumA": 280,
+            "highSumA": 450,
+            "meanMinA": 140,
+            "meanMaxA": 225,
+            "sharedMinA": 140,
+            "sharedMaxA": 225
+          }
+        ]
+      }
     }
   ],
   "backlog": [
