@@ -2,7 +2,8 @@ const { test, expect } = require('@playwright/test');
 
 test('the stand-alone Codes tab links all six complete B31 editions', async ({ page, context }) => {
   await context.route('https://archive.org/**', route => route.abort());
-  await page.goto('/');
+  await page.goto('/index.html');
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
   await page.locator('#tabs [data-tab="codes"]').click();
 
   const group = page.locator('#codes .codeLibraryGroup').filter({
