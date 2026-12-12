@@ -115,6 +115,13 @@ const rotaryPassLog = (() => {
     if(last?.machine)applySetup(last);
     updatePreview();
     $('rotaryNextPass').textContent = log?.complete ? 'Joint marked complete' : 'Pass ' + (count+1);
+    const procedure = $('jointProcedure');
+    procedure.hidden = !joint;
+    const draft = joint && procedureQuick.linkedDraft(folder.id,joint);
+    procedure.textContent = draft
+      ? 'Open draft · ' + draft.fields.number + ' rev ' + (draft.fields.revision || '0')
+      : 'Draft procedure for this joint';
+    procedure.onclick = () => procedureQuick.openJoint(folder.id,joint);
     $('jointCompletion').hidden = !log?.joint;
     $('jointCompletion').textContent = log?.complete ? 'Reopen joint' : 'Mark joint complete';
     $('logSave').disabled = !!log?.complete;

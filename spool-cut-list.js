@@ -443,5 +443,13 @@ const spoolCutList = (() => {
     } catch (error) { $('pieceError').textContent = error.message; }
     finally { $('pieceSave').disabled = false; }
   };
-  return {render,open,valid,jointInfo};
+  function procedureContext(folder,link) {
+    const label = jointInfo(folder,link);
+    const piece = getEntry(folder,link.spoolId).spool.pieces.find(item => item.id === link.pieceId);
+    const {card,values} = piece.task;
+    const gap = values[{fitCard:'fitGap',rollingCard:'rollGap',offset45Card:'offset45Gap'}[card]];
+    return {label,nps:values[cards[card].size],schedule:piece.schedule,
+      plannedGap:gap ? gap + ' ' + piece.unit : ''};
+  }
+  return {render,open,valid,jointInfo,procedureContext};
 })();
