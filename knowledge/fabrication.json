@@ -1285,6 +1285,374 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "mi-b401-ps-036-b12-spool-bom-rev0",
+      "roadmapId": "P3-F-07",
+      "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+      "edition": "Drawing PS-036-B-12, revision 0, title-block date 11/05/07 (as printed), Job B401",
+      "section": "PDF page 12 of 19, drawing sheet 1 of 1, ISO View, Plan View, Sections A–A and B–B, Bill of Material and title block",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "topicFamily": "Spool material quantities and drawing takeoff",
+      "applicability": "Training example for independently reconciling a dimensional offshore utility vessel bilge spool sheet with its material list. This example covers B-12, pipe class 2 on this drawing, only.",
+      "units": {
+        "quantity": "pieces",
+        "nominalPipeSize": "in",
+        "dimensions": "ft and in; bracketed decimal inch labels"
+      },
+      "drawing": {
+        "publisher": "Fisheries and Marine Institute of Memorial University of Newfoundland",
+        "publicationContext": "Marine Mechanical Design sample projects",
+        "publisherIndexUrl": "https://www.mi.mun.ca/programs/marinemechanicaldesign/sampleprojects/",
+        "number": "PS-036-B-12",
+        "revision": "0",
+        "dateAsPrinted": "11/05/07",
+        "sheet": "1 of 1",
+        "pdfPage": 12,
+        "pdfSha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+        "scale": "N.T.S.",
+        "reuse": "Public source link only; no redistribution license verified."
+      },
+      "fieldQuestion": "Before assigning piece marks or pulling fittings for one spool, does an independent trace of the ISO match the bill of material?",
+      "traceFromUpperFlange": [
+        "06",
+        "01",
+        "05",
+        "02",
+        "05",
+        "03",
+        "05",
+        "04",
+        "06"
+      ],
+      "billOfMaterial": {
+        "pipe": {
+          "nominalSizeIn": 3,
+          "schedule": 80,
+          "count": 4,
+          "pieceMarks": [
+            "B-12-01",
+            "B-12-02",
+            "B-12-03",
+            "B-12-04"
+          ]
+        },
+        "elbows": {
+          "item": "05",
+          "type": "90° butt-weld elbow",
+          "nominalSizeIn": 3,
+          "schedule": 80,
+          "count": 3
+        },
+        "flanges": {
+          "item": "06",
+          "type": "raised-face slip-on flange",
+          "nominalSizeIn": 3,
+          "classification": "150 as listed",
+          "count": 2
+        }
+      },
+      "calculation": "Trace one view from end to end. Tally each labeled instance once by item number and compare with the bill of material. Use plan or sections to confirm ambiguous labels. Keep interfaces separate from piece counts; an interface tally is not a weld count.",
+      "dimensionNote": "Plan View item 03 span shows 9 ft 11 3/4 in and bracketed 119.77. Converting the fractional label gives 119.75 in, a difference of 0.02 in. Keep both labels and verify the controlling value and work tolerance from the job documents before any cut. Section A–A shows a 1/2 in insertion note for the illustrated slip-on detail. No universal insertion value is inferred.",
+      "corroboration": {
+        "sourceUrl": "https://www.pfi-institute.org/media/files/ES-44.pdf#page=2",
+        "edition": "Pipe Fabrication Institute ES-44, April 2023 revision",
+        "section": "Drafting Practices Standard §§3.1–3.4, spool drawings and material listing",
+        "scope": "Advisory support for reading a non-scale spool drawing by its dimensions and reconciling size, item and quantity. B-12 values come from the Marine Institute sheet."
+      },
+      "fieldLead": {
+        "sourceUrl": "https://www.reddit.com/r/pipefitter/comments/1ov8qgq",
+        "date": "2025-11-12",
+        "reported": "The apprentice reported difficulty recognizing the fitting angle when a print turns up or down. Another contributor described bending wire along the spool directions to visualize it.",
+        "use": "Motivated cross-checking the isometric against section and plan views. The forum fitting angles and photo are not used for the B-12 tally."
+      },
+      "limitations": "This sample has a blank approval field. The BOM has no final cut-length column and the sheet does not establish the actual fitting lot takeoffs, job weld gaps, kerf, or fabrication allowances. Do not scale the drawing, resolve rounded dimension labels by assumption, or use this record as a cut list, purchase authorization, or weld specification. No code or production qualification claim.",
+      "readiness": "Source-linked training example for spool cut-list and material verification. Preserve the piece marks and fitting tally in a read-only example. Integration review is required before any app publication.",
+      "workedTests": [
+        {
+          "input": "Upper-to-lower flange balloon trace grouped by item",
+          "expected": "01–04 once each, 05 three times, 06 twice",
+          "actual": "01–04 once each, 05 three times, 06 twice",
+          "passed": true
+        },
+        {
+          "input": "Filter that trace to pipe items 01–04",
+          "expected": "01, 02, 03, 04 in sequence",
+          "actual": "01, 02, 03, 04 in sequence",
+          "passed": true
+        },
+        {
+          "input": "Aggregate BOM count grouped as pipe, elbows, and flanges",
+          "expected": "4, 3, 2",
+          "actual": "4, 3, 2",
+          "passed": true
+        },
+        {
+          "input": "Adjacent pipe-elbow and pipe-flange components",
+          "expected": "6 and 2 interfaces respectively",
+          "actual": "6 and 2 interfaces respectively",
+          "passed": true
+        },
+        {
+          "input": "Synthetic trace with one item 05 occurrence omitted",
+          "expected": "one missing item 05",
+          "actual": "one missing item 05",
+          "passed": true
+        },
+        {
+          "input": "Compare item 03 labels 9 ft 11 3/4 in and 119.77 in",
+          "expected": "119.75 in versus 119.77 in, 0.02 in difference",
+          "actual": "119.75 in versus 119.77 in, 0.02 in difference",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "bray-30-31-nps4-disc-fit-201903",
+      "roadmapId": "P3-F-06",
+      "type": "Manufacturer drawing and field fit check",
+      "sourceUrl": "https://www.bray.com/docs/default-source/specifications/weights-dimensions/series-30-31-weights-dimensions.pdf#page=1",
+      "section": "PDF p. 1 (printed p. 6), NPS 4 / DN 100 rows and Series 30 Wafer and Series 31 Lug views, dimensions B and K.",
+      "edition": "Bray International SR Drawing #30/31-2/12-in, issue mark 03_2019.",
+      "verifiedOn": "2026-12-10",
+      "accessedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "applicability": "Standard Bray Series 30 wafer and Series 31 lug resilient-seated butterfly valves, NPS 4 (DN 100), from the identified reference drawing. Confirm exact ordered series, seat, facing and certified dimension drawing before spool fabrication or replacement.",
+      "units": {
+        "valveSize": "NPS in / DN mm (nominal designations)",
+        "faceToFace": "in / mm",
+        "discChord": "in / mm",
+        "boreAndMargin": "in in the worked example"
+      },
+      "dimensions": {
+        "nps": 4,
+        "dn": 100,
+        "faceToFaceBIn": 2,
+        "faceToFaceBMm": 50.8,
+        "discChordKIn": 3.57,
+        "discChordKMm": 91
+      },
+      "evidence": "On both plan views B spans the face-to-face thickness in the flow direction. K is identified by the sheet as the disc chord at the valve face. Use the nominal dimensions as two separate checks. Bray's installation manual, §§3–4, compares the fully open disc chord with the adjacent flange ID and calls for checking full rotation with the valve centered.",
+      "corroboration": [
+        "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5",
+        "https://www.bray.com/valves-actuators-controls/butterfly-valves/resilient-seated/series-30-31-resilient-seated-butterfly-valve"
+      ],
+      "fieldQuestion": "How much axial space does this specific 4 in butterfly valve occupy, and can the disc clear both adjoining bores?",
+      "fieldChecklist": [
+        "Identify the actual valve by series and size. Reserve nominal dimension B between the mating faces for the valve body. Confirm the required installed spacing, flange details and any sealing allowances from the approved drawing and applicable instructions.",
+        "Measure the smallest opening that the disc sees on each side, including restrictions at lining, flange throat or adjoining piping. Compare the smaller measured opening with dimension K in the same units. A zero or negative diametral difference fails the preliminary screen.",
+        "Check alignment and full disc travel with the valve centered under the applicable installation instructions. Also confirm flange compatibility, hardware and access for service. Equal nominal body length alone cannot approve a wafer-to-lug swap."
+      ],
+      "communityLead": {
+        "sourceUrl": "https://www.eng-tips.com/threads/gasket-dimensions-for-wafer-type-check-valve-and-butterfly-valve.515489/",
+        "section": "Post #4, 2024-01-15",
+        "observation": "Contributor mk3223 highlighted potential disc interference at an adjoining flange or gasket. This motivated the check. Bray's instructions control the listed models and any sealing decision."
+      },
+      "access": "Public two-sheet manufacturer PDF. Rendered and inspected PDF page 1 at readable resolution. The sheet marks the drawings as reference only and directs users to Bray ES drawings. No redistribution permission established; link to the original.",
+      "limitations": "No sheet tolerances, minimum installation margin, full disc sweep envelope, or order-specific bolt lengths established by this record. Worked bore values are original example inputs. Positive difference is a nominal diametral screen, with actual clearance dependent on alignment, tolerances and a full disc-travel check. Keep publisher-rounded millimetres at their stated precision.",
+      "readiness": "Source-linked identification and measurement card for review. No universal butterfly valve takeoff or swap approval.",
+      "workedTests": [
+        {
+          "description": "Convert B and K to the precision printed in the manufacturer metric table",
+          "input": {
+            "faceToFaceIn": 2,
+            "chordIn": 3.57,
+            "mmPerIn": 25.4
+          },
+          "expected": [
+            50.8,
+            91
+          ],
+          "actual": [
+            50.8,
+            91
+          ],
+          "passed": true
+        },
+        {
+          "description": "Smallest adjacent bore minus K; only a strictly positive value clears the nominal screen",
+          "input": {
+            "leftAndRightBoreIn": [
+              [
+                3.6,
+                3.65
+              ],
+              [
+                3.57,
+                3.65
+              ],
+              [
+                3.5,
+                3.65
+              ]
+            ],
+            "discChordIn": 3.57
+          },
+          "expected": {
+            "differenceIn": [
+              0.03,
+              0,
+              -0.07
+            ],
+            "passes": [
+              true,
+              false,
+              false
+            ]
+          },
+          "actual": {
+            "differenceIn": [
+              0.03,
+              0,
+              -0.07
+            ],
+            "passes": [
+              true,
+              false,
+              false
+            ]
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "P5-M-11-condensate-flash-mass-fraction",
+      "roadmapId": "P5-M-11",
+      "type": "Steam and condensate field calculation",
+      "sourceUrl": "https://www.tlv.com/steam-info/steam-theory/steam-basics/flash-steam",
+      "section": "TLV, What causes Flash Steam? and Calculating the % Flash Steam Generated. Spirax Sarco, Examples 14.6.1 and 14.6.3; Fundamentals of Steam Quick Start Guide, PDF p. 7.",
+      "edition": "Undated publisher web notes and Spirax quick-start guide steam-table extract, accessed 2026-12-10.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "units": {
+        "enthalpy": "kJ/kg consistently throughout",
+        "pressureInExample": "bar gauge, as labeled by publisher",
+        "massFlow": "kg/h or lb/h",
+        "fraction": "kg flash vapor per kg inlet liquid; multiply by 100 for % by mass"
+      },
+      "applicability": "Preliminary flash-vapor estimate for a liquid condensate stream throttled to a known lower pressure. Assumes negligible heat/work and kinetic/potential-energy change across the restriction and equilibrium at the outlet pressure. Obtain inlet liquid enthalpy from actual state; saturation at inlet pressure applies only when the liquid is saturated.",
+      "formula": {
+        "fraction": "x = (h_in - h_f,out) / h_fg,out",
+        "flashMassRate": "m_flash = x × m_in",
+        "remainingLiquidRate": "m_liquid = (1 - x) × m_in",
+        "variables": "h_in is inlet liquid specific enthalpy. h_f,out is saturated-liquid enthalpy and h_fg,out is latent enthalpy at the outlet pressure. m_in is the condensate mass rate.",
+        "bounds": "For h_in ≤ h_f,out, there is zero equilibrium flash vapor; reject invalid latent heat or negative mass flow. Use the mixture equation within the liquid–vapor region. A value above 1 calls for state/input review rather than a liquid-condensate estimate."
+      },
+      "fieldQuestion": "How much flash vapor can hot condensate produce at a receiver, and can a visible plume identify a leaking trap?",
+      "fieldChecklist": [
+        "Record the inlet liquid temperature and pressure, the receiver or local discharge pressure, and the condensate mass flow. Keep gauge and absolute pressure references explicit when selecting steam-table properties.",
+        "If liquid reaches the trap below saturation temperature, use its actual enthalpy. At a known outlet pressure, compute the theoretical fraction and multiply by measured or estimated condensate mass rate.",
+        "Compare the estimate with operating load and use the facility's approved trap-testing method to check for live steam passing. A plume alone cannot identify its source."
+      ],
+      "corroboration": [
+        "https://www.spiraxsarco.com/learn-about-steam/condensate-recovery/flash-steam",
+        "https://content.spiraxsarco.com/-/media/spiraxsarco/opco/gb/promo/campaign-documents/fundamentals_of_steam_quick_start_guide.ashx?rev=8302c8c509c44636bb3062cc292e922e#page=7"
+      ],
+      "evidence": "TLV states the throttling enthalpy balance and distinguishes a flash plume from a proven live-steam leak. Spirax example 14.6.1 provides 721, 419 and 2257 kJ/kg for the 7 barg to nominal atmosphere case. Example 14.6.3 provides 505 and 2201 kJ/kg outlet properties at 1 barg. Its quick-start steam table p. 7 gives 506 kJ/kg at 1 barg. Carry the two source inputs separately.",
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/199196/steam-coming-out-of-condensate-vent",
+        "section": "Opening post by joshua2002, December 2024",
+        "observation": "The contributor reported a visible discharge at the condensate vessel vent after a leak repair. This motivates a screening calculation; the post does not establish receiver pressure, condensate rate or a cause."
+      },
+      "access": "TLV original article and Spirax original quick-start table inspected. Spirax example page was available as indexed publisher text; separate targeted Find reported inaccessible and direct shell fetch returned HTTP 403. Sources are linked, with original explanations and no copied illustrations.",
+      "limitations": "The condensate mass rate and flash-vapor mass rate are not vent, trap or pipe sizing. Outlet pressure is an input, not a recommendation to pressurize a receiver. Mixed steam/water at the inlet, live-steam bypass, air, heat loss and non-equilibrium effects require separate evaluation. The atmospheric example uses the publisher's nominal atmospheric conditions.",
+      "readiness": "Ready for review as a source-linked worked field reference. Application publication requires separate integration and browser verification.",
+      "workedTests": [
+        {
+          "description": "Flash % by mass and kg/h at nominal atmospheric outlet",
+          "input": {
+            "inletEnthalpyKjKg": 721,
+            "condensateKgH": 250,
+            "hfOutKjKg": 419,
+            "hfgOutKjKg": 2257
+          },
+          "expected": [
+            13.38,
+            33.45
+          ],
+          "actual": [
+            13.38,
+            33.45
+          ],
+          "passed": true
+        },
+        {
+          "description": "Flash % by mass and kg/h at 1 barg, using Spirax Example 14.6.3 properties",
+          "input": {
+            "inletEnthalpyKjKg": 721,
+            "condensateKgH": 250,
+            "hfOutKjKg": 505,
+            "hfgOutKjKg": 2201
+          },
+          "expected": [
+            9.81,
+            24.53
+          ],
+          "actual": [
+            9.81,
+            24.53
+          ],
+          "passed": true
+        },
+        {
+          "description": "Zero flash at or below outlet saturated liquid enthalpy",
+          "input": {
+            "inletEnthalpyKjKg": [
+              419,
+              400
+            ],
+            "hfOutKjKg": 419,
+            "hfgOutKjKg": 2257,
+            "condensateKgH": 250
+          },
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "passed": true
+        },
+        {
+          "description": "Atmospheric case mass in kg/h, conversion of flash mass to lb/h, and outlet energy in kJ/h",
+          "input": {
+            "inletEnthalpyKjKg": 721,
+            "condensateKgH": 250,
+            "hfOutKjKg": 419,
+            "hfgOutKjKg": 2257,
+            "kgPerLb": 0.45359237
+          },
+          "expected": [
+            250,
+            73.75,
+            180250
+          ],
+          "actual": [
+            250,
+            73.75,
+            180250
+          ],
+          "passed": true
+        },
+        {
+          "description": "Alternate 1 barg outlet enthalpy from quick-start table produces different flash kg/h",
+          "input": {
+            "inletEnthalpyKjKg": 721,
+            "condensateKgH": 250,
+            "hfOutKjKg": 506,
+            "hfgOutKjKg": 2201
+          },
+          "expected": 24.42,
+          "actual": 24.42,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []

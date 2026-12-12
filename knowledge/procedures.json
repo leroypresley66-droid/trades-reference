@@ -593,6 +593,112 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "mdot-d15-field-welding-plan-0395-202602",
+      "roadmapId": "P2-W-07",
+      "sourceUrl": "https://mdotjboss.state.mi.us/webforms/GetDocument.htm?fileName=0395.pdf#page=1",
+      "edition": "Michigan Department of Transportation Form 0395, revision 02/2026",
+      "section": "Page 1 of 3, Specifications and Requirements, Welder Credentials, Weld Procedure Specifications, and Form Instructions. Page 2 of 3, Welding Information and Joint Detail.",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "source-checked",
+      "topicFamily": "Field procedure records and prestart authorization",
+      "applicability": "Michigan DOT construction projects requiring AASHTO/AWS D1.5 bridge field welding under the contract, MDOT 2020 Standard Specifications, and the governing project revision of 20SP-707A. Use this form only where it applies to the work.",
+      "units": {
+        "submissionLead": "calendar days",
+        "trainingDrawingDimensions": [
+          "mm",
+          "in"
+        ]
+      },
+      "fieldQuestion": "Can the crew start a Michigan DOT bridge field weld after sending the WPS and showing a welder card?",
+      "contractExample": {
+        "standardSpecifications": "MDOT 2020 Standard Specifications for Construction, 104.02 and 707.03.E.7.a and c, printed pp. 1-39 and 7-85 to 7-86",
+        "publishedCodeDesignation": "AASHTO/AWS D1.5M/D1.5:2020",
+        "specialProvision": "20SP-707A-02, MDOT release 2023-07-31 and FHWA approval 2023-09-01, p. 1 §b",
+        "specialProvisionUrl": "https://mdotjboss.state.mi.us/SpecProv/getSSSPDocumentById.htm?fileName=20SP-707A-02.pdf&projNum=704577#page=1",
+        "scope": "The retrieved example revision specifies the 2020 code. Confirm the provision revision and code edition assigned by the actual contract. This record interprets the public MDOT documents and makes no claim about an uninspected AWS clause."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.michigan.gov/mdot/-/media/Project/Websites/MDOT/Business/Construction/Standard-Specifications-Construction/2020-Standard-Specifications-Construction.pdf#page=450",
+          "section": "707.03.E.7.a and c, printed pp. 7-85 to 7-86; 104.02 working-drawing review",
+          "finding": "Bridge field welding needs plan callout or Engineer authorization, with Form 0395 and WPS approval before welding. Welding personnel need the program endorsement and applicable records."
+        },
+        {
+          "sourceUrl": "https://www.michigan.gov/mdot/-/media/Project/Websites/MDOT/Programs/Bridges-and-Structures/Structure-Construction/Structural-Fabrication-Unit/Welder-Qualification-Program.pdf?hash=8F32A4F8B2FDD77DF8D652E614FE92C5&rev=67a9e0f502eb4e6d93f5fe3b68b0f674#page=4",
+          "edition": "MDOT Welder Qualification Program V052522",
+          "section": "pp. 3–4, Welding Personnel Responsibilities",
+          "finding": "Check the endorsement scope against the work, including field versus shop, applicable code, process, position and other listed variables. Keep the individual's Form 0396 available."
+        }
+      ],
+      "fieldLead": {
+        "sourceUrl": "https://www.reddit.com/r/ConstructionManagers/comments/1cmgj4v",
+        "date": "2024-05-07",
+        "reported": "The poster was trying to verify a D1.5 welder's paperwork and reported a CWI stamp, a blank certification signature field and no obvious certificate number.",
+        "use": "Illustrates why to verify the project's required welder record and scope. The MDOT documents supply the Form 0396 requirements. The thread does not settle whether any stamp or absent signature is acceptable."
+      },
+      "prestartChecklist": [
+        "Confirm the weld appears on the applicable plan or the Engineer has authorized it. Record the weld location, plan sheet and revision or the authorization reference.",
+        "Link the current WPS and joint detail to the Form 0395 package. Retain the applicable basis for the WPS, including the supporting PQR when required by the contract and code. Treat welder performance records as separate evidence.",
+        "Keep the submission receipt. Form 0395 calls for the WPS to be submitted at least 14 calendar days before work. Verify Engineer approval of the applicable plan and procedure before work starts, even if the lead time has elapsed.",
+        "Attach each welder's MDOT Form 0396 and confirm applicable field scope for the assigned weld, including process and position. Use the project requirements to verify current endorsement and any additional evidence."
+      ],
+      "trainingDrawing": {
+        "publisher": "Michigan Department of Transportation",
+        "document": "Field Manual for Structural Welding",
+        "edition": "2nd Edition, May 2022",
+        "sheet": "Printed p. 53, Figure 35, WPS qualification test plate, Test Plate A. No standalone drawing number stated.",
+        "sourceUrl": "https://www.michigan.gov/mdot/-/media/Project/Websites/MDOT/Programs/Bridges-and-Structures/Structure-Construction/Field-Manual-for-Structural-Welding.pdf?hash=0D0F914CAF69EB32C52F3199528D870B&rev=ab829cd4bcd345149ce649e720477e3a#page=55",
+        "units": "mm [in]",
+        "check": "Read the two center-to-edge minimums separately in each printed unit system. 230 + 230 = 460 mm; 9 + 9 = 18 in. These are separate sums of printed values.",
+        "missing": "The sketch refers out for thickness T and labels the groove angle and radius without a numeric value there. It does not identify an approved project weld or signed PQR.",
+        "reuse": "Link to the publisher drawing. No reproduction terms verified or image copied into this register.",
+        "applicability": "Training only. Illustrates why a coupon sketch in a qualification record cannot establish approval of a bridge field joint."
+      },
+      "calculation": "For the synthetic scheduling check, subtract the WPS submission date from the planned start date in calendar days. Screen for 14 or more days, Engineer approval, an authorized weld scope and matching field personnel evidence independently.",
+      "limitations": "Checklist for MDOT project document screening. It does not determine welder or WPS qualification, weld design, acceptance, or any other contractor duty. Follow the actual contract and Engineer direction. A passing training example means the selected paperwork checks are present.",
+      "readiness": "Candidate for an MDOT field prestart checklist in the Procedures reference. Keep procedure qualification, welder endorsement and Engineer approval as distinct evidence links. No automatic start authorization.",
+      "workedTests": [
+        {
+          "input": "Training: start Jan 25, 2027; submitted Jan 11; approved; weld authorized; field Form 0396 matches.",
+          "expected": "14 calendar days; selected checks present",
+          "actual": "14 calendar days; selected checks present",
+          "passed": true
+        },
+        {
+          "input": "Training: same start and evidence, submitted Jan 12.",
+          "expected": "13 calendar days; lead-time flag",
+          "actual": "13 calendar days; lead-time flag",
+          "passed": true
+        },
+        {
+          "input": "Training: Jan 11 submission; Engineer approval pending.",
+          "expected": "14 calendar days; approval flag",
+          "actual": "14 calendar days; approval flag",
+          "passed": true
+        },
+        {
+          "input": "Training: Jan 11 submission and approval; shop-only or mismatched welder endorsement.",
+          "expected": "14 calendar days; field personnel flag",
+          "actual": "14 calendar days; field personnel flag",
+          "passed": true
+        },
+        {
+          "input": "Training: Jan 11 submission, approval and matching Form 0396; no plan callout or Engineer authorization.",
+          "expected": "14 calendar days; weld authorization flag",
+          "actual": "14 calendar days; weld authorization flag",
+          "passed": true
+        },
+        {
+          "input": "Training: Figure 35 center-to-edge width 230 mm on each side and 9 in on each side as printed.",
+          "expected": "460 mm and 18 in when summed separately",
+          "actual": "460 mm and 18 in when summed separately",
+          "passed": true
+        }
+      ],
+      "wpsSubmissionLeadCalendarDays": 14
     }
   ],
   "backlog": []
