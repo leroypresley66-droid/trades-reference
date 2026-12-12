@@ -7,7 +7,7 @@
       "sourceUrl": "https://qacd10.lincolnelectric.com/en-CA/Products/innershieldnr233_fcaws",
       "section": "Typical operating procedures",
       "edition": "undated product page",
-      "verifiedOn": "2026-12-08",
+      "verifiedOn": "2026-12-11",
       "verificationStatus": "source-checked",
       "process": "FCAW-S",
       "product": "NR-233",
@@ -78,7 +78,13 @@
               19,
               150,
               5.4
-            ],
+            ]
+          ]
+        },
+        {
+          "diameter": ".072",
+          "ctwd": "1 in",
+          "points": [
             [
               295,
               20,
@@ -126,7 +132,13 @@
               21,
               150,
               6.7
-            ],
+            ]
+          ]
+        },
+        {
+          "diameter": "5/64",
+          "ctwd": "1 in",
+          "points": [
             [
               340,
               21,
@@ -144,11 +156,73 @@
           ]
         }
       ],
-      "limitations": "Typical manufacturer points, not WPS limits. Older guide differs at .072 100 IPM (185 A) and CTWD; retain separately.",
+      "limitations": "Typical manufacturer operating points for this exact self-shielded wire and polarity. Use the CTWD shown for the individual row. Retain the two publications separately for the .072 in, 100 ipm comparison. No averaging, interpolation or qualification claim.",
       "accessedOn": "2026-12-08",
       "applicability": "Exact Lincoln Innershield NR-233 self-shielded FCAW consumable, DC electrode negative, listed diameters and source CTWD; typical manufacturer operating points only. No extrapolation to another product, gas, joint or qualified WPS.",
-      "access": "Direct Canadian manufacturer product page Typical Operating Procedures and CTWD footnote retrieved December 8. Conflicting older guide remains separate.",
-      "evidence": "Current table retains .072 in 100 IPM approximate current 184 A (older guide 185 A), and footnote requires 1 in CTWD for .072 and 5/64 at 200 IPM or above. No averaging or interpolation."
+      "access": "Canadian manufacturer page and footnote were retrieved December 8. On December 11, two direct Canadian page opens returned an accessibility error. The Singapore manufacturer page, including its operating table and CTWD footnote, and the manufacturer's 2015 guide were retrieved.",
+      "evidence": "The Singapore table matches all 15 stored imperial operating tuples. Its CTWD footnote specifies 1 in for .072 in and 5/64 in rows at 200 ipm or above. The 2015 guide lists 1 in across those two sizes and puts the .072 in, 100 ipm row at 185 A. At the five shared rows with the same fixed 1 in CTWD, the guide and product table agree on all operating tuple values.",
+      "roadmapId": "P2-S-05",
+      "corroboration": [
+        "https://qacd10.lincolnelectric.com/en-SG/Products/innershieldnr233_fcaws?sku=ED033024",
+        "https://ch-delivery.lincolnelectric.com/api/public/content/5b1a00933782415e98e56639deb63f45?v=405651b4#page=50"
+      ],
+      "conflicts": [
+        {
+          "diameter": ".072 in",
+          "wireFeedIpm": 100,
+          "productPage": {
+            "source": "https://qacd10.lincolnelectric.com/en-SG/Products/innershieldnr233_fcaws?sku=ED033024",
+            "approximateCurrentA": 184,
+            "ctwd": "3/4–1 in"
+          },
+          "historicalGuide": {
+            "source": "https://ch-delivery.lincolnelectric.com/api/public/content/5b1a00933782415e98e56639deb63f45?v=405651b4#page=50",
+            "publication": "Lincoln Electric C3.2400 (03/15), printed p. 50, Operating Guide",
+            "approximateCurrentA": 185,
+            "ctwd": "1 in"
+          },
+          "disposition": "Different published approximate currents and CTWD scope. The exact CTWD used to obtain the product-page 184 A value is unspecified. The source text does not establish a rounding rule or a correction."
+        }
+      ],
+      "measurementReference": {
+        "source": "https://ch-delivery.lincolnelectric.com/api/public/content/5b1a00933782415e98e56639deb63f45?v=405651b4#page=39",
+        "publisher": "Lincoln Electric",
+        "drawing": "Unnumbered CTWD and electrical stickout illustration, Welding Parameters",
+        "edition": "C3.2400 (03/15)",
+        "page": 39,
+        "units": "in and mm",
+        "applicability": "Identifies measurement endpoints; field CTWD is from the contact tip to the workpiece. The guide gives an approximate electrical stickout offset for its process context.",
+        "missingDimensions": "No measured arc gap for any individual NR-233 operating row.",
+        "reuse": "Copyright stated on back cover. Link to the original illustration."
+      },
+      "fieldObservation": {
+        "source": "https://forum.weldingtipsandtricks.com/viewtopic.php?f=6&t=2403",
+        "author": "rankamateur",
+        "date": "2012-12-29",
+        "reported": "On a structural job the contributor found stickout important when setting up the larger NR-233 wire and kept separate settings by position.",
+        "use": "Troubleshooting lead only. The manufacturer guide describes why consistent CTWD matters. The report provides no measured CTWD for these table rows."
+      },
+      "workedTests": [
+        {
+          "input": "200 ipm, .072 in and 5/64 in compared with the last listed row below 200 ipm per size.",
+          "expected": "1 in at 200 ipm; 3/4–1 in at 150 ipm for each size.",
+          "actual": "1 in at 200 ipm; 3/4–1 in at 150 ipm for each size.",
+          "passed": true
+        },
+        {
+          "input": "Five overlapping .072 in and 5/64 in operating rows at 200 ipm or above; compare amperage, voltage bounds, WFS and deposition against the 2015 guide.",
+          "expected": "5 of 5 rows match at fixed 1 in CTWD.",
+          "actual": "5 of 5 rows match at fixed 1 in CTWD.",
+          "passed": true
+        },
+        {
+          "input": ".072 in, 100 ipm, product page versus 2015 guide.",
+          "expected": "184 A at 3/4–1 in vs 185 A at 1 in, both retained with source.",
+          "actual": "184 A at 3/4–1 in vs 185 A at 1 in, both retained with source.",
+          "passed": true
+        }
+      ],
+      "readiness": "Source-specific reference and integration handoff. Update the hard-coded NR-233 Field app tables to reflect the exact row CTWD. Keep differing source conditions visible and separate from any automatic WPS suggestion."
     },
     {
       "id": "esab-ds7100ultra-ca-co2-deposition",
