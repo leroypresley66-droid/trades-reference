@@ -13,6 +13,8 @@ const calculatorTasks = (() => {
     offsetLayoutCard: ['layoutUnit','layoutRise','layoutRun','layoutSize','layoutBasis','layoutGap'],
     trimElbowCard: ['trimBasis','trimSize','trimUnit','trimInside','trimOutside','trimAngle'],
     miterCard: ['miterUnit','miterOD','miterTurn','miterPieces','miterRadius','miterDivisions'],
+    pipeFillCard: ['fillUnits','fillMode','fillBasis','fillId','fillOd','fillWall','fillLength','fillCapacity',
+      'fillMaterial','fillDensity','fillSpoolCuts'],
     fitCard: ['fitUnits','fitNps','fitA','fitB','fitAdjustmentA','fitDepthA','fitTA',
       'fitAdjustmentB','fitDepthB','fitTB','fitDistance','fitGap'],
     weldSettingsCard: ['industrialMachine','industrialProcess','industrialMaterial','industrialThickness',
@@ -94,6 +96,10 @@ const calculatorTasks = (() => {
 
   function restore(cardId, valueFor, jointOpen, folderId, rows, takeoutBasis, homeJob) {
     const card = $(cardId);
+    if (cardId === 'pipeFillCard' && $('formulaSearch').value) {
+      $('formulaSearch').value = '';
+      filterFormulaCards();
+    }
     showFieldScreen(card.closest('section').id);
     card.open = true;
     if(cardId==='headCard')homeCircuitJob=homeJob||null;

@@ -549,5 +549,18 @@ const spoolCutList = (() => {
     return {label,nps:values[cards[card].size],schedule:piece.schedule,
       plannedGap:gap ? gap + ' ' + piece.unit : ''};
   }
-  return {render,open,valid,jointInfo,procedureContext};
+  function activePlannedLengths() {
+    const folder = readJobFolders().find(f=>f.id===activeJob.currentId());
+    const spool = entries(folder).find(e=>e.spool.id===list.value)?.spool;
+    if (!spool) throw Error('Choose an active spool first.');
+    const dimensions = spool.pieces.map(piece=>[
+      piece.task.values[cards[piece.task.card].size].trim(),
+      (piece.schedule || '').trim().replace(/^sch(?:edule)?\.?\s+/i,'').toLowerCase()
+    ]);
+    const [size,schedule] = dimensions[0];
+    if (!size || !schedule || dimensions.some(([nps,wall])=>nps!==size || wall!==schedule))
+      throw Error('Use one size and schedule per calculation. Enter the length of the matching pieces.');
+    return spool;
+  }
+  return {render,open,valid,jointInfo,procedureContext,activePlannedLengths};
 })();
