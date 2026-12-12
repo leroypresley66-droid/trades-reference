@@ -69,7 +69,8 @@ const spoolCutList = (() => {
     return piece.mark + (piece.qty > 1 ? ' #'+number : '');
   }
   function valid(spool) {
-    if (!nonempty(spool?.id) || !nonempty(spool.name) || !Array.isArray(spool.pieces) || !spool.pieces.length) return false;
+    if (!nonempty(spool?.id) || !nonempty(spool.name) || !Array.isArray(spool.pieces) || !spool.pieces.length ||
+        !spoolMaterialPull.valid(spool.materials)) return false;
     const ids = new Set(), marks = new Set();
     return spool.pieces.every(p => {
       if (!p || !nonempty(p.id) || ids.has(p.id) || !nonempty(p.mark) || marks.has(p.mark.toLowerCase()) ||
@@ -324,6 +325,13 @@ const spoolCutList = (() => {
     $('homeSpool').hidden = !saved.length;
     const spool = saved.length ? getEntry(folder,list.value).spool : null;
     configureSheet(folder,spool);
+    spoolMaterialPull.render(folder,spool,piece => piece.task.values[cards[piece.task.card].size], change =>
+      update(folder.id, currentFolder => {
+        const entry = getEntry(currentFolder,spool.id);
+        entry.spool.materials = change(entry.spool.materials || []);
+        return entry;
+      })
+    );
     if (!saved.length) {
       if (folder) pieces.textContent = 'Calculate a cut length, then choose Add to spool cut list.';
       return;
