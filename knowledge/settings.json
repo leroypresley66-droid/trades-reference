@@ -1932,6 +1932,158 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "ck-form116-202312-332-ac-tungsten-balance",
+      "roadmapId": "P2-S-14",
+      "type": "GTAW tungsten selection reference",
+      "sourceUrl": "https://www.ckworldwide.com/asset/65779b64a92db/CKWW_Form_116_2023_Update_WEB.pdf#page=8",
+      "edition": "CK Worldwide Form 116, Technical Guide, Specifications for TIG Welding, December 2023 (cover date).",
+      "section": "Printed p. 8, Tungsten Electrode Current Ranges, 3/32 in row and four AC columns. Compare p. 6 for nominal size only.",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "source-checked",
+      "units": "Current in A, nominal electrode and cup bore in inches, source metric labels in mm. Percentages are CK waveform labels.",
+      "applicability": "CK GTAW electrode family reference for 3/32 in, #8 cup (1/2 in inside diameter), AC only. The chart identifies oxide families without a part number or oxide percentage in the current columns. Use the catalog crosswalk for identification only.",
+      "fieldQuestion": "At 200 A, which 3/32 in tungsten entry includes that current, and what changes if the AC wave is balanced?",
+      "summary": "Only the ceriated entry under CK’s 70% penetration heading includes 200 A. Both 50/50 entries end below 200 A. Identify the electrode and verify how the machine describes balance before using the chart. A dial number alone cannot select a column.",
+      "manufacturer": "CK Worldwide",
+      "process": "GTAW",
+      "polarity": "AC",
+      "diameterIn": 0.09375,
+      "cupNumber": 8,
+      "cupInsideDiameterIn": 0.5,
+      "gas": null,
+      "baseMetal": null,
+      "position": null,
+      "frequencyHz": null,
+      "pulseParameters": null,
+      "voltageV": null,
+      "travelIpm": null,
+      "extensionIn": null,
+      "operatingRanges": [
+        {
+          "family": "ceriated",
+          "waveform": "70% penetration",
+          "currentA": [
+            140,
+            235
+          ]
+        },
+        {
+          "family": "ceriated",
+          "waveform": "50/50 balanced",
+          "currentA": [
+            100,
+            180
+          ]
+        },
+        {
+          "family": "zirconiated",
+          "waveform": "70% penetration",
+          "currentA": [
+            100,
+            160
+          ]
+        },
+        {
+          "family": "zirconiated",
+          "waveform": "50/50 balanced",
+          "currentA": [
+            60,
+            130
+          ]
+        }
+      ],
+      "identification": {
+        "sourceUrl": "https://www.ckworldwide.com/asset/69c6e9d08c4a1/Form3010_CKW_SolutionsGuide_2026_Update.pdf#page=22",
+        "edition": "CK Worldwide Form 3010, February 2026, p. 22 of 24, Tungsten Retail Packs. Both PDF tables visually checked.",
+        "nominalSize": "3/32 x 7 in",
+        "products": [
+          {
+            "family": "ceriated",
+            "oxidePercent": 2,
+            "aws": "EWCe-2",
+            "iso": "WC20",
+            "color": "gray",
+            "tenPack": "T3327GC2",
+            "threePack": "T3327GC2-3"
+          },
+          {
+            "family": "zirconiated",
+            "oxidePercent": 0.8,
+            "aws": "EWZr-8",
+            "iso": "WZ8",
+            "color": "white",
+            "tenPack": "T3327GZ",
+            "threePack": "T3327GZ-3"
+          }
+        ]
+      },
+      "conflict": "Form 116 p. 8 prints 2.3 mm, while p. 6 and Form 3010 p. 22 label 3/32 in as 2.4 mm. Exact conversion is 2.38125 mm. Preserve both source labels and key by the printed inch fraction. Do not match a metric-only 2.3 mm query automatically.",
+      "fieldLead": {
+        "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=14963",
+        "post": "Bernard, Aluminium tig beginner, February 23, 2020, 12:16 pm",
+        "reported": "Contributor reported a zero dial mark corresponding to 70% negative and 30% positive in his manual, with unclear increments. This illustrates a dial ambiguity. No mapping to CK or another machine inferred."
+      },
+      "limitations": "One source per condition. Four distinct condition groups, no averaging. The 2026 catalog confirms product identity only. No inference of AC control convention, pulse peak or average current, gas, work thickness, torch rating, duty cycle, filler or machine setpoint. No interpolation or WPS approval. Link original guides only.",
+      "readiness": "Reference-only handoff for Welding Settings and consumables index. Show the four conditional rows separately and require explicit waveform and oxide for a match. Defer machine presets and automatic metric matching.",
+      "workedTests": [
+        {
+          "input": "3/32 in × 25.4 mm/in",
+          "expected": "2.38125 mm",
+          "actual": "2.38125 mm",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, 70% penetration, 200 A",
+          "expected": "inside",
+          "actual": "inside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, 50/50 balanced, 200 A",
+          "expected": "outside",
+          "actual": "outside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, zirconiated, 70% penetration, 200 A",
+          "expected": "outside",
+          "actual": "outside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, zirconiated, 50/50 balanced, 200 A",
+          "expected": "outside",
+          "actual": "outside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, 50/50 balanced, 180 A",
+          "expected": "inside",
+          "actual": "inside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, 50/50 balanced, 181 A",
+          "expected": "outside",
+          "actual": "outside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, dial 70, 200 A",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, lanthanated, 50/50 balanced, 120 A",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
