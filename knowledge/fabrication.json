@@ -1653,6 +1653,93 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P5-M-12-cooling-tower-range-approach",
+      "roadmapId": "P5-M-12",
+      "type": "Cooling tower commissioning field check",
+      "sourceUrl": "https://spxcooling.com/pdf/TR-017.pdf",
+      "edition": "SPX Cooling Technologies / Marley TR-017, issued April 2016",
+      "section": "2-page technical sheet, Figure 1 (PDF p. 1) and Figure 2 (PDF p. 2)",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "independently validated",
+      "applicability": "Steady-state field screening for a conventional open evaporative cooling tower. Use simultaneous readings on the same operating tower or cell with a consistent water-side measurement boundary. Record which cells, fans and bypasses are in service.",
+      "units": "All temperature inputs on a common °F or °C scale; outputs are temperature differences. Convert °F differences to K or °C differences by multiplying by 5/9.",
+      "formula": {
+        "range": "T_hot,in − T_cold,out",
+        "approach": "T_cold,out − T_wb,in",
+        "variables": "T_hot,in is tower entering water temperature. T_cold,out is leaving tower water temperature at a representative unmixed point. T_wb,in is the wet-bulb temperature of the air entering the tower."
+      },
+      "fieldQuestion": "If condenser water comes back warmer while the cooling range stays about the same, what should the crew measure before judging tower performance?",
+      "fieldChecklist": [
+        "At a stable operating point, log time, hot water at the tower inlet, representative leaving water before external mixing, and local entering-air wet bulb. Identify the instrument and location for each reading. Check for basin stratification or bypass mixing before using the water readings.",
+        "Log active cells, fan speed, recirculating flow and process load at the same time. Calculate range from the two water readings and approach using the local entering-air wet bulb. If results look implausible, recheck the thermometer placement, labels, calibration and time alignment.",
+        "Compare approach only with the specific tower's performance data at comparable water flow, heat load, entering wet bulb and fan operation. Retain the source readings and comparison point. Follow the facility's acceptance procedure for contractual decisions."
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://handbook.ashrae.org/handbooks/s20/IP/S20_Ch40/S20_ch40_ip.aspx",
+          "edition": "2020 ASHRAE Handbook — HVAC Systems and Equipment",
+          "section": "Chapter 40, §1 Figure 1 and §8 Field Acceptance Test",
+          "scope": "Independently corroborates both temperature differences, subject to the actual operating point, and distinguishes entering wet bulb from ambient wet bulb under a formal alternative test method."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://www.reddit.com/r/ChemicalEngineering/comments/teoq43",
+        "section": "Opening post, March 15, 2022, indexed public text",
+        "observation": "Contributor reported batch loads, an airfield wet-bulb reference, roughly 1–3°F range and often 15–20°F calculated approach. No matching set of instrument readings or calibration was supplied. The separate training example tests only the effect of changing the wet-bulb reference."
+      },
+      "access": "Publisher text and figure labels inspected on TR-017 PDF pages 1 and 2. The figures are thermal schematics rather than dimensioned installation drawings. The source is copyright marked; link to it and use an original explanation. The archived forum text was retrieved in search; direct opening was unavailable.",
+      "limitations": "Field screening only. The manufacturer figure values and synthesized examples are illustrative, with no universal acceptance threshold. Weather-station wet bulb is not assumed equivalent to entering wet bulb. Simultaneous stable observations, correct instrument locations, and equipment-specific performance data are needed to diagnose an actual installation. Do not change operating fan states just to repeat the illustrated example.",
+      "readiness": "Ready for integration review as a Mechanical or Formulas & Reference field card. Main has no dedicated tower range and approach tool.",
+      "workedTests": [
+        {
+          "description": "TR-017 Figure 2, fans on training condition; range, approach, °F difference",
+          "input": {
+            "hotF": 95,
+            "coldF": 85,
+            "wetBulbF": 78
+          },
+          "expected": "10, 7",
+          "actual": "10, 7",
+          "passed": true
+        },
+        {
+          "description": "TR-017 Figure 2, fans off illustrative condition; range, approach, °F difference",
+          "input": {
+            "hotF": 105,
+            "coldF": 95,
+            "wetBulbF": 78
+          },
+          "expected": "10, 17",
+          "actual": "10, 17",
+          "passed": true
+        },
+        {
+          "description": "Independent °C conversion of Figure 2 fans-on input temperatures; range, approach, K",
+          "input": {
+            "hotF": 95,
+            "coldF": 85,
+            "wetBulbF": 78
+          },
+          "expected": "5.555556, 3.888889",
+          "actual": "5.555556, 3.888889",
+          "passed": true
+        },
+        {
+          "description": "Original training case; range with local wet bulb, local approach, apparent airfield-based approach, °F difference",
+          "input": {
+            "hotF": 87,
+            "coldF": 85,
+            "wetBulbF": 78,
+            "airfieldWetBulbF": 67
+          },
+          "expected": "2, 7, 18",
+          "actual": "2, 7, 18",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
