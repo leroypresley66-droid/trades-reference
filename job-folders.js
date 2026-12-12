@@ -8,11 +8,16 @@ function validateJobFolders(folders) {
       throw Error('Invalid job folder in backup.');
     }
     ids.add(folder.id);
-    const spoolIds = new Set();
+    const spoolIds = new Set(), guideIds = new Set();
     for (const entry of folder.entries) {
       if (entry?.spool) {
         if (!spoolCutList.valid(entry.spool) || spoolIds.has(entry.spool.id)) throw Error('Invalid spool cut list in backup.');
         spoolIds.add(entry.spool.id);
+      }
+      if (entry?.codeGuide !== undefined) {
+        if (!jobCodeGuide.valid(entry.codeGuide) || guideIds.has(entry.codeGuide.id))
+          throw Error('Invalid boiler boundary review in backup.');
+        guideIds.add(entry.codeGuide.id);
       }
       if (entry?.passLog && !rotaryPassLog.valid(entry.passLog)) throw Error('Invalid rotary pass log in backup.');
       if (!entry || !['title','date','result','inputs'].every(key => typeof entry[key] === 'string')) {
@@ -102,6 +107,7 @@ function renderJobFolders() {
   const folders=readJobFolders();
   activeJob.render(folders);
   spoolCutList.render(folders);
+  jobCodeGuide.render(folders);
   for (const folder of folders) {
     const matchFolder = folder.name.toLowerCase().includes(query);
     const entries = folder.entries.filter(entry => matchFolder ||
@@ -136,6 +142,12 @@ function renderJobFolders() {
         resume.textContent = 'Open pass log';
         resume.onclick = () => rotaryPassLog.open(folder.id,entry.passLog.id);
         item.append(resume);
+      } else if (entry.codeGuide) {
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.textContent = 'Open boiler boundary review';
+        open.onclick = () => jobCodeGuide.open(folder.id,entry.codeGuide);
+        item.append(open);
       } else if (cardId) {
         const reuse = document.createElement('button');
         reuse.type = 'button';
