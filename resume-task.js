@@ -7,6 +7,7 @@ const calculatorTasks = (() => {
   const key = 'tradesLastTaskV1';
   // Parent selectors precede the fields whose options, labels or units they control.
   const tools = {
+    threadCard: ['threadCatalog','threadNps','threadA','threadB','threadFaceA','threadFaceB','threadEngA','threadEngB','threadDistance'],
     rollingCard: ['rollUnit','angle','rollSeries','rollSize','rise','roll','rollSide','rollA','rollB','rollGap'],
     offset45Card: ['offset45Mode','offset45Unit','offset45Series','offset45Size','offset45Distance','offset45A','offset45B','offset45Gap'],
     offsetLayoutCard: ['layoutUnit','layoutRise','layoutRun','layoutSize','layoutBasis','layoutGap'],
@@ -16,19 +17,24 @@ const calculatorTasks = (() => {
       'fitAdjustmentB','fitDepthB','fitTB','fitDistance','fitGap'],
     weldSettingsCard: ['industrialMachine','industrialProcess','industrialMaterial','industrialThickness',
       'industrialSource','indWire','indGas','indPol','indCTWD','indPos','recJoint','recLeg','recEff'],
+    headCard: ['headFlow','headDensity'],
     hydVelocityCard: ['hvUnits','hvMode','hvId','hvValue']
   };
-  let restoring = false;
+  let restoring = false, homeCircuitJob = null;
   const sourceFolders = new Map();
 
   function valid(task) {
     return task && Object.hasOwn(tools, task.card) && task.values &&
+      (task.card !== 'headCard' || circuitHead.validRows(task.rows)) &&
       tools[task.card].every(id => typeof task.values[id] === 'string');
   }
 
   function capture(card) {
     const values = Object.fromEntries(tools[card].map(id => [id, $(id).value]));
     const task = {card, values};
+    const bases = fittingComparison.capture(card);
+    if (bases) task.takeoutBasis = bases;
+    if (card === 'headCard') task.rows = circuitHead.capture();
     if (card === 'weldSettingsCard') task.jointOpen = $('recJoint').closest('details').open;
     return task;
   }
@@ -64,6 +70,10 @@ const calculatorTasks = (() => {
     const draft = capture(card);
     if (sourceFolders.has(card)) draft.sourceFolder = sourceFolders.get(card);
     try {
+      if(card==='headCard' && homeCircuitJob){
+        draft.homeJob=homeCircuitJob;
+        localStorage.setItem('tradesCircuitDraft:'+homeCircuitJob,JSON.stringify(draft));
+      }
       localStorage.setItem(key, JSON.stringify(draft));
       show(draft);
     } catch {
@@ -73,7 +83,7 @@ const calculatorTasks = (() => {
 
   for (const [card, ids] of Object.entries(tools)) {
     function onEdit(event) {
-      if (ids.includes(event.target.id)) remember(card);
+      if (card === 'headCard' || ids.includes(event.target.id)) remember(card);
     }
     $(card).addEventListener('input', onEdit);
     $(card).addEventListener('change', onEdit);
@@ -82,15 +92,17 @@ const calculatorTasks = (() => {
     });
   }
 
-  function restore(cardId, valueFor, jointOpen, folderId) {
+  function restore(cardId, valueFor, jointOpen, folderId, rows, takeoutBasis, homeJob) {
     const card = $(cardId);
     showFieldScreen(card.closest('section').id);
     card.open = true;
+    if(cardId==='headCard')homeCircuitJob=homeJob||null;
     if (folderId) sourceFolders.set(cardId, folderId);
     else sourceFolders.delete(cardId);
     const unavailable = [];
     restoring = true;
     try {
+      if (cardId === 'headCard') circuitHead.restore(rows);
       for (const id of tools[cardId]) {
         const field = $(id);
         const value = valueFor(field);
@@ -102,6 +114,7 @@ const calculatorTasks = (() => {
         }
         field.dispatchEvent(new Event(field.tagName === 'SELECT' ? 'change' : 'input', {bubbles:true}));
       }
+      fittingComparison.restore(cardId, takeoutBasis);
       if (cardId === 'weldSettingsCard') $('recJoint').closest('details').open = jointOpen ?? Boolean($('recJoint').value);
       card.querySelector('.calcReadout').replaceChildren();
       const heading = card.querySelector('h2');
@@ -117,7 +130,7 @@ const calculatorTasks = (() => {
   $('resumeTask').onclick = () => {
     const draft = read();
     if (!draft) { show(null); return; }
-    restore(draft.card, field => draft.values[field.id], draft.jointOpen, draft.sourceFolder);
+    restore(draft.card, field => draft.values[field.id], draft.jointOpen, draft.sourceFolder, draft.rows, draft.takeoutBasis, draft.homeJob);
   };
 
   function clear() {
@@ -130,7 +143,14 @@ const calculatorTasks = (() => {
       if (JSON.parse(localStorage.getItem(key))?.card === 'weldSettingsCard') clear();
     } catch { show(null); }
   }
-  $('forgetTask').onclick = clear;
+  $('forgetTask').onclick = () => {
+    const task=read();
+    if(task?.card==='headCard' && task.homeJob){
+      localStorage.removeItem('tradesCircuitDraft:'+task.homeJob);
+      activeJob.render(readJobFolders());
+    }
+    clear();
+  };
   $('fieldRemember').addEventListener('change', honorWeldPreference);
   $('fieldClear').addEventListener('click', honorWeldPreference);
   window.addEventListener('storage', event => {
@@ -138,6 +158,6 @@ const calculatorTasks = (() => {
   });
   honorWeldPreference();
   show(read());
-  return {cardIds:Object.keys(tools), capture, valid, restore, remember,
+  return {homeCircuitJob:()=>homeCircuitJob,cardIds:Object.keys(tools), capture, valid, restore, remember,
     sourceFolder:card => sourceFolders.get(card)};
 })();

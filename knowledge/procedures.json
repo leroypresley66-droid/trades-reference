@@ -516,6 +516,83 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "fnal-lmqxf01-pqr-gmaw4-reva-2022",
+      "roadmapId": "P2-W-01",
+      "sourceUrl": "https://indico.cern.ch/event/1150402/contributions/4827424/attachments/2432009/4164853/LMQXFA%20Cold%20Mass%20-01%20Welding.pdf#page=4",
+      "edition": "FERMI PQR-GMAW-4 Rev. A dated 2022-02-15 (test page certification dated 2022-03-16); WPS-GMAW-4 Rev. A dated 2022-03-16. Project presentation 2022-04-15. Section IX edition unspecified on the displayed forms.",
+      "section": "LMQXF-01 Longitudinal Welding PDF pp. 4–5, PQR QW-403/404/405/408/409/410, QW-150 tensile table and QW-160 bend table; WPS QW-402/408/409/410.",
+      "accessedOn": "2026-12-10",
+      "verifiedOn": "2026-12-10",
+      "verificationStatus": "source-checked",
+      "type": "historical linked WPS and PQR reference",
+      "applicability": "Fermilab AUP LMQXF-01 longitudinal cold-mass welding. The PQR uses a 2G plate coupon, SA-240 316LN (S31653), 5/16 in nominal coupon thickness, and semiautomatic pulsed GMAW. The WPS depicts a backed single-V groove with a 3/32 in root opening and stainless flat-bar backing.",
+      "units": {
+        "dimension": "in",
+        "area": "in²",
+        "travel": "in/min",
+        "current": "A",
+        "voltage": "V",
+        "gasFlow": "ft³/h",
+        "reportedHeatInput": "kJ/in",
+        "load": "lbf",
+        "tensileStress": "psi"
+      },
+      "access": "Public 13-page CERN Indico copy of the project presentation. Locally rendered and visually checked PDF pages 4 and 5. Link to source rather than reproduce the forms.",
+      "corroboration": "https://indico.cern.ch/event/1150402/contributions/4827424/attachments/2432009/4164853/LMQXFA%20Cold%20Mass%20-01%20Welding.pdf#page=5",
+      "evidence": "The WPS references FERMI PQR-GMAW-4 Rev. A. The rendered forms agree on 98% Ar/2% CO2 at 40 CFH and 13–15 in/min travel. The initial machine extraction instead returned 80/20 gas and 13–18 in/min for the PQR. Use the rendered form values. The PQR reports 26.64 kJ/in for root and 24.02 kJ/in for both cover passes, echoed by the WPS pass rows. The PQR records four passing side bends and base-metal ductile failures for both tensile specimens.",
+      "limitsToResolve": "The PQR polarity field reads Neg.; the WPS pass rows say DC and leave sign unspecified. The forms list A5.9 in the classification field, so they do not establish a precise filler classification. CTWD is blank on the WPS. No independent pulse-energy measurements or applicable Section IX edition text were established from this evidence.",
+      "limitations": "Historical project reference. Current job eligibility requires the controlled procedure and qualification records, applicable code edition and responsible organization review. Pass heat inputs are reported values. Ranged current, voltage and travel cannot reconstruct power measured over the pulse waveform. Keep this example out of WPS and machine setpoint autofill.",
+      "readiness": "Reference for WPS/PQR comparison and source-reading checks only. Review controlled records before interpreting polarity, exact filler or current job qualification.",
+      "workedTests": [
+        {
+          "description": "Both calculated rectangular areas agree within half the last displayed digit",
+          "input": {
+            "widthIn": [
+              0.755,
+              0.745
+            ],
+            "thicknessIn": 0.33,
+            "reportedAreaIn2": [
+              0.2492,
+              0.2459
+            ],
+            "toleranceIn2": 0.00005
+          },
+          "expected": [
+            0.24915,
+            0.24585
+          ],
+          "actual": [
+            0.24915,
+            0.24585
+          ],
+          "passed": true
+        },
+        {
+          "description": "Divide ultimate load by the printed original area; round to nearest 100 psi",
+          "input": {
+            "ultimateLoadLbf": [
+              22630,
+              22400
+            ],
+            "printedAreaIn2": [
+              0.2492,
+              0.2459
+            ]
+          },
+          "expected": [
+            90800,
+            91100
+          ],
+          "actual": [
+            90800,
+            91100
+          ],
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
