@@ -462,6 +462,142 @@
       ],
       "limitations": "This checklist addresses tag contents, placement and Chesapeake report routing. It does not set NFPA 25 component frequencies, test pressures, retention duration, impairment classification, contractor qualifications or acceptance criteria. Verify those from the controlling edition and job documents. No proprietary standard text or images reproduced.",
       "readiness": "Source-backed reference handoff. State and local reporting evidence is ready for review. NFPA 25-2020 full-text reader access is unverified."
+    },
+    {
+      "id": "asme-b313-butt-weld-evidence-chain",
+      "roadmapId": "P6-C-02",
+      "type": "Field checklist and edition screening",
+      "sourceUrl": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2040%2005%2013.96.pdf",
+      "edition": "UFGS 40 05 13.96, May 2010; linked copy aligns references with January 2026 UMRL. Publisher reference: ASME B31.3-2024.",
+      "section": "UFGS printed pp. 5–8 §§1.4, 1.5.1, 1.5.2 and 1.5.3; pp. 11–16 §§3.1.2 and 3.2; pp. 16–19 §§3.3–3.5. LANL VAR-10281 Attachment B, pp. 8–9, B31.3-2016 documentation crosswalk.",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "source-checked",
+      "applicability": "U.S. process piping field evidence screening for a butt weld on a line designated B31.3 by the controlling job documents. The UFGS is an editable federal guide specification; apply its requirements only in the adopted project specification. Historical LANL and federal adoption examples have distinct scopes.",
+      "units": "Document, revision and component identifiers; retain the job's stated dimension, temperature and pressure units. No numeric criteria inferred.",
+      "publisherEdition": {
+        "designation": "ASME B31.3-2024",
+        "sourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/b31-3-process-piping",
+        "access": "Publisher scope and edition listing checked. Full 2024 normative text and page count have not been verified."
+      },
+      "adoptionExample": {
+        "jurisdiction": "U.S. DOE worker safety and health program applicable to covered work",
+        "designation": "ASME B31.3-2014",
+        "basis": "10 CFR 851.27(d)(2)(ii) and Appendix A §4(b)(2)(ii), 2026 annual CFR. The citation is for the specified DOE pressure-safety scope, not a nationwide construction-code selection.",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/CFR-2026-title10-vol5/pdf/CFR-2026-title10-vol5-part851.pdf"
+      },
+      "contractEdition": "Open until the project piping specification, engineering design, line class and contractual code edition are reconciled with applicable rules and amendments.",
+      "corroboration": [
+        {
+          "sourceUrl": "https://engstandards.lanl.gov/esm/pressure_safety/VAR-10281/AttB-ADMIN-1-B31.3.pdf#page=8",
+          "edition": "LANL VAR-10281, July 2019, Attachment B. Crosswalk based on B31.3-2016.",
+          "section": "Documentation crosswalk, pp. 8–9, examination, leak-test records and record retention.",
+          "scope": "Illustrates how evidence types get assigned to job records. Historical LANL procedure, not a current B31.3 normative source."
+        },
+        {
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/CFR-2026-title10-vol5/pdf/CFR-2026-title10-vol5-part851.pdf",
+          "section": "10 CFR §851.27(d)(2)(ii) and Appendix A §4(b)(2)(ii).",
+          "scope": "Verified example of an incorporated edition distinct from the publisher edition."
+        }
+      ],
+      "fieldQuestion": "What records tie a specific process-piping butt weld to the right procedure, examination and leak-test package?",
+      "fieldChecklist": [
+        "Start with the approved line list and isometric. Record line number, piping class, drawing revision and weld ID. Confirm project code edition, applicable adoption and amendments, service designation and assignment of inspection responsibilities.",
+        "Before welding, identify the controlled WPS and supporting qualification basis, such as the applicable PQR. Verify that the assigned welder or operator has a performance record covering the work and the required continuity evidence. Link both records to the weld ID.",
+        "Match pipe and fitting tags to the material records and required traceability. Check end preparation, alignment, cleanliness, root opening, and any backing or purge against the approved drawing and WPS. Record measured conditions with units and disposition any mismatch.",
+        "Capture the required examination method, extent and acceptance criteria from the project requirements and governing edition. Link the examiner's result, weld ID, repair disposition and re-examination where applicable. A report for another joint does not close the selected weld.",
+        "Link the weld to the applicable test boundary and signed test package. Identify the test procedure, medium, recorded pressure and units, witnesses or certifications as required by the job. Preserve the weld map, reports, repair disposition and test records at turnover."
+      ],
+      "workedTests": [
+        {
+          "input": "Training W-017. Drawing Rev C, materials, WPS/PQR basis, welder evidence, fit-up, matching examination and test package all supplied.",
+          "expected": "Evidence assembled for project review",
+          "actual": "Evidence assembled for project review",
+          "passed": true
+        },
+        {
+          "input": "Training W-017. All items supplied except the only examination report is tagged W-071.",
+          "expected": "Hold evidence review: examination ID mismatch",
+          "actual": "Hold evidence review: examination ID mismatch",
+          "passed": true
+        },
+        {
+          "input": "Training W-017. Matched examination received, but no applicable test package is linked.",
+          "expected": "Hold evidence review: test package missing",
+          "actual": "Hold evidence review: test package missing",
+          "passed": true
+        }
+      ],
+      "limitations": "Evidence checklist only. It provides no WPS or welder qualification ruling, weld acceptance criteria, examination percentages, numeric fit-up limits, leak-test pressure or authorization to work. The UFGS design note traces its template acceptance criteria to B31.1; do not reuse that template table as B31.3 acceptance. Verify actual requirements and any references to Sections V and IX against the adopted and contract editions before a compliance decision. Proprietary standard text is not reproduced.",
+      "readiness": "Ready for review as a stand-alone Codes checklist. Authorized B31.3-2024 full text and clause-specific criteria remain open."
+    },
+    {
+      "id": "asme-b314-195110-edition-screen",
+      "roadmapId": "P6-C-02",
+      "type": "Edition and adoption lookup",
+      "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.3",
+      "edition": "49 CFR Part 195 eCFR, consulted 2026-12-11. §195.3(c)(3) identifies ASME B31.4-2019. ASME publisher listing checked for B31.4-2025.",
+      "section": "49 CFR §195.3(c)(3) and §195.110(a); 91 FR 48306, July 31, 2026 (Document 2026-15579).",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "source-checked",
+      "applicability": "Federal hazardous-liquid pipeline external-load design to the extent 49 CFR Part 195 and §195.110(a) apply. Determine actual project coverage and any other authority or contractual obligation separately.",
+      "units": "Edition years and document identifiers; no physical units.",
+      "publisherEdition": {
+        "designation": "ASME B31.4-2025",
+        "sourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/b31-4-pipeline-transportation-systems-liquids-slurries",
+        "access": "Publisher scope and edition confirmed, no full text or page count checked."
+      },
+      "adoption": {
+        "designation": "ASME B31.4-2019",
+        "editionIssued": "2019-11-01",
+        "jurisdiction": "U.S. PHMSA, scoped to 49 CFR §195.110(a) as cited in §195.3(c)(3)",
+        "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.3",
+        "effectiveDate": "Current federal text checked 2026-12-11; initial effective date of the existing incorporation was not established here.",
+        "amendments": "PHMSA withdrew the April 24, 2026 direct final rule that would update the reference to B31.4-2022, effective July 31, 2026. The eCFR text inspected still points to 2019."
+      },
+      "contractEdition": "Unverified for any specific job. Record the contract edition, owner specification, applicable rules and written disposition of conflicts.",
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-C/section-195.110",
+          "section": "§195.110(a), External loads",
+          "scope": "Governing provision points to B31.4 sections 401, 402, 403.3 and 403.9 for expansion and flexibility. Those proprietary sections were not inspected."
+        },
+        {
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15579.htm",
+          "edition": "July 31, 2026, 91 FR 48306, document 2026-15579",
+          "section": "Action, Dates and Supplementary Information",
+          "scope": "Official withdrawal of the April direct final rule. Check live eCFR and any later final rule before relying on the edition."
+        }
+      ],
+      "fieldQuestion": "For Part 195 external-load design, which edition does the regulation point to when a newer publisher edition or the withdrawn update appears in a search?",
+      "fieldChecklist": [
+        "Verify that the line is covered by Part 195 and that the issue is external-load design under §195.110(a).",
+        "Open the current incorporation table and record the designation, edition and the specific subsection it serves. Keep the publisher edition and any owner contract edition separate.",
+        "Retain the dated eCFR and Federal Register references and ask the responsible project authority to reconcile any conflict before relying on a different edition."
+      ],
+      "workedTests": [
+        {
+          "input": "Training screen. §195.110(a) applies; eCFR lists 2019 and ASME lists 2025.",
+          "expected": "Federal reference 2019; publisher listing 2025",
+          "actual": "Federal reference 2019; publisher listing 2025",
+          "passed": true
+        },
+        {
+          "input": "Training screen. A search finds the April 2026 direct final rule for 2022, which PHMSA withdrew, and live eCFR still lists 2019.",
+          "expected": "Use current eCFR reference 2019 for the scoped federal lookup; update not effective",
+          "actual": "Use current eCFR reference 2019 for the scoped federal lookup; update not effective",
+          "passed": true
+        },
+        {
+          "input": "Training screen. Could not establish §195.110(a) applicability.",
+          "expected": "Federal edition unresolved for this job",
+          "actual": "Federal edition unresolved for this job",
+          "passed": true
+        }
+      ],
+      "limitations": "Scoped edition lookup only. No current B31.4 full text, numeric design criterion, welding qualification requirement, whole-project code applicability or alternative compliance decision established. Published and contract editions do not change the identified federal incorporation.",
+      "readiness": "Ready for review as a source-linked edition record. Recheck current regulations before later use and verify the applicable project edition and full text before design decisions."
     }
   ],
   "backlog": [
