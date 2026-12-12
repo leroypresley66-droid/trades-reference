@@ -7,7 +7,7 @@ test('the stand-alone Codes tab links all six complete B31 editions', async ({ p
   await page.locator('#tabs [data-tab="codes"]').click();
 
   const group = page.locator('#codes .codeLibraryGroup').filter({
-    has: page.getByRole('heading', { name: 'ASME B31 piping codes', exact: true })
+    has: page.locator('summary').filter({ hasText: /^ASME B31 piping codes$/ })
   });
   const input = page.locator('#codeLibrarySearch');
   const results = page.locator('#codeSearchResults');
@@ -19,6 +19,11 @@ test('the stand-alone Codes tab links all six complete B31 editions', async ({ p
     ['B31.8', '2016', '08', 246],
     ['B31.9', '2014', '09', 78]
   ];
+
+  await expect(page.locator('#codeLibraryBrowse details[open]')).toHaveCount(0);
+  await expect(group.locator('.code-full-pdf').first()).toBeHidden();
+  await page.locator('#codeLibraryBrowse .codeCategory > summary').filter({ hasText: /^Piping$/ }).click();
+  await group.locator(':scope > summary').click();
 
   await expect(group.locator('.code-full-pdf')).toHaveCount(editions.length);
   for (const [designator, year, archiveNumber, size] of editions) {
@@ -35,6 +40,11 @@ test('the stand-alone Codes tab links all six complete B31 editions', async ({ p
     await expect(searchLink).toHaveAttribute('href', url);
     await input.clear();
   }
+
+  await expect(group).toHaveJSProperty('open', true);
+  await group.locator(':scope > summary').press('Enter');
+  await expect(group).toHaveJSProperty('open', false);
+  await expect(group.locator('.code-full-pdf').first()).toBeHidden();
 
   await input.fill('B31.9 2025');
   await expect(results).toContainText('full text requires authorized access');
