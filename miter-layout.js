@@ -13,9 +13,9 @@
   form.onsubmit = event => {
     event.preventDefault();
     result.replaceChildren();
-    const od = $('miterOD').valueAsNumber, turn = $('miterTurn').valueAsNumber;
+    const od = layoutLength($('miterOD')), turn = $('miterTurn').valueAsNumber;
     const pieces = $('miterPieces').valueAsNumber, divisions = Number($('miterDivisions').value);
-    const hasRadius = $('miterRadius').value !== '', radius = $('miterRadius').valueAsNumber;
+    const hasRadius = $('miterRadius').value !== '', radius = layoutLength($('miterRadius'));
     if (!Number.isFinite(od) || od <= 0 || !(turn >= 1 && turn <= 180) ||
         !Number.isSafeInteger(pieces) || pieces < 2 || ![8,16,24,32].includes(divisions)) {
       result.textContent = 'Enter a positive actual OD, a 1–180° turn and at least two whole pieces.';
@@ -115,8 +115,8 @@
     }
     let inside, outside, geometry = '';
     if (basis.value === 'measured') {
-      inside = $('trimInside').valueAsNumber;
-      outside = $('trimOutside').valueAsNumber;
+      inside = layoutLength($('trimInside'));
+      outside = layoutLength($('trimOutside'));
       if (!(inside > 0 && outside > inside) || !Number.isSafeInteger(Math.round(outside * 16))) {
         trimResult.textContent = 'Enter positive measured arcs. The outside arc must be longer than the inside arc.';
         return;
@@ -145,13 +145,13 @@
   $('layoutUnit').addEventListener('change', () => {
     $('layoutRise').value = $('layoutRun').value = '';
     const gap = $('layoutGap');
-    if (gap.valueAsNumber !== 0) gap.value = '';
+    if (layoutLength(gap) !== 0) gap.value = '';
     layoutForm.querySelectorAll('.layoutUnit').forEach(label => label.textContent = $('layoutUnit').value);
   });
   layoutForm.onsubmit = event => {
     event.preventDefault();
-    const rise = $('layoutRise').valueAsNumber, run = $('layoutRun').valueAsNumber;
-    const gap = $('layoutGap').valueAsNumber, unit = $('layoutUnit').value;
+    const rise = layoutLength($('layoutRise')), run = layoutLength($('layoutRun'));
+    const gap = layoutLength($('layoutGap')), unit = $('layoutUnit').value;
     if (!(rise > 0 && run >= 0 && gap >= 0)) {
       layoutResult.textContent = 'Enter a positive rise, a horizontal run of zero or more, and the gap at each end.';
       return;
@@ -178,7 +178,7 @@
     const length = value => unit === 'in'
       ? Number(value.toFixed(3)) + ' in (≈ ' + ordinateFraction(value) + ' in)'
       : Number(value.toFixed(2)) + ' mm';
-    pipeTable('offsetLayoutResult', ['Layout measurement','Value'], [
+    const table = pipeTable('offsetLayoutResult', ['Layout measurement','Value'], [
       ['Angle to keep on each elbow', Number(degrees.toFixed(2)) + '°'],
       ['Inside trim mark (throat)', length(inside)],
       ['Outside trim mark (heel)', length(outside)],
@@ -186,6 +186,10 @@
       ['Centerline travel', length(travel)],
       ['Takeout per elbow', length(takeout)]
     ]);
+    table.dataset.cutLength = cut;
+    table.dataset.ends = 'Both ends · NPS ' + $('layoutSize').value + ' ' + $('layoutBasis').value.toUpperCase() +
+      ' elbow · ' + length(takeout) + ' takeout each';
+    table.dataset.orientation = Number(degrees.toFixed(2)) + '° each, opposite turns';
     const note = document.createElement('p');
     note.textContent = 'Both elbows keep the same angle and turn in opposite directions. On each elbow, start at the kept end of the curve and measure along the throat and heel. ' +
       'Based on OD ' + decimal(od * scale) + ' ' + unit + ', centerline radius ' + decimal(radius * scale) + ' ' + unit + ', and ' + decimal(gap) + ' ' + unit + ' gap per end.';

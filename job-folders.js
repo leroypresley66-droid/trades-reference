@@ -8,7 +8,13 @@ function validateJobFolders(folders) {
       throw Error('Invalid job folder in backup.');
     }
     ids.add(folder.id);
+    const spoolIds = new Set();
     for (const entry of folder.entries) {
+      if (entry?.spool) {
+        if (!spoolCutList.valid(entry.spool) || spoolIds.has(entry.spool.id)) throw Error('Invalid spool cut list in backup.');
+        spoolIds.add(entry.spool.id);
+      }
+      if (entry?.passLog && !rotaryPassLog.valid(entry.passLog)) throw Error('Invalid rotary pass log in backup.');
       if (!entry || !['title','date','result','inputs'].every(key => typeof entry[key] === 'string')) {
         throw Error('Invalid saved calculation in backup.');
       }
@@ -26,6 +32,16 @@ function withJobLock(change) {
   return navigator.locks ? navigator.locks.request('trades-job-folders', change) : change();
 }
 
+async function appendToJob(folderId,entry) {
+  return withJobLock(()=>{
+    const folders=readJobFolders(),folder=folders.find(f=>f.id===folderId);
+    if(!folder)throw Error('This job folder is unavailable. Choose a job on Home.');
+    folder.entries.push(entry);
+    put('jobFolders',folders);
+    return folder;
+  });
+}
+
 // Older entries stored the displayed measurement labels and select-option text.
 function jobInputLabel(field) {
   const label = field.labels?.[0]?.cloneNode(true);
@@ -35,7 +51,7 @@ function jobInputLabel(field) {
   return (end ? end + ' · ' : '') + label.textContent.trim();
 }
 
-function useJobEntry(entry, cardId, folder) {
+function useJobEntry(entry, cardId, folder, homeJob) {
   const task = calculatorTasks.valid(entry.task) ? entry.task : null;
   const labels = new Map();
   const review = [];
@@ -69,7 +85,7 @@ function useJobEntry(entry, cardId, folder) {
     review.push(label + ': ' + text);
     return '';
   }
-  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id);
+  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id, task?.rows, task?.takeoutBasis, homeJob);
   review.push(...unavailable, ...labels.keys());
   calculatorTasks.remember(cardId);
   const note = $(cardId).querySelector('.jobCopyNote');
@@ -83,7 +99,10 @@ function renderJobFolders() {
   const query = $('search').value.trim().toLowerCase();
   const expanded = new Set([...container.querySelectorAll('details[open]')].map(row => row.dataset.id));
   container.replaceChildren();
-  for (const folder of readJobFolders()) {
+  const folders=readJobFolders();
+  activeJob.render(folders);
+  spoolCutList.render(folders);
+  for (const folder of folders) {
     const matchFolder = folder.name.toLowerCase().includes(query);
     const entries = folder.entries.filter(entry => matchFolder ||
       Object.values(entry).join(' ').toLowerCase().includes(query));
@@ -105,7 +124,19 @@ function renderJobFolders() {
       item.append(title, snapshot);
       const cardId = calculatorTasks.valid(entry.task) ? entry.task.card :
         calculatorTasks.cardIds.find(id => $(id).querySelector('h2').textContent === entry.title);
-      if (cardId) {
+      if (entry.spool) {
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.textContent = 'Open spool cut list';
+        open.onclick = () => spoolCutList.open(folder.id,entry.spool.id);
+        item.append(open);
+      } else if (entry.passLog) {
+        const resume = document.createElement('button');
+        resume.type = 'button';
+        resume.textContent = 'Open pass log';
+        resume.onclick = () => rotaryPassLog.open(folder.id,entry.passLog.id);
+        item.append(resume);
+      } else if (cardId) {
         const reuse = document.createElement('button');
         reuse.type = 'button';
         reuse.textContent = 'Use as starting point';
@@ -118,16 +149,17 @@ function renderJobFolders() {
   }
 }
 
-(() => {
+const jobFolderPicker = (() => {
   const dialog = $('jobDialog'), select = $('jobSelect'), name = $('jobName');
-  let pending = null, status = null;
+  let pending = null, status = null, onSaved = null;
   function chooseFolder() {
     const create = !select.value;
     $('jobNameLabel').hidden = !create;
     name.required = create;
     $('jobError').textContent = '';
   }
-  function open(entry, feedback, sourceFolder) {
+  function open(entry, feedback, sourceFolder, afterSave) {
+    onSaved = afterSave;
     pending = entry;
     status = feedback;
     select.replaceChildren();
@@ -136,6 +168,8 @@ function renderJobFolders() {
     }
     select.add(new Option('New job folder…', ''));
     if (sourceFolder) select.value = Array.from(select.options).some(option => option.value === sourceFolder) ? sourceFolder : '';
+    else if(entry && activeJob.currentId())select.value=activeJob.currentId();
+    else if (entry?.task?.card === 'headCard') select.value = '';
     $('jobSelectLabel').hidden = !entry;
     $('jobHeading').textContent = entry ? (sourceFolder ? 'Save new copy to job' : 'Save to job') : 'Create job folder';
     $('jobSubmit').textContent = entry ? 'Save' : 'Create';
@@ -153,7 +187,7 @@ function renderJobFolders() {
     $('jobSubmit').disabled = true;
     try {
       const selected = select.value, entered = name.value.trim(), entry = pending;
-      const savedName = await withJobLock(() => {
+      const savedFolder = await withJobLock(() => {
         const folders = readJobFolders();
         let folder = folders.find(item => item.id === selected);
         if (!selected) {
@@ -165,11 +199,12 @@ function renderJobFolders() {
         if (!folder) throw Error('This job folder has changed. Reopen the folder picker.');
         if (entry) folder.entries.push(entry);
         put('jobFolders', folders);
-        return folder.name;
+        return {id:folder.id, name:folder.name};
       });
       renderJobFolders();
       dialog.close();
-      if (status) status.textContent = 'Saved to ' + savedName + '.';
+      if (status) status.textContent = 'Saved to ' + savedFolder.name + '.';
+      if (onSaved) onSaved(savedFolder);
     } catch (error) {
       $('jobError').textContent = error.message;
     } finally {
@@ -177,7 +212,7 @@ function renderJobFolders() {
     }
   };
 
-  for (const [cardId, resultId] of [['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['weldSettingsCard','recResult']]) {
+  for (const [cardId, resultId] of [['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['headCard','headResult'], ['weldSettingsCard','recResult']]) {
     const card = $(cardId), result = $(resultId);
     const weld = cardId === 'weldSettingsCard';
     const save = document.createElement('button'), message = document.createElement('span');
@@ -199,13 +234,17 @@ function renderJobFolders() {
     new MutationObserver(() => {
       save.hidden = !hasResult();
       save.textContent = calculatorTasks.sourceFolder(cardId) ? 'Save as new copy' : 'Save to job';
+      if(cardId==='headCard' && calculatorTasks.homeCircuitJob()){
+        const folder=readJobFolders().find(f=>f.id===calculatorTasks.homeCircuitJob());
+        save.textContent=folder?'Save to '+folder.name:'Job folder unavailable';
+      }
       message.textContent = '';
     }).observe(result, {childList:true, subtree:true, characterData:true});
-    save.onclick = () => {
+    save.onclick = async () => {
       if (!hasResult()) return;
       const inputs = [];
       for (const field of card.querySelectorAll('input, select')) {
-        if (!field.value || field.closest('[hidden]') || field.id === 'mfgPairSelect') continue;
+        if (!field.value || field.closest('[hidden]') || field.closest('#fittingCompare') || field.id === 'mfgPairSelect') continue;
         const label = jobInputLabel(field);
         if (!label) continue;
         const value = field.selectedOptions?.[0]?.textContent || field.value;
@@ -213,9 +252,21 @@ function renderJobFolders() {
       }
       const notes = weld ? anchor.textContent : card.querySelector('#hvResultLabel')?.textContent;
       const resultText = weld ? [result.innerText, notes] : [notes, result.innerText];
-      open({title:card.querySelector('h2').textContent, date:new Date().toISOString(),
+      resultText.push(...fittingComparison.sources(cardId));
+      const entry={title:card.querySelector('h2').textContent, date:new Date().toISOString(),
         inputs:inputs.join('\n'), result:resultText.filter(Boolean).join('\n'),
-        task:calculatorTasks.capture(cardId)}, message, calculatorTasks.sourceFolder(cardId));
+        task:calculatorTasks.capture(cardId)};
+      const destination=cardId==='headCard' && calculatorTasks.homeCircuitJob();
+      if(!destination){open(entry,message,calculatorTasks.sourceFolder(cardId));return;}
+      if(save.disabled)return;
+      save.disabled=true;
+      try{
+        const folder=await appendToJob(destination,entry);
+        activeJob.finishCircuit(destination,entry.task);
+        renderJobFolders();
+        message.textContent='Saved to '+folder.name+'.';
+      }catch(error){message.textContent=error.message;}
+      finally{save.disabled=false;}
     };
   }
   $('search').addEventListener('input', renderJobFolders);
@@ -223,4 +274,5 @@ function renderJobFolders() {
     if (event.key === 'jobFolders' || event.key === null) renderJobFolders();
   });
   renderJobFolders();
+  return {open};
 })();
