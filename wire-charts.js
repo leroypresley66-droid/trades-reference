@@ -47,14 +47,20 @@ function wireChartLabel(chart) {
   const gas={co2:'CO₂',c25:'75/25',c10:'90/10'}[chart.gas];
   return chart.product+' · '+chart.dia+' in · '+gas+' · '+chart.detail+' · DCEP';
 }
-function lookupWireRows(rows,feed,volts) {
-  if(!Number.isFinite(feed)||feed<rows[0][0] || feed>rows[rows.length-1][0])return {range:[rows[0][0],rows[rows.length-1][0]]};
-  const i=rows.findIndex(row=>row[0]>=feed),hi=rows[i],lo=hi[0]===feed?hi:rows[i-1];
+function lookupWireRows(rows,feed,volts,allowExtrapolation=false) {
+  const range=[rows[0][0],rows[rows.length-1][0]];
+  const outside=feed<range[0] || feed>range[1];
+  if(!Number.isFinite(feed)||feed<=0 || (outside && (!allowExtrapolation || rows.length<2)))return {range};
+  const i=rows.findIndex(row=>row[0]>=feed);
+  const hi=outside?(feed<range[0]?rows[1]:rows[rows.length-1]):rows[i];
+  const lo=outside?(feed<range[0]?rows[0]:rows[rows.length-2]):hi[0]===feed?hi:rows[i-1];
   const fraction=lo===hi?0:(feed-lo[0])/(hi[0]-lo[0]);
   const blend=k=>lo[k]+fraction*(hi[k]-lo[k]);
-  const minV=blend(2),maxV=blend(3);
-  return {amps:lo===hi?lo[1]:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV-.05&&volts<=maxV+.05,
-    rate:lo.length>4?blend(4):null,interpolated:lo!==hi,lowFeed:lo[0],highFeed:hi[0]};
+  const minV=blend(2),maxV=blend(3),amps=lo===hi?lo[1]:Math.ceil(blend(1)-1e-9);
+  const rate=lo.length>4?blend(4):null;
+  if(!(amps>0) || (rate!==null && !(rate>0)))return {range};
+  return {amps,minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV-.05&&volts<=maxV+.05,
+    rate,interpolated:lo!==hi,extrapolated:outside,lowFeed:lo[0],highFeed:hi[0],referenceRange:range};
 }
 function matchesWireSetup(chart,x) {
   const key=text=>text.toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -72,21 +78,25 @@ function rotaryWireChart(out,x,chart) {
   if(!matchesWireSetup(chart,x)){
     line('The entered setup differs from this chart. Match the wire, gas, process, position and polarity or select another chart.');return;
   }
-  if(!x.wfs || !x.volts){line('Enter positive arc voltage and wire feed.');return;}
-  const point=lookupWireRows(chart.rows,x.wfs,x.volts);
+  if(![x.wfs,x.volts].every(n=>Number.isFinite(n)&&n>0)){line('Enter positive arc voltage and wire feed.');return;}
+  const point=lookupWireRows(chart.rows,x.wfs,x.volts,true);
   if(point.range){line('Chart coverage: '+point.range.join('–')+' IPM.');return;}
-  line((point.interpolated?'Interpolated chart comparison':'Published chart point')+' at '+x.wfs+' IPM: '+point.amps+' A, '+
+  line((point.extrapolated?'Extrapolated estimate':point.interpolated?'Interpolated chart comparison':'Published chart point')+' at '+x.wfs+' IPM: '+point.amps+' A, '+
     [...new Set([point.minV,point.maxV].map(v=>+v.toFixed(2)))].join('–')+' V'+
     (point.rate==null?'.':', '+Number(point.rate.toFixed(2))+' lb/hr '+(chart.melt?'melt-off.':'deposited.')));
-  if(!point.comparable){line('Entered voltage is outside the reference at this wire feed. Travel from this chart is unavailable.');return;}
+  line('Using entered settings: '+x.volts+' V / '+x.wfs+' IPM.');
+  if(!point.comparable)line('Entered voltage is outside the reference at this wire feed. Calculation retains your voltage; current and deposited rate are estimates, not verified at this voltage.');
+  if(point.extrapolated)line('Wire speed is outside '+point.referenceRange.join('–')+' IPM. Linear extrapolation from the nearest two rows; verify actual current and deposited rate on your machine.');
   if(chart.example){publishedTravel.calculate(out,x,chart.example);return;}
   if(point.rate==null && !(x.depositionRate>0)){line('Enter your measured deposited metal rate (lb/hr) and deposited pass area to estimate travel.');return;}
   if(!(x.modelArea>0)){line('Enter the deposited area of this pass under Bead estimate assumptions to calculate travel.');return;}
   if(chart.melt && !(x.modelFactor>0 && x.modelFactor<=1)){line('Enter the measured deposited fraction of the solid wire (greater than 0 and up to 1) under Bead estimate assumptions.');return;}
   const deposited=point.rate==null?x.depositionRate:point.rate*(chart.melt?x.modelFactor:1);
-  const plan=solveAutomationPlan({...x,basis:'travel',value:deposited/(60*.283*x.modelArea)});
+  const plan=solveAutomationPlan({...x,amps:x.amps??point.amps,basis:'travel',value:deposited/(60*.283*x.modelArea)});
   line('Estimated travel: '+plan.speed.toFixed(2)+' in/min'+(plan.rpm==null?'':' · '+plan.rpm.toFixed(4)+' RPM')+
     (plan.seconds==null?'':' · '+plan.seconds.toFixed(2)+' s per '+(x.path==='straight'?'weld':'revolution'))+'.');
+  if(plan.arcPower!=null)line('Arc power: '+plan.arcPower.toFixed(3)+' kW · arc energy: '+plan.energy.toFixed(3)+' kJ/in ('+(x.amps==null?'estimated current':'entered current')+').');
+  if(plan.wire!=null)line('Wire consumed: '+plan.wire.toFixed(3)+' ft.');
   markPlanTravel(out,'Estimated',[plan.speed],chart.product);
   line('Based on '+(point.rate==null?'your measured '+deposited+' lb/hr, ':'')+x.modelArea+' in² of deposited bead per pass and a steel density of 0.283 lb/in³.');
 }

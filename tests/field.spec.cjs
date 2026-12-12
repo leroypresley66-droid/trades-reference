@@ -41,14 +41,14 @@ test('duty time estimates amps and shows the rated-load boundary offline',async(
  await context.setOffline(true);await page.reload();await tab(page,'welding','#dutyMachine');
  const out=page.locator('#dutyResult'),v=page.locator('#dutyV'),input=page.locator('#dutyA'),mode=page.locator('#dutyMode');
  await v.fill('35');await input.fill('500');
- await expect(out).toContainText('about 244 A');await expect(out).toContainText('Current-only estimate');
+ await expect(out).toContainText('about 245 A');await expect(out).toContainText('Current-only estimate');
  await expect(out).toContainText('6 minutes welding, 4 minutes cooling');await expect(out).toContainText('exceeds the duty-cycle table');
  await v.fill('25.4');await input.fill('291');await expect(out).toContainText('about 175 A');await expect(out).toContainText('4 minutes welding');
  await page.locator('#dutyWire').selectOption('ultra');await v.fill('25');await input.fill('275');
  await expect(out).toContainText('about 158 A');await expect(out).toContainText('interpolated');
  await page.locator('#dutyWire').selectOption('solid');await input.fill('150');await v.fill('19');
  await expect(out).toContainText('about 120 A');await expect(out).toContainText('100% duty');
- await input.fill('600');await expect(out).toContainText('100–250 IPM');await expect(out).not.toContainText('Estimated weld time');
+ await input.fill('600');await expect(out).toContainText('100–250 IPM');await expect(out).toContainText('extrapolated');
  await mode.selectOption('amps');await expect(input).toHaveValue('');await expect(out).toBeEmpty();
  await v.fill('29');await input.fill('228');await expect(out).toContainText('4 minutes welding');
  await v.fill('25');await input.fill('245');await expect(out).toContainText('6 minutes welding');
@@ -1837,7 +1837,7 @@ test('process scopes, published examples and non-feed calculations work offline'
  await page.locator('#planPower').fill('4');await run();await expect(out).toContainText('8.00');
 });
 
-test('product-specific deposition interpolates bracketed rows only',async({page})=>{
+test('product-specific deposition retains entered settings with labeled extrapolation',async({page})=>{
  await start(page);
  const results=await page.evaluate(()=>{
    const data={product:'Lincoln UltraCore 71A85',wire:'71T-1',wireDia:.045,volts:24.5,wfs:290,
@@ -1845,7 +1845,7 @@ test('product-specific deposition interpolates bracketed rows only',async({page}
    return [ultraCoreDeposition(data),observedTravel(data).speed,...[{wfs:601},{volts:19},{gas:'co2'},{process:'MCAW'},{wire:'ER70S-6'}].map(d=>ultraCoreDeposition({...data,...d}))];
  });
  expect(results[0]).toBeCloseTo(5.8);expect(results[1]).toBeCloseTo(5.8/(60*.283*.04));
- expect(results.slice(2)).toEqual([null,null,null,null,null]);
+ expect(results[2]).toBeCloseTo(11.92);expect(results[3]).toBeCloseTo(5.8);expect(results.slice(4)).toEqual([null,null,null]);
  const wires=await page.evaluate(()=>['GTAW wire','other wire'].map(process=>observedTravel({process,wfs:100,wireDia:.04,wire:'ER308L',modelArea:.02,modelFactor:.95}).speed));
  for(const speed of wires)expect(speed).toBeCloseTo(5.969);
  await page.locator('#procedureTravelProcess').evaluate(el=>{el.value='SMAW';el.dispatchEvent(new Event('change'));});
@@ -1904,12 +1904,12 @@ test('expanded wire charts share paired data across duty and rotary calculators 
    await page.locator('#planProcess').selectOption(proc);await chart.selectOption(profile);await page.locator('#planV').fill(volts);
    await page.locator('#planWfs').fill(feed);await expect(out).toContainText(speed+' in/min');await expect(out).toContainText('RPM');
  }
- await page.locator('#planV').fill('35');await expect(out).toContainText('outside the reference');await expect(out).not.toContainText('Estimated travel:');
+ await page.locator('#planV').fill('35');await expect(out).toContainText('outside the reference');await expect(out).toContainText('Estimated travel:');
  await page.locator('#planWfs').fill('800');await expect(out).toContainText('240–725 IPM');
  await chart.selectOption('s70Long');await page.locator('#planWfs').fill('405');await page.locator('#planV').fill('29');
  await expect(out).toContainText('255 A');await expect(out).toContainText('Enter your measured deposited metal rate');await expect(out).not.toContainText('Estimated travel:');
  await page.locator('#planDepRate').fill('10');await expect(out).toContainText('14.72 in/min');await expect(out).toContainText('your measured 10 lb/hr');
- await page.locator('#planWfs').fill('330');await expect(out).toContainText('360–405 IPM');
+ await page.locator('#planWfs').fill('330');await expect(out).toContainText('360–405 IPM');await expect(out).toContainText('Extrapolated estimate');
  await page.locator('#planDepRate').fill('');
  await page.locator('#planProcess').selectOption('GMAW');await expect(chart).toHaveValue('');await chart.selectOption('ns115cf');
  await page.locator('#planWfs').fill('450');await page.locator('#planV').fill('31');await expect(out).toContainText('12.50 in/min');
@@ -1949,4 +1949,43 @@ test('twin-arc certificate examples remain reference-only with matching energy o
     await card.getByRole('button',{name:'Calculate',exact:true}).click();
     await expect(page.locator('#heatResult')).toHaveText(expected);
   }
+});
+
+
+test('entered Lincoln voltage and wire speed drive both calculators outside reference ranges offline',async({page,context})=>{
+ const errors=await start(page);await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);await page.reload();await tab(page,'welding','#dutyMachine');
+ const duty=page.locator('#dutyResult');await page.locator('#dutyWire').selectOption('ultra');
+ // At 275 IPM the interpolated reference band is 22.5–27.5 V, with ~158 A.
+ for(const volts of ['22','28']){
+   await page.locator('#dutyA').fill('275');await page.locator('#dutyV').fill(volts);
+   await expect(duty).toContainText('about 158 A');await expect(duty).toContainText('Estimated weld time:');
+   await expect(duty).toContainText('Using entered settings: '+volts+' V / 275 IPM');
+   await expect(duty).toContainText('actual running current may differ');
+   await expect(page.locator('#dutyV')).toHaveValue(volts);
+ }
+ await page.locator('#dutyA').fill('610');await page.locator('#dutyV').fill('29');
+ await expect(duty).toContainText('about 283 A');await expect(duty).toContainText('extrapolated');
+ await expect(duty).toContainText('Estimated weld time:');await expect(page.locator('#dutyA')).toHaveValue('610');
+ await page.locator('#dutyV').fill('35');await expect(duty).toContainText('does not establish a weld time at your 35 V');
+ await page.locator('#dutyV').fill('-1');await expect(duty).toContainText('Enter positive');
+ await tab(page,'automation','#planResult');const out=page.locator('#planResult');
+ await page.locator('#planProcess').selectOption('FCAW-G');await page.locator('#planWireChart').selectOption('ultra');
+ await page.locator('#planNps').selectOption('16');await page.locator('#planModel summary').click();
+ await page.locator('#planModelArea').fill('0.04');await page.locator('#planWfs').fill('275');await page.locator('#planA').fill('160');
+ const speed=5.5/(60*.283*.04);
+ for(const volts of [22,28]){
+   await page.locator('#planV').fill(String(volts));
+   await expect(out).toContainText('outside the reference');await expect(out).toContainText(speed.toFixed(2)+' in/min');
+   await expect(out).toContainText((speed/(Math.PI*16)).toFixed(4)+' RPM');
+   await expect(out).toContainText('Arc power: '+(volts*160/1000).toFixed(3)+' kW');
+   await expect(out).toContainText((60*volts*160/1000/speed).toFixed(3)+' kJ/in');
+   await expect(out).toContainText((275*Math.PI*16/speed/12).toFixed(3)+' ft');
+   await expect(page.locator('#planV')).toHaveValue(String(volts));
+ }
+ await page.locator('#planWfs').fill('610');await expect(out).toContainText('Extrapolated estimate');
+ await expect(out).toContainText((12.1/(60*.283*.04)).toFixed(2)+' in/min');
+ await expect(page.locator('#planWfs')).toHaveValue('610');
+ await page.locator('#planWfs').fill('0');await expect(out).toContainText('Enter positive');
+ expect(errors).toEqual([]);
 });

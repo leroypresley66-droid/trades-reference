@@ -1,10 +1,9 @@
 // Each current estimate uses a specific consumable or the operator's recorded XMT setup.
 function dutyWireEstimate(profile,wfs,voltage) {
-  if(profile!=='field')return lookupWireRows(wireCharts[profile].rows,wfs,voltage);
+  if(profile!=='field')return lookupWireRows(wireCharts[profile].rows,wfs,voltage,true);
   const points=[timed14Cap,...productionPoints].sort((a,b)=>a.w-b.w || b.a-a.a);
   const rows=points.filter((p,i)=>!i || p.w!==points[i-1].w).map(p=>[p.w,p.a,p.v,p.feederV??p.v]);
-  const rounded=wfs===500;
-  return {...lookupWireRows(rows,rounded?499:wfs,voltage),rounded};
+  return lookupWireRows(rows,wfs,voltage,true);
 }
 
 function dutyCalculate() {
@@ -16,21 +15,23 @@ function dutyCalculate() {
   if(![volts,input].every(n=>Number.isFinite(n)&&n>0)){line('Enter positive arc voltage and '+(wire?'wire speed.':'current.'));return;}
   const d=dutyRatings[machine],rows=d?.[supply],profile=$('dutyWire').value;
   const xmtSingle=machine==='Miller XMT 400 ArcReach' && ['1low','1high'].includes(supply);
-  let amps=input,comparable=true;
+  let amps=input;
   if(wire){
     if(!profile){line('Select a wire setup matching your electrode and shielding gas, or enter measured amperage.');return;}
     if(profile==='field' && machine!=='Miller XMT 400 ArcReach'){line('These field readings are from the XMT 400 ArcReach. Select a matching wire chart or enter measured amperage.');return;}
     const estimate=dutyWireEstimate(profile,input,volts);
     if(!estimate.amps){line('The '+profileName()+' current data cover '+estimate.range.join('–')+' IPM. Select a matching wire setup or enter measured amperage.');if(d?.source)link(d.source,'Machine rating');return;}
-    amps=estimate.amps;comparable=estimate.comparable;
-    const feed=estimate.interpolated?'interpolated between '+estimate.lowFeed+' and '+estimate.highFeed+' IPM':estimate.lowFeed+' IPM';
+    amps=estimate.amps;
+    const feed=estimate.extrapolated?'extrapolated from '+estimate.lowFeed+' and '+estimate.highFeed+' IPM':estimate.interpolated?'interpolated between '+estimate.lowFeed+' and '+estimate.highFeed+' IPM':estimate.lowFeed+' IPM';
     const voltageRange=[...new Set([estimate.minV,estimate.maxV].map(n=>+n.toFixed(1)))].join('–');
-    line('Estimated current: about '+amps+' A from '+profileName()+' ('+feed+', '+voltageRange+' V).'+(estimate.rounded?' Using the recorded 499 IPM pass for 500 IPM.':''));
-    if(!comparable)line('The reference voltage differs from '+volts+' V. Actual running current may differ.');
+    line('Estimated current: about '+amps+' A from '+profileName()+' ('+feed+', '+voltageRange+' V).');
+    if(!estimate.comparable)line('The reference voltage differs from '+volts+' V. Calculation retains your voltage; actual running current may differ from this wire-speed estimate.');
+    if(estimate.extrapolated)line('Wire speed is outside '+estimate.referenceRange.join('–')+' IPM. Linear extrapolation; current and duty time are unverified estimates.');
     if(profile!=='field')link(wireCharts[profile].source,'Manufacturer wire operating data');
   }
   function profileName(){return profile==='field'?'field readings':wireCharts[profile].product;}
   if(!rows){line('No published rating on file for this machine and input supply. Check its nameplate or manual.');if(d?.source)link(d.source,'Machine documentation');return;}
+  line('Using entered settings: '+volts+' V / '+input+(wire?' IPM.':' A.'));
   const rated=dutyPoint(rows,amps,volts);
   // OM-295626 §4-9 uses logarithmic axes. Read the straight 8 AWG single-phase
   // segment between its 300 A / 40% and 190 A / 100% endpoints. Round down in 5% steps.
@@ -40,7 +41,7 @@ function dutyCalculate() {
     curveDuty=Math.min(100,5*Math.floor((40*Math.pow(100/40,fraction)+1e-8)/5));
   }
   function schedule(pct){return pct===100?'continuous operation (100% duty)':pct/10+' minutes welding, '+(10-pct/10)+' minutes cooling per 10 minutes';}
-  if(rated && comparable){
+  if(rated){
     const useCurve=curveDuty!==null && curveDuty>rated[2] && volts<=14+0.05*Math.max(190,amps);
     const percent=useCurve?curveDuty:rated[2];
     line('Estimated weld time: '+schedule(percent)+'.');
