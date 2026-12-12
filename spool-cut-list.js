@@ -1,11 +1,11 @@
 // Each spool belongs to one job. Pieces keep the calculator inputs that produced their cut.
 const spoolCutList = (() => {
   const cards = {
-    threadCard: {result:'threadResult'},
-    offsetLayoutCard: {result:'offsetLayoutResult',unit:'layoutUnit'},
-    rollingCard: {result:'offsetResult', unit:'rollUnit', ends:['rollA','rollB'], types:['rollSeries','rollSeries']},
-    offset45Card: {result:'offset45Result', unit:'offset45Unit', ends:['offset45A','offset45B'], types:['offset45Series','offset45Series']},
-    fitCard: {result:'fitResult', unit:'fitUnits', ends:['fitTA','fitTB'], types:['fitA','fitB']}
+    threadCard: {size:'threadNps',result:'threadResult'},
+    offsetLayoutCard: {size:'layoutSize',result:'offsetLayoutResult',unit:'layoutUnit'},
+    rollingCard: {size:'rollSize',result:'offsetResult', unit:'rollUnit', ends:['rollA','rollB'], types:['rollSeries','rollSeries']},
+    offset45Card: {size:'offset45Size',result:'offset45Result', unit:'offset45Unit', ends:['offset45A','offset45B'], types:['offset45Series','offset45Series']},
+    fitCard: {size:'fitNps',result:'fitResult', unit:'fitUnits', ends:['fitTA','fitTB'], types:['fitA','fitB']}
   };
   const states = ['Planned','Cut','Fit checked'];
   const dialog = $('spoolDialog'), list = $('spoolList'), picker = $('pieceSpool');
@@ -58,7 +58,7 @@ const spoolCutList = (() => {
     return spool.pieces.every(p => {
       if (!p || !nonempty(p.id) || ids.has(p.id) || !nonempty(p.mark) || marks.has(p.mark.toLowerCase()) ||
           !Number.isSafeInteger(p.qty) || p.qty < 1 || !Number.isFinite(p.length) || p.length <= 0 ||
-          !['in','mm'].includes(p.unit) || !states.includes(p.state) || !validUnitStates(p) || !Object.hasOwn(cards,p.task?.card) ||
+          !['in','mm'].includes(p.unit) || !states.includes(p.state) || !validUnitStates(p) || (p.schedule !== undefined && typeof p.schedule !== 'string') || !Object.hasOwn(cards,p.task?.card) ||
           !calculatorTasks.valid(p.task) || ![p.ends,p.orientation,p.note,p.inputs].every(v => typeof v === 'string')) return false;
       ids.add(p.id); marks.add(p.mark.toLowerCase());
       return true;
@@ -97,6 +97,92 @@ const spoolCutList = (() => {
     const entry = entries(folder).find(e => e.spool.id === id);
     if (!entry) throw Error('Spool unavailable. Reopen the list.');
     return entry;
+  }
+  function setStatus(folderId,spoolId,pieceId,number,value,expected) {
+    return update(folderId,folder=>{
+      const entry = getEntry(folder,spoolId);
+      const piece = entry.spool.pieces.find(p=>p.id === pieceId);
+      if (!piece || number > piece.qty) throw Error('Piece unavailable. Reopen the list.');
+      if (expected && stateOf(piece,number) !== expected) throw Error('Piece status changed. Check the updated cut sheet.');
+      if (piece.qty === 1) {
+        piece.state = value;
+        delete piece.unitStates;
+      } else {
+        piece.unitStates ??= {};
+        if (value === piece.state) delete piece.unitStates[number];
+        else piece.unitStates[number] = value;
+      }
+      return entry;
+    });
+  }
+  // Render long quantity lists in batches, including legacy marks with a shared status.
+  function* sawPieces(spool,remaining) {
+    for (const piece of spool.pieces) {
+      if (remaining && piece.state !== 'Planned') {
+        const planned = Object.entries(piece.unitStates || {}).filter(([,s])=>s === 'Planned');
+        for (const number of planned.map(([n])=>Number(n)).sort((a,b)=>a-b)) yield {piece,number};
+      } else {
+        for (let number=1; number<=piece.qty; number++) {
+          if (!remaining || stateOf(piece,number) === 'Planned') yield {piece,number};
+        }
+      }
+    }
+  }
+  const sheet = $('sawSheet'), filter = $('sawFilter'), sawRows = $('sawRows');
+  let sheetJob, sheetSpool, visibleRows = 40;
+  function configureSheet(folder,spool) {
+    if (sheetJob !== folder?.id || sheetSpool !== spool?.id) {
+      visibleRows = 40;
+      filter.value = 'remaining';
+      $('sawStatus').textContent = '';
+    }
+    sheetJob = folder?.id; sheetSpool = spool?.id;
+    sheet.hidden = !spool;
+    sawRows.replaceChildren();
+    if (!spool) { sheet.open = false; return; }
+    function draw() {
+      sawRows.replaceChildren();
+      if (!sheet.open) return;
+      $('sawHeading').textContent = folder.name+' · '+spool.name;
+      const units = sawPieces(spool,filter.value === 'remaining');
+      for (let i=0; i<visibleRows; i++) {
+        const next = units.next();
+        if (next.done) break;
+        const {piece,number} = next.value, name = unitName(piece,number);
+        const state = stateOf(piece,number);
+        const row = textElement('div','');
+        row.className = 'sawRow';
+        const length = textElement('p',cut(piece)); length.className = 'sawLength';
+        const size = piece.task.values[cards[piece.task.card].size];
+        row.append(textElement('strong',name),length);
+        const stock = [size && 'NPS '+size, piece.schedule && 'Schedule '+piece.schedule].filter(Boolean).join(' · ');
+        for (const line of [stock,piece.ends,piece.orientation,piece.note,state]) {
+          if (line) row.append(textElement('p',line));
+        }
+        if (state === 'Planned') {
+          const mark = textElement('button','Mark cut');
+          mark.type = 'button'; mark.setAttribute('aria-label','Mark '+name+' cut');
+          mark.onclick = async () => {
+            mark.disabled = true;
+            try {
+              await setStatus(folder.id,spool.id,piece.id,number,'Cut','Planned');
+              if (sheetJob === folder.id && sheetSpool === spool.id) {
+                $('sawStatus').textContent = name+' marked cut.';
+                (sawRows.querySelector('button') || filter).focus({preventScroll:true});
+              }
+            } catch (error) { renderJobFolders(); $('sawStatus').textContent = error.message; }
+          };
+          row.append(mark);
+        }
+        sawRows.append(row);
+      }
+      $('sawMore').hidden = units.next().done;
+      if (!sawRows.childElementCount) sawRows.textContent = 'No remaining cuts on this spool.';
+    }
+    sheet.ontoggle = draw;
+    filter.onchange = () => { visibleRows = 40; $('sawStatus').textContent = ''; draw(); };
+    $('sawMore').onclick = () => { visibleRows += 40; draw(); };
+    draw();
   }
   function nextWork(folder,spool) {
     const work = {};
@@ -151,11 +237,20 @@ const spoolCutList = (() => {
     const pieces = $('spoolPieces');
     pieces.replaceChildren();
     $('homeSpool').hidden = !saved.length;
+    const spool = saved.length ? getEntry(folder,list.value).spool : null;
+    configureSheet(folder,spool);
     if (!saved.length) {
       if (folder) pieces.textContent = 'Calculate a cut length, then choose Add to spool cut list.';
       return;
     }
-    const spool = getEntry(folder,list.value).spool;
+    $('homeCutSheet').onclick = () => {
+      open(folder.id,spool.id);
+      filter.value = 'remaining';
+      filter.onchange();
+      sheet.open = true;
+      sheet.querySelector('summary').focus();
+      sheet.scrollIntoView({block:'start'});
+    };
     const work = nextWork(folder,spool);
     const next = work.cut || work.fit || work.joint;
     function focusPiece(target) {
@@ -214,19 +309,7 @@ const spoolCutList = (() => {
           const value = state.value;
           state.disabled = true;
           try {
-            await update(folder.id,f=>{
-              const entry = getEntry(f,spool.id), current = entry.spool.pieces.find(p=>p.id === piece.id);
-              if (!current || number > current.qty) throw Error('Piece unavailable. Reopen the list.');
-              if (current.qty === 1) {
-                current.state = value;
-                delete current.unitStates;
-              } else {
-                current.unitStates ??= {};
-                if (value === current.state) delete current.unitStates[number];
-                else current.unitStates[number] = value;
-              }
-              return entry;
-            });
+            await setStatus(folder.id,spool.id,piece.id,number,value);
           } catch (error) { state.value = stateOf(piece,number); $('spoolStatus').textContent = error.message; }
           finally { state.disabled = false; }
         };
@@ -318,6 +401,7 @@ const spoolCutList = (() => {
       picker.replaceChildren(...saved.map(e => new Option(e.spool.name,e.spool.id)),new Option('New spool…',''));
       picker.value = source?.spoolId || list.value;
       $('newSpoolName').value = '';
+      $('pieceSchedule').value = source?.piece.schedule || '';
       $('pieceNote').value = source?.piece.note || '';
       $('pieceQty').value = source?.piece.qty || 1;
       $('piecePreview').textContent = 'Cut · ' + cut(pending.piece);
@@ -332,6 +416,7 @@ const spoolCutList = (() => {
     if (!pending || $('pieceSave').disabled) return;
     const {folderId,piece} = pending, spoolId = picker.value, name = $('newSpoolName').value.trim();
     const mark = $('pieceMark').value.trim(), qty = Number($('pieceQty').value), note = $('pieceNote').value.trim();
+    const schedule = $('pieceSchedule').value.trim();
     let savedId;
     $('pieceSave').disabled = true;
     try {
@@ -346,7 +431,7 @@ const spoolCutList = (() => {
           folder.entries.push(entry);
         }
         if (entry.spool.pieces.some(p => p.mark.toLowerCase() === mark.toLowerCase())) throw Error('This piece mark already exists on the spool.');
-        entry.spool.pieces.push({...piece,id:crypto.randomUUID(),mark,qty,note,state:'Planned'});
+        entry.spool.pieces.push({...piece,id:crypto.randomUUID(),mark,qty,note,schedule,state:'Planned'});
         savedId = entry.spool.id;
         return entry;
       });
