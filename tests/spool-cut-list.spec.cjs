@@ -670,6 +670,7 @@ test('B-12 planned and actual worksheet revisions preserve trimmed and missing c
     await expect(totals.getByRole('row',{name:/Filled pipe weight/}).getByRole('cell'))
       .toHaveText(['Filled pipe weight',loaded(291),loaded(pairedLength),loaded(actualLength)]);
     await expect(fill.locator('#fillResult')).toContainText(coverage);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(()=>window.innerWidth));
     await expect(pieces.getByRole('row',{name:/B-12-04/})).toContainText('Missing actual length');
   }
   async function saveRevision(revision) {
