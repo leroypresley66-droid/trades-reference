@@ -346,6 +346,122 @@
       ],
       "limitations": "Form P-4A records fabricated piping; it is not a substitute for PG-58/PG-59 boundary rules, the governing B31.1 edition, jurisdictional amendments, approved design drawings or responsible-party acceptance. The public form contains no universal terminal joint, valve arrangement, material acceptance limit, NDE extent, qualification range or test pressure. No reproduction of proprietary code text is included.",
       "readiness": "Research handoff for job-document screening. Integration may present it as a checklist only after preserving the unresolved-boundary warning."
+    },
+    {
+      "id": "uscg-boiler-feedwater-pressure-boundary-2025",
+      "roadmapId": "P6-C-02",
+      "type": "Job boundary and design pressure checklist",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol2/pdf/CFR-2025-title46-vol2-part56.pdf#page=28",
+      "edition": "46 CFR Title 46 volume 2, revised October 1, 2025. Cross-checked with Title 46 eCFR displayed current through December 8, 2026.",
+      "section": "Printed p. 189 (Part 56 PDF p. 28), §56.50-30(a)(3) and (b)(1)–(3). Related design criteria at §56.07-10(b), (e), and Section I boundary reference at §52.01-105(a)–(b).",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "source-checked",
+      "units": "Boiler MAWP and design pressure in psig. The 25 percent multiplier is dimensionless. Pump shutoff head must be reconciled with the pressure units and basis in the approved design.",
+      "applicability": "US Coast Guard marine boiler feed piping subject to the cited Part 56 rules. Confirm vessel, construction or conversion date, controlling regulation and approval basis before using the checklist. Keep land-based systems outside this screen.",
+      "adoption": "The federal snapshot is the source for the component pressure screen. See the companion USCG boiler-boundary record for the editions incorporated for the Section I and B31.1 cross-references. The USCG final rule published June 12, 2024 took effect September 10, 2024. Establish any vessel-specific applicability, exceptions or approval separately.",
+      "contractEdition": "Open pending approved vessel plans and contract specifications.",
+      "summary": "Trace the pump discharge and boiler feed line as separate design-pressure segments. The pump side up to the required stop and stop-check valves uses the relief setting or, without a relief valve, the pump shutoff head. The boiler-side segment includes those valves and uses boiler maximum allowable working pressure (MAWP) plus the smaller of 25 percent of MAWP and 225 psig. Select allowable stress under §56.07-10(e) at a temperature at least as high as saturated steam at boiler MAWP.",
+      "fieldChecklist": [
+        "Mark the boiler drum and any economizer on the approved P&ID and isometric. Locate both main feed valve types near the drum inlet or economizer inlet, the corresponding valves in any auxiliary feed line, and the separate economizer-discharge check valve near the drum feed nozzle when applicable. Match valve types and tags to the as-built arrangement.",
+        "Record boiler nameplate MAWP and the pressure and temperature basis on the line list. Highlight the required valves in the boiler-side pressure segment and reconcile their pressure-temperature ratings with approved component data. Keep the pump relief setting or pump shutoff documentation with the upstream segment.",
+        "Retain the tagged drawing revision, material and valve certificates, pressure-design basis and approved test package. Carry the Section I jurisdiction limit and the applicable fabrication, examination and acceptance requirements into the job records using the governing edition and approved layout. Resolve unmatched valve tags or discrepancies with the responsible design authority."
+      ],
+      "corroboration": [
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.50/section-56.50-30",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.07/section-56.07-10",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-52/subpart-52.01/section-52.01-105",
+        "https://www.govinfo.gov/content/pkg/FR-2024-06-12/html/2024-10341.htm"
+      ],
+      "evidence": "The annual CFR and eCFR agree on the valve coverage, pressure increment and stress temperature basis. An independent Decimal calculation exercised both branches and the tie at 900 psig. The examples are synthetic training inputs.",
+      "workedTests": [
+        {
+          "input": "Boiler MAWP 600 psig. The 25 percent increment governs.",
+          "expected": "750 psig",
+          "actual": "750 psig",
+          "passed": true
+        },
+        {
+          "input": "Boiler MAWP 900 psig. Both increments are 225 psig.",
+          "expected": "1125 psig",
+          "actual": "1125 psig",
+          "passed": true
+        },
+        {
+          "input": "Boiler MAWP 1200 psig. The 225 psig increment governs.",
+          "expected": "1425 psig",
+          "actual": "1425 psig",
+          "passed": true
+        }
+      ],
+      "limitations": "This screen is limited to the cited feedwater requirements. The design-pressure arithmetic does not size piping, give a pressure test value, establish the Section I terminal joint or verify an installation. Use the applicable authorized PG-58/PG-59 figures and approved job documents for jurisdiction.",
+      "readiness": "Research handoff for drawing and design-pressure review. Integration may present the checklist and training checks with the scope and unresolved job-specific limits intact."
+    },
+    {
+      "id": "va-chesapeake-sprinkler-annual-tag-report-2021",
+      "roadmapId": "P6-C-06",
+      "type": "Inspection and record turnover checklist",
+      "sourceUrl": "https://law.lis.virginia.gov/admincode/title13/agency5/chapter52/section210/",
+      "edition": "Virginia 2021 Statewide Fire Prevention Code, effective January 18, 2024. Chesapeake local amendments to the 2021 SFPC, city-published 40-page PDF.",
+      "section": "13VAC5-52-210(A)(13), SFPC §901.6.3.2 (DHCD amendment PDF p. 73, printed p. 61); Chesapeake Chapter 9, §901.6.3, PDF p. 28.",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "source-checked",
+      "units": "Elapsed days for the Chesapeake submission example. Tag fields and notification are documentary checks.",
+      "applicability": "Existing water-based sprinkler systems in Chesapeake, Virginia, subject to the named rules. The tag screen applies after completion of an annual inspection or test required by §901.6.1. Confirm system category, local jurisdiction, approvals, and the current rules for the actual site.",
+      "publisherEdition": "NFPA lists the 2026 edition of NFPA 25 as current. The app's existing historical reader is labeled NFPA 25-2011.",
+      "adoption": "Virginia §103.1 incorporates 2021 IFC as amended. Virginia §102.4 applies Chapter 80 standards only to the extent referenced. The ICC's 2021 IFC Chapter 80 line for Table 901.6.1 lists NFPA 25-2020. The Virginia Chapter 80 amendments inspected do not replace that listing. The in-force local records amendment is linked by Chesapeake Fire Code Enforcement.",
+      "contractEdition": "Job contract edition, permit basis and any local approvals or modifications are open. Record those separately from the maintenance code.",
+      "summary": "Virginia calls for an annual tag or sticker in the specified visible location after the qualifying inspection or test. Chesapeake separately requires the inspecting company to submit a complete legible required report to the fire code official through an approved method within 10 days of completion. The responsible party must immediately notify the official of a noncompliant system.",
+      "fieldChecklist": [
+        "Identify the riser or system and verify the work type, governing edition, and responsible authority. Use the current applicable maintenance standard to determine inspection scope. Verify construction acceptance separately against the approved building permit, installation standard and test package.",
+        "Check the annual tag for both the organization and the person who did the work, when it was done, what was done and the result. Verify placement near the main control valve or in a visible location approved by the fire code official.",
+        "Retain the underlying report and submission receipt or confirmation, with completion and submission dates. If the system is noncompliant, record who notified the fire code official and when. A timely report cannot stand in for that immediate notice."
+      ],
+      "corroboration": [
+        "https://cityofchesapeake.net/DocumentCenter/View/20327/2021-Local-Amendments-to-Virginia-Fire-Prevention-Code-PDF?bidId=#page=28",
+        "https://cityofchesapeake.net/290/Fire-Code",
+        "https://www.dhcd.virginia.gov/sites/default/files/DocX/building-codes-regulations/archive-codes/2021/2021-virginia-statewide-fire-prevention-code.pdf#page=73",
+        "https://law.lis.virginia.gov/admincode/title13/agency5/chapter52/section30/",
+        "https://law.lis.virginia.gov/admincode/title13/agency5/chapter52/section680/",
+        "https://shop.iccsafe.org/media/wysiwyg/material/3400S21-Sample.pdf#page=10",
+        "https://www.nfpa.org/codes-and-standards/fire-protection/25",
+        "https://link.nfpa.org/free-access/publications/25/2020"
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://www.reddit.com/r/FireSprinklers/comments/1g05ggr",
+        "date": "2024-10-09",
+        "reported": "Contributors described different tag and notification practices in their own jurisdictions. The discussion motivated checking local report routing. No forum tag color or deadline was carried into this record."
+      },
+      "evidence": "The Virginia General Assembly text and DHCD amendment PDF agree on the tag. Chesapeake Fire Code Enforcement links its own amendment PDF and §901.6.3 supplies the local reporting and notice requirements. The state and city PDFs were downloaded and the relevant pages read. The ICC published Chapter 80 excerpt supports the referenced edition mapping. The authorized NFPA reader endpoint returned a shell without the actual 2020 clauses.",
+      "workedTests": [
+        {
+          "input": "Training inspection December 1; complete visible tag and legible report via approved method December 4; no noncompliance.",
+          "expected": "tag ready; report within 10 days; no special notice trigger",
+          "actual": "tag ready; report within 10 days; no special notice trigger",
+          "passed": true
+        },
+        {
+          "input": "Same training case, with result missing from tag.",
+          "expected": "tag incomplete; timely report does not cure tag",
+          "actual": "tag incomplete; timely report does not cure tag",
+          "passed": true
+        },
+        {
+          "input": "Training inspection December 1, complete tag and report filed December 15.",
+          "expected": "tag ready; report late at 14 elapsed days",
+          "actual": "tag ready; report late at 14 elapsed days",
+          "passed": true
+        },
+        {
+          "input": "Training inspection December 1 identifies noncompliance. Report filed December 4 but no immediate notice.",
+          "expected": "timely report; immediate notice unresolved",
+          "actual": "timely report; immediate notice unresolved",
+          "passed": true
+        }
+      ],
+      "limitations": "This checklist addresses tag contents, placement and Chesapeake report routing. It does not set NFPA 25 component frequencies, test pressures, retention duration, impairment classification, contractor qualifications or acceptance criteria. Verify those from the controlling edition and job documents. No proprietary standard text or images reproduced.",
+      "readiness": "Source-backed reference handoff. State and local reporting evidence is ready for review. NFPA 25-2020 full-text reader access is unverified."
     }
   ],
   "backlog": [

@@ -1647,6 +1647,109 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "esab-warrior-500i-cccv-us-gmaw-duty-20240911",
+      "roadmapId": "P2-S-07",
+      "sourceUrl": "https://pdiimages.praxair.com/PDIB2CImages/product-pdf/ESA_0463%20341%20431%20US.pdf#page=12",
+      "edition": "ESAB AB Warrior 500i CC/CV U.S. instruction manual 0463 341 431, 2024-09-11",
+      "section": "Cover, serial applicability. Section 3, pp. 12–13, Permissible load at GMAW and Duty cycle. Section 4.4, p. 16, U.S. factory voltage. Order Numbers, p. 28, U.S. power-source stock number.",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "source-checked",
+      "topicFamily": "Industrial power source duty cycle",
+      "process": "GMAW",
+      "product": "ESAB Warrior 500i CC/CV",
+      "applicability": "U.S. power source 0465 350 881 with factory 460 V three-phase 50/60 Hz supply and serial applicability per the cover (OP420-, 339-, 405-, 230-xxx-xxx). GMAW rated loads at 40 °C.",
+      "units": {
+        "inputVoltage": "V AC",
+        "frequency": "Hz",
+        "current": "A",
+        "outputVoltage": "V",
+        "dutyCycle": "%",
+        "duration": "s",
+        "ambientTemperature": "°C"
+      },
+      "conditions": {
+        "partNumber": "0465 350 881",
+        "factoryInputV": 460,
+        "inputPhases": 3,
+        "frequencyHz": [
+          50,
+          60
+        ],
+        "ambientC": 40,
+        "cycleSeconds": 600
+      },
+      "ratedLoads": [
+        {
+          "currentA": 500,
+          "outputV": 39,
+          "dutyCyclePct": 60,
+          "arcSeconds": 360,
+          "nonWeldingSeconds": 240
+        },
+        {
+          "currentA": 400,
+          "outputV": 34,
+          "dutyCyclePct": 100,
+          "arcSeconds": 600,
+          "nonWeldingSeconds": 0
+        }
+      ],
+      "corroboration": {
+        "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/welding-equipment/multi-process-welders/warrior-500i-cc-cv/",
+        "section": "Specifications, MIG/MAG Welding Output, and Ordering, product 0465350881",
+        "scope": "Both GMAW load pairs and the U.S. stock number match the manual. The web page gives a broader input-voltage summary. This record uses only the U.S. factory configuration documented in the manual."
+      },
+      "fieldLead": {
+        "sourceUrl": "https://www.reddit.com/r/Welding/comments/1hiw95n",
+        "date": "2024-12-20",
+        "reported": "The poster mainly welds MIG on 240 V and wanted to compare the time available near 220 A on two Miller models.",
+        "use": "The question motivated an arc-time comparison at two exact load points. The worked cases use ESAB ratings and use none of the Miller values."
+      },
+      "fieldQuestion": "How much arc-on time can I plan in a ten-minute interval with this power source at either published GMAW load?",
+      "calculation": "Arc seconds = 600 × duty cycle percent ÷ 100. Non-welding seconds = 600 − arc seconds. At a fixed published load, the example passes if planned arc seconds in the interval are at or below the published arc budget.",
+      "limitations": "Scope is the exact GMAW power-source load and factory three-phase configuration. This record supplies no 220/240 V single-phase rating, interpolation, gun/feeder limits, shutdown prediction, WPS approval, or welding setpoints for a joint. Wire, gas, wire feed, CTWD and travel speed are unspecified for these equipment ratings.",
+      "readiness": "Candidate for the Duty Cycle Check in rated-current input mode after integration validates model and supply matching, unsupported inputs and offline behavior. Rotary or pass-log time can serve as an input to the arc-time comparison.",
+      "workedTests": [
+        {
+          "input": "600 s cycle, 500 A at 39 V, 60% duty",
+          "expected": "360 s arc, 240 s non-welding",
+          "actual": "360 s arc, 240 s non-welding",
+          "passed": true
+        },
+        {
+          "input": "600 s cycle, 400 A at 34 V, 100% duty",
+          "expected": "600 s arc, 0 s non-welding",
+          "actual": "600 s arc, 0 s non-welding",
+          "passed": true
+        },
+        {
+          "input": "360 s planned arc, 500 A at 39 V",
+          "expected": "within the rating",
+          "actual": "within the rating",
+          "passed": true
+        },
+        {
+          "input": "361 s planned arc, 500 A at 39 V",
+          "expected": "exceeds the rating",
+          "actual": "exceeds the rating",
+          "passed": true
+        },
+        {
+          "input": "600 s planned arc, 400 A at 34 V",
+          "expected": "within the rating",
+          "actual": "within the rating",
+          "passed": true
+        },
+        {
+          "input": "40 °C × 9/5 + 32",
+          "expected": 104,
+          "actual": 104,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
