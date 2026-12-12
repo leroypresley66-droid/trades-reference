@@ -549,8 +549,7 @@ const spoolCutList = (() => {
     return {label,nps:values[cards[card].size],schedule:piece.schedule,
       plannedGap:gap ? gap + ' ' + piece.unit : ''};
   }
-  function activePlannedLengths() {
-    const folder = readJobFolders().find(f=>f.id===activeJob.currentId());
+  function activePlannedLengths(folder = readJobFolders().find(f=>f.id===activeJob.currentId())) {
     const spool = entries(folder).find(e=>e.spool.id===list.value)?.spool;
     if (!spool) throw Error('Choose an active spool first.');
     const dimensions = spool.pieces.map(piece=>[
@@ -562,5 +561,17 @@ const spoolCutList = (() => {
       throw Error('Use one size and schedule per calculation. Enter the length of the matching pieces.');
     return spool;
   }
-  return {render,open,valid,jointInfo,procedureContext,activePlannedLengths};
+  function activeLengthWorksheet() {
+    const folder = readJobFolders().find(f=>f.id===activeJob.currentId());
+    const spool = activePlannedLengths(folder);
+    const groups = spool.pieces.map(piece=>({
+      mark:piece.mark, qty:piece.qty, planned:piece.length, unit:piece.unit,
+      cuts:Object.entries(piece.cutRecords || {}).map(([number,record])=>({
+        number:Number(number), actual:record.actual, rework:stateOf(piece,Number(number))==='Rework'
+      }))
+    }));
+    return {kind:'spool-length-worksheet',jobId:folder.id,spoolId:spool.id,name:spool.name,groups};
+  }
+
+  return {render,open,valid,jointInfo,procedureContext,activePlannedLengths,activeLengthWorksheet};
 })();

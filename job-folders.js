@@ -32,10 +32,11 @@ function withJobLock(change) {
   return navigator.locks ? navigator.locks.request('trades-job-folders', change) : change();
 }
 
-async function appendToJob(folderId,entry) {
+async function appendToJob(folderId,entry,prepare) {
   return withJobLock(()=>{
     const folders=readJobFolders(),folder=folders.find(f=>f.id===folderId);
     if(!folder)throw Error('This job folder is unavailable. Choose a job on Home.');
+    prepare?.(folder);
     folder.entries.push(entry);
     put('jobFolders',folders);
     return folder;
@@ -258,7 +259,8 @@ const jobFolderPicker = (() => {
     }
     new MutationObserver(() => {
       save.hidden = !hasResult();
-      save.textContent = calculatorTasks.sourceFolder(cardId) ? 'Save as new copy' : 'Save to job';
+      save.textContent = cardId==='pipeFillCard' && pipeFill.worksheet() ? 'Save worksheet revision' :
+        calculatorTasks.sourceFolder(cardId) ? 'Save as new copy' : 'Save to job';
       if(cardId==='headCard' && calculatorTasks.homeCircuitJob()){
         const folder=readJobFolders().find(f=>f.id===calculatorTasks.homeCircuitJob());
         save.textContent=folder?'Save to '+folder.name:'Job folder unavailable';
@@ -281,15 +283,18 @@ const jobFolderPicker = (() => {
       const entry={title:card.querySelector('h2').textContent, date:new Date().toISOString(),
         inputs:inputs.join('\n'), result:resultText.filter(Boolean).join('\n'),
         task:calculatorTasks.capture(cardId)};
-      const destination=cardId==='headCard' && calculatorTasks.homeCircuitJob();
+      const worksheet=cardId==='pipeFillCard' && pipeFill.worksheet();
+      const destination=worksheet?.jobId || (cardId==='headCard' && calculatorTasks.homeCircuitJob());
       if(!destination){open(entry,message,calculatorTasks.sourceFolder(cardId));return;}
       if(save.disabled)return;
       save.disabled=true;
       try{
-        const folder=await appendToJob(destination,entry);
-        activeJob.finishCircuit(destination,entry.task);
+        const prepare=worksheet ? folder=>spoolWorksheet.prepareRevision(folder,entry,worksheet) : undefined;
+        const folder=await appendToJob(destination,entry,prepare);
+        if (cardId==='headCard') activeJob.finishCircuit(destination,entry.task);
         renderJobFolders();
-        message.textContent='Saved to '+folder.name+'.';
+        message.textContent=worksheet ? 'Saved revision '+entry.worksheetRevision+' to '+folder.name+'.' :
+          'Saved to '+folder.name+'.';
       }catch(error){message.textContent=error.message;}
       finally{save.disabled=false;}
     };
