@@ -1932,6 +1932,362 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310",
+      "roadmapId": "P2-S-12",
+      "process": "SMAW",
+      "product": "Lincoln Electric Fleetweld 5P+",
+      "classification": [
+        "E6010"
+      ],
+      "materialFamily": "Mild steel",
+      "positions": [
+        "All"
+      ],
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=33",
+      "edition": "Lincoln Electric Welding Consumables Catalog C1.10, October 2023 (issue on PDF p. 658)",
+      "section": "PDF p. 33, printed A-16, Fleetweld 5P+, Welding Positions, Diameters / Packaging, Typical Operating Procedures and note 4",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "units": {
+        "diameter": "in",
+        "nominalDiameter": "mm",
+        "length": "mm",
+        "current": "A"
+      },
+      "applicability": "Check the plus sign on the can. Fleetweld 5P and 5P+ share a classification but have separate tables. Lincoln lists all positions and pipe root work for 5P+. The ranges are by electrode diameter and polarity, without a separate root or position adjustment.",
+      "preferredPolarity": "DCEP",
+      "calculatorEligible": false,
+      "sourceTables": [
+        {
+          "key": "catalog",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=33",
+          "edition": "C1.10, 10/23",
+          "section": "A-16, Typical Operating Procedures",
+          "currentRanges": [
+            {
+              "diameterIn": 0.09375,
+              "nominalDiameterMm": 2.4,
+              "polarities": [
+                "DCEP",
+                "DCEN"
+              ],
+              "minA": 50,
+              "maxA": 85
+            },
+            {
+              "diameterIn": 0.125,
+              "nominalDiameterMm": 3.2,
+              "polarities": [
+                "DCEP",
+                "DCEN"
+              ],
+              "minA": 75,
+              "maxA": 135
+            },
+            {
+              "diameterIn": 0.15625,
+              "nominalDiameterMm": 4,
+              "polarities": [
+                "DCEP",
+                "DCEN"
+              ],
+              "minA": 100,
+              "maxA": 175
+            },
+            {
+              "diameterIn": 0.1875,
+              "nominalDiameterMm": 4.8,
+              "polarities": [
+                "DCEP"
+              ],
+              "minA": 140,
+              "maxA": 225
+            }
+          ]
+        },
+        {
+          "key": "guide",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/dd6f6e98d1084c66a0189b143079936f?v=a4545fb8#page=37",
+          "edition": "Lincoln Electric Stick Electrode Welding Guide C2.410, November 2014 (issue on PDF p. 48)",
+          "section": "PDF p. 37, Out-of-position group, Fleetweld 5P+ DC+ row. Only the four sizes shared with A-16 are compared.",
+          "currentRanges": [
+            {
+              "diameterIn": 0.09375,
+              "polarities": [
+                "DCEP"
+              ],
+              "minA": 40,
+              "maxA": 70
+            },
+            {
+              "diameterIn": 0.125,
+              "polarities": [
+                "DCEP"
+              ],
+              "minA": 65,
+              "maxA": 130
+            },
+            {
+              "diameterIn": 0.15625,
+              "polarities": [
+                "DCEP"
+              ],
+              "minA": 90,
+              "maxA": 175
+            },
+            {
+              "diameterIn": 0.1875,
+              "polarities": [
+                "DCEP"
+              ],
+              "minA": 140,
+              "maxA": 225
+            }
+          ]
+        },
+        {
+          "key": "europe",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/13f303e05948499e906a5eb0ae8d63b5?v=323a8e0c#page=1",
+          "edition": "Lincoln Electric Europe Fleetweld 5P+-EN-06/03/24, dated 2024-03-06",
+          "section": "PDF p. 1, Current Type, Output Range and Packaging. Compare only the two matching nominal metric rows. Exclude 2.5 mm (packaging lists 2.4) and 5.0 mm (catalog lists 4.8).",
+          "currentRanges": [
+            {
+              "diameterMm": 3.2,
+              "lengthMm": 350,
+              "polarities": [
+                "DCEP"
+              ],
+              "minA": 65,
+              "maxA": 130
+            },
+            {
+              "diameterMm": 4,
+              "lengthMm": 350,
+              "polarities": [
+                "DCEP"
+              ],
+              "minA": 90,
+              "maxA": 175
+            }
+          ]
+        }
+      ],
+      "corroboration": "The catalog and European sheet both list ED010278 for nominal 3.2 × 350 mm. Despite this stock number match the European DCEP limits agree with the older guide and differ from the catalog. All three publications are from Lincoln.",
+      "conflicts": [
+        "At 1/8 in DCEP the catalog gives 75–135 A and the guide gives 65–130 A. The catalog also differs at 3/32 and 5/32 in. Never combine endpoints, average them or substitute the overlap.",
+        "DCEN appears for only the first three catalog sizes. The guide and European sheet show DCEP only. An omitted polarity is not a zero or a universal prohibition."
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://www.reddit.com/r/Welding/comments/1k3nivl",
+        "section": "r/Welding, 6g 6010 root help, opening post, search excerpt only. Post date unverified.",
+        "reported": "Contributor reports 75 A with 1/8 in 6010 5P+ and mentions a hot pass. Polarity and actual measured output are unconfirmed.",
+        "scope": "Numerical comparison only. The post establishes neither product limits nor weld acceptance."
+      },
+      "limitations": "Published ranges only. No voltage, feed, travel, deposition, duty rating, thickness selection or qualification inferred. Keep the app’s stickRoot simulator case separate. No transfer to generic E6010 or Fleetweld 5P.",
+      "readiness": "Source comparison only. Show each edition separately in the index. Hold automatic settings until Lincoln confirms the applicable market, package and revision, followed by integration review and tests.",
+      "workedTests": [
+        {
+          "input": "1/8 in × 25.4 mm/in, exact dimension then one-decimal label in mm",
+          "expected": [
+            3.175,
+            3.2
+          ],
+          "actual": [
+            3.175,
+            3.2
+          ],
+          "passed": true
+        },
+        {
+          "input": "C1.10 DCEP limits in A for 3/32, 1/8, 5/32 and 3/16 in",
+          "expected": [
+            [
+              50,
+              85
+            ],
+            [
+              75,
+              135
+            ],
+            [
+              100,
+              175
+            ],
+            [
+              140,
+              225
+            ]
+          ],
+          "actual": [
+            [
+              50,
+              85
+            ],
+            [
+              75,
+              135
+            ],
+            [
+              100,
+              175
+            ],
+            [
+              140,
+              225
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "input": "C2.410 DCEP limits in A for the same four sizes",
+          "expected": [
+            [
+              40,
+              70
+            ],
+            [
+              65,
+              130
+            ],
+            [
+              90,
+              175
+            ],
+            [
+              140,
+              225
+            ]
+          ],
+          "actual": [
+            [
+              40,
+              70
+            ],
+            [
+              65,
+              130
+            ],
+            [
+              90,
+              175
+            ],
+            [
+              140,
+              225
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "input": "European DCEP limits in A at 3.2 and 4.0 mm",
+          "expected": [
+            [
+              65,
+              130
+            ],
+            [
+              90,
+              175
+            ]
+          ],
+          "actual": [
+            [
+              65,
+              130
+            ],
+            [
+              90,
+              175
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "input": "1/8 in DCEP, catalog minus guide at lower and upper ends in A",
+          "expected": [
+            10,
+            5
+          ],
+          "actual": [
+            10,
+            5
+          ],
+          "passed": true
+        },
+        {
+          "input": "Reported 75 A minus each DCEP lower bound in A, catalog / guide / Europe. Polarity assumed only for comparison.",
+          "expected": [
+            0,
+            10,
+            10
+          ],
+          "actual": [
+            0,
+            10,
+            10
+          ],
+          "passed": true
+        },
+        {
+          "input": "1/8 in DCEP at 70 A falls within which reviewed inch tables?",
+          "expected": [
+            "guide"
+          ],
+          "actual": [
+            "guide"
+          ],
+          "passed": true
+        },
+        {
+          "input": "Catalog DCEN matches in A for the four sizes, dash stays missing",
+          "expected": [
+            [
+              50,
+              85
+            ],
+            [
+              75,
+              135
+            ],
+            [
+              100,
+              175
+            ],
+            null
+          ],
+          "actual": [
+            [
+              50,
+              85
+            ],
+            [
+              75,
+              135
+            ],
+            [
+              100,
+              175
+            ],
+            null
+          ],
+          "passed": true
+        },
+        {
+          "input": "Number of catalog AC rows at 1/8 in or DCEP rows at 7/32 in",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "input": "Automatic settings eligibility when sources conflict",
+          "expected": "held",
+          "actual": "held",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
