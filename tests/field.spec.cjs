@@ -20,10 +20,41 @@ test('search and favorite persistence',async({page})=>{await start(page);await p
 test('offline cached reload and calculation',async({page,context})=>{await start(page);await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);await context.setOffline(true);try{await page.reload();const e=await formula(page,'Square area');await expect(await calculate(e,[4])).toContainText('16 in²');}finally{await context.setOffline(false);}});
 test('cache version matches app',async({request})=>{const html=await (await request.get('/index.html')).text();const sw=await (await request.get('/sw.js')).text();const version=html.match(/v(\d+)\.(\d+)/);expect(version).not.toBeNull();expect(sw).toContain('trades-v'+version[1]+version[2]);});
 
-test('rotary production calculations and invalid efficiency',async({page})=>{const errors=await start(page);await tab(page,'automation','#autoDia');await page.evaluate(()=>{for(const [id,v] of Object.entries({autoDia:12.75,autoSec:190,autoAmps:228,autoVolts:29,autoWfs:405,autoThermal:''}))document.getElementById(id).value=v;rotaryFieldCalc();});const r=page.locator('#autoFieldResult');await expect(r).toContainText('12.65');await expect(r).toContainText('31.36');await expect(r).toContainText('106.88');await page.evaluate(()=>{document.getElementById('autoThermal').value=1.1;rotaryFieldCalc();});await expect(r).toContainText('at most 1');expect(errors).toEqual([]);});
-test('carbon equivalent calculation and missing chemistry',async({page})=>{const errors=await start(page);await tab(page,'procedures');await page.evaluate(()=>{for(const [k,v] of Object.entries({C:.2,Mn:1.2,Cr:.1,Mo:.05,V:.05,Ni:.15,Cu:.15}))document.getElementById('pgce_'+k).value=v;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toHaveText(/IIW CE = 0.460%/);await page.evaluate(()=>{document.getElementById('pgce_C').value='';pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('Enter all seven');expect(errors).toEqual([]);});
-test('duty rating lookup and unsupported wire speed',async({page})=>{const errors=await start(page);await tab(page,'welding','#dutyMachine');await page.evaluate(()=>{for(const [id,v] of Object.entries({dutyMachine:'Miller XMT 400 ArcReach',dutySupply:'1low',dutyMode:'amps',dutyV:29,dutyA:228}))document.getElementById(id).value=v;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('4 minutes');await page.evaluate(()=>{document.getElementById('dutyMode').value='wire';document.getElementById('dutyA').value=600;dutyCalculate();});await expect(page.locator('#dutyResult')).toContainText('No matching measured');expect(errors).toEqual([]);});
+test('the stationary gun section opens directly to a working rotary planner',async({page})=>{
+ const errors=await start(page);
+ await tab(page,'automation','#planResult');
+ await expect(page.getByRole('button',{name:'Calculate rotary settings',exact:true})).toHaveCount(0);
+ const firstTool=page.locator('#travelPlanner').locator('xpath=preceding-sibling::*[1]');
+ await expect(firstTool).toHaveText('Stationary gun / rotary positioner');
+ await page.locator('#planNps').selectOption('12');
+ await page.locator('#planBasis').selectOption('time');
+ await page.locator('#planValueChoices').selectOption('190');
+ await page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ await expect(page.locator('#planResult')).toContainText('12.65');
+ expect(errors).toEqual([]);
+});
 
+test('carbon equivalent calculation and missing chemistry',async({page})=>{const errors=await start(page);await tab(page,'procedures');await page.evaluate(()=>{for(const [k,v] of Object.entries({C:.2,Mn:1.2,Cr:.1,Mo:.05,V:.05,Ni:.15,Cu:.15}))document.getElementById('pgce_'+k).value=v;pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toHaveText(/IIW CE = 0.460%/);await page.evaluate(()=>{document.getElementById('pgce_C').value='';pgCarbonEquivalent();});await expect(page.locator('#pgce_result')).toContainText('Enter all seven');expect(errors).toEqual([]);});
+test('duty time estimates amps and shows the rated-load boundary offline',async({page,context})=>{
+ const errors=await start(page);
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);await page.reload();await tab(page,'welding','#dutyMachine');
+ const out=page.locator('#dutyResult'),v=page.locator('#dutyV'),input=page.locator('#dutyA'),mode=page.locator('#dutyMode');
+ await v.fill('35');await input.fill('500');
+ await expect(out).toContainText('about 244 A');await expect(out).toContainText('Current-only estimate');
+ await expect(out).toContainText('6 minutes welding, 4 minutes cooling');await expect(out).toContainText('exceeds the duty-cycle table');
+ await v.fill('25.4');await input.fill('291');await expect(out).toContainText('about 175 A');await expect(out).toContainText('4 minutes welding');
+ await page.locator('#dutyWire').selectOption('ultra');await v.fill('25');await input.fill('275');
+ await expect(out).toContainText('about 158 A');await expect(out).toContainText('interpolated');
+ await page.locator('#dutyWire').selectOption('solid');await input.fill('150');await v.fill('19');
+ await expect(out).toContainText('about 120 A');await expect(out).toContainText('100% duty');
+ await input.fill('600');await expect(out).toContainText('100–250 IPM');await expect(out).not.toContainText('Estimated weld time');
+ await mode.selectOption('amps');await expect(input).toHaveValue('');await expect(out).toBeEmpty();
+ await v.fill('29');await input.fill('228');await expect(out).toContainText('4 minutes welding');
+ await v.fill('25');await input.fill('245');await expect(out).toContainText('6 minutes welding');
+ await input.fill('301');await expect(out).toContainText('No verified weld time');
+ expect(errors).toEqual([]);
+});
 test('WPS optional second thickness and draft update',async({page})=>{const errors=await start(page);await tab(page,'procedures');page.on('dialog',d=>d.accept(d.type()==='prompt'?'Regression draft':undefined));const result=await page.evaluate(()=>{pgField();pgSet($('pg_thick2'),'');const missing=pgReview();pgSaveRecord();pgSaveRecord();return {missing,rows:get('procedures'),output:$('pg_output').innerText};});expect(result.missing.some(x=>/second.*thickness/i.test(x))).toBe(false);expect(result.rows).toHaveLength(1);expect(result.output).toContain('PRELIMINARY DRAFT');expect(errors).toEqual([]);});
 test('WPS numbering ledger survives backup restore',async({page})=>{await start(page);await tab(page,'procedures');page.on('dialog',d=>d.accept());const result=await page.evaluate(async()=>{const data={version:3,wpsNumberLedger:{GTAW:12}};keys.forEach(k=>data[k]=get(k));data.procedures=[{title:'Draft',date:'test',text:'Draft',format:'wps-v1',fields:{number:'GTAW-005',revision:'0'},passes:{Root:{process:'GTAW'}}}];await restore({files:[new File([JSON.stringify(data)],'backup.json')],value:'x'});return {next:pgNextNumber('GTAW',get('procedures'),pgLedger()),rows:get('procedures')};});expect(result.next).toBe('GTAW-013');expect(result.rows).toHaveLength(1);});
 
@@ -138,14 +169,41 @@ test('self-shielded FCAW withholds unverified numerical recommendations',async({
 
 test('suggested automation speed uses applicable basis rather than volts and wire speed alone',async({page})=>{
  const errors=await start(page);await tab(page,'automation','#planResult');const out=page.locator('#planResult'),fill=async(id,v)=>page.locator('#'+id).fill(String(v)),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ await page.locator('#planBasis').selectOption('energy');
  await page.locator('#planNps').selectOption('16');await fill('planV',24.5);await fill('planWfs',265);await run();await expect(out).toContainText('alone do not establish travel speed');await expect(out).not.toContainText('Rotation (RPM)');
  await fill('planA',200);await fill('planValue',30);await run();await expect(out).toContainText('9.80');await expect(out).toContainText('0.1950');await expect(out).toContainText('not a recommended target');
  await page.locator('#planBasis').selectOption('time');await fill('planValue',240);await run();await expect(out).toContainText('12.57');await expect(out).toContainText('0.2500');
  await page.locator('#planPath').selectOption('straight');await fill('planDim',40);await fill('planValue',120);await run();await expect(out).toContainText('20.00');await expect(out).not.toContainText('Rotation (RPM)');expect(errors).toEqual([]);
 });
+test('voltage and wire feed suggest rotation from timed field passes', async ({page}) => {
+ await start(page);
+ await tab(page,'automation','#planResult');
+ const result = page.locator('#planResult');
+ const calculate = () => page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ await page.locator('#planV').fill('18.0');
+ await page.locator('#planWfs').fill('182');
+ await page.locator('#planNps').selectOption('16');
+ await calculate();
+ for (const text of ['ER70S-6 root','11:36.87','4.33','0.0861','696.87']) await expect(result).toContainText(text);
+ await expect(result).not.toContainText('Arc power');
+ await page.locator('#planNps').selectOption('8');
+ await calculate();
+ await expect(result).toContainText('4.33');
+ await expect(result).toContainText('0.1597');
+ await page.locator('#planWfs').fill('183');
+ await calculate();
+ await expect(result).toContainText('Approximate travel scaled');
+ await expect(result).toContainText('4.35');
+ await page.locator('#planV').fill('29');
+ await page.locator('#planWfs').fill('395');
+ await calculate();
+ await expect(result).toContainText('average of scaled field observations');
+ await expect(result).toContainText('13.61');
+});
+
 test('automation reference requires exact match and confirmation',async({page})=>{
  await start(page);await tab(page,'automation','#planResult');const out=page.locator('#planResult'),run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();await page.locator('#planNps').selectOption('14');await page.locator('#planBasis').selectOption('reference');await page.locator('#planRef').selectOption('16');
- for(const [id,v] of Object.entries({planA:227,planV:29,planWfs:395}))await page.locator('#'+id).fill(String(v));await run();await expect(out).toContainText('confirm a comparable');await page.locator('#planConfirm').check();await run();await expect(out).toContainText('0.2857');await expect(out).toContainText('210.00');await page.locator('#planWfs').fill('396');await run();await expect(out).toContainText('must match');await expect(out).not.toContainText('0.2857');
+ for(const [id,v] of Object.entries({planA:227,planV:29,planWfs:395}))await page.locator('#'+id).fill(String(v));await run();await expect(out).toContainText('confirm a comparable');await page.locator('#planConfirm').selectOption('yes');await run();await expect(out).toContainText('0.2857');await expect(out).toContainText('210.00');await page.locator('#planWfs').fill('396');await run();await expect(out).toContainText('must match');await expect(out).not.toContainText('0.2857');
 });
 
 test('classification first travel reference without brand, differences never become recommendations',async({page})=>{
@@ -162,7 +220,7 @@ test('conditional measured-pass estimate and independent production outputs',asy
  await page.locator('#planNps').selectOption('16');await page.locator('#planBasis').selectOption('ratio');
  for(const [id,v] of Object.entries({planV:24.5,planA:200,planWfs:265,planValue:10,planRatioWfs:250,travelGasFlow:45,planDepRate:6}))await fill(id,v);
  await run();await expect(out).toContainText('confirmation of comparable conditions');await expect(out).not.toContainText('Rotation (RPM)');await expect(out).toContainText('4.90');
- await page.locator('#planRatioConfirm').check();await run();await expect(out).toContainText('10.60');await expect(out).toContainText('0.2109');await expect(out).toContainText('Conditional bead-volume estimate');await expect(out).toContainText('Shielding gas during arc-on');await expect(out).toContainText('Deposited metal (lb)');
+ await page.locator('#planRatioConfirm').selectOption('yes');await run();await expect(out).toContainText('10.60');await expect(out).toContainText('0.2109');await expect(out).toContainText('Conditional bead-volume estimate');await expect(out).toContainText('Shielding gas during arc-on');await expect(out).toContainText('Deposited metal (lb)');
  await page.locator('#planBasis').selectOption('time');await page.locator('#planPath').selectOption('straight');await fill('planDim',40);await fill('planValue',120);await run();await expect(out).toContainText('20.00');await expect(out).toContainText('1.50');await expect(out).toContainText('0.20');await expect(out).not.toContainText('Rotation (RPM)');expect(errors).toEqual([]);
 });
 test('CO2-only classification is not matched to C25 training reference',async({page})=>{
@@ -1622,4 +1680,250 @@ test('older measured trim and pre-series offset job entries reopen with their or
   await expect(page.locator('#offset45A')).toHaveValue('');
   await expect(page.locator('#offset45B')).toHaveValue('0.5');
   expect(await page.evaluate(()=>get('jobFolders')[0].entries)).toEqual(entries);
+});
+
+test('fitting comparison applies either end and reopens a measured job offline', async ({page,context}) => {
+  const errors = await start(page);
+  await tab(page,'pipe','#fitDistance');
+  const card = page.locator('#fitCard'), panel = card.locator('#fittingCompare');
+  await panel.locator('summary').click();
+  await card.locator('#fitNps').selectOption('3/4');
+  const weldbend = panel.locator('section').filter({hasText:'Weldbend'});
+  const shaw = panel.locator('section').filter({hasText:'Shaw'});
+  await expect(weldbend.locator('strong')).toHaveText('0.75 in');
+  await expect(shaw.locator('strong')).toHaveText('7/16 in');
+  await expect(shaw.getByText('Use this takeout')).toHaveCount(0);
+  await weldbend.getByText('Use this takeout').click();
+  await card.locator('#compareEnd').selectOption('B');
+  await shaw.getByRole('button',{name:'Measure this fitting'}).click();
+  await expect(card.locator('#fitTB')).toBeFocused();
+  await expect(card.locator('#fitTA')).toHaveValue('0.75');
+  await card.locator('#fitTB').fill('9/16');
+  await card.locator('#fitDistance').fill('12 3/8');
+  await card.locator('.calcAction').click();
+  await expect(card.locator('#fitResult')).toContainText('11 1/16 in');
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await card.getByRole('button',{name:'Save to job'}).click();
+  await page.locator('#jobName').fill('Boiler spool');
+  await page.locator('#jobSubmit').click();
+  await expect(card).toContainText('Saved to Boiler spool');
+  await page.reload();
+  await tab(page,'notes');
+  await page.locator('#jobFolders summary').filter({hasText:'Boiler spool'}).click();
+  const jobs = page.locator('#jobFolders');
+  await expect(jobs).toContainText('First end · Catalog 0.75 in');
+  await expect(jobs).toContainText('Second end · Measured 9/16 in');
+  await expect(jobs).toContainText('Published 7/16 in · Shaw catalog, p. 24');
+  await jobs.getByRole('button',{name:'Use as starting point'}).click();
+  await expect(card.locator('#fitTB')).toHaveValue('9/16');
+  await card.locator('#fitUnits').selectOption('mm');
+  await card.locator('.calcAction').click();
+  await expect(card.locator('#fitResult')).toContainText('280.9875 mm');
+  await card.getByRole('button',{name:'Save as new copy'}).click();
+  await page.locator('#jobSubmit').click();
+  const entries = await page.evaluate(()=>get('jobFolders')[0].entries);
+  expect(entries.map(entry=>entry.result).join(' ')).toContain('Measured 14.2875 mm');
+  expect(entries.map(entry=>entry.result).join(' ')).toContain('Measured 9/16 in');
+  await panel.locator('summary').click();
+  await expect(shaw.locator('strong')).toHaveText('7/16 in');
+  await card.locator('#fitNps').selectOption('2');
+  await expect(weldbend.locator('strong')).toHaveText('1.38 in');
+  await expect(shaw.locator('strong')).toHaveText('1 3/8 in');
+  await shaw.getByText('Use this takeout').click();
+  await page.locator('#offset45Card > summary').click();
+  await page.locator('#offset45Unit').selectOption('mm');
+  await page.locator('#offset45Series').selectOption('Shaw stainless 45° LR elbow');
+  await page.locator('#offset45Size').selectOption('2');
+  for (const id of ['fitTA','offset45A']) await expect(page.locator('#'+id)).toHaveValue('34.925');
+  expect(errors).toEqual([]);
+});
+
+test('wire estimates update offline for timed, scaled, and custom wire inputs',async({page,context})=>{
+ await start(page);
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);
+ await page.reload();
+ await tab(page,'automation','#planResult');
+ const out=page.locator('#planResult');
+ const fill=(id,value)=>page.locator('#'+id).fill(value);
+ const row=name=>out.getByRole('row').filter({has:page.getByRole('cell',{name,exact:true})}).locator('td').last();
+ await fill('travelClass','ER70S-6');
+ await fill('planV','18');
+ await fill('planWfs','200');
+ await expect(row('Travel (IPM)')).toHaveText('4.76');
+ await expect(out).toContainText('Approximate travel scaled');
+ await page.locator('#planNps').selectOption('16');
+ await expect(row('Rotation (RPM)')).toHaveText('0.0946');
+ await fill('planWfs','182');
+ await expect(out).toContainText('Timed field observation');
+ await fill('travelClass','E71T-1C/M');
+ await expect(out).toContainText('fill/cap');
+ await expect(out).not.toContainText('ER70S-6 root');
+ await fill('travelClass','custom wire');
+ await expect(out).toContainText('Approximate travel from wire volume');
+ await expect(out).toContainText('assumed');
+ await fill('travelWireDia','0.04');
+ await page.locator('#planModel summary').click();
+ await fill('planModelArea','0.02');
+ await fill('planModelFactor','0.8');
+ await expect(row('Travel (IPM)')).toHaveText('9.15');
+ await page.locator('#planPath').selectOption('straight');
+ await expect(row('Rotation (RPM)')).toHaveCount(0);
+ await fill('planModelArea','0');
+ await expect(out).toContainText('positive finite values');
+ await fill('planWfs','');
+ await expect(out).toBeEmpty();
+});
+
+test('published passes give linear travel offline, derive rotation, and keep WPS bands intact', async ({page,context})=>{
+ const errors=await start(page);
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true); await page.reload();
+ await tab(page,'automation','#planResult');
+ const result=page.locator('#planResult'), row=page.locator('#publishedRow');
+ await page.locator('#planBasis').selectOption('published');
+ await row.selectOption('hot');
+ await expect(result).toContainText('7.50 in/min');
+ await expect(result).not.toContainText('RPM');
+ await row.selectOption('fill');
+ await expect(result).toContainText('8.30 in/min');
+ await page.locator('#planNps').selectOption('12');
+ await expect(result).toContainText('0.2072 RPM');
+ await row.selectOption('flat'); await expect(result).toContainText('10.00 in/min');
+ await row.selectOption('high'); await expect(result).toContainText('4.25 in/min');
+ await row.selectOption('low'); await expect(result).toContainText('14.50 in/min');
+ await page.locator('#planWfs').fill('500');
+ await expect(result).toContainText('16.11 in/min');
+ await expect(result).toContainText('Estimated from the published');
+ await page.locator('#travelGas').selectOption('c25');
+ await expect(result).not.toContainText('Calculated rotation');
+ await row.selectOption('fillet500');
+ await page.locator('#planV').fill('30');
+ await expect(result).toContainText('8.00–15.00 in/min');
+ await expect(result).toContainText('0.1997–0.3745 RPM');
+ await page.locator('#travelClass').fill('71T-1');
+ await page.locator('#planBasis').selectOption('settings');
+ await expect(result).toContainText('14.69');
+ await result.getByText('Published comparisons (1)').click();
+ await result.getByRole('button',{name:/Use Reo/}).click();
+ await expect(result).toContainText('8.00–15.00 in/min');
+ await page.locator('#planPath').selectOption('straight');
+ await page.locator('#planDim').fill('24');
+ await expect(result).not.toContainText('RPM');
+ await expect(result).toContainText('96.00–180.00 s');
+ expect(errors).toEqual([]);
+});
+
+test('process scopes, published examples and non-feed calculations work offline', async ({page,context})=>{
+ await start(page); await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true); await page.reload(); await tab(page,'automation','#planResult');
+ const proc=page.locator('#planProcess'),basis=page.locator('#planBasis'),row=page.locator('#publishedRow'),out=page.locator('#planResult');
+ const run=()=>page.getByRole('button',{name:'Calculate suggested travel / rotation'}).click();
+ for(const [process,record,speed] of [['FCAW-G','hobart1g','14.00'],['FCAW-S','nrQuarter','14.00'],
+  ['FCAW-S','nrFive','10.50'],['GMAW-P','l56','40.00'],['MCAW-P','mc6','35.00'],
+  ['SMAW','stickFill','6.30'],['GTAW orbital','orbital','5.50'],['SAW tandem','tandem','32.00']]){
+   await proc.selectOption(process);await basis.selectOption('published');await row.selectOption(record);
+   await expect(out).toContainText(speed+' in/min');await expect(out).not.toContainText('RPM');
+ }
+ await proc.selectOption('GTAW orbital');await row.selectOption('orbital');await page.locator('#planDim').fill('16');
+ await expect(out).toContainText('differs');await expect(out).not.toContainText('Calculated rotation');
+ await proc.selectOption('SMAW');await expect(page.locator('#planWfs')).toBeDisabled();
+ await basis.selectOption('time');await page.locator('#planPath').selectOption('straight');
+ await page.locator('#planDim').fill('12');await page.locator('#planValue').fill('120');await run();await expect(out).toContainText('6.00');
+ await proc.selectOption('GMAW-P');await basis.selectOption('energy');
+ await page.locator('#planV').fill('25');await page.locator('#planA').fill('200');await page.locator('#planValue').fill('30');
+ await run();await expect(out).toContainText('mean arc power');
+ await page.locator('#planPower').fill('4');await run();await expect(out).toContainText('8.00');
+});
+
+test('product-specific deposition interpolates bracketed rows only',async({page})=>{
+ await start(page);
+ const results=await page.evaluate(()=>{
+   const data={product:'Lincoln UltraCore 71A85',wire:'71T-1',wireDia:.045,volts:24.5,wfs:290,
+    process:'FCAW-G',gas:'c25',polarity:'DCEP',modelArea:.04};
+   return [ultraCoreDeposition(data),observedTravel(data).speed,...[{wfs:601},{volts:19},{gas:'co2'},{process:'MCAW'},{wire:'ER70S-6'}].map(d=>ultraCoreDeposition({...data,...d}))];
+ });
+ expect(results[0]).toBeCloseTo(5.8);expect(results[1]).toBeCloseTo(5.8/(60*.283*.04));
+ expect(results.slice(2)).toEqual([null,null,null,null,null]);
+ const wires=await page.evaluate(()=>['GTAW wire','other wire'].map(process=>observedTravel({process,wfs:100,wireDia:.04,wire:'ER308L',modelArea:.02,modelFactor:.95}).speed));
+ for(const speed of wires)expect(speed).toBeCloseTo(5.969);
+ await page.locator('#procedureTravelProcess').evaluate(el=>{el.value='SMAW';el.dispatchEvent(new Event('change'));});
+ await expect(page.locator('#procedureTravelSources')).toContainText('5.1 in/min');
+});
+
+test('14-inch timed caps and operator-confirmed fill share travel speed offline',async({page,context})=>{
+ await start(page);
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true); await page.reload(); await tab(page,'automation','#planResult');
+ await page.locator('#planProcess').selectOption('FCAW-G');
+ await page.locator('#planNps').selectOption('14');
+ await page.locator('#travelGas').selectOption('c25');await page.locator('#travelPass').selectOption('cap');
+ for(const [id,value] of Object.entries({travelClass:'71T-1',travelWireDia:'.045',planV:'25.4',planWfs:'291',planA:'175'})) await page.locator('#'+id).fill(value);
+ const result=page.locator('#planResult');
+ for(const text of ['Timed field observation','6.24','0.1418','14:05.97','175 A','Two cap beads']) await expect(result).toContainText(text);
+ await page.locator('#travelPass').selectOption('fill'); await expect(result).toContainText('Operator-confirmed fill speed from timed caps'); await expect(result).toContainText('6.24');
+ await page.locator('#travelPass').selectOption('root'); await expect(result).not.toContainText('14:05.97');
+ await page.locator('#travelPass').selectOption('cap');await page.locator('#travelGas').selectOption('co2');
+ await expect(result).not.toContainText('14:05.97');
+});
+
+test('every travel planner field offers native choices offline and accepts custom readings',async({page,context})=>{
+ await start(page);await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);await page.reload();await tab(page,'automation','#planResult');
+ const picker=id=>page.locator('#'+id+'Choices');
+ const unsupported=await page.locator('#travelPlanner input').evaluateAll(inputs=>inputs.filter(input=>!document.getElementById(input.id+'Choices')).map(input=>input.id));
+ expect(unsupported).toEqual([]);
+ await page.locator('#planProcess').selectOption('FCAW-G');await page.locator('#planNps').selectOption('14');
+ await expect(picker('planDim')).toHaveValue('14');
+ for(const [id,v] of Object.entries({travelClass:'E71T-1',travelWireDia:'0.045',planV:'25.4',planWfs:'291',planA:'175'}))await picker(id).selectOption(v);
+ await page.locator('#travelPass').selectOption('fill');await expect(page.locator('#planResult')).toContainText('6.24');
+ await picker('planV').selectOption('custom');await expect(page.locator('#planV')).toBeFocused();await page.locator('#planV').fill('25.37');
+ await expect(page.locator('#planV')).toHaveValue('25.37');await picker('planV').selectOption('clear');await expect(page.locator('#planV')).toHaveValue('');
+ await picker('planDim').selectOption('12.75');await expect(page.locator('#planNps')).toHaveValue('');
+ await page.locator('#planBasis').selectOption('time');await picker('planValue').selectOption('240');await expect(page.locator('#planValue')).toHaveValue('240');
+ await page.locator('#planBasis').selectOption('rpm');await expect(picker('planValue').getByRole('option',{name:'240',exact:true})).toHaveCount(0);
+ await page.locator('#planProcess').selectOption('SMAW');await expect(picker('planWfs')).toBeDisabled();
+});
+
+test('expanded wire charts share paired data across duty and rotary calculators offline',async({page,context})=>{
+ const errors=await start(page);await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);await page.reload();await tab(page,'welding','#dutyMachine');
+ const duty=page.locator('#dutyResult');
+ for(const [profile,feed,volts,amps] of [['lincoln71','500','30','245'],['front25','290','25','200'],['frontCO2','290','27','200'],['excelFlat','500','27','260'],
+     ['ns115cf','450','31','268.2'],['hynAll','300','25','185'],['hynFlat','440','28','235'],['s717All','300','24','185'],['s717Flat','430','27','235'],
+     ['s70Short','305','26','220'],['s70Long','405','29','255'],['l56short45','150','20','165'],['l56spray35','500','29','230'],['l56spray45','500','30','340'],['fab45','420','28','300']]){
+   await page.locator('#dutyWire').selectOption(profile);await page.locator('#dutyV').fill(volts);await page.locator('#dutyA').fill(feed);
+   await expect(duty).toContainText('about '+amps+' A');
+ }
+ await page.locator('#dutyWire').selectOption('ultra');await page.locator('#dutyV').fill('35');await page.locator('#dutyA').fill('500');
+ await expect(duty).toContainText('27–32 V');await expect(duty).toContainText('Current-only estimate');
+ await tab(page,'automation','#planResult');const out=page.locator('#planResult'),chart=page.locator('#planWireChart');
+ await page.locator('#planNps').selectOption('14');await page.locator('#planModel summary').click();await page.locator('#planModelArea').fill('0.04');
+ for(const [proc,profile,feed,volts,speed] of [['FCAW-G','front25','290','25','11.78'],['MCAW','fab45','420','28','16.49']]){
+   await page.locator('#planProcess').selectOption(proc);await chart.selectOption(profile);await page.locator('#planV').fill(volts);
+   await page.locator('#planWfs').fill(feed);await expect(out).toContainText(speed+' in/min');await expect(out).toContainText('RPM');
+ }
+ await page.locator('#planV').fill('35');await expect(out).toContainText('outside the reference');await expect(out).not.toContainText('Estimated travel:');
+ await page.locator('#planWfs').fill('800');await expect(out).toContainText('240–725 IPM');
+ await chart.selectOption('s70Long');await page.locator('#planWfs').fill('405');await page.locator('#planV').fill('29');
+ await expect(out).toContainText('255 A');await expect(out).toContainText('Enter your measured deposited metal rate');await expect(out).not.toContainText('Estimated travel:');
+ await page.locator('#planDepRate').fill('10');await expect(out).toContainText('14.72 in/min');await expect(out).toContainText('your measured 10 lb/hr');
+ await page.locator('#planWfs').fill('330');await expect(out).toContainText('360–405 IPM');
+ await page.locator('#planDepRate').fill('');
+ await page.locator('#planProcess').selectOption('GMAW');await expect(chart).toHaveValue('');await chart.selectOption('ns115cf');
+ await page.locator('#planWfs').fill('450');await page.locator('#planV').fill('31');await expect(out).toContainText('12.50 in/min');
+ await expect(out).toContainText('268.2 A');await expect(out).toContainText('0.2842 RPM');await chart.selectOption('l56spray45');
+ await page.locator('#planWfs').fill('500');await page.locator('#planV').fill('30');await expect(out).toContainText('13.2 lb/hr melt-off');
+ await expect(out).toContainText('measured deposited fraction');await page.locator('#planModelFactor').fill('.9');await expect(out).toContainText('17.49 in/min');
+ await page.locator('#travelGas').selectOption('c25');await expect(out).toContainText('setup differs');await expect(out).not.toContainText('Estimated travel:');
+ await page.locator('#travelGas').selectOption('');await page.locator('#planWfs').fill('');await page.locator('#planV').fill('');
+ for(const [proc,id,speed] of [['FCAW-G','csfMixHigh','4.60'],['FCAW-G','csfCo2Low','10.20'],['FCAW-G','excel1g470','13.50'],['GMAW','quantum045','14.60'],['MCAW','fab86low','17.00']]){
+   await page.locator('#planProcess').selectOption(proc);await page.locator('#planBasis').selectOption('published');await page.locator('#publishedRow').selectOption(id);
+   await expect(out).toContainText(speed+' in/min');
+ }
+ await page.locator('#planProcess').selectOption('FCAW-G');await page.locator('#publishedRow').selectOption('csfMixLow');
+ await page.locator('#travelGas').selectOption('c25');await expect(out).toContainText('10.20 in/min');await expect(out).toContainText('certificate omits wire feed');
+ await page.locator('#travelGas').selectOption('co2');await expect(out).toContainText('differs from this baseline');await expect(out.locator('table')).toHaveCount(0);
+ expect(errors).toEqual([]);
 });
