@@ -15,6 +15,8 @@ test('boiler boundary evidence stays job-scoped and unresolved offline', async (
   await page.locator('#fieldNav [data-screen=toolDirectory]').click();
   await page.locator('#tabs [data-tab=codes]').click();
   const guide = page.locator('#jobCodeGuide');
+  await expect(guide).toHaveJSProperty('open', false);
+  await guide.locator(':scope > summary').click();
   const fill = (field,value) => guide.locator('[name='+field+']').fill(value);
   const status = guide.locator('#jobCodeStatus');
   const save = guide.getByRole('button',{name:'Save review offline'});
@@ -28,9 +30,10 @@ test('boiler boundary evidence stays job-scoped and unresolved offline', async (
   await expect(guide.locator('#jobCodeFeedback')).toHaveText('Saved to Boiler room.');
 
   await page.reload();
-  await page.locator('#fieldNav [data-screen=toolDirectory]').click();
-  await page.locator('#tabs [data-tab=codes]').click();
-  await guide.locator('#jobCodeSaved').selectOption({label:'Boiler boundary · B-01 · main steam'});
+  await page.locator('#fieldNav [data-screen=notes]').click();
+  await page.locator('#jobFolders summary').filter({hasText:'Boiler room'}).click();
+  await page.getByRole('button',{name:'Open boiler boundary review'}).click();
+  await expect(guide).toHaveJSProperty('open', true);
   await expect(guide.locator('[name=contract]')).toHaveValue('Section I 2023 · B31.1 2022');
   await expect(guide.locator('[name=adopted]')).toHaveValue('');
   await fill('jurisdiction','Training case · see rule log J-01');

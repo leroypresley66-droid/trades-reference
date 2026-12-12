@@ -133,7 +133,9 @@ const jobCodeGuide = (() => {
     folderId = jobId;
     load(record);
     showFieldScreen('codes');
-    $('jobCodeGuide').scrollIntoView({block:'start'});
+    const guide = $('jobCodeGuide');
+    guide.open = true;
+    guide.scrollIntoView({block:'start'});
   }
 
   updateStatus();
