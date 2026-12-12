@@ -398,3 +398,76 @@ test('linked mixed-process WPS keeps joint, pass evidence and draft status offli
   await expect(page.locator('#pg_stageBasis_Fill')).toHaveText('Manufacturer reference');
   expect(errors).toEqual([]);
 });
+
+test('B-12 material pull groups four pipe pieces, three elbows and two flanges offline', async({page,context})=>{
+  await start(page,context);
+  await job(page,'Marine Institute training');
+  await pipe(page);
+
+  // Drawing PS-036-B-12 rev. 0 supplies the marks and material quantities.
+  // These calculator inputs are test data. The drawing does not assign final cut lengths.
+  const offset=page.locator('#offsetLayoutCard');
+  await offset.locator('summary').first().click();
+  await page.locator('#layoutRise').fill('6');
+  await page.locator('#layoutRun').fill('8');
+  await page.locator('#layoutSize').selectOption('3');
+  await calculate(offset);
+  for (const number of ['01','02','03','04']) {
+    await add(offset);
+    if (number === '01') await page.locator('#newSpoolName').fill('B-12');
+    await page.locator('#pieceMark').fill('B-12-'+number);
+    await page.locator('#pieceSchedule').fill('80');
+    await save(page);
+  }
+
+  const pull=page.locator('#materialPull');
+  await pull.locator('summary').click();
+  const rows=pull.getByRole('rowgroup').last().getByRole('row');
+  const addFitting=async (size,type,spec,qty) => {
+    await pull.getByRole('button',{name:'Add fitting'}).click();
+    const editor=page.getByRole('dialog',{name:'Add fitting'});
+    await editor.getByLabel('Nominal size').fill(size);
+    await editor.getByLabel('Fitting type').fill(type);
+    await editor.getByLabel('Schedule, class or material').fill(spec);
+    await editor.getByLabel('Quantity').fill(qty);
+    await editor.getByRole('button',{name:'Save fitting'}).click();
+    await expect(editor).toBeHidden();
+  };
+  const elbows=rows.filter({hasText:'90° butt-weld elbow'});
+  await addFitting('NPS 3','90° butt-weld elbow','Schedule 80','2');
+  await addFitting('3″','90° butt-weld elbow','Sch 80','1');
+  await addFitting('NPS 3','Slip-on flange','Class 150 RF','2');
+  await addFitting('NPS 2','90° butt-weld elbow','Schedule 80','1');
+  await expect(elbows).toHaveCount(2);
+  const otherSize=elbows.filter({hasText:'NPS 2'});
+  await otherSize.getByRole('button',{name:/Edit NPS 2/}).click();
+  const editor=page.getByRole('dialog',{name:'Edit fitting'});
+  await editor.getByLabel('Quantity').fill('2');
+  await editor.getByRole('button',{name:'Save fitting'}).click();
+  await expect(otherSize.getByRole('cell',{name:'2',exact:true})).toBeVisible();
+  await otherSize.getByRole('button',{name:/Edit NPS 2/}).click();
+  await editor.getByRole('button',{name:'Remove fitting'}).click();
+
+  async function verifyDrawingQuantities() {
+    await expect(pull.getByRole('heading',{name:'B-12 materials'})).toBeVisible();
+    await expect(rows).toHaveCount(3);
+    await expect(rows.locator('td:first-child')).toHaveText(['NPS 3','NPS 3','NPS 3']);
+    const pipeRow=rows.filter({hasText:'Pipe pieces'});
+    await expect(pipeRow).toContainText('B-12-01, B-12-02, B-12-03, B-12-04');
+    await expect(pipeRow.getByRole('cell',{name:'Schedule 80',exact:true})).toBeVisible();
+    await expect(pipeRow.getByRole('cell',{name:'4',exact:true})).toBeVisible();
+    await expect(elbows.getByRole('cell',{name:'3',exact:true})).toBeVisible();
+    const flanges=rows.filter({hasText:'Slip-on flange'});
+    await expect(flanges.getByRole('cell',{name:'Class 150 RF',exact:true})).toBeVisible();
+    await expect(flanges.getByRole('cell',{name:'2',exact:true})).toBeVisible();
+  }
+  await verifyDrawingQuantities();
+  await page.reload();
+  await pipe(page);
+  await page.locator('#spoolPanel > summary').click();
+  await pull.locator('summary').click();
+  await verifyDrawingQuantities();
+  await job(page,'Unrelated job');
+  await pipe(page);
+  await expect(pull).toBeHidden();
+});
