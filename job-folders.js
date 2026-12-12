@@ -51,7 +51,13 @@ function jobInputLabel(field) {
   return (end ? end + ' · ' : '') + label.textContent.trim();
 }
 
-function useJobEntry(entry, cardId, folder, homeJob) {
+const formulaReopen = {
+  pipeFillCard:()=>pipeFill.calculate(),
+  rollingCard:()=>offset(),
+  fitCard:()=>pipeFitCalc()
+};
+
+function useJobEntry(entry, cardId, folder, homeJob, reopen = false) {
   const task = calculatorTasks.valid(entry.task) ? entry.task : null;
   const labels = new Map();
   const review = [];
@@ -90,7 +96,18 @@ function useJobEntry(entry, cardId, folder, homeJob) {
   calculatorTasks.remember(cardId);
   const note = $(cardId).querySelector('.jobCopyNote');
   note.hidden = false;
-  note.textContent = 'Starting from ' + folder.name + '. Calculate to save a new copy.';
+  const card = $(cardId);
+  card.querySelector('.savedFormulaResult')?.remove();
+  if (reopen) {
+    if (!review.length) formulaReopen[cardId]();
+    const saved = document.createElement('details'), heading = document.createElement('summary'), output = document.createElement('pre');
+    saved.className = 'savedFormulaResult';
+    heading.textContent = 'Original saved result';
+    output.textContent = entry.result;
+    saved.append(heading,output);
+    card.querySelector('.calcReadout').after(saved);
+  }
+  note.textContent = (reopen ? 'Saved in ' : 'Starting from ') + folder.name + (reopen && !review.length ? '. Save as a new copy to keep changes.' : '. Calculate to save a new copy.');
   if (review.length) note.textContent += ' Review saved inputs that could not be matched: ' + review.join(', ') + '.';
 }
 
@@ -141,6 +158,13 @@ function renderJobFolders() {
         reuse.type = 'button';
         reuse.textContent = 'Use as starting point';
         reuse.onclick = () => useJobEntry(entry, cardId, folder);
+        if (calculatorTasks.valid(entry.task) && Object.hasOwn(formulaReopen,cardId)) {
+          const reopen = document.createElement('button');
+          reopen.type = 'button';
+          reopen.textContent = 'Open saved calculation';
+          reopen.onclick = () => useJobEntry(entry,cardId,folder,undefined,true);
+          item.append(reopen);
+        }
         item.append(reuse);
       }
       row.append(item);
@@ -212,7 +236,7 @@ const jobFolderPicker = (() => {
     }
   };
 
-  for (const [cardId, resultId] of [['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['hydVelocityCard','hvResult'], ['headCard','headResult'], ['weldSettingsCard','recResult']]) {
+  for (const [cardId, resultId] of [['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['pipeFillCard','fillResult'], ['hydVelocityCard','hvResult'], ['headCard','headResult'], ['weldSettingsCard','recResult']]) {
     const card = $(cardId), result = $(resultId);
     const weld = cardId === 'weldSettingsCard';
     const save = document.createElement('button'), message = document.createElement('span');
@@ -227,6 +251,7 @@ const jobFolderPicker = (() => {
     const anchor = weld ? card.querySelector('#recResult + .warn') : card.querySelector('.hydReadout') || result;
     anchor.after(save, message);
     function hasResult() {
+      if (cardId === 'rollingCard') return result.dataset.calculated === 'true' && !!result.textContent.trim();
       if (weld) return !!result.textContent.trim() && !!$('industrialMaterial').value && !!$('industrialThickness').value;
       if (!weld && cardId !== 'hydVelocityCard') return !!result.querySelector('tbody tr');
       return /^\d/.test(result.textContent);
