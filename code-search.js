@@ -86,7 +86,7 @@
       retry.type = 'button';
       retry.textContent = 'Retry page';
       const pdf = document.createElement('a');
-      pdf.href = base + doc.file;
+      pdf.href = doc.fullPdf || base + doc.file;
       pdf.target = '_blank';
       pdf.rel = 'noopener noreferrer';
       pdf.textContent = 'Original PDF · ' + doc.title;
@@ -136,7 +136,18 @@
     const designator = terms(entry.identifier).filter(w => !['asme', 'bpvc', 'aws', 'api', 'nfpa', 'cfr'].includes(w));
     const exact = first && (designator.length > 0 && designator.every(w => words.includes(w)) ||
       (entry.identifier === 'NFPA 70' && words.includes('nec')));
-    if (doc && (!years.length || years.includes(doc.year))) container.append(makeReader(doc, exact));
+    if (doc && (!years.length || years.includes(doc.year))) {
+      if (doc.fullPdf) {
+        const pdfLink = document.createElement('a');
+        pdfLink.className = 'code-full-pdf';
+        pdfLink.href = doc.fullPdf;
+        pdfLink.target = '_blank';
+        pdfLink.rel = 'noopener noreferrer';
+        pdfLink.textContent = 'Open complete PDF · ' + doc.title + ' · ' + doc.sizeMb + ' MB';
+        container.append(pdfLink);
+      }
+      container.append(makeReader(doc, exact));
+    }
 
     if (info.onlinePdf && (!years.length || years.includes(info.edition))) {
       const panel = document.createElement('details');

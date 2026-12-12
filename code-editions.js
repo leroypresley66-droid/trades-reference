@@ -173,6 +173,8 @@ const codeEditions = {
     "year": "2016",
     "item": "pub.cfr.asme.b31.01.2016",
     "file": "asme.b31.01.2016.pdf",
+    "fullPdf": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.01.2016.pdf",
+    "sizeMb": 326,
     "pages": 366
   },
   "ASME B31.3": {
@@ -180,6 +182,8 @@ const codeEditions = {
     "year": "2020",
     "item": "pub.cfr.asme.b31.03.2020",
     "file": "asme.b31.03.2020.pdf",
+    "fullPdf": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.03.2020.pdf",
+    "sizeMb": 437,
     "pages": 554
   },
   "ASME B31.4": {
@@ -187,6 +191,8 @@ const codeEditions = {
     "year": "2016",
     "item": "pub.cfr.asme.b31.04.2016",
     "file": "asme.b31.04.2016.pdf",
+    "fullPdf": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.04.2016.pdf",
+    "sizeMb": 158,
     "pages": 138
   },
   "ASME B31.5": {
@@ -194,6 +200,8 @@ const codeEditions = {
     "year": "2016",
     "item": "pub.cfr.asme.b31.05.2016",
     "file": "asme.b31.05.2016.pdf",
+    "fullPdf": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.05.2016.pdf",
+    "sizeMb": 92,
     "pages": 102
   },
   "ASME B31.8": {
@@ -201,6 +209,8 @@ const codeEditions = {
     "year": "2016",
     "item": "pub.cfr.asme.b31.08.2016",
     "file": "asme.b31.08.2016.pdf",
+    "fullPdf": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.08.2016.pdf",
+    "sizeMb": 246,
     "pages": 214
   },
   "ASME B31G": {
@@ -229,6 +239,8 @@ const codeEditions = {
     "year": "2014",
     "item": "pub.cfr.asme.b31.09.2014",
     "file": "asme.b31.09.2014.pdf",
+    "fullPdf": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.09.2014.pdf",
+    "sizeMb": 78,
     "pages": 88,
     "start": 13,
     "bookmarks": [
