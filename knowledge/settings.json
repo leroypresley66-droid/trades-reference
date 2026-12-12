@@ -1932,6 +1932,129 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "lincoln-mc6-045-200ipm-meltoff-conflict",
+      "roadmapId": "P2-S-06",
+      "type": "MCAW melt-off and deposition source reconciliation",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/d8d75de6419245ef8aeb92ebbfdb714d?v=48dfde6e#page=2",
+      "edition": "Lincoln Electric Metalshield MC-6, issue 01/12, © Lincoln Global, Inc.",
+      "section": "PDF p. 2, printed catalog p. 75, Typical Operating Procedures, first 0.045 in row and footnote 5. Issue date on PDF p. 3.",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "independently validated",
+      "applicability": "One typical Lincoln Metalshield MC-6 E70C-6M H4 test-table row for 0.045 in wire, DC electrode positive and 90% argon / 10% CO2. The row combines a voltage range with a nominal feed speed and approximate current. Scope excludes C25 and different diameters, products, CTWD or transfer conditions.",
+      "units": "Melt-off and deposition in kg/h and lb/h; wire feed in m/min and in/min; CTWD in mm and in; voltage in V, approximate current in A and deposition efficiency in percent.",
+      "operatingPoint": {
+        "process": "MCAW (GMAW-C)",
+        "diameterIn": 0.045,
+        "polarity": "DCEP",
+        "gas": "90% Ar / 10% CO2",
+        "ctwdIn": [
+          0.75,
+          1
+        ],
+        "ctwdMm": [
+          19,
+          25
+        ],
+        "wireFeedInMin": 200,
+        "wireFeedMMin": 5.1,
+        "voltageRangeV": [
+          21,
+          23
+        ],
+        "currentApproxA": 170,
+        "meltOffKgH": 2.5,
+        "meltOffLbH": 5.6,
+        "depositionKgH": 2.3,
+        "depositionLbH": 5.2,
+        "depositionEfficiencyPercent": 92,
+        "travelSpeed": null
+      },
+      "conflict": {
+        "sourceUrl": "https://qacd10.lincolnelectric.com/en-SG/Products/metalshieldmc6_mcaw",
+        "section": "Typical Operating Procedures, first 0.045 in row",
+        "edition": "Undated Lincoln Electric regional product page, retrieved December 12, 2026",
+        "publishedMeltOffKgH": 2.5,
+        "publishedMeltOffLbH": 4.6,
+        "publishedDepositionLbH": 5.2,
+        "disposition": "Preserve the web transcription as a conflicting value and exclude its 4.6 lb/h melt-off entry from calculations. Use the as-published PDF 5.6 lb/h as the explicitly sourced melt-off value and 5.2 lb/h as deposition for this point. No manufacturer erratum was observed."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b#page=90",
+          "edition": "Lincoln Electric Welding Consumables Catalog, publisher-hosted edition; date not established in inspected pages",
+          "section": "Metalshield MC-6, printed C-4, Typical Operating Procedures",
+          "scope": "Catalog gives 2.5 kg/h [5.6 lb/h] melt-off and 2.3 kg/h [5.2 lb/h] deposition at the same point."
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/system/files/documents/2025/12/23/2026_NIST_HB133_AppendixE-20251222.pdf?v=8#page=19",
+          "edition": "2026 NIST Handbook 133, Appendix E",
+          "section": "Avoirdupois mass table",
+          "scope": "Supports the exact 0.45359237 kg per lb conversion."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://www.eng-tips.com/threads/gmaw-metal-cored-wire.347113/",
+        "section": "Opening post, June 19, 2013",
+        "observation": "Contributor described trying metal-cored wire in place of 71T-1 for deposition and efficiency reasons and reported weld quality problems. The specific MC-6 test context was not established and no cause or cross-process setting is inferred."
+      },
+      "fieldQuestion": "At the .045 in and 200 in/min MC-6 point, which number is wire melted per hour and which number is available for an arc-on deposited-mass estimate?",
+      "evidence": "Direct 2012 source downloaded and p. 2 visually rendered. 5.6 lb/h converts to 2.540117 kg/h, compatible with 2.5 at one decimal. The 4.6 value converts to 2.086525 kg/h and yields more deposition than wire melted even at displayed rounding limits. The rounded PDF mass and efficiency labels can coexist under rounding; the illustrative numbers used to check that are not measurements.",
+      "limitations": "Typical published data. Keep voltage as a range and current approximate. Displayed kg/h and lb/h pairs are rounded and should retain their source precision. No derived travel, duty cycle, production position or WPS qualification. A purely arithmetic arc-on example omits starts, stops, handling time and job-specific variation.",
+      "readiness": "Ready for integration review as one source-linked Welding Settings point and a manual deposited-mass example for rotary pass/planning references. Require matching setup and avoid interpolating or using this row for rotary speed or duty cycle.",
+      "workedTests": [
+        {
+          "description": "PDF melt-off converted to kg/h and rounded to one decimal",
+          "input": {
+            "lbH": 5.6
+          },
+          "expected": 2.5,
+          "actual": 2.5,
+          "passed": true
+        },
+        {
+          "description": "Web melt-off converted to kg/h and rounded to one decimal",
+          "input": {
+            "lbH": 4.6
+          },
+          "expected": 2.1,
+          "actual": 2.1,
+          "passed": true
+        },
+        {
+          "description": "Web deposition still exceeds web melt-off when rounding intervals favor physical feasibility",
+          "input": {
+            "meltLbH": 4.6,
+            "depositLbH": 5.2,
+            "roundingHalfStep": 0.05
+          },
+          "expected": "Reject",
+          "actual": "Reject",
+          "passed": true
+        },
+        {
+          "description": "Illustrative witness fits all four PDF mass labels and 92 percent, using round-to-nearest displayed precision",
+          "input": {
+            "meltLbH": 5.62,
+            "depositLbH": 5.16
+          },
+          "expected": "Consistent",
+          "actual": "Consistent",
+          "passed": true
+        },
+        {
+          "description": "Illustrative 30-second steady-arc deposited mass in lb using published deposition rate",
+          "input": {
+            "depositionLbH": 5.2,
+            "arcSeconds": 30
+          },
+          "expected": 0.043333,
+          "actual": 0.043333,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
