@@ -1932,6 +1932,212 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "lincoln-71-052-c25-fcawg-c31257-202603",
+      "roadmapId": "P2-S-12",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/e869bbc220104093bc910ad0086fad9f?v=19930c40#page=2",
+      "edition": "Lincoln Electric C3.12.57, issue 03/26 (March 2026)",
+      "section": "p. 2, Typical Operating Procedures, 0.052 in DC+ block, notes 5 and 6. See p. 1 for classification, positions, packaging and shielding.",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "integrationStatus": "pending independent integration review",
+      "manufacturer": "Lincoln Electric",
+      "product": "Lincoln 71",
+      "productCode": "ED038162",
+      "process": "FCAW-G",
+      "material": "Mild steel",
+      "classificationStandard": "AWS A5.20",
+      "classification": [
+        "E71T-1M-H8",
+        "E71T-9M-H8"
+      ],
+      "otherGasClassification": [
+        "E71T-1C-H8",
+        "E71T-9C-H8"
+      ],
+      "diameterIn": 0.052,
+      "nominalDiameterMm": 1.3,
+      "polarity": "DCEP",
+      "shieldingGas": "75% Ar / 25% CO2",
+      "gasFlowCfh": [
+        40,
+        50
+      ],
+      "ctwdIn": 1,
+      "nominalCtwdMm": 25,
+      "positions": [
+        "All"
+      ],
+      "applicability": "Match Lincoln 71, .052 in, C25, DCEP and 1 in contact-tip-to-work distance. All positions is the product listing. No position-specific, pass or joint settings are given in this block. Note 6 estimates electrode extension by subtracting 1/4 in from CTWD.",
+      "units": {
+        "wfs": "in/min",
+        "wfsMMin": "m/min",
+        "volts": "V",
+        "approxAmps": "A",
+        "meltOff": "lb/h",
+        "meltOffKgH": "kg/h",
+        "deposition": "lb/h",
+        "depositionKgH": "kg/h"
+      },
+      "pointType": "Published typical operating points with approximate current. Keep values together by row.",
+      "points": [
+        {
+          "wfs": 160,
+          "wfsMMin": 4.0,
+          "volts": 24.5,
+          "approxAmps": 185,
+          "meltOff": 5.3,
+          "meltOffKgH": 2.4,
+          "deposition": 4.7,
+          "depositionKgH": 2.1
+        },
+        {
+          "wfs": 200,
+          "wfsMMin": 5.0,
+          "volts": 25,
+          "approxAmps": 210,
+          "meltOff": 6.6,
+          "meltOffKgH": 3.0,
+          "deposition": 5.9,
+          "depositionKgH": 2.7
+        },
+        {
+          "wfs": 235,
+          "wfsMMin": 6.0,
+          "volts": 26,
+          "approxAmps": 240,
+          "meltOff": 8.2,
+          "meltOffKgH": 3.7,
+          "deposition": 7.1,
+          "depositionKgH": 3.2
+        },
+        {
+          "wfs": 275,
+          "wfsMMin": 7.0,
+          "volts": 28,
+          "approxAmps": 270,
+          "meltOff": 9.5,
+          "meltOffKgH": 4.3,
+          "deposition": 8.4,
+          "depositionKgH": 3.8
+        },
+        {
+          "wfs": 315,
+          "wfsMMin": 8.0,
+          "volts": 30,
+          "approxAmps": 300,
+          "meltOff": 10.8,
+          "meltOffKgH": 4.9,
+          "deposition": 9.7,
+          "depositionKgH": 4.4
+        },
+        {
+          "wfs": 355,
+          "wfsMMin": 9.0,
+          "volts": 31,
+          "approxAmps": 310,
+          "meltOff": 12.1,
+          "meltOffKgH": 5.5,
+          "deposition": 10.8,
+          "depositionKgH": 4.9
+        },
+        {
+          "wfs": 395,
+          "wfsMMin": 10.0,
+          "volts": 34,
+          "approxAmps": 350,
+          "meltOff": 13.2,
+          "meltOffKgH": 6.0,
+          "deposition": 12.0,
+          "depositionKgH": 5.4
+        },
+        {
+          "wfs": 435,
+          "wfsMMin": 11.0,
+          "volts": 36,
+          "approxAmps": 370,
+          "meltOff": 14.8,
+          "meltOffKgH": 6.7,
+          "deposition": 13.1,
+          "depositionKgH": 6.0
+        },
+        {
+          "wfs": 470,
+          "wfsMMin": 12.0,
+          "volts": 38,
+          "approxAmps": 395,
+          "meltOff": 16.1,
+          "meltOffKgH": 7.3,
+          "deposition": 14.2,
+          "depositionKgH": 6.5
+        }
+      ],
+      "depositionEfficiencyPercent": [
+        88,
+        90
+      ],
+      "travelSpeed": null,
+      "limitations": "Use as a comparison. Retain the operator’s entered voltage and feed. A nearby point is not an exact match. Do not average across feeds or substitute a generic E71T-1 chart. Note 5 adds 1 V for CO2 on this product only. No separately tabulated CO2 points are included. No measured machine output, weld travel, bead area, duty rating or procedure qualification follows from these data.",
+      "corroboration": "One publication. Preserve both printed unit columns. For example 160 in/min converts to 4.064 m/min versus printed 4.0. The two highest feed rows show 13.1 and 14.2 lb/h deposited alongside 6.0 and 6.5 kg/h. The printed mass pairs allow compatible rounding intervals. At 395 in/min the displayed lb/h ratio is 90.91%, above the 90% label, while 5.4/6.0 gives 90%. Keep the printed rates separate from the block efficiency and avoid applying efficiency twice.",
+      "fieldObservation": {
+        "sourceUrl": "https://www.reddit.com/r/Welding/comments/1v8rnir/help_with_larger_wire/",
+        "section": "r/Welding, Help with larger wire, opening post and area-ratio reply, July 28, 2026. Indexed text only. Direct page unavailable.",
+        "reported": "The poster described .045 wire near 285 feed and 24 V and asked about .052 71T with 75/25 for a 2G and 3G test. A respondent proposed matching external wire volume per minute.",
+        "scope": "Interpreting 285 as in/min, the area ratio yields 213.43 in/min. Flux fill and sheath geometry can differ. Equal outside volume does not establish equal current or deposited mass. Product unknown. Exclude this calculation from the published points and any settings recommendation."
+      },
+      "readiness": "Candidate for exact product lookup in Wire & Electrode Index and Welding Settings. Rotary estimates require actual pass area and path for rotation. Duty comparison requires independent equipment and supply ratings. Keep user inputs independent of reference values.",
+      "workedTests": [
+        {
+          "input": "Compare eight printed fields per point with the separately extracted PDF columns, including unit order",
+          "expected": 72,
+          "actual": 72,
+          "passed": true
+        },
+        {
+          "input": "Strictly increasing paired feeds and positive deposition below melt-off in both unit systems",
+          "expected": 9,
+          "actual": 9,
+          "passed": true
+        },
+        {
+          "input": "Mass pairs with intersecting rounding intervals assuming ±0.05 in each printed unit and 0.45359237 kg/lb",
+          "expected": 18,
+          "actual": 18,
+          "passed": true
+        },
+        {
+          "input": "315 in/min × 0.0254 m/in rounded to one decimal m/min",
+          "expected": 8.0,
+          "actual": 8.0,
+          "passed": true
+        },
+        {
+          "input": "315 in/min row, 9.7 lb/h deposited divided by 10.8 lb/h melt-off as percent, one decimal",
+          "expected": 89.8,
+          "actual": 89.8,
+          "passed": true
+        },
+        {
+          "input": "Forum geometry only, 285 in/min × (.045/.052)² rounded to two decimals",
+          "expected": 213.43,
+          "actual": 213.43,
+          "passed": true
+        },
+        {
+          "input": "Exact source rows at 213.43 in/min and 24 V",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "input": "Deposition at 395 in/min for a hypothetical six arc minutes, 12 lb/h × 6/60 in lb",
+          "expected": 1.2,
+          "actual": 1.2,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
