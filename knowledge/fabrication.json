@@ -1246,6 +1246,129 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "mi-b401-ps-036-b12-spool-bom-rev0",
+      "roadmapId": "P3-F-07",
+      "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+      "edition": "Drawing PS-036-B-12, revision 0, title-block date 11/05/07 (as printed), Job B401",
+      "section": "PDF page 12 of 19, drawing sheet 1 of 1, ISO View, Plan View, Sections A–A and B–B, Bill of Material and title block",
+      "accessedOn": "2026-12-11",
+      "verifiedOn": "2026-12-11",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "topicFamily": "Spool material quantities and drawing takeoff",
+      "applicability": "Training example for independently reconciling a dimensional offshore utility vessel bilge spool sheet with its material list. This example covers B-12, pipe class 2 on this drawing, only.",
+      "units": {
+        "quantity": "pieces",
+        "nominalPipeSize": "in",
+        "dimensions": "ft and in; bracketed decimal inch labels"
+      },
+      "drawing": {
+        "publisher": "Fisheries and Marine Institute of Memorial University of Newfoundland",
+        "publicationContext": "Marine Mechanical Design sample projects",
+        "publisherIndexUrl": "https://www.mi.mun.ca/programs/marinemechanicaldesign/sampleprojects/",
+        "number": "PS-036-B-12",
+        "revision": "0",
+        "dateAsPrinted": "11/05/07",
+        "sheet": "1 of 1",
+        "pdfPage": 12,
+        "pdfSha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+        "scale": "N.T.S.",
+        "reuse": "Public source link only; no redistribution license verified."
+      },
+      "fieldQuestion": "Before assigning piece marks or pulling fittings for one spool, does an independent trace of the ISO match the bill of material?",
+      "traceFromUpperFlange": [
+        "06",
+        "01",
+        "05",
+        "02",
+        "05",
+        "03",
+        "05",
+        "04",
+        "06"
+      ],
+      "billOfMaterial": {
+        "pipe": {
+          "nominalSizeIn": 3,
+          "schedule": 80,
+          "count": 4,
+          "pieceMarks": [
+            "B-12-01",
+            "B-12-02",
+            "B-12-03",
+            "B-12-04"
+          ]
+        },
+        "elbows": {
+          "item": "05",
+          "type": "90° butt-weld elbow",
+          "nominalSizeIn": 3,
+          "schedule": 80,
+          "count": 3
+        },
+        "flanges": {
+          "item": "06",
+          "type": "raised-face slip-on flange",
+          "nominalSizeIn": 3,
+          "classification": "150 as listed",
+          "count": 2
+        }
+      },
+      "calculation": "Trace one view from end to end. Tally each labeled instance once by item number and compare with the bill of material. Use plan or sections to confirm ambiguous labels. Keep interfaces separate from piece counts; an interface tally is not a weld count.",
+      "dimensionNote": "Plan View item 03 span shows 9 ft 11 3/4 in and bracketed 119.77. Converting the fractional label gives 119.75 in, a difference of 0.02 in. Keep both labels and verify the controlling value and work tolerance from the job documents before any cut. Section A–A shows a 1/2 in insertion note for the illustrated slip-on detail. No universal insertion value is inferred.",
+      "corroboration": {
+        "sourceUrl": "https://www.pfi-institute.org/media/files/ES-44.pdf#page=2",
+        "edition": "Pipe Fabrication Institute ES-44, April 2023 revision",
+        "section": "Drafting Practices Standard §§3.1–3.4, spool drawings and material listing",
+        "scope": "Advisory support for reading a non-scale spool drawing by its dimensions and reconciling size, item and quantity. B-12 values come from the Marine Institute sheet."
+      },
+      "fieldLead": {
+        "sourceUrl": "https://www.reddit.com/r/pipefitter/comments/1ov8qgq",
+        "date": "2025-11-12",
+        "reported": "The apprentice reported difficulty recognizing the fitting angle when a print turns up or down. Another contributor described bending wire along the spool directions to visualize it.",
+        "use": "Motivated cross-checking the isometric against section and plan views. The forum fitting angles and photo are not used for the B-12 tally."
+      },
+      "limitations": "This sample has a blank approval field. The BOM has no final cut-length column and the sheet does not establish the actual fitting lot takeoffs, job weld gaps, kerf, or fabrication allowances. Do not scale the drawing, resolve rounded dimension labels by assumption, or use this record as a cut list, purchase authorization, or weld specification. No code or production qualification claim.",
+      "readiness": "Source-linked training example for spool cut-list and material verification. Preserve the piece marks and fitting tally in a read-only example. Integration review is required before any app publication.",
+      "workedTests": [
+        {
+          "input": "Upper-to-lower flange balloon trace grouped by item",
+          "expected": "01–04 once each, 05 three times, 06 twice",
+          "actual": "01–04 once each, 05 three times, 06 twice",
+          "passed": true
+        },
+        {
+          "input": "Filter that trace to pipe items 01–04",
+          "expected": "01, 02, 03, 04 in sequence",
+          "actual": "01, 02, 03, 04 in sequence",
+          "passed": true
+        },
+        {
+          "input": "Aggregate BOM count grouped as pipe, elbows, and flanges",
+          "expected": "4, 3, 2",
+          "actual": "4, 3, 2",
+          "passed": true
+        },
+        {
+          "input": "Adjacent pipe-elbow and pipe-flange components",
+          "expected": "6 and 2 interfaces respectively",
+          "actual": "6 and 2 interfaces respectively",
+          "passed": true
+        },
+        {
+          "input": "Synthetic trace with one item 05 occurrence omitted",
+          "expected": "one missing item 05",
+          "actual": "one missing item 05",
+          "passed": true
+        },
+        {
+          "input": "Compare item 03 labels 9 ft 11 3/4 in and 119.77 in",
+          "expected": "119.75 in versus 119.77 in, 0.02 in difference",
+          "actual": "119.75 in versus 119.77 in, 0.02 in difference",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
