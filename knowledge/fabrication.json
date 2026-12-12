@@ -1653,6 +1653,132 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P5-M-06-parallel-branch-common-head",
+      "roadmapId": "P5-M-06",
+      "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_8_NA_Hydronic%20balancing.pdf#page=33",
+      "edition": "Caleffi North America, idronics 8, Hydronic Balancing, copyright 2011",
+      "section": "Section 4, pp. 29–30 and 33–35. Figures 4-10a/b and 4-11, formulas 4-3 and 4-5 and discussion of estimated main losses.",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "independently validated",
+      "applicability": "Steady closed water loop with one distribution circulator and simultaneous, specified branch design flows. Estimate the differential head needed to achieve balanced target flows. Use losses at the local flow in each section.",
+      "units": {
+        "flow": "US gal/min",
+        "head": "ft of fluid",
+        "equivalentLength": "ft",
+        "actualBore": "in",
+        "darcyFactor": "dimensionless",
+        "load": "Btu/h",
+        "temperature": "°F",
+        "temperatureDifference": "°F"
+      },
+      "fieldQuestion": "Three zones share one pump. Do I add all the lengths, use the longest run or check each path?",
+      "fieldChecklist": [
+        "Mark the open zones and the flow required at each. Trace supply through one load and back to the circulator. Repeat for each active zone.",
+        "Write the flow beside each section. Add flows where branches join. A main serving fewer zones carries only their combined flow.",
+        "Calculate each constant-flow section separately. Include fittings once and use coil, valve and equipment losses at their own flows. Keep the section name, source and units with each result.",
+        "Sum head along each complete path and compare the totals. The highest requirement governs at target flows. Count common losses once per candidate path. Add the needed balancing resistance to easier paths and verify actual flows in the field."
+      ],
+      "formula": "For branches between the same two headers with negligible header loss, Qtotal = sum(Qi) and Hrequired = Hcommon(Qtotal) + max(Hi(Qi)). Hi includes the required components in branch i before extra throttling. With distributed takeoffs use max over complete path sums, evaluating each section at its own flow. For a known pump point the available extra valve head is Hpump minus the path requirement. A negative result flags insufficient head at those flows.",
+      "drawing": {
+        "publisher": "Caleffi North America, Inc.",
+        "drawingNumber": "Figure 4-10a (distribution schematic) and Figure 4-10b (pump curve)",
+        "sheet": "Printed and PDF p. 33 of 68, example continues on pp. 34–35",
+        "revision": "2011 publication, no separate drawing revision shown",
+        "reuse": "Copyright Caleffi North America. Link only. Conceptual training example.",
+        "limits": "No complete segment bores, fitting inventory, roughness or individual emitter curves. The example assumes a main loss gradient and supplies crossover losses. Do not treat the sketch as a fabrication drawing.",
+        "basis": "Three loads of 29,400, 98,000 and 49,000 Btu/h, 140 °F average water and 20 °F drop. Use the example's 490 Btu/h per US GPM per °F only here. At 18 US GPM read 12 ft from the example curve. The one-way distances are cumulative, with an equal return and 0.04 ft of head per ft of main. Separator loss taken as negligible."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.tacocomfort.com/wp-content/uploads/2019/08/Selecting-Sizing-a-Pump.pdf#page=4",
+          "edition": "Taco TD10 effective 2015-08-03",
+          "section": "PDF p. 4, Step 4, calculate each parallel loop at the target flow and check the highest head requirement."
+        },
+        {
+          "sourceUrl": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf#page=54",
+          "edition": "US DOE, DOE-HDBK-1012/3-92, Rev. 0",
+          "section": "HT-03 p. 32, Eq. 3-14. Use Darcy f × (L/D) × v²/(2g) per uniform section. See P5-M-06-darcy-straight-pipe-head."
+        }
+      ],
+      "fieldLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/168891/equivalent-length-for-pipes-in-parallel",
+        "section": "Heating Help, The Wall, January 2019. Opening question by sunlight33 and first response by Jamie Hall.",
+        "reported": "The question gives hypothetical equivalent lengths of 100, 75 and 50 ft. A reply identifies zone 1 as limiting. Length alone cannot establish that result without flow and resistance per unit length.",
+        "trainingAssumptions": "Only the three lengths come from the post. Assume a common split and reunion, branch flows 3, 4 and 5 US GPM respectively, 1.000 in actual bore and Darcy f = 0.025. Assume 40 ft total common supply plus return at 12 US GPM, 1.500 in actual bore and f = 0.020. No additional losses. These are invented training inputs, not site observations or recommended factors."
+      },
+      "limitations": "The design comparison assumes paths can be balanced. Actual operating flows require curves and balancing data. Do not add parallel head losses, assume the longest path governs, sum primary and secondary circulator flows or apply this shortcut to open systems. Recheck different zone states. No pump selection or valve setting is established.",
+      "readiness": "Arithmetic and section calculations checked. Integration should support separate section flows and path comparison, flag missing common losses and avoid counting a shared section twice. The current worksheet accepts one flow per calculation. Keep each section at its true flow and combine externally until supported.",
+      "workedTests": [
+        {
+          "description": "Drawing check. Total load divided by (490 × 20) in US GPM",
+          "expected": 18,
+          "actual": 18.0,
+          "passed": true
+        },
+        {
+          "description": "Drawing check. At 12 ft pump head, subtract both 50 ft mains at 4 ft/100 ft and 5 ft crossover loss. Residual valve head in ft",
+          "expected": 3,
+          "actual": 3.0,
+          "passed": true
+        },
+        {
+          "description": "Drawing check. At 12 ft pump head, subtract both 75 ft mains at 4 ft/100 ft and 2 ft crossover loss. Residual valve head in ft",
+          "expected": 4,
+          "actual": 4.0,
+          "passed": true
+        },
+        {
+          "description": "Drawing check. At 12 ft pump head, subtract both 90 ft mains at 4 ft/100 ft and 3 ft crossover loss. Residual valve head in ft",
+          "expected": 1.8,
+          "actual": 1.8,
+          "passed": true
+        },
+        {
+          "description": "Zone 1 at 3 US GPM, SI vs US head in ft to four decimals",
+          "expected": 0.7002,
+          "actual": 0.7002,
+          "passed": true
+        },
+        {
+          "description": "Zone 2 at 4 US GPM, SI vs US head in ft to four decimals",
+          "expected": 0.9336,
+          "actual": 0.9336,
+          "passed": true
+        },
+        {
+          "description": "Zone 3 at 5 US GPM, SI vs US head in ft to four decimals",
+          "expected": 0.9725,
+          "actual": 0.9725,
+          "passed": true
+        },
+        {
+          "description": "Common at 12 US GPM, SI vs US head in ft to four decimals",
+          "expected": 0.4721,
+          "actual": 0.4721,
+          "passed": true
+        },
+        {
+          "description": "Balanced training case. Common plus controlling branch in ft, independently checked in SI",
+          "expected": 1.4446,
+          "actual": 1.4446,
+          "passed": true
+        },
+        {
+          "description": "Largest L × flow² at equal bore and f, zone number",
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        {
+          "description": "Balance check. Branch 1 extra head in ft to match branch 3 at targets",
+          "expected": 0.2723,
+          "actual": 0.2723,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
