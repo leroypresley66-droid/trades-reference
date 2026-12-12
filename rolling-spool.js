@@ -8,6 +8,7 @@
 
   function clearResult() {
     result.replaceChildren();
+    delete result.dataset.calculated;
     sketch.hidden = true;
   }
   card.addEventListener('input',clearResult);
@@ -55,6 +56,13 @@
       } else {
         const length = n => n.toFixed(3) + ' ' + unit.value;
         result.textContent = 'True offset: '+length(trueOffset)+'; centerline travel: '+length(travel)+'; advance: '+length(advance);
+        if (unit.value === 'in') {
+          const fractions = document.createElement('div');
+          fractions.className = 'field-fraction';
+          fractions.textContent = 'Nearest 1/16 in · Offset '+ordinateFraction(trueOffset)+
+            ' in · Travel '+ordinateFraction(travel)+' in · Advance '+ordinateFraction(advance)+' in';
+          result.append(fractions);
+        }
       }
       const x = 120 + (side === 'left' ? -84 : 84) * (across/trueOffset);
       const y = 96 - 84 * (up/trueOffset);
@@ -63,6 +71,7 @@
       $('rollEnd').setAttribute('cy',y);
       $('rollCaption').textContent = 'Looking from first elbow toward second · ' + heading + '. Dot = first center. Ring = second center.';
       sketch.hidden = false;
+      result.dataset.calculated = 'true';
     } catch (error) { result.textContent = error.message; }
   };
 })();

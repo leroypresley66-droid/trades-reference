@@ -471,3 +471,137 @@ test('B-12 material pull groups four pipe pieces, three elbows and two flanges o
   await pipe(page);
   await expect(pull).toBeHidden();
 });
+
+test('B-12 capacity, rolling geometry and fitting takeoffs reopen with identical saved inputs offline', async({page,context})=>{
+  test.setTimeout(90000);
+  await start(page,context);
+  await job(page,'B-12 formulas');
+  await pipe(page);
+  const fit=page.locator('#fitCard');
+  await fit.locator('summary').first().click();
+  await page.locator('#fitNps').selectOption('3');
+  await page.locator('#fitA').selectOption('Custom');
+  await page.locator('#fitB').selectOption('Custom');
+  await page.locator('#fitTA').fill('2');
+  await page.locator('#fitTB').fill('3');
+  await page.locator('#fitGap').fill('1/4');
+
+  // Use the drawing's piece marks with test spans. The B-12 drawing does not supply final cuts.
+  for (const [mark,span] of [['01','60'],['02','72'],['03','84'],['04','96']]) {
+    await page.locator('#fitDistance').fill(span);
+    await calculate(fit);
+    await add(fit);
+    if (mark === '01') await page.locator('#newSpoolName').fill('B-12');
+    await page.locator('#pieceMark').fill('B-12-'+mark);
+    await page.locator('#pieceSchedule').fill('80');
+    await save(page);
+  }
+
+  async function saveCalculation(card,result) {
+    const text=await result.innerText();
+    await card.getByRole('button',{name:'Save to job',exact:true}).click();
+    await expect(page.locator('#jobSelect option:checked')).toHaveText('B-12 formulas');
+    await page.locator('#jobSubmit').click();
+    await expect(page.locator('#jobDialog')).toBeHidden();
+    return text;
+  }
+  const fitResult=page.locator('#fitResult');
+  await expect(fitResult).toContainText('90 3/4 in (90.750 decimal)');
+  const savedFit=await saveCalculation(fit,fitResult);
+
+  const tools=page.locator('#fieldNav [data-screen=toolDirectory]');
+  await tools.click();
+  await page.locator('#tabs [data-tab=formulas]').click();
+  const search=page.locator('#formulaSearch');
+  await search.fill('clocking rise');
+  const shortcuts=page.locator('#formulaWorkflows');
+  await expect(shortcuts.getByRole('button',{name:'Fitting takeoffs'})).toBeHidden();
+  await shortcuts.getByRole('button',{name:'Rolling offset'}).click();
+  const rolling=page.locator('#rollingCard');
+  await page.locator('#rollSeries').selectOption('measured');
+  await page.locator('#rise').fill('3');
+  await page.locator('#roll').fill('4');
+  await page.locator('#rollSide').selectOption('left');
+  await calculate(rolling);
+  const rollingResult=page.locator('#offsetResult');
+  await expect(rollingResult).toContainText('centerline travel: 7.071 in');
+  const savedRoll=await saveCalculation(rolling,rollingResult);
+
+  await tools.click();
+  await page.locator('#tabs [data-tab=formulas]').click();
+  await search.fill('water weight');
+  await shortcuts.getByRole('button',{name:'Pipe capacity & filled weight'}).click();
+  const fill=page.locator('#pipeFillCard'), fillResult=page.locator('#fillResult');
+  await fill.getByRole('button',{name:'Use active spool cut lengths'}).click();
+  await expect(page.locator('#fillLength')).toHaveValue('24.25');
+  await page.locator('#fillId').fill('2.9');
+  await page.locator('#fillOd').fill('3 1/2');
+  await calculate(fill);
+  const volumeCubicInches=Math.PI * 1.45**2 * 291;
+  const steelPounds=Math.PI * (1.75**2-1.45**2) * 291 * .283;
+  const waterPounds=volumeCubicInches / 1728 * 62.4;
+  const display=value=>Number(value.toPrecision(9)).toString();
+  for (const [label,value] of [
+    ['Pipe capacity',display(volumeCubicInches/231)+' US gal'],
+    ['Empty pipe weight',display(steelPounds)+' lb'],
+    ['Fresh water weight',display(waterPounds)+' lb'],
+    ['Filled pipe weight',display(steelPounds+waterPounds)+' lb']
+  ]) {
+    await expect(fillResult.getByRole('row',{name:new RegExp(label)}).getByRole('cell').last()).toHaveText(value);
+  }
+  await expect(fillResult).toContainText('B-12-01 × 1 (54.75 in), B-12-02 × 1 (66.75 in), B-12-03 × 1 (78.75 in), B-12-04 × 1 (90.75 in)');
+  const savedFill=await saveCalculation(fill,fillResult);
+
+  await page.reload();
+  async function reopen(title,card,result,original) {
+    await page.locator('#fieldNav [data-screen=notes]').click();
+    const jobs=page.locator('#jobFolders');
+    const folder=jobs.locator('details').filter({hasText:'B-12 formulas'});
+    const heading=folder.locator('summary').first();
+    if (!await folder.evaluate(el=>el.open)) await heading.click();
+    await folder.locator('.card').filter({has:page.getByText(title,{exact:true})})
+      .getByRole('button',{name:'Open saved calculation',exact:true}).click();
+    await expect(result).toBeVisible();
+    expect(await result.innerText()).toBe(original);
+    await card.getByText('Original saved result',{exact:true}).click();
+    await expect(card.locator('.savedFormulaResult pre')).toContainText(original);
+  }
+  await reopen('Pipe capacity and filled weight',fill,fillResult,savedFill);
+  await expect(page.locator('#fillLength')).toHaveValue('24.25');
+  await expect(page.locator('#fillOd')).toHaveValue('3 1/2');
+  await expect(page.locator('#fillId')).toHaveValue('2.9');
+  await reopen('Rolling offset',rolling,rollingResult,savedRoll);
+  await expect(page.locator('#rise')).toHaveValue('3');
+  await expect(page.locator('#roll')).toHaveValue('4');
+  await expect(page.locator('#rollSide')).toHaveValue('left');
+  await reopen('Fitting takeoff and cut length',fit,fitResult,savedFit);
+  await expect(page.locator('#fitDistance')).toHaveValue('96');
+  await expect(page.locator('#fitTA')).toHaveValue('2');
+  await expect(page.locator('#fitTB')).toHaveValue('3');
+  await expect(page.locator('#fitGap')).toHaveValue('1/4');
+});
+
+test('pipe capacity solves for metric length with either a bore or OD and wall', async({page,context})=>{
+  await start(page,context);
+  await page.locator('#fieldNav [data-screen=toolDirectory]').click();
+  await page.locator('#tabs [data-tab=formulas]').click();
+  await page.getByRole('button',{name:'Pipe capacity & filled weight'}).click();
+  const card=page.locator('#pipeFillCard'), result=page.locator('#fillResult');
+  await page.locator('#fillUnits').selectOption('metric');
+  await page.locator('#fillMode').selectOption('length');
+  await page.locator('#fillId').fill('50');
+  await page.locator('#fillCapacity').fill(String(Math.PI * 25**2 / 1000));
+  await calculate(card);
+  await expect(result).toContainText('Total straight length1 m');
+  await expect(result).toContainText('Enter actual OD to include the pipe.');
+  await page.locator('#fillBasis').selectOption('wall');
+  await page.locator('#fillOd').fill('60');
+  await page.locator('#fillWall').fill('5');
+  await calculate(card);
+  await expect(result).toContainText('Total straight length1 m');
+  await expect(result).toContainText('Filled pipe weight');
+  await page.locator('#fillWall').fill('30');
+  await calculate(card);
+  await expect(result).toContainText('Actual ID must be positive');
+  await expect(card.getByRole('button',{name:'Save to job',exact:true})).toBeHidden();
+});
