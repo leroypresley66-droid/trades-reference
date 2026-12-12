@@ -331,6 +331,7 @@ test('linked mixed-process WPS keeps joint, pass evidence and draft status offli
   await page.locator('#layoutRise').fill('6');
   await page.locator('#layoutRun').fill('8');
   await page.locator('#layoutSize').selectOption('2');
+  await page.locator('#layoutGap').fill('0.125');
   await calculate(card); await add(card);
   await page.locator('#newSpoolName').fill('PW-4');
   await page.locator('#pieceMark').fill('Riser');
@@ -353,7 +354,7 @@ test('linked mixed-process WPS keeps joint, pass evidence and draft status offli
   await home.click();
   await page.locator('#homeSpoolJoint').click();
   await page.locator('#jointProcedure').click();
-  await expect(page.locator('#pg_jointContext')).toContainText('PW-4 · Riser #2 · End A · NPS 2 · Sch 40');
+  await expect(page.locator('#pg_jointContext')).toContainText('PW-4 · Riser #2 · End A · NPS 2 · Sch 40 · Spool calculator gap 0.125 in');
   await expect(page.locator('#pg_sch')).toHaveValue('40');
   await expect(page.locator('#pg_dia')).toHaveValue('');
   await page.locator('#pg_mat').selectOption('ASTM A106 Grade B');

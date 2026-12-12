@@ -2,10 +2,10 @@
 const spoolCutList = (() => {
   const cards = {
     threadCard: {size:'threadNps',result:'threadResult'},
-    offsetLayoutCard: {size:'layoutSize',result:'offsetLayoutResult',unit:'layoutUnit'},
-    rollingCard: {size:'rollSize',result:'offsetResult', unit:'rollUnit', ends:['rollA','rollB'], types:['rollSeries','rollSeries']},
-    offset45Card: {size:'offset45Size',result:'offset45Result', unit:'offset45Unit', ends:['offset45A','offset45B'], types:['offset45Series','offset45Series']},
-    fitCard: {size:'fitNps',result:'fitResult', unit:'fitUnits', ends:['fitTA','fitTB'], types:['fitA','fitB']}
+    offsetLayoutCard: {size:'layoutSize',gap:'layoutGap',result:'offsetLayoutResult',unit:'layoutUnit'},
+    rollingCard: {size:'rollSize',gap:'rollGap',result:'offsetResult', unit:'rollUnit', ends:['rollA','rollB'], types:['rollSeries','rollSeries']},
+    offset45Card: {size:'offset45Size',gap:'offset45Gap',result:'offset45Result', unit:'offset45Unit', ends:['offset45A','offset45B'], types:['offset45Series','offset45Series']},
+    fitCard: {size:'fitNps',gap:'fitGap',result:'fitResult', unit:'fitUnits', ends:['fitTA','fitTB'], types:['fitA','fitB']}
   };
   const states = ['Planned','Cut','Fit checked','Rework'];
   const dialog = $('spoolDialog'), list = $('spoolList'), picker = $('pieceSpool');
@@ -537,7 +537,7 @@ const spoolCutList = (() => {
     const label = jointInfo(folder,link);
     const piece = getEntry(folder,link.spoolId).spool.pieces.find(item => item.id === link.pieceId);
     const {card,values} = piece.task;
-    const gap = values[{fitCard:'fitGap',rollingCard:'rollGap',offset45Card:'offset45Gap'}[card]];
+    const gap = values[cards[card].gap];
     return {label,nps:values[cards[card].size],schedule:piece.schedule,
       plannedGap:gap ? gap + ' ' + piece.unit : ''};
   }
