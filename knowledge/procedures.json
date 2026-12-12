@@ -699,6 +699,179 @@
         }
       ],
       "wpsSubmissionLeadCalendarDays": 14
+    },
+    {
+      "id": "cfr192229-gas-pipeline-two-continuity-checks",
+      "roadmapId": "P2-W-03",
+      "type": "Welder and welding operator continuity evidence screen",
+      "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.229",
+      "edition": "Current eCFR accessed December 12, 2026; §192.229 source note cites 80 FR 12778 and 86 FR 2240",
+      "section": "49 CFR §§192.227(a), 192.229(b) and (c)(1); §192.7(b)(9)",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "independently validated",
+      "applicability": "Document screening for the ordinary six-calendar-month paths in U.S. gas-pipeline work covered by Part 192 for a welder or welding operator qualified under §192.227(a), with intended pipe hoop stress at least 20% of specified minimum yield strength. Obtain the actual stress category and qualification route from the operator. Excludes alternate routes from the worked evaluator.",
+      "units": "Civil dates in calendar months, with day-of-month or month-end screening; stress threshold percent of SMYS. The dates are training values, independent of hours or shifts.",
+      "fieldQuestion": "Does a recent entry that the welder used the process supply both continuity records for a ≥20% SMYS gas-pipeline assignment?",
+      "evidenceChecks": {
+        "processUse": "Under §192.229(b), verify the operator's evidence of use of the proposed process within the preceding six calendar months. The paragraph also supplies a specific-process alternative based on an acceptable tested weld within 7½ months.",
+        "testedWeld": "For the ordinary §192.229(c)(1) route, establish one traceable weld tested and found acceptable within the preceding six calendar months under §6, §9, §12 or Appendix A of the incorporated API 1104. The alternative requires at least two acceptable welds each calendar year with intervals no greater than 7½ months. Review each alternative independently under the operator's approved process."
+      },
+      "editions": {
+        "regulatory": "49 CFR §192.7(b)(9) incorporates API 1104, 21st edition, September 2013, Errata 1–5, Addenda 1 and 2 for the cited work.",
+        "publisher": "API lists the 22nd edition, July 2021. Publisher listing is separate from incorporation.",
+        "contract": "Obtain the contract and applicable regulatory basis, including local obligations. Resolve any edition difference before release.",
+        "amendment": "The January 11, 2021 rule revision to §192.229(b) appears at 86 FR 2240; the effective date of that rule was delayed to March 21, 2021.",
+        "access": "The federal rule text and incorporation list were read. Complete incorporated API text and section-specific acceptance criteria remain unverified here."
+      },
+      "fieldChecklist": [
+        "Match welder or operator ID to the signed qualification record and the proposed WPS revision. Record process, proposed work date, line or weld ID and operator-confirmed stress category. Route compressor station restrictions under §192.229(a) and other paragraph (c) or (d) cases to separate review.",
+        "Retain dated, traceable same-process use evidence for every proposed process. Match a tested-weld reference to the welder or operator, report date, examination or test method, applicable API edition and acceptance reference, documented acceptable result and reviewer. Record the date used to show the weld was tested and found acceptable, rather than assuming a scheduled inspection or a weld date supplies it.",
+        "Check the two timing paths independently. If an alternate route is cited, obtain the history supporting that specific rule, including frequency and interval where applicable. Resolve date, authorization or record conflicts with the operator before assigning production work."
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/legacy/interpretations/Interpretation%20Files/Pipeline/1990/PI90035.pdf#page=2",
+          "section": "PI-90-035, page 2, six-calendar-month discussion",
+          "scope": "Historical agency interpretation uses corresponding date or target month end, with the last eligible day inclusive. Used for training date arithmetic only; old API section citations are superseded."
+        },
+        {
+          "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+          "section": "§192.7(b)(9)",
+          "scope": "Current edition reference including addenda and errata."
+        },
+        {
+          "sourceUrl": "https://www.api.org/products-and-services/standards/important-standards-announcements/1104",
+          "section": "22nd edition announcement",
+          "scope": "Publisher edition metadata."
+        },
+        {
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2021-03-05/pdf/FR-2021-03-05.pdf#page=44",
+          "section": "86 FR 12835, Dates",
+          "scope": "Official delayed effective date of the Gas Pipeline Regulatory Reform rule."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://www.reddit.com/r/Welding/comments/1hozaei",
+        "section": "December 29, 2024 opening post, indexed public text",
+        "observation": "A shop owner under a different welding code described keeping track of FCAW use and asked what a continuity log should show. This prompted the record-traceability example only; no forum compliance advice was applied to Part 192."
+      },
+      "limitations": "Evidence screen only. The stored cases assume date-only records and ordinary six-month routes. The proposed work date and both evidence dates must be supported by the operator's records. The screen does not perform an API acceptance assessment, establish qualification, issue work authorization, compute hoop stress, implement the 7½-month alternatives or generalize to AWS, ASME or other pipeline rules.",
+      "readiness": "Ready for review as a procedure-record checklist. Leave any automated eligibility decision out of production workflows.",
+      "workedTests": [
+        {
+          "description": "Matching process and acceptable tested weld at a month-end six-month boundary",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Both continuity evidence checks supported",
+          "actual": "Both continuity evidence checks supported",
+          "passed": true
+        },
+        {
+          "description": "Next day past the month-end boundary",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-03-01",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Same-process evidence outside six-month window",
+          "actual": "Same-process evidence outside six-month window",
+          "passed": true
+        },
+        {
+          "description": "Only evidence of use in a different process",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": null,
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Missing same-process evidence",
+          "actual": "Missing same-process evidence",
+          "passed": true
+        },
+        {
+          "description": "Recent same-process use but no documented acceptable tested weld",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": null,
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": false,
+            "route": "standard-six-month"
+          },
+          "expected": "Missing acceptable tested-weld evidence",
+          "actual": "Missing acceptable tested-weld evidence",
+          "passed": true
+        },
+        {
+          "description": "Acceptability documented after the proposed weld date",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2027-03-02",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Test date follows proposed work",
+          "actual": "Test date follows proposed work",
+          "passed": true
+        },
+        {
+          "description": "Use of alternate route requires operator review",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "alternate"
+          },
+          "expected": "Review alternate route with operator",
+          "actual": "Review alternate route with operator",
+          "passed": true
+        },
+        {
+          "description": "Hoop-stress case outside this checklist",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 19.9,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Different qualification scope",
+          "actual": "Different qualification scope",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
