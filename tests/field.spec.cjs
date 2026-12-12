@@ -1927,3 +1927,26 @@ test('expanded wire charts share paired data across duty and rotary calculators 
  await page.locator('#travelGas').selectOption('co2');await expect(out).toContainText('differs from this baseline');await expect(out.locator('table')).toHaveCount(0);
  expect(errors).toEqual([]);
 });
+
+test('twin-arc certificate examples remain reference-only with matching energy offline', async ({page,context})=>{
+  await start(page);
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await tab(page,'welding','#heatResult');
+  const examples=page.locator('#sawHeatExamples');
+  await examples.locator('summary').click();
+  await expect(examples).toContainText('DCEP twin arc');
+  await expect(examples).toContainText('Reference only');
+  await expect(examples.getByRole('link')).toHaveAttribute('href', /c0bcaa8c6abc4ab8aff9759fad056c34/);
+  const input=page.locator('#v');
+  const card=examples.locator('xpath=..');
+  await expect(input).toHaveValue('');
+  for (const [volts,amps,travel,expected] of [['29.5','750','24','55.313'],['28','500','26','32.308']]) {
+    await input.fill(volts);
+    await page.locator('#a').fill(amps);
+    await page.locator('#s').fill(travel);
+    await card.getByRole('button',{name:'Calculate',exact:true}).click();
+    await expect(page.locator('#heatResult')).toHaveText(expected);
+  }
+});
