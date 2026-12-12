@@ -1406,8 +1406,73 @@
           "expected": "119.75 in versus 119.77 in, 0.02 in difference",
           "actual": "119.75 in versus 119.77 in, 0.02 in difference",
           "passed": true
+        },
+        {
+          "input": "Item 03 fractional label, 9 ft 11 3/4 in, converted to inches",
+          "expected": 119.75,
+          "actual": 119.75,
+          "passed": true
+        },
+        {
+          "input": "Item 03 bracketed label 119.77 in minus the fractional-label total",
+          "expected": 0.02,
+          "actual": 0.02,
+          "passed": true
+        },
+        {
+          "input": "Training only: 119.75 in fixed fitting-face span and an independently specified 1/8 in gap at each end",
+          "expected": 119.5,
+          "actual": 119.5,
+          "passed": true
+        },
+        {
+          "input": "Training only: rebuild the 119.75 in fixed fitting-face span from the calculated cut and both stated gaps",
+          "expected": 119.75,
+          "actual": 119.75,
+          "passed": true
+        },
+        {
+          "input": "Training only: alternate representation 119.77 in with the same assumed fitting-face datums and gaps",
+          "expected": 119.52,
+          "actual": 119.52,
+          "passed": true
+        },
+        {
+          "input": "Training only: convert the 119.50 in calculated cut using 25.4 mm/in",
+          "expected": 3035.3,
+          "actual": 3035.3,
+          "passed": true
+        },
+        {
+          "input": "Actual sheet: controlling label, extension-plane convention and offsets unconfirmed",
+          "expected": "hold for drawing/fit-up clarification",
+          "actual": "hold for drawing/fit-up clarification",
+          "passed": true
         }
-      ]
+      ],
+      "cutLengthCheck": {
+        "checkedOn": "2026-12-12",
+        "scope": "PS-036-B-12 Rev 0, title-block date 11/05/07 as printed, PDF page 12 of 19, sheet 1 of 1. Plan View item 03, piece B-12-03, 3 in nominal Schedule 80, between two item 05 butt-weld elbows. Training only.",
+        "fieldQuestion": "Where do the two extension lines land, and do they provide enough information to release a cut length for B-12-03?",
+        "drawingObservation": "Both extension lines meet the straight-run joint lines at the curved-to-straight transitions. The top extension line is at the joint below the turn to item 02. The lower extension line is at the joint above the turn to item 04. Neither extension runs to the virtual intersection of the two elbow centerlines.",
+        "measurementMethod": "Trace the item 03 centerline and mark the upper and lower joint lines from the plan view. Confirm with the shop drawing or detail what physical face each extension represents. Use the resolved axial distance between the two specified planes and locate each pipe-end face from its own plane.",
+        "formula": "For two reference planes that enclose the finished pipe, cut length in = resolved plane-to-plane span in − End A inward offset in − End B inward offset in. The offsets equal the specified root openings only if the two planes are confirmed as the fixed facing fitting-end faces. Set End A at the upper joint and End B at the lower joint for this example. Both offsets are positive into the span.",
+        "handling": "Hold B-12-03 as an unresolved cut. The mixed-fraction label is 119.75 in and the decimal label is 119.77 in. Confirm the controlling value and how each extension relates to the fitting and pipe end faces. Obtain the approved fit-up requirements for both ends. Applying elbow center-to-end deductions again to this depicted joint-to-joint dimension would double-count geometry already outside the dimension. Keep any cut or machining allowance separate from the finished pipe length.",
+        "exampleBoundary": "Using 119.75 in as a hypothetical fixed fitting-face span and 1/8 in as a hypothetical gap at each end gives 119.50 in. These inputs are training assumptions and do not come from this drawing or a WPS. No actual cut or job tolerance was verified.",
+        "conversionSource": {
+          "sourceUrl": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB_130_Full-Document-20251223.pdf#page=102",
+          "edition": "NIST Handbook 130, 2026",
+          "section": "UPLR Appendix A, SI/U.S. Customary Units, length conversion",
+          "scope": "1 in = 25.4 mm exactly."
+        },
+        "fieldLead": {
+          "sourceUrl": "https://www.reddit.com/r/pipefitter/comments/1vhh1zj/built_a_pipefitter_reference_calculator_app_every/",
+          "accessedOn": "2026-12-12",
+          "reported": "The contributor reported updating a cut diagram to display the root-gap selection, including explicit zero, after feedback about silent assumptions.",
+          "use": "Prompts explicit per-end inputs and an unknown state. Forum settings are not used for fit-up."
+        },
+        "handoff": "For the stand-alone fabrication training example, expose the two drawing labels, the end locations and the hold for clarification. Do not populate a cut sheet from the hypothetical result."
+      }
     },
     {
       "id": "bray-30-31-nps4-disc-fit-201903",
