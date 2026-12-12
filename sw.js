@@ -1,4 +1,4 @@
-const C='trades-v2160';
+const C='trades-v2161';
 const F=['./index.html','./process-examples.js','./published-travel.js','./planner-pickers.js','./duty-time.js','./wire-charts.js','./weld-handoff.js','./miter-layout.js','./offset-45.js','./fitting-comparison.js','./rolling-spool.js','./spool-material-pull.js','./spool-cut-list.js','./job-folders.js','./active-job.js','./rotary-pass-log.js','./procedure-quick.js','./credentials.js','./spool-worksheet.js','./pipe-capacity.js','./resume-task.js','./circuit-head.js','./test-procedure-rows.js','./ua-packets.js','./table-draft.js','./knowledge/settings.json','./branch-master.js','./code-search.js','./code-editions.js','./pdf-reader.js','./vendor/pdfjs/pdf.min.mjs','./vendor/pdfjs/pdf.worker.min.mjs','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('trades-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
