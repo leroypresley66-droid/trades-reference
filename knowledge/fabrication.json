@@ -835,9 +835,9 @@
       "publisher": "ASC Engineered Solutions",
       "sourceUrl": "https://www.asc-es.com/resource/2111%2090%C2%BA%20Elbows%2C%202112%2045%C2%BA%20Elbows%2C%20%26%202114%20Tees%20Submittal#page=1",
       "edition": "Anvil submittal PS-SUB-2101-2102-2114-v01, 2021-11-23",
-      "section": "PF-2.17, page 1 of 3, lower drawing and table for Figure 2114. A spans the branch centerline to the run end face. H spans the outside of the body.",
+      "section": "PF-2.17, page 1 of 3, lower Figure 2114 drawing and table. A spans the branch centerline to the run end face. H spans the top and bottom outer edges of the run body. Page 3 gives threaded assembly guidance.",
       "accessedOn": "2026-12-10",
-      "verifiedOn": "2026-12-10",
+      "verifiedOn": "2026-12-11",
       "verificationStatus": "independently validated",
       "applicability": "Straight pipe between opposing run ports of equal-size Anvil Figure 2114 Class 3000 threaded tees. Nominal layout example.",
       "units": "Pipe size is NPS. Manufacturer A and example lengths are in inches.",
@@ -902,7 +902,7 @@
         "section": "July 2003 reply titled Confusing statement....",
         "reported": "Contributor used NPS 3/4 and 12 in center spacing to illustrate a nominal-size deduction. Only size and spacing carry into this example. The contributor did not identify Anvil fittings or measured engagement."
       },
-      "limitations": "The manufacturer drawing gives no final thread makeup or separately dimensioned branch outlet length. Verify the actual fitting and both end allowances for a job. Other figures, reducing tees and socket ends are outside this record. Redistribution terms unverified; publisher drawing linked only.",
+      "limitations": "The Figure 2114 drawings give run A and outside body H. The branch center-to-face dimension and final axial thread makeup are missing. Use a measured branch dimension or a manufacturer drawing that explicitly identifies the branch face for the exact fitting. Preserve the qualified scope of the run table. Link to the publisher drawings; redistribution terms were unverified.",
       "readiness": "All 12 published run-end sizes verified against PF-2.17. Metric outputs convert the inch dimension using 25.4 mm/in. Require separate end makeup inputs.",
       "tests": [
         {
@@ -911,8 +911,47 @@
           "actual": 9.9375,
           "passed": true,
           "independentCheck": "From the left tee center, pipe ends lie at 25.4 and 277.8125 mm. Their difference is 252.4125 mm = 9.9375 in."
+        },
+        {
+          "input": "Synthetic Fig. 2114 NPS 1/2 training case. Branch face to opposite run-stub tangent plane 1.720 in; measured stub OD 0.840 in; assumed final axial makeup 0.420 in; run axis to free pipe end assumed 12.000 in.",
+          "expected": 11.12,
+          "actual": 11.12,
+          "passed": true,
+          "independentCheck": "Branch center-to-face 1.300 in, deduction 0.880 in, cut length 11.120 in."
+        },
+        {
+          "input": "Same synthetic case. Quantify the error if the published NPS 1/2 outside body height H=1.500 in is entered as the branch dimension.",
+          "expected": 0.2,
+          "actual": 0.2,
+          "passed": true,
+          "independentCheck": "Wrong cut 10.920 in, which is 0.200 in shorter than the measured-geometry example."
         }
-      ]
+      ],
+      "drawingCheck": {
+        "publisher": "ASC Engineered Solutions (2021 Anvil submittal) and Anvil International (catalog)",
+        "sourceUrl": "https://www.asc-es.com/resource/2111%2090%C2%BA%20Elbows%2C%202112%2045%C2%BA%20Elbows%2C%20%26%202114%20Tees%20Submittal#page=1",
+        "submittal": "PS-SUB-2101-2102-2114-v01, November 23, 2021, PF-2.17, sheet 1 of 3, Fig. 2114",
+        "comparisonUrl": "https://s3.us-east-2.amazonaws.com/asc-es.com/resources/literature/ASC-CAT-Pipe-Fittings-Submittal-Catalog-v01.pdf#page=90",
+        "comparisonEdition": "ASC-CAT-Pipe-Fittings-Submittal-Catalog-v01, date not printed on sheet, PF-2.17 p. 90 of 163",
+        "units": "A and H tabulated in inches and rounded mm; worked checks use inches.",
+        "access": "Both original sheets downloaded and rendered December 11, 2026. The two Figure 2114 views show the same A and H endpoints, and all 12 inch rows for those columns matched.",
+        "reuse": "Retain original publisher links. No image reproduced."
+      },
+      "branchVerification": {
+        "question": "How can I establish a Fig. 2114 branch deduction with the fitting in hand?",
+        "readiness": "Field-measurement method only. Branch lookup stays unavailable until a separate branch-specific dimension is verified.",
+        "steps": [
+          "Use clean, straight, equal measured-OD reference stubs in the opposing run ports. Confirm they establish one aligned run axis. Use a straightedge across the outside tangents on the side opposite the branch.",
+          "Measure along the branch axis from the branch end face to that tangent plane, allowing for straightedge thickness if the outer surface is used. Subtract half the measured stub OD to get branch center-to-face B.",
+          "Subtract the actual final axial thread makeup from B to get the center-to-pipe-end deduction. Resolve any misalignment, obstructed measuring surface, or missing makeup measurement before laying out a cut."
+        ],
+        "forumLead": {
+          "sourceUrl": "https://forum.heatinghelp.com/discussion/71116/how-much-do-you-guys-add-to-lenghts-for-threaded-pipe",
+          "author": "Tony Conner",
+          "section": "July 2003, A Lot Of...",
+          "reported": "Contributor located two pipe axes from a common wall datum and subtracted the readings. That observation prompted the common tangent-plane check. It supplies no branch dimension or thread makeup."
+        }
+      }
     },
     {
       "id": "anvil-2117-full-threaded-coupling",
