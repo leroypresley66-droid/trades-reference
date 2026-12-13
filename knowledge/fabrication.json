@@ -1653,6 +1653,107 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "mi-b401-ps-036-b15-slip-on-cut-datum-rev1",
+      "roadmapId": "P3-F-07",
+      "type": "Original spool drawing and independent slip-on datum check",
+      "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=15",
+      "section": "PDF p. 15 of 19, sheet 1 of 1. Title block, plan view, ISO view and bill of material items 01–02.",
+      "edition": "PS-036-B-15 Rev 1, title block dated July 22, 2008. Job B401.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "independently validated",
+      "applicability": "Marine Institute vessel bilge spool B-15, pipe class 2, reviewed as a training example. Scope is drawing reconciliation and axial length arithmetic for straight pipe B-15-01 with one slip-on flange.",
+      "units": "Inches and feet on the drawing, equivalent millimetres using 25.4 mm/in, integer part counts.",
+      "drawing": {
+        "publisher": "Marine Institute of Memorial University of Newfoundland",
+        "number": "PS-036-B-15",
+        "revision": "1",
+        "date": "2008-07-22",
+        "sheet": "1 of 1 (PDF p. 15)",
+        "scale": "N.T.S.",
+        "reuse": "Public publisher link. No reproduction permission established. No sheet images reused."
+      },
+      "billOfMaterial": [
+        {
+          "part": "01",
+          "quantity": 1,
+          "pieceMark": "B-15-01",
+          "description": "NPS 3 Schedule 80 pipe"
+        },
+        {
+          "part": "02",
+          "quantity": 1,
+          "pieceMark": null,
+          "description": "NPS 3 raised-face slip-on flange, 150# as printed"
+        }
+      ],
+      "printed": {
+        "spanFeet": 3,
+        "spanRemainingIn": 8,
+        "decimalSpanIn": 44,
+        "pipeInsertionNoteIn": 0.5,
+        "pieceMark": "B-15-01"
+      },
+      "summary": "The drawing calls out one pipe and one flange, and its two imperial span labels agree at 44.00 in. The right extension aligns with the open pipe end. The left extension falls inside the flange profile and the sheet gives a separate half-inch insertion note. The intended physical datum and the datum from which insertion is measured are not explicitly named. Keep the actual cut length unresolved until both are confirmed.",
+      "method": "Use axial positions. Set the flange gasket face at zero, with positive distance toward the open pipe end. If H is the face-to-hub-back distance and I is the pipe entry measured from that hub back toward the gasket face, the pipe start is H minus I. For a face-to-open-end span D, nominal straight-pipe length is D minus H plus I. If D was taken from the hub back, the length is D plus I. If D is explicitly pipe-end to pipe-end, it already describes the straight-pipe length. These equations assume coaxial fit-up and no separate fabrication allowance.",
+      "fieldChecklist": [
+        "Mark the pipe as B-15-01 and verify the flange per the drawing's BOM. Confirm the 44 in span's left datum with the drawing owner and match it to the feature on the actual flange.",
+        "Identify the insertion starting plane and measure the axial distance from the gasket face to the hub back if needed. Record the job-approved fit-up and check the reassembled span from the same reference planes.",
+        "Keep any separate trim, kerf or weld allowances documented by the job. Do not scale this sheet or assign a fitting dimension from an unrelated part."
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=8362",
+        "date": "2006-01-10",
+        "reported": "Contributor medicinehawk described using a half-inch recess measured from the raised mating face. B-15 labels a half-inch insertion. The reported setback illustrates why the datum name matters. It does not resolve the drawing or provide a general fitting rule."
+      },
+      "limitations": "No exact hub-back dimension, uniquely dimensioned flange-side reference, separately dimensioned pipe blank, fit-up tolerance or matching supplier part/drawing number established. Training values are explicitly hypothetical. The sheet does not authorize production fabrication or generalize installation for other flanges.",
+      "readiness": "Source-backed drawing/BOM and verified arithmetic for review. Keep the B-15-01 production cut blank pending controlled datum and component evidence.",
+      "workedTests": [
+        {
+          "input": "Convert 3 ft 8 in and compare with bracketed decimal label",
+          "expected": 44,
+          "actual": 44,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Convert drawing span to millimetres",
+          "expected": 1117.6,
+          "actual": 1117.6,
+          "units": "mm",
+          "passed": true
+        },
+        {
+          "input": "Count material by matching BOM quantities to ISO balloon counts 01 and 02",
+          "expected": "01:1 / 02:1",
+          "actual": "01:1 / 02:1",
+          "units": "parts",
+          "passed": true
+        },
+        {
+          "input": "Training only: 44 in from gasket face, 1.25 in hypothetical face-to-hub-back, 0.5 in entry from hub back",
+          "expected": 43.25,
+          "actual": 43.25,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Reverse the training assembly back to gasket face",
+          "expected": 44,
+          "actual": 44,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Training only: same printed span measured from hub back, with 0.5 in entry from hub back",
+          "expected": 44.5,
+          "actual": 44.5,
+          "units": "in",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
