@@ -2259,6 +2259,176 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "hobart-fabcor86r-045-c10-paired-20261015",
+      "roadmapId": "P2-S-12",
+      "type": "Manufacturer metal-cored wire operating points",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabcor86R.pdf#page=2",
+      "section": "PDF p. 2, Welding Parameters, five 0.045 in rows, associated gas/pulse footnotes and revision footer. PDF p. 1, classification, wire type and current.",
+      "edition": "Hobart FabCOR 86R datasheet, revision 261015 (October 15, 2026), replaces 250721.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Hobart Brothers LLC",
+      "product": "FabCOR 86R",
+      "process": "MCAW",
+      "classification": "AWS A5.18 E70C-6M H4",
+      "specificationEdition": null,
+      "diameterIn": 0.045,
+      "diameterMmNominal": 1.2,
+      "polarity": "DCEP",
+      "gas": {
+        "argonPercent": 90,
+        "carbonDioxidePercent": 10,
+        "flowCfh": {
+          "min": 35,
+          "max": 50
+        },
+        "flowLMinPublished": {
+          "min": 17,
+          "max": 24
+        }
+      },
+      "flux": null,
+      "positions": [
+        "Flat",
+        "Horizontal"
+      ],
+      "ctwdIn": 0.75,
+      "ctwdMmPublished": 19,
+      "transferMode": null,
+      "applicability": "Exact FabCOR 86R diameter, polarity, shielding mixture, position and CTWD from the source. Values are paired typical manufacturer operating points. The sheet cautions that pulse waveform averages can differ.",
+      "units": {
+        "current": "A",
+        "voltage": "V",
+        "wireFeed": "in/min with independently published m/min",
+        "deposition": "lb/h with independently published kg/h",
+        "ctwd": "in with rounded published mm"
+      },
+      "operatingPoints": [
+        {
+          "id": "hobart-fabcor86r-045-c10-200a-20261015",
+          "currentA": 200,
+          "voltageV": 24,
+          "wireFeedIpm": 240,
+          "wireFeedMMinPublished": 6.1,
+          "depositionLbHr": 6,
+          "depositionKgHrPublished": 2.7,
+          "valueType": "published paired operating point",
+          "sourcePage": 2
+        },
+        {
+          "id": "hobart-fabcor86r-045-c10-250a-20261015",
+          "currentA": 250,
+          "voltageV": 26,
+          "wireFeedIpm": 340,
+          "wireFeedMMinPublished": 8.6,
+          "depositionLbHr": 8.7,
+          "depositionKgHrPublished": 3.9,
+          "valueType": "published paired operating point",
+          "sourcePage": 2
+        },
+        {
+          "id": "hobart-fabcor86r-045-c10-300a-20261015",
+          "currentA": 300,
+          "voltageV": 28,
+          "wireFeedIpm": 420,
+          "wireFeedMMinPublished": 10.7,
+          "depositionLbHr": 11.2,
+          "depositionKgHrPublished": 5.1,
+          "valueType": "published paired operating point",
+          "sourcePage": 2
+        },
+        {
+          "id": "hobart-fabcor86r-045-c10-350a-20261015",
+          "currentA": 350,
+          "voltageV": 30,
+          "wireFeedIpm": 570,
+          "wireFeedMMinPublished": 14.5,
+          "depositionLbHr": 15.6,
+          "depositionKgHrPublished": 7.1,
+          "valueType": "published paired operating point",
+          "sourcePage": 2
+        },
+        {
+          "id": "hobart-fabcor86r-045-c10-400a-20261015",
+          "currentA": 400,
+          "voltageV": 33,
+          "wireFeedIpm": 725,
+          "wireFeedMMinPublished": 18.4,
+          "depositionLbHr": 19.8,
+          "depositionKgHrPublished": 9,
+          "valueType": "published paired operating point",
+          "sourcePage": 2
+        }
+      ],
+      "publisherGasChangeNote": {
+        "from": "90% Ar / 10% CO2",
+        "to": "75% Ar / 25% CO2",
+        "voltageIncreaseMinV": 1,
+        "voltageIncreaseMaxV": 3,
+        "status": "Product-specific published adjustment note, kept separate from the published table. No C25 operating points were generated."
+      },
+      "unreported": {
+        "travelSpeedIpm": null,
+        "heatInputKjIn": null,
+        "joint": null,
+        "baseMetalThicknessIn": null,
+        "preheatF": null,
+        "interpassF": null,
+        "machineDutyCycle": null
+      },
+      "independentExample": {
+        "type": "Original training calculation",
+        "inputs": "350 A / 30 V / 570 in/min / 15.6 lb/h published point; hypothetical two minutes of arc-on",
+        "outputs": "95 ft wire, 0.52 lb deposited, 10.5 kW electrical arc power",
+        "formula": "Wire ft = WFS × minutes / 12; deposit lb = lb/h × minutes / 60; arc kW = V × A / 1000",
+        "scope": "Assumed duration is solely an arithmetic input. Machine thermal limits and supply-input power require separate data."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=15095",
+        "section": "snoeproe, March 28, 2020, 10:51 am, Testing spray transfer and FCAW-G Handler 210",
+        "reported": "The contributor reported using 0.045 in metal-core wire with 90/10 gas and industrial power sources.",
+        "verification": "Brand and operating values were unreported. The Hobart sheet independently supports this exact product/diameter/gas context only; the post's broader machine and transfer-threshold claims remain unverified."
+      },
+      "corroboration": [
+        "https://www.hobartbrothers.com/product/product-details/fabcor-86r/"
+      ],
+      "unitCheck": "All five wire-feed and five deposition metric values agree with conversions at the source's displayed precision. Nominal 1.2 mm size is retained as the manufacturer's label; 0.045 in converts to 1.143 mm.",
+      "limitations": "Do not combine arbitrary current, voltage and wire-feed entries across rows, gases, products, positions or CTWD. No numerical pulse program, vertical setup, joint selection or WPS qualification is established. The source contains one publication for these points, so no multi-publication average is calculated.",
+      "readiness": "Ready for integration review for the offline consumable index and exact-match Welding Settings. Deposition and wire-consumption examples can inform rotary/reverse work when joint and travel inputs are independently supplied. Duty calculator still requires an exact machine rating.",
+      "rights": "Source links and original explanation. Third-party illustrations and forum photographs remain at the original publishers.",
+      "workedTests": [
+        {
+          "description": "All paired wire-feed and deposition unit columns agree at source precision",
+          "input": "Five 0.045 in rows; 0.0254 m/in and 0.45359237 kg/lb",
+          "expected": "10 of 10 conversions match",
+          "actual": "10 of 10 conversions match",
+          "passed": true
+        },
+        {
+          "description": "Original two-minute arc-on example at the 350 A source point",
+          "input": "350 A, 30 V, 570 in/min, 15.6 lb/h; assumed 2 min arc-on",
+          "expected": "95 ft wire; 0.52 lb deposited; 10.5 kW arc power",
+          "actual": "95 ft wire; 0.52 lb deposited; 10.5 kW arc power",
+          "passed": true
+        },
+        {
+          "description": "CTWD conversion at publisher whole-mm precision",
+          "input": "3/4 in; 25.4 mm/in",
+          "expected": "19 mm",
+          "actual": "19 mm",
+          "passed": true
+        },
+        {
+          "description": "Shielding-gas flow conversion at publisher precision",
+          "input": "35 and 50 ft3/h to L/min",
+          "expected": "17, 24 L/min",
+          "actual": "17, 24 L/min",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
