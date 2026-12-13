@@ -53,7 +53,7 @@ function lookupWireRows(rows,feed,volts) {
   const fraction=lo===hi?0:(feed-lo[0])/(hi[0]-lo[0]);
   const blend=k=>lo[k]+fraction*(hi[k]-lo[k]);
   const minV=blend(2),maxV=blend(3);
-  return {amps:lo===hi?lo[1]:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV-.05&&volts<=maxV+.05,
+  return {amps:lo===hi?lo[1]:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV&&volts<=maxV,
     rate:lo.length>4?blend(4):null,interpolated:lo!==hi,lowFeed:lo[0],highFeed:hi[0]};
 }
 function matchesWireSetup(chart,x) {
