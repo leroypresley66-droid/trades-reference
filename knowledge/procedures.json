@@ -699,6 +699,93 @@
         }
       ],
       "wpsSubmissionLeadCalendarDays": 14
+    },
+    {
+      "id": "phmsa-195230-onshore-crack-disposition",
+      "roadmapId": "P2-W-08",
+      "topicFamily": "Welding inspection and acceptance — repair procedure evidence",
+      "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.230",
+      "edition": "49 CFR Part 195, eCFR Title 49. Section 195.230 displayed through Dec 8, 2026. Cross-references checked in December 2026. Confirm effective text and project requirements for the work date.",
+      "section": "§195.230(a)–(c), read with §§195.200, 195.228(a)–(b), 195.214(a)–(b), 195.222, 195.234(b)–(c) and 195.3(b)(19), (c)(7).",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "source-checked",
+      "units": "Crack and full weld length in the same linear unit (mm in examples). Ratio expressed in percent.",
+      "applicability": "New onshore steel hazardous liquid pipeline construction confirmed under US Part 195 Subpart D. One confirmed crack in an unacceptable weld with documented lengths. Exclude gas lines, in-service assessment, §195.424 movements and offshore work. The specific §195.230(a) exception concerns offshore installation from a pipelay vessel.",
+      "fieldQuestion": "If a rejected weld has one crack measuring exactly 8% of the weld length, does that authorize repair?",
+      "summary": "No. More than 8% requires weld removal in this scope. At or below 8%, the length test alone does not decide between removal and repair. Keep the weld on hold for documented disposition. API 1104 Appendix A cannot be used to accept a crack under §195.228(b).",
+      "fieldLead": {
+        "url": "https://groups.google.com/g/materials-welding/c/oIMHSNEDvYc/m/deugl_tBAgAJ",
+        "post": "Materials & Welding, Saidur Rahman, March 14, 2016, opening question",
+        "reported": "The writer reported an approximately 100 mm crack on radiography and asked whether the joint had to be cut out. Jurisdiction, actual weld length and applicability to that job are unverified. Only the approximate crack length inspired the synthetic cases."
+      },
+      "references": [
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.200",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.228",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.214",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.222",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.234",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.3"
+      ],
+      "checklist": [
+        "Match the weld ID to the inspection report, joint map, original procedure revision and prior repairs. Confirm defect classification and traceable lengths. Hold ambiguous measurements or multiple cracks for technical review.",
+        "Compare 100 times the crack length with 8 times the full weld length before rounding. Use the full weld length, not the radiograph coverage. If greater, route for removal. Otherwise obtain the authorized disposition under the applicable standard and operator specification.",
+        "If repair is allowed, verify the written §195.214-qualified repair procedure for any crack or any defect in a previously repaired area. Link detailed qualification records, destructive test results and separate welder or operator evidence under §195.222. Confirm the repair procedure preserves the original procedure’s specified minimum mechanical properties.",
+        "Verify removal to sound metal and the preheat assessment for adverse conditions. Retain the repaired segment inspection result and acceptance decision. Check visual inspection and applicable NDT coverage, written NDT procedures, trained personnel and interpretation records under §§195.228 and 195.234."
+      ],
+      "editionCaution": "§195.3(b)(19) lists API 1104 21st edition (Sept 2013), Errata 1–5 and Addenda 1–2 for §§195.214(a) and 195.228(b). §195.214(a) also names ASME IX, but §195.3(c)(7) lists IX 2007 against §195.222(a) only. Resolve the procedure edition with the responsible authority before relying on that route. No automatic edition substitution.",
+      "corroboration": {
+        "sourceUrl": "https://primis.phmsa.dot.gov/enforcement-documents/320206003M/320206003M_Notice%20of%20Amendment_11122020.pdf",
+        "section": "PHMSA Wheatland notice, item 1, November 2020",
+        "finding": "The agency reproduced all three repair provisions and documented resolution of a missing repair/removal procedure. This corroborates the federal screen only."
+      },
+      "limitations": "Neither the incorporated API nor ASME full text was reviewed. No independent weld acceptance, aggregation rule, repair permission, numerical preheat, NDT extent or qualification range is inferred. Contract restrictions and measurement uncertainty can require escalation.",
+      "readiness": "Procedure review reference pending integration. Keep hold and removal outcomes separate. Never mark a weld acceptable from this percentage.",
+      "workedTests": [
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 1251 mm.",
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 1250 mm.",
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 1249 mm.",
+          "expected": "remove",
+          "actual": "remove",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 1000 mm.",
+          "expected": "remove",
+          "actual": "remove",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 2000 mm.",
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length unknown.",
+          "expected": "incomplete",
+          "actual": "incomplete",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 0 mm.",
+          "expected": "incomplete",
+          "actual": "incomplete",
+          "passed": true
+        }
+      ],
+      "calculation": "100 mm in 1250 mm equals 8%. In 1249 mm it is about 8.0064%, which displays as 8.0% at one decimal but exceeds the boundary. Examples assume exact lengths. Hold means disposition pending. Incomplete means obtain validated dimensions."
     }
   ],
   "backlog": []
