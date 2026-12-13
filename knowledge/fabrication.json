@@ -374,7 +374,7 @@
           "outsideDiameter": 12,
           "unit": "in",
           "openAngle": 90,
-          "expected": 6.0,
+          "expected": 6,
           "actual": 6.000000000000001
         },
         {
@@ -782,7 +782,7 @@
         ],
         [
           "1-1/4",
-          2.0,
+          2,
           1.06,
           0.5
         ],
@@ -872,7 +872,7 @@
         ],
         [
           "1-1/4",
-          2.0
+          2
         ],
         [
           "1-1/2",
@@ -988,7 +988,7 @@
         ],
         [
           "3/4",
-          2.0
+          2
         ],
         [
           "1",
@@ -1163,7 +1163,7 @@
         ],
         [
           "1-1/4",
-          2.0
+          2
         ],
         [
           "1-1/2",
@@ -1198,18 +1198,18 @@
       ],
       "drawingUrl": "https://cad.bonneyforge.com/ImgMedium/Tee-Threaded-DIM.JPG",
       "itemUrls": {
+        "1": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-46",
+        "2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-2-46",
+        "3": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-46",
+        "4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-4-46",
         "1/8": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-8-46",
         "1/4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-4-46",
         "3/8": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-8-46",
         "1/2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-2-46",
         "3/4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-4-46",
-        "1": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-46",
         "1-1/4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-1-4-46",
         "1-1/2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-1-1-2-46",
-        "2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-2-46",
-        "2-1/2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-2-1-2-46",
-        "3": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-3-46",
-        "4": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-4-46"
+        "2-1/2": "https://cad.bonneyforge.com/item/forged-steel-fittings-unions/tee--class-2000--3000--6000---9000----threaded/3000-threaded-2-1-2-46"
       }
     },
     {
@@ -1653,6 +1653,135 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P5-M-13-qwc4-shell-pressure-drop-startup-2021",
+      "roadmapId": "P5-M-13",
+      "type": "Chiller installation, balancing and commissioning field checklist",
+      "topicFamily": "Chillers and commissioning",
+      "fieldQuestion": "Before accepting water flow and startup performance on a QWC4 chiller, what evidence should the crew retain?",
+      "publisher": "Johnson Controls / Quantech",
+      "product": "Quantech QWC4 dual-compressor water-cooled screw liquid chiller",
+      "sourceUrl": "https://docs.johnsoncontrols.com/chillers/api/khub/documents/UhA0DCapmMCYOWHfN3JSwg/content#page=4",
+      "edition": "Form QWC4-CL2 (221), New Release, issue date 02/28/2021, four pages",
+      "section": "PDF/printed p. 4, C. Chiller System, items 4–7 and 12; identification fields on p. 1",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "source-checked and independently calculated",
+      "applicability": "Startup checklist for the specified QWC4 dual-compressor water-cooled screw liquid chiller. The ±15% comparison applies only when shell pressure drop is used as the water-flow indication and must use the matching rating information for the actual unit and circuit.",
+      "units": "Use the same differential-pressure unit for measured and rating values. Percent deviation is dimensionless. The source does not establish a universal design pressure drop.",
+      "formula": {
+        "acceptableBand": "lower = 0.85 × rating pressure drop; upper = 1.15 × rating pressure drop",
+        "deviation": "percent deviation = 100 × (measured pressure drop / rating pressure drop − 1)",
+        "boundaryRule": "The published words 'within +/- 15%' make both endpoints inclusive for this record."
+      },
+      "fieldChecklist": [
+        "Record job, model, unit serial number, sales-order/rating document identifier, circuit (cooler or condenser), measurement date/time and responsible technician.",
+        "Establish chilled- and condenser-water flow, verify the flow switch opens when flow is reduced, and remove any pump-contact overrides used for the test.",
+        "If shell differential pressure is the flow indication, record the two tap locations, instrument identification, zero/check status, measured pressure drop, rating pressure drop and common unit. Compare to the matching rating information; do not substitute a generic chiller value.",
+        "Record entering and leaving water temperatures, leaving chilled-liquid setpoint, load state and both pump states. After full load at design leaving chilled-liquid temperature, save or print the operating data as directed by the manufacturer.",
+        "Record any deviation and corrective action. A pressure-drop mismatch is a prompt to verify valves, strainers, air, pump operation, taps and rating selection; it does not by itself identify the cause."
+      ],
+      "evidenceToRetain": [
+        "Completed manufacturer startup checklist with model and serial number",
+        "Applicable sales-order/rating pressure-drop information",
+        "Instrument IDs and measured cooler/condenser differential pressures with units",
+        "Flow-switch functional result and confirmation that temporary overrides were removed",
+        "Full-load operating-data export at design leaving chilled-liquid temperature",
+        "Exception/corrective-action record and final acceptance signatures"
+      ],
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/191639/ultrasonic-flow-meter",
+        "contributor": "EBEBRATT-Ed",
+        "date": "February 2023",
+        "reported": "The contributor reported a 250-ton Carrier chiller where liquid-filled gauges indicated low barrel flow, an ultrasonic reading suggested adequate flow, and the pump head was later found undersized. This is a reported troubleshooting scenario, not QWC4 manufacturer evidence and not a validation of either instrument."
+      },
+      "independentCheck": "For a 9.00 psi rating, the inclusive band is 7.65–10.35 psi. A measured 8.20 psi is −8.8889% and inside; 7.50 psi is −16.6667% and outside. For a 60.0 kPa rating, 69.0 kPa is exactly +15% and inside; 69.01 kPa is outside.",
+      "tests": [
+        {
+          "input": {
+            "ratingPressureDrop": 9,
+            "measuredPressureDrop": 8.2,
+            "unit": "psi"
+          },
+          "expected": {
+            "lower": 7.65,
+            "upper": 10.35,
+            "deviationPercent": -8.8889,
+            "withinBand": true
+          },
+          "actual": {
+            "lower": 7.65,
+            "upper": 10.35,
+            "deviationPercent": -8.8889,
+            "withinBand": true
+          },
+          "passed": true
+        },
+        {
+          "input": {
+            "ratingPressureDrop": 9,
+            "measuredPressureDrop": 7.5,
+            "unit": "psi"
+          },
+          "expected": {
+            "lower": 7.65,
+            "upper": 10.35,
+            "deviationPercent": -16.6667,
+            "withinBand": false
+          },
+          "actual": {
+            "lower": 7.65,
+            "upper": 10.35,
+            "deviationPercent": -16.6667,
+            "withinBand": false
+          },
+          "passed": true
+        },
+        {
+          "input": {
+            "ratingPressureDrop": 60,
+            "measuredPressureDrop": 69,
+            "unit": "kPa"
+          },
+          "expected": {
+            "lower": 51,
+            "upper": 69,
+            "deviationPercent": 15,
+            "withinBand": true
+          },
+          "actual": {
+            "lower": 51,
+            "upper": 69,
+            "deviationPercent": 15,
+            "withinBand": true
+          },
+          "passed": true
+        },
+        {
+          "input": {
+            "ratingPressureDrop": 60,
+            "measuredPressureDrop": 69.01,
+            "unit": "kPa"
+          },
+          "expected": {
+            "lower": 51,
+            "upper": 69,
+            "deviationPercent": 15.0167,
+            "withinBand": false
+          },
+          "actual": {
+            "lower": 51,
+            "upper": 69,
+            "deviationPercent": 15.0167,
+            "withinBand": false
+          },
+          "passed": true
+        }
+      ],
+      "limitations": "This record is not a universal chiller flow tolerance, pump-sizing method, capacity test or authorization to start equipment. Pressure drop can indicate flow only with the correct manufacturer rating/curve and valid instrumentation. Follow the current unit IOM, job commissioning plan, water-treatment requirements and authorized startup personnel. Forum observations are leads only.",
+      "readiness": "Ready for integration review as a source-linked QWC4 startup evidence checklist and worked ±15% boundary check. No automatic acceptance, flow conversion or equipment control is authorized.",
+      "nextAction": "Integration should render this as an offline chiller startup checklist with explicit manufacturer/product scope, preserve units and source links, and test both inclusive boundaries. A future record may add a manufacturer curve-based flow lookup for a specific QWC4 configuration when the matching rating data is available."
     }
   ],
   "backlog": []
