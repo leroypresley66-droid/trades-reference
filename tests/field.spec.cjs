@@ -41,8 +41,16 @@ test('duty time estimates amps and shows the rated-load boundary offline',async(
  await context.setOffline(true);await page.reload();await tab(page,'welding','#dutyMachine');
  const out=page.locator('#dutyResult'),v=page.locator('#dutyV'),input=page.locator('#dutyA'),mode=page.locator('#dutyMode');
  await v.fill('35');await input.fill('500');
- await expect(out).toContainText('about 244 A');await expect(out).toContainText('Current-only estimate');
- await expect(out).toContainText('6 minutes welding, 4 minutes cooling');await expect(out).toContainText('exceeds the duty-cycle table');
+ await expect(out).toContainText('291–499 IPM');
+ await input.fill('499');
+ await expect(out).toContainText('about 244 A');
+ await expect(out).toContainText('No duty schedule');
+ await expect(out).not.toContainText('minutes welding');
+ await v.fill('29');await input.fill('395');
+ await expect(out).toContainText('16 in pipe · 227 A');
+ await expect(out).toContainText('14 in pipe · 235 A');
+ await expect(out).not.toContainText('Estimated weld time');
+ await input.fill('396');await expect(out).toContainText('Bracketing field observations disagree');
  await v.fill('25.4');await input.fill('291');await expect(out).toContainText('about 175 A');await expect(out).toContainText('4 minutes welding');
  await page.locator('#dutyWire').selectOption('ultra');await v.fill('25');await input.fill('275');
  await expect(out).toContainText('about 158 A');await expect(out).toContainText('interpolated');
@@ -1897,14 +1905,24 @@ test('expanded wire charts share paired data across duty and rotary calculators 
    await expect(duty).toContainText('about '+amps+' A');
  }
  await page.locator('#dutyWire').selectOption('ultra');await page.locator('#dutyV').fill('35');await page.locator('#dutyA').fill('500');
- await expect(duty).toContainText('27–32 V');await expect(duty).toContainText('Current-only estimate');
+ await expect(duty).toContainText('27–32 V');await expect(duty).toContainText('No duty schedule');
+ await page.locator('#dutyWire').selectOption('lincoln71');
+ for(const [volts, supported] of [['26',true],['31',true],['25.99',false],['31.01',false]]){
+   await page.locator('#dutyV').fill(volts);
+   await expect(duty.getByRole('link',{name:/Lincoln 71/})).toHaveAttribute('href',/ch-delivery.lincolnelectric.com/);
+   if(supported)await expect(duty).not.toContainText('No duty schedule');
+   else await expect(duty).toContainText('No duty schedule');
+ }
+ await page.locator('#dutyA').fill('610');
+ await expect(duty).toContainText('175–600 IPM');
+ await expect(duty).not.toContainText('Estimated weld time');
  await tab(page,'automation','#planResult');const out=page.locator('#planResult'),chart=page.locator('#planWireChart');
  await page.locator('#planNps').selectOption('14');await page.locator('#planModel summary').click();await page.locator('#planModelArea').fill('0.04');
  for(const [proc,profile,feed,volts,speed] of [['FCAW-G','front25','290','25','11.78'],['MCAW','fab45','420','28','16.49']]){
    await page.locator('#planProcess').selectOption(proc);await chart.selectOption(profile);await page.locator('#planV').fill(volts);
    await page.locator('#planWfs').fill(feed);await expect(out).toContainText(speed+' in/min');await expect(out).toContainText('RPM');
  }
- await page.locator('#planV').fill('35');await expect(out).toContainText('outside the reference');await expect(out).not.toContainText('Estimated travel:');
+ await page.locator('#planV').fill('28.01');await expect(out).toContainText('outside the reference');await expect(out).not.toContainText('Estimated travel:');
  await page.locator('#planWfs').fill('800');await expect(out).toContainText('240–725 IPM');
  await chart.selectOption('s70Long');await page.locator('#planWfs').fill('405');await page.locator('#planV').fill('29');
  await expect(out).toContainText('255 A');await expect(out).toContainText('Enter your measured deposited metal rate');await expect(out).not.toContainText('Estimated travel:');
