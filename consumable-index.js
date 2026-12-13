@@ -248,8 +248,8 @@ const consumableIndex = (() => {
         out.textContent = 'Select None for shielding gas to view the Excalibur 7018 MR SMAW reference.';
         return true;
       }
-      if (!['Flat', 'Horizontal', 'Overhead'].includes($('indPos').value)) {
-        out.textContent = 'The Excalibur 7018 MR publication excludes vertical down. The calculator requires a specific supported position and cannot determine progression from Vertical or Pipe / other.';
+      if (!['Flat', 'Horizontal', 'Overhead', 'Vertical uphill'].includes($('indPos').value)) {
+        out.textContent = 'The Excalibur 7018 MR publication excludes vertical down. Select Vertical uphill for upward progression, or another supported position.';
         return true;
       }
       const entry = publishedStickReferences.get(wire)?.get($('indPol').value);
