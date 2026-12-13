@@ -2259,6 +2259,145 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "hobart-pipemaster-60-e6010-smaw-130809",
+      "roadmapId": "P2-S-12",
+      "type": "SMAW product-specific published current ranges and separated deposition example",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Pipemaster60.pdf#page=2",
+      "edition": "Hobart Pipemaster 60 sheet 612-A, revision code 130809 (August 9, 2013), replaces 130607",
+      "section": "PDF p. 1 welding positions and current; p. 2 Welding Parameters, position footnote, and Deposition Characteristics, 1/8 in row",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Hobart Brothers",
+      "product": "Pipemaster 60",
+      "classification": "E6010",
+      "process": "SMAW",
+      "materialFamily": "Mild steel",
+      "polarities": [
+        "DCEP"
+      ],
+      "positions": "All listed positions, with separate manufacturer guidance for out-of-position work and downhill pipe welding",
+      "gas": null,
+      "flux": null,
+      "applicability": "Historical US Hobart Pipemaster 60 publication, exact product and nominal diameter. Current table is DCEP only. The table does not give separately enumerated limits by position. Scope excludes Pipemaster Pro-60, McKay 6010 PM, Fleetweld 5P+, AC and DCEN.",
+      "units": {
+        "diameter": "in and nominal mm",
+        "current": "A",
+        "voltage": "V",
+        "deposition": "lb/h and kg/h",
+        "efficiency": "percent"
+      },
+      "currentRanges": [
+        {
+          "diameterIn": 0.09375,
+          "diameterMmNominal": 2.4,
+          "polarity": "DCEP",
+          "minA": 40,
+          "optimumA": 50,
+          "maxA": 70
+        },
+        {
+          "diameterIn": 0.125,
+          "diameterMmNominal": 3.2,
+          "polarity": "DCEP",
+          "minA": 65,
+          "optimumA": 100,
+          "maxA": 130
+        },
+        {
+          "diameterIn": 0.15625,
+          "diameterMmNominal": 4,
+          "polarity": "DCEP",
+          "minA": 90,
+          "optimumA": 140,
+          "maxA": 175
+        },
+        {
+          "diameterIn": 0.1875,
+          "diameterMmNominal": 4.8,
+          "polarity": "DCEP",
+          "minA": 140,
+          "optimumA": 170,
+          "maxA": 225
+        }
+      ],
+      "publicationCount": 1,
+      "average": null,
+      "positionNotes": {
+        "outOfPosition": "The page 2 footnote calls for a 15% reduction from the displayed amperage in out-of-position welding. It does not print separate position-specific endpoints.",
+        "verticalDown": "Page 1 also gives a qualitative higher-current instruction for vertical down without defining a comparison baseline. Preserve both notes and do not derive a vertical-down setting."
+      },
+      "depositionExample": {
+        "basis": "Published deposition-characteristics test row, not the full operating-current range",
+        "diameterIn": 0.125,
+        "polarity": "DCEP",
+        "currentA": 100,
+        "voltageMinV": 26,
+        "voltageMaxV": 27,
+        "depositionLbH": 1.6,
+        "depositionKgH": 0.7,
+        "efficiencyPercent": 54
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/certifications/PIPEMASTER_60TypCert.pdf#page=1",
+          "section": "Typical certificate p. 1, Test Settings; tests dated May 9, 2016; generated December 1, 2016",
+          "finding": "Same named product and DCEP. For 3/16 in the certificate uses 160 A while the sheet lists a 170 A typical optimum. Certificate conditions are a separate test point and supply no comparable endpoints."
+        }
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=12477",
+        "date": "2007-08-20",
+        "reported": "jonesy70 reported 76–80 A. In the same thread, Sourdough suggested 92–110 A on July 24. Both intervals fall numerically within the Hobart 1/8 in range, but the electrode product, polarity and consistent joint and progression conditions were not established. Neither interval became a manufacturer or calculator value."
+      },
+      "limitations": "Typical product reference only. No machine preset, cross-brand substitution, production WPS or qualification. Do not pair the deposition row voltage or rate with other currents or extend it to other diameters. Current availability and newer equivalent publications were not verified. One comparable range publication means no calculated multi-source average.",
+      "readiness": "Evidence ready for index integration review. Keep the datasheet and certificate distinct and suppress position-specific numerical autofill.",
+      "workedTests": [
+        {
+          "input": "Multiply 1/8 in by 25.4 and round to the product table's 0.1 mm precision",
+          "expected": 3.2,
+          "actual": 3.2,
+          "units": "mm",
+          "passed": true
+        },
+        {
+          "input": "Check all optimum currents inside their same-row current ranges",
+          "expected": 4,
+          "actual": 4,
+          "units": "rows",
+          "passed": true
+        },
+        {
+          "input": "1.6 lb/h multiplied by 0.45359237 and rounded to the printed kg/h precision",
+          "expected": 0.7,
+          "actual": 0.7,
+          "units": "kg/h",
+          "passed": true
+        },
+        {
+          "input": "3/16 in certificate point compared with the datasheet optimum (170 A minus 160 A)",
+          "expected": 10,
+          "actual": 10,
+          "units": "A",
+          "passed": true
+        },
+        {
+          "input": "The two forum intervals, 76–80 and 92–110 A, checked only for numerical containment inside 65–130 A",
+          "expected": 2,
+          "actual": 2,
+          "units": "intervals",
+          "passed": true
+        },
+        {
+          "input": "1/8 in DCEN exact-match lookup against the published current table",
+          "expected": 0,
+          "actual": 0,
+          "units": "rows",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
