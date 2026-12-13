@@ -2259,6 +2259,152 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "hobart-swx120-sdx-s2si-em12k-flux-handling-20240205",
+      "roadmapId": "P2-S-12",
+      "type": "SAW wire/flux identity and handling reference",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SWX_120.pdf#page=1",
+      "section": "PDF p. 1, Current, Storage, Re-Drying, Recycling and AWS Classifications. PDF p. 2, revision footer.",
+      "edition": "Hobart SWX 120, revision 240205 (February 5, 2024), replaces 190909.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Hobart Brothers LLC",
+      "product": "SWX 120",
+      "process": "SAW",
+      "flux": "SWX 120",
+      "wire": "SDX S2Si-EM12K",
+      "applicability": "Match the exact flux, wire and weld condition for the reported classification. Product handling reference with no numerical welding setup published in this sheet.",
+      "units": {
+        "mixture": "Equal parts on a consistent basis. Manufacturer does not identify mass or volume.",
+        "temperature": "Published degrees F and degrees C retained separately",
+        "time": "hours"
+      },
+      "fluxClassification": {
+        "system": "EN ISO 14174",
+        "designation": "S A AB 1 57 AC H5",
+        "edition": null
+      },
+      "publishedCombinationClassifications": [
+        {
+          "wire": "SDX S2Si-EM12K",
+          "condition": "As-welded",
+          "specification": "AWS A5.17/A5.17M",
+          "specificationEdition": null,
+          "usDesignation": "F7A6-EM12K",
+          "siDesignation": "F48A5-EM12K",
+          "testPolarity": null,
+          "testDiameterIn": null
+        },
+        {
+          "wire": "SDX S2Si-EM12K",
+          "condition": "PWHT",
+          "sourceTreatment": "1 h at 1150 degrees F (620 degrees C)",
+          "specification": "AWS A5.17/A5.17M",
+          "specificationEdition": null,
+          "usDesignation": "F7P8-EM12K",
+          "siDesignation": "F48P6-EM12K",
+          "testPolarity": null,
+          "testDiameterIn": null
+        }
+      ],
+      "fluxPublishedPolarities": [
+        "DCEP",
+        "DCEN",
+        "AC"
+      ],
+      "publishedHandling": {
+        "reDryingTrigger": "Opened packaging exposed to moist conditions",
+        "reDryingTemperatureF": {
+          "min": 570,
+          "max": 660
+        },
+        "reDryingTemperatureC": {
+          "min": 300,
+          "max": 350
+        },
+        "minimumReDryingHours": 2,
+        "maximumReDryingCycles": 3,
+        "holdingAfterReDryingF": {
+          "nominal": 300,
+          "tolerance": 45
+        },
+        "holdingAfterReDryingC": {
+          "nominal": 150,
+          "tolerance": 25
+        },
+        "minimumNewParts": 1,
+        "recoveredParts": 3,
+        "conditions": "Exclude moisture and oil. Remove slag and mill scale."
+      },
+      "unknownOperatingFields": {
+        "wireDiameterIn": null,
+        "shieldingGas": null,
+        "currentA": null,
+        "voltageV": null,
+        "wireFeedIpm": null,
+        "travelIpm": null,
+        "depositionLbHr": null,
+        "electrodeExtensionIn": null,
+        "testPolarity": null
+      },
+      "fieldQuestion": "How much fresh SWX 120 is needed when returning eligible recovered flux to the feed system?",
+      "fieldChecklist": [
+        "Match the labels, lot, current sheet and approved procedure. Record packaging and flux history.",
+        "Inspect eligible recovered material using the equipment manufacturer's approved method and segregate contamination.",
+        "Record both quantities on one approved basis. Resolve the unspecified mass/volume basis before using the training arithmetic as a production mixing instruction."
+      ],
+      "independentExample": {
+        "kind": "Original training arithmetic",
+        "formula": "N >= R / 3; N / (N + R) >= 1 / 4",
+        "explanation": "Thirty equal recovered parts need at least ten fresh parts. Adding one quarter of the recovered quantity yields only 20% new material in the blend.",
+        "temperatureCheck": "570–660 degrees F converts to 298.89–348.89 degrees C. Preserve the independently rounded publisher Celsius range."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?f=6&p=107575&t=13188#p107575",
+        "section": "Welder chimp, Submerged arc troubles, May 10, 2018; initial report April 5, 2018",
+        "reported": "The contributor reported repeated feed-hose blockage, then improvement after increasing new flux relative to old.",
+        "verification": "Wire and flux identity were unreported. The post motivates checking the product instructions. Its causal inference and pressure setting remain unverified."
+      },
+      "corroboration": [
+        "https://www.hobartbrothers.com/product/product-details/swx-120/",
+        "https://www.hobartbrothers.com/resources/technical-articles/submerged-arc-welding-flux-faqs/"
+      ],
+      "sourceConflict": "The product page displays No AWS Classification; the datasheet instead specifies wire/flux combinations. Keep that scope difference visible.",
+      "limitations": "Flux-level polarities do not identify the classification test polarity. Operating values and test diameter remain unknown. Recovered granular flux must still meet the approved process's condition requirements. The ratio alone cannot diagnose a blockage. No job WPS qualification is established.",
+      "readiness": "Ready for integration review as an index detail and original mixing example. Welding Settings, rotary, duty and reverse calculators require verified electrical and application data for numerical guidance.",
+      "rights": "Links only for publisher graphics and forum material; reproduction permission has not been established.",
+      "workedTests": [
+        {
+          "description": "Minimum new material from three-to-one recovered/new ratio",
+          "input": "30 equal parts of eligible recovered SWX 120, consistent measuring basis",
+          "expected": "10 fresh parts; 40 total parts; 25% fresh",
+          "actual": "10 fresh parts; 40 total parts; 25% fresh",
+          "passed": true
+        },
+        {
+          "description": "Reject adding one quarter of recovered quantity",
+          "input": "30 recovered parts plus 7.5 fresh parts; same measuring basis",
+          "expected": "20% fresh; below 25% minimum",
+          "actual": "20% fresh; below 25% minimum",
+          "passed": true
+        },
+        {
+          "description": "Keep publisher temperature pairs as separately rounded values",
+          "input": "570 and 660 degrees F; source also prints 300 and 350 degrees C",
+          "expected": "298.89, 348.89 degrees C",
+          "actual": "298.89, 348.89 degrees C",
+          "passed": true
+        },
+        {
+          "description": "Ratio boundary acceptance using a fresh-to-recovered comparison",
+          "input": "30 recovered parts; fresh candidates 9.99, 10, 12 parts",
+          "expected": "reject, accept, accept",
+          "actual": "reject, accept, accept",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
