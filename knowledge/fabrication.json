@@ -1653,6 +1653,120 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P5-M-10-amtrol-ex60-pressure-diaphragm-acceptance-202401",
+      "roadmapId": "P5-M-10",
+      "type": "Hydronic expansion tank training calculation",
+      "sourceUrl": "https://www.amtrol.com/wp-content/uploads/2023/11/MC4400_01_24_Submittal_Data_Book-37-38.pdf#page=1",
+      "section": "Amtrol MC4400, printed p. 37 / PDF p. 1, EXTROL In-Line Models EX-60 row and A/B outline. Xylem Bell & Gossett TEH-1196C, printed and PDF p. 16, equations (3)–(6) and the two sizing checks. Amtrol 2026 List Price Book, printed and PDF p. 12, EX models row for part 389732.",
+      "edition": "Amtrol MC4400 (01/24) submittal, Xylem TEH-1196C (May 2021), and Amtrol 2026 List Price Book (effective January 15, 2026).",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "independently validated",
+      "units": {
+        "volume": "US gal throughout this example",
+        "pressure": "psig for gauge readings and psia for the gas-law calculation",
+        "acceptanceFactor": "dimensionless",
+        "outline": "in and mm"
+      },
+      "applicability": "Preliminary volume check for an in-line EX-60 diaphragm tank in a closed, non-potable heating or chilled-water loop. The worked example assumes cold tank fill pressure equals the air precharge and the net fluid expansion is already known. Both cold and hot pressures are referenced to the tank connection.",
+      "fieldQuestion": "Can a 6.7 US gal EX-60 take 2.75 US gal of thermal expansion if the pressure-only calculation says it can?",
+      "fieldChecklist": [
+        "Record the fluid and concentration, loop volume, operating temperatures, and tank-location pressures from approved design information. Establish net expansion separately before checking capacity.",
+        "Match the actual model, supplier submittal and nameplate. Convert both tank pressures to absolute units and compare the required net expansion with each of the pressure-based and published construction limits.",
+        "Keep the marked-up submittal and calculations. Confirm relief and equipment limits independently and obtain installation and service clearances from the job or manufacturer."
+      ],
+      "formula": {
+        "absolutePressure": "Gauge pressure + local atmospheric pressure",
+        "pressureFactor": "1 − P_cold_abs / P_hot_abs when air precharge equals cold fill",
+        "pressureAllowance": "Nominal tank volume × pressure factor",
+        "pressureOnlyMinimumTankVolume": "Net expansion ÷ pressure factor when the factor is positive",
+        "diaphragmLimit": "Nominal tank volume × model-specific maximum acceptance factor if a direct volume is unavailable in the cited submittal",
+        "screen": "Net expansion must fit within both volume limits. Equal hot and cold pressure permits no positive expansion under this model."
+      },
+      "evidence": "The 01/24 EX-60 row lists 6.7 US gal of nominal volume and a maximum acceptance factor of 0.40, which give 2.68 US gal from the displayed inputs. The 2026 Amtrol EX-60 row gives 6.7 US gal nominal and directly lists 2.7 US gal maximum acceptance, consistent at its displayed precision. Both figures reject the 2.75 US gal example even though the pressure screen accepts it. The submittal lists 12 psig factory air precharge, 100 psig maximum working pressure, and 240 °F maximum operating temperature.",
+      "corroboration": [
+        "https://www.xylem.com/siteassets/brand/bell-amp-gossett/resources/manual/30547_xyl_reformat-teh-1196c-air-management_single_mmr6.pdf#page=16",
+        "https://www.amtrol.com/wp-content/uploads/2026/03/pricebook2026.pdf#page=12"
+      ],
+      "drawing": {
+        "publisher": "Amtrol Inc.",
+        "drawingNumber": "No separate outline drawing number shown. Publisher document number MC4400.",
+        "revision": "01/24",
+        "sheet": "Submittal data book printed p. 37 / PDF p. 1 of 2. EXTROL in-line outline, A and B.",
+        "model": "EX-60",
+        "dimensions": {
+          "diameterAIn": 11,
+          "diameterAMm": 279,
+          "heightBIn": 20,
+          "heightBMm": 508,
+          "connection": "1/2 in NPTM"
+        },
+        "limits": "Approximate outside dimensions. No installation tolerance, wrench allowance, mounting envelope or removal clearance shown on this outline.",
+        "reuse": "Public publisher PDF. Redistribution permission was not established. Link only."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/comment/970126/",
+        "section": "bob_50, January 2006, Teach me about expansion tanks",
+        "observation": "The contributor reported that limited-acceptance tanks can have a separate acceptance specification and cautioned against exceeding it. The manufacturer sources and worked check independently verify that distinction for this EX-60 example."
+      },
+      "limitations": "Training example uses synthetic 10 psig precharge and cold fill, 28 psig final tank pressure, 14.7 psia local atmosphere and 2.75 US gal net expansion. These are example inputs, not operating settings or an instruction to adjust the factory charge. The hot input is the allowable final tank pressure from the design and is separate from the relief-valve setting. Unequal precharge, other tank models, relief selection and fluid-property calculations are outside this worked check.",
+      "readiness": "Ready for review as an original source-linked field reference. App publication and any selector implementation require integration review.",
+      "workedTests": [
+        {
+          "description": "Separate pressure and diaphragm acceptance limits",
+          "input": {
+            "atmosphericPsia": 14.7,
+            "coldPsig": 10,
+            "prechargePsig": 10,
+            "hotPsig": 28,
+            "nominalTankGal": 6.7,
+            "ratedAcceptanceFactor": 0.4,
+            "netExpansionGal": 2.75
+          },
+          "expected": "pressureFactor=0.421546, pressureOnlyMinimumGal=6.523611, pressureAllowanceGal=2.824356, diaphragmLimitGal=2.68, diaphragmShortfallGal=0.07, pressurePass=true, diaphragmPass=false",
+          "actual": "pressureFactor=0.421546, pressureOnlyMinimumGal=6.523611, pressureAllowanceGal=2.824356, diaphragmLimitGal=2.68, diaphragmShortfallGal=0.07, pressurePass=true, diaphragmPass=false",
+          "passed": true
+        },
+        {
+          "description": "Equal cold and hot pressure provides no positive acceptance",
+          "input": {
+            "atmosphericPsia": 14.7,
+            "coldPsig": 10,
+            "prechargePsig": 10,
+            "hotPsig": 10,
+            "nominalTankGal": 6.7,
+            "netExpansionGal": 0.01
+          },
+          "expected": "pressureAllowanceGal=0, pressurePass=false",
+          "actual": "pressureAllowanceGal=0, pressurePass=false",
+          "passed": true
+        },
+        {
+          "description": "Compare submittal outline height B with an independent unit conversion",
+          "input": {
+            "heightIn": 20,
+            "mmPerIn": 25.4
+          },
+          "expected": 508,
+          "actual": 508,
+          "passed": true,
+          "units": "mm"
+        },
+        {
+          "description": "Check the 2026 publisher's directly listed acceptance at its published precision",
+          "input": {
+            "nominalTankGal": 6.7,
+            "ratedAcceptanceFactor": 0.4,
+            "priceBookMaxAcceptanceGal": 2.7,
+            "netExpansionGal": 2.75
+          },
+          "expected": "calculatedLimitAtCatalogPrecisionGal=2.7, priceBookPass=false",
+          "actual": "calculatedLimitAtCatalogPrecisionGal=2.7, priceBookPass=false",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
