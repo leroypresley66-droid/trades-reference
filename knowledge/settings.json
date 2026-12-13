@@ -2259,6 +2259,147 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "lincoln-superglaze5356-364-argon-web-20261213",
+      "roadmapId": "P2-S-12",
+      "sourceUrl": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+      "edition": "Undated Lincoln Electric product web table, accessed December 13, 2026. Related guide C8.100 issue 01/16 retained separately.",
+      "section": "Typical Operating Procedures, 1.2 mm (3/64 in) row; Conformance AWS A5.10 ER5356",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Lincoln Electric",
+      "product": "SuperGlaze 5356",
+      "productCode": "ED030314",
+      "classificationStandard": "AWS A5.10 (edition not supplied on product page)",
+      "classification": [
+        "ER5356"
+      ],
+      "process": "GMAW",
+      "material": "Aluminum",
+      "diameterIn": 0.046875,
+      "nominalDiameterMm": 1.2,
+      "polarity": "DCEP",
+      "shieldingGas": "100% Ar",
+      "gasFlowCfh": [
+        30,
+        50
+      ],
+      "publishedGasFlowLMin": [
+        14,
+        24
+      ],
+      "ctwdIn": [
+        0.5,
+        0.625
+      ],
+      "publishedCtwdMm": [
+        12.7,
+        15.9
+      ],
+      "positions": null,
+      "transferMode": null,
+      "units": {
+        "wfs": "in/min",
+        "wfsMMin": "m/min",
+        "volts": "V",
+        "approxAmps": "A",
+        "gasFlow": "CFH and L/min",
+        "ctwd": "in and mm"
+      },
+      "pointType": "One published typical point, approximate current. A point is not a range or a measured user result.",
+      "points": [
+        {
+          "wfs": 500,
+          "wfsMMin": 12.7,
+          "volts": 23,
+          "approxAmps": 210,
+          "deposition": null,
+          "travelSpeed": null
+        }
+      ],
+      "applicability": "Exact SuperGlaze 5356 nominal 3/64 in (manufacturer nominal 1.2 mm), GMAW, 100% argon, DCEP and published CTWD. Web row gives no position, base-metal grade/temper, thickness, joint, travel, bead size, machine or transfer-mode conditions. Do not borrow these from another publication or classification-only example.",
+      "sourceChecks": [
+        {
+          "url": "https://qacd10.lincolnelectric.com/en-GB/Products/superglaze5356_gmaw",
+          "section": "Typical Operating Procedures, same 1.2 mm row; Conformance",
+          "result": "Same 500 in/min / 12.7 m/min, 23.0 V, approximately 210 A and applicability. Regional web copy corroborates transcription but is not a distinct publication for averaging."
+        },
+        {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/3353e67959b74173b336498aface1f3f?v=d5d4eabf#page=64",
+          "edition": "Aluminum GMAW Welding Guide, C8.100 issue 01/16; issue visually checked on PDF p. 70 back cover",
+          "section": "Table 6-3, printed p. 64 / PDF p. 64, 5356 3/64 CV 1/4 horizontal fillet row",
+          "result": "Actual sheet visually inspected. Separate historical example: nominal 3/64 (1.2 mm), CV, 1/4 in (6.4 mm) material, horizontal fillet, 500 in/min, 208 A, 23 V, 1/4 in weld size, one pass, travel 27.1 in/min. Base alloy/temper and row-specific gas/CTWD are not stated on this sheet. Do not attach the product web conditions to this row, copy its travel to the web point, or average its 208 A with the web point's approximate 210 A."
+        }
+      ],
+      "publicationComparison": {
+        "distinctComparableRangeCount": 0,
+        "webTablePublicationCount": 1,
+        "calculatedAverage": null,
+        "reason": "No multi-publication comparable endpoint ranges. Regional copies deduplicated; historical guide is a separate joint/mode-specific point with incomplete matching conditions. Missing endpoints remain unknown."
+      },
+      "fieldObservation": {
+        "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=5352",
+        "section": "5356 help, Jonnie Fraz, June 12-14, 2014 (dates as displayed)",
+        "reported": "Contributor reported 3/64 5356 at 400 in/min and 23 V on 1/4 in 6063 tube, poor initial fusion and smoke/spatter, later identifying SuperGlaze and machine mode 75, straight spray. Later diameter wording also says .045; gas was typed as 25 cfm. Keep diameter wording and gas-unit uncertainty; do not silently convert that report into 25 CFH.",
+        "independentCheck": "400 in/min converts to 10.16 m/min and is 20% below the web point's 500 in/min. This is only an arithmetic comparison. The page is not a machine-program validation or proof of the cause of the reported defect. Do not infer current at 400 in/min, adopt another contributor's adjustment, or promote the reported start settings as verified guidance."
+      },
+      "fieldChecklist": [
+        "Confirm spool trade name, classification and nominal diameter from the label; keep 3/64 in distinct from a literal .045 in entry unless the manufacturer explicitly maps that size.",
+        "Verify argon, DCEP and the contact-tip-to-work reference surface. CTWD is not free electrode extension or nozzle setback.",
+        "Show the published row as a reference beside the operator's entries. An exact voltage or feed alone is insufficient to match the full condition set; unknown position/mode conditions remain visible.",
+        "For a cold-start complaint retain the actual machine program, start/ramp settings, gas units, base alloy/temper, thickness, joint, cleaning and observed fusion. Use equipment-specific troubleshooting and the governing WPS; this row alone cannot diagnose or approve the weld."
+      ],
+      "independentCheck": "Python Fraction arithmetic checks exact size, feed, CTWD and training wire/gas quantities. Factual conversion inputs are independent of arc-current inference. Calculated gas volume includes arc time only; purge, leaks and flowmeter conditions excluded.",
+      "workedTests": [
+        {
+          "input": "3/64 in x 25.4 mm/in",
+          "expected": 1.190625,
+          "actual": 1.190625,
+          "passed": true
+        },
+        {
+          "input": "500 in/min x 0.0254 m/in",
+          "expected": 12.7,
+          "actual": 12.7,
+          "passed": true
+        },
+        {
+          "input": "5/8 in CTWD x 25.4 mm/in, before rounding",
+          "expected": 15.875,
+          "actual": 15.875,
+          "passed": true
+        },
+        {
+          "input": "Forum-reported 400 in/min converted to m/min",
+          "expected": 10.16,
+          "actual": 10.16,
+          "passed": true
+        },
+        {
+          "input": "Training 30 arc seconds at published 500 in/min; wire length in inches, not deposited mass",
+          "expected": 250,
+          "actual": 250,
+          "passed": true
+        },
+        {
+          "input": "(500-400)/500 x 100, percent difference in feed only",
+          "expected": 20,
+          "actual": 20,
+          "passed": true
+        },
+        {
+          "input": "Training 40 CFH x 30/3600 h, gas volume in cubic feet, no purge allowance",
+          "expected": 0.3333333333333333,
+          "actual": 0.3333333333333333,
+          "passed": true
+        }
+      ],
+      "accessNotes": "Web retrieval exposed both original publisher regional tables and the complete linked guide; screenshot inspected PDF pp. 64 and 70. A direct curl attempt to the US product URL returned HTTP 403, although the web tool retrieved the table. Subsequent local HTML extraction lacked a file; no product-info PDF URL or publication date inferred. Guide and forum retrieval succeeded. No three targeted source failures.",
+      "reuse": "Original explanation and worked examples, short factual row extraction. Link to publisher guide and forum; no third-party page image or drawing reproduced.",
+      "limitations": "Manufacturer reference only, not a qualified WPS or a universal ER5356 recommendation. No automatic equipment settings, interpolation, current inference, deposition, travel, duty or rotary speed from this point. Do not combine with steel C25 guidance, SuperGlaze 5356 Plus or generic Miller aluminum ranges. Web publication date, position and mode remain unknown. Synthetic quantities are not field measurements.",
+      "readiness": "Research handoff for product-specific offline index / Welding Settings review. Existing app has generic aluminum ranges, not this sourced product row. Integration must retain conditions and missing fields, preserve user inputs and verify exact matching/rejection/offline behavior before publication. Rotary requires separate validated travel or pass geometry; duty requires a machine rating."
     }
   ],
   "backlog": [
