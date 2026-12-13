@@ -176,6 +176,7 @@ const consumableIndex = (() => {
 
   // Only explicitly reviewed records with separately published endpoints enter this view.
   const publishedStickIds = new Set(['lincoln-excalibur-7018mr-smaw-average-2014-2023']);
+  const publishedStickReferences = new Map();
   function addPublishedStickRanges(record) {
     for (const match of record.currentRanges) {
       const publications = new Map();
@@ -202,7 +203,8 @@ const consumableIndex = (() => {
       const title = record.product + ' · ' + record.classification + ' · ' +
         electrodeSize(match) + ' · ' + match.polarity;
       const panel = element('details', '');
-      panel.append(element('summary', title),
+      const reference = element('section', '');
+      reference.append(
         element('p', record.manufacturer + ' · SMAW · No shielding gas · ' + record.positions),
         element('p', 'Calculated average ' + low + '–' + high + ' A · ' + sources.length + ' publications'),
         element('p', (Math.min(...lows) !== start || Math.max(...highs) !== end ?
@@ -213,9 +215,13 @@ const consumableIndex = (() => {
         const link = sourceLink(source.sourceUrl);
         link.textContent = source.edition + ' · ' + source.pageSection;
         line.append(link);
-        panel.append(line);
+        reference.append(line);
       }
-      panel.append(element('p', 'Reference only. Follow the applicable WPS and manufacturer limits.'));
+      reference.append(element('p', 'Reference only. Follow the applicable WPS and manufacturer limits. These ranges do not specify voltage, travel speed or thickness-based settings.'));
+      panel.append(element('summary', title), reference);
+      const filler = record.classification.split(' ')[0] + ' ' + electrodeSize(match) + ' · ' + record.product;
+      if (!publishedStickReferences.has(filler)) publishedStickReferences.set(filler, new Map());
+      publishedStickReferences.get(filler).set(match.polarity, {title, reference});
       const terms = normalize([title, record.manufacturer,
         'SMAW stick no gas mild steel flat horizontal overhead vertical uphill mm'].join(' '));
       const fraction = electrodeSize(match).split(' ')[0];
@@ -233,9 +239,25 @@ const consumableIndex = (() => {
   }
 
   function showStickRange() {
-    if ($('industrialProcess').value !== 'SMAW' || $('indGas').value !== 'None') return false;
+    if ($('industrialProcess').value !== 'SMAW') return false;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
+    if (material === 'Carbon steel' && wire.endsWith(' · Excalibur 7018 MR')) {
+      const out = $('recResult');
+      if ($('indGas').value !== 'None') {
+        out.textContent = 'Select None for shielding gas to view the Excalibur 7018 MR SMAW reference.';
+        return true;
+      }
+      if (!['Flat', 'Horizontal', 'Overhead'].includes($('indPos').value)) {
+        out.textContent = 'The Excalibur 7018 MR publication excludes vertical down. The calculator requires a specific supported position and cannot determine progression from Vertical or Pipe / other.';
+        return true;
+      }
+      const entry = publishedStickReferences.get(wire)?.get($('indPol').value);
+      if (entry) out.replaceChildren(element('strong', entry.title), entry.reference.cloneNode(true));
+      else out.textContent = 'No reviewed Excalibur 7018 MR range available for this size and polarity.';
+      return true;
+    }
+    if ($('indGas').value !== 'None') return false;
     if (material === 'Carbon steel' && wire.endsWith(' · Fleetweld 5P+')) {
       const entry = comparisons.get(wire);
       const section = entry?.options.get($('indPol').value);
