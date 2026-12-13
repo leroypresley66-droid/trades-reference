@@ -33,22 +33,22 @@
     {
       "id": "cfr1927-api1104-e21",
       "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
-      "section": "192.7(b)(9)",
-      "edition": "eCFR Title 49 displayed current through 2026-12-04",
-      "verifiedOn": "2026-12-08",
+      "section": "49 CFR §§192.7(a), (b)(9), (c)(10), (f)(1), and 192.225(a). 89 FR 33264–33284, DATES and instructions 2 and 13. 91 FR 22032–22036, instruction 2. 91 FR 48304, DATES.",
+      "edition": "eCFR Title 49 displayed current through 2026-12-10. Federal Register final rule April 29, 2024, direct final rule April 24, 2026, and confirmation July 31, 2026.",
+      "verifiedOn": "2026-12-13",
       "verificationStatus": "source-checked",
       "type": "regulation",
-      "access": "Public full regulatory section inspected; authoritative but unofficial eCFR; API standard text not inspected.",
-      "applicability": "US gas pipelines subject to Part 192",
-      "units": "not applicable",
-      "summary": "Displayed incorporation specifies API 1104 edition 21 (September 2013), errata 1–5 through September 2018 and addenda 1 (2014), 2 (2016); cross-references 192.225(a), 192.227(a), 192.229(b),(c), 192.241(c), appendix B.",
-      "limitations": "Not API full text. Page flags April 2026 amendments; verify effective dates and project applicability before use.",
+      "access": "Public eCFR and Federal Register text inspected. The API edition 22 cover preview and official reading room landing page opened. Full edition 21 and its addenda and errata were not inspected.",
+      "applicability": "Edition and cross-reference review for U.S. gas pipelines subject to 49 CFR Part 192. This record does not cover Part 195. Determine state jurisdiction, operator requirements, applicable job dates and any documented project-specific authorization separately.",
+      "units": "Edition, amendment and section identifiers and calendar dates. No measured quantities.",
+      "summary": "Part 192 incorporates API 1104 edition 21 (September 2013), Errata 1–5 (April 2014 through September 2018) and Addenda 1 (2014) and 2 (2016). The final rule was effective June 28, 2024. The ASTM A53/A53M-24 pipe material update to §192.7(f)(1) has a confirmed January 1, 2027 effective date. That rule leaves §192.7(b)(9) untouched. The API section 5 route in §192.225(a) excludes Note 2 in §5.4.2.2.",
+      "limitations": "Federal edition and citation screen only. Other notices may affect separate job requirements. No API clauses beyond the CFR cross-references or named exception were assessed. This record does not establish qualification, continuity, code acceptance, retroactivity, NDE or pressure-test criteria.",
       "relatedIds": [
         "cfr192225"
       ],
       "priority": "P1/P6",
       "status": "pending",
-      "readiness": "regulatory reference only; no qualification decision",
+      "readiness": "Regulatory edition screen ready for integration review. API edition 21 full-text reader and project qualification decisions remain open.",
       "workedTests": [
         {
           "input": "API 1104 edition 22 selected for Part 192",
@@ -59,10 +59,51 @@
           "input": "Use Section IX incorporation in 192.7(c)(10) as authority for weld acceptance under 192.241(c)",
           "expected": "Flag unsupported cross-reference; the displayed API entry lists 192.241(c), the Section IX entry does not.",
           "check": "Independent set comparison of listed regulatory cross-references: three common entries; 192.241(c) only in API list. Not a technical qualification or acceptance determination."
+        },
+        {
+          "input": "Training Part 192 gas welding package lists API edition 22 as its only basis",
+          "expected": "Edition mismatch",
+          "actual": "Edition mismatch",
+          "passed": true
+        },
+        {
+          "input": "Use ASME IX alone for the API acceptance cross-reference in §192.241(c)",
+          "expected": "API listing only",
+          "actual": "API listing only",
+          "passed": true
+        },
+        {
+          "input": "Treat 91 FR 22032 as a replacement for the §192.7(b)(9) API listing on its effective date",
+          "expected": "January 1, 2027 materials update leaves API paragraph untouched",
+          "actual": "January 1, 2027 materials update leaves API paragraph untouched",
+          "passed": true
         }
       ],
-      "accessedOn": "2026-12-08",
-      "evidence": "Fresh direct section retrieval, paragraph (b)(9), confirms edition 21 and listed errata/addenda; paragraph (a) identifies PHMSA and NARA inspection access.; December 8 recheck of 192.7(b)(9) confirms same edition and amendments. Paragraph (c)(10) separately lists ASME IX 2007 for 192.225(a), 192.227(a), appendix B; no automatic equivalence. April 24 cross-reference notices remain unresolved."
+      "accessedOn": "2026-12-13",
+      "evidence": "Fresh direct section retrieval, paragraph (b)(9), confirms edition 21 and listed errata/addenda; paragraph (a) identifies PHMSA and NARA inspection access.; December 8 recheck of 192.7(b)(9) confirms same edition and amendments. Paragraph (c)(10) separately lists ASME IX 2007 for 192.225(a), 192.227(a), appendix B; no automatic equivalence. April 24 cross-reference notices remain unresolved. December 13 recheck: the official final rule and current eCFR agree on the edition package. The April A53/A53M rule affects §192.7(f)(1), with January 1, 2027 confirmed. The current §192.225(a) text confirms the specific exclusion.",
+      "roadmapId": "P6-C-04",
+      "publisherEdition": "API edition 22 (July 2021). The preview cover also identifies Errata 1 (September 2023) and Addendum 1 (September 2026).",
+      "adoption": "49 CFR §192.7(b)(9) lists API edition 21 with the errata and addenda identified above for §§192.225(a), 192.227(a), 192.229(b) and (c), 192.241(c), and Appendix B. The official incorporation date was June 28, 2024.",
+      "contractEdition": "Unknown and job-specific. Record the contract edition and amendments separately from the regulatory edition and the current publisher edition.",
+      "fieldChecklist": [
+        "Identify the line, operator, jurisdiction and date of work. Keep the project specification and a dated copy of the incorporation basis together. Route a mismatch to the operator's code lead.",
+        "Document the §192.225(a) route used for the WPS/PQR. If using the API section 5 route, flag the named exclusion. Retain the procedure and supporting qualification evidence and check the welder records separately under §§192.227 and 192.229.",
+        "Keep material documentation separate from the welding edition check. Retain the inspection and acceptance basis under §192.241 and the job-specified test and turnover records. Obtain the controlling documents before deciding any acceptance limit."
+      ],
+      "corroboration": [
+        "https://www.govinfo.gov/content/pkg/FR-2024-04-29/html/2024-08624.htm",
+        "https://www.govinfo.gov/content/pkg/FR-2026-04-24/html/2026-08073.htm",
+        "https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15584.htm",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.225",
+        "https://www.api.org/products-and-services/standards/important-standards-announcements/1104",
+        "https://store.accuristech.com/pip/products/preview/2229358#page=1",
+        "https://publications.api.org/Default.aspx"
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2025-08/American-Petroleum-Institute-Letter-PI-25-0010-8-18-2025-API-Standard-1104.pdf#page=2",
+        "date": "2025-08-18",
+        "reported": "API reported operator and contractor concerns about using edition 22 and asked PHMSA about substituting it. The request is an industry report, with the edition mapping verified separately against the rule."
+      }
     },
     {
       "id": "cfr192241-weld-inspection",
