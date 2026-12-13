@@ -462,6 +462,121 @@
       ],
       "limitations": "This checklist addresses tag contents, placement and Chesapeake report routing. It does not set NFPA 25 component frequencies, test pressures, retention duration, impairment classification, contractor qualifications or acceptance criteria. Verify those from the controlling edition and job documents. No proprietary standard text or images reproduced.",
       "readiness": "Source-backed reference handoff. State and local reporting evidence is ready for review. NFPA 25-2020 full-text reader access is unverified."
+    },
+    {
+      "id": "osha-1926-351-shared-return-frame-grounding-2026",
+      "roadmapId": "P6-C-06",
+      "type": "Construction electrical inspection checklist",
+      "sourceUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.351",
+      "edition": "Federal OSHA text inspected December 13, 2026; corroborated with eCFR Title 29 displayed current through December 10, 2026 and 2025 annual CFR revised July 1, 2025",
+      "section": "29 CFR 1926.351(c)(1)-(6), (d)(4)-(5); cross-reference 1926.406(c)(1)",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "independently validated",
+      "units": "Amperes (A): specified maximum machine output and independently established safe current-carrying capacity of a common return. No cable gauge, resistance or input-circuit rating is calculated.",
+      "applicability": "Federal OSHA construction arc welding and cutting under Part 1926. Establish the job's enforcement jurisdiction and any applicable State Plan requirements. This is not a general-industry, shipyard, resistance-welding or generator-grounding exception guide.",
+      "fieldQuestion": "Does attaching the work clamp establish machine-frame grounding, and what capacity screen applies when several arc welders share a return?",
+      "summary": "Inspect the welding-current return and machine-frame grounding separately. A connected work clamp alone does not demonstrate the frame-grounding check. For a common return cable, compare its verified safe current capacity against the sum of all served units' specified maximum outputs.",
+      "editionBasis": {
+        "publisher": "US Department of Labor, OSHA; Office of the Federal Register/eCFR; US Government Publishing Office/GovInfo",
+        "annualEdition": "2025 Title 29 volume 8, revised July 1, 2025; downloaded section XML metadata and complete 1926.351 text inspected.",
+        "currentText": "OSHA and eCFR paragraphs (c)(1)-(6) agree with the inspected annual text. eCFR is authoritative but unofficial; its title-wide currency date is not this section's amendment date.",
+        "sectionHistory": "1926.351 source note: 44 FR 8577, February 9, 1979; 44 FR 20940, April 6, 1979; amended 51 FR 25318, July 11, 1986.",
+        "legalAndContractBasis": "Federal regulation is the basis of this checklist. Job jurisdiction, State Plan differences, local electrical adoption, effective dates, amendments and contract specifications remain job-specific. No NEC or ANSI Z49.1 edition or clause was verified or assigned."
+      },
+      "sourceChecks": [
+        {
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.351",
+          "section": "(c)(1)-(6), (d)(4)-(5)",
+          "result": "Actual full section inspected; return-capacity, prohibited paths, contact, bonding, frame-grounding and inspection requirements verified."
+        },
+        {
+          "url": "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1926/subpart-J/section-1926.351",
+          "section": "(c)(1)-(6); title currency banner December 10, 2026",
+          "result": "Current displayed paragraphs corroborate the agency text."
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8-sec1926-351.xml",
+          "section": "SECTION/P paragraphs (c)(1)-(6), (d)(4)-(5); FDSYS DATE 2025-07-01",
+          "result": "Web-reader open returned Internal Error: URL is not accessible via this tool. Direct curl download succeeded; XML metadata and actual section inspected. Historical annual text corroborates the current paragraphs, not a completeness claim for all of volume 8."
+        },
+        {
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.406",
+          "section": "(c)(1)",
+          "result": "Actual arc-welder disconnect paragraph inspected. Supply disconnect applies to each motor-generator arc welder and to each AC transformer/DC rectifier arc welder lacking an integral disconnect."
+        },
+        {
+          "url": "https://www.millerwelds.com/en-us/resources/knowledge-hub/industrial-welding/safety-and-scheduled-maintenance-protect-your-welding-assets",
+          "edition": "Posted August 27, 2024",
+          "section": "#1: The power source and primary power line; work-lead paragraph",
+          "result": "Manufacturer corroborates the distinction between the work lead and grounding lead. Article is contextual guidance, not authority for a particular installation or an adopted code edition."
+        }
+      ],
+      "fieldChecklist": [
+        "Identify each served arc welding/cutting unit and its specified maximum output from the applicable equipment documentation. Identify a separate return for each unit or the actual common return path. Under 1926.351(c)(1), total all specified maximum outputs served by a common return cable and compare with its verified safe capacity. Do not substitute today's amperage settings or a duty-cycle discount for that rule.",
+        "Trace the proposed return route. Under (c)(2), exclude gas-containing or flammable-liquid-containing pipelines and conduits containing electrical circuits. Natural-gas pipeline work has an express Part 192 technical cross-reference; resolve that scope separately before proceeding.",
+        "For a structure or otherwise permissible pipeline return, establish electrical contact at every joint. Under (c)(3), reject the structure as a ground circuit if it generates an arc, sparks or heat at any point. For continuous use, verify joint bonding and periodic inspection for electrolysis/fire hazards under (c)(4). Do not energize a suspect circuit to demonstrate a fault.",
+        "Inspect machine-frame grounding as a separate item under (c)(5). Have qualified personnel verify the applicable grounding path and, for nonstructural grounding circuits, its ability to permit the protective device to interrupt fault current. A work clamp and a visually intact cable do not by themselves establish that result.",
+        "Inspect all ground connections for mechanical strength and electrical adequacy under (c)(6). Trace the (d)(5) cross-reference to 1926.406(c)(1) for the applicable supply disconnect. Do not infer a modern machine's installation details from the historical equipment categories; check its exact manual and have the installation reviewed.",
+        "Report faulty or defective equipment to the supervisor under (d)(4). Resolve missing ratings, questionable connections or an unverified grounding path before treating this limited screen as complete. Welding procedure, materials, weld examination/acceptance and production test/turnover requirements remain separate."
+      ],
+      "evidenceToRetain": "Original recommended inspection aid, not a claim that these paragraphs prescribe a form or retention period: equipment IDs and maximum-output documentation; identified return route; cable safe-capacity evidence for actual installation conditions; connection/bonding inspection and applicable grounding verification by qualified personnel; disconnect identification; defects, disposition, inspection date and responsible person. A job folder is optional.",
+      "dependencyTrace": "Construction scope and jurisdiction -> 1926.351(c) return and machine grounding -> 1926.351(d)(5) / 1926.406(c)(1) supply disconnect -> equipment-specific installation review -> inspection and defect disposition. WPS/PQR, material specifications, weld examination and acceptance, pressure testing and turnover are not established by electrical inspection.",
+      "fieldObservation": {
+        "sourceUrl": "https://www.forum.weldingtipsandtricks.com/viewtopic.php?f=6&t=15850",
+        "title": "Grounding mig welder?",
+        "posts": "trooper1954, November 24, 2020; G-ManBart, November 24, 2020; Granddaddy, November 25, 2020 (dates as displayed)",
+        "reported": "The questioner asked about a stainless table, then clarified that the question concerned the work cable. Granddaddy reported clamping to a brass-topped table and directly to stainless practice pieces. These are contributor reports, not evidence that a machine frame was correctly grounded or a shared return was adequately rated.",
+        "check": "Independently checked the distinction against 1926.351(c)(1) and (c)(5), corroborated by Miller's work-lead explanation. No forum installation approval or magnetic-property claim promoted.",
+        "access": "Web-reader open returned Internal Error: URL is not accessible via this tool. Direct curl download succeeded and all six posts were read. Links only; no forum photo, drawing or table reproduced."
+      },
+      "independentCheck": {
+        "method": "Original hypothetical construction screening example, executed with Python integer arithmetic and conditional checks. Capacities are supplied training inputs, not inferred from AWG or actual equipment.",
+        "inputs": "Two units: specified maximum outputs 350 A and 400 A. Chosen operating settings 200 A and 250 A do not replace the specified maxima. Compare hypothetical verified common-return capacities of 600 A, 749 A and 750 A.",
+        "result": "Required common-return capacity floor = 350 + 400 = 750 A. A 600 A capacity is short by 150 A; 749 A fails; 750 A meets only the capacity screen. Neither a sufficient capacity nor the 450 A sum of operating settings proves machine-frame grounding.",
+        "limitations": "Decision examples are not physical fault-current, resistance, temperature-rise or cable-ampacity tests. Actual safe cable capacity and protective-device operation require applicable equipment and installation evidence."
+      },
+      "workedTests": [
+        {
+          "input": "Specified maximum outputs 350 A + 400 A; operating settings 200 A + 250 A excluded.",
+          "expected": 750,
+          "actual": 750,
+          "passed": true
+        },
+        {
+          "input": "Common return with verified safe capacity 600 A for specified maxima 350 A and 400 A; frame verified; no suspect structure joint.",
+          "expected": "reject capacity",
+          "actual": "reject capacity",
+          "passed": true
+        },
+        {
+          "input": "Same units; verified safe capacity 749 A; frame verified; no suspect structure joint.",
+          "expected": "reject capacity",
+          "actual": "reject capacity",
+          "passed": true
+        },
+        {
+          "input": "Same units; verified safe capacity 750 A; frame verified; no suspect structure joint.",
+          "expected": "capacity and supplied grounding screens clear; other checks remain",
+          "actual": "capacity and supplied grounding screens clear; other checks remain",
+          "passed": true
+        },
+        {
+          "input": "Same units and 750 A capacity; frame verified but heat observed at a structure-return joint.",
+          "expected": "reject structure return",
+          "actual": "reject structure return",
+          "passed": true
+        },
+        {
+          "input": "Same units and 750 A capacity; no suspect structure joint but frame grounding unverified.",
+          "expected": "hold grounding check",
+          "actual": "hold grounding check",
+          "passed": true
+        }
+      ],
+      "limitations": "Limited construction return/grounding checklist, not a complete electrical or welding compliance determination. No cable AWG, branch-circuit sizing, breaker setting, resistance limit or generator exception inferred. No automatic equipment settings. State Plan, local adoption and contract differences unresolved for any particular job. No normative NEC/ANSI text, third-party illustrations or complete-volume access claim reproduced.",
+      "reuse": "Original explanations and synthetic worked checks. Public federal regulatory source links retained. Manufacturer and forum content paraphrased only for the identified factual leads; no third-party images or drawings reproduced.",
+      "readiness": "Verified research handoff for a stand-alone Codes field checklist under P6-C-06. Requires integration review and exact-head CI before merge; app publication and offline UI remain unimplemented by this research-only occurrence."
     }
   ],
   "backlog": [
