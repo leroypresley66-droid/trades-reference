@@ -699,6 +699,120 @@
         }
       ],
       "wpsSubmissionLeadCalendarDays": 14
+    },
+    {
+      "id": "umn-division23-pqr-1-1-smaw-1993",
+      "roadmapId": "P2-W-08",
+      "type": "Public historical procedure record example and documented review check",
+      "sourceUrl": "https://cpm.umn.edu/sites/cpm.umn.edu/files/2025-11/division%2023_00_00%20REV%202025%20KMR%20Reviewed%20%282%29.pdf#page=78",
+      "section": "University of Minnesota Capital Project Management, Building Standards Division 23 HVAC, Figures 4–5. PDF pp. 77–78 of 131, print pp. 63–64. QW-402, QW-403, QW-404 and QW-405.",
+      "edition": "Division 23 HVAC issue November 2025. Figure 5 PQR 1-1 dated January 28, 1993. Figure 4 WPS number, date and revision fields are blank. Applicable Section IX edition unknown.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "source-checked",
+      "applicability": "Document-review training example for a pipe single-V butt qualification coupon with one manual SMAW process and two filler classifications. Figures are historical university publication examples. No production approval or transferability is established.",
+      "units": "Inches of coupon base metal or recorded filler-specific deposit; mm conversions use 25.4 mm/in. Coupon is labeled 2 in Schedule 160 without a measured OD.",
+      "publishedPqr": {
+        "pqr": "1-1",
+        "wpsReference": "1",
+        "testCoupon": "SA53 Grade B to SA53 Grade B, P-No. 1 to P-No. 1, 2 in Schedule 160 as printed",
+        "joint": "single V butt",
+        "position": "6G fixed, uphill",
+        "couponThicknessIn": 0.344,
+        "process": "Manual SMAW",
+        "fillerDeposits": [
+          {
+            "passGroup": "root",
+            "classification": "E6010",
+            "fNumber": 3,
+            "actualDepositIn": 0.125
+          },
+          {
+            "passGroup": "fill",
+            "classification": "E7018",
+            "fNumber": 4,
+            "actualDepositIn": 0.219
+          }
+        ]
+      },
+      "publishedWpsFigure": {
+        "form": "QW-482",
+        "supportingPqr": "1-1",
+        "number": "blank",
+        "revision": "blank",
+        "rootE6010GrooveMaxIn": 0.25,
+        "balanceE7018GrooveMaxIn": 0.436
+      },
+      "drawing": {
+        "publisher": "University of Minnesota Capital Project Management",
+        "drawingNumber": "None assigned; Figure 4 typical butt and fillet sketches; Figure 5 coupon designation",
+        "revisionDate": "November 2025 publication; WPS revision blank",
+        "sheet": "PDF 77–78, printed 63–64",
+        "units": "inch elsewhere on forms; no sketch dimensions",
+        "applicability": "Illustrative joint details on the WPS sheet. The PQR groove box supplies a single-V butt label rather than dimensioned geometry.",
+        "missing": [
+          "Root opening",
+          "Root face",
+          "Bevel angle",
+          "Scale",
+          "Material list",
+          "Deposit boundaries dimensioned on sketch"
+        ],
+        "reuse": "Publicly accessible; no redistribution permission established. Link to publisher only."
+      },
+      "summary": "Record the coupon wall separately from the E6010 and E7018 deposits on PQR 1-1. The front of the WPS example identifies that PQR and shows separate groove figures by filler. The 0.436 in E7018 figure stays as printed. Twice the printed 0.219 in PQR deposit is 0.438 in, which differs by 0.002 in. This comparison does not establish how the WPS figure was derived.",
+      "fieldChecklist": [
+        "Match the controlled WPS number and revision to the complete supporting PQR and governing edition. Retrieve the signed record and applicable test results before any qualification decision.",
+        "Keep the base-metal coupon thickness, actual root deposit, actual fill deposit and WPS ranges in separate fields. Do not give both fillers the coupon wall as their deposit.",
+        "Preserve the printed 0.436 in figure. Ask the issuing organization to explain the difference before treating the arithmetic as a qualified limit. Obtain the controlled joint detail for fit-up dimensions."
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/standards_certification/BPVC%20Data%20Forms/BPVC_IX_QW-483.pdf#page=1",
+          "section": "ASME suggested QW-483 format, footer 07/17, front page QW-402 and QW-404. The form distinguishes the recorded actuals and filler/process thickness. The blank form does not establish a controlling code edition or qualification range."
+        },
+        {
+          "sourceUrl": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/standards_certification/BPVC%20Data%20Forms/BPVC_IX_QW-483.pdf#page=2",
+          "section": "Back page shows the test-result and certification areas not present in the university's displayed PQR front sheet."
+        }
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=2177",
+        "date": "2002-03-12",
+        "reported": "User nws reported seeing E6010 used for the root and E7018 for fill and cover and did not know who qualified the procedure. This motivated the documentary check. No forum qualification calculation was adopted."
+      },
+      "limitations": "Figure 5 caption calls it WPS page 2, but the sheet heading and identifier say QW-483 PQR 1-1. The displayed university sheets do not establish PQR certification or tensile or bend results. The illustrated geometry has no usable dimensions. No supported voltage, pass-specific electrical pairing, heat input, qualification ranges or job settings inferred.",
+      "readiness": "Source-backed checklist for evidence review. Keep out of WPS autofill and qualification decisions pending controlled documents and applicable code review.",
+      "workedTests": [
+        {
+          "input": "PQR E6010 0.125 in + E7018 0.219 in compared with 0.344 in wall",
+          "expected": 0.344,
+          "actual": 0.344,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Arithmetic comparison only: twice the E6010 actual minus the figure's E6010 maximum",
+          "expected": 0,
+          "actual": 0,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Arithmetic comparison only: twice the E7018 actual minus the figure's E7018 maximum",
+          "expected": 0.002,
+          "actual": 0.002,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Convert the 0.344 in printed coupon wall to mm",
+          "expected": 8.7376,
+          "actual": 8.7376,
+          "units": "mm",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
