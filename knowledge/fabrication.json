@@ -1653,6 +1653,131 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "psi-16-air-01-r1-flange-hole-tally",
+      "roadmapId": "P3-F-05",
+      "type": "drawing-based training check",
+      "sourceUrl": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+      "section": "Piping Service Inc., sheet 1 of 1. A105 flange items 5–7, expansion joints 15–17 and gaskets 18–20. Trace the callouts to the 12 in continuation at control 16.",
+      "edition": "Sample spool 16-AIR-01, job 10-070, control 15, revision 1. Drawn 2010-05-11 per title block.",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "source-checked",
+      "units": "Drawing lengths in feet and inches. NPS in nominal inches. Bolt circle diameters in inches. Count holes per listed flange.",
+      "applicability": "Training comparison for the five A105 Class 150 raised-face slip-on flanges only, assuming the B16.5 pattern below. The sheet does not specify a B16.5 edition or dimension the drilling. Confirm the piping specification and mating equipment before applying a pattern.",
+      "fieldQuestion": "How many bolt holes do the five listed flanges have under this pattern, and is that enough information to order studs?",
+      "formula": "Sum flange quantity times holes per flange for each size. Items 5, 6 and 7 contribute 32 + 24 + 12 = 68 holes. The number of studs to order remains unknown.",
+      "fieldChecklist": [
+        "Mark the two item 5 flanges at joint 15, the two item 6 flanges at joint 16 and the single item 7 flange at joint 17. Follow the continuation before counting the far side.",
+        "Check size, class, facing, bolt circle and hole count against approved mating details. Keep the two gaskets of each size on a separate list. Using six gaskets as six listed flanges would add 12 unsupported holes.",
+        "Count each bolted interface once. Check the expansion-joint submittals, hardware supply split and approved bolting schedule for fastener type, grade, grip and length before ordering. Retain the marked sheet and mating detail revisions."
+      ],
+      "corroboration": "Texas Flange and Coastal Flange agree on all three hole counts and bolt circles. An independent callout count gives 16 + 16 + 12 + 12 + 12 = 68. No bolting line appears on the sample material list.",
+      "evidence": [
+        {
+          "sourceUrl": "https://texasflange.com/wp-content/uploads/2026/06/catalog-v5.1.pdf#page=3",
+          "edition": "Texas Flange Product Catalog, cover version 5.6 despite filename, date unconfirmed",
+          "section": "Page 3, ANSI B16.5 Class 150 Forged Flanges, NPS 12, 14 and 16, number of holes and bolt circle diameter."
+        },
+        {
+          "sourceUrl": "https://catalog.coastalflange.com/Asset/150-SO.pdf#page=1",
+          "edition": "Coastal Flange, undated sheet",
+          "section": "Page 1, ANSI B16.5 Class 150 Slip-On Flanges, NPS 12, 14 and 16, Number of Holes and Bolt Circle (C)."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://forums.autodesk.com/t5/autocad-plant-3d-forum/bolts-missing-on-isometric-drawings/td-p/11382379",
+        "section": "Autodesk AutoCAD Plant 3D forum, Bolts missing on Isometric drawings, message 1, 2022-08-25",
+        "reported": "vince_pascua reported a bolt present in the model and PCF but absent from the isometric annotation and BOM. This motivates checking for omitted hardware. The cause on the sample sheet is unknown."
+      },
+      "access": "Public publisher sheets reviewed 2026-12-12. Link only. Reproduction rights unconfirmed.",
+      "limitations": "Hole diameters for NPS 14 and 16 display as 1.12 in in Texas and 1.13 in in Coastal. Keep both readings out of drilling decisions. No template, orientation, mating hardware or stud quantity inferred.",
+      "readiness": "Conditional training check for integration review only. Do not populate a purchase list from the hole tally.",
+      "workedTests": [
+        {
+          "description": "Texas vs Coastal [holes, bolt circle in]",
+          "input": {
+            "item": 5,
+            "nps": 16,
+            "flanges": 2
+          },
+          "expected": [
+            16,
+            21.25
+          ],
+          "actual": [
+            16,
+            21.25
+          ],
+          "passed": true
+        },
+        {
+          "description": "Texas vs Coastal [holes, bolt circle in]",
+          "input": {
+            "item": 6,
+            "nps": 14,
+            "flanges": 2
+          },
+          "expected": [
+            12,
+            18.75
+          ],
+          "actual": [
+            12,
+            18.75
+          ],
+          "passed": true
+        },
+        {
+          "description": "Texas vs Coastal [holes, bolt circle in]",
+          "input": {
+            "item": 7,
+            "nps": 12,
+            "flanges": 1
+          },
+          "expected": [
+            12,
+            17.0
+          ],
+          "actual": [
+            12,
+            17.0
+          ],
+          "passed": true
+        },
+        {
+          "description": "Callout sum vs material list subtotal sum",
+          "input": {
+            "callouts": [
+              5,
+              5,
+              6,
+              6,
+              7
+            ]
+          },
+          "expected": 68,
+          "actual": 68,
+          "passed": true
+        },
+        {
+          "description": "Reject gasket substitution, excess holes",
+          "input": {
+            "gasketNps": [
+              16,
+              16,
+              14,
+              14,
+              12,
+              12
+            ]
+          },
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
