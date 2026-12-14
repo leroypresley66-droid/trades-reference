@@ -699,6 +699,91 @@
         }
       ],
       "wpsSubmissionLeadCalendarDays": 14
+    },
+    {
+      "id": "lanl-wps-3001-1-sc-r2-document-check-200703",
+      "roadmapId": "P2-W-05",
+      "topicFamily": "Procedure records and revision control",
+      "fieldQuestion": "Two phones show the same WPS number. How can the crew check the revision and supporting record list before using a printed copy?",
+      "sourceUrl": "https://engstandards.lanl.gov/esm/welding/welding_specs/3001-1-SC%20Rev_2.pdf#page=1",
+      "edition": "Los Alamos National Laboratory WPS 3001-1-SC, revision 2, March 13, 2007",
+      "section": "PDF pp. 1–2 of 2. Page 1 header, supporting PQR line, joint note and footer. Page 2 WPS number, revision and footer.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "source-checked",
+      "applicability": "Historical LANL GMAW-SC document identification exercise. Apply the job’s controlled document system and obtain the applicable procedure, GWS and WFP references. The example checks packet identity only.",
+      "units": {
+        "documentIds": "literal text, including suffixes",
+        "dates": "YYYY-MM-DD",
+        "elapsedTime": "calendar days",
+        "counts": "sheets and distinct record identifiers"
+      },
+      "observed": {
+        "issuer": "Los Alamos National Laboratory",
+        "wps": "3001-1-SC",
+        "revision": "2",
+        "sheetCount": 2,
+        "page1HeaderDate": "2007-03-13",
+        "page1FooterDate": "2007-03-27",
+        "page1SupportingPqrIds": [
+          "Z-WS-10-AO",
+          "Z-WS-10-AV",
+          "Z-WS-10-AH",
+          "Z-WS-10-B",
+          "Z-WS-10-E"
+        ],
+        "page2": "The number and revision repeat. Leave the unfilled header date unassigned."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+          "edition": "ASME suggested Form QW-482, footer (07/13)",
+          "section": "Sheet 1 header and sheet 2 continuation header and footer",
+          "accessedOn": "2026-12-13",
+          "finding": "The suggested layout separates organization, WPS number and date, revision and date, and supporting PQR numbers. The continuation identifies the WPS and revision. The form date cannot establish the job code edition."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://groups.google.com/g/materials-welding/c/mOCt-z4_vvU",
+        "edition": "Materials & Welding, Change in WPS & PQR, opening post by S. Kharwar, May 4, 2018",
+        "accessedOn": "2026-12-13",
+        "reported": "The writer described an inspector questioning an older material designation and asked about revising the WPS and PQR together.",
+        "use": "Document-control scenario only. No material assignment, PQR editing right or qualification decision is inferred from the thread."
+      },
+      "fieldChecklist": [
+        "Compare the issuer, job-controlled WPS number and revision on each sheet with the released copy. Keep the issue date, revision date, footer and phone save time in separate fields. Escalate mismatched or incomplete identifiers.",
+        "Read each supporting PQR identifier against the controlled list, including its suffix. Flag missing, extra and repeated references separately. Obtain the underlying records for review.",
+        "Keep both drafts and the original records when a number collides across devices. Compare revisions, changes and supporting links before confirming an update. Refer a changed technical variable to the responsible welding authority.",
+        "Retain the released revision, its approval and distribution record, the supporting record index and the affected weld IDs. Resolve discrepancies before relying on the packet."
+      ],
+      "integrationHandoff": "Keep local draft number/revision and save time separate from issuer, controlled document date, revision date, approval evidence and the supporting ID list. Preserve old drafts. Provide a comparison warning without assigning qualification status.",
+      "limitations": "Only the two WPS sheets and suggested form were inspected. The five references identify records, without proving their contents, validity or availability. Footer meaning, governing edition, variable changes, requalification and site authorization remain unresolved. No technical ranges or joint dimensions transferred. Link to originals only. Training scenarios are synthetic.",
+      "workedTests": [
+        {
+          "input": "Subtract the page 1 WPS header date from the printed page 1 footer date, in calendar days.",
+          "expected": 14,
+          "actual": 14,
+          "passed": true
+        },
+        {
+          "input": "Training only. Sheet 1 revision 2, sheet 2 revision 2, both numbered 3001-1-SC. Packet labels in order: Z-WS-10-E, Z-WS-10-B, Z-WS-10-AH, Z-WS-10-AV, Z-WS-10-AO.",
+          "expected": "2/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "actual": "2/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "passed": true
+        },
+        {
+          "input": "Training only. Sheet 1 revision 2, sheet 2 revision 2, both numbered 3001-1-SC. Packet labels in order: Z-WS-10-AO, Z-WS-10-AV, Z-WS-10-AH, Z-WS-10-B, Z-WS-10-AO.",
+          "expected": "2/2 sheet identifiers match. Missing Z-WS-10-E. Repeated Z-WS-10-AO.",
+          "actual": "2/2 sheet identifiers match. Missing Z-WS-10-E. Repeated Z-WS-10-AO.",
+          "passed": true
+        },
+        {
+          "input": "Training only. Sheet 1 revision 2, sheet 2 revision 1, both numbered 3001-1-SC. Packet labels in order: Z-WS-10-AO, Z-WS-10-AV, Z-WS-10-AH, Z-WS-10-B, Z-WS-10-E.",
+          "expected": "1/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "actual": "1/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
