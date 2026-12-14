@@ -2885,6 +2885,201 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "lincoln-860-l61-saw-pair-20250604",
+      "roadmapId": "P2-S-12",
+      "type": "SAW wire/flux pairing and publication-specific test evidence",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+      "edition": "Lincolnweld 860-EN-04/06/25, generated 2025-06-04; European manufacturer sheet",
+      "section": "PDF p. 1 Classification and Mechanical Properties, Typical, All Weld Metal; p. 2 Test Results disclaimer",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "applicability": "Lincoln Electric Lincolnweld 860 flux paired specifically with Lincolnweld L-61 electrode in SAW. Reference identification and publication comparison only. Mechanical values are typical all-weld-metal test results, not production acceptance limits or operating settings.",
+      "units": "Strength MPa and source ksi; impact J and source ft·lbf at stated °C/°F; elongation percent; stress relief °C/°F and hours.",
+      "fieldQuestion": "What evidence must stay attached to an 860/L-61 selection before it can be used as a settings reference?",
+      "consumable": {
+        "manufacturer": "Lincoln Electric",
+        "process": "SAW",
+        "electrode": "Lincolnweld L-61",
+        "electrodeClassification": "EM12K",
+        "flux": "Lincolnweld 860",
+        "fluxClassification": "EN ISO 14174 S A AB 1 56 AC H5",
+        "fluxElectrodeClassification": "AWS A5.17 / A5.23 F7A4-EM12K",
+        "diameterIn": null,
+        "polarity": null,
+        "position": null,
+        "configuration": null
+      },
+      "publications": [
+        {
+          "key": "860-en-20250604",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+          "edition": "860-EN-04/06/25 (2025-06-04)",
+          "section": "PDF p. 1",
+          "sha256": "71c015eff8ddbc0985d01193c021603b3907fa68e3fffdb9b874527ef5a9ed1a",
+          "market": "Europe",
+          "rows": [
+            {
+              "condition": "As welded",
+              "yieldMpa": 430,
+              "tensileMpa": 510,
+              "elongationPercent": 32,
+              "impact": [
+                {
+                  "temperatureC": 0,
+                  "joules": 100
+                },
+                {
+                  "temperatureC": -20,
+                  "joules": 60
+                },
+                {
+                  "temperatureC": -40,
+                  "joules": 40
+                }
+              ]
+            },
+            {
+              "condition": "Stress relieved",
+              "yieldMpa": 400,
+              "tensileMpa": 505,
+              "elongationPercent": 32,
+              "impact": [
+                {
+                  "temperatureC": -20,
+                  "joules": 115
+                }
+              ],
+              "stressReliefTemperatureC": null,
+              "stressReliefHours": null
+            }
+          ]
+        },
+        {
+          "key": "c110-202310-e5",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=214",
+          "edition": "C1.10 Issue 10/23, date on PDF p. 658",
+          "section": "PDF p. 214 / printed E-5, L-61 rows and footnotes 1–3",
+          "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+          "market": "US catalog",
+          "rows": [
+            {
+              "condition": "As-welded",
+              "pairClassification": "F7A4-EM12K-H8",
+              "yieldMpa": 410,
+              "yieldKsi": 59,
+              "tensileMpa": 500,
+              "tensileKsi": 72,
+              "elongationPercent": 31,
+              "impact": [
+                {
+                  "temperatureC": -40,
+                  "temperatureF": -40,
+                  "joules": 58,
+                  "ftLbf": 43
+                }
+              ]
+            },
+            {
+              "condition": "Stress-relieved",
+              "pairClassification": "F6P5-EM12K-H8",
+              "yieldMpa": 340,
+              "yieldKsi": 49,
+              "tensileMpa": 440,
+              "tensileKsi": 64,
+              "elongationPercent": 37,
+              "impact": [
+                {
+                  "temperatureC": -46,
+                  "temperatureF": -50,
+                  "joules": 222,
+                  "ftLbf": 164
+                }
+              ],
+              "stressReliefTemperatureC": 621,
+              "stressReliefTemperatureF": 1150,
+              "stressReliefHours": 1
+            }
+          ]
+        }
+      ],
+      "unreported": {
+        "currentA": null,
+        "voltageV": null,
+        "wireFeedSpeed": null,
+        "travelSpeed": null,
+        "depositionRate": null,
+        "ctwd": null,
+        "gas": null,
+        "dutyCycle": null
+      },
+      "evidence": "Both original publications downloaded and actual p. 1 / p. 214 rendered and visually inspected. European p. 2 inspected as text for its application-specific qualification caution. The European flux classification contains AC; this is not evidence of the polarity used for any mechanical test row. The US catalog separately identifies as-welded and stress-relieved pair classifications. The catalog references 0.2% offset yield measurement.",
+      "conflicts": [
+        {
+          "description": "Publication/market differences retained: AW yield 430 vs 410 MPa, tensile 510 vs 500 MPa, elongation 32 vs 31%, -40°C impact 40 vs 58 J. European SR time/temperature are unreported; do not copy the US 621°C/1 h condition to it.",
+          "resolution": "Keep each result bound to its edition and weld condition. Neither series invalidates the other without manufacturer clarification; do not average mechanical results or use either as a production limit."
+        }
+      ],
+      "originalChecklist": [
+        "Confirm exact flux trade name and electrode; do not substitute another L-61 pairing or generic neutral flux.",
+        "Retain publication/market, package/lot certificate and AW or SR condition separately; confirm any required heat treatment from the applicable evidence.",
+        "Obtain exact electrode diameter, polarity, configuration, extension and paired operating data before calculator use; leave absent fields unknown.",
+        "Compare project WPS and applicable qualification evidence before use. A product sheet alone does not establish WPS, welder or job qualification."
+      ],
+      "limitations": "No operating window, paired settings, procedure qualification or job approval is established. Neither sheet supplies diameter, polarity or electrical/travel settings for these rows. No averaging is applicable: these are mechanical test observations, not comparable parameter ranges. No rotary speed, heat input, deposition, duty or reverse-calculation guidance can be inferred. European H5 flux designation and US H8 pairing suffix remain source-specific. No licensed table or third-party artwork reproduced; facts and original checklist only.",
+      "readiness": "Reference-only consumables index handoff with source links and separate publication rows. Welding Settings must show unavailable for this pair until exact paired manufacturer operating data and applicability are verified. No app change or live availability claimed.",
+      "workedTests": [
+        {
+          "description": "US catalog AW impact unit pair: 58 J to nearest whole ft·lbf",
+          "input": {
+            "joules": 58,
+            "joulesPerFtLbf": 1.3558179483314003
+          },
+          "expected": 43,
+          "actual": 43,
+          "passed": true
+        },
+        {
+          "description": "US catalog SR impact unit pair: 222 J to nearest whole ft·lbf",
+          "input": {
+            "joules": 222,
+            "joulesPerFtLbf": 1.3558179483314003
+          },
+          "expected": 164,
+          "actual": 164,
+          "passed": true
+        },
+        {
+          "description": "US stress relief temperature conversion, nearest °F",
+          "input": {
+            "temperatureC": 621
+          },
+          "expected": 1150,
+          "actual": 1150,
+          "passed": true
+        },
+        {
+          "description": "US AW impact temperature conversion",
+          "input": {
+            "temperatureC": -40
+          },
+          "expected": -40,
+          "actual": -40,
+          "passed": true
+        },
+        {
+          "description": "European vs US AW impact difference at identical stated -40°C; preserve rather than average",
+          "input": {
+            "europeJ": 40,
+            "usJ": 58
+          },
+          "expected": 18,
+          "actual": 18,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
