@@ -393,3 +393,7 @@ P2-W-02 / P8-U-01 · v2.113 procedure generator builds preliminary drafts from 9
 ## December 13 user-approved pipefitting implementation
 
 P3-F-07 / P4-F-08 — v2.172 candidate implements separate fitting End A and End B points, connections, ports and gaps. Saves the named ends with the piece, retains old combined totals without inventing a split, and prevents the combined allowance from appearing as one joint gap in a procedure draft. Incomplete end reviews save as job drafts and cannot enter the saw list. See [implementation and remaining phases](pipefitting-implementation.md). Exact-head release and deployment evidence belongs in issue #20. Unequal-gap rolling layouts, tee geometry, angle fit-up, visual reference expansion and shop-sheet generation remain pending.
+
+## P8-U-01a — descriptive Tools directory candidate (December 14, 2026)
+
+Owner video review led to a bounded menu improvement: seven existing trade/reference routes now use descriptive cards and local keyword search, with clear and empty-result states. Existing category IDs, formula groups, stand-alone Codes, storage keys, calculations and saves are retained. This is not the eight-category reorganization under P8-U-08. Candidate v2.175; exact-head CI, phone-size offline navigation and release review required before marking live.
