@@ -193,6 +193,13 @@
     const label = document.createElement('small');
     label.textContent = entry.heading;
     result.append(label, entry.node.querySelector('p').cloneNode(true));
+    // Keep search and browse independent. A field guide has no archive of its own.
+    const guide = entry.node.querySelector(':scope > .code-field-guide');
+    if (guide) {
+      const copy = guide.cloneNode(true);
+      copy.open = first;
+      result.append(copy);
+    }
     attachReader(result, entry, search, first);
     return result;
   }
