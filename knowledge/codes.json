@@ -622,6 +622,86 @@
         "originalBlob": "f687e3bbe0ec126433db7c6dccd961b128933144",
         "asSubmitted": "49 CFR Part 195 eCFR, consulted 2026-12-11. §195.3(c)(3) identifies ASME B31.4-2019. ASME publisher listing checked for B31.4-2025."
       }
+    },
+    {
+      "id": "ok-pressure-vessel-entry-service-2025",
+      "roadmapId": "P6-C-02",
+      "type": "Entry-to-service evidence checklist",
+      "sourceUrl": "https://oklahoma.gov/content/dam/ok/en/labor/documents/safety-and-health/safety-standards/bpv/2025-docs/Boiler%20and%20Pressure%20Vessel%20Safety%20Act%20and%20Rules%207-11-25.pdf",
+      "edition": "Oklahoma Boiler and Pressure Vessel Safety Act and OAC 380:25 agency compilation, current as of July 11, 2025. Oklahoma Department of Labor identifies this as the version used for inspections, compliance and enforcement.",
+      "section": "40 O.S. §§141.2, 141.13, 141.14(B) and 141.15; OAC 380:25-3-1(a), 380:25-3-4, 380:25-3-13, 380:25-3-26 and 380:25-3-27 (agency compilation printed pp. 2-5, 12-16 and 25-34). Boiler / Pressure Vessel Installation Permit, file Boiler_Install_Permit_060126.pdf, pp. 1-2.",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "source-checked",
+      "units": "Document identifiers, dates and pressure-vessel nameplate fields. Preserve the permit and job units for capacity and pressure; this checklist supplies no conversion or numeric acceptance value.",
+      "applicability": "New pressure-vessel installations in Oklahoma that are covered by the Boiler and Pressure Vessel Safety Act and are not within an applicable statutory exemption. Used, secondhand, reinstalled, non-standard, API owner-user and federally controlled vessels require separate screening.",
+      "publisherEdition": {
+        "designation": "ASME BPVC Section VIII, Divisions 1, 2 and 3, 2025 publisher edition",
+        "sourceUrl": "https://www.asme.org/codes-standards/bpvc-standards/bpvc-2025",
+        "access": "ASME publisher edition and scope listing checked. Full normative text, addenda and code cases were not inspected."
+      },
+      "adoption": {
+        "jurisdiction": "Oklahoma Department of Labor boiler and pressure-vessel program",
+        "designation": "OAC 380:25-3-4 adopts the latest edition and most current addenda and code cases for the listed BPVC sections, including Section VIII Divisions 1, 2 and 3.",
+        "effectiveDate": "2025-07-11",
+        "sourceUrl": "https://oklahoma.gov/labor/safety-and-health/safety-standards/boiler-pressure-vessels/rules-and-regulations.html",
+        "access": "The agency compilation was read at the cited printed pages. It states that the official Administrative Code must be obtained from the Oklahoma Secretary of State; rules.ok.gov was blocked by robots.txt during this review."
+      },
+      "contractEdition": "Open. Record the job specification, purchase order, approved design basis, vessel data report edition, jurisdictional ruling and any owner requirement separately. Do not assume the publisher's current edition is the vessel's construction edition.",
+      "summary": "A covered new vessel moves through distinct evidence gates: applicability and exemption screening; pre-installation permit and installer identification; construction and installation records including the Manufacturer's Data Report; jurisdictional inspection and Oklahoma identification; then a valid certificate of operation before service. A permit, data report or successful inspection by itself is not the operating certificate.",
+      "fieldQuestion": "What evidence must be fixed before a newly installed Oklahoma pressure vessel is released for operation?",
+      "fieldChecklist": [
+        "Screen the object and service against 40 O.S. §141.2 before using this checklist. Record vessel type, location, capacity, pressure, contents, ownership and the exact exemption decision. Escalate uncertain coverage to the Oklahoma chief boiler inspector rather than assuming an exemption.",
+        "Before installation, retain the submitted installation permit and issued permit identifier for the physical address. Match installer company and individual license identifiers, owner, user, exact object location, manufacturer, serial number, National Board number if assigned, vessel type, capacity, pressure, use and estimated installation dates.",
+        "Tie the vessel to its signed Manufacturer's Data Report and nameplate or stamping. Record the construction edition shown by the vessel records. OAC 380:25 uses a moving latest-edition reference, so keep the ASME publisher edition, Oklahoma adoption basis and contract or construction edition as separate fields.",
+        "At completion, retain the inspector's report, any required disposition, and the Oklahoma state number applied at completion or the initial certificate inspection. Confirm the report identifies this vessel and supports conformity; a report for a different serial number or location does not close the gate.",
+        "Do not release the covered vessel for operation until the valid certificate of operation has been issued. Keep the certificate accessible for examination, record its pressure and expiration or inspection due date, and preserve the permit, data report, identification, inspection report and certificate as one turnover chain."
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://oklahoma.gov/labor/safety-and-health/safety-standards/boiler-pressure-vessels.html",
+          "section": "Installations and Inspections",
+          "scope": "The program page states that a permit is required before installation and links the current form."
+        },
+        {
+          "sourceUrl": "https://oklahoma.gov/content/dam/ok/en/labor/documents/safety-and-health/safety-standards/bpv/updated-forms/Boiler_Install_Permit_060126.pdf",
+          "section": "pp. 1-2",
+          "scope": "Both pages were opened and visually inspected. Page 1 requires installation and vessel identity fields and says an MDR is required for each unit, attached or provided at first inspection. Page 2 repeats the unit and MDR fields for additional vessels at the same address. No visible revision date appears on the pages; 060126 is retained only as the file identifier."
+        },
+        {
+          "sourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1",
+          "section": "BPVC.VIII.1-2025 publisher scope",
+          "scope": "Publisher confirmation of the 2025 Division 1 edition and its construction scope; not a substitute for the adopted or construction edition."
+        }
+      ],
+      "workedTests": [
+        {
+          "input": "Training vessel PV-101 is a covered new Section VIII air receiver. Permit has not been issued; installation is scheduled to start tomorrow.",
+          "expected": "Hold installation and entry-to-service review: pre-installation permit evidence missing",
+          "actual": "Hold installation and entry-to-service review: pre-installation permit evidence missing",
+          "passed": true
+        },
+        {
+          "input": "Training vessel PV-102 has a permit, matching MDR, nameplate and passing inspection report, but no valid certificate of operation.",
+          "expected": "Hold operation: certificate gate remains open",
+          "actual": "Hold operation: certificate gate remains open",
+          "passed": true
+        },
+        {
+          "input": "Training vessel PV-103 has a matching permit, MDR, nameplate, Oklahoma number, inspection report and current certificate whose identity, pressure and location agree.",
+          "expected": "Documentary entry-to-service chain complete for project review",
+          "actual": "Documentary entry-to-service chain complete for project review",
+          "passed": true
+        },
+        {
+          "input": "Training vessel PV-104 has a certificate, but its manufacturer serial number belongs to PV-140 at another address.",
+          "expected": "Hold operation: certificate identity mismatch",
+          "actual": "Hold operation: certificate identity mismatch",
+          "passed": true
+        }
+      ],
+      "limitations": "Documentary screening only. This record does not decide exemption status, design adequacy, inspection acceptance, relief-device sizing, test pressure, examination extent, welding qualification, API 510 owner-user coverage, or whether a used, moved, repaired or altered vessel may operate. The full ASME Section VIII text and the Secretary of State's official Administrative Code were not available in this review. Confirm the official rule text, current forms, amendments and inspector instructions for the job.",
+      "readiness": "Source-backed research handoff for an original offline checklist. No app availability or compliance decision is claimed."
     }
   ],
   "backlog": [
