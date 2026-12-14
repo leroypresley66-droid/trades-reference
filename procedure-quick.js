@@ -64,7 +64,7 @@ const procedureQuick = (() => {
     const wall = sizeIndex < 0 ? undefined : pipeWalls[source.schedule]?.[sizeIndex];
     if (wall > 0) pgSet($('pg_thick'),wall + ' in');
     const label = [source.label, source.nps && 'NPS ' + source.nps, source.schedule && 'Sch ' + source.schedule,
-      source.plannedGap && 'Spool calculator gap ' + source.plannedGap].filter(Boolean).join(' · ');
+      source.plannedGap && 'Spool calculator gap ' + source.plannedGap, source.allowanceNote].filter(Boolean).join(' · ');
     setJoint({key:jointKey(folderId,link),label});
     pgLoad();
     renderPasses();

@@ -264,6 +264,7 @@ const jobFolderPicker = (() => {
     const anchor = weld ? card.querySelector('#recResult + .warn') : card.querySelector('.hydReadout') || result;
     anchor.after(save, message);
     function hasResult() {
+      if(cardId==='fitCard'&&$('fitEndMode').value==='ends'&&result.textContent.trim())return true;
       if (cardId === 'rollingCard') return result.dataset.calculated === 'true' && !!result.textContent.trim();
       if (weld) return !!result.textContent.trim() && !!$('industrialMaterial').value && !!$('industrialThickness').value;
       if (!weld && cardId !== 'hydVelocityCard') return !!result.querySelector('tbody tr');

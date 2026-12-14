@@ -434,6 +434,7 @@ const spoolCutList = (() => {
     }
   }
   function weldable(piece,end) {
+    if(piece.task.card==='fitCard'&&cutEnds.named(piece.task.values))return ['weld','socket'].includes(piece.task.values['fitConnection'+end]);
     return piece.task.card !== 'threadCard' && !(piece.task.card === 'fitCard' && isThreadedFit(piece.task.values['fit'+end]));
   }
   function jointInfo(folder,link) {
@@ -484,7 +485,7 @@ const spoolCutList = (() => {
       if (!folder) { feedback.textContent = ' Choose a job folder on Home, then return to this cut.'; return; }
       const task = calculatorTasks.capture(cardId), unit = spec.unit ? $(spec.unit).value : 'in';
       const source = duplicate?.folderId === folder.id && duplicate.piece.task.card === cardId ? duplicate : null;
-      const ends = table.dataset.ends || spec.ends.map((id,i) => {
+      const ends = cardId==='fitCard'&&cutEnds.named(task.values)?['A','B'].map(end=>cutEnds.label(task.values,end)+' '+unit).join(' / '):table.dataset.ends || spec.ends.map((id,i) => {
         const type = $(spec.types[i]);
         const description = cardId === 'rollingCard' && type.disabled ? $('angle').value + '° elbow' : type.selectedOptions[0]?.textContent;
         return 'End ' + (i ? 'B' : 'A') + ' · ' + description + ' · ' + $(id).value + ' ' + unit;
@@ -545,9 +546,11 @@ const spoolCutList = (() => {
     const label = jointInfo(folder,link);
     const piece = getEntry(folder,link.spoolId).spool.pieces.find(item => item.id === link.pieceId);
     const {card,values} = piece.task;
-    const gap = values[cards[card].gap];
+    const gap = card==='fitCard'?(cutEnds.named(values)?values['fitEndGap'+link.end]:null):values[cards[card].gap];
+    const combined=card==='fitCard'&&!cutEnds.named(values)?values.fitGap:null;
     return {label,nps:values[cards[card].size],schedule:piece.schedule,
-      plannedGap:gap ? gap + ' ' + piece.unit : ''};
+      plannedGap:gap!==null&&gap!==undefined&&gap!==''?gap+' '+piece.unit:'',
+      allowanceNote:combined!==null&&combined!==undefined?'Combined piece allowance '+combined+' '+piece.unit+' · end split unknown':''};
   }
   function activePlannedLengths(folder = readJobFolders().find(f=>f.id===activeJob.currentId())) {
     const spool = entries(folder).find(e=>e.spool.id===list.value)?.spool;

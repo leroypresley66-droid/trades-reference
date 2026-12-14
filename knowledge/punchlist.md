@@ -389,3 +389,7 @@ P2-W / P8-U-01 · v2.111. Fill supported empty fields together and retain entere
 P2-S-08 / P2-W-02 · v2.112 procedure generator consumes settings record lincoln-techrod-308-308l-16-smaw-202508, register blob 274978b44dfd653146ba59f0a0cf01779b1316e8. Same-grade stainless SMAW drafts offer four Tech-Rod sizes, source-linked typical current ranges and compatible polarity. Browser cases cover size changes, downhill and dissimilar-metal exclusions, operator overrides and saved drafts. Broader process and alloy coverage remains open.
 
 P2-W-02 / P8-U-01 · v2.113 procedure generator builds preliminary drafts from 91 user-supplied test-table rows or six custom columns. Source ID, coupon dimensions, fillers, notes and later user entries are retained separately. Test identifiers do not establish qualification.
+
+## December 13 user-approved pipefitting implementation
+
+P3-F-07 / P4-F-08 — v2.172 candidate implements separate fitting End A and End B points, connections, ports and gaps. Saves the named ends with the piece, retains old combined totals without inventing a split, and prevents the combined allowance from appearing as one joint gap in a procedure draft. Incomplete end reviews save as job drafts and cannot enter the saw list. See [implementation and remaining phases](pipefitting-implementation.md). Exact-head release and deployment evidence belongs in issue #20. Unequal-gap rolling layouts, tee geometry, angle fit-up, visual reference expansion and shop-sheet generation remain pending.
