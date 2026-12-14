@@ -1414,12 +1414,13 @@
       "roadmapId": "P3-F-06",
       "type": "Manufacturer drawing and field fit check",
       "sourceUrl": "https://www.bray.com/docs/default-source/specifications/weights-dimensions/series-30-31-weights-dimensions.pdf#page=1",
-      "section": "PDF p. 1 (printed p. 6), NPS 4 / DN 100 rows and Series 30 Wafer and Series 31 Lug views, dimensions B and K.",
+      "section": "PDF p. 1 (printed p. 6), NPS 2–12 / DN 50–300 rows and Series 30 Wafer and Series 31 Lug views, dimensions B and K.",
       "edition": "Bray International SR Drawing #30/31-2/12-in, issue mark 03_2019.",
-      "verifiedOn": "2026-12-10",
-      "accessedOn": "2026-12-10",
-      "verificationStatus": "source-checked",
-      "applicability": "Standard Bray Series 30 wafer and Series 31 lug resilient-seated butterfly valves, NPS 4 (DN 100), from the identified reference drawing. Confirm exact ordered series, seat, facing and certified dimension drawing before spool fabrication or replacement.",
+      "verifiedOn": "2026-12-14",
+      "accessedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "sourceFileSha256": "33d31999f1c182ae99549c46c71f3c2da8a8348d8a9a481f21da560e25a45c9c",
+      "applicability": "Standard Bray Series 30 wafer and Series 31 lug resilient-seated butterfly valves, NPS 2–12 (DN 50–300), from the identified reference drawing. Confirm the exact ordered series, size, seat, facing and certified dimension drawing before spool fabrication or replacement.",
       "units": {
         "valveSize": "NPS in / DN mm (nominal designations)",
         "faceToFace": "in / mm",
@@ -1432,14 +1433,100 @@
         "faceToFaceBIn": 2,
         "faceToFaceBMm": 50.8,
         "discChordKIn": 3.57,
-        "discChordKMm": 91
+        "discChordKMm": 91,
+        "note": "Retained NPS 4 object for compatibility with the original record; use dimensionRows for the complete published range."
       },
-      "evidence": "On both plan views B spans the face-to-face thickness in the flow direction. K is identified by the sheet as the disc chord at the valve face. Use the nominal dimensions as two separate checks. Bray's installation manual, §§3–4, compares the fully open disc chord with the adjacent flange ID and calls for checking full rotation with the valve centered.",
-      "corroboration": [
-        "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5",
-        "https://www.bray.com/valves-actuators-controls/butterfly-valves/resilient-seated/series-30-31-resilient-seated-butterfly-valve"
+      "dimensionRows": [
+        {
+          "nps": "2",
+          "dn": 50,
+          "faceToFaceBIn": 1.62,
+          "faceToFaceBMm": 41.2,
+          "discChordKIn": 1.32,
+          "discChordKMm": 34
+        },
+        {
+          "nps": "2-1/2",
+          "dn": 65,
+          "faceToFaceBIn": 1.75,
+          "faceToFaceBMm": 44.5,
+          "discChordKIn": 1.91,
+          "discChordKMm": 49
+        },
+        {
+          "nps": "3",
+          "dn": 80,
+          "faceToFaceBIn": 1.75,
+          "faceToFaceBMm": 44.5,
+          "discChordKIn": 2.55,
+          "discChordKMm": 65
+        },
+        {
+          "nps": "4",
+          "dn": 100,
+          "faceToFaceBIn": 2,
+          "faceToFaceBMm": 50.8,
+          "discChordKIn": 3.57,
+          "discChordKMm": 91
+        },
+        {
+          "nps": "5",
+          "dn": 125,
+          "faceToFaceBIn": 2.12,
+          "faceToFaceBMm": 54,
+          "discChordKIn": 4.63,
+          "discChordKMm": 118
+        },
+        {
+          "nps": "6",
+          "dn": 150,
+          "faceToFaceBIn": 2.12,
+          "faceToFaceBMm": 54,
+          "discChordKIn": 5.45,
+          "discChordKMm": 138
+        },
+        {
+          "nps": "8",
+          "dn": 200,
+          "faceToFaceBIn": 2.5,
+          "faceToFaceBMm": 63.5,
+          "discChordKIn": 7.45,
+          "discChordKMm": 189
+        },
+        {
+          "nps": "10",
+          "dn": 250,
+          "faceToFaceBIn": 2.5,
+          "faceToFaceBMm": 63.5,
+          "discChordKIn": 9.53,
+          "discChordKMm": 242
+        },
+        {
+          "nps": "12",
+          "dn": 300,
+          "faceToFaceBIn": 3,
+          "faceToFaceBMm": 76.2,
+          "discChordKIn": 11.47,
+          "discChordKMm": 291
+        }
       ],
-      "fieldQuestion": "How much axial space does this specific 4 in butterfly valve occupy, and can the disc clear both adjoining bores?",
+      "evidence": "On both drawing views B spans the face-to-face thickness in the flow direction. The sheet identifies K as the disc chord at the valve face. Use B and K as separate checks. Bray's installation manual, §§3–4, requires the full-open critical disc chord to be less than the adjacent pipe-flange inside diameter and calls for a full close-to-open rotation check with the valve centered.",
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5",
+          "edition": "Bray Resilient Seated Butterfly Valves Installation, Operation and Maintenance Manual, copyright 2025; no revision identifier printed; 36 pages; downloaded 2026-12-14",
+          "section": "PDF p. 5, §§3.0–3.1.2; PDF pp. 10–11, §4.1 and Figures 1–4",
+          "finding": "The critical full-open disc chord must be less than the adjacent pipe-flange ID. Installation includes centering the valve and repeating full close-to-open travel to verify clearance.",
+          "sourceFileSha256": "22894baf1414180505e3534ce54d0bf087a5378faba0db8237dd116c263020b9"
+        },
+        {
+          "sourceUrl": "https://www.bray.com/valves-actuators-controls/butterfly-valves/resilient-seated/series-30-31-resilient-seated-butterfly-valve",
+          "edition": "Current manufacturer product page accessed 2026-12-14",
+          "section": "Series 30/31 product identification",
+          "finding": "Identifies Series 30 as wafer and Series 31 as lug resilient-seated butterfly valves."
+        }
+      ],
+      "fieldQuestion": "For a Bray Series 30/31 valve from NPS 2 through 12, how much axial space does the valve occupy and will its full-open disc chord clear the smallest adjoining bore?",
       "fieldChecklist": [
         "Identify the actual valve by series and size. Reserve nominal dimension B between the mating faces for the valve body. Confirm the required installed spacing, flange details and any sealing allowances from the approved drawing and applicable instructions.",
         "Measure the smallest opening that the disc sees on each side, including restrictions at lining, flange throat or adjoining piping. Compare the smaller measured opening with dimension K in the same units. A zero or negative diametral difference fails the preliminary screen.",
@@ -1450,29 +1537,23 @@
         "section": "Post #4, 2024-01-15",
         "observation": "Contributor mk3223 highlighted potential disc interference at an adjoining flange or gasket. This motivated the check. Bray's instructions control the listed models and any sealing decision."
       },
-      "access": "Public two-sheet manufacturer PDF. Rendered and inspected PDF page 1 at readable resolution. The sheet marks the drawings as reference only and directs users to Bray ES drawings. No redistribution permission established; link to the original.",
-      "limitations": "No sheet tolerances, minimum installation margin, full disc sweep envelope, or order-specific bolt lengths established by this record. Worked bore values are original example inputs. Positive difference is a nominal diametral screen, with actual clearance dependent on alignment, tolerances and a full disc-travel check. Keep publisher-rounded millimetres at their stated precision.",
-      "readiness": "Source-linked identification and measurement card for review. No universal butterfly valve takeoff or swap approval.",
+      "access": "The public two-sheet manufacturer drawing and 36-page manufacturer manual were downloaded; drawing p. 1 and manual pp. 5 and 10–11 were rendered and inspected at readable resolution. The drawing says it is for reference and directs users to Bray ES drawings. No reproduction permission established; retain links rather than copying publisher figures.",
+      "limitations": "No drawing tolerances, minimum acceptable clearance margin, full disc sweep envelope, or order-specific installed dimension are established by this record. Worked bore values are original example inputs. A positive bore-minus-K result is only a nominal diametral screen; actual clearance still depends on exact ordered construction, alignment, tolerances and the required full travel check. Keep publisher-rounded millimetres at their stated precision. Values do not transfer to another valve series or manufacturer.",
+      "readiness": "Ready as a source-linked Series 30/31 NPS 2–12 identification and preliminary fit-check card. No universal butterfly-valve takeoff, interchangeability decision or installation approval.",
       "workedTests": [
         {
-          "description": "Convert B and K to the precision printed in the manufacturer metric table",
+          "description": "NPS 4 independent conversion of B and K using exactly 25.4 mm/in, compared with the separately printed metric row",
           "input": {
             "faceToFaceIn": 2,
             "chordIn": 3.57,
             "mmPerIn": 25.4
           },
-          "expected": [
-            50.8,
-            91
-          ],
-          "actual": [
-            50.8,
-            91
-          ],
+          "expected": "50.8 mm exact B; 90.678 mm calculated K; sheet prints 50.8 mm and 91 mm",
+          "actual": "50.8 mm exact B; 90.678 mm calculated K; sheet prints 50.8 mm and 91 mm",
           "passed": true
         },
         {
-          "description": "Smallest adjacent bore minus K; only a strictly positive value clears the nominal screen",
+          "description": "NPS 4 bore-minus-K boundary cases; only a strictly positive value clears the nominal screen",
           "input": {
             "leftAndRightBoreIn": [
               [
@@ -1490,30 +1571,21 @@
             ],
             "discChordIn": 3.57
           },
-          "expected": {
-            "differenceIn": [
-              0.03,
-              0,
-              -0.07
-            ],
-            "passes": [
-              true,
-              false,
-              false
-            ]
-          },
-          "actual": {
-            "differenceIn": [
-              0.03,
-              0,
-              -0.07
-            ],
-            "passes": [
-              true,
-              false,
-              false
-            ]
-          },
+          "expected": "0.03 in passes; 0.00 in fails; -0.07 in fails",
+          "actual": "0.03 in passes; 0.00 in fails; -0.07 in fails",
+          "passed": true
+        },
+        {
+          "description": "Check all nine B and K inch values against the separately printed metric rows; report the maximum absolute rounding difference",
+          "expected": "B maximum 0.152 mm; K maximum 0.486 mm",
+          "actual": "B maximum 0.152 mm; K maximum 0.486 mm",
+          "passed": true
+        },
+        {
+          "description": "NPS 6 field-screen examples using K = 5.45 in and the smaller of two measured adjoining bores",
+          "input": "5.50/5.60 in, 5.45/5.60 in and 5.40/5.60 in bore pairs",
+          "expected": "0.05 in passes; 0.00 in fails; -0.05 in fails",
+          "actual": "0.05 in passes; 0.00 in fails; -0.05 in fails",
           "passed": true
         }
       ]
