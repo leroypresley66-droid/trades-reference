@@ -176,6 +176,7 @@ const consumableIndex = (() => {
 
   // Only explicitly reviewed records with separately published endpoints enter this view.
   const publishedStickIds = new Set(['lincoln-excalibur-7018mr-smaw-average-2014-2023']);
+  const reviewedProductIds = new Set(['national-standard-viking-er70s6-045-gmaw-undated']);
   const publishedStickReferences = new Map();
   function addPublishedStickRanges(record) {
     for (const match of record.currentRanges) {
@@ -236,6 +237,61 @@ const consumableIndex = (() => {
       entries.push({panel, matches});
       results.append(panel);
     }
+  }
+
+  function addReviewedProduct(record) {
+    if (record.classification !== 'ER70S-6' || record.process !== 'GMAW' ||
+        record.diameterIn !== 0.045 || record.polarity !== 'DCEP' ||
+        !Array.isArray(record.operatingRanges) || !record.operatingRanges.length ||
+        record.shieldingGasEvidence?.parameterBinding !== null) return;
+    const positions = record.positionsForOperatingRanges || [];
+    if (!positions.includes('Flat') || !positions.includes('Horizontal')) return;
+    const ranges = record.operatingRanges.filter(row => row.transferMode &&
+      row.wireFeedInMin?.length === 2 && row.voltageV?.length === 2 &&
+      row.approximateCurrentA?.length === 2);
+    if (ranges.length !== record.operatingRanges.length) return;
+
+    const title = record.product + ' · ' + record.classification + ' · 0.045 in';
+    const panel = element('details', '');
+    const summary = element('summary', title);
+    const identity = element('p', record.manufacturer + ' · GMAW · DCEP · Flat / Horizontal · CTWD 0.75 in');
+    const unknown = element('p', 'Operating-table shielding gas: unknown. The manufacturer product-wide gas list is not bound to either published range.');
+    unknown.className = 'warn';
+    const table = document.createElement('table');
+    table.className = 'quick-settings';
+    const heading = table.createTHead().insertRow();
+    for (const label of ['Mode', 'Feed IPM', 'Volts', 'Approx. amps']) heading.append(element('th', label));
+    const body = table.createTBody();
+    for (const row of ranges) {
+      const line = body.insertRow();
+      for (const value of [row.transferMode, row.wireFeedInMin.join('–'),
+        row.voltageV.join('–'), row.approximateCurrentA.join('–')]) line.insertCell().textContent = value;
+    }
+    const gases = element('p', 'Product-wide gas evidence only: ' +
+      record.shieldingGasEvidence.productPageAndCatalog.join('; ') + '. ' +
+      record.shieldingGasEvidence.datasheetConflict);
+    const limits = element('p', 'Single-publication ranges, not paired setpoints. Do not assign a gas, interpolate amperage, average transfer modes, or use these values as a WPS or automatic equipment setting.');
+    const sources = element('div', 'Sources: ');
+    const primary = sourceLink(record.sourceUrl);
+    primary.textContent = record.edition + ' · ' + record.section;
+    sources.append(primary);
+    for (const source of record.supplementalSources || []) {
+      sources.append(document.createTextNode(' · '));
+      const link = sourceLink(source.sourceUrl);
+      link.textContent = source.edition + ' · ' + source.section;
+      sources.append(link);
+    }
+    panel.append(summary, identity, unknown, table, gases, limits, sources);
+    const terms = normalize([title, record.manufacturer, record.process, 'MIG', record.polarity,
+      ...positions, ...ranges.map(row => row.transferMode),
+      ...record.shieldingGasEvidence.productPageAndCatalog].join(' '));
+    const matches = (raw, token) => {
+      if (/^(?:\d+\.\d+|\.\d+)$/.test(raw)) return Number(raw) === record.diameterIn;
+      if (raw === 'ac' || raw === 'dcep' || raw === 'dcen') return raw === record.polarity.toLowerCase();
+      return terms.includes(token);
+    };
+    entries.push({panel, matches});
+    results.append(panel);
   }
 
   function showStickRange() {
@@ -305,6 +361,9 @@ const consumableIndex = (() => {
       }
       if (publishedStickIds.has(record.id) && record.verificationStatus === 'independently validated') {
         addPublishedStickRanges(record);
+      }
+      if (reviewedProductIds.has(record.id) && record.verificationStatus === 'source-checked') {
+        addReviewedProduct(record);
       }
     }
     filter();
