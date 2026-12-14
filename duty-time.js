@@ -16,41 +16,53 @@ function dutyWireEstimate(profile,wfs,voltage) {
 function dutyCalculate() {
   const out=$('dutyResult'),machine=$('dutyMachine').value,supply=$('dutySupply').value;
   const volts=Number($('dutyV').value),input=Number($('dutyA').value),wire=$('dutyMode').value==='wire';
+  const measuredText=wire?$('dutyMeasuredA').value.trim():'';
+  const measured=measuredText===''?null:Number(measuredText);
   out.replaceChildren();
   function line(message){const p=document.createElement('p');p.textContent=message;out.append(p);}
   function link(url,title){const a=document.createElement('a');a.href=url;a.textContent=title;const p=document.createElement('p');p.append(a);out.append(p);}
   if(![volts,input].every(n=>Number.isFinite(n)&&n>0)){line('Enter positive arc voltage and '+(wire?'wire speed.':'current.'));return;}
+  if(wire && measuredText!=='' && !(Number.isFinite(measured)&&measured>0)){line('Measured amperage must be a positive number or blank.');return;}
   const d=dutyRatings[machine],rows=d?.[supply],profile=$('dutyWire').value;
   const xmtSingle=machine==='Miller XMT 400 ArcReach' && ['1low','1high'].includes(supply);
-  let amps=input;
+  let amps=measured??input;
   if(wire){
-    if(!profile){line('Select a wire setup matching your electrode and shielding gas, or enter measured amperage.');return;}
-    if(profile==='field' && machine!=='Miller XMT 400 ArcReach'){line('These field readings are from the XMT 400 ArcReach. Select a matching wire chart or enter measured amperage.');return;}
-    const estimate=dutyWireEstimate(profile,input,volts);
-    if(estimate.observations){
-      line('Reported field observations at '+input+' IPM:');
-      for(const point of estimate.observations)line(point.d+' in pipe · '+point.a+' A · '+point.v+' V');
-      line('Enter measured current to calculate a duty schedule for your setup.');
-      return;
-    }
-    if(estimate.ambiguous){
-      line('Bracketing field observations disagree on current. Enter measured current.');
-      return;
-    }
-    if(!estimate.amps){line('The '+profileName()+' current data cover '+estimate.range.join('–')+' IPM. Select a matching wire setup or enter measured amperage.');if(d?.source)link(d.source,'Machine rating');return;}
-    amps=estimate.amps;
-    const feed=estimate.interpolated?'interpolated between '+estimate.lowFeed+' and '+estimate.highFeed+' IPM':estimate.lowFeed+' IPM';
-    const voltageRange=[...new Set([estimate.minV,estimate.maxV].map(n=>+n.toFixed(1)))].join('–');
-    line('Estimated current: about '+amps+' A from '+profileName()+' ('+feed+', '+voltageRange+' V).');
-    if(profile!=='field')link(wireCharts[profile].source,wireChartLabel(wireCharts[profile]));
-    if(!estimate.comparable){
-      line('Entered voltage is outside the reference at this wire feed. No duty schedule from this estimate. Enter measured current.');
-      if(d?.source)link(d.source,'Machine documentation');
-      return;
+    let estimate=null;
+    if(!profile){
+      if(measured===null){line('Select a wire setup matching your electrode and shielding gas, or enter measured amperage.');return;}
+      line('No wire chart selected. The duty schedule uses measured current and arc voltage only.');
+    }else if(profile==='field' && machine!=='Miller XMT 400 ArcReach'){
+      if(measured===null){line('These field readings are from the XMT 400 ArcReach. Select a matching wire chart or enter measured amperage.');return;}
+      line('The selected field readings do not apply to this machine. They are excluded from the duty calculation.');
+    }else{
+      estimate=dutyWireEstimate(profile,input,volts);
+      if(estimate.observations){
+        line('Reported field observations at '+input+' IPM:');
+        for(const point of estimate.observations)line(point.d+' in pipe · '+point.a+' A · '+point.v+' V');
+        if(measured===null){line('Enter measured current to calculate a duty schedule for your setup.');return;}
+      }else if(estimate.ambiguous){
+        line('Bracketing field observations disagree on current.');
+        if(measured===null){line('Enter measured current to calculate a duty schedule.');return;}
+      }else if(!estimate.amps){
+        line('The '+profileName()+' current data cover '+estimate.range.join('–')+' IPM. No current was estimated outside that range.');
+        if(measured===null){if(d?.source)link(d.source,'Machine rating');return;}
+      }else{
+        if(measured===null)amps=estimate.amps;
+        const feed=estimate.interpolated?'interpolated between '+estimate.lowFeed+' and '+estimate.highFeed+' IPM':estimate.lowFeed+' IPM';
+        const voltageRange=[...new Set([estimate.minV,estimate.maxV].map(n=>+n.toFixed(1)))].join('–');
+        line('Estimated current: about '+estimate.amps+' A from '+profileName()+' ('+feed+', '+voltageRange+' V).');
+        if(profile!=='field')link(wireCharts[profile].source,wireChartLabel(wireCharts[profile]));
+        if(!estimate.comparable){
+          line('Entered voltage is outside the reference at this wire feed.');
+          if(measured===null){line('No duty schedule from this estimate. Enter measured current.');if(d?.source)link(d.source,'Machine documentation');return;}
+          line('The estimated current is excluded from the duty calculation.');
+        }
+      }
     }
   }
   function profileName(){return profile==='field'?'field readings':wireCharts[profile].product;}
   if(!rows){line('No published rating on file for this machine and input supply. Check its nameplate or manual.');if(d?.source)link(d.source,'Machine documentation');return;}
+  line(wire?(measured===null?'Using estimated current: '+amps+' A at '+volts+' V · '+input+' IPM.':'Using measured current: '+amps+' A at '+volts+' V · '+input+' IPM.'):'Using measured current: '+amps+' A at '+volts+' V.');
   const rated=dutyPoint(rows,amps,volts);
   // OM-295626 §4-9 uses logarithmic axes. Read the straight 8 AWG single-phase
   // segment between its 300 A / 40% and 190 A / 100% endpoints. Round down in 5% steps.
@@ -68,8 +80,8 @@ function dutyCalculate() {
   }else{
     if(curveDuty!==null){
       line('Current-only estimate at the manual’s rated load: '+schedule(curveDuty)+'.');
-      line('The factory 8 AWG single-phase current curve does not establish a weld time at your '+volts+' V / '+amps+' A'+(wire?' estimated.':'.'));
-    }else line('No verified weld time for '+volts+' V at '+amps+' A'+(wire?' estimated.':'.'));
+      line('The factory 8 AWG single-phase current curve does not establish a weld time at your '+volts+' V / '+amps+' A'+(wire&&measured===null?' estimated.':'.'));
+    }else line('No verified weld time for '+volts+' V at '+amps+' A'+(wire&&measured===null?' estimated.':'.'));
     line('Published load points: '+rows.map(r=>r[0]+' A / '+r[1]+' V at '+r[2]+'%').join(', ')+'.');
     if(volts>Math.max(...rows.map(r=>r[1])))line('Entered voltage exceeds the duty-cycle table for this supply.');
   }
@@ -81,8 +93,9 @@ function dutyCalculate() {
   function update(){
     const wire=mode.value==='wire';
     $('dutyWireLabel').hidden=!wire;
+    $('dutyMeasuredLabel').hidden=!wire;
     $('dutyInputLabel').textContent=wire?'Wire speed (IPM)':'Measured amperage (A)';
-    if(mode.value!==lastMode){$('dutyA').value='';lastMode=mode.value;}
+    if(mode.value!==lastMode){$('dutyA').value='';$('dutyMeasuredA').value='';lastMode=mode.value;}
     if($('dutyV').value && $('dutyA').value)dutyCalculate();
     else $('dutyResult').replaceChildren();
   }

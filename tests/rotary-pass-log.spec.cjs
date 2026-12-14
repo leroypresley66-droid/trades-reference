@@ -168,8 +168,9 @@ test('14-inch cap setup goes through duty and both timed beads survive offline r
   await gas.selectOption('c25');
   await expect(page.locator('#planResult')).toContainText('Measured reference travel · 6.24 in/min');
   await page.locator('#planToDuty').click();
-  await expect(page.locator('#dutyMode')).toHaveValue('amps');
-  await expect(page.locator('#dutyA')).toHaveValue('175');
+  await expect(page.locator('#dutyMode')).toHaveValue('wire');
+  await expect(page.locator('#dutyA')).toHaveValue('291');
+  await expect(page.locator('#dutyMeasuredA')).toHaveValue('175');
   await expect(page.locator('#dutyV')).toHaveValue('25.4');
   await expect(page.locator('#dutyResult')).toContainText('weld');
   await page.locator('#dutyToLog').click();
