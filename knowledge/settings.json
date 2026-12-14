@@ -2063,7 +2063,7 @@
       "accessedOn": "2026-12-12",
       "verifiedOn": "2026-12-12",
       "verificationStatus": "source-checked; original tables visually checked",
-      "integrationStatus": "pending independent integration review",
+      "integrationStatus": "independently verified for evidence-only integration; calculator use withheld",
       "manufacturer": "Lincoln Electric",
       "product": "Lincoln 71",
       "productCode": "ED038162",
@@ -2699,6 +2699,192 @@
           }
         ]
       }
+    },
+    {
+      "id": "national-standard-viking-er70s6-045-gmaw-undated",
+      "roadmapId": "P2-S-12",
+      "type": "manufacturer operating ranges",
+      "sourceUrl": "https://nsarc.com/content/product-pdfs/Viking.pdf#page=2",
+      "edition": "Undated two-page Viking ER70S-6 datasheet; revision and publication date not printed",
+      "section": "PDF p. 1, product applicability and shielding-gas list; PDF p. 2, Typical Welding Parameters (MIG), 0.045 in row",
+      "pageCount": 2,
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "source-checked",
+      "sourceInspection": "Both actual PDF pages visually inspected on 2026-12-14",
+      "integrationStatus": "pending independent integration review",
+      "manufacturer": "National Standard / NS ARC",
+      "product": "Viking copper-coated welding wire",
+      "currentProductNumber": "1010918",
+      "classification": "ER70S-6",
+      "classificationClaims": [
+        "AWS A5.18",
+        "ASME SFA-A5.18",
+        "CWB W48: B-G 49A 3 C1 S6"
+      ],
+      "process": "GMAW",
+      "material": "Carbon steel applications; exact base grade is not specified by the operating table",
+      "diameterIn": 0.045,
+      "polarity": "DCEP",
+      "positionsForOperatingRanges": [
+        "Flat",
+        "Horizontal"
+      ],
+      "productPositionClaim": "Page 1 says all-position welding is possible when the correct gas, process and parameters are used; the published operating table itself is headed Flat and Horizontal.",
+      "ctwdIn": 0.75,
+      "nominalCtwdMmCalculated": 19.05,
+      "units": {
+        "wireFeed": "in/min; calculated cm/min retained separately",
+        "voltage": "V",
+        "approximateCurrent": "A",
+        "ctwd": "in; calculated mm retained separately",
+        "gasFlow": "CFH; calculated L/min retained separately"
+      },
+      "operatingRanges": [
+        {
+          "transferMode": "Short circuit",
+          "wireFeedInMin": [
+            125,
+            450
+          ],
+          "wireFeedCmMinCalculated": [
+            317.5,
+            1143
+          ],
+          "voltageV": [
+            19,
+            25
+          ],
+          "approximateCurrentA": [
+            125,
+            225
+          ]
+        },
+        {
+          "transferMode": "Spray",
+          "wireFeedInMin": [
+            350,
+            500
+          ],
+          "wireFeedCmMinCalculated": [
+            889,
+            1270
+          ],
+          "voltageV": [
+            27,
+            31
+          ],
+          "approximateCurrentA": [
+            250,
+            350
+          ]
+        }
+      ],
+      "shieldingGasEvidence": {
+        "productPageAndCatalog": [
+          "100% CO2",
+          "75–95% Ar / balance CO2",
+          "95–98% Ar / balance O2"
+        ],
+        "gasFlowCfh": [
+          35,
+          50
+        ],
+        "gasFlowLMinCalculated": [
+          16.52,
+          23.6
+        ],
+        "datasheetConflict": "Viking PDF p. 1 prints 95–98% Argon / Balance CO2 for the third blend, while the current product page and NS ARC catalog p. 32 print 95–98% Argon / Balance O2. The current official FAQ separately says Viking is designed to run with CO2, while NS 115 and Standard Arc are designed for argon/CO2 or argon/O2 mixes.",
+        "parameterBinding": null
+      },
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://nsarc.com/viking-copper-coated-welding-wire-1010918",
+          "edition": "Current official product page accessed 2026-12-14",
+          "section": "Product Quick Specs, Shielding Gas Blends, Technical Specs",
+          "scope": "Confirms current 0.045 in Viking ER70S-6 product 1010918 and the O2 wording for the high-argon blend. It does not publish operating ranges."
+        },
+        {
+          "sourceUrl": "https://nsarc.com/content/literature/NS-ARC-Catalog.pdf#page=32",
+          "edition": "Undated NS ARC catalog; publication date and revision unknown",
+          "section": "Printed p. 32, Viking copper-coated welding wire",
+          "scope": "Official catalog repeats the product-wide gas list with 95–98% Ar / balance O2. It does not bind a listed gas to the p. 2 operating ranges."
+        },
+        {
+          "sourceUrl": "https://nsarc.com/frequently-asked-questions/",
+          "edition": "Current official FAQ accessed 2026-12-14; publication date and revision unknown",
+          "section": "How do NS ARC ER70S-6 products compare?",
+          "scope": "Official FAQ says Viking is designed to run with CO2 and distinguishes NS 115 and Standard Arc as the products designed for argon/CO2 or argon/O2 mixes. This conflicts with the broader product-page gas list and does not bind a gas to the published operating ranges."
+        }
+      ],
+      "fieldQuestion": "At a wire feed shared by the short-circuit and spray ranges, can the mode or its voltage/current be inferred from WFS alone?",
+      "applicability": "Exact Viking ER70S-6 0.045 in wire, DCEP, 0.75 in CTWD, flat or horizontal operating-table use. Keep transfer mode explicit. The manufacturer lists product-wide gases but does not identify which gas produced each operating range.",
+      "limitations": "Typical ranges are not paired setpoints and do not establish a WPS, qualification, travel speed, deposition, duty cycle or machine output. Do not interpolate amperage from WFS, average the two modes, assign a gas to a range, or transfer the ranges to other ER70S-6 products. Treat the p. 1 CO2/O2 wording difference as unresolved. Unreported travel speed, deposition rate, extension and test plate remain unknown.",
+      "readiness": "Candidate for exact-product offline lookup and comparison only. Withhold automatic Welding Settings, rotary, duty and reverse-calculation guidance until gas-specific paired points or a controlled procedure are available.",
+      "workedTests": [
+        {
+          "description": "Short-circuit WFS endpoints converted using 2.54 cm/in",
+          "input": [
+            125,
+            450
+          ],
+          "expected": [
+            317.5,
+            1143
+          ],
+          "actual": [
+            317.5,
+            1143
+          ],
+          "passed": true
+        },
+        {
+          "description": "Spray WFS endpoints converted using 2.54 cm/in",
+          "input": [
+            350,
+            500
+          ],
+          "expected": [
+            889,
+            1270
+          ],
+          "actual": [
+            889,
+            1270
+          ],
+          "passed": true
+        },
+        {
+          "description": "CTWD conversion using 25.4 mm/in",
+          "input": 0.75,
+          "expected": 19.05,
+          "actual": 19.05,
+          "passed": true
+        },
+        {
+          "description": "Product gas-flow endpoints converted using 28.316846592 L/ft3 and 60 min/h, rounded to two decimals",
+          "input": [
+            35,
+            50
+          ],
+          "expected": [
+            16.52,
+            23.6
+          ],
+          "actual": [
+            16.52,
+            23.6
+          ],
+          "passed": true
+        },
+        {
+          "description": "Mode separation at overlapping WFS",
+          "input": "Short 125–450 IPM and spray 350–500 IPM",
+          "expected": "WFS overlap 350–450 IPM; no voltage overlap because 25 V < 27 V; no current overlap because 225 A < 250 A",
+          "actual": "WFS overlap 350–450 IPM; voltage and current ranges do not overlap",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
