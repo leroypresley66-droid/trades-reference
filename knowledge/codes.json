@@ -462,6 +462,157 @@
       ],
       "limitations": "This checklist addresses tag contents, placement and Chesapeake report routing. It does not set NFPA 25 component frequencies, test pressures, retention duration, impairment classification, contractor qualifications or acceptance criteria. Verify those from the controlling edition and job documents. No proprietary standard text or images reproduced.",
       "readiness": "Source-backed reference handoff. State and local reporting evidence is ready for review. NFPA 25-2020 full-text reader access is unverified."
+    },
+    {
+      "id": "asme-b315-2022-official-preview-access-202301",
+      "roadmapId": "P6-C-07",
+      "type": "Verified publisher edition and partial-access record",
+      "topicFamily": "Refrigeration code library access",
+      "fieldQuestion": "Does the public B31.5-2022 publisher PDF contain the rules needed to answer a refrigeration piping question?",
+      "sourceUrl": "https://www.asme.org/getmedia/7898523d-7069-46c8-9225-e4196be9ac02/b31-5_2022_toc.pdf",
+      "edition": "ASME B31.5-2022, revision of B31.5-2019, issued January 20, 2023",
+      "section": "Actual PDF pp. 1–6. Cover, title, issuance page and contents iii–v. Contents destinations identify body sections but supply no body rules.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "source-checked",
+      "units": {
+        "fileSize": "bytes",
+        "physicalPage": "one-based PDF index",
+        "printedPage": "publisher page label",
+        "documentHash": "SHA-256"
+      },
+      "applicability": "Source selection in the independent Codes library. Use as an edition/access label and navigation aid. No construction, qualification, acceptance or testing requirement inferred.",
+      "publisherEdition": "The official ASME product page observed in this review lists B31.5-2022. Treat this as a publisher listing, separate from a legally adopted or contract edition.",
+      "adoptedEdition": null,
+      "contractEdition": null,
+      "jurisdiction": null,
+      "effectiveDate": null,
+      "amendments": "Not verified. No completeness claim for amendments, errata or interpretations.",
+      "access": {
+        "publisher": "The American Society of Mechanical Engineers",
+        "designation": "ASME B31.5",
+        "editionYear": 2022,
+        "publicationTitle": "Refrigeration Piping and Heat Transfer Components",
+        "volumePart": "B31.5 front matter and contents only",
+        "pageCount": 6,
+        "sizeBytes": 190753,
+        "sha256": "c54dfac53fa96d5dbe543a9938ba4dc5f39e651b13f8f96e50a165c45ecb4cc0",
+        "pageChecks": [
+          {
+            "actualPdfPage": 1,
+            "content": "Edition/title cover, visually inspected"
+          },
+          {
+            "actualPdfPage": 2,
+            "content": "Second title page, page text checked"
+          },
+          {
+            "actualPdfPage": 3,
+            "content": "Issuance and copyright, visually inspected"
+          },
+          {
+            "actualPdfPage": 4,
+            "content": "Contents iii, visually inspected"
+          },
+          {
+            "actualPdfPage": 5,
+            "content": "Contents iv, visually inspected"
+          },
+          {
+            "actualPdfPage": 6,
+            "content": "Contents v and table index, visually inspected"
+          }
+        ],
+        "isCompleteEdition": false,
+        "bodyTextAvailable": false,
+        "readerStatus": "publisher preview only",
+        "reuse": "Link to the original publisher file. Copyright states all rights reserved. No authorization to redistribute the standard or its images recorded. No text, images or tables attached to this record."
+      },
+      "lookupQuestions": [
+        {
+          "jobStage": "Scope",
+          "destination": "500, body p. 1",
+          "question": "Which system, fluid, equipment boundary and exclusion apply in the governing edition?",
+          "status": "Body unavailable in this source."
+        },
+        {
+          "jobStage": "Materials",
+          "destination": "523, body p. 48",
+          "question": "Which materials and service limits match the specification?",
+          "status": "Body unavailable in this source."
+        },
+        {
+          "jobStage": "Fabrication and qualification",
+          "destination": "527 / 528, body pp. 58 / 67",
+          "question": "Which joining and qualification evidence applies?",
+          "status": "Index does not establish any qualification claim."
+        },
+        {
+          "jobStage": "Examination and testing",
+          "destination": "536–538, body pp. 74 / 76",
+          "question": "Which methods, acceptance and test conditions apply?",
+          "status": "No acceptance criterion or test pressure verified."
+        },
+        {
+          "jobStage": "Turnover",
+          "destination": "539 and Mandatory Appendix I, body pp. 77 / 79",
+          "question": "What records and referenced editions are required?",
+          "status": "Body and referenced documents remain open."
+        }
+      ],
+      "fieldChecklist": [
+        "Read the reader title and edition before answering a question. Identify whether the file contains actual rule pages. Keep publisher and job editions in separate fields.",
+        "For a quick field lookup, note the fluid, joining method and equipment connection. Use the questions in this record to locate the right subject. Obtain the applicable rule text before giving a requirement.",
+        "Use the jurisdiction and contract edition when available. If either is unknown, retain that status. A publisher date or reader filename cannot fix adoption.",
+        "Keep the direct source, page label and unresolved lookup with the answer. Record any amendments separately."
+      ],
+      "existingReader": {
+        "edition": "ASME B31.5-2016",
+        "sourceUrl": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.05.2016.pdf",
+        "applicationFile": "code-editions.js",
+        "observedMetadataPageCount": 102,
+        "reviewStatus": "Existing app metadata observed only. Direct web source open failed this occurrence. The 102-page count and complete coverage were not independently reverified. Do not replace with the six-page preview."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/refrigeration-piping-and-heat-transfer-components",
+          "edition": "Publisher listing observed 2026-12-13",
+          "section": "Product heading and description",
+          "finding": "Listing identifies B31.5-2022. The catalog description does not supply the body rules."
+        }
+      ],
+      "accessGaps": [
+        "2022 complete normative text and all amendments not verified in an authorized accessible reader.",
+        "2016 linked full file was inaccessible to the web reader during this check. Prior app metadata retained without revalidation."
+      ],
+      "workedTests": [
+        {
+          "input": "Count the downloaded PDF pages with pdfinfo and separately count nonempty page text segments.",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "input": "Inspect actual pages. Two covers and the issuance/copyright page precede contents pages iii, iv and v.",
+          "expected": "front matter and contents only",
+          "actual": "front matter and contents only",
+          "passed": true
+        },
+        {
+          "input": "Requested Section 538 body text on printed p. 76. Available file has only front matter and contents.",
+          "expected": "body text unavailable",
+          "actual": "body text unavailable",
+          "passed": true
+        },
+        {
+          "input": "User requests B31.5-2022, current app reader title is B31.5-2016. Compare edition strings.",
+          "expected": "edition mismatch; keep both labels",
+          "actual": "edition mismatch; keep both labels",
+          "passed": true
+        }
+      ],
+      "limitations": "Navigation-only handoff. The full edition page count is unknown. Counts refer to the inspected preview. No field qualification, material approval, numeric limit, pressure test, inspection acceptance or legally adopted edition determined. No unsupported scope decision is inferred from the catalog. No app, reader links or user records changed.",
+      "readiness": "Ready for integration review as a visibly partial publisher preview with edition and source labels. Retain existing reader evidence separately. Full-code questions remain unresolved until the governing body text is available."
     }
   ],
   "backlog": [
