@@ -93,6 +93,10 @@ details.formulaEntry{border-top:1px solid #8885}
 .codeCategory > summary > h3,details.codeLibraryGroup > summary > h4{display:inline;margin:0;font-size:1rem}
 .codeCategory > .codeLibraryGroup{margin-inline-start:.8rem}
 .codeCategory .codeLibraryEntry{padding-block:.35rem}
+.code-field-guide{overflow-wrap:anywhere}
+.code-field-guide > summary{cursor:pointer;padding:.65rem 0;font-weight:bold}
+.code-field-guide :is(ol,ul){padding-inline-start:1.45rem}
+.code-field-guide li{margin-block:.65rem}
 .codeCategory .codeLibraryEntry + .codeLibraryEntry{border-block-start:1px solid #a1a1aa}
 </style>
 <style>
@@ -129,7 +133,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | <span id="appVersion">v2.170</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | <span id="appVersion">v2.171</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -163,7 +167,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <button type="button" class="credHome" data-open-credentials>Licenses &amp; Certifications</button><div id="resumePanel" class="card" hidden>
 <h2 id="resumeLabel"></h2><button type="button" id="resumeTask" aria-describedby="resumeLabel">Resume last task</button><button type="button" id="forgetTask">Clear draft</button>
 </div><div class="card" id="fieldFinder"><h2>Find a field tool</h2><label for="fieldSearch">Search tools and references</label><input id="fieldSearch" type="search" placeholder="e.g. flange, offset, TIG" autocomplete="off"><div id="fieldCodeMatch" hidden></div><div id="fieldMatches" class="field-list" aria-live="polite"></div><h3>Favorites</h3><div id="fieldFavorites" class="field-list"></div><h3>Recently opened</h3><div id="fieldRecent" class="field-list"></div></div><div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Continuous welding time">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Build a welding procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.170</p></div><div class="card">
+<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Continuous welding time">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Build a welding procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.171</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -671,7 +675,50 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
     <summary><h4>ASME B31 piping codes</h4></summary>
     <div class="codeLibraryEntry" data-standard="ASME B31.9" data-keywords="code pdf current latest b31"><p><strong>ASME B31.9-2025 — Building Services Piping</strong><br>ASME lists the 2025 edition for building services piping. Its full text requires authorized access. This app has the 2014 scan available for historical reference.<br><a href="https://www.asme.org/codes-standards/find-codes-standards/b31-9-building-services-piping" target="_blank" rel="noopener noreferrer">ASME 2025 edition and access</a></p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.1" data-archive="ASME B31.1"><p>B31.1 — Power piping (2016)</p></div>
+    <div class="codeLibraryEntry" data-keywords="ASME B31.3 2024 2014 DOE 851.27 butt weld welding WPS PQR NDE inspection testing turnover evidence records weld map leak test field guide checklist process piping">
+      <p><strong>B31.3 · Butt-weld field checklist</strong><br>Which records belong to this process piping weld? ASME lists 2024. The DOE example uses 2014 only within its scope. Confirm the project edition separately.</p>
+      <details class="code-field-guide" data-record="asme-b313-butt-weld-evidence-chain">
+        <summary>Trace a weld from drawing to test package</summary>
+        <p>For a line designated B31.3. Use one weld ID throughout. This is an evidence check only. It cannot qualify a welder, approve a weld or set a test pressure.</p>
+        <ol>
+          <li><strong>Locate the weld.</strong> Match the line class, service, drawing revision and weld map. Identify the responsible inspector. Resolve the adopted edition, amendments and contract requirements before selecting limits.</li>
+          <li><strong>Before fit-up.</strong> Match material tags to required traceability records. Check the controlled WPS revision, qualification basis such as a PQR, and the welder or operator’s coverage and continuity.</li>
+          <li><strong>Record the fit.</strong> Compare preparation, alignment, cleanliness, root opening, backing and purge with the drawing and WPS. Keep actual measurements with units. Flag discrepancies for disposition.</li>
+          <li><strong>Check the report.</strong> Verify examination method, extent and acceptance basis against the governing documents. Keep the examiner’s result and any repair and re-examination records together. A report tagged W-071 leaves W-017 unresolved.</li>
+          <li><strong>Turn over the evidence.</strong> Find the weld inside the applicable test boundary. Match the procedure, medium, pressure with units, required signatures and witnesses. If a required package is missing, hold the review. Retain the map, reports and test records.</li>
+        </ol>
+        <p><strong>Edition check.</strong> The 2026 annual 10 CFR Part 851, §851.27(d)(2)(ii) and Appendix A §4(b)(2)(ii), identifies B31.3-2014 for applicable DOE pressure safety work. Verify coverage and later changes. The 2020 reader is historical. Full 2024 text is unverified here.</p>
+        <p><strong>Source limits.</strong> UFGS 40 05 13.96 is an editable guide specification. Only the adopted project wording controls. Its §3.3 note draws on B31.1. Do not use those criteria to accept a B31.3 weld.</p>
+        <p>Online sources · reviewed Dec 13, 2026</p>
+        <ul>
+          <li><a href="https://www.asme.org/codes-standards/find-codes-standards/b31-3-process-piping" target="_blank" rel="noopener noreferrer">ASME B31.3 publisher listing</a></li>
+          <li><a href="https://www.govinfo.gov/content/pkg/CFR-2026-title10-vol5/pdf/CFR-2026-title10-vol5-part851.pdf" target="_blank" rel="noopener noreferrer">DOE · 10 CFR Part 851 (2026), PDF pp. 14 and 21</a></li>
+          <li><a href="https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2040%2005%2013.96.pdf" target="_blank" rel="noopener noreferrer">UFGS · May 2010, October 2026 references, pp. 6–9 and 11–19</a></li>
+          <li><a href="https://engstandards.lanl.gov/esm/pressure_safety/VAR-10281/AttB-ADMIN-1-B31.3.pdf" target="_blank" rel="noopener noreferrer">LANL VAR-10281 · July 2019, printed pp. 1 and 4</a> · historical record examples only</li>
+        </ul>
+      </details>
+    </div>
     <div class="codeLibraryEntry" data-standard="ASME B31.3" data-archive="ASME B31.3"><p>B31.3 — Process piping (2020)</p></div>
+    <div class="codeLibraryEntry" data-keywords="ASME B31.4 2025 2019 2022 withdrawal PHMSA external loads expansion flexibility Part 195 195.110 hazardous liquid pipeline design edition adoption field guide">
+      <p><strong>B31.4 · External loads and editions</strong><br>For expansion and flexibility under 49 CFR §195.110(a), the reviewed federal reference is 2019. ASME lists 2025. Confirm coverage and the contract edition separately.</p>
+      <details class="code-field-guide" data-record="asme-b314-195110-edition-screen">
+        <summary>Check the federal reference and withdrawn update</summary>
+        <ol>
+          <li><strong>Check coverage.</strong> Is this a Part 195 line and a §195.110(a) external-load question? If either is unclear, leave the governing edition unresolved.</li>
+          <li><strong>Follow the cross-reference.</strong> §195.110(a) points to B31.4 §§401, 402, 403.3 and 403.9 for expansion and flexibility. §195.3(c)(3) identifies B31.4-2019 for that provision. This does not select an edition for every task on the line.</li>
+          <li><strong>Check later actions.</strong> PHMSA withdrew the April 24, 2026 change to the 2022 edition effective July 31, 2026. Save the dated regulations and withdrawal. Check subsequent amendments and effective dates.</li>
+          <li><strong>Compare the job documents.</strong> Record the owner specification, contract edition and applicable jurisdiction. Obtain written resolution of any conflict before relying on a different edition.</li>
+        </ol>
+        <p>Reviewed Dec 13, 2026. The eCFR pages displayed currency through Dec 10 for §195.3 and Dec 9 for §195.110. The 2016 reader is historical. Full 2025 text and the referenced design clauses were not verified. This lookup supplies no design limits.</p>
+        <p>Online sources</p>
+        <ul>
+          <li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-C/section-195.110" target="_blank" rel="noopener noreferrer">49 CFR §195.110(a) · external loads</a></li>
+          <li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.3" target="_blank" rel="noopener noreferrer">49 CFR §195.3(c)(3) · incorporation</a></li>
+          <li><a href="https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15579.htm" target="_blank" rel="noopener noreferrer">91 FR 48306 · withdrawal of 91 FR 22039</a></li>
+          <li><a href="https://www.asme.org/codes-standards/find-codes-standards/b31-4-pipeline-transportation-systems-liquids-slurries" target="_blank" rel="noopener noreferrer">ASME B31.4 publisher listing</a></li>
+        </ul>
+      </details>
+    </div>
     <div class="codeLibraryEntry" data-standard="ASME B31.4" data-archive="ASME B31.4"><p>B31.4 — Liquid and slurry pipelines (2016)</p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.5" data-archive="ASME B31.5"><p>B31.5 — Refrigeration piping (2016)</p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.8" data-archive="ASME B31.8"><p>B31.8 — Gas transmission and distribution (2016)</p></div>
