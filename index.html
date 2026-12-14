@@ -116,6 +116,21 @@ main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 #toolDirectory #tabs{position:static;background:transparent;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));white-space:normal;overflow:visible}
 #toolDirectory #tabs button{min-height:56px;text-align:left;font-weight:650}
 #tabs [hidden]{display:none}
+/* Field directory: existing routes, with readable descriptions and local search. */
+#toolDirectory .toolIntro{max-width:65ch}
+#toolDirectory .toolSearchRow{display:flex;gap:8px;align-items:end;max-width:700px}
+#toolDirectory .toolSearchRow label{flex:1;min-width:0}
+#toolDirectory .toolSearchRow button{min-height:46px;margin-bottom:0}
+#toolDirectory #tabs{gap:14px;margin-top:18px}
+#toolDirectory #tabs button{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:18px;border-radius:12px;min-height:112px;white-space:normal;color:inherit;background:inherit;border:1px solid #a1a1aa}
+#toolDirectory #tabs button[hidden]{display:none}
+#toolDirectory #tabs button:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#toolDirectory .toolBadge{display:grid;place-items:center;width:44px;height:44px;background:#18181b;color:#fff;border-radius:10px;font-weight:750;font-size:1rem}
+#toolDirectory .toolCopy{min-width:0;overflow-wrap:anywhere}
+#toolDirectory .toolTitle{display:block;font-size:1.05rem;font-weight:750}
+#toolDirectory .toolDescription{display:block;font-size:.9rem;font-weight:400;line-height:1.45;margin-top:5px}
+#toolDirectory .toolArrow{font-size:1.4rem}
+@media(max-width:480px){#toolDirectory #tabs{grid-template-columns:1fr}#toolDirectory .toolSearchRow{align-items:stretch}#toolDirectory .toolSearchRow button{align-self:end}}
 body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:white;color:black;text-decoration:underline}
 @media print{#fieldNav{display:none}main{padding-bottom:0}}
 </style>
@@ -133,7 +148,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | <span id="appVersion">v2.174</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Automation • Pipefitting • Mechanical • Codes | <span id="appVersion">v2.175</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -141,16 +156,22 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <button type="button" data-screen="toolDirectory">Tools</button>
 <button type="button" data-screen="notes">Records</button>
 </nav>
-<section id="toolDirectory" class="hidden"><h2>Tools</h2><nav id="tabs" aria-label="Trade and reference tools">
+<section id="toolDirectory" class="hidden"><h2>Tools</h2>
+<p class="toolIntro">Choose a trade or reference library. Each card opens the tools already available in that section.</p>
+<div class="toolSearchRow"><label>Find tools<input id="toolDirectorySearch" type="search" placeholder="Try wire, cut length, flow or codes" aria-controls="tabs" autocomplete="off"></label><button id="toolDirectoryClear" type="button">Clear search</button></div>
+<p id="toolDirectoryCount" class="small" role="status" aria-live="polite">7 sections</p>
+<nav id="tabs" aria-label="Trade and reference tools">
 <button hidden data-tab="dashboard" class="active">Dashboard</button>
-<button data-tab="welding">Welding</button>
+<button data-tab="welding" aria-label="Welding" data-menu-terms="wire electrode consumables filler settings amps voltage gas"><span class="toolBadge" aria-hidden="true">W</span><span class="toolCopy"><span class="toolTitle">Welding</span><span class="toolDescription">Wire and electrode index, settings and duty cycle.</span></span><span class="toolArrow" aria-hidden="true">›</span></button>
 <button hidden data-tab="records">Welding Records</button>
-<button data-tab="procedures">Generic Welding Procedures</button>
-<button data-tab="automation">Automation</button><button data-tab="pipe">Pipefitting</button>
-<button data-tab="mechanical">Mechanical</button><button data-tab="formulas">Formulas &amp; Reference</button>
-<button data-tab="codes">Codes & Sources</button>
+<button data-tab="procedures" aria-label="Generic Welding Procedures" data-menu-terms="wps pqr draft procedure joint passes"><span class="toolBadge" aria-hidden="true">WP</span><span class="toolCopy"><span class="toolTitle">Generic Welding Procedures</span><span class="toolDescription">Build and review a preliminary welding procedure draft.</span></span><span class="toolArrow" aria-hidden="true">›</span></button>
+<button data-tab="automation" aria-label="Automation" data-menu-terms="rotary rpm rotation travel speed arc time passes"><span class="toolBadge" aria-hidden="true">R</span><span class="toolCopy"><span class="toolTitle">Automation</span><span class="toolDescription">Rotary travel, pass timing and welding records.</span></span><span class="toolArrow" aria-hidden="true">›</span></button>
+<button data-tab="pipe" aria-label="Pipefitting" data-menu-terms="spool cut length fitting takeoff offset layout flange threaded valve weight"><span class="toolBadge" aria-hidden="true">P</span><span class="toolCopy"><span class="toolTitle">Pipefitting</span><span class="toolDescription">Offsets, fitting takeoffs, cut sheets and spool work.</span></span><span class="toolArrow" aria-hidden="true">›</span></button>
+<button data-tab="mechanical" aria-label="Mechanical" data-menu-terms="hvac hydronic gpm flow velocity friction head heat boiler pump"><span class="toolBadge" aria-hidden="true">M</span><span class="toolCopy"><span class="toolTitle">Mechanical</span><span class="toolDescription">Water flow, hydronic heat transfer and piping head.</span></span><span class="toolArrow" aria-hidden="true">›</span></button>
+<button data-tab="formulas" aria-label="Formulas & Reference" data-menu-terms="formula reference capacity filled weight water volume material geometry conversions"><span class="toolBadge" aria-hidden="true">ƒ</span><span class="toolCopy"><span class="toolTitle">Formulas &amp; Reference</span><span class="toolDescription">Field formulas, material weights and pipe capacity.</span></span><span class="toolArrow" aria-hidden="true">›</span></button>
+<button data-tab="codes" aria-label="Codes & Sources" data-menu-terms="code standard asme aws api b31 library source edition boiler"><span class="toolBadge" aria-hidden="true">C</span><span class="toolCopy"><span class="toolTitle">Codes &amp; Sources</span><span class="toolDescription">Stand-alone code library, field guides and source links.</span></span><span class="toolArrow" aria-hidden="true">›</span></button>
 <button hidden data-tab="notes">My Notes</button>
-</nav></section>
+</nav><p id="toolDirectoryEmpty" hidden>No matching section. Try wire, spool, flow, formulas or codes.</p></section>
 
 <section id="dashboard">
 <div class="card" id="homeJobCard">
@@ -167,7 +188,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <button type="button" class="credHome" data-open-credentials>Licenses &amp; Certifications</button><div id="resumePanel" class="card" hidden>
 <h2 id="resumeLabel"></h2><button type="button" id="resumeTask" aria-describedby="resumeLabel">Resume last task</button><button type="button" id="forgetTask">Clear draft</button>
 </div><div class="card" id="fieldFinder"><h2>Find a field tool</h2><label for="fieldSearch">Search tools and references</label><input id="fieldSearch" type="search" placeholder="e.g. flange, offset, TIG" autocomplete="off"><div id="fieldCodeMatch" hidden></div><div id="fieldMatches" class="field-list" aria-live="polite"></div><h3>Favorites</h3><div id="fieldFavorites" class="field-list"></div><h3>Recently opened</h3><div id="fieldRecent" class="field-list"></div></div><div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Continuous welding time">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Build a welding procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.174</p></div><div class="card">
+<div class="card"><h2>Field tools</h2><div class="field-shortcuts"><button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button><button type="button" data-field-tab="welding" data-field-heading="Continuous welding time">Duty cycle</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button><button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button><button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button><button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button><button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button><button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button><button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button><button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button><button type="button" data-field-tab="procedures" data-field-heading="Build a welding procedure">Procedures</button><button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button><button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button><button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button><button type="button" data-field-tab="mechanical" data-field-heading="Surface speed">Mechanical</button><button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button></div><p class="small">Calculators work offline after caching; external code documents need internet.</p></div><div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.175</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -1849,6 +1870,16 @@ function showFieldScreen(id) {
 }
 document.querySelectorAll('#fieldNav button').forEach(button => button.onclick = () => showFieldScreen(button.dataset.screen));
 document.querySelectorAll('#tabs button').forEach(button => button.onclick = () => showFieldScreen(button.dataset.tab));
+function filterToolDirectory(){
+  const terms=$('toolDirectorySearch').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const cards=[...document.querySelectorAll('#tabs button[data-menu-terms]')];
+  let count=0;
+  for(const card of cards){const text=(card.textContent+' '+card.dataset.menuTerms).toLowerCase();card.hidden=!terms.every(term=>text.includes(term));if(!card.hidden)count++;}
+  $('toolDirectoryCount').textContent=count+' of '+cards.length+' sections';
+  $('toolDirectoryEmpty').hidden=count!==0;
+}
+$('toolDirectorySearch').addEventListener('input',filterToolDirectory);
+$('toolDirectoryClear').onclick=()=>{$('toolDirectorySearch').value='';filterToolDirectory();$('toolDirectorySearch').focus();};
 function saveWeld(){let x=get("welds");x.push({date:new Date().toLocaleString(),process:$("wproc").value,material:$("wmat").value,thickness:$("wthick").value,position:$("wpos").value,amps:$("wamp").value,voltage:$("wvolt").value,notes:$("wnotes").value});put("welds",x);render()}
 function saveCode(){let x=get("codes");x.push({date:new Date().toLocaleString(),org:$("org").value,code:$("code").value,edition:$("edition").value,section:$("section").value,url:$("url").value,notes:$("cnotes").value});put("codes",x);render()}
 function saveNote(type){let val=type==="Pipefitting"?$("pnote").value:$("mnote").value;let x=get("notes");x.push({date:new Date().toLocaleString(),type,text:val});put("notes",x);render()}
