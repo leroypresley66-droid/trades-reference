@@ -409,14 +409,16 @@
     },
     {
       "id": "esab-corebright308l-332-ttw",
+      "roadmapId": "P2-S-04",
       "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/stainless-steel/self-shielded-flux-cored-wires-fcaw/core-bright-308l/",
-      "section": "Specifications; Deposition Data, 3/32 in rows",
-      "edition": "undated US product page",
-      "accessedOn": "2026-12-08",
-      "verifiedOn": "2026-12-08",
-      "verificationStatus": "source-checked",
-      "integrationStatus": "pending independent source verification; arithmetic ready",
+      "section": "Specifications and Deposition Data, 3/32 in rows; ESAB COR-1149 PDF p. 2, Spray Transfer Deposition Table",
+      "edition": "current undated US product page; ESAB COR-1149, 09/2011",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "integrationStatus": "evidence correction ready for integration review; conflicting 300 A row withheld from calculator guidance",
       "process": "FCAW-S",
+      "manufacturer": "ESAB",
       "product": "CORE-BRIGHT 308L",
       "classification": "E308LT0-3",
       "material": "austenitic stainless; listed grades 301, 302, 304, 304L, 321, 347; test coupon grade unspecified",
@@ -427,13 +429,16 @@
         "A",
         "V",
         "in/min",
+        "cm/min",
+        "electrical stickout in (mm)",
         "efficiency %",
         "lb/hr deposition"
       ],
+      "fieldQuestion": "For CORE-BRIGHT 308L 3/32 in at 300 A and 28 V, what does TTW mean and which of the printed 178 in/min or 402 cm/min WFS values can be used?",
       "groups": [
         {
           "diameter": "3/32 in",
-          "ctwd": "1 in (source TTW)",
+          "ctwd": "1 in electrical stickout (dated source; current page calls TTW)",
           "points": [
             [
               250,
@@ -474,7 +479,7 @@
         },
         {
           "diameter": "3/32 in",
-          "ctwd": "1.5 in (source TTW)",
+          "ctwd": "1.5 in electrical stickout (dated source; current page calls TTW)",
           "points": [
             [
               250,
@@ -507,33 +512,70 @@
           ]
         }
       ],
-      "limitations": "Confirm TTW reference before treating as CTWD. Machine, joint, thickness, position, polarity, travel speed and thermal controls unspecified. No WPS or field validation. No interpolation. Equipment and duty cycle must support current.",
+      "limitations": "The dated ESAB table defines the current page's TTW values as electrical stickout; do not silently relabel electrical stickout as contact-tip-to-work distance. Machine, joint, thickness, position, polarity, travel speed and thermal controls remain unspecified. No WPS or field validation. No interpolation. Equipment and duty cycle must support current.",
       "conflicts": [
         {
           "currentA": 300,
           "voltage": 28,
           "ttwIn": 1.5,
+          "ttwMeaning": "electrical stickout",
           "wfsCmMin": 402,
           "wfsInMin": 178,
-          "reason": "402 cm/min converts to 158.27 in/min; excluded pending clarification"
-        },
-        "December 8 repeat direct-source check: 402 cm/min divided by 2.54 = 158.2677 IPM, versus published 178 IPM; 12.47% discrepancy relative to converted value. Retain both, block row; manufacturer clarification required."
+          "wfsCmMinConvertedToInMin": 158.2677,
+          "wfsInMinConvertedToCmMin": 452.12,
+          "relativeMismatchPctAgainstMetricConversion": 12.4677,
+          "reason": "Current ESAB page and dated COR-1149 table both publish 402 cm/min with 178 in/min. The values are not equivalent; retain both and exclude the row pending manufacturer clarification.",
+          "independentCheck": "At 1.5 in electrical stickout, the four non-conflicting neighboring rows average 0.0752985 lb/h deposition per ipm. The published 178 ipm row gives 0.0758427 (+0.7227%), while 402 cm/min converted to 158.2677 ipm gives 0.0852985 (+13.2804%). This supports 178 ipm as internally consistent but does not authorize correcting the manufacturer's metric value."
+        }
+      ],
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://www.gasandsupply.com/docs/ESA_1317835207_cor-1149_-_core-bright_308l_data_sheet.pdf",
+          "publisher": "ESAB",
+          "host": "Gas & Supply distributor copy",
+          "edition": "ESAB COR-1149, 09/2011",
+          "section": "PDF p. 1 product/classification; PDF p. 2 Spray Transfer Deposition Table",
+          "pageCount": 2,
+          "accessedOn": "2026-12-14",
+          "pageAccessCheck": "Both PDF pages rendered and were visually inspected. Page 2 labels WFS as ipm (cm/min) and the extension column as Electrical Stickout in (mm).",
+          "scope": "Same ESAB CORE-BRIGHT 308L E308LT0-3 product and same 3/32 in rows as the current official page. It resolves TTW terminology but repeats the 178 ipm / 402 cm/min conflict and does not state polarity."
+        }
       ],
       "workedTests": [
         {
-          "input": "350 A, 29 V, assumed 10 in/min travel",
-          "expected": "60.9 kJ/in arc energy before thermal efficiency",
-          "status": "arithmetic checked"
+          "description": "Published metric WFS converted to imperial",
+          "input": "402 cm/min divided by 2.54 cm/in",
+          "expected": 158.2677,
+          "actual": 158.2677,
+          "units": "in/min; not the published 178 in/min",
+          "passed": true
         },
         {
-          "input": "13.9 lb/hr deposition; assumed 6.95 lb deposited mass",
-          "expected": "30 min arc-on",
-          "status": "arithmetic checked"
+          "description": "Published imperial WFS converted to metric",
+          "input": "178 in/min multiplied by 2.54 cm/in",
+          "expected": 452.12,
+          "actual": 452.12,
+          "units": "cm/min; not the published 402 cm/min",
+          "passed": true
+        },
+        {
+          "description": "Independent deposition/WFS proportionality check within the 1.5 in electrical-stickout group",
+          "input": "Compare 13.5 lb/h divided by each conflicting WFS with the mean ratio from 250, 350, 400 and 450 A neighboring rows",
+          "expected": 0.7227,
+          "actual": 0.7227,
+          "units": "% deviation for the published 178 in/min value",
+          "neighborMeanLbHPerIpm": 0.0752985,
+          "publishedImperialRatioLbHPerIpm": 0.0758427,
+          "metricConvertedRatioLbHPerIpm": 0.0852985,
+          "metricConvertedDeviationPct": 13.2804,
+          "acceptance": "178 ipm stays within 1% of the neighbor mean; 402 cm/min converted to 158.2677 ipm differs by more than 10%",
+          "passed": true,
+          "status": "internal consistency check only; no published endpoint corrected"
         }
       ],
-      "applicability": "Exact ESAB CORE-BRIGHT 308L E308LT0-3 self-shielded stainless FCAW wire, 3/32 in deposition test rows at separately stated TTW distances; source lists austenitic stainless applications. Not transferable to a specific job or other wire; polarity and CTWD equivalence unresolved.",
-      "access": "Direct US manufacturer Specifications and Deposition Data retrieved; 300 A 1-1/2 in TTW row still lists 402 cm/min and 178 in/min. Neither value chosen.",
-      "readiness": "Reference only; conflicting row excluded from automatic recommendations, source terminology and polarity unresolved."
+      "applicability": "Exact ESAB CORE-BRIGHT 308L E308LT0-3 self-shielded stainless FCAW wire, 3/32 in deposition test rows at separately stated electrical stickout distances; source lists austenitic stainless applications. Not transferable to a specific job or other wire. Polarity remains unknown, and the source does not establish CTWD equivalence.",
+      "access": "Current official ESAB US Specifications and Deposition Data retrieved. A dated two-page ESAB COR-1149 09/2011 distributor-hosted copy was visually checked and defines TTW as electrical stickout. Both sources publish 402 cm/min with 178 in/min at 300 A and 1-1/2 in electrical stickout. Neither value was promoted as a corrected endpoint.",
+      "readiness": "Reference only. Eight non-conflicting 3/32 in rows remain separately attributable; the conflicting 300 A / 28 V / 1.5 in electrical-stickout row is excluded from automatic recommendations. TTW terminology is resolved; polarity and the WFS conflict remain unresolved."
     },
     {
       "id": "esab-ds7100ultra-2016-045-gas-ranges",
@@ -2907,8 +2949,8 @@
     {
       "id": "P1-corebright-ttw-unit-conflict",
       "status": "blocked",
-      "evidence": "300 A, 1.5 in TTW row has incompatible WFS units",
-      "nextAction": "Obtain dated manufacturer datasheet and confirm polarity and TTW definition; preserve separate TTW groups."
+      "evidence": "Current ESAB page and dated ESAB COR-1149 09/2011 p. 2 both publish 402 cm/min with 178 in/min at 300 A and 1.5 in electrical stickout. COR-1149 resolves TTW as electrical stickout; polarity is still unreported, and the WFS values remain incompatible.",
+      "nextAction": "Request ESAB clarification identifying the correct WFS endpoint and polarity. Preserve both published values and separate electrical-stickout groups; keep the conflicting row out of calculator guidance until clarified."
     }
   ]
 }
