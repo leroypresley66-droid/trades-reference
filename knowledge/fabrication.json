@@ -1653,6 +1653,178 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P5-M-09-roth-xpert-s5-loop-volume",
+      "roadmapId": "P5-M-09",
+      "type": "Radiant heating tubing reference and original capacity check",
+      "sourceUrl": "https://www.roth-america.com/product/radiant/radiant-tubing/xpert/",
+      "section": "X-PERT S5 5-layer PE-RT pipe, Size Specifications table, 1/2-inch row. Associated original five-layer cutaway.",
+      "edition": "Undated manufacturer product page checked 2026-12-13. Product identity corroborated by Hydronic Radiant and Snowmelt Product Catalog v.7.2023, PDF/printed p.4. Web dimensional-table revision is unknown.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "source-checked",
+      "fieldQuestion": "What fluid volume belongs to a known radiant loop, and what error results from treating nominal half-inch size as actual bore?",
+      "applicability": "Roth X-PERT S5 five-layer PE-RT tubing, nominal 1/2 inch, using the selected published dimensional row. The 250 ft and eight-loop cases are original training examples. They do not identify the tube brand installed in the community report.",
+      "units": {
+        "diameterAndWall": "in",
+        "length": "ft or m with consistent diameter units",
+        "capacity": "US gal or L",
+        "USGallon": "231 in^3 = 3.785411784 L",
+        "internationalFoot": "0.3048 m exactly"
+      },
+      "publishedData": {
+        "nominalSizeIn": 0.5,
+        "outsideDiameterIn": 0.625,
+        "wallIn": 0.07,
+        "insideDiameterIn": 0.485,
+        "waterContentUsGalPerFt": 0.0096,
+        "material": "Non-crosslinked PE-RT with EVOH oxygen barrier",
+        "scope": "Only this row was checked. Catalog p.4 confirms the product family and nominal size. Its packaging lengths are not circuit design limits."
+      },
+      "formula": {
+        "usCapacity": "V_USgal = pi * ID_in^2 / 4 * L_ft * 12 / 231",
+        "metricCapacity": "V_L = pi * ID_m^2 / 4 * L_m * 1000",
+        "dimensionalCheck": "ID = OD - 2 * wall for the selected nominal table dimensions",
+        "assumptions": "Uniform round bore at the stated dimensions. Use total wetted tubing length including both manifold leaders. Add manifold, common piping and equipment volumes separately. No temperature or pressure expansion model."
+      },
+      "calculatedData": {
+        "geometricUsGalPerFt": 0.009597157557670896,
+        "training250FtUsGal": 2.399289389417724,
+        "training250FtLiters": 9.082298327928017,
+        "eightTrainingLoopsUsGal": 19.19431511534179,
+        "publishedRoundedRate250FtUsGal": 2.4,
+        "nominalBoreOverstatementPercent": 6.28122010840686,
+        "lengthSensitivity247_5To252_5FtUsGal": [
+          2.3752964955235467,
+          2.423282283311901
+        ],
+        "rounding": "Retain the published 0.0096 separately. It agrees with the geometric rate rounded to four decimal places. Display precision is not dimensional tolerance."
+      },
+      "fieldChecklist": [
+        "Identify tubing from its markings and current product documentation. Nominal half-inch size alone does not establish the bore. Record the supplied or measured ID and its basis.",
+        "Record the full supply-to-return loop length, including leaders to the manifold. Keep every circuit separate before summing their volumes. Do not multiply room area by an assumed spacing without a verified layout.",
+        "For the existing Formulas & Reference capacity tool, choose Actual ID, enter 0.485 in and a known length for this selected product. Review Pipe capacity. Leave OD blank when pipe material weight is not being evaluated.",
+        "For a whole-system fill estimate, inventory additional wetted components. Fluid concentration, temperature and manufacturer mixing instructions are separate inputs. Volume or repeated circulation alone cannot prove air removal."
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.roth-america.com/app/uploads/2021/04/Radiant_Product_Catalog_v.7.2023.pdf#page=4",
+          "edition": "v.7.2023",
+          "section": "PDF/printed p.4, Section 1 Tubing",
+          "checked": "Actual sheet inspected. Confirms X-PERT S5 multilayer PE-RT and nominal half-inch product family. It does not independently publish the web dimensional table."
+        },
+        {
+          "sourceUrl": "https://www.roth-america.com/app/uploads/2021/02/Radiant-Panel-Installlation-Manual.pdf#page=5",
+          "edition": "Undated inspected copy, PDF title includes Sep04. Treat as historical, not a current pressure-test specification.",
+          "section": "PDF p.5, section 4, Installation of PEX-tubing",
+          "checked": "Manifold-to-heated-area leader length is explicit. Used only to support including leaders. No pressure, startup or installation limit is promoted from this older manual."
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf#page=18",
+          "edition": "NIST Handbook 44, 2024 Appendix C",
+          "section": "Printed C-5, C-6 and C-18, PDF pp.5, 6 and 18",
+          "checked": "12 in/ft, international foot 0.3048 m, 231 in^3 per US gal and 3.785411784 L per US gal."
+        }
+      ],
+      "drawingEvidence": {
+        "publisher": "Roth North America",
+        "sourceUrl": "https://www.roth-america.com/app/uploads/2020/08/FHS_X-PERT_S52_cutout._layers.jpg",
+        "drawingNumber": "Not supplied",
+        "revisionDate": "Not supplied. URL upload folder is not a drawing revision.",
+        "sheet": "Single annotated product cutaway image, no sheet number",
+        "units": "No dimensions or units on the illustration. Associated web table uses inches.",
+        "applicability": "Layer identification only. Two PE-RT layers, two adhesive layers and one EVOH layer were visually counted. The image supplies no loop length, scale or tube tolerance.",
+        "workedCheck": "2 + 2 + 1 = 5 layers, matching the publisher description. OD minus two walls is a separate check against the table, not a measurement from the illustration.",
+        "reuse": "No redistribution permission established. Link the publisher image only. No image reproduced in this register."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/comment/1395190",
+        "section": "Opening post by chingo, October 2015",
+        "reported": "Contributor described two eight-loop manifolds and one four-loop manifold with nominal half-inch PEX runs of 250 ft, plus or minus 1%.",
+        "use": "Reused only one eight-loop group and its reported lengths as hypothetical inputs. Actual installed product, bore, measured loop lengths, flow and cause of the reported performance issue remain unverified. Roth PE-RT was not identified in that installation. No pump or purge advice from the post was promoted."
+      },
+      "limitations": "A nominal-dimension fluid-volume estimate, not a pressure test, purge procedure, freeze-protection prescription, pump sizing method or installation approval. No bore tolerance, thermal expansion or deformation allowance was established. The 250 ft example is not a permitted maximum circuit length. Selected product identity must match. Other brands, PEX and other Roth sizes require their own dimensional data. Common components and system losses remain outside these tube-only examples.",
+      "readiness": "Ready for integration review as a product-specific radiant reference and worked capacity example. The existing generic capacity calculator was checked offline in US and metric units. No product preset, new formula card or app change is published by this research handoff.",
+      "workedTests": [
+        {
+          "description": "ID from OD and two walls, inches",
+          "expected": 0.485,
+          "actual": 0.485,
+          "passed": true
+        },
+        {
+          "description": "Geometric capacity per foot, US gal/ft",
+          "expected": 0.009597157557670896,
+          "actual": 0.009597157557670896,
+          "passed": true
+        },
+        {
+          "description": "250 ft loop, US gallons",
+          "expected": 2.399289389417724,
+          "actual": 2.399289389417724,
+          "passed": true
+        },
+        {
+          "description": "Eight equal training loops, US gallons",
+          "expected": 19.19431511534179,
+          "actual": 19.19431511534179,
+          "passed": true
+        },
+        {
+          "description": "Manufacturer rounded row times length, US gallons",
+          "expected": 2.4,
+          "actual": 2.4,
+          "passed": true
+        },
+        {
+          "description": "Using nominal 0.5 in as bore overstates volume, percent",
+          "expected": 6.28122010840686,
+          "actual": 6.28122010840686,
+          "passed": true
+        },
+        {
+          "description": "Metric cylinder volume, liters",
+          "expected": 9.082298327928017,
+          "actual": 9.082298327928017,
+          "passed": true
+        },
+        {
+          "description": "247.5 ft sensitivity, US gallons",
+          "expected": 2.3752964955235467,
+          "actual": 2.3752964955235467,
+          "passed": true
+        },
+        {
+          "description": "252.5 ft sensitivity, US gallons",
+          "expected": 2.423282283311901,
+          "actual": 2.423282283311901,
+          "passed": true
+        },
+        {
+          "description": "Existing app offline US capacity",
+          "expected": 2.399289389417724,
+          "actual": 2.39928939,
+          "passed": true
+        },
+        {
+          "description": "Existing app offline metric capacity",
+          "expected": 9.082298327928017,
+          "actual": 9.08229833,
+          "passed": true
+        },
+        {
+          "description": "Annotated layer count in the original manufacturer cutaway",
+          "input": {
+            "peRt": 2,
+            "adhesive": 2,
+            "evoh": 1
+          },
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
