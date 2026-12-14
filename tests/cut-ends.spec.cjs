@@ -16,11 +16,11 @@ test('named ends use their own datums and gaps, retain precision and reject miss
  await page.locator('#fitTapeStep').selectOption('8');await calc(page);await expect.poll(length).toBe('19.125');
  await page.locator('#fitUnits').selectOption('mm');await calc(page);expect(Number(await length())).toBeCloseTo(485.775,9);
  await page.locator('#fitUnits').selectOption('in');await calc(page);expect(Number(await length())).toBeCloseTo(19.125,9);
- await set(page,{fitFromA:'face'});await calc(page);expect(Number(await length())).toBeCloseTo(21.125,9);
+ await set(page,{fitFromA:'face',fitTA:''});await calc(page);expect(Number(await length())).toBeCloseTo(21.125,9);await expect(page.locator('#fitTA')).toHaveValue('');
  for(const width of [360,390,412]){await page.setViewportSize({width,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
  await set(page,{fitEndGapA:''});await calc(page);await expect(out).toContainText('known nonnegative gap at End A');await expect(out.locator('table')).toHaveCount(0);
  await expect(page.locator('#fitCard').getByRole('button',{name:'Add to spool cut list',exact:true})).toBeHidden();
- await set(page,{fitEndGapA:'0',fitConnectionA:'grooved',fitFromA:'reference'});await calc(page);expect(Number(await length())).toBeCloseTo(19.25,9);
+ await set(page,{fitEndGapA:'0',fitConnectionA:'grooved',fitFromA:'reference',fitTA:'2'});await calc(page);expect(Number(await length())).toBeCloseTo(19.25,9);
  await set(page,{fitEndGapA:'1/8'});await calc(page);await expect(out).toContainText('no additional butt-weld gap');
  await set(page,{fitEndGapA:'0',fitDistance:'1'});await calc(page);await expect(out).toContainText('nonpositive cut length');
  await set(page,{fitDistance:String(Math.hypot(24,12)),fitTA:'5.562',fitTB:'9.38',fitFromA:'reference',fitConnectionA:'weld',fitEndGapA:'1/8',fitEndGapB:'1/8'});await calc(page);

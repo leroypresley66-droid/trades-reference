@@ -7,7 +7,7 @@ const cutEnds = (() => {
     const active=mode.value==='ends';
     $('fitSeparateEnds').hidden=!active;
     $('fitCombinedGap').hidden=active;
-    $('fitEndExplanation').textContent=active?'Name the point where the span starts and ends. Enter a separate gap at each weld. Zero is a known value. A blank is unknown.':'Combined allowance retained for existing calculations. Its split between End A and End B is unknown.';
+    $('fitEndExplanation').textContent=active?'Name the points spanned by the tape. A pipe mating face deducts zero takeoff. A flange sealing face is a fitting reference point. Enter a separate gap at each weld. Zero is known. A blank is unknown.':'Combined allowance retained for existing calculations. Its split between End A and End B is unknown.';
   }
   function sketch(){
     const a=$('fitFromA').value==='face'?110:30,b=$('fitFromB').value==='face'?370:450;
@@ -39,7 +39,7 @@ const cutEnds = (() => {
     return {length:distance-deductions[0]-deductions[1]-gaps[0]-gaps[1],rows,deductions,gaps};
   }
   function label(values,side){
-    return 'End '+side+(values['fitPort'+side]?' · '+values['fitPort'+side]:'')+' · '+values['fit'+side]+' · '+values['fitConnection'+side]+' · '+(values['fitFrom'+side]==='face'?'joint face':'fitting reference')+' · gap '+values['fitEndGap'+side];
+    return 'End '+side+(values['fitPort'+side]?' · '+values['fitPort'+side]:'')+' · '+values['fit'+side]+' · '+values['fitConnection'+side]+' · '+(values['fitFrom'+side]==='face'?'pipe mating face':'fitting reference')+' · gap '+values['fitEndGap'+side];
   }
   refresh();sketch();
   return {fields,named,solve,label};
