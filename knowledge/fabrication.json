@@ -1653,6 +1653,135 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "eaton-ph20-nps4-water-filled-support-load-201910",
+      "roadmapId": "P3-F-08",
+      "topicFamily": "Supports and gravity-load estimates",
+      "fieldQuestion": "Can total water-filled pipe weight be divided equally among hangers when spans or valve locations differ?",
+      "sourceUrl": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf#page=323",
+      "edition": "Eaton B-Line series Pipe Hangers & Supports, CA310001EN, October 2019, PH-20",
+      "section": "Printed p. 319, Schedule 40 Steel Pipe Data, NPS 4 row and footnotes. Publication/date on final back cover. PDF page anchor 323 follows search indexing, visual page mapping unconfirmed.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "source-checked",
+      "applicability": "Original training arithmetic using a nominal NPS 4 Schedule 40 steel water-filled line and an explicitly simply supported static model. Record is for load bookkeeping. Project span, support selection and structural reactions need the actual design.",
+      "units": {
+        "outsideDiameter": "in",
+        "wall": "in",
+        "emptyLineWeight": "lb/ft as printed",
+        "filledLineWeight": "lb/ft as printed, treated as lbf/ft for gravity reactions",
+        "span": "ft",
+        "reaction": "lbf or N",
+        "metricPublishedMassPerLength": "kg/m"
+      },
+      "sourceFacts": {
+        "nps": "4",
+        "schedule": "40",
+        "outsideDiameterIn": 4.5,
+        "wallIn": 0.237,
+        "emptyLbFt": 10.8,
+        "waterFilledLbFt": 16.3,
+        "waterFilledKgM": 24.2,
+        "catalogSpanFt": 14,
+        "catalogRodThread": "5/8-11",
+        "catalogBasis": "Table cites ASTM A53-86 and MSS SP-69 Tables 3 and 4. Not an independently verified clause or project adoption."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=7",
+          "edition": "Eaton sample Section 15060/15140, publication date not stated on inspected p. 7",
+          "section": "PDF p. 7, printed 15140-7, 3.01.B, NPS 4 row",
+          "accessedOn": "2026-12-13",
+          "method": "Actual PDF page visually inspected",
+          "finding": "Same 14 ft and 5/8 in values. A sample specification does not fix the job limit."
+        },
+        {
+          "sourceUrl": "https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium",
+          "edition": "University Physics Volume 1, live publisher HTML, accessed 2026-12-13",
+          "section": "12.2, Problem-Solving Strategy and A Hinged Rod",
+          "finding": "Use force balance and moment balance about a selected pivot. The span and point-load formulas here are independently derived."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://www.reddit.com/r/pipefitter/comments/1jglyw3/question_for_piping_supportshangers/",
+        "edition": "Opening post, March 21, 2025",
+        "reported": "An apprentice asked for a guide to support types after seeing intricate arrangements on jobs.",
+        "access": "Search returned the opening post. Direct page open failed. Contributor claims about load ratings or structural capacity are not used."
+      },
+      "formulas": {
+        "uniformSpan": "W = qL; RA = RB = qL/2",
+        "pointLoad": "RA = qL/2 + P(L-a)/L; RB = qL/2 + Pa/L",
+        "variables": "q is total uniform line load, L is bearing-to-bearing span, P is an added downward point load, a is its distance from the left bearing. Use consistent length and force units.",
+        "limits": "L > 0, q >= 0, P >= 0, 0 <= a <= L. Two ideal simple bearings, no overhang or applied moment. Neighboring half-span sums require independent simple spans. Continuous piping, settlement and stiffness can redistribute reactions."
+      },
+      "fieldChecklist": [
+        "Record actual supports and spans, material and wall, service and test-fluid condition. Add insulation, valves and attachments with measured locations.",
+        "Keep total pipe weight separate from each support reaction. Use a model that matches continuity and restraint before assigning loads.",
+        "Keep manufacturer span/rod references alongside their publication and limits. Obtain the job support layout and assembly capacities before selecting hardware.",
+        "Retain input/source units, the assumed model, both reactions, force and moment checks, and any unconfirmed load or attachment detail."
+      ],
+      "readiness": "Research handoff. Original calculation checks passed. Source table text recovered, but catalog image and full PDF access remain open. No automatic support sizing or code-compliance decision.",
+      "calculatorEligible": false,
+      "limitations": "No pipe-spool drawing was supplied for this support example. Lengths and point load are synthetic. No catalog images, drawings or tables reproduced. Link to originals, whose reuse permission is not established. Missing full PDF access prevents claiming a verified edition reader. The catalog span and rod row do not establish local adoption, anchor capacity, beam strength, allowable stress, deflection, seismic loads or thermal movement. Continuous-pipe reactions require a suitable structural model.",
+      "workedTests": [
+        {
+          "input": "Training single 12 ft span, q = 16.3 lbf/ft. Total gravity load.",
+          "expected": 195.6,
+          "actual": 195.6,
+          "passed": true,
+          "details": "W = qL. Includes pipe and water only."
+        },
+        {
+          "input": "Same simple span. Left reaction with uniform loading only.",
+          "expected": 97.8,
+          "actual": 97.8,
+          "passed": true,
+          "details": "Moment balance about the right support. Right reaction independently equals 97.8 lbf."
+        },
+        {
+          "input": "Two independent simple spans of 12 ft and 10 ft share a support, q = 16.3 lbf/ft.",
+          "expected": 179.3,
+          "actual": 179.3,
+          "passed": true,
+          "details": "Add adjacent end reactions. Not a reaction formula for continuous pipe."
+        },
+        {
+          "input": "Training added 100 lbf point load, 4 ft from left support on the 12 ft span. Left reaction.",
+          "expected": 164.46666666666667,
+          "actual": 164.46666666666667,
+          "passed": true,
+          "details": "Valve weight and location are synthetic, not manufacturer data. RA = qL/2 + P(L-a)/L."
+        },
+        {
+          "input": "Same point load. Right reaction.",
+          "expected": 131.13333333333333,
+          "actual": 131.13333333333333,
+          "passed": true,
+          "details": "RB = qL/2 + Pa/L. Check moments separately about each support."
+        },
+        {
+          "input": "Point load case, sum of reactions.",
+          "expected": 295.6,
+          "actual": 295.6,
+          "passed": true,
+          "details": "RA + RB = qL + P. Splitting total weight equally would misstate each reaction."
+        },
+        {
+          "input": "Convert the same 16.3 lbf/ft to N/m and recompute the 12 ft reaction in N.",
+          "expected": 435.0360739724769,
+          "actual": 435.0360739724769,
+          "passed": true,
+          "details": "Use the imperial source input throughout. Do not mix the separately rounded 24.2 kg/m source value into this conversion."
+        },
+        {
+          "input": "Reconstruct water-filled line weight from printed OD 4.500 in, wall 0.237 in, empty 10.8 lb/ft, water 62.41 lb/ft3.",
+          "expected": 16.3,
+          "actual": 16.3,
+          "passed": true,
+          "details": "Actual unrounded = 16.317331936121413 lb/ft. Rounded to one decimal agrees with printed 16.3. Uses nominal dimensions and printed rounded empty weight."
+        }
+      ]
     }
   ],
   "backlog": []
