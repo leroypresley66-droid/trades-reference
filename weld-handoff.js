@@ -34,9 +34,11 @@ function markPlanTravel(out,origin,speeds,product) {
   let transferredProfile=null;
   function toDuty() {
     set('dutyWire',selectedProfile());
-    set('dutyMode',val('planA')?'amps':'wire');
+    const hasWire=!$('planWfs').disabled && val('planWfs');
+    set('dutyMode',hasWire?'wire':'amps');
     set('dutyV',val('planV'));
-    set('dutyA',val('planA')||($('planWfs').disabled?'':val('planWfs')));
+    set('dutyA',hasWire?val('planWfs'):val('planA'));
+    set('dutyMeasuredA',hasWire?val('planA'):'');
     transferredProfile=val('dutyWire');
     if(val('dutyA') && val('dutyV'))dutyCalculate();
   }
@@ -52,7 +54,7 @@ function markPlanTravel(out,origin,speeds,product) {
     }
     transferredProfile=id;
     set('planV',val('dutyV'));
-    if(wire){set('planA','');set('planWfs',val('dutyA'));}
+    if(wire){set('planA',val('dutyMeasuredA'));set('planWfs',val('dutyA'));}
     else set('planA',val('dutyA'));
     planAutomation();
   }
