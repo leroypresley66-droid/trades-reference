@@ -2063,7 +2063,7 @@
       "accessedOn": "2026-12-12",
       "verifiedOn": "2026-12-12",
       "verificationStatus": "source-checked; original tables visually checked",
-      "integrationStatus": "pending independent integration review",
+      "integrationStatus": "independently verified for evidence-only integration; calculator use withheld",
       "manufacturer": "Lincoln Electric",
       "product": "Lincoln 71",
       "productCode": "ED038162",
@@ -2794,7 +2794,7 @@
           16.52,
           23.6
         ],
-        "datasheetConflict": "Viking PDF p. 1 prints 95–98% Argon / Balance CO2 for the third blend, while the current product page and NS ARC catalog p. 32 print 95–98% Argon / Balance O2.",
+        "datasheetConflict": "Viking PDF p. 1 prints 95–98% Argon / Balance CO2 for the third blend, while the current product page and NS ARC catalog p. 32 print 95–98% Argon / Balance O2. The current official FAQ separately says Viking is designed to run with CO2, while NS 115 and Standard Arc are designed for argon/CO2 or argon/O2 mixes.",
         "parameterBinding": null
       },
       "supplementalSources": [
@@ -2809,6 +2809,12 @@
           "edition": "Undated NS ARC catalog; publication date and revision unknown",
           "section": "Printed p. 32, Viking copper-coated welding wire",
           "scope": "Official catalog repeats the product-wide gas list with 95–98% Ar / balance O2. It does not bind a listed gas to the p. 2 operating ranges."
+        },
+        {
+          "sourceUrl": "https://nsarc.com/frequently-asked-questions/",
+          "edition": "Current official FAQ accessed 2026-12-14; publication date and revision unknown",
+          "section": "How do NS ARC ER70S-6 products compare?",
+          "scope": "Official FAQ says Viking is designed to run with CO2 and distinguishes NS 115 and Standard Arc as the products designed for argon/CO2 or argon/O2 mixes. This conflicts with the broader product-page gas list and does not bind a gas to the published operating ranges."
         }
       ],
       "fieldQuestion": "At a wire feed shared by the short-circuit and spray ranges, can the mode or its voltage/current be inferred from WFS alone?",
