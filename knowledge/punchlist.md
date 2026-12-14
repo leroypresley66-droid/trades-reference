@@ -20,7 +20,23 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 | P8-001 | Integration | implemented | This shared punch list. |
 | P8-002 | Integration / audit | pending | Track consumed register SHAs, handoff latency, successful runs and conflicts; keep forum leads separate until corroborated. |
 
-## Current integration queue · December 10
+## Current integration queue · December 13, 2026
+
+The release-first review started with 31 open PRs. This is a dated baseline. Refresh the [live queue](https://github.com/leroypresley66-droid/trades-reference/pulls) and [execution ledger](https://github.com/leroypresley66-droid/trades-reference/issues/20) before each integration decision. Link current evidence here and retain the earlier snapshots below.
+
+| Priority and owner | Verified status | Next decision |
+|---|---|---|
+| P4-F-09 / P7-T-12 · Weight calculations | [#142](https://github.com/leroypresley66-droid/trades-reference/pull/142) fixed stale material weights after changing units. The [deployed eight-formula check](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7667928666) covered the 50 × 40 × 1/2 in plate. | Keep the regression. Do not close the wider formulas roadmap on this result alone. |
+| P8-U-04 · Offline and records | [#152](https://github.com/leroypresley66-droid/trades-reference/pull/152) merged as `c3f2aa5`. [266 browser tests](https://github.com/leroypresley66-droid/trades-reference/actions/runs/49147695117) passed on main. Offline recovery and incomplete cache checks passed again in the #156 review. | Preserve unreadable records and prior saves. Report any physical phone retest separately. |
+| P2-S-12 · Index and Welding Settings | [#156](https://github.com/leroypresley66-droid/trades-reference/pull/156) merged as [9334ec1](https://github.com/leroypresley66-droid/trades-reference/commit/9334ec175e363cf3349e66beec76d7d66e99d5b1). [Reference](https://github.com/leroypresley66-droid/trades-reference/actions/runs/49150172370) validated 52 records and [Field](https://github.com/leroypresley66-droid/trades-reference/actions/runs/49150172379) passed 276 browser tests on the PR head. All 38 public files checked against v2.170 matched. The offline 360 × 800 check reopened the 1/8 in Excalibur AC uphill selection. | Track [push validation](https://github.com/leroypresley66-droid/trades-reference/actions/runs/49181771741) and [push browser tests](https://github.com/leroypresley66-droid/trades-reference/actions/runs/49181771718) separately. Compare #129, #130, #144, #151 and #155 against verified releases before retiring any overlap. |
+| P2-A-06 / P7-T-03 · Rotary and duty | [#143](https://github.com/leroypresley66-droid/trades-reference/pull/143) enforced chart bounds. [Draft #135](https://github.com/leroypresley66-droid/trades-reference/pull/135) proposes extrapolation beyond published wire-feed data and advisory voltage bands. | Reconcile entered values and supported calculations against current main. Retain the measured inputs. Withhold unsupported estimated current and duty schedules. Require endpoint, just-outside, wrong setup and offline tests. |
+| P6-C-02 · Stand-alone Codes | [#119](https://github.com/leroypresley66-droid/trades-reference/pull/119) is the oldest open handoff observed at review start, including a B31.3 field checklist. Its release eligibility still needs review. | Use a Codes integration window to check scope and editions on current main. Keep research receipt separate from field publication. |
+| P2-W-05 · WPS control | [#161](https://github.com/leroypresley66-droid/trades-reference/pull/161) submitted a revision and supporting-document check. [Evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7683095768) includes an offline draft check. | Reconcile the register with outstanding procedure records. Keep job approval and qualification decisions separate. |
+| P8-002b · Throughput | December 13 through 17:00 Chicago had 17 scheduler completions and 16 matched scheduled ledger keys. The 05:00 result is unknown. The 04:00 entry appeared during the 05:00 run. | Match scheduled timestamps to keys. Never backfill an unproven outcome. Review the first seven days under the [operating protocol](operations.md). |
+
+**Consumables traceability.** Settings blob `cb0f290f9cdb12932fd24a62302ccf12f4d3990c` contains `lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310` and `lincoln-excalibur-7018mr-smaw-average-2014-2023`. The offline index and Welding Settings use both, covered by [consumables tests](../tests/consumable-index.spec.cjs). The [03:00 handoff](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7669786700) also added `lincoln-71-052-c25-fcawg-c31257-202603` to the register. Verify calculator coverage independently before marking that product delivered.
+
+## Historical integration snapshot · December 10
 
 | Work | Current evidence | Next action |
 |---|---|---|
@@ -58,7 +74,7 @@ PR [#3](https://github.com/leroypresley66-droid/trades-reference/pull/3) merged 
 | P7-002a | tested | Register structural validation and version/cache consistency; verify post-merge CI. |
 | P7-002b | tested through v2.119 | Published release and physical Android upgrade/offline checks recorded under P7-R-03. |
 | P8-002a | tested | All 20 legacy exceptions retired. See the December 8 PR #7 release evidence below. |
-| P8-002b | pending | Track consumed record IDs/SHAs and workstream throughput. |
+| P8-002b | implemented | Track record IDs, blobs, queue age and release evidence under the December 13 operating protocol. Seven-day outcome review pending. |
 | P8-002c | tested | Active [main branch rules](https://github.com/leroypresley66-droid/trades-reference/rules/29051780) and verified Pages deployment. |
 
 Post-merge CI and deployment verification remain outstanding at this entry. No change to technical readiness or parent statuses.
@@ -282,7 +298,7 @@ Approved expansion supplements existing roadmap; all new deliverables pending un
 |---|---|---|---|
 | P8-I-01 | Integration | implemented on candidate | Source intake metadata only; 70 files, 61 distinct hashes; identify authoritative links and page evidence per source; no public PDF publication |
 | P1-S-02 | Integration | implemented on candidate | Withhold unverified FCAW-S numbers in active result and quick table; preserve git history/user records; restore only exact corroborated product data; regression CI pending |
-| P2-S-12 | Settings | pending | Unified product-specific dataset for Lincoln, ESAB, Kobelco, Weldcote, Thermadyne, Unibraze, Special Metals, Midalloy, Polymet and Miller; gas, position, polarity, diameter, extension, WFS/amps/volts/deposition provenance; preserve conflicts |
+| P2-S-12 | Settings | pending | First offline index and matching stick comparisons in v2.170. Remaining scope includes a unified product-specific dataset for Lincoln, ESAB, Kobelco, Weldcote, Thermadyne, Unibraze, Special Metals, Midalloy, Polymet and Miller; gas, position, polarity, diameter, extension, WFS/amps/volts/deposition provenance; preserve conflicts |
 | P2-S-13 | Settings | pending | Grade-specific filler/material and specialty hardfacing/cladding lookup; no blanket suitability or qualification |
 | P2-S-14 | Settings | pending | Manufacturer-specific consumable storage, SAW flux, tungsten selection and preparation; current product corroboration |
 | P2-A-06 | Integration | pending | Shared forward/inverse solver for heat, rotation, wire, deposition and time; independently solvable partial outputs, blank != zero, overdetermined conflict tests; no unsupported empirical inverse |
