@@ -1653,6 +1653,141 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P5-M-04-crest-fcb4000-output-flow-check-202511",
+      "roadmapId": "P5-M-04",
+      "type": "Boiler hot-water flow field check",
+      "publisher": "Lochinvar LLC",
+      "sourceUrl": "https://assets.lochinvar.com/damroot/Original/10017/100343224_2000600568_1000-6000_I%20AND%20O%20MANUAL_REV%20U%20%2869081%29.pdf#page=32",
+      "edition": "Crest Condensing Boiler Installation & Operation Manual, Series 100, Models 1000–6000, document 100343224_2000600568 Rev U, 11/25, 72 PDF pages.",
+      "section": "Manual p. 6, Crest AHRI Rating; p. 32, Table 5A Sizing Information for Temperature Rise Applications; p. 33, Table 5B and Figure 5-2.",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "fieldQuestion": "Why does the FCB4000 row show 350 US gpm in the 20°F column, and which boiler value belongs in an independent flow check?",
+      "applicability": "Product-specific field check for a Lochinvar Crest Series 100 FCB4000 boiler using water and the Rev U published flow table. Use the boiler model, published gross output and selected temperature rise together. This does not set system-side flow, approve a pump or replace the current installation manual and submittal.",
+      "units": "Gross output in MBH or Btu/h, water flow in US gpm, temperature rise in °F and boiler-only pressure drop in feet of the flowing liquid.",
+      "values": {
+        "model": "FCB4000(N,L)",
+        "maximumInputMbh": 3999,
+        "grossOutputMbh": 3843,
+        "tableFlows": [
+          {
+            "temperatureRiseF": 20,
+            "flowGpm": 350,
+            "boilerHeadFt": 10.9,
+            "note": "The manual footnote states this displayed 20°F-column flow is based on a 22°F temperature rise."
+          },
+          {
+            "temperatureRiseF": 40,
+            "flowGpm": 192,
+            "boilerHeadFt": 5.9
+          },
+          {
+            "temperatureRiseF": 60,
+            "flowGpm": 128,
+            "boilerHeadFt": 4.4
+          }
+        ],
+        "absoluteMinimumFlowGpm": 45,
+        "maximumAllowableFlowGpm": 350
+      },
+      "formula": {
+        "screening": "For the manual's approximate water basis, flow (US gpm) = gross output (Btu/h) / (500 × temperature rise °F).",
+        "basis": "Use gross output, not fuel input. The current register's independently validated hydronic heat record keeps 500 as an approximate cold-water factor.",
+        "bounds": "The result must still be checked against the exact model's published minimum, maximum, boiler-only head and piping configuration. A table column heading does not override its footnote."
+      },
+      "fieldChecklist": [
+        "Read the full model and fuel suffix from the rating plate. Confirm the manual revision and whether the job submittal supersedes it.",
+        "Record maximum input, gross output, target boiler temperature rise and the exact Table 5A row. Keep boiler-side and system-side flow separate when hydraulic separation is used.",
+        "Check the calculated screening flow against the table footnote, absolute minimum and maximum allowable flow. Use the table's boiler-only head at that listed operating point and add verified piping and component losses separately.",
+        "At startup record boiler inlet and outlet temperatures, measured or commissioned boiler flow, firing rate, pump status and any high-limit or flow faults. Resolve discrepancies with the manufacturer or engineer of record."
+      ],
+      "drawing": {
+        "publisher": "Lochinvar LLC",
+        "designation": "Figure 5-2, Single Boiler — Recommended — Primary / Secondary Piping with a Hot Water Generator",
+        "sheet": "Manual p. 33",
+        "units": "The close-tee note uses pipe diameters and inches.",
+        "applicability": "Conceptual primary/secondary piping arrangement for the covered Crest models.",
+        "inspection": "The original publisher PDF page and extracted figure labels were inspected. No scale or material list is provided, and no separate drawing number was confirmed.",
+        "missingDimensions": "No pipe sizes, cut lengths, elevations or fitting material list are given. The only spacing callout limits the hydraulic-separation connections to no more than four pipe diameters or 12 inches apart.",
+        "reuse": "Redistribution permission was not identified. Retain the publisher link and original checklist instead of copying the figure."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/comment/1531152",
+        "section": "Heating Help, New Lochinvar install. Primary Loop Delta T question, contributor Gordy, November 2018.",
+        "reported": "The contributor reported that reducing boiler-loop flow can widen temperature rise and may lead to high-limit cycling when flow is too low, and advised checking the manufacturer's minimum flow.",
+        "independentCheck": "Rev U Table 5B supplies the model-specific absolute minimum, while Table 5A and the 350 gpm maximum show that minimum flow alone is not a full-fire pump selection."
+      },
+      "corroboration": [
+        "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=21"
+      ],
+      "access": "The original Lochinvar Rev U PDF opened successfully and the rating table, Table 5A, Table 5B, Figure 5-2 labels and revision page were inspected. Direct screenshot extraction of pp. 32–33 returned an access error, so no manufacturer image is reproduced. The forum post was used only as a troubleshooting lead.",
+      "limitations": "The 500 factor is approximate and water-specific. Actual fluid density and specific heat, glycol derate, altitude, firing rate, sensor accuracy, fouling and control limits can change the operating result. The 10.9 ft value is boiler-only head at the published point. Do not calculate full-fire temperature rise at the absolute minimum flow as an approved operating condition. No code compliance, pump selection, combustion adjustment or commissioning acceptance is inferred.",
+      "readiness": "Ready for review as a product-specific boiler-flow identification card and worked check. App publication requires integration, exact-head CI and offline browser verification.",
+      "workedTests": [
+        {
+          "description": "Unconstrained approximate flow at 20°F using gross output",
+          "input": {
+            "grossOutputBtuH": 3843000,
+            "factor": 500,
+            "temperatureRiseF": 20
+          },
+          "expected": 384.3,
+          "actual": 384.3,
+          "passed": true,
+          "interpretation": "This exceeds the 350 gpm model maximum, so the row cannot operate at 20°F under the same approximate basis."
+        },
+        {
+          "description": "Temperature rise at the 350 gpm maximum using gross output",
+          "input": {
+            "grossOutputBtuH": 3843000,
+            "factor": 500,
+            "flowGpm": 350
+          },
+          "expected": 21.96,
+          "actual": 21.96,
+          "passed": true,
+          "interpretation": "Rounds to the manual's 22°F footnote."
+        },
+        {
+          "description": "Published 40°F row reproduced from gross output",
+          "input": {
+            "grossOutputBtuH": 3843000,
+            "factor": 500,
+            "temperatureRiseF": 40
+          },
+          "expected": 192.15,
+          "actual": 192.15,
+          "passed": true,
+          "publishedRoundedGpm": 192
+        },
+        {
+          "description": "Published 60°F row reproduced from gross output",
+          "input": {
+            "grossOutputBtuH": 3843000,
+            "factor": 500,
+            "temperatureRiseF": 60
+          },
+          "expected": 128.1,
+          "actual": 128.1,
+          "passed": true,
+          "publishedRoundedGpm": 128
+        },
+        {
+          "description": "Fuel input is rejected as the hydronic output basis",
+          "input": {
+            "maximumInputBtuH": 3999000,
+            "factor": 500,
+            "temperatureRiseF": 22
+          },
+          "expected": 363.55,
+          "actual": 363.55,
+          "passed": true,
+          "interpretation": "Using fuel input produces a value above the published 350 gpm maximum and does not reproduce Table 5A."
+        }
+      ]
     }
   ],
   "backlog": []
