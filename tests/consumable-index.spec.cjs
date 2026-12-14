@@ -12,7 +12,7 @@ test('offline wire search and interpolation preserve the settings form', async (
   await page.locator('#browseConsumables').click();
   const query = page.locator('#consumableQuery');
   await expect(query).toBeFocused();
-  await expect(page.locator('#consumableCount')).toContainText('36 matching charts');
+  await expect(page.locator('#consumableCount')).toContainText('37 matching charts');
   await query.fill('E71T-1 .045 C25 Lincoln 71');
   const result = page.locator('#consumableResults details:visible');
   await expect(result).toHaveCount(2);
@@ -36,10 +36,49 @@ test('offline wire search and interpolation preserve the settings form', async (
   await expect(page.locator('#consumableIndex')).toBeInViewport();
 });
 
+test('phone offline Viking lookup keeps gas evidence unbound and rejects mismatches', async ({page, context}) => {
+  await page.setViewportSize({width: 360, height: 800});
+  await page.goto('/index.html');
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  await page.locator('#industrialThickness').selectOption('3/8 in');
+  await page.locator('#browseConsumables').click();
+  const query = page.locator('#consumableQuery');
+  const result = page.locator('#consumableResults details:visible');
+
+  await query.fill('NS ARC ER70S-6 .045 GMAW DCEP flat CO2');
+  await expect(result).toHaveCount(1);
+  await result.locator('summary').click();
+  await expect(result).toContainText('Viking copper-coated welding wire');
+  await expect(result).toContainText('Operating-table shielding gas: unknown');
+  await expect(result).toContainText('Short circuit');
+  await expect(result).toContainText('125–450');
+  await expect(result).toContainText('Spray');
+  await expect(result).toContainText('350–500');
+  await expect(result.locator('tbody tr')).toHaveCount(2);
+  await expect(result.locator('a')).toHaveCount(4);
+  await expect(result.locator('a').first()).toHaveAttribute('href', /Viking\.pdf#page=2$/);
+  await expect(page.locator('#indWire option', {hasText: 'Viking'})).toHaveCount(0);
+  await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
+
+  for (const accepted of ['Viking .045 horizontal spray', 'Viking .045 75% Ar', 'Viking .045 100% CO2']) {
+    await query.fill(accepted);
+    await expect(result).toHaveCount(1);
+  }
+  for (const rejected of ['Viking .035', 'Viking .045 DCEN', 'Viking .045 vertical', 'Viking .045 overhead', 'Viking .045 SAW', 'Viking .045 flux']) {
+    await query.fill(rejected);
+    await expect(result).toHaveCount(0);
+  }
+});
+
 test('SMAW ranges match product, material, diameter, gas, polarity and position', async ({page}) => {
   test.setTimeout(90000);
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toContainText('36 matching charts');
+  await expect(page.locator('#consumableCount')).toContainText('37 matching charts');
   await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
   await page.locator('#tabs [data-tab="welding"]').click();
   await page.locator('#weldSettingsCard > summary').click();
@@ -63,7 +102,7 @@ test('SMAW ranges match product, material, diameter, gas, polarity and position'
     }
   }
   await page.reload();
-  await expect(page.locator('#consumableCount')).toContainText('36 matching charts');
+  await expect(page.locator('#consumableCount')).toContainText('37 matching charts');
   await expect(page.locator('#indWire')).toHaveValue('E316L-16 3/16 in');
   await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
   await page.locator('#tabs [data-tab="welding"]').click();
@@ -87,7 +126,7 @@ test('offline Fleetweld comparisons keep distinct editions, polarity and saved s
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator('#consumableCount')).toContainText('36 matching charts');
+  await expect(page.locator('#consumableCount')).toContainText('37 matching charts');
   await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
   await page.locator('#tabs [data-tab="welding"]').click();
   await page.locator('#weldSettingsCard > summary').click();
@@ -183,7 +222,7 @@ test('Welding Settings reuses the exact Excalibur reference offline', async ({pa
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator('#consumableCount')).toHaveText('36 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('37 matching charts');
   await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
   await page.locator('#tabs [data-tab="welding"]').click();
   await page.locator('#weldSettingsCard > summary').click();
