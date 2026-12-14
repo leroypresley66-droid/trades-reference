@@ -22,17 +22,20 @@ const calculatorTasks = (() => {
     headCard: ['headFlow','headDensity'],
     hydVelocityCard: ['hvUnits','hvMode','hvId','hvValue']
   };
+  const optional={fitCard:cutEnds.fields};
+  const defaults={fitEndMode:'total',fitTapeStep:'16'};
   let restoring = false, homeCircuitJob = null;
   const sourceFolders = new Map();
 
   function valid(task) {
     return task && Object.hasOwn(tools, task.card) && task.values &&
       (task.card !== 'headCard' || circuitHead.validRows(task.rows)) &&
-      tools[task.card].every(id => typeof task.values[id] === 'string');
+      tools[task.card].every(id => typeof task.values[id] === 'string') &&
+      (optional[task.card]||[]).every(id=>task.values[id]===undefined||typeof task.values[id]==='string');
   }
 
   function capture(card) {
-    const values = Object.fromEntries(tools[card].map(id => [id, $(id).value]));
+    const values = Object.fromEntries([...tools[card],...(optional[card]||[])].map(id => [id, $(id).value]));
     const task = {card, values};
     const bases = fittingComparison.capture(card);
     if (bases) task.takeoutBasis = bases;
@@ -109,9 +112,9 @@ const calculatorTasks = (() => {
     restoring = true;
     try {
       if (cardId === 'headCard') circuitHead.restore(rows);
-      for (const id of tools[cardId]) {
+      for (const id of [...tools[cardId],...(optional[cardId]||[])]) {
         const field = $(id);
-        const value = valueFor(field);
+        const value = valueFor(field) ?? defaults[id] ?? '';
         if (field.readOnly) continue; // Recalculate derived takeoffs from their inputs.
         field.value = value;
         if (value && (field.value !== value || field.selectedOptions?.[0]?.disabled)) {
