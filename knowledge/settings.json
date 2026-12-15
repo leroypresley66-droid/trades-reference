@@ -3187,6 +3187,154 @@
         ],
         "nextStep": "For current regional-web disposition, obtain a readable manufacturer row or manufacturer clarification. Retain the historical conflict and excluded value meanwhile. Future app integration must use a separately reviewed consumer and exact setup matching."
       }
+    },
+    {
+      "id": "esab-atomarc7018-125-smaw-20161026-web",
+      "roadmapId": "P2-S-12",
+      "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+      "edition": "ESAB US product page, undated snapshot accessed 2026-12-15",
+      "section": "Specifications / Welding Current; Deposition Data, 3.2 x 356 mm (1/8 x 14.0 in.) row",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "independently validated",
+      "manufacturer": "ESAB",
+      "product": "Atom Arc 7018",
+      "classification": "E7018 H4R",
+      "process": "SMAW",
+      "applicability": "Exact product and 1/8 in nominal diameter only. Manufacturer lists AC and DC+. No inference to other 7018 variants or qualification.",
+      "units": "A, V, nominal in/mm, kg/h and lb/h. Inch-to-mm exact factor 25.4; lb-to-kg 0.45359237.",
+      "publishedRange": {
+        "diameterIn": 0.125,
+        "nominalDiameterMm": 3.2,
+        "lengthIn": 14,
+        "nominalLengthMm": 356,
+        "currentMinA": 90,
+        "currentMaxA": 160,
+        "listedPolarities": [
+          "AC",
+          "DCEP"
+        ],
+        "gas": null,
+        "flux": "integral electrode coating",
+        "positionSpecificRange": null,
+        "verticalProgression": null
+      },
+      "webTestData": {
+        "voltageV": 23.9,
+        "depositionEfficiencyPercent": 72.23,
+        "burnOffSeconds": 70,
+        "depositionKgH": 1.36,
+        "depositionLbH": 3.0,
+        "depositionCurrentBasis": "90% I max in table heading",
+        "depositionCurrentDerivedA": 144,
+        "testPolarity": null,
+        "voltageCurrentBinding": null
+      },
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+          "publisher": "ESAB, distributor-hosted original fact sheet",
+          "edition": "Atom Arc 7018 11-en_US-FactSheet_Main-01.pdf, footer 10/26/16",
+          "section": "PDF p. 1, Deposition Data, two 3.2 mm (1/8 in.) rows",
+          "access": "Downloaded with TLS curl, pdftotext extraction and actual rendered page inspected. Nonfatal Invalid Font Weight warning. Footer date visually verified.",
+          "rows": [
+            {
+              "diameterIn": 0.125,
+              "currentMinA": 90,
+              "currentMaxA": 160,
+              "optimalCurrentA": 120,
+              "depositionKgH": 1.2,
+              "depositionLbH": 2.6,
+              "efficiencyPercent": 71.6
+            },
+            {
+              "diameterIn": 0.125,
+              "currentMinA": 90,
+              "currentMaxA": 160,
+              "optimalCurrentA": 140,
+              "depositionKgH": 1.2,
+              "depositionLbH": 2.7,
+              "efficiencyPercent": 70.9
+            }
+          ],
+          "testPolarity": null,
+          "testPosition": null,
+          "electrodeLength": null
+        }
+      ],
+      "comparisonDisposition": "Current endpoints agree. Repeated rows of the 2016 sheet count as one publication. Hold cross-publication averaging until polarity, position, length and comparable test conditions are verified. Published range is displayable with provenance. Do not transfer the newer page metadata into the older sheet. Distinct rate/test rows remain separate.",
+      "communityLead": {
+        "sourceUrl": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+        "section": "G-ManBart, post #2, August 30, 2016",
+        "reported": "Contributor tried 1/8 Atom Arc 7018 at a machine setting of 100 A and said they would increase it next time. Polarity and measured current unknown.",
+        "check": "100 lies within 90–160 arithmetically. This does not validate the weld, dial accuracy or a production recommendation.",
+        "reuse": "Link only, no photo reproduced."
+      },
+      "originalGuidance": "Identify exact product and diameter first. Treat the general current interval, each published test point and a machine dial report as different evidence. Confirm polarity and position against the applicable WPS before selecting settings.",
+      "limitations": "No progression-specific current range, qualified WPS, travel speed, setup allowance, or claimed production deposition. Voltage is not a paired endpoint or equipment preset. Do not derive rotary travel, heat input or duty from these rows. No reproduction license established; link to the original publications and retain factual extraction only.",
+      "readiness": "Research handoff for offline index and Welding Settings review. No app changes. Keep deposition tests and averaging hold explicit; manual current reference requires applicability review. No automatic settings.",
+      "workedTests": [
+        {
+          "description": "1/8 inch exact conversion, mm",
+          "expected": "3.175",
+          "actual": "3.175",
+          "passed": true
+        },
+        {
+          "description": "nominal manufacturer metric size at one decimal",
+          "expected": "3.2",
+          "actual": "3.2",
+          "passed": true
+        },
+        {
+          "description": "100 A field report lies inside published range only",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "description": "90 percent of maximum current, A",
+          "expected": "144",
+          "actual": "144",
+          "passed": true
+        },
+        {
+          "description": "3.0 lb/h converted and rounded kg/h",
+          "expected": "1.36",
+          "actual": "1.36",
+          "passed": true
+        },
+        {
+          "description": "2.6 lb/h converts to one decimal kg/h",
+          "expected": "1.2",
+          "actual": "1.2",
+          "passed": true
+        },
+        {
+          "description": "2.7 lb/h converts to one decimal kg/h",
+          "expected": "1.2",
+          "actual": "1.2",
+          "passed": true
+        },
+        {
+          "description": "two repeated ranges in one publication count once",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "description": "two 90-160 intervals intersection",
+          "expected": "(Decimal('90'), Decimal('160'))",
+          "actual": "(Decimal('90'), Decimal('160'))",
+          "passed": true
+        },
+        {
+          "description": "2016 PDF contains both distinct 1/8 test rows",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
