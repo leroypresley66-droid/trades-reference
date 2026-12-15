@@ -42,6 +42,12 @@ PR #182 now carries the source record and v2.175 corrective candidate. Miller OM
 
 Consumed record `miller-xmt350-cccv-singlephase-cord-duty-202005`, settings blob `b32165974ca7db8686492e6a1eef9ea82e76d853`. Source-backed 600 × 0.40 = 240 seconds versus the former 360 seconds. Focused offline regression covers both single-phase choices, three-phase, unsupported loads/supply, input handoff and retained records. Final exact-head CI, merge, push and public offline results belong in issue #20. This accuracy correction takes priority over the waiting Codes handoffs. Queue at review was 41 open PRs. The oldest open PR was #121 cooling-tower research; full eligibility remains unreviewed. Codes #124/#137/#141 and later library records remain pending for a subsequent integration objective.
 
+## December 14 · 22:00 consumables validation · P2-S-06
+
+Reused [PR #125](https://github.com/leroypresley66-droid/trades-reference/pull/125), original head `efeffac9825c86171aa9f2b8d0bbfc55cac122c9`, on fresh v2.175 main `0d24a196082a5d85f2c35c491c0ecc03a1723be3`. Consumed record `lincoln-mc6-045-200ipm-meltoff-conflict`; base settings blob `b32165974ca7db8686492e6a1eef9ea82e76d853`. Preserved all current records and historical conflicting evidence. Lincoln issue 01/12 PDF p. 2 and C1.10 issue 10/23 PDF p. 91/printed C-4 agree on .045 in MC-6, DCEP, 90Ar/10CO2, 200 in/min, 21–23 V, approximately 170 A, CTWD 3/4–1 in, melt-off 5.6 lb/h and deposition 5.2 lb/h. Corrected the catalog locator from PDF p. 90 to 91 and verified issue date at PDF p. 658. NIST Appendix E PDF p. 19 supplies the exact pound conversion. Five independent Decimal checks passed, including rounding limits and a 30-second deposited-mass example.
+
+This is knowledge evidence only. MC-6 has no reviewed index or Welding Settings consumer in v2.175, and no rotary/duty inference is supported. Row position, transfer mode and travel remain unknown. Keep the historical regional-web 4.6 lb/h entry excluded; three current source attempts failed, with details and next step retained in the record. A future app consumer needs its own matching, rejection and offline tests. App/cache remains v2.175. Exact-head CI, merged settings blob, push CI and deployed-file results are recorded in issue #20 after execution; they are not presumed here. Queue at selection: 40 open PRs. #125 is the oldest eligible consumables handoff reviewed; #136/#138/#153/#157/#177 and later handoffs remain pending because they concern separate field objectives or require further reconciliation. No superseded PR is closed by this release.
+
 ## Historical integration snapshot · December 10
 
 | Work | Current evidence | Next action |
@@ -111,7 +117,7 @@ Owner: Settings research.
 - [ ] P2-S-03: Visually verify .052 and 1/16 tables, gas, diameter, polarity and TTW/CTWD definition
 - [ ] P2-S-04: Resolve CORE-BRIGHT 308L WFS unit discrepancy; verify polarity and TTW
 - [ ] P2-S-05: Resolve Lincoln NR-233 conflicting manufacturer references
-- [ ] P2-S-06: Resolve Lincoln MC-6 mass-unit discrepancy
+- [ ] P2-S-06: Resolve Lincoln MC-6 mass-unit discrepancy — original issue 01/12 and C1.10 issue 10/23 tables verified for PR #125; register evidence reconciled December 14. Historical web conflict retained; app/index consumer remains pending (see evidence below).
 - [ ] P2-S-07: Industrial 350 A+ machine-specific settings and duty-cycle validation
 - [ ] P2-S-08: Expand MIG/FCAW/MCAW/GTAW/SMAW/SAW process coverage
 - [ ] P2-S-09: Filler and shielding gas selection with grade/position/joint applicability
