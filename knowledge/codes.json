@@ -622,6 +622,193 @@
         "originalBlob": "f687e3bbe0ec126433db7c6dccd961b128933144",
         "asSubmitted": "49 CFR Part 195 eCFR, consulted 2026-12-11. §195.3(c)(3) identifies ASME B31.4-2019. ASME publisher listing checked for B31.4-2025."
       }
+    },
+    {
+      "id": "uscg-steam-outlet-pressure-basis-2025",
+      "roadmapId": "P6-C-02",
+      "type": "Scoped marine steam pressure-basis field checklist",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol2/pdf/CFR-2025-title46-vol2-sec56-50-15.pdf",
+      "edition": "46 CFR Title 46 volume 2, revised October 1, 2025; corroborating eCFR pages retrieved December 15, 2026 with displayed currency dates recorded below.",
+      "section": "Section 56.50-15(a)–(b), one-page section PDF p. 1 / printed p. 188. Related §§56.07-10(a), (d), (e); 56.01-2(b)(22); 56.01-3; 52.01-1(a); 52.01-105(a)–(b).",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "source-checked",
+      "units": "All hypothetical pressure inputs and outputs use the same gauge basis, psig. No temperature, stress, wall-thickness or test-pressure value is inferred.",
+      "applicability": "US Coast Guard marine steam piping subject to the cited regulations. Confirm vessel applicability, construction/conversion date and approved design basis. This is not a land-based B31.1 rule or a universal ASME boundary determination.",
+      "publisherEdition": "Latest ASME publisher edition not reverified in this occurrence. Do not substitute a publisher catalog edition for a legally incorporated edition.",
+      "adoption": {
+        "jurisdiction": "US Coast Guard, 46 CFR subchapter F",
+        "incorporatedEditions": "B31.1-2016 per §56.01-2(b)(22); Section I-2019 per §52.01-1(a), only as incorporated and modified. §56.01-3(b) restricts wholesale adoption of external-piping provisions.",
+        "regulatorySnapshot": "Official annual CFR revised October 1, 2025. The retrieved eCFR steam section displayed December 9, 2026; incorporation and general design pages displayed December 11 on the final reads. The boundary applicability page displayed November 3. These are source-displayed dates, not a verified December 15 consolidated legal status.",
+        "effectiveDatesAndExceptions": "Vessel-specific applicability, later amendments, effective dates and exceptions remain open. Reconcile against current official regulations and approved vessel documents before a job decision."
+      },
+      "contractEdition": "Unknown until vessel contract, approved plans, line list and authority requirements are reconciled.",
+      "summary": "Identify the actual steam connection before selecting the pressure floor. For drum-connected steam piping or a superheater inlet header, §56.50-15(a) uses the lowest drum safety-valve setting. For the listed superheater outlet/directly led superheated systems, (b) uses the superheater safety-valve setting; a drum-pilot-actuated safety valve instead requires the actuator valve setting on the drum. These are minimum pressure screens, not a completed design.",
+      "decisionTable": [
+        {
+          "connection": "Boiler drum steam / superheater inlet",
+          "basis": "Lowest drum safety-valve setting",
+          "section": "56.50-15(a)"
+        },
+        {
+          "connection": "Main superheater outlet, desuperheater or directly led auxiliary superheated system; non-pilot case",
+          "basis": "Superheater safety-valve setting",
+          "section": "56.50-15(b)"
+        },
+        {
+          "connection": "Same superheated systems; safety valve actuated by drum pilot",
+          "basis": "Drum actuator valve setting; obtain pilot documentation",
+          "section": "56.50-15(b)"
+        }
+      ],
+      "fieldChecklist": [
+        "Trace the tagged steam connection and line on the approved P&ID/isometric; classify drum/inlet versus superheater outlet and identify the actual protective device and any drum-pilot arrangement.",
+        "Retain safety-valve tags, certified settings, pilot setpoint/logic documentation and pressure-unit basis with the line list. Missing or conflicting pilot status means unresolved pressure basis, not permission to select a convenient valve.",
+        "Record the selected paragraph and minimum pressure. Compare the proposed design pressure on the same gauge basis; a lower value fails this screen. A higher value passes only this pressure-floor comparison.",
+        "Carry the temperature/stress and component-rating checks separately: paragraph (a) links allowable stress to saturated steam at drum pressure and §56.07-10(e); paragraph (b) links valve/fitting selection to accepted pressure-temperature ratings. No cold-rating substitution is established here.",
+        "Mark the Section I terminal joint only against authorized PG-58/PG-59, the approved boundary drawing and executed reports. A selected pressure does not locate that joint. Retain the signed pressure-basis disposition and applicable examination/test/turnover package."
+      ],
+      "dependencies": [
+        {
+          "stage": "Boundary",
+          "verified": "§52.01-105(a)–(b) directs PG-58/PG-59 and lists added stress, NDE, fitting and threaded-joint requirements; §56.01-3 applies Part 56 to external piping.",
+          "open": "Exact terminal joint and authorized incorporated-edition figures remain job-specific."
+        },
+        {
+          "stage": "Materials / pressure-temperature ratings",
+          "verified": "§56.50-15(a)–(b) and §56.07-10(d)–(e) supply cross-references, not numeric material allowables in this record.",
+          "open": "Exact material, accepted standard edition, allowable stress and component ratings require separate verification."
+        },
+        {
+          "stage": "Qualification, examination, acceptance, testing and turnover",
+          "verified": "§52.01-105(b) identifies §56.95-10; §56.07-10(e)(3) identifies subpart 56.97 as potentially affecting design.",
+          "open": "No qualification range, NDE percentage, acceptance criterion or pressure-test multiplier reviewed here. Verify exact applicable provisions and editions; retain controlled WPS/PQR/welder, weld map, examination, acceptance and test evidence as the job requires."
+        }
+      ],
+      "corroboration": [
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.50/section-56.50-15",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.07/section-56.07-10",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.01/section-56.01-2",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.01/section-56.01-3",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-52/subpart-52.01/section-52.01-1",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-52/subpart-52.01/section-52.01-105"
+      ],
+      "evidence": "Official one-page CFR PDF read as text and visually inspected; paragraphs (a)–(b) agree with retrieved eCFR. Synthetic training cases independently executed with Decimal comparisons; these are not actual vessel data or approved designs. Complements the existing boundary, P-4A and feedwater records; it does not duplicate their tests.",
+      "workedTests": [
+        {
+          "input": {
+            "case": "drum",
+            "drumSafetySettingsPsig": [
+              600,
+              620
+            ],
+            "superheaterSafetySettingPsig": null,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 600,
+            "trainingOnly": true
+          },
+          "expected": "600 psig; floor comparison passes",
+          "actual": "600 psig; floor comparison passes",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "drum",
+            "drumSafetySettingsPsig": [
+              600,
+              620
+            ],
+            "superheaterSafetySettingPsig": null,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 599,
+            "trainingOnly": true
+          },
+          "expected": "600 psig; floor comparison fails",
+          "actual": "600 psig; floor comparison fails",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "superheater",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 580,
+            "trainingOnly": true
+          },
+          "expected": "580 psig; floor comparison passes",
+          "actual": "580 psig; floor comparison passes",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "pilot",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": 610,
+            "proposedDesignPsig": 600,
+            "trainingOnly": true
+          },
+          "expected": "610 psig; floor comparison fails",
+          "actual": "610 psig; floor comparison fails",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "pilot",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": 610,
+            "proposedDesignPsig": 610,
+            "trainingOnly": true
+          },
+          "expected": "610 psig; floor comparison passes",
+          "actual": "610 psig; floor comparison passes",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "pilot",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 610,
+            "trainingOnly": true
+          },
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "unknown",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 610,
+            "trainingOnly": true
+          },
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "drum",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": null,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 600,
+            "trainingOnly": true
+          },
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        }
+      ],
+      "limitations": "Scope is the cited marine pressure-floor selection only. Do not substitute boiler MAWP, a downstream regulator setting, or an assumed pilot setting. Passing the comparison does not prove component ratings, relief capacity, stress, temperature, material, qualification, examination, test or code compliance. ASME full normative text was not accessed in this occurrence. No new calculator or stand-alone Codes UI is published.",
+      "reuseTerms": "Link to original US government regulation and original explanations; no ASME text or third-party drawing/image redistributed.",
+      "readiness": "Research handoff for a stand-alone Codes checklist after integration review. Keep snapshot dates, marine scope and unresolved dependencies visible."
     }
   ],
   "backlog": [
