@@ -5,6 +5,7 @@ test('offline wire search and interpolation preserve the settings form', async (
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
   await page.reload();
+  await expect(page.locator('#consumableCount')).toContainText('37 matching charts');
   await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
   await page.locator('#tabs [data-tab="welding"]').click();
   await page.locator('#weldSettingsCard > summary').click();
@@ -73,6 +74,59 @@ test('phone offline Viking lookup keeps gas evidence unbound and rejects mismatc
     await query.fill(rejected);
     await expect(result).toHaveCount(0);
   }
+});
+
+test('phone offline Welding Settings keeps Lincoln 71 .052 paired rows exact', async ({page, context}) => {
+  await page.setViewportSize({width: 360, height: 800});
+  await page.goto('/index.html');
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('#consumableCount')).toContainText('37 matching charts');
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  const select = (id, value) => page.locator('#' + id).selectOption(value);
+  const calculate = page.getByRole('button', {name: 'Calculate starting settings', exact: true});
+  const output = page.locator('#recResult');
+  const filler = 'E71T-1 .052 in · Lincoln 71';
+  await select('industrialProcess', 'FCAW-G');
+  await select('industrialMaterial', 'Carbon steel');
+  await select('industrialThickness', '3/8 in');
+  await select('indWire', filler);
+  await select('indGas', '75% Ar / 25% CO2');
+  await select('indPol', 'DCEP');
+  await select('indPos', 'Vertical uphill');
+  await calculate.click();
+  await expect(output).toContainText('Lincoln 71 · E71T-1M-H8 / E71T-9M-H8 · 0.052 in');
+  await expect(output.locator('tbody tr')).toHaveCount(9);
+  await expect(output.locator('tbody tr').first()).toHaveText('16018524.54.7');
+  await expect(output.locator('tbody tr').last()).toHaveText('4703953814.2');
+  await expect(output).toContainText('no interpolation');
+  await expect(output).toContainText('does not give position-, pass- or joint-specific rows');
+  await expect(output).not.toContainText('Travel IPM');
+  await expect(output.locator('a')).toHaveAttribute('href', /e869bbc220104093bc910ad0086fad9f/);
+
+  await select('indCTWD', '3/4 in');
+  await calculate.click();
+  await expect(output).toContainText('require 1 in CTWD');
+  await expect(output.locator('table')).toHaveCount(0);
+  await select('indCTWD', '1 in');
+  await select('indGas', '100% CO2');
+  await calculate.click();
+  await expect(output).toContainText('75% Ar / 25% CO2 and DCEP');
+  await expect(output.locator('table')).toHaveCount(0);
+  await select('indGas', '75% Ar / 25% CO2');
+  await select('indPol', 'DCEN');
+  await calculate.click();
+  await expect(output).toContainText('75% Ar / 25% CO2 and DCEP');
+  await select('indPol', 'DCEP');
+  await calculate.click();
+  await expect(output.locator('tbody tr')).toHaveCount(9);
+  await page.reload();
+  await expect(page.locator('#indWire')).toHaveValue(filler);
+  await expect(page.locator('#indCTWD')).toHaveValue('1 in');
+  await expect(page.locator('#indPos')).toHaveValue('Vertical uphill');
 });
 
 test('SMAW ranges match product, material, diameter, gas, polarity and position', async ({page}) => {
