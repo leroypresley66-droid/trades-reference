@@ -3187,6 +3187,217 @@
         ],
         "nextStep": "For current regional-web disposition, obtain a readable manufacturer row or manufacturer clarification. Retain the historical conflict and excluded value meanwhile. Future app integration must use a separately reviewed consumer and exact setup matching."
       }
+    },
+    {
+      "id": "hobart-fabshield21b-045-fcaws-20260424",
+      "roadmapId": "P2-S-12",
+      "type": "Self-shielded flux-cored wire operating points",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabshield21B.pdf#page=2",
+      "edition": "Hobart Fabshield 21B datasheet, Revision Date 260424 (April 24, 2026), replaces 250811; two pages",
+      "section": "PDF p.1 identity/polarity/gas/storage; p.2 operating table, four 0.045 in rows, position footnote and revision footer",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "independently validated",
+      "applicability": {
+        "manufacturer": "Hobart Brothers",
+        "product": "Fabshield 21B",
+        "classification": "AWS A5.20 E71T-11 as published; specification edition not stated",
+        "process": "FCAW-S",
+        "diameterIn": 0.045,
+        "diameterMmNominalPublished": 1.2,
+        "polarity": "DCEN",
+        "shieldingGas": "None required; self-shielded",
+        "ctwdIn": 0.5,
+        "ctwdMmPublished": 13,
+        "positionsFromTableFootnote": [
+          "flat",
+          "horizontal",
+          "vertical-up",
+          "overhead"
+        ],
+        "positionLabelPublished": "All Position",
+        "transferMode": null,
+        "equipmentMode": null,
+        "joint": null,
+        "baseThickness": null,
+        "travelSpeed": null
+      },
+      "units": "Current A; voltage V; wire feed in/min with published m/min; deposition lb/h with published kg/h; CTWD in and mm. Metric diameter is a manufacturer nominal designation, not an exact conversion.",
+      "operatingPoints": [
+        {
+          "currentA": 115,
+          "voltageV": 15,
+          "wireFeedInMin": 105,
+          "wireFeedMMin": 2.7,
+          "depositionLbH": 1.4,
+          "depositionKgH": 0.6
+        },
+        {
+          "currentA": 130,
+          "voltageV": 16,
+          "wireFeedInMin": 125,
+          "wireFeedMMin": 3.2,
+          "depositionLbH": 1.8,
+          "depositionKgH": 0.8
+        },
+        {
+          "currentA": 160,
+          "voltageV": 17,
+          "wireFeedInMin": 170,
+          "wireFeedMMin": 4.3,
+          "depositionLbH": 2.8,
+          "depositionKgH": 1.3
+        },
+        {
+          "currentA": 200,
+          "voltageV": 18,
+          "wireFeedInMin": 195,
+          "wireFeedMMin": 5,
+          "depositionLbH": 3.5,
+          "depositionKgH": 1.6
+        }
+      ],
+      "dataStatus": {
+        "kind": "published paired operating points",
+        "publicationCount": 1,
+        "averagedRange": null,
+        "interpolation": "Not established; do not fabricate intermediate pairs or a continuous operating band from these four points.",
+        "measuredFieldValues": null,
+        "travelAndRotary": "No published travel speed, joint/pass area, weld-path diameter or rotation time in these rows.",
+        "duty": "No machine-specific duty/runtime evidence."
+      },
+      "corroboration": {
+        "sourceUrl": "https://www.hobartbrothers.com/product/product-details/fabshield-21b/",
+        "edition": "Undated current manufacturer product page, accessed December 15, 2026",
+        "section": "AWS identification; Products Sizes & Specifications, S222112-022/-029; Applications",
+        "scope": "Corroborates product, E71T-11, .045 in / nominal1.2 mm and no shielding gas. Not a second independent operating-table publication."
+      },
+      "conflicts": [
+        {
+          "field": "vertical-down applicability",
+          "sources": [
+            "Datasheet p.1 welding-position graphics and current product-page icon label include vertical down.",
+            "Datasheet p.2 All positions include footnote explicitly lists Flat, Horizontal, Vertical Up, Overhead."
+          ],
+          "disposition": "Preserve both. Do not infer vertical-down applicability for these four rows; require manufacturer clarification or a direction-specific publication before calculator matching. This is not a universal prohibition on the classification."
+        }
+      ],
+      "handlingEvidence": {
+        "section": "Datasheet p.1",
+        "summary": "Manufacturer calls for dry enclosed storage in original intact packaging and does not recommend re-drying. No procedure for restoring an exposed spool was verified."
+      },
+      "communityLead": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=6048",
+        "section": "Lawrence opening post dated 11-01-2004 17:58; follow-up 11-02-2004 15:38, dates as displayed",
+        "reported": "Contributor described .045 in Fabshield21B stored uncovered in humidity for over a year, poor bead/slag behavior, and improved behavior with a fresh spool. Contributor later said polarity had been correct.",
+        "check": "Current manufacturer sheet independently establishes DCEN and controlled storage; it does not establish the cause of this historical problem or certify an exposed spool. No quantitative forum settings or inspection result were supplied. Fresh-spool improvement remains a contributor report, not verified diagnosis.",
+        "rights": "Link only; no forum content or attachments reproduced."
+      },
+      "fieldQuestion": "Which exact .045 in Fabshield 21B paired points can a field reference show, and which gas, polarity, extension and vertical-direction assumptions must it reject or leave unresolved?",
+      "evidence": "Downloaded the original current two-page manufacturer PDF with TLS verification and visually inspected both sheets, including actual row alignment, CTWD heading, all-position footnote and revision footer. Four WFS and four deposition conversions agree at printed precision; half-inch CTWD rounds to13mm. A 30-second deposited-mass example uses a single published deposition row.",
+      "limitations": "Typical manufacturer values, not WPS qualification or guaranteed performance. Scope limited to the four .045 in rows and exact conditions above. Keep CTWD distinct from electrode stickout. Do not use gas-shielded, DCEP, different-size or vertical-down assumptions. Product-wide light-structural description under3/4in is not a row-specific joint/thickness recipe. Nominal .045 in/1.2 mm size labels and rounded unit columns retain source precision. No invented current/voltage pairs, averages, travel speed, machine duty or deposition efficiency.",
+      "readiness": "Ready for integration source review as one self-shielded consumables-index/Welding Settings handoff. No existing Fabshield21B product record or chart was found in the reviewed register/app/open queue. Future matching must retain paired rows, reject gas/DCEP/different CTWD/size and hold unresolved vertical-down applicability. With one publication of points, do not generate an averaged range. Rotary may use only an explicitly labeled manual deposited-mass calculation; travel/duty require separate evidence. App publication and offline/input/save tests remain integration-owned.",
+      "workedTests": [
+        {
+          "description": "WFS normalization at 105 IPM",
+          "input": {
+            "value": 105,
+            "factor": 0.0254
+          },
+          "expected": 2.7,
+          "actual": 2.7,
+          "passed": true
+        },
+        {
+          "description": "Deposition normalization at 105 IPM",
+          "input": {
+            "value": 1.4,
+            "factor": 0.45359237
+          },
+          "expected": 0.6,
+          "actual": 0.6,
+          "passed": true
+        },
+        {
+          "description": "WFS normalization at 125 IPM",
+          "input": {
+            "value": 125,
+            "factor": 0.0254
+          },
+          "expected": 3.2,
+          "actual": 3.2,
+          "passed": true
+        },
+        {
+          "description": "Deposition normalization at 125 IPM",
+          "input": {
+            "value": 1.8,
+            "factor": 0.45359237
+          },
+          "expected": 0.8,
+          "actual": 0.8,
+          "passed": true
+        },
+        {
+          "description": "WFS normalization at 170 IPM",
+          "input": {
+            "value": 170,
+            "factor": 0.0254
+          },
+          "expected": 4.3,
+          "actual": 4.3,
+          "passed": true
+        },
+        {
+          "description": "Deposition normalization at 170 IPM",
+          "input": {
+            "value": 2.8,
+            "factor": 0.45359237
+          },
+          "expected": 1.3,
+          "actual": 1.3,
+          "passed": true
+        },
+        {
+          "description": "WFS normalization at 195 IPM",
+          "input": {
+            "value": 195,
+            "factor": 0.0254
+          },
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "description": "Deposition normalization at 195 IPM",
+          "input": {
+            "value": 3.5,
+            "factor": 0.45359237
+          },
+          "expected": 1.6,
+          "actual": 1.6,
+          "passed": true
+        },
+        {
+          "description": "CTWD inch to nominal mm",
+          "input": {
+            "ctwdIn": 0.5
+          },
+          "expected": 13,
+          "actual": 13,
+          "passed": true
+        },
+        {
+          "description": "Original 30 sec deposited mass lb",
+          "input": {
+            "depositionLbH": 2.8,
+            "arcSeconds": 30
+          },
+          "expected": 0.023333333,
+          "actual": 0.023333333,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
