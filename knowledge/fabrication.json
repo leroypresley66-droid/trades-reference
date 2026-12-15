@@ -39,7 +39,7 @@
       "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
       "section": "§2.3.0 Template for Two-Piece Turn, printed pp. 2-20–2-21, Figure 2-22; §2.5.0, p.2-22",
       "edition": "NAVEDTRA 14251A",
-      "verifiedOn": "2026-12-08",
+      "verifiedOn": "2026-12-15",
       "verificationStatus": "source-checked",
       "method": "Develop cylinder circumference into equal intervals; project axial ordinates for half the turn angle.",
       "formula": "Derived: ordinate from short point = OD/2*(1-cos(phi))*tan(turnAngle/2); spacing=pi*OD/N",
@@ -169,7 +169,199 @@
       ],
       "applicability": "Ideal cylindrical outside-surface two-piece miter development, actual OD, total turn 1–90 degrees, equal circumferential divisions; half-angle of total turn. Not pressure design or a qualified cutting/welding procedure.",
       "units": "OD, ordinate and spacing in consistent length units; total turn and circumferential angle in degrees, convert to radians for trigonometry; N is positive integer number of divisions.",
-      "readiness": "Source-checked using transcription and independently checked projection arithmetic; original figure and independent authoritative corroboration pending. No automatic fabrication integration."
+      "readiness": "Source-checked using transcription and independently checked projection arithmetic; original figure and independent authoritative corroboration pending. No automatic fabrication integration.",
+      "review20261215": {
+        "roadmapIds": [
+          "P4-F-05",
+          "P4-F-10"
+        ],
+        "scheduledKey": "2026-12-15T07:00-06:00",
+        "coverageMode": "depth",
+        "topicFamily": "layout / miter templates",
+        "fieldQuestion": "Where is the miter-template baseline, which angle is halved, and can repeating rounded station spacing prevent closure?",
+        "scope": "Repair existing evidence only. Preserve historical tests and failed access. Verify ideal outside-surface geometry against an independently derived cylinder-plane intersection and the existing app handler. No pressure-design, qualification, WPS or production-cut approval.",
+        "originalSourceAccess": {
+          "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
+          "edition": "NAVEDTRA 14251A",
+          "status": "Original PDF and Figure 2-22 still not visually verified. Existing section locator remains unverified; indexed text suggests a numbering discrepancy. Do not treat index excerpts as sheet access.",
+          "attempts": [
+            {
+              "method": "web open",
+              "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
+              "error": "Internal Error; URL not accessible via this tool"
+            },
+            {
+              "method": "TLS curl with configured CA",
+              "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
+              "error": "HTTP 403; curl exit 22"
+            },
+            {
+              "method": "web open page fragment",
+              "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf#page=52",
+              "error": "Internal Error; URL not accessible via this tool"
+            },
+            {
+              "method": "web screenshot indexed source, pageno 51",
+              "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
+              "error": "Unable to resolve screenshot call because content type is not application/pdf and web screenshot is not enabled"
+            }
+          ],
+          "nextAction": "Obtain a permitted readable NAVEDTRA 14251A copy and inspect Figure 2-22 and its section heading. Keep that exact-edition visual gap open."
+        },
+        "authoritativeDrawingCorroboration": {
+          "publisher": "U.S. Navy / Naval Construction Training Center; archived by U.S. Department of Education ERIC with Ohio State National Center for Research in Vocational Education curriculum adaptation",
+          "url": "https://files.eric.ed.gov/fulltext/ED221681.pdf",
+          "title": "Steelworker—Gas Welding, 3-24, Military Curriculum Materials for Vocational and Technical Education",
+          "editionDate": "ERIC document resume publication date 1978; bibliography identifies Steelworker 3 & 2 NAVPERS 10653E. Underlying manual publication year/revision date not established; this is not NAVEDTRA 14251A.",
+          "drawingNumber": "Figure 6-24, Principles of template layout; figure identifier 145.188X",
+          "sheet": "PDF page 200, printed manual page 105, handwritten packet page 195; preceding explanation PDF page 199, printed manual page 104, handwritten 194",
+          "actualAccess": "Downloaded original archive PDF successfully with curl; rendered and visually inspected PDF pages 199 and 200 with pdftoppm/view_image on 2026-12-15. Package is selected instructional extracts; no full-manual completeness claim.",
+          "units": "Symbolic OD and degrees; no dimensional length unit or numerical OD supplied.",
+          "observations": "View C starts and ends at a on the lower square baseline, reaches i at the opposite long point, and projects equal circumferential divisions from views A/B. Figure explicitly labels template angle as one-half angle of turn. The 90-degree example therefore uses a 45-degree cut from square.",
+          "missingInformation": "Training illustration, not a dimensioned production spool isometric. No material list, tolerances, actual OD, wall thickness, bevel, kerf, root gap, or fitting quantity is specified; no cut length or material count can be certified from it.",
+          "reuse": "Archive introductory page describes dissemination/adaptation and says copyrighted material was omitted or permission obtained. No blanket downstream reproduction permission established for this sheet. Link only; retain original explanations/calculations here, no copied image.",
+          "drawingCheck": "At the two-piece 90-degree turn shown, symbolic rise/OD = tan(45 degrees) = 1. Original training example assumes OD 10.75 in: short mark 0, quarter-wrap 5.375 in, opposite long mark 10.75 in, closure 0; app values agree within display precision."
+        },
+        "forumLead": {
+          "url": "https://www.polytechforum.com/welding/pipefitting-question-44942-.htm",
+          "threadDate": "2006-05-10",
+          "contributors": "ED; R. Zimmerman",
+          "reported": "ED reported differing table/template markoffs for a three-piece 90-degree assembly, later reported actual OD 6.01 in and improved fit after correcting cutback. Zimmerman identified nominal-versus-actual OD as a possible cause. These are contributor reports, not verified production measurements.",
+          "independentCheck": "Three-piece 90-degree total turn means two 45-degree joint turns and 22.5-degree cuts from square. Short-to-long rise at actual OD 6.01 in is 2.489423509862301 in; at hypothetical OD 6.625 in it is 2.744164850721755 in. App displays 2.4894235 and 2.7441649 in. Thread markoff baseline/station and template scaling are unknown; the reported 2.75/2.375 in discrepancy and reply arithmetic are not promoted as verified guidance.",
+          "rights": "Link only; no copied photo, drawing or quoted passage."
+        },
+        "publisherExampleCrossCheck": {
+          "publisher": "Accuwright Mechanical",
+          "url": "https://room.accuwrightmechanical.com/stretchout/how-to/pipe-miter-cut",
+          "editionDate": "Undated web guide, accessed 2026-12-15",
+          "section": "Input example, station table and formula explanation",
+          "applicability": "Instructional 10.75-inch actual OD, 45-degree cut from square / two-piece 90-degree turn, 16 stations; not a code-design source.",
+          "limits": "Web text inspected; embedded diagram not visually inspected. Publisher describes cutback from long point; app uses square baseline through short point. State datum and direction explicitly rather than transferring source labels.",
+          "roundingCheck": "True wrap pi*10.75 = 33.772121026090275 in; exact step = 2.110757564130642 in. Repeating the published rounded 2.125-in step 16 times gives 34 in, overrun 0.2278789739097249 in versus true wrap (0.25 in versus its rounded 33.75-in wrap). App uses cumulative exact station coordinates, displaying closure 33.772121 in. Use cumulative positions rounded individually; do not accumulate rounded step lengths.",
+          "reuse": "Source link only; original arithmetic and explanation."
+        },
+        "independentDerivation": {
+          "variables": "D actual outside diameter, r=D/2; T total turn; for two pieces alpha=T/2; for p equal-angle pieces alpha=T/[2(p-1)]; N divisions; phi=2*pi*i/N. All lengths use one unit. Angles converted to radians for trig.",
+          "construction": "Cylinder x=r*cos(phi), y=r*sin(phi). Intersect plane z*cos(alpha)+x*sin(alpha)=r*sin(alpha). Solve z=(r*sin(alpha)-x*sin(alpha))/cos(alpha), independently of app sin-squared implementation. Short point phi=0; positive z toward long point; opposite phi=pi; cumulative wrap coordinate pi*D*i/N.",
+          "limits": "Ideal round cylinder and planar cut. Existing app restricts each joint turn to at most 90 degrees and divisions to 8/16/24/32. No allowance for ovality, fit-up, wall/bevel, shrinkage, kerf, loads or governing construction-code requirements.",
+          "drawingApplicability": "Older Navy illustration independently corroborates geometry and datum; it does not close the exact NAVEDTRA 14251A visual-access gap."
+        },
+        "executedChecks": {
+          "objective": "P4-F-05/P4-F-10 navy-miter baseline and half-angle verification",
+          "appSourceBlob": "12b242a51d2b4e8080928685d66f7bfafe70f47d",
+          "execution": "Node VM actual miter form handler with DOM stubs; independent plane intersection; no browser/offline test",
+          "checksPassed": 8,
+          "checksFailed": 0,
+          "profileStationsCompared": 75,
+          "checks": [
+            {
+              "name": "plane intersection OD 10.75 in, turn 90, N 16",
+              "inputs": {
+                "od": 10.75,
+                "turn": 90,
+                "divisions": 16,
+                "unit": "in"
+              },
+              "expectedLong": 10.749999999999998,
+              "actualLong": 10.75,
+              "stations": 17,
+              "maxDisplayedAxialError": 4.872481653706018e-07,
+              "pass": true
+            },
+            {
+              "name": "plane intersection OD 4.5 in, turn 60, N 24",
+              "inputs": {
+                "od": 4.5,
+                "turn": 60,
+                "divisions": 24,
+                "unit": "in"
+              },
+              "expectedLong": 2.598076211353315,
+              "actualLong": 2.5980762,
+              "stations": 25,
+              "maxDisplayedAxialError": 4.148501364653612e-08,
+              "pass": true
+            },
+            {
+              "name": "plane intersection OD 200 mm, turn 45, N 32",
+              "inputs": {
+                "od": 200,
+                "turn": 45,
+                "divisions": 32,
+                "unit": "mm"
+              },
+              "expectedLong": 82.842712474619,
+              "actualLong": 82.842712,
+              "stations": 33,
+              "maxDisplayedAxialError": 4.893719705023614e-07,
+              "pass": true
+            },
+            {
+              "name": "inch/mm conversion",
+              "inputs": "10.75 in = 273.05 mm",
+              "stations": 17,
+              "toleranceMm": 2e-05,
+              "pass": true
+            },
+            {
+              "name": "forum reported 6.01-inch OD distinguished from 6.625-inch OD",
+              "inputs": {
+                "turn": 90,
+                "pieces": 3,
+                "odIn": [
+                  6.01,
+                  6.625
+                ]
+              },
+              "expected": [
+                2.489423509862301,
+                2.744164850721755
+              ],
+              "actual": [
+                2.4894235,
+                2.7441649
+              ],
+              "reportedForumMarkoffs": "2.75 and 2.375 in; station/datum unknown, not reconstructed",
+              "pass": true
+            },
+            {
+              "name": "reject two-piece turn above 90 degrees",
+              "expected": "rejection",
+              "actual": "Add another piece to keep each joint turn at 90° or less.",
+              "pass": true
+            },
+            {
+              "name": "reject unsupported division count",
+              "expected": "rejection",
+              "actual": "Enter a positive actual OD, a 1–180° turn and at least two whole pieces.",
+              "pass": true
+            },
+            {
+              "name": "rounded repeated spacing closure",
+              "inputs": {
+                "odIn": 10.75,
+                "divisions": 16,
+                "roundedStepIn": 2.125
+              },
+              "expectedCircumference": 33.772121026090275,
+              "actualAppClosure": 33.772121,
+              "exactSpacing": 2.110757564130642,
+              "repeatedRoundedSpacing": 34,
+              "driftIn": 0.2278789739097249,
+              "lesson": "Use cumulative stations; do not repeat a rounded single interval.",
+              "pass": true
+            }
+          ]
+        },
+        "originalFieldChecklist": [
+          "Measure actual OD and check roundness; do not substitute nominal size.",
+          "State total turn and number of equal-angle pieces; distinguish joint turn from each cut angle.",
+          "Mark square baseline through the short point and measure axial ordinates toward the long point.",
+          "Lay out cumulative circumferential station positions; confirm zero/long/closure marks before cutting.",
+          "Use a trial wrap and verify mating orientation; obtain job-specific bevel, kerf, fit-up and design requirements separately."
+        ],
+        "readiness": "Existing app arithmetic passed the scoped independent check; no app correction found. Submit evidence for integration review. Exact NAVEDTRA 14251A figure/section remains unverified; older archive training figure is corroboration only. Full phone/offline rendering and physical fit-up were not tested in this research run."
+      }
     },
     {
       "id": "P3-rolling-offset-navy",
