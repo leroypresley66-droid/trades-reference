@@ -7,8 +7,10 @@ const consumableIndex = (() => {
     'lincoln-techrod-308-308l-16-smaw-202508',
     'lincoln-techrod-316-316l-16-smaw-202508'
   ]);
+  const reviewedPairedPointIds = new Set(['lincoln-71-052-c25-fcawg-c31257-202603']);
   const rods = [];
   const entries = [];
+  const pairedWireReferences = new Map();
   const normalize = text => text.toLowerCase().replaceAll('₂', '2').replace(/[^a-z0-9]/g, '');
 
   function element(tag, text) {
@@ -294,10 +296,59 @@ const consumableIndex = (() => {
     results.append(panel);
   }
 
+  function addReviewedPairedPoints(record) {
+    if (record.product !== 'Lincoln 71' || record.process !== 'FCAW-G' ||
+        record.diameterIn !== 0.052 || record.polarity !== 'DCEP' ||
+        record.shieldingGas !== '75% Ar / 25% CO2' || record.ctwdIn !== 1 ||
+        !Array.isArray(record.points) || record.points.length !== 9) return;
+    const points = record.points.filter(point => [point.wfs, point.approxAmps, point.volts,
+      point.deposition].every(value => Number.isFinite(value) && value > 0));
+    if (points.length !== record.points.length) return;
+    const filler = 'E71T-1 .052 in · Lincoln 71';
+    const reference = element('section', '');
+    reference.append(element('strong', 'Lincoln 71 · E71T-1M-H8 / E71T-9M-H8 · 0.052 in'),
+      element('p', 'Lincoln Electric · FCAW-G · 75% Ar / 25% CO2 · DCEP · 1 in CTWD · all-position product listing'));
+    const table = document.createElement('table');
+    table.className = 'quick-settings';
+    const heading = table.createTHead().insertRow();
+    for (const label of ['Wire IPM', 'Approx. amps', 'Volts', 'Deposit lb/h']) heading.append(element('th', label));
+    const body = table.createTBody();
+    for (const point of points) {
+      const row = body.insertRow();
+      for (const value of [point.wfs, point.approxAmps, point.volts, point.deposition]) {
+        row.insertCell().textContent = value;
+      }
+    }
+    const source = sourceLink(record.sourceUrl);
+    source.textContent = record.edition + ' · ' + record.section;
+    reference.append(table,
+      element('p', 'Published paired rows from one manufacturer publication. Select an exact row only; no interpolation, thickness adjustment, travel speed, duty cycle or automatic equipment setting is supplied.'),
+      element('p', 'The product listing says all positions, but this operating block does not give position-, pass- or joint-specific rows. Follow the applicable WPS and verify on a test coupon.'),
+      source);
+    pairedWireReferences.set(filler, reference);
+  }
+
   function showStickRange() {
-    if ($('industrialProcess').value !== 'SMAW') return false;
+    const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
+    if (process === 'FCAW-G' && wire === 'E71T-1 .052 in · Lincoln 71') {
+      const out = $('recResult');
+      if (material !== 'Carbon steel' || $('indGas').value !== '75% Ar / 25% CO2' ||
+          $('indPol').value !== 'DCEP') {
+        out.textContent = 'Match Lincoln 71 0.052 in with carbon steel, 75% Ar / 25% CO2 and DCEP to view the reviewed publication.';
+        return true;
+      }
+      if ($('indCTWD').value && $('indCTWD').value !== '1 in') {
+        out.textContent = 'The reviewed Lincoln 71 0.052 in rows require 1 in CTWD. Change the selected actual CTWD or use another verified source.';
+        return true;
+      }
+      const reference = pairedWireReferences.get(wire);
+      if (reference) out.replaceChildren(reference.cloneNode(true));
+      else out.textContent = 'The reviewed Lincoln 71 0.052 in record is unavailable. Reconnect and reload the settings register.';
+      return true;
+    }
+    if (process !== 'SMAW') return false;
     if (material === 'Carbon steel' && wire.endsWith(' · Excalibur 7018 MR')) {
       const out = $('recResult');
       if ($('indGas').value !== 'None') {
@@ -364,6 +415,9 @@ const consumableIndex = (() => {
       }
       if (reviewedProductIds.has(record.id) && record.verificationStatus === 'source-checked') {
         addReviewedProduct(record);
+      }
+      if (reviewedPairedPointIds.has(record.id) && record.verificationStatus === 'source-checked; original tables visually checked') {
+        addReviewedPairedPoints(record);
       }
     }
     filter();
