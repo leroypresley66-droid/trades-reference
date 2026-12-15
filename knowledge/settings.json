@@ -2885,6 +2885,145 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "miller-xmt350-cccv-singlephase-cord-duty-202005",
+      "roadmapId": "P2-S-07",
+      "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/owners-manual/e0a371-o2247ah_mil.pdf#page=19",
+      "edition": "Miller OM-2247AH, 212857, 2020-05, XMT 350 CC/CV Auto-Line",
+      "section": "4-1 and 4-4, printed p.13 (PDF p.17); 4-8 Duty Cycle And Overheating, printed p.15 (PDF p.19). Original duty sheet visually inspected.",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "topicFamily": "Equipment input phase and factory cord duty",
+      "product": "Miller XMT 350 CC/CV Auto-Line",
+      "fieldQuestion": "Does the single-phase 300 A rating apply at 60% duty with the supplied power cord?",
+      "applicability": "Only equipment matching OM-2247AH and its rating label. Confirm model, serial/manual, phase and cord before use; no assumption that this is the user's machine.",
+      "units": {
+        "outputCurrent": "A",
+        "outputVoltage": "V DC",
+        "duty": "%",
+        "cycle": "s",
+        "ambient": "°C",
+        "cord": "AWG"
+      },
+      "conditions": {
+        "cycleSeconds": 600,
+        "ambientMaxC": 40
+      },
+      "ratedLoads": [
+        {
+          "inputPhases": 1,
+          "cordAWG": 8,
+          "cordCondition": "supplied",
+          "currentA": 300,
+          "outputV": 32,
+          "dutyCyclePct": 40,
+          "arcSeconds": 240,
+          "nonWeldingSeconds": 360
+        },
+        {
+          "inputPhases": 1,
+          "cordAWG": 6,
+          "cordCondition": "separate documented condition; not factory-cord default",
+          "currentA": 300,
+          "outputV": 32,
+          "dutyCyclePct": 60,
+          "arcSeconds": 360,
+          "nonWeldingSeconds": 240
+        },
+        {
+          "inputPhases": 3,
+          "currentA": 350,
+          "outputV": 34,
+          "dutyCyclePct": 60,
+          "arcSeconds": 360,
+          "nonWeldingSeconds": 240
+        }
+      ],
+      "corroboration": {
+        "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/spec-sheet/PIM/d11630-dc18-93.pdf#page=5",
+        "edition": "Miller DC/18.93, issued March 2023",
+        "section": "p.5 Specifications and Performance Data; original sheet visually inspected",
+        "finding": "The table lists 300 A / 32 V / 60% for single-phase; the adjacent chart distinguishes 6 AWG from supplied 8 AWG. It must be read with the manual's explicit cord restriction; neither publication is a second independent rating for averaging."
+      },
+      "fieldLead": {
+        "sourceUrl": "https://www.forum.weldingtipsandtricks.com/viewtopic.php?f=6&sid=8f4ac6d655010fa6fe204a41eab7cb93&t=15454",
+        "date": "2020-07-16 through 2020-07-18",
+        "contributor": "Delasangre",
+        "reported": "Reported output interruption while continuously welding .045 dual-shield wire and later uncertainty about input phase. Replies discussed cord-dependent duty curves.",
+        "treatment": "Troubleshooting lead only. The reported settings, current estimates, diagnosis and graph estimates are unverified and are excluded from ratings. Independently checked the phase/cord distinction against the original manual and sheet."
+      },
+      "calculation": "For one 600 s interval at the exact published load: arc allowance = 600 × duty% / 100; remaining interval = 600 − allowance. Compare planned arc duration to that allowance. This arithmetic does not predict thermal shutdown.",
+      "originalChecklist": [
+        "Match rating label and exact manual before selecting equipment.",
+        "Record input phase and actual cord condition.",
+        "Keep the supplied-cord point separate from the 6 AWG condition.",
+        "Use the exact load point; retain unknowns rather than extrapolate.",
+        "Record planned arc time and distinguish calculated allowance from thermal response."
+      ],
+      "appGap": {
+        "baseCommit": "b4ae34b8b3dbd5d1cf52efbf8767c3bd37cac706",
+        "file": "index.html",
+        "line": 1282,
+        "preset": "Miller XMT 350",
+        "finding": "Both single-phase keys contain [300,32,60] with only a generic specified-input-cord note, while the tool describes factory wiring. Integration must make cord applicability explicit and prevent using the 60% point as a supplied-cord default.",
+        "expectedFactoryCordDutyPct": 40,
+        "actualPresetDutyPct": 60,
+        "comparison": "mismatch; research handoff only, app unchanged"
+      },
+      "readiness": "Urgent integration accuracy handoff for Duty Cycle Check and linked rotary/pass-log timing. Validate exact model/phase/cord matching, unsupported-condition rejection, saved inputs and phone offline behavior before publication.",
+      "limitations": "No installation or cord-change instruction, electrical-service sizing, continuous-runtime prediction, interpolation, WPS approval, or joint settings. The 6 AWG condition is evidence, not a recommendation. Gun and feeder limits remain separate. Manufacturer drawings are linked only; reproduction rights were not established.",
+      "workedTests": [
+        {
+          "input": "600 s interval at 40%",
+          "expected": 240,
+          "actual": 240,
+          "passed": true
+        },
+        {
+          "input": "600 s minus 240 s arc",
+          "expected": 360,
+          "actual": 360,
+          "passed": true
+        },
+        {
+          "input": "600 s interval at 60%",
+          "expected": 360,
+          "actual": 360,
+          "passed": true
+        },
+        {
+          "input": "600 s minus 360 s arc",
+          "expected": 240,
+          "actual": 240,
+          "passed": true
+        },
+        {
+          "input": "Three 120 s welding rotations, supplied-cord 240 s allowance",
+          "expected": "360 s planned exceeds allowance by 120 s",
+          "actual": "360 s planned exceeds allowance by 120 s",
+          "passed": true
+        },
+        {
+          "input": "240 s planned arc at the supplied-cord published load",
+          "expected": "at allowance",
+          "actual": "at allowance",
+          "passed": true
+        },
+        {
+          "input": "241 s planned arc at the supplied-cord published load",
+          "expected": "exceeds allowance by 1 s",
+          "actual": "exceeds allowance by 1 s",
+          "passed": true
+        },
+        {
+          "input": "40 °C converted to °F",
+          "expected": 104,
+          "actual": 104,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
