@@ -60,3 +60,18 @@ Documentation-only #121 release does not add a cooling-tower app card or bump v2
 | [#197](https://github.com/leroypresley66-droid/trades-reference/pull/197) | 2026-12-15T21:00:45Z | `12f2ae9fd3a61477c2cfc054668c0b2df4cf17d2` | P2-S-12 / Verify MX-A100 1.2 mm position-specific current ranges | Await source/applicability, bidirectional dependency and current-head release review; do not infer eligibility |
 
 Accounting: December15 09:00 is a manual implementation [entry7739378973](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7739378973). Keep it manual; no second scheduled09 release was performed. Other scheduled01–15 outcomes total14. Initial queue50; after a successful #121 merge expect49 only if no concurrent additions/closures; always query actual count.
+
+## Recovery priorities and acceptance
+
+These are decisions for the existing windows, not permission to release out of scope or skip an older eligible handoff. Refresh sources, heads and live queue before selection.
+
+| Priority | Work | Required next action |
+|---|---|---|
+| Pending gate | #121 backlog protocol and oldest reference handoff | Finish final exact-head Reference/Field logs; expected-head merge; push and public-file verification. |
+| Ready app work to reconcile | #192 MC-6 index; #193 linked welding forms | Compare against current main/app tests, preserve their unique behavior and user records, choose one coherent objective, then matching/rejection/offline and full CI. Prior green heads alone are insufficient. |
+| Codes releases | Oldest #124, then review #137/#141 and other Codes handoffs | Preserve 21:00 Codes priority after urgent corrections; batch only a demonstrated common field objective. |
+| Consumables releases | Oldest in-scope #136, then #138 and compatible evidence | Preserve 03/22 scope and 03 manufacturer re-verification. Keep index-only evidence distinct from settings-ready points. |
+| Explicit test holds | #180 favorites navigation; #127/#128 cancelled browser runs | #180 has two click timeouts in tests/field.spec.cjs:1600 on desktop/Android, Field49402925440. Reproduce and correct in integration. #127 Field48971778501 and #128 Field48977822428 need current-head review and a completed required browser run; cancellation is not a pass. |
+| Reusable development | Shared consumables data and matching/rendering | During 08/12 development, expand generic structures/adapters while retaining independent review gates, source conditions, unknowns and existing saves. Do not auto-enable unreviewed records. |
+
+Research uses the required handoff checklist in README.md. Above target it repairs actionable existing in-stream work before discretionary expansion; distinct underserved needs and urgent accuracy work remain eligible. Finalize compatible batches and local preflight before full CI. Report submitted/source-verified/merged/live/offline-tested evidence separately. Weekly success is measured by usable field questions and verified waiting time, not research volume alone.

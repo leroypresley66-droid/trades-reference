@@ -41,6 +41,26 @@ The fewer-than-10-open-PR target is a review trigger, never permission to skip a
 
 The December 15 recovery inventory initially contained 50 heads: 46 had both prior-head CI checks green and 47 were behind reviewed main. These are dated observations, not current eligibility claims. Refresh them rather than repeatedly starting new discretionary branches. Restore normal discretionary expansion as the queue returns below target, subject to the unchanged priority and release rules.
 
+## Finalize before full CI · P8-002b
+
+Finish source review, compatible-batch reconciliation, version/cache decisions and required control-file updates before launching the final full suite. Run the complete-tree validator and meaningful focused calculations/tests locally when available; correct observed failures before submitting the final candidate. Record unavailable local execution honestly. Avoid small follow-up edits that unnecessarily invalidate a full CI run. A necessary correction still requires a new head and fresh required checks; never reuse a prior head's passing result or weaken either workflow.
+
+Integration-owned consumables development should extend reusable normalized data structures and shared matching/rendering adapters rather than add product-specific settings logic for each new record. Keep reviewed-record gating and explicit applicability checks. New data must not become automatic equipment settings merely because it parses. Acceptance includes exact matches, mismatched/unknown-condition rejection, unchanged input/save behavior and phone-sized offline operation. Research supplies the evidence contract in knowledge/README.md; integration supplies the app consumer and its tests in the assigned development/release window.
+
+## Weekly delivery evidence · P8-002b
+
+The existing Monday audit reports the following separately for each stream, using confirmed ledger/PR/deployment evidence and marking missing results unknown:
+
+| Measure | Counting rule |
+|---|---|
+| Occurrences and productivity | Unique scheduled keys due, attempted and evidenced productive; manual work separate. Scheduler completion alone is not productive output. |
+| Inflow and releases | New handoffs, merged handoffs, live publications and unresolved queue count; report net queue change and explicit holds. |
+| Waiting time | Oldest reviewed eligible item and elapsed applicable integration windows, with eligibility basis and delay reason. Unknown eligibility is not zero wait. |
+| Field availability | Which previously underserved field question became usable, exact app location, release/deployed evidence, offline test and physical-device status separately. |
+| Technical integrity | Source conflicts resolved or retained, independent checks, held unsupported data, record-preservation evidence and test failures. |
+
+Use the states submitted, source-verified, merged, live and offline-tested as separate evidence dimensions. A record may be merged without an app consumer, or a source-verified PR may still await release. Do not infer one dimension from another. Keep the December 20 seven-day inflow/release comparison and December 10 historical reassessment in the existing review; create no additional automation.
+
 ## Daily depth and breadth
 
 | Research stream | Depth / breadth slots (Central) | Topic families for rotation |
