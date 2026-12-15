@@ -31,6 +31,16 @@ At 03, reopen the original manufacturer publications. Record edition or date, pa
 4. Before closing an older PR, refresh its head and prove its unique work survives in the verified replacement. Compare data, logic and tests, including changes inherited through stacked branches. Link the replacement, reviewed heads and verification evidence. Keep any uncertain or unmatched work open. Do not delete branches to reduce the count.
 5. Update current punchlist evidence during integration. In the same issue #20 entry, distinguish submitted, merged and live work. Record queue size, oldest eligible handoff or unknown eligibility, remaining blockers and next action. Keep pending run IDs visible. Never infer shipment from a green PR.
 
+## Backlog recovery while the queue is above target · P8-002b
+
+The fewer-than-10-open-PR target is a review trigger, never permission to skip a gate. Read the current queue inventory linked from the punchlist and refresh actual GitHub heads/counts before acting. Keep every scheduled hour, stream owner, depth/breadth rotation, weekly audit and December 10 reassessment unchanged.
+
+- Research first checks existing handoffs in its assigned stream for an actionable source, accuracy, applicability or validation gap. When one exists, use the occurrence to repair or verify that handoff instead of duplicating its research or adding a discretionary product. Reuse a valid existing PR when possible; reconcile its register on fresh main and preserve all evidence. If no actionable in-stream handoff exists, continue the normal depth/breadth objective and record that decision. Do not substitute inspection-only work for an executable check or source-backed correction, and do not suppress an urgent accuracy finding or a distinct underserved field need.
+- Integration first finishes a pending eligible release or its blocker. Review compatible handoffs as a batch serving one field objective; a common register alone is insufficient. Explicitly list included and held heads with reasons, release the verified subset, and proceed past an unrelated hold. Keep 03/22 consumables-only and 21 Codes priority after urgent corrections. Review stale app branches against current app/test changes even when their earlier CI was green.
+- Each integration entry reports arrivals, verified releases, actual queue before/after, oldest reviewed eligible handoff, test/source holds and the next candidate. Update current punchlist labels from confirmed merge/push/live evidence; retain dated history. A candidate is not delivered. Scheduler completion, manual work and scheduled productive outcomes remain separate; do not backfill the manual December 15 09:00 implementation as an additional scheduled release.
+
+The December 15 recovery inventory initially contained 50 heads: 46 had both prior-head CI checks green and 47 were behind reviewed main. These are dated observations, not current eligibility claims. Refresh them rather than repeatedly starting new discretionary branches. Restore normal discretionary expansion as the queue returns below target, subject to the unchanged priority and release rules.
+
 ## Daily depth and breadth
 
 | Research stream | Depth / breadth slots (Central) | Topic families for rotation |
