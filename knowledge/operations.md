@@ -31,6 +31,38 @@ At 03, reopen the original manufacturer publications. Record edition or date, pa
 4. Before closing an older PR, refresh its head and prove its unique work survives in the verified replacement. Compare data, logic and tests, including changes inherited through stacked branches. Link the replacement, reviewed heads and verification evidence. Keep any uncertain or unmatched work open. Do not delete branches to reduce the count.
 5. Update current punchlist evidence during integration. In the same issue #20 entry, distinguish submitted, merged and live work. Record queue size, oldest eligible handoff or unknown eligibility, remaining blockers and next action. Keep pending run IDs visible. Never infer shipment from a green PR.
 
+## Backlog recovery while the queue is above target · P8-002b
+
+The fewer-than-10-open-PR target is a review trigger, never permission to skip a gate. Read the current queue inventory linked from the punchlist and refresh actual GitHub heads/counts before acting. Keep every scheduled hour, stream owner, depth/breadth rotation, weekly audit and December 10 reassessment unchanged.
+
+- Research first checks existing handoffs in its assigned stream for an actionable source, accuracy, applicability or validation gap. When one exists, use the occurrence to repair or verify that handoff instead of duplicating its research or adding a discretionary product. Reuse a valid existing PR when possible; reconcile its register on fresh main and preserve all evidence. If no actionable in-stream handoff exists, continue the normal depth/breadth objective and record that decision. Do not substitute inspection-only work for an executable check or source-backed correction, and do not suppress an urgent accuracy finding or a distinct underserved field need.
+- Integration first finishes a pending eligible release or its blocker. Review compatible handoffs as a batch serving one field objective; a common register alone is insufficient. Explicitly list included and held heads with reasons, release the verified subset, and proceed past an unrelated hold. Keep 03/22 consumables-only and 21 Codes priority after urgent corrections. Review stale app branches against current app/test changes even when their earlier CI was green.
+- Each integration entry reports arrivals, verified releases, actual queue before/after, oldest reviewed eligible handoff, test/source holds and the next candidate. Update current punchlist labels from confirmed merge/push/live evidence; retain dated history. A candidate is not delivered. Scheduler completion, manual work and scheduled productive outcomes remain separate; do not backfill the manual December 15 09:00 implementation as an additional scheduled release.
+
+The December 15 recovery inventory initially contained 50 heads: 46 had both prior-head CI checks green and 47 were behind reviewed main. These are dated observations, not current eligibility claims. Refresh them rather than repeatedly starting new discretionary branches. Restore normal discretionary expansion as the queue returns below target, subject to the unchanged priority and release rules.
+
+## Finalize before full CI · P8-002b
+
+Finish source review, compatible-batch reconciliation, version/cache decisions and required control-file updates before launching the final full suite. Run the complete-tree validator and meaningful focused calculations/tests locally when available; correct observed failures before submitting the final candidate. Record unavailable local execution honestly. Avoid small follow-up edits that unnecessarily invalidate a full CI run. A necessary correction still requires a new head and fresh required checks; never reuse a prior head's passing result or weaken either workflow.
+
+Both existing validation workflows run for every pull request, manual dispatch and push to main. A feature-branch push without a PR no longer starts a duplicate full run; open the required isolated PR to obtain the exact-head checks. Keep both workflow/job names, complete validation commands, assertions and post-merge main-push coverage intact. No path filter or successful-job substitution may bypass either required gate.
+
+Integration-owned consumables development should extend reusable normalized data structures and shared matching/rendering adapters rather than add product-specific settings logic for each new record. Keep reviewed-record gating and explicit applicability checks. New data must not become automatic equipment settings merely because it parses. Acceptance includes exact matches, mismatched/unknown-condition rejection, unchanged input/save behavior and phone-sized offline operation. Research supplies the evidence contract in knowledge/README.md; integration supplies the app consumer and its tests in the assigned development/release window.
+
+## Weekly delivery evidence · P8-002b
+
+The existing Monday audit reports the following separately for each stream, using confirmed ledger/PR/deployment evidence and marking missing results unknown:
+
+| Measure | Counting rule |
+|---|---|
+| Occurrences and productivity | Unique scheduled keys due, attempted and evidenced productive; manual work separate. Scheduler completion alone is not productive output. |
+| Inflow and releases | New handoffs, merged handoffs, live publications and unresolved queue count; report net queue change and explicit holds. |
+| Waiting time | Oldest reviewed eligible item and elapsed applicable integration windows, with eligibility basis and delay reason. Unknown eligibility is not zero wait. |
+| Field availability | Which previously underserved field question became usable, exact app location, release/deployed evidence, offline test and physical-device status separately. |
+| Technical integrity | Source conflicts resolved or retained, independent checks, held unsupported data, record-preservation evidence and test failures. |
+
+Use the states submitted, source-verified, merged, live and offline-tested as separate evidence dimensions. A record may be merged without an app consumer, or a source-verified PR may still await release. Do not infer one dimension from another. Keep the December 20 seven-day inflow/release comparison and December 10 historical reassessment in the existing review; create no additional automation.
+
 ## Daily depth and breadth
 
 | Research stream | Depth / breadth slots (Central) | Topic families for rotation |
