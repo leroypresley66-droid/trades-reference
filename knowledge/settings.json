@@ -3187,6 +3187,338 @@
         ],
         "nextStep": "For current regional-web disposition, obtain a readable manufacturer row or manufacturer clarification. Retain the historical conflict and excluded value meanwhile. Future app integration must use a separately reviewed consumer and exact setup matching."
       }
+    },
+    {
+      "id": "kobelco-mxa100-12mm-position-current-202306",
+      "roadmapId": "P2-S-12",
+      "type": "Metal-cored manufacturer current-range evidence",
+      "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/pdf/handbook.pdf#page=59",
+      "edition": "KOBELCO Welding Handbook, printed issue code 2023.6 F (June 2023); 443-page original PDF",
+      "section": "PDF p. 59, printed p. 57, MX-A100 Welding parameters (A), 1.2 mm row. Issue code on PDF p. 442.",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Kobe Steel / KOBELCO",
+      "product": "FAMILIARC MX-A100",
+      "classification": "AWS A5.18 E70C-6M",
+      "process": "MCAW (GMAW-C); manufacturer handbook categorizes the product under FCAW",
+      "polarity": "DCEP",
+      "diameterMm": 1.2,
+      "applicability": "Two position-specific current intervals for the named metric diameter and exact product. These are unpaired current ranges; the source does not bind voltage, wire feed or extension to this row. Do not substitute another nominal diameter merely because it appears close in inches.",
+      "units": [
+        "mm",
+        "in",
+        "A",
+        "percent"
+      ],
+      "ranges": [
+        {
+          "positions": [
+            "1F",
+            "1G"
+          ],
+          "currentA": [
+            150,
+            350
+          ]
+        },
+        {
+          "positions": [
+            "2F",
+            "2G"
+          ],
+          "currentA": [
+            150,
+            300
+          ]
+        }
+      ],
+      "conditions": {
+        "shieldingGasAsPrinted": "Ar-CO2",
+        "argonPercent": null,
+        "co2Percent": null,
+        "ctwdMm": null,
+        "electrodeExtensionMm": null,
+        "voltageV": null,
+        "wireFeedMMin": null,
+        "depositionKgH": null,
+        "travelSpeed": null,
+        "pass": null,
+        "joint": null,
+        "baseGrade": null,
+        "rowTransferMode": null
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.kobelco-welding.jp/handbook/products/view/242/",
+          "edition": "Undated original manufacturer Quick View, accessed 2026-12-15",
+          "section": "Welding parameters (A), 1.2 mm row; classification/gas/polarity above table",
+          "result": "Matches both selected current intervals. Treat matching handbook/web transcription as one publication lineage unless independence is established."
+        }
+      ],
+      "separateRegionalSource": {
+        "sourceUrl": "https://kobelcowelding.nl/wp-content/uploads/Catalogue/KWE_Catalog_ENGLISH_2026_ISO_web.pdf#page=16",
+        "edition": "KOBELCO Welding of Europe catalog, Version 2026.04 printed on PDF p. 99; 100-page file",
+        "section": "PDF/printed p. 16, MX-A100 header and Recommended Parameter Range, for flat position",
+        "observedSetup": {
+          "gasPercent": {
+            "Ar": 80,
+            "CO2": 20
+          },
+          "wireStickoutMmFor12mm": 20
+        },
+        "disposition": "The European graph and its explicit gas/extension context stay separate from the older unpaired table with unspecified mixture/extension. No graph-digitized current/voltage/feed points, inferred CTWD, gas substitution or cross-edition average are supplied. Other mechanical property and regional specification differences are outside this extraction."
+      },
+      "sourceConflict": {
+        "sourceUrl": "https://www.kobelco-welding.jp/handbook/products/view/242/",
+        "section": "Welding parameters (A), adjacent 1.6 mm 1F/1G row",
+        "webAsPrintedA": [
+          250,
+          200
+        ],
+        "originalPdfAsPrintedA": [
+          250,
+          500
+        ],
+        "disposition": "Reversed website endpoints fail screening. This is an adjacent-diameter locator warning, not an added 1.6 mm guidance row. No silent endpoint repair or import. Next step: obtain manufacturer clarification/current corrected page before integrating that web row."
+      },
+      "fieldQuestion": "Can one current interval for 1.2 mm MX-A100 be reused for both flat and horizontal work, or must the position stay attached?",
+      "communityLead": {
+        "sourceUrl": "https://www.eng-tips.com/threads/gmaw-metal-cored-wire.347113/",
+        "edition": "Public discussion June 19, 2013",
+        "section": "holdpt opening post #1 and gtaw reply #3",
+        "reportedObservation": "Opening contributor reported porosity, incomplete fusion and cracking after trying unspecified metal-core wire in place of 71T-1. Reply suggested checking manufacturer voltage/feed/CTWD. No MX-A100 identity or failure cause was established.",
+        "independentCheck": "Original position-screening examples show why a broad range is insufficient: 301 A lies in the published flat interval but outside the horizontal interval. This arithmetic does not diagnose the reported failures or validate their metallurgy. No field values or qualification assertions enter manufacturer guidance."
+      },
+      "originalExplanation": "Keep the position attached to the interval. Its horizontal width is 150 A versus 200 A flat, a 25 percent narrower numerical interval. A current inside an interval alone does not establish a usable operating point; voltage, feed, extension, gas mixture and the WPS still need independent evidence.",
+      "evidence": "Visually inspected original PDF p. 59 and issue p. 442; cross-checked selected row endpoints with original Quick View. Visually inspected European p. 16 and edition p. 99. Independent Decimal and endpoint-order/boundary calculations executed after access failures and retained below.",
+      "averagingPolicy": {
+        "eligibleDistinctPublicationCount": 1,
+        "result": "Retain published position-specific ranges; no calculated average.",
+        "excluded": "Matching undated webpage copy, different regional graph/setup, other diameters, and contributor reports."
+      },
+      "limitations": "Reference evidence, not WPS qualification or machine settings. No inferred volts/feed pairs, deposition, travel, rotation, duty time or automatic amperage selection. No universal all-position setting or penetration claim. Exact 1.2 mm is 0.047244... in; this record does not establish .045 in equivalence.",
+      "readiness": "Source-backed register handoff for consumables integration. No reviewed MX-A100 entry exists in main v2.178 wire-charts.js or consumable-index.js. Index may display the exact metric product and source-linked unpaired ranges after review; automatic settings remain held because row mixture, extension, voltage and feed are unbound. Require original-source recheck, exact setup/position rejection and offline tests plus both exact-head CI logs before a consumer release.",
+      "reuse": "Link-only manufacturer sheets and forum; no table images, drawings, photos or PDF redistribution. Original factual normalization and arithmetic. Original handbook reports copy:no in PDF permissions; no bulk source text is included.",
+      "sourceAccessAttempts": [
+        {
+          "url": "https://www.kobelco.co.jp/english/products/welding/pdf/handbook.pdf",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.kobelco.co.jp/english/products/welding/pdf/handbook.pdf",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.kobelco.co.jp/english/welding/files/handbook.pdf",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.kobelco.co.jp/english/welding/files/handbook.pdf",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://kobelcowelding.nl/wp-content/uploads/Catalogue/KWE_Catalog_ENGLISH_2026_ISO_web.pdf",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://kobelcowelding.nl/wp-content/uploads/Catalogue/KWE_Catalog_ENGLISH_2026_ISO_web.pdf",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.mig-welding.co.uk/forum/threads/what-wire-is-this.151226/",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.mig-welding.co.uk/forum/threads/what-wire-is-this.151226/",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.kobelco.co.jp/english/welding/files/handbook.pdf",
+          "attempt": 1,
+          "tool": "TLS-verified curl --fail --max-time 45",
+          "error": "exit 22; HTTP 404"
+        }
+      ],
+      "sourceAccessRecovery": "Both manufacturer PDFs were successfully downloaded through TLS-verified curl after web-open failures; replacement /english/welding/files/ URL returned 404. Use the original /english/products/welding/pdf/ URL and page-specific links next time. MIG forum remained inaccessible after retry; the Eng-Tips original post was accessible. No source claim is based only on an inaccessible search snippet.",
+      "workedTests": [
+        {
+          "description": "1.2 mm converted to inches, six decimals",
+          "input": {
+            "mm": 1.2
+          },
+          "expected": 0.047244,
+          "actual": 0.047244,
+          "passed": true
+        },
+        {
+          "description": "A .045 inch wire is not exactly 1.2 mm",
+          "input": {
+            "in": 0.045
+          },
+          "expected": 1.143,
+          "actual": 1.143,
+          "passed": true
+        },
+        {
+          "description": "Flat interval width, A",
+          "input": {
+            "low": 150,
+            "high": 350
+          },
+          "expected": 200,
+          "actual": 200,
+          "passed": true
+        },
+        {
+          "description": "Horizontal interval width, A",
+          "input": {
+            "low": 150,
+            "high": 300
+          },
+          "expected": 150,
+          "actual": 150,
+          "passed": true
+        },
+        {
+          "description": "Horizontal width reduction versus flat, percent",
+          "input": {
+            "flatWidthA": 200,
+            "horizontalWidthA": 150
+          },
+          "expected": 25,
+          "actual": 25.0,
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 149 A",
+          "input": {
+            "currentA": 149,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "outside both",
+          "actual": "outside both",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 150 A",
+          "input": {
+            "currentA": 150,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "inside both",
+          "actual": "inside both",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 300 A",
+          "input": {
+            "currentA": 300,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "inside both",
+          "actual": "inside both",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 301 A",
+          "input": {
+            "currentA": 301,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "flat only",
+          "actual": "flat only",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 350 A",
+          "input": {
+            "currentA": 350,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "flat only",
+          "actual": "flat only",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 351 A",
+          "input": {
+            "currentA": 351,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "outside both",
+          "actual": "outside both",
+          "passed": true
+        },
+        {
+          "description": "Reversed web interval must fail endpoint-order screening",
+          "input": {
+            "low": 250,
+            "high": 200
+          },
+          "expected": "Reject",
+          "actual": "Reject",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
