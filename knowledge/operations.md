@@ -45,6 +45,8 @@ The December 15 recovery inventory initially contained 50 heads: 46 had both pri
 
 Finish source review, compatible-batch reconciliation, version/cache decisions and required control-file updates before launching the final full suite. Run the complete-tree validator and meaningful focused calculations/tests locally when available; correct observed failures before submitting the final candidate. Record unavailable local execution honestly. Avoid small follow-up edits that unnecessarily invalidate a full CI run. A necessary correction still requires a new head and fresh required checks; never reuse a prior head's passing result or weaken either workflow.
 
+Both existing validation workflows run for every pull request, manual dispatch and push to main. A feature-branch push without a PR no longer starts a duplicate full run; open the required isolated PR to obtain the exact-head checks. Keep both workflow/job names, complete validation commands, assertions and post-merge main-push coverage intact. No path filter or successful-job substitution may bypass either required gate.
+
 Integration-owned consumables development should extend reusable normalized data structures and shared matching/rendering adapters rather than add product-specific settings logic for each new record. Keep reviewed-record gating and explicit applicability checks. New data must not become automatic equipment settings merely because it parses. Acceptance includes exact matches, mismatched/unknown-condition rejection, unchanged input/save behavior and phone-sized offline operation. Research supplies the evidence contract in knowledge/README.md; integration supplies the app consumer and its tests in the assigned development/release window.
 
 ## Weekly delivery evidence · P8-002b
