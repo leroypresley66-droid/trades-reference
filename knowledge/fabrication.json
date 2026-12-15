@@ -1653,6 +1653,219 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P5-M-08-dowfrost40-104f-property-heat-factor-0613",
+      "roadmapId": "P5-M-08",
+      "type": "Verified glycol property row and sensible-heat example",
+      "sourceUrl": "https://www.dow.com/content/dam/internal/documents/180/180-01592-05-dowfrost-technical-data-sheet.pdf#page=2",
+      "edition": "Dow DOWFROST Spanish technical data, Form No. 180-01592-0613; preserve form suffix 0613 as printed, no separate issue date established",
+      "section": "PDF p. 2, middle table, 40% propylene glycol by volume, 40 C (104 F) row",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "independently validated",
+      "applicability": "Historical manufacturer typical properties at the single specified mixture and temperature, used in an original steady single-phase liquid training calculation. No automatic property interpolation or fluid identification.",
+      "units": "US gal/min, degrees F difference, lb/ft3, Btu/(lb F), Btu/h; SI kg/m3, J/(kg K), K, W",
+      "propertyPoint": {
+        "fluid": "DOWFROST inhibited propylene glycol solution",
+        "concentrationPercent": 40,
+        "concentrationBasis": "propylene glycol by volume per table heading, not mass percent or percent concentrate",
+        "temperatureC": 40,
+        "temperatureF": 104,
+        "densityKgM3": 1026.49,
+        "densityLbFt3": 64.08,
+        "specificHeatKJkgK": 3.768,
+        "specificHeatBtuLbF": 0.9
+      },
+      "formula": "Q = (60*231/1728)*density*cp*USgpm*abs(deltaF); inverse USgpm=Q/[(60*231/1728)*density*cp*abs(deltaF)].",
+      "sourceAccess": "Official two-page PDF opened and downloaded with TLS curl; page 2 rendered with pdftoppm and visually inspected. The header calls these saturation properties. Retain that provenance rather than implying a full pressure-dependent model. Form number visually checked in footer. Link only; no table image reproduced.",
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.caleffi.com/en-us/blog/3-site-measurements-circuit-performance",
+          "edition": "Caleffi idronics 35 web article dated October 21, 2024",
+          "section": "Calculating Heat Transfer Rates, formula 3-1 and definitions of density/specific heat at average circuit temperature",
+          "access": "Original publisher web text inspected",
+          "scope": "Supports representative-temperature properties in steady-state circuit measurements. Published 8.01 is retained separately from exact US volumetric conversion; see existing P5-001-hydronic-sensible-heat-rate conflict."
+        }
+      ],
+      "independentExample": {
+        "kind": "Original training example, no job or field measurement",
+        "flowUSgpm": 10,
+        "supplyF": 114,
+        "returnF": 94,
+        "meanF": 104,
+        "deltaF": 20,
+        "factorBtuHPerGpmF": 462.5775,
+        "expectedHeatBtuH": 92515.5,
+        "requiredFlowFor100000BtuH": 10.808999573044517,
+        "waterApproximationBtuH": 100000,
+        "waterApproximationOverstatementPercent": 8.08999573044517,
+        "specificHeatOnlyFactor": 450,
+        "specificHeatOnlyErrorPercent": -2.7190038425993484,
+        "SIHeatBtuH": 92514.97519550624,
+        "method": "Python Decimal independent mass-per-gallon and SI mass-flow balances compared against actual hydronicEstimate extracted from index.html and executed in Node VM. No browser/offline/physical test in this research run.",
+        "appBaseCommit": "e27659c92ccddab6040052114b05106c2d025ab9",
+        "appBlob": "ed5e1e34e22a37897331129f6f68d7c5e122b837",
+        "toleranceBtuH": 1e-08,
+        "SIrelativeTolerance": 0.001,
+        "SIrelativeDifference": 5.672611549066009e-06
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/110058/btus-of-flowing-water",
+        "section": "ALH_4 comment, Specific heat, June 2007; exact day unavailable",
+        "reported": "Contributor proposed multiplying the water factor by solution specific heat. This is a reported shortcut, not a validated fluid model.",
+        "independentCheck": "In this original example the shortcut gives 450 while the density-and-cp factor is 462.5775. The shortcut is 2.719% low. Its use implicitly retains water mass per gallon; do not promote it as a general glycol correction.",
+        "reuse": "Source link only; no attachment or chart reproduced."
+      },
+      "originalFieldChecklist": [
+        "Identify actual fluid product and concentration basis from service records and a suitable measurement.",
+        "Record supply/return temperature and flow after stabilization; use properties near the representative mean temperature.",
+        "Confirm the flowmeter accounts for the actual solution; unknown concentration or meter setup remains an uncertainty.",
+        "Use both density and specific heat, retain units, and report property/source precision with the result.",
+        "Check viscosity and equipment constraints separately before any circulator or heat-exchanger selection."
+      ],
+      "limitations": "Constant representative properties approximate the interval between the example temperatures. The 2013-coded source supplies typical data, not current batch certification. Do not generalize to other blends, concentrations or temperatures; no freeze/burst, saturation-pressure, viscosity correction, friction, pump power, or equipment-rating claim. SI/US source values are independently rounded. No production isometric or dimensional fabrication drawing applies to this single-row heat-property check.",
+      "readiness": "Source-backed formula evidence for Formulas & Reference and existing Mechanical supplied-property mode. The app arithmetic matches this check. No property table or automatic preset shipped. Integration may publish an original example with visible historical source and single-point limits after release review.",
+      "workedTests": [
+        {
+          "description": "glycol forward",
+          "input": [
+            "heat",
+            "properties",
+            10,
+            20,
+            64.08,
+            0.9
+          ],
+          "expected": 92515.5,
+          "actual": 92515.50000000001,
+          "passed": true
+        },
+        {
+          "description": "glycol inverse",
+          "input": [
+            "flow",
+            "properties",
+            100000,
+            20,
+            64.08,
+            0.9
+          ],
+          "expected": 10.808999573044517,
+          "actual": 10.808999573044515,
+          "passed": true
+        },
+        {
+          "description": "water comparison",
+          "input": [
+            "heat",
+            "water",
+            10,
+            20,
+            64.08,
+            0.9
+          ],
+          "expected": 100000.0,
+          "actual": 100000,
+          "passed": true
+        },
+        {
+          "description": "zero flow",
+          "input": [
+            "heat",
+            "properties",
+            0,
+            20,
+            64.08,
+            0.9
+          ],
+          "expected": 0.0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "description": "zero delta heat",
+          "input": [
+            "heat",
+            "properties",
+            10,
+            0,
+            64.08,
+            0.9
+          ],
+          "expected": 0.0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "description": "inverse zero delta",
+          "input": [
+            "flow",
+            "properties",
+            100000,
+            0,
+            64.08,
+            0.9
+          ],
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "invalid density",
+          "input": [
+            "heat",
+            "properties",
+            10,
+            20,
+            0,
+            0.9
+          ],
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent SI mass-flow heat balance vs US rounded property calculation",
+          "input": {
+            "flowUSgpm": 10,
+            "deltaF": 20,
+            "densityKgM3": 1026.49,
+            "cpJkgK": 3768
+          },
+          "expected": "within 0.1% relative tolerance",
+          "actual": "within 0.1% relative tolerance",
+          "relativeTolerance": 0.001,
+          "relativeDifference": 5.672611549066009e-06,
+          "passed": true,
+          "referenceBtuH": 92515.5,
+          "independentSIResultBtuH": 92514.97519550624
+        },
+        {
+          "description": "heat factor from independent mass per US gallon",
+          "expected": 462.5775,
+          "actual": 462.5775,
+          "passed": true
+        },
+        {
+          "description": "average example fluid temperature F",
+          "expected": 104.0,
+          "actual": 104.0,
+          "passed": true
+        },
+        {
+          "description": "104 F converted to C",
+          "expected": 40.0,
+          "actual": 40.0,
+          "passed": true
+        },
+        {
+          "description": "inverse round trip",
+          "expected": 100000.0,
+          "actual": 100000.0,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
