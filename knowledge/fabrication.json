@@ -1653,6 +1653,211 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P5-M-07-pump-hydraulic-shaft-electrical-power",
+      "roadmapId": "P5-M-07",
+      "type": "Pump power boundaries and efficiency field check",
+      "sourceUrl": "https://www.energy.gov/sites/default/files/2014/05/f16/pumplcc_1001.pdf#page=8",
+      "edition": "DOE/GO-102001-1190, January 2001; Hydraulic Institute / Europump / U.S. DOE executive summary",
+      "section": "Printed p.6 / PDF p.8, Energy Costs; Figure 2 printed p.12 / PDF p.14; publication/date PDF p.19",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "fieldQuestion": "Which power belongs to the water, pump shaft, and electrical supply, and can a nameplate alone establish the operating load?",
+      "coverage": {
+        "purpose": "breadth",
+        "family": "pump power and efficiency",
+        "selection": "Morning P5-M-04 covered boiler flow; recent evening handoffs covered radiant tubing, chiller commissioning and cooling towers. No pump-power record or pending PR matched this objective; current Mechanical horsepower control uses torque/rpm only."
+      },
+      "applicability": "Steady incompressible liquid at a known operating point. Total differential pump head, actual flow, density and operating-point efficiencies must share a basis. Educational estimates, not motor selection or an operating authorization.",
+      "units": "US gpm, ft of pumped fluid, SG dimensionless, mechanical hp; SI m3/s, m3/h, m, kg/m3, W and kW. Efficiencies are fractions, not percentages.",
+      "formulas": {
+        "hydraulicHp": "Q_gpm * H_ft * SG / 3960 (conventional approximate US coefficient)",
+        "shaftHp": "hydraulicHp / etaPump",
+        "electricalEquivalentHp": "shaftHp / etaMotor (direct drive with other losses excluded)",
+        "hydraulicW": "rho_kg_m3 * g_m_s2 * Q_m3_s * H_m",
+        "electricalW": "hydraulicW / (etaPump * etaMotor)",
+        "wireToWaterEfficiency": "etaPump * etaMotor for the stated two-loss model",
+        "variables": {
+          "Q": "Actual volume flow; US gallon basis for 3960.",
+          "H": "Total differential pump head at that flow; not discharge gauge pressure alone or building height by default.",
+          "rho": "Supplied fluid density at operating temperature.",
+          "g": "Supplied gravitational acceleration; worked SI example uses 9.80665 m/s2.",
+          "SG": "Fluid specific gravity using a documented reference density.",
+          "etaPump": "Hydraulic output divided by pump shaft input at the operating point.",
+          "etaMotor": "Mechanical motor output divided by electrical motor input at that load."
+        }
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://handbook.ashrae.org/Handbooks/S24/IP/s24_ch44/s24_ch44_ip.aspx",
+          "edition": "ASHRAE Handbook 2024 HVAC Systems and Equipment, IP, Chapter 44",
+          "section": "Sections 7 Pump Power and 8 Pump Efficiency, equations 3-5",
+          "scope": "Hydronic water power, 3960 convention, specific-gravity correction and operating-point pump efficiency; no current code-adoption claim."
+        }
+      ],
+      "sourceCoefficientNote": "DOE prints metric divisor 366 for Q in m3/h, H in m and output kW. Preserve that published coefficient separately; do not silently identify it with rho=1000 kg/m3 and g=9.80665 m/s2. At Q=36 m3/h, H=10 m those bases give 0.983606557 kW versus 0.980665 kW (about 0.300% difference). Neither rounded convention is an exact unit identity; do not average the results.",
+      "communityLead": {
+        "sourceUrl": "https://www.eng-tips.com/threads/pump-and-motor.526090/",
+        "section": "Snickster, January 22, 2025, reply #13; Thuba replies #1 and #11 January 21",
+        "reported": "Thuba reported installing a 3.7 kW motor on a pump described as 5.5 kW and later reported smoke. Snickster used rounded 132 ft, 40 gpm, SG 1 and an assumed 50% pump efficiency to obtain about 2.7 shaft hp.",
+        "independentCheck": "132*40/(3960*0.5)=2.666666667 hp, rounding to 2.7. Arithmetic passes; assumed efficiency and rounded nameplate interpretation do not validate the real operating point or diagnose damage. Using 9 m3/h, 40 m, supplied rho=1000 and g=9.80665 gives 0.980665 hydraulic kW; at assumed etaPump=.5, shaft is 1.96133 kW, not electrical input. Motor/drive losses remain separate.",
+        "rights": "Link only; do not reproduce contributor attachments. No actual pump curve, measured flow or measured efficiency was verified."
+      },
+      "drawingEvidence": {
+        "publisher": "Hydraulic Institute / Europump / U.S. DOE",
+        "sourceUrl": "https://www.energy.gov/sites/default/files/2014/05/f16/pumplcc_1001.pdf#page=14",
+        "drawingNumber": "Figure 2, Sketch of pumping system in which the control valve fails",
+        "revision": "January 2001 publication; separate drawing revision not stated",
+        "sheet": "Printed p.12 / PDF p.14 of 19",
+        "units": "Text m3/h and rounded US gpm; tank marked 2.0 bar",
+        "inspection": "Actual rendered sheet inspected. Schematic shows storage tank, pump, heat exchanger, FCV and pressure tank; example text compares 110 with intended 80 m3/h. 110/80=1.375, a 37.5% excess in the example design flow. This does not establish the actual operating flow.",
+        "missing": "No pipe dimensions, elevations, fitting schedule or material list. Tank pressure reference and total pump head are not fixed by the sketch. No cut length, fitting count or shaft load can be established from it.",
+        "reuse": "Publicly readable publisher PDF; redistribution permission for the drawing not established. Retain link only; original guidance below."
+      },
+      "originalFieldChecklist": [
+        "Label the power boundary: liquid output, shaft input, or electrical input.",
+        "Record simultaneous flow and differential total head, fluid/temperature/density, speed and impeller; retain the exact pump curve and measured operating point.",
+        "Use load-specific pump and motor efficiencies. A missing efficiency stays unknown; 60%/90% examples are training inputs, not defaults.",
+        "Account for drives, couplings and auxiliaries separately when present; avoid double-counting losses already included in measured input.",
+        "A motor nameplate states a rating; it is not measured absorbed power. Do not select a motor or diagnose overload from this arithmetic alone."
+      ],
+      "limitations": "No approved pump/motor sizing, electrical current, power factor, NPSH, allowable operating region or glycol efficiency correction. Efficiencies must be greater than zero and at most one; reject missing/invalid inputs. Training zero-flow result is algebra only, not permission to dead-head a pump.",
+      "readiness": "Evidence ready for integration review. Proposed original three-boundary formula card belongs to stand-alone Formulas & Reference with a Mechanical link; no app/control edits or UI delivery in this research submission. Integration must add validation, provenance, unit and offline saved-record tests before publication.",
+      "workedTests": [
+        {
+          "description": "Hydraulic power",
+          "expected": 2.525252525,
+          "actual": 2.525252525,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 100,
+            "headFt": 100,
+            "SG": 1
+          }
+        },
+        {
+          "description": "Pump shaft with etaPump .60",
+          "expected": 4.208754209,
+          "actual": 4.208754209,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 100,
+            "headFt": 100,
+            "SG": 1,
+            "etaPump": 0.6
+          }
+        },
+        {
+          "description": "Motor input with etaMotor .90",
+          "expected": 4.676393565,
+          "actual": 4.676393565,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 100,
+            "headFt": 100,
+            "SG": 1,
+            "etaPump": 0.6,
+            "etaMotor": 0.9
+          }
+        },
+        {
+          "description": "Combined efficiency",
+          "expected": 0.54,
+          "actual": 0.54,
+          "passed": true,
+          "input": {
+            "etaPump": 0.6,
+            "etaMotor": 0.9
+          }
+        },
+        {
+          "description": "Forum rounded-unit shaft check",
+          "expected": 2.666666667,
+          "actual": 2.666666667,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 40,
+            "headFt": 132,
+            "SG": 1,
+            "etaPump": 0.5
+          }
+        },
+        {
+          "description": "Forum metric hydraulic with supplied density",
+          "expected": 0.980665,
+          "actual": 0.980665,
+          "passed": true,
+          "input": {
+            "rhoKgM3": 1000,
+            "gMS2": 9.80665,
+            "flowM3H": 9,
+            "headM": 40
+          }
+        },
+        {
+          "description": "Forum metric shaft at assumed .5",
+          "expected": 1.96133,
+          "actual": 1.96133,
+          "passed": true,
+          "input": {
+            "rhoKgM3": 1000,
+            "gMS2": 9.80665,
+            "flowM3H": 9,
+            "headM": 40,
+            "etaPump": 0.5
+          }
+        },
+        {
+          "description": "DOE printed metric divisor replay",
+          "expected": 0.983606557,
+          "actual": 0.983606557,
+          "passed": true,
+          "input": {
+            "flowM3H": 36,
+            "headM": 10,
+            "SG": 1,
+            "publishedDivisor": 366
+          }
+        },
+        {
+          "description": "Sketch example percent excess",
+          "expected": 37.5,
+          "actual": 37.5,
+          "passed": true,
+          "input": {
+            "designFlowM3H": 110,
+            "intendedFlowM3H": 80
+          }
+        },
+        {
+          "description": "Ideal efficiency both 1",
+          "expected": 2.525252525,
+          "actual": 2.525252525,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 100,
+            "headFt": 100,
+            "SG": 1,
+            "etaPump": 1,
+            "etaMotor": 1
+          }
+        },
+        {
+          "description": "Reject efficiency 0, negative or >1",
+          "expected": "Reject all three",
+          "actual": "Reject all three",
+          "passed": true,
+          "input": {
+            "invalidEfficiencies": [
+              0,
+              -1,
+              1.01
+            ]
+          }
+        }
+      ]
     }
   ],
   "backlog": []
