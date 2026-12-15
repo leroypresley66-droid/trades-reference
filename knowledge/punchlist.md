@@ -36,6 +36,12 @@ The release-first review started with 31 open PRs. This is a dated baseline. Ref
 
 **Consumables traceability.** Settings blob `0729d41568a22f131cfd3ebbe521ddb76b43be82` contains `lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310`, `lincoln-excalibur-7018mr-smaw-average-2014-2023`, `lincoln-71-052-c25-fcawg-c31257-202603` and `national-standard-viking-er70s6-045-gmaw-undated`. The offline index and Welding Settings use the two Lincoln stick records, covered by [consumables tests](../tests/consumable-index.spec.cjs). The v2.174 candidate adds Viking to exact offline lookup and comparison only; calculator use remains withheld because its product-wide gas list is not bound to the published ranges. Verify each additional product's calculator coverage independently before marking it delivered.
 
+## P2-S-12 · MC-6 offline index candidate · December 15
+
+The Wire & Electrode Index candidate adds the reviewed Lincoln Metalshield MC-6 0.045 in, C10, DCEP, 200 IPM point from `lincoln-mc6-045-200ipm-meltoff-conflict` (settings blob `150b7ae696db19d999d9991921fa5688fa3f6b2c`, #125). Lincoln issue 01/12 p. 2 and C1.10 issue 10/23 PDF p. 91 agree. Compare the original voltage and CTWD ranges and their calculated means, keep melt-off distinct from deposition and exclude the historical 4.6 lb/h entry. Position, mode and travel are unknown here. Keep the separate Rapid Arc 550 IPM example and all calculator inputs independent.
+
+See `tests/consumable-index.spec.cjs` for the MC-6 offline lookup and rejection cases. Pending release review, both CI logs on the final head, push and deployed offline checks. Record results in #20.
+
 ## December 14 XMT 350 supplied-cord correction · P2-S-07
 
 PR #182 now carries the source record and v2.175 corrective candidate. Miller OM-2247AH (2020-05), §4-8, printed p.15 / PDF p.19 gives 300 A / 32 V at 40% duty for single phase with the supplied 8 AWG cord. Both single-phase app keys use that point and the result shows exact manual/cord applicability. The 350 A / 34 V / 60% three-phase point is retained. The separate 6 AWG condition remains source evidence and is not selectable under the factory-cord policy.
