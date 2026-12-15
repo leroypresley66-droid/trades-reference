@@ -699,6 +699,125 @@
         }
       ],
       "wpsSubmissionLeadCalendarDays": 14
+    },
+    {
+      "id": "thermal-reading-context-iso13916-2025",
+      "roadmapId": "P2-W-08",
+      "sourceUrl": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-13916-2025-en.html",
+      "edition": "ISO 13916:2025(en), edition 3, 2025-08; public preview only",
+      "section": "Scope §1, definitions §§3.1–3.3 and Foreword; clauses 4–6 listed but their text is absent from the accessed preview.",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "source-checked",
+      "topicFamily": "Thermal control and measurement evidence",
+      "fieldQuestion": "What context should accompany a temperature reading before treating it as preheat or interpass evidence?",
+      "applicability": "Original evidence-retention checklist for fusion-welding procedure records. Governing job edition and approved WPS determine limits and measurement method; neither is established by this record.",
+      "units": {
+        "temperature": [
+          "°C",
+          "°F"
+        ],
+        "position": "job-defined distance and side with units",
+        "time": "timestamp / pass identifier"
+      },
+      "verifiedFacts": [
+        "The preview distinguishes temperature before welding, temperature before the next run, and maintenance temperature during interruption.",
+        "Its scope excludes PWHT temperature measurement.",
+        "The Foreword identifies a change to measurement-location provisions in §4.1. The accessed preview does not provide that clause; no current numeric distance rule is verified."
+      ],
+      "editionCorroboration": {
+        "sourceUrl": "https://www.iso.org/standard/88397.html",
+        "section": "General information and life cycle",
+        "finding": "Publisher lists edition 3, August 2025; the preceding 2017 edition is withdrawn. Publication status does not establish the contract edition or legal adoption."
+      },
+      "technicalCorroboration": {
+        "sourceUrl": "https://www.twi-global.com/technical-knowledge/faqs/faq-which-is-important-preheat-or-interpass",
+        "edition": "Undated FAQ, accessed 2026-12-14",
+        "section": "FAQ body, paragraphs 1–4 and final paragraph",
+        "finding": "Minimum interpass and preheat are often similar, but root requirements and interruption control can differ. Keep the actual approved requirements separate rather than copying one field into another."
+      },
+      "historicalMethodLead": {
+        "sourceUrl": "https://www.twi-global.com/technical-knowledge/faqs/faq-why-is-preheat-used-when-arc-welding-steel-and-how-is-it-applied",
+        "edition": "Undated FAQ citing BS EN ISO 13916:1997 and BS EN 1011-2:2001",
+        "section": "Monitoring paragraph and references 1–2",
+        "finding": "Describes contact thermometers, thermocouples and indicating crayons, and edition-specific placement guidance. Placement numbers are not promoted as verified 2025 rules."
+      },
+      "fieldLead": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=5546",
+        "date": "2004-07-19",
+        "contributor": "TolgaKantaroglu; reply by andy",
+        "reported": "Asked where to measure interpass temperature on stainless pipe; the reply cited the 1997 standard.",
+        "treatment": "Public forum lead only, not an AWS interpretation. Current preview independently supports the before-next-run definition; the reply's placement claim remains unverified against the governing current clause."
+      },
+      "originalChecklist": [
+        "Identify job, joint, pass, operator and approved WPS number/revision; retain the source of each thermal limit.",
+        "Keep minimum preheat, minimum and maximum interpass, interruption-maintenance requirements and PWHT as separate entries; leave unspecified values unknown.",
+        "Record whether the reading was before initial welding, before the next run, or during an interruption, with time and pass ID.",
+        "Record the actual measurement point, side, distance, units and heating-source position against the job's verified method; do not invent a universal distance.",
+        "Retain instrument/method identification and relevant calibration or verification evidence, raw reading and original units.",
+        "Convert units without rounding before comparison. Preserve both raw and converted values; unresolved method, limit or location means hold for review.",
+        "After a pause, use the applicable restart/maintenance instruction and a new contextual reading; a prior reading alone is insufficient documentary evidence."
+      ],
+      "trainingExample": {
+        "label": "Synthetic arithmetic and documentary screening only; not a WPS or recommended steel limits",
+        "assumedMinimumC": 100,
+        "assumedMaximumC": 150,
+        "assumedComparison": "Inclusive endpoints for this training exercise only; approved document wording controls real acceptance.",
+        "formula": "F = C × 9/5 + 32; C = (F − 32) × 5/9. With complete context, compare unrounded C to the assumed interval.",
+        "contextGate": "Missing WPS limits, reading timing or measurement location returns hold/unknown; a number in the interval does not establish compliance."
+      },
+      "readiness": "Candidate procedure-record checklist and contextual temperature log for integration review. Main has preheat/max-interpass draft fields but this handoff does not add a measurement log. Verify the exact job measurement clause and offline saved-record behavior before app publication.",
+      "limitations": "No prescribed temperature, distance, heating duration, preheat selection, WPS/PQR/WPQ qualification or code compliance. No universal equivalence of minimum preheat and minimum interpass. Preview is partial; exact §4.1 point, §4.2 timing, §4.3 equipment and §5 record requirements remain access gaps. No licensed text or third-party diagram is reproduced.",
+      "workedTests": [
+        {
+          "input": "Synthetic minimum 100°C to °F",
+          "expected": 212,
+          "actual": 212,
+          "passed": true
+        },
+        {
+          "input": "Synthetic maximum 150°C to °F",
+          "expected": 302,
+          "actual": 302,
+          "passed": true
+        },
+        {
+          "input": "200°F; assumed 100–150°C inclusive interval",
+          "expected": "93.333333°C rounded for reporting; below minimum",
+          "actual": "93.333333°C rounded for reporting; below minimum",
+          "passed": true
+        },
+        {
+          "input": "250°F; assumed interval, complete context",
+          "expected": "121.111111°C rounded for reporting; within numeric interval only",
+          "actual": "121.111111°C rounded for reporting; within numeric interval only",
+          "passed": true
+        },
+        {
+          "input": "320°F; assumed interval",
+          "expected": "160°C; above maximum",
+          "actual": "160°C; above maximum",
+          "passed": true
+        },
+        {
+          "input": "302°F; assumed interval, complete context",
+          "expected": "150°C; at assumed upper endpoint",
+          "actual": "150°C; at assumed upper endpoint",
+          "passed": true
+        },
+        {
+          "input": "250°F with missing WPS maximum",
+          "expected": "hold: limit unknown",
+          "actual": "hold: limit unknown",
+          "passed": true
+        },
+        {
+          "input": "250°F with limits but missing measurement location",
+          "expected": "hold: context incomplete",
+          "actual": "hold: context incomplete",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
