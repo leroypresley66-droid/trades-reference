@@ -36,6 +36,12 @@ The release-first review started with 31 open PRs. This is a dated baseline. Ref
 
 **Consumables traceability.** Settings blob `0729d41568a22f131cfd3ebbe521ddb76b43be82` contains `lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310`, `lincoln-excalibur-7018mr-smaw-average-2014-2023`, `lincoln-71-052-c25-fcawg-c31257-202603` and `national-standard-viking-er70s6-045-gmaw-undated`. The offline index and Welding Settings use the two Lincoln stick records, covered by [consumables tests](../tests/consumable-index.spec.cjs). The v2.174 candidate adds Viking to exact offline lookup and comparison only; calculator use remains withheld because its product-wide gas list is not bound to the published ranges. Verify each additional product's calculator coverage independently before marking it delivered.
 
+## December 14 XMT 350 supplied-cord correction · P2-S-07
+
+PR #182 now carries the source record and v2.175 corrective candidate. Miller OM-2247AH (2020-05), §4-8, printed p.15 / PDF p.19 gives 300 A / 32 V at 40% duty for single phase with the supplied 8 AWG cord. Both single-phase app keys use that point and the result shows exact manual/cord applicability. The 350 A / 34 V / 60% three-phase point is retained. The separate 6 AWG condition remains source evidence and is not selectable under the factory-cord policy.
+
+Consumed record `miller-xmt350-cccv-singlephase-cord-duty-202005`, settings blob `b32165974ca7db8686492e6a1eef9ea82e76d853`. Source-backed 600 × 0.40 = 240 seconds versus the former 360 seconds. Focused offline regression covers both single-phase choices, three-phase, unsupported loads/supply, input handoff and retained records. Final exact-head CI, merge, push and public offline results belong in issue #20. This accuracy correction takes priority over the waiting Codes handoffs. Queue at review was 41 open PRs. The oldest open PR was #121 cooling-tower research; full eligibility remains unreviewed. Codes #124/#137/#141 and later library records remain pending for a subsequent integration objective.
+
 ## Historical integration snapshot · December 10
 
 | Work | Current evidence | Next action |

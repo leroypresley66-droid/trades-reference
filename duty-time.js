@@ -62,6 +62,7 @@ function dutyCalculate() {
   }
   function profileName(){return profile==='field'?'field readings':wireCharts[profile].product;}
   if(!rows){line('No published rating on file for this machine and input supply. Check its nameplate or manual.');if(d?.source)link(d.source,'Machine documentation');return;}
+  if(d.note)line(d.note);
   line(wire?(measured===null?'Using estimated current: '+amps+' A at '+volts+' V · '+input+' IPM.':'Using measured current: '+amps+' A at '+volts+' V · '+input+' IPM.'):'Using measured current: '+amps+' A at '+volts+' V.');
   const rated=dutyPoint(rows,amps,volts);
   // OM-295626 §4-9 uses logarithmic axes. Read the straight 8 AWG single-phase
