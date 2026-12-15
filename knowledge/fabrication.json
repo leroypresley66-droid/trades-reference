@@ -1653,6 +1653,142 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "P4-F-08-stock-kerf-length-balance-20261214",
+      "roadmapId": "P4-F-08",
+      "sourceUrl": "https://assets.jpwindustries.com/m/d4d137ad43199ba/original/BS_20M_DM_01_2021_JPWA_pdf.pdf#page=28",
+      "edition": "Baileigh Industrial BS-20M-DM Operator's Manual, Rev. 02/2021, copyright 2019",
+      "section": "Printed p. 26 / PDF p. 28, Blade Terminology G, H and I; title-page revision",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "applicability": "Original one-dimensional stock consumption check for square-cut straight pipe blanks of one compatible material/size/specification. Finished blank lengths must already have approved end datums, takeoffs, fit-up and preparation allowances. Numerical examples are synthetic training inputs, not drawing-derived released cuts or machine settings.",
+      "units": "Lengths in inches, or all in millimetres; integer count of actual cut planes. Exact inch-to-mm conversion factor 25.4.",
+      "facts": {
+        "kerfMeaning": "Material removed across the cut width.",
+        "bladeGaugeMeaning": "Blade thickness is separately identified from tooth set and kerf.",
+        "publishedKerfValue": "Unknown for the installed blade and process. No numerical kerf default taken from this manual."
+      },
+      "formula": "R = S - sum(L_i) - sum(k_j) - T; feasible when R >= 0, provided the planned cut sequence and machine/clamp/end-use constraints are satisfied.",
+      "variables": {
+        "S": "Measured available stock length before planned trimming.",
+        "L_i": "Each required finished blank length, counted by piece mark and quantity.",
+        "k_j": "Measured or explicitly assumed axial loss at each actual square cut plane.",
+        "T": "All additional axial stock consumed by end trimming, including its cutting loss, excluding every cut already in sum(k_j).",
+        "R": "Unallocated stock length. Negative means shortage; a positive remnant is not automatically reusable."
+      },
+      "originalFieldChecklist": [
+        "Confirm material, grade, schedule, size and traceability before grouping stock. Record drawing revision and each approved blank length separately.",
+        "Record the measured stock length, acceptable existing end surfaces and the cut sequence. Count actual cut planes. Do not assume either n or n-1 cuts for every job.",
+        "Measure representative loss for the actual blade/process. Keep blade gauge, tooth set, saw kerf, bevel preparation and weld gaps distinct.",
+        "Account for end-trim consumption once. If trim is measured as offcut length alone, include its separate kerf. If it already includes the kerf, do not add that kerf again.",
+        "Add finished lengths, all cut losses and additional trim consumption. Compare with measured stock before releasing the plan. Preserve each finished target length when accounting for kerf.",
+        "Check saw capacity, minimum clamping/hold length, usable end condition and actual dimensional tolerance separately. Track remnant identity and usable length after cutting."
+      ],
+      "drawingReview": {
+        "publisher": "Marine Institute, Memorial University of Newfoundland",
+        "publisherPage": "https://www.mi.mun.ca/programs/marinemechanicaldesign/sampleprojects/",
+        "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+        "drawing": "PS-036-B-12",
+        "revision": "0",
+        "dateAsPrinted": "11/05/07",
+        "sheet": "1 of 1, PDF p. 12 of 19",
+        "job": "B401",
+        "units": "feet/inches with bracketed decimal inch labels",
+        "scope": "Educational bilge spool, pipe class 2. Visually rechecked ISO, plan, sections and BOM. Four pipe marks, three 90-degree elbows, two slip-on flanges agree with the existing mi-b401-ps-036-b12-spool-bom-rev0 evidence.",
+        "missingInputs": "Sheet supplies no stock length, saw kerf, end-trim consumption, clamping limits or usable remnant criteria. Existing B-12-03 datum/dimension conflict remains held in PR #128. The 119.75-inch training targets below are assumed approved blank lengths and do not release that drawing's cuts.",
+        "reuse": "Public link only. Redistribution permission for sheet not established. No sheet artwork or table reproduced.",
+        "deduplication": "References the existing drawing/BOM record without submitting its same count evidence as a new discovery. New objective is the stock-loss balance and cut-plane assumptions."
+      },
+      "communityLead": {
+        "url": "https://www.polytechforum.com/welding/plasma-cutting-detailed-cut-outs-43099-.htm",
+        "threadDate": "2006-01-13",
+        "contributor": "John P.",
+        "section": "Reply beginning Personally, I cut things out with a hand held torch",
+        "reported": "Contributor said actual cut width affects detailed layout and suggested a possible 1/8-inch torch kerf.",
+        "treatment": "Reported observation only. Its numerical width and torch advice are not verified settings. The manufacturer independently confirms the meaning of kerf. Training arithmetic uses an expressly assumed 1/8-inch loss without validating a torch or saw capability."
+      },
+      "workedTests": [
+        {
+          "check": "Two sequential detached blanks, two cut planes, zero trim",
+          "inputs": "S=240 in; L1=L2=119.75 in; k1=k2=.125 in; T=0",
+          "expected": 239.75,
+          "actual": 239.75,
+          "units": "in consumed",
+          "passed": true
+        },
+        {
+          "check": "Remaining stock",
+          "expected": 0.25,
+          "actual": 0.25,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "check": "Consumption converted exactly",
+          "expected": 6089.65,
+          "actual": 6089.65,
+          "units": "mm",
+          "passed": true
+        },
+        {
+          "check": "Additional .5 in total end-trim consumption",
+          "expected": 240.25,
+          "actual": 240.25,
+          "units": "in consumed",
+          "passed": true
+        },
+        {
+          "check": "Trimmed plan shortage",
+          "expected": -0.25,
+          "actual": -0.25,
+          "units": "in remaining",
+          "passed": true
+        },
+        {
+          "check": "Two 120 in targets and two .125 in cut planes",
+          "expected": -0.25,
+          "actual": -0.25,
+          "units": "in remaining",
+          "passed": true
+        },
+        {
+          "check": "Using two original acceptable stock ends changes count to one separating cut",
+          "expected": "shortage",
+          "actual": "shortage",
+          "inputs": "S=240 in; two 120 in blanks; one .125 in cut = 240.125 in consumption",
+          "passed": true
+        },
+        {
+          "check": "Explicit mathematical zero-loss boundary",
+          "expected": 240,
+          "actual": 240,
+          "inputs": "Two 120 in lengths, zero cuts/loss and zero trim as an abstract sum only. Does not establish a feasible physical cutting operation.",
+          "units": "in consumed",
+          "passed": true
+        }
+      ],
+      "independentCheck": "Executed Python Fraction arithmetic for eight explicit expectations. A separate JavaScript check recomputes consumption and metric conversion before submission. All comparisons use unrounded quantities.",
+      "limitations": "Original planning balance only, not a nesting optimizer or approved cutting instruction. No blade-specific kerf or machine clamping limit verified. Miters, saddles, shared contour cuts, thermal distortion, facing, bevel losses and manufacturing tolerances need their own model or measured allowances. Numeric feasibility does not establish an executable machine sequence. Do not replace unknown losses with zero or shorten finished blanks by the kerf.",
+      "readiness": "Verified research handoff for integration review. Current app has piece cut status and finished-length calculations; reviewed spool-cut-list.js has no stock allocation/kerf balance. Proposed original reference remains unintegrated.",
+      "sourceAccessGaps": [
+        {
+          "url": "https://www.pfi-institute.org/media/files/ES-44.pdf",
+          "error": "Web open returned Internal Error / URL is not accessible via this tool.",
+          "nextStep": "Retrieve original PDF through publisher download before relying on any drafting clause. Not used for stock formula."
+        },
+        {
+          "url": "https://www.reddit.com/r/Welding/comments/whtd6c",
+          "error": "Web open returned Internal Error / URL is not accessible via this tool.",
+          "nextStep": "Use accessible original thread or author post if this lead is needed. No claim taken from failed page."
+        },
+        {
+          "url": "https://www.robins.af.mil/Portals/59/10%20Dec_TO_34-1-10.pdf",
+          "error": "Web open returned Internal Error / URL is not accessible via this tool.",
+          "nextStep": "Retry official technical-order access only if its content becomes necessary. Manufacturer manual supplied the kerf definition."
+        }
+      ]
     }
   ],
   "backlog": []
