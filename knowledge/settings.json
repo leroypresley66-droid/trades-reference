@@ -4378,6 +4378,881 @@
         ],
         "consumerNextAction": "Separate integration development must implement reviewed-record matching, gas/diameter/mode/CTWD and unknown/rejection tests plus phone offline/save tests before calculator publication; obtain manufacturer gas clarification first for short-circuit data."
       }
+    },
+    {
+      "id": "ck-form116-202312-332-ac-tungsten-balance",
+      "roadmapId": "P2-S-14",
+      "type": "GTAW tungsten selection reference",
+      "sourceUrl": "https://www.ckworldwide.com/asset/65779b64a92db/CKWW_Form_116_2023_Update_WEB.pdf#page=8",
+      "edition": "CK Worldwide Form 116, Technical Guide, Specifications for TIG Welding, December 2023 (cover date).",
+      "section": "Printed p. 8, Tungsten Electrode Current Ranges, 3/32 in row and four AC columns. Compare p. 6 for nominal size only. Includes the argon applicability note immediately below the table.",
+      "accessedOn": "2026-12-16",
+      "verifiedOn": "2026-12-16",
+      "verificationStatus": "source-checked",
+      "units": "Current in A, nominal electrode and cup bore in inches, source metric labels in mm. Percentages are CK waveform labels.",
+      "applicability": "CK GTAW typical current reference for nominal 3/32 in tungsten with #8 cup (1/2 in inside diameter), AC and argon shielding. This record selects ceriated and zirconiated only from the broader chart. Current-column headings group oxide families without part numbers or oxide percentages; the catalog crosswalk identifies products, not independently tested current ratings.",
+      "fieldQuestion": "At 200 A, which 3/32 in tungsten entry includes that current, and what changes if the AC wave is balanced?",
+      "summary": "Among these four selected argon rows, 200 A is within the ceriated 70% penetration range only. Do not extend this comparison to every family in the full CK chart. Confirm the machine's balance convention before interpreting a chart heading as an equipment control.",
+      "manufacturer": "CK Worldwide",
+      "process": "GTAW",
+      "polarity": "AC",
+      "diameterIn": 0.09375,
+      "cupNumber": 8,
+      "cupInsideDiameterIn": 0.5,
+      "gas": "Argon",
+      "baseMetal": null,
+      "position": null,
+      "frequencyHz": null,
+      "pulseParameters": null,
+      "voltageV": null,
+      "travelIpm": null,
+      "extensionIn": null,
+      "operatingRanges": [
+        {
+          "family": "ceriated",
+          "waveform": "70% penetration",
+          "currentA": [
+            140,
+            235
+          ],
+          "id": "ck-form116-202312-332-ac-tungsten-balance-ceriated-70penetration",
+          "publicationCount": 1,
+          "valueKind": "published-unpaired-current-range"
+        },
+        {
+          "family": "ceriated",
+          "waveform": "50/50 balanced",
+          "currentA": [
+            100,
+            180
+          ],
+          "id": "ck-form116-202312-332-ac-tungsten-balance-ceriated-50balanced",
+          "publicationCount": 1,
+          "valueKind": "published-unpaired-current-range"
+        },
+        {
+          "family": "zirconiated",
+          "waveform": "70% penetration",
+          "currentA": [
+            100,
+            160
+          ],
+          "id": "ck-form116-202312-332-ac-tungsten-balance-zirconiated-70penetration",
+          "publicationCount": 1,
+          "valueKind": "published-unpaired-current-range"
+        },
+        {
+          "family": "zirconiated",
+          "waveform": "50/50 balanced",
+          "currentA": [
+            60,
+            130
+          ],
+          "id": "ck-form116-202312-332-ac-tungsten-balance-zirconiated-50balanced",
+          "publicationCount": 1,
+          "valueKind": "published-unpaired-current-range"
+        }
+      ],
+      "identification": {
+        "sourceUrl": "https://www.ckworldwide.com/asset/69c6e9d08c4a1/Form3010_CKW_SolutionsGuide_2026_Update.pdf#page=22",
+        "edition": "CK Worldwide Form 3010, February 2026, p. 22 of 24, Tungsten Retail Packs. Both PDF tables visually checked.",
+        "nominalSize": "3/32 x 7 in",
+        "products": [
+          {
+            "family": "ceriated",
+            "oxidePercent": 2,
+            "aws": "EWCe-2",
+            "iso": "WC20",
+            "color": "gray",
+            "tenPack": "T3327GC2",
+            "threePack": "T3327GC2-3"
+          },
+          {
+            "family": "zirconiated",
+            "oxidePercent": 0.8,
+            "aws": "EWZr-8",
+            "iso": "WZ8",
+            "color": "white",
+            "tenPack": "T3327GZ",
+            "threePack": "T3327GZ-3"
+          }
+        ]
+      },
+      "conflict": "Form 116 p. 8 prints 2.3 mm, while p. 6 and Form 3010 p. 22 label 3/32 in as 2.4 mm. Exact conversion is 2.38125 mm. Preserve both source labels and key by the printed inch fraction. Do not match a metric-only 2.3 mm query automatically.",
+      "fieldLead": {
+        "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=14963",
+        "post": "Bernard, Aluminium tig beginner, February 23, 2020, 12:16 pm",
+        "reported": "Contributor reported a zero dial mark corresponding to 70% negative and 30% positive in his manual, with unclear increments. This illustrates a dial ambiguity. No mapping to CK or another machine inferred."
+      },
+      "limitations": "One current publication per condition; four distinct condition groups, no averaging or paired endpoint settings. Form 3010 is identification evidence only and supplies no second current publication. The chart also names thoriated, lanthanated and LaYZr in shared columns; these are outside this selected-row lookup, not manufacturer-prohibited families. No inference of AC control convention, pulse peak/average current, frequency, gas flow, work thickness, torch rating, duty cycle, filler, travel or equipment setpoint. No interpolation or WPS approval. Link original guides only.",
+      "readiness": "Knowledge evidence ready for release review; no CK app consumer or automatic settings published in v2.179. Retain exact selected-family/nominal-inch/AC/waveform/#8/argon matching requirements and unknown-condition rejection in integrationReview; future consumer requires phone offline and saved-record tests.",
+      "workedTests": [
+        {
+          "input": "3/32 in × 25.4 mm/in",
+          "expected": "2.38125 mm",
+          "actual": "2.38125 mm",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, 70% penetration, 200 A",
+          "expected": "inside",
+          "actual": "inside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, 50/50 balanced, 200 A",
+          "expected": "outside",
+          "actual": "outside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, zirconiated, 70% penetration, 200 A",
+          "expected": "outside",
+          "actual": "outside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, zirconiated, 50/50 balanced, 200 A",
+          "expected": "outside",
+          "actual": "outside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, 50/50 balanced, 180 A",
+          "expected": "inside",
+          "actual": "inside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, 50/50 balanced, 181 A",
+          "expected": "outside",
+          "actual": "outside",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, ceriated, dial 70, 200 A",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "3/32 in, #8 cup, AC, lanthanated, 50/50 balanced, 120 A",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Form 116 p.8 ceriated / 70% penetration endpoints A",
+          "expected": "140-235",
+          "actual": "140-235",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; ceriated; 70% penetration; 139 A, inclusive arithmetic membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; ceriated; 70% penetration; 140 A, inclusive arithmetic membership",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; ceriated; 70% penetration; 235 A, inclusive arithmetic membership",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; ceriated; 70% penetration; 236 A, inclusive arithmetic membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Argon selected row ceriated/70% penetration, 200 A membership",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Form 116 p.8 ceriated / 50/50 balanced endpoints A",
+          "expected": "100-180",
+          "actual": "100-180",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; ceriated; 50/50 balanced; 99 A, inclusive arithmetic membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; ceriated; 50/50 balanced; 100 A, inclusive arithmetic membership",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; ceriated; 50/50 balanced; 180 A, inclusive arithmetic membership",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; ceriated; 50/50 balanced; 181 A, inclusive arithmetic membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Argon selected row ceriated/50/50 balanced, 200 A membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Form 116 p.8 zirconiated / 70% penetration endpoints A",
+          "expected": "100-160",
+          "actual": "100-160",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; zirconiated; 70% penetration; 99 A, inclusive arithmetic membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; zirconiated; 70% penetration; 100 A, inclusive arithmetic membership",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; zirconiated; 70% penetration; 160 A, inclusive arithmetic membership",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; zirconiated; 70% penetration; 161 A, inclusive arithmetic membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Argon selected row zirconiated/70% penetration, 200 A membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Form 116 p.8 zirconiated / 50/50 balanced endpoints A",
+          "expected": "60-130",
+          "actual": "60-130",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; zirconiated; 50/50 balanced; 59 A, inclusive arithmetic membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; zirconiated; 50/50 balanced; 60 A, inclusive arithmetic membership",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; zirconiated; 50/50 balanced; 130 A, inclusive arithmetic membership",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Argon; 3/32 in; #8 cup; AC; zirconiated; 50/50 balanced; 131 A, inclusive arithmetic membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "Argon selected row zirconiated/50/50 balanced, 200 A membership",
+          "expected": "False",
+          "actual": "False",
+          "passed": true
+        },
+        {
+          "input": "3/32 inch multiplied by exact 25.4 mm/in",
+          "expected": "2.38125",
+          "actual": "2.381250",
+          "passed": true
+        },
+        {
+          "input": "#8 cup: 8/16 inch multiplied by exact 25.4 mm/in",
+          "expected": "12.7",
+          "actual": "12.70",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: helium is not argon",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: unknown gas",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: different cup",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: unknown waveform",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: dial number alone",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: DCEN differs from AC",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: metric-only 2.3 mm query",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: different nominal diameter",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: unselected lanthanated family, not manufacturer prohibition",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: unverified manufacturer",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Proposed consumer rejection: unknown diameter",
+          "expected": "unmatched",
+          "actual": "unmatched",
+          "passed": true
+        },
+        {
+          "input": "Form 116 p.8 note explicitly states Argon",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Distinct current publication count per row; catalog/copies add none",
+          "expected": "1,1,1,1",
+          "actual": "1,1,1,1",
+          "passed": true
+        },
+        {
+          "input": "Form3010 p.22 identity only: T3327GC2",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Form3010 p.22 identity only: T3327GZ",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "All 20 current main settings records unchanged",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Current main backlog unchanged",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "Nine previous worked checks retained exactly",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        }
+      ],
+      "sourceColumnFamilies": {
+        "70% penetration / ceriated": [
+          "ceriated",
+          "thoriated",
+          "lanthanated",
+          "LaYZr"
+        ],
+        "70% penetration / zirconiated": [
+          "zirconiated"
+        ],
+        "50/50 balanced / ceriated": [
+          "ceriated",
+          "thoriated",
+          "lanthanated",
+          "LaYZr"
+        ],
+        "50/50 balanced / zirconiated": [
+          "zirconiated",
+          "pure",
+          "LaYZr"
+        ]
+      },
+      "integrationReview": {
+        "reviewedOn": "2026-12-15",
+        "objective": "Repair missing argon applicability and selected-family scope in existing PR #138; reconcile onto fresh main without a duplicate handoff.",
+        "previousHead": "258f03b3daa2c7636e23e5709f680bba61a61ed7",
+        "previousGas": null,
+        "correction": "Form 116 p. 8 explicitly bases all current values on argon. The former gas:null was an omission. The prior lanthanated unmatched check remains valid only for this two-family subset; it is not evidence that CK lacks lanthanated current ranges.",
+        "sourceAccess": [
+          {
+            "url": "https://www.ckworldwide.com/asset/65779b64a92db/CKWW_Form_116_2023_Update_WEB.pdf#page=8",
+            "edition": "Form 116 December 2023 cover",
+            "pages": "12 total; printed/PDF p. 8 table, grouped headings and argon footnote; p. 6 nominal size",
+            "method": "Official PDF opened in web; p. 8 screenshot and downloaded PDF extraction/render inspected.",
+            "result": "readable"
+          },
+          {
+            "url": "https://www.ckworldwide.com/asset/69c6e9d08c4a1/Form3010_CKW_SolutionsGuide_2026_Update.pdf#page=22",
+            "edition": "Form 3010 February 2026 cover; PDF metadata created/modified March 27, 2026",
+            "pages": "24 total; printed/PDF p. 22 selected product rows; p. 24 footer",
+            "method": "Web open failed twice (initial and one retry): Internal Error / URL not accessible via this tool. TLS-verified curl recovered; p. 22 rendered and inspected.",
+            "result": "readable via curl",
+            "dateConflict": "Cover February 2026 and PDF metadata March 27, 2026 coexist with back-cover Printed 03/2024. Preserve the conflicting footer; do not infer a different current-data edition."
+          }
+        ],
+        "missingConditions": [
+          "frequencyHz",
+          "pulseParameters",
+          "gasFlow",
+          "baseMetal",
+          "position",
+          "extensionIn",
+          "travelIpm",
+          "voltageV"
+        ],
+        "averaging": "One distinct current publication in every selected condition; the later product catalog and copied downloads do not add current-range observations.",
+        "sourceRights": "Manufacturer copyright retained; public reading verified, redistribution license not established. Original links only; no PDF, table image or product photo redistributed.",
+        "fieldChecklist": [
+          "Read the tungsten label and nominal inch size; do not silently use the conflicting 2.3 mm label.",
+          "Confirm argon and #8 cup; select one of the four recorded family/waveform rows.",
+          "Read the machine manual's balance convention; a bare dial number is insufficient.",
+          "Show published current endpoints, publication count and unknown conditions; retain WPS and equipment limits."
+        ],
+        "acceptance": "Integration must test exact selected rows, missing/other gas, cup and waveform, metric-only 2.3 mm rejection, unchanged inputs/saved records, four separate ranges without average, and a phone-size offline reopen. These are proposed consumer requirements, not executed app tests.",
+        "executedChecks": {
+          "count": 44,
+          "passed": 44,
+          "method": "Python Decimal interval/unit checks, extracted-sheet verification and independent proposed acceptance oracle. No app execution. Previous nine check records retained as history.",
+          "gasCorrection": "Published Argon note replaces previous unknown; other conditions remain unknown."
+        }
+      },
+      "releaseReview20261216T0300": {
+        "roadmapId": "P2-S-14",
+        "reviewedHead": "94ed30d7a66559094ec6cf59880b9ab1fca193dc",
+        "reviewBase": "bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56",
+        "baseSettingsBlob": "539840121660ba13e2cffaee8f0b673c6323e873",
+        "originalAccessedOn": "2026-12-15",
+        "originalVerifiedOn": "2026-12-15",
+        "originalReadiness": "Reference-only handoff for Welding Settings and consumables index. Match the selected family, nominal inch size, AC, explicit CK waveform label, #8 cup and argon. Missing or mismatched conditions must not select a range. Leave all inputs unchanged and do not emit machine presets, qualified settings or calculated averages. Integration owns phone/offline and record-preservation acceptance tests.",
+        "sourceReview": "Both original CK PDFs redownloaded by TLS curl. Actual Form116 p.8 current table, grouped headings and Argon note visually inspected; p.6 nominal label rechecked. Actual Form3010 p.22 identities inspected; February2026 cover, March27,2026 metadata and Printed03/2024 footer retained separately. Product catalog is not a second current publication. No publisher images redistributed.",
+        "sourceHashes": {
+          "form116": "f6a805636665d93f03247785c7f1baff4627ebd8682128d76e25ce673a705229",
+          "form3010": "e08ec041bccf2bff804733e24d19326758dd6db394a53bd83bb7c2b89662f190"
+        },
+        "numericScope": "Four published unpaired AC current ranges, one distinct current publication per condition. Only ceriated/70% penetration contains200A in this selected subset. Exact nominal3/32in=2.38125mm; #8 cup=1/2in=12.7mm. Preserve p.8 label2.3mm versus p.6/catalog2.4mm. No mapping of machine dial or metric-only2.3mm query. No averaging between families/waveforms or adding catalog/copies to publication count.",
+        "executedChecks": [
+          {
+            "input": "Independently transcribed ceriated / 70% penetration row",
+            "expected": [
+              "ceriated",
+              "70% penetration",
+              [
+                140,
+                235
+              ]
+            ],
+            "actual": [
+              "ceriated",
+              "70% penetration",
+              [
+                140,
+                235
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "input": "ceriated/70% penetration 139A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "ceriated/70% penetration 140A inclusive arithmetic",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "ceriated/70% penetration 235A inclusive arithmetic",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "ceriated/70% penetration 236A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "ceriated/70% penetration 200A inclusive arithmetic",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "Independently transcribed ceriated / 50/50 balanced row",
+            "expected": [
+              "ceriated",
+              "50/50 balanced",
+              [
+                100,
+                180
+              ]
+            ],
+            "actual": [
+              "ceriated",
+              "50/50 balanced",
+              [
+                100,
+                180
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "input": "ceriated/50/50 balanced 99A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "ceriated/50/50 balanced 100A inclusive arithmetic",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "ceriated/50/50 balanced 180A inclusive arithmetic",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "ceriated/50/50 balanced 181A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "ceriated/50/50 balanced 200A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "Independently transcribed zirconiated / 70% penetration row",
+            "expected": [
+              "zirconiated",
+              "70% penetration",
+              [
+                100,
+                160
+              ]
+            ],
+            "actual": [
+              "zirconiated",
+              "70% penetration",
+              [
+                100,
+                160
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "input": "zirconiated/70% penetration 99A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "zirconiated/70% penetration 100A inclusive arithmetic",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "zirconiated/70% penetration 160A inclusive arithmetic",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "zirconiated/70% penetration 161A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "zirconiated/70% penetration 200A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "Independently transcribed zirconiated / 50/50 balanced row",
+            "expected": [
+              "zirconiated",
+              "50/50 balanced",
+              [
+                60,
+                130
+              ]
+            ],
+            "actual": [
+              "zirconiated",
+              "50/50 balanced",
+              [
+                60,
+                130
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "input": "zirconiated/50/50 balanced 59A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "zirconiated/50/50 balanced 60A inclusive arithmetic",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "zirconiated/50/50 balanced 130A inclusive arithmetic",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "zirconiated/50/50 balanced 131A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "zirconiated/50/50 balanced 200A inclusive arithmetic",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "Only selected ceriated70% row contains200A",
+            "expected": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "actual": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "3/32in exact mm conversion",
+            "expected": "2.38125",
+            "actual": "2.38125",
+            "passed": true
+          },
+          {
+            "input": "#8 cup exact bore in mm",
+            "expected": "12.7",
+            "actual": "12.7",
+            "passed": true
+          },
+          {
+            "input": "Argon primary-source footnote",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "Published conflicting metric label on current table retained",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "Nominal2.4mm in earlier guide table retained",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "Catalog identity only T3327GC2",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "Catalog identity only T3327GZ",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "Fully specified proposed reference selection",
+            "expected": "[140, 235]",
+            "actual": "[140, 235]",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection manufacturer=other",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection diameter=2.3 mm",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection diameter=",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection gas=Helium",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection gas=",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection cup=7",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection polarity=DCEN",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection family=lanthanated",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection waveform=dial70",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed reference rejection waveform=",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "One distinct publication per condition; no mean",
+            "expected": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "actual": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "passed": true
+          }
+        ],
+        "executionCharacter": "44 newly executed Python Decimal/source/transcription/proposed-reference oracle checks; these are not app matching, phone or equipment acceptance tests. Prior nine and44 historical checks retained separately.",
+        "availability": "Knowledge-register evidence only in current v2.179. No CK allowlisted index or Welding Settings consumer added. No equipment presets, rotary/duty extension, voltage/travel/current pairing or qualification. Future consumer must implement exact/unknown rejection and offline/save acceptance before publication.",
+        "fieldLeadReview": "Original Bernard thread reopened; user-reported dial ambiguity remains a lead only. Bare dial70 is unmatched by the independent reference oracle; no mapping to CK waveform headings or another machine inferred.",
+        "errors": [
+          {
+            "url": "https://www.ckworldwide.com/asset/69c6e9d08c4a1/Form3010_CKW_SolutionsGuide_2026_Update.pdf#page=22",
+            "attempt": 1,
+            "method": "web open",
+            "error": "Internal Error; URL not accessible via this tool"
+          },
+          {
+            "url": "https://www.ckworldwide.com/asset/69c6e9d08c4a1/Form3010_CKW_SolutionsGuide_2026_Update.pdf#page=22",
+            "attempt": 2,
+            "method": "web open retry",
+            "error": "Internal Error; URL not accessible via this tool"
+          }
+        ],
+        "recovery": "TLS curl recovered Form3010 on first attempt; both PDFs inspected. No three-target-source-failure fallback triggered.",
+        "preservation": "All21 base settings records and backlog retained unchanged; source histories, conflicts and missing conditions retained. Two-file release scope settings and punchlist; app/cache unchanged."
+      }
     }
   ],
   "backlog": [
