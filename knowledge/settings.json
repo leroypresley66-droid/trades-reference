@@ -4378,6 +4378,480 @@
         ],
         "consumerNextAction": "Separate integration development must implement reviewed-record matching, gas/diameter/mode/CTWD and unknown/rejection tests plus phone offline/save tests before calculator publication; obtain manufacturer gas clarification first for short-circuit data."
       }
+    },
+    {
+      "id": "lincoln-860-l61-saw-pair-20250604",
+      "roadmapId": "P2-S-12",
+      "type": "SAW wire/flux pairing and publication-specific test evidence",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+      "edition": "Lincolnweld 860-EN-04/06/25, generated 2025-06-04; European manufacturer sheet",
+      "section": "PDF p. 1 Classification and Mechanical Properties, Typical, All Weld Metal; p. 2 Test Results disclaimer",
+      "accessedOn": "2026-12-16",
+      "verifiedOn": "2026-12-16",
+      "verificationStatus": "independently validated",
+      "applicability": "Lincoln Electric Lincolnweld 860 flux paired specifically with Lincolnweld L-61 electrode in SAW. Reference identification and publication comparison only. Mechanical values are typical all-weld-metal test results, not production acceptance limits or operating settings.",
+      "units": "Strength MPa and source ksi; impact J and source ft·lbf at stated °C/°F; elongation percent; stress relief °C/°F and hours.",
+      "fieldQuestion": "What evidence must stay attached to an 860/L-61 selection before it can be used as a settings reference?",
+      "consumable": {
+        "manufacturer": "Lincoln Electric",
+        "process": "SAW",
+        "electrode": "Lincolnweld L-61",
+        "electrodeClassification": "EM12K",
+        "flux": "Lincolnweld 860",
+        "fluxClassification": "EN ISO 14174 S A AB 1 56 AC H5",
+        "fluxElectrodeClassification": "AWS A5.17 / A5.23 F7A4-EM12K",
+        "diameterIn": null,
+        "polarity": null,
+        "position": null,
+        "configuration": null
+      },
+      "publications": [
+        {
+          "key": "860-en-20250604",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+          "edition": "860-EN-04/06/25 (2025-06-04)",
+          "section": "PDF p. 1",
+          "sha256": "71c015eff8ddbc0985d01193c021603b3907fa68e3fffdb9b874527ef5a9ed1a",
+          "market": "Europe",
+          "rows": [
+            {
+              "condition": "As welded",
+              "yieldMpa": 430,
+              "tensileMpa": 510,
+              "elongationPercent": 32,
+              "impact": [
+                {
+                  "temperatureC": 0,
+                  "joules": 100
+                },
+                {
+                  "temperatureC": -20,
+                  "joules": 60
+                },
+                {
+                  "temperatureC": -40,
+                  "joules": 40
+                }
+              ]
+            },
+            {
+              "condition": "Stress relieved",
+              "yieldMpa": 400,
+              "tensileMpa": 505,
+              "elongationPercent": 32,
+              "impact": [
+                {
+                  "temperatureC": -20,
+                  "joules": 115
+                }
+              ],
+              "stressReliefTemperatureC": null,
+              "stressReliefHours": null
+            }
+          ]
+        },
+        {
+          "key": "c110-202310-e5",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=214",
+          "edition": "C1.10 Issue 10/23, date on PDF p. 658",
+          "section": "PDF p. 214 / printed E-5, L-61 rows and footnotes 1–3",
+          "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+          "market": "US catalog",
+          "rows": [
+            {
+              "condition": "As-welded",
+              "pairClassification": "F7A4-EM12K-H8",
+              "yieldMpa": 410,
+              "yieldKsi": 59,
+              "tensileMpa": 500,
+              "tensileKsi": 72,
+              "elongationPercent": 31,
+              "impact": [
+                {
+                  "temperatureC": -40,
+                  "temperatureF": -40,
+                  "joules": 58,
+                  "ftLbf": 43
+                }
+              ]
+            },
+            {
+              "condition": "Stress-relieved",
+              "pairClassification": "F6P5-EM12K-H8",
+              "yieldMpa": 340,
+              "yieldKsi": 49,
+              "tensileMpa": 440,
+              "tensileKsi": 64,
+              "elongationPercent": 37,
+              "impact": [
+                {
+                  "temperatureC": -46,
+                  "temperatureF": -50,
+                  "joules": 222,
+                  "ftLbf": 164
+                }
+              ],
+              "stressReliefTemperatureC": 621,
+              "stressReliefTemperatureF": 1150,
+              "stressReliefHours": 1
+            }
+          ]
+        }
+      ],
+      "unreported": {
+        "currentA": null,
+        "voltageV": null,
+        "wireFeedSpeed": null,
+        "travelSpeed": null,
+        "depositionRate": null,
+        "ctwd": null,
+        "gas": null,
+        "dutyCycle": null
+      },
+      "evidence": "Both original publications downloaded and actual p. 1 / p. 214 rendered and visually inspected. European p. 2 inspected as text for its application-specific qualification caution. The European flux classification contains AC; this is not evidence of the polarity used for any mechanical test row. The US catalog separately identifies as-welded and stress-relieved pair classifications. The catalog references 0.2% offset yield measurement.",
+      "conflicts": [
+        {
+          "description": "Publication/market differences retained: AW yield 430 vs 410 MPa, tensile 510 vs 500 MPa, elongation 32 vs 31%, -40°C impact 40 vs 58 J. European SR time/temperature are unreported; do not copy the US 621°C/1 h condition to it.",
+          "resolution": "Keep each result bound to its edition and weld condition. Neither series invalidates the other without manufacturer clarification; do not average mechanical results or use either as a production limit."
+        }
+      ],
+      "originalChecklist": [
+        "Confirm exact flux trade name and electrode; do not substitute another L-61 pairing or generic neutral flux.",
+        "Retain publication/market, package/lot certificate and AW or SR condition separately; confirm any required heat treatment from the applicable evidence.",
+        "Obtain exact electrode diameter, polarity, configuration, extension and paired operating data before calculator use; leave absent fields unknown.",
+        "Compare project WPS and applicable qualification evidence before use. A product sheet alone does not establish WPS, welder or job qualification."
+      ],
+      "limitations": "No operating window, paired settings, procedure qualification or job approval is established. Neither sheet supplies diameter, polarity or electrical/travel settings for these rows. No averaging is applicable: these are mechanical test observations, not comparable parameter ranges. No rotary speed, heat input, deposition, duty or reverse-calculation guidance can be inferred. European H5 flux designation and US H8 pairing suffix remain source-specific. No licensed table or third-party artwork reproduced; facts and original checklist only.",
+      "readiness": "Reference-only consumables index handoff with source links and separate publication rows. Welding Settings must show unavailable for this pair until exact paired manufacturer operating data and applicability are verified. No app change or live availability claimed.",
+      "workedTests": [
+        {
+          "description": "US catalog AW impact unit pair: 58 J to nearest whole ft·lbf",
+          "input": {
+            "joules": 58,
+            "joulesPerFtLbf": 1.3558179483314003
+          },
+          "expected": 43,
+          "actual": 43,
+          "passed": true
+        },
+        {
+          "description": "US catalog SR impact unit pair: 222 J to nearest whole ft·lbf",
+          "input": {
+            "joules": 222,
+            "joulesPerFtLbf": 1.3558179483314003
+          },
+          "expected": 164,
+          "actual": 164,
+          "passed": true
+        },
+        {
+          "description": "US stress relief temperature conversion, nearest °F",
+          "input": {
+            "temperatureC": 621
+          },
+          "expected": 1150,
+          "actual": 1150,
+          "passed": true
+        },
+        {
+          "description": "US AW impact temperature conversion",
+          "input": {
+            "temperatureC": -40
+          },
+          "expected": -40,
+          "actual": -40,
+          "passed": true
+        },
+        {
+          "description": "European vs US AW impact difference at identical stated -40°C; preserve rather than average",
+          "input": {
+            "europeJ": 40,
+            "usJ": 58
+          },
+          "expected": 18,
+          "actual": 18,
+          "passed": true
+        }
+      ],
+      "verificationRepair20261216": {
+        "roadmapId": "P2-S-12",
+        "objective": "Repair PR178 publication-specific 860/L61 mechanical-test evidence and its unit/unknown-condition checks; no new product or operating settings.",
+        "originHead": "94c79d3b292b89a2b4e373f77455cda2e29f8c88",
+        "reviewBase": "bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56",
+        "originalAccessedOn": "2026-12-14",
+        "originalVerifiedOn": "2026-12-14",
+        "sourceAccess": "TLS curl downloads of both original PDFs succeeded; current SHA256 values exactly match the original record. Actual EU p.1 and US PDF214/E-5 sheets rendered and visually inspected; EU p.2 disclaimer and catalog issue footer PDF658 read. EU embedded generation date2025-06-04 resolves the printed04/06/25 locator. No inferred test polarity from AC in flux classification.",
+        "conversionSource": {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+          "edition": "NIST SP811, 2008 Edition",
+          "section": "AppendixB.8 PDF61/printed49, ft-lbf to J; PDF78/printed66, ksi to MPa",
+          "publishedFactors": {
+            "joulesPerFtLbf": "1.355818",
+            "mpaPerKsi": "6.894757"
+          },
+          "precision": "Published rounded conversion factors, not asserted exact; historical more-precise input retained in original tests."
+        },
+        "originalUnitExplanation": "Compare physical units before comparing source observations. Four US strength unit pairs have overlapping possible intervals under an explicitly assumed +/-0.5 last printed unit in MPa and ksi. This numerical hypothesis is not publisher uncertainty, proof of physical equality or a production acceptance tolerance. At point values500MPa/6.894757=about72.519ksi, nearest whole73 rather than printed72; both printed values are retained, with no silent correction. Likewise -46C converts to -50.8F, not exactly the printed -50F; +/-0.5 degree intervals can overlap. US621C/1150F SR footnote remains separate from unreported EU SR time/temperature. No averaging of mechanical observations, market differences or AW/SR conditions.",
+        "workedChecks": [
+          {
+            "input": "Current original PDF SHA256 860-en-20250604",
+            "expected": "71c015eff8ddbc0985d01193c021603b3907fa68e3fffdb9b874527ef5a9ed1a",
+            "actual": "71c015eff8ddbc0985d01193c021603b3907fa68e3fffdb9b874527ef5a9ed1a",
+            "passed": true
+          },
+          {
+            "input": "Current original PDF SHA256 c110-202310-e5",
+            "expected": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+            "actual": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+            "passed": true
+          },
+          {
+            "input": "EU AW manually transcribed strength/elongation and three impacts",
+            "expected": [
+              430,
+              510,
+              32,
+              100,
+              60,
+              40
+            ],
+            "actual": [
+              430,
+              510,
+              32,
+              100,
+              60,
+              40
+            ],
+            "passed": true
+          },
+          {
+            "input": "EU SR manually transcribed strength/elongation and impact",
+            "expected": [
+              400,
+              505,
+              32,
+              -20,
+              115
+            ],
+            "actual": [
+              400,
+              505,
+              32,
+              -20,
+              115
+            ],
+            "passed": true
+          },
+          {
+            "input": "US AW manually transcribed source tuple",
+            "expected": [
+              410,
+              59,
+              500,
+              72,
+              31,
+              58,
+              43,
+              -40,
+              -40
+            ],
+            "actual": [
+              410,
+              59,
+              500,
+              72,
+              31,
+              58,
+              43,
+              -40,
+              -40
+            ],
+            "passed": true
+          },
+          {
+            "input": "US SR manually transcribed source tuple",
+            "expected": [
+              340,
+              49,
+              440,
+              64,
+              37,
+              222,
+              164,
+              -46,
+              -50
+            ],
+            "actual": [
+              340,
+              49,
+              440,
+              64,
+              37,
+              222,
+              164,
+              -46,
+              -50
+            ],
+            "passed": true
+          },
+          {
+            "input": "Whole ft-lbf conversion from published J, As-welded",
+            "expected": 43,
+            "actual": 43,
+            "passed": true
+          },
+          {
+            "input": "One-last-unit rounding-interval compatibility hypothesis As-welded yieldMpa",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "One-last-unit rounding-interval compatibility hypothesis As-welded tensileMpa",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "Whole ft-lbf conversion from published J, Stress-relieved",
+            "expected": 164,
+            "actual": 164,
+            "passed": true
+          },
+          {
+            "input": "One-last-unit rounding-interval compatibility hypothesis Stress-relieved yieldMpa",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "One-last-unit rounding-interval compatibility hypothesis Stress-relieved tensileMpa",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "US SR temperature direct C-to-F, retain printed -50F separately",
+            "expected": -50.8,
+            "actual": -50.8,
+            "passed": true
+          },
+          {
+            "input": "US SR temperature intervals can overlap under +/-0.5 degree rounding",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "AW impact temperature exact Celsius/Fahrenheit crossing",
+            "expected": -40,
+            "actual": -40.0,
+            "passed": true
+          },
+          {
+            "input": "Stress-relief 621C direct conversion",
+            "expected": 1149.8,
+            "actual": 1149.8,
+            "passed": true
+          },
+          {
+            "input": "US SR footnote remains one hour at stated source temperature",
+            "expected": [
+              621,
+              1150,
+              1
+            ],
+            "actual": [
+              621,
+              1150,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "input": "EU SR heat treatment must remain unreported",
+            "expected": [
+              null,
+              null
+            ],
+            "actual": [
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "input": "Row test diameter/polarity/position/configuration remain unknown",
+            "expected": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "input": "All eight operating fields remain unreported",
+            "expected": 8,
+            "actual": 8,
+            "passed": true
+          },
+          {
+            "input": "No eligible numeric operating-parameter ranges to average",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "input": "Different AW publication observations stay distinct; no mean substituted",
+            "expected": [
+              20,
+              10,
+              18
+            ],
+            "actual": [
+              20,
+              10,
+              18
+            ],
+            "passed": true
+          },
+          {
+            "input": "Forum reported 865/L61 cannot identify the source 860/L61 pair",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "Existing app L61/960 coupon training cannot identify L61/860",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "communityLead": {
+          "url": "https://groups.google.com/g/materials-welding/c/D0YHB_qWnwo",
+          "title": "POAK MRKS ON SAW WELDING",
+          "contributor": "masthan / M. Masthan",
+          "reportedDates": [
+            "2010-06-09",
+            "2010-06-13"
+          ],
+          "reported": "Opening post reported surface pock marks with L61 wire/865 flux. Later contributor reported a PQR activity using L61/860 and changes to cleaning/travel practice. Contributor observations only; no defect cause, procedure qualification, numeric setting or successful remedy independently established. Attachments/letters/photos not reproduced.",
+          "independentUse": "Original exact-pair rejection fixture verifies that the reported865/L61 identity cannot identify the860/L61 evidence. No community technical claim promoted to verified guidance."
+        },
+        "appCrossReference": "Current main has an L61/960 coupon-training reference (3/32in, DCEP, twin arc,1G,1in plate). It is a different flux/configuration source and must not fill unknowns for860/L61. Exact-pair rejection fixture added. No current860 record consumer identified in index/settings. No current, volts, WFS, travel, deposition, duty, rotary or reverse inference from strength/impact data.",
+        "dataCharacter": "Four separate publication/condition observations; zero published operating ranges eligible for the SOP mean. Preserve EU F7A4-EM12K, US AW F7A4-EM12K-H8 and US SR F6P5-EM12K-H8 exactly as published; standard editions, actual test diameter/polarity/position/configuration unknown. No qualification decision from catalog classification.",
+        "handoff": "Evidence-only index/reference detail. Welding Settings must remain unavailable for this860/L61 pair until exact original operating data and applicable conditions are verified. Integration must perform separate matching/unknown rejection and phone offline/save tests before any consumer publication. Optional Formulas & Reference unit examples may use the stated assumptions, not turn material test results into equipment parameters.",
+        "preservation": "All21 fresh-main settings records/backlog, source differences, original five tests and unknowns retained. Same stable record reused; only settings.json changed. Source PDFs remain link-only, copyrighted publisher images/tables not redistributed."
+      }
     }
   ],
   "backlog": [
