@@ -92,7 +92,7 @@ const consumableIndex = (() => {
     let count = 0;
     for (const {panel, terms, matches} of entries) {
       panel.hidden = !queryTerms.every((token, index) =>
-        matches ? matches(rawTokens[index], token) : terms.includes(token));
+        matches ? matches(rawTokens[index], token, rawTokens[index + 1], rawTokens[index - 1], rawTokens) : terms.includes(token));
       if (!panel.hidden) count++;
     }
     $('consumableCount').textContent = count ? count + (count === 1 ? ' matching chart' : ' matching charts') : 'No matching charts. Try a shorter name or another size.';
@@ -239,6 +239,100 @@ const consumableIndex = (() => {
       entries.push({panel, matches});
       results.append(panel);
     }
+  }
+
+  // The register supplies the point. Only expose the setup checked against both editions.
+  const reviewedPoints = new Map([
+    ['lincoln-mc6-045-200ipm-meltoff-conflict', {
+      product: 'Lincoln Metalshield MC-6', classification: 'E70C-6M H4',
+      diameterIn: 0.045, nominalMm: 1.1, process: 'MCAW (GMAW-C)', polarity: 'DCEP',
+      gas: '90% Ar / 10% CO2', gasAliases: ['C10', '90/10', '90Ar/10CO2', '90%', 'Ar', 'argon', '10%', 'CO2'],
+      feed: 200, sheet: '01/12 · p. 2', catalog: 'C1.10 · 10/23 · p. 91',
+      catalogVoltage: [21, 23], catalogCtwd: [0.75, 1]
+    }]
+  ]);
+
+  function addReviewedPoint(record, review) {
+    const point = record.operatingPoint;
+    const catalog = record.corroboration?.find(source => source.scope && source.edition?.includes('C1.10'));
+    const conflict = record.conflict;
+    if (!point || !catalog || !record.sourceUrl || !catalog.sourceUrl ||
+        record.sourceUrl.split(/[?#]/)[0] === catalog.sourceUrl.split(/[?#]/)[0] ||
+        !conflict?.sourceUrl || !Number.isFinite(conflict.publishedMeltOffLbH) ||
+        !['diameterIn','process','polarity','gas'].every(key => point[key] === review[key]) ||
+        point.wireFeedInMin !== review.feed || point.position !== null || point.transferMode !== null ||
+        point.travelSpeed !== null || !['currentApproxA','wireFeedMMin','meltOffLbH','meltOffKgH',
+          'depositionLbH','depositionKgH','depositionEfficiencyPercent'].every(key => Number.isFinite(point[key])) ||
+        point.depositionLbH > point.meltOffLbH || point.depositionKgH > point.meltOffKgH ||
+        conflict.publishedMeltOffLbH >= point.depositionLbH ||
+        !Array.isArray(point.ctwdMm) || point.ctwdMm.length !== 2 || !point.ctwdMm.every(Number.isFinite)) return;
+
+    const ranges = [
+      ['Voltage', point.voltageRangeV, review.catalogVoltage, 'V'],
+      ['CTWD', point.ctwdIn, review.catalogCtwd, 'in']
+    ];
+    // A revised table requires another applicability review before comparing its ranges.
+    if (ranges.some(([,pair,checked]) => !Array.isArray(pair) || pair.length !== 2 ||
+        pair.some((value,i) => value !== checked[i]))) return;
+
+    const panel = document.createElement('details');
+    panel.append(element('summary', review.product + ' · ' + review.classification + ' · ' +
+      point.diameterIn + ' in · ' + point.wireFeedInMin + ' IPM'),
+      element('p', point.process + ' · ' + point.polarity + ' · ' + point.gas +
+        ' (C10) · nominal ' + review.nominalMm + ' mm'),
+      element('p', 'Published point at ' + point.wireFeedInMin + ' in/min (' + point.wireFeedMMin +
+        ' m/min) · Approx. ' + point.currentApproxA + ' A · CTWD ' + point.ctwdMm.join('–') + ' mm'),
+      element('p', 'Melt-off ' + point.meltOffLbH + ' lb/h (' + point.meltOffKgH + ' kg/h) · Deposition ' +
+        point.depositionLbH + ' lb/h (' + point.depositionKgH + ' kg/h) · Published efficiency ' +
+        point.depositionEfficiencyPercent + '%'),
+      element('p', 'Lincoln reports rounded values in each unit. Converting the displayed lb/h may give a different last digit.'));
+
+    for (const [label, sheet, other, unit] of ranges) {
+      const sums = sheet.map((value,i) => value + other[i]);
+      const average = sums.map(sum => +(sum / 2).toFixed(2)).join('–');
+      const overlap = [Math.max(sheet[0], other[0]), Math.min(sheet[1], other[1])];
+      panel.append(element('p', label + ' · Calculated average ' + average + ' ' + unit +
+        ' (2 publications) · Common overlap ' + overlap.join('–') + ' ' + unit));
+    }
+    for (const [edition, url, column] of [[review.sheet, record.sourceUrl, 1], [review.catalog, catalog.sourceUrl, 2]]) {
+      const line = element('p', '');
+      const link = sourceLink(url);
+      link.textContent = edition;
+      line.append(link, ' · ' + ranges.map(row => row[column].join('–') + ' ' + row[3]).join(' · '));
+      panel.append(line);
+    }
+    const warning = element('p', 'Excluded melt-off value: ' + conflict.publishedMeltOffLbH +
+      ' lb/h conflicts with both PDFs and is below the deposited mass rate. ');
+    warning.className = 'warn';
+    const disputed = sourceLink(conflict.sourceUrl);
+    disputed.textContent = 'Historical regional listing';
+    warning.append(disputed);
+    panel.append(warning, element('p', 'Position, transfer mode and travel speed unknown for this point. ' +
+      'Reference only. No interpolation or automatic settings. Follow the applicable WPS and manufacturer limits.'));
+
+    const terms = new Set([review.product, ...review.product.split(' '), review.classification,
+      ...review.classification.split(' '), ...point.process.split(' '), point.polarity, ...review.gasAliases,
+      'metal-cored', 'metal', 'cored', 'in', 'mm', 'IPM', String(point.wireFeedInMin),
+      point.wireFeedInMin + 'ipm'].map(normalize));
+    const matches = (raw, token, next, previous, allTokens) => {
+      const size = raw.match(/^(\d*\.\d+)(in|mm|")?$/);
+      const unit = size?.[2] || next;
+      if (size) return (unit !== 'mm' && Number(size[1]) === point.diameterIn) ||
+        (!['in','"'].includes(unit) && Number(size[1]) === review.nominalMm);
+      if (raw === '90%' || raw === '10%' || ['co2','ar','argon'].includes(token)) {
+        const composition = allTokens.map(part => part.replaceAll('₂', '2')).join(' ');
+        if (!/(?:^|\s)90%\s+(?:ar|argon)\s+10%\s+co2(?:\s|$)/.test(composition)) return false;
+      }
+      if (raw === '90%' || raw === '10%') {
+        return raw === '90%' ? ['ar', 'argon'].includes(next) : normalize(next || '') === 'co2';
+      }
+      if (token === 'co2') return previous === '10%';
+      if (token === 'ar' || token === 'argon') return previous === '90%';
+      if (raw === String(point.wireFeedInMin) && next === 'mm') return false;
+      return terms.has(token);
+    };
+    entries.push({panel, matches});
+    results.append(panel);
   }
 
   function addReviewedProduct(record) {
@@ -412,6 +506,9 @@ const consumableIndex = (() => {
       }
       if (publishedStickIds.has(record.id) && record.verificationStatus === 'independently validated') {
         addPublishedStickRanges(record);
+      }
+      if (reviewedPoints.has(record.id) && record.verificationStatus === 'independently validated') {
+        addReviewedPoint(record, reviewedPoints.get(record.id));
       }
       if (reviewedProductIds.has(record.id) && record.verificationStatus === 'source-checked') {
         addReviewedProduct(record);
