@@ -1747,6 +1747,410 @@
         "sourceCheck": "Reopened SPX TR-017 original two-page issue04/2016 and ASHRAE2020 chapter40. Original range/approach definitions and Figure2 illustrative temperatures agree. Four independent Decimal examples re-executed:4/4 passed. Preserve historical forum-access limitation.",
         "availability": "Knowledge-register handoff only; no dedicated app field card or new calculator delivered."
       }
+    },
+    {
+      "id": "P5-M-06-parallel-branch-common-head",
+      "roadmapId": "P5-M-06",
+      "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_8_NA_Hydronic%20balancing.pdf#page=33",
+      "edition": "Caleffi North America, idronics 8, Hydronic Balancing, copyright 2011",
+      "section": "Section 4, pp. 29–30 and 33–35. Figures 4-10a/b and 4-11, formulas 4-3 and 4-5 and discussion of estimated main losses.",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-12",
+      "verificationStatus": "independently validated",
+      "applicability": "Steady closed water loop with one distribution circulator and simultaneous, specified branch design flows. Estimate the differential head needed to achieve balanced target flows. Use losses at the local flow in each section.",
+      "units": {
+        "flow": "US gal/min",
+        "head": "ft of fluid",
+        "equivalentLength": "ft",
+        "actualBore": "in",
+        "darcyFactor": "dimensionless",
+        "load": "Btu/h",
+        "temperature": "°F",
+        "temperatureDifference": "°F"
+      },
+      "fieldQuestion": "Three zones share one pump. Do I add all the lengths, use the longest run or check each path?",
+      "fieldChecklist": [
+        "Mark the open zones and the flow required at each. Trace supply through one load and back to the circulator. Repeat for each active zone.",
+        "Write the flow beside each section. Add flows where branches join. A main serving fewer zones carries only their combined flow.",
+        "Calculate each constant-flow section separately. Include fittings once and use coil, valve and equipment losses at their own flows. Keep the section name, source and units with each result.",
+        "Sum head along each complete path and compare the totals. The highest requirement governs at target flows. Count common losses once per candidate path. Add the needed balancing resistance to easier paths and verify actual flows in the field."
+      ],
+      "formula": "For branches between the same two headers with negligible header loss, Qtotal = sum(Qi) and Hrequired = Hcommon(Qtotal) + max(Hi(Qi)). Hi includes the required components in branch i before extra throttling. With distributed takeoffs use max over complete path sums, evaluating each section at its own flow. For a known pump point the available extra valve head is Hpump minus the path requirement. A negative result flags insufficient head at those flows.",
+      "drawing": {
+        "publisher": "Caleffi North America, Inc.",
+        "drawingNumber": "Figure 4-10a (distribution schematic) and Figure 4-10b (pump curve)",
+        "sheet": "Printed and PDF p. 33 of 68, example continues on pp. 34–35",
+        "revision": "2011 publication, no separate drawing revision shown",
+        "reuse": "Copyright Caleffi North America. Link only. Conceptual training example.",
+        "limits": "No complete segment bores, fitting inventory, roughness or individual emitter curves. The example assumes a main loss gradient and supplies crossover losses. Do not treat the sketch as a fabrication drawing.",
+        "basis": "Three loads of 29,400, 98,000 and 49,000 Btu/h, 140 °F average water and 20 °F drop. Use the example's 490 Btu/h per US GPM per °F only here. At 18 US GPM read 12 ft from the example curve. The one-way distances are cumulative, with an equal return and 0.04 ft of head per ft of main. Separator loss taken as negligible."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.tacocomfort.com/wp-content/uploads/2019/08/Selecting-Sizing-a-Pump.pdf#page=4",
+          "edition": "Taco TD10 effective 2015-08-03",
+          "section": "PDF p. 4, Step 4, calculate each parallel loop at the target flow and check the highest head requirement."
+        },
+        {
+          "sourceUrl": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf#page=54",
+          "edition": "US DOE, DOE-HDBK-1012/3-92, Rev. 0",
+          "section": "HT-03 p. 32, Eq. 3-14. Use Darcy f × (L/D) × v²/(2g) per uniform section. See P5-M-06-darcy-straight-pipe-head."
+        }
+      ],
+      "fieldLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/168891/equivalent-length-for-pipes-in-parallel",
+        "section": "Heating Help, The Wall, January 2019. Opening question by sunlight33 and first response by Jamie Hall.",
+        "reported": "The question gives hypothetical equivalent lengths of 100, 75 and 50 ft. A reply identifies zone 1 as limiting. Length alone cannot establish that result without flow and resistance per unit length.",
+        "trainingAssumptions": "Only the three lengths come from the post. Assume a common split and reunion, branch flows 3, 4 and 5 US GPM respectively, 1.000 in actual bore and Darcy f = 0.025. Assume 40 ft total common supply plus return at 12 US GPM, 1.500 in actual bore and f = 0.020. No additional losses. These are invented training inputs, not site observations or recommended factors."
+      },
+      "limitations": "The design comparison assumes paths can be balanced. Actual operating flows require curves and balancing data. Do not add parallel head losses, assume the longest path governs, sum primary and secondary circulator flows or apply this shortcut to open systems. Recheck different zone states. No pump selection or valve setting is established.",
+      "readiness": "Arithmetic and section calculations checked. Integration should support separate section flows and path comparison, flag missing common losses and avoid counting a shared section twice. The current worksheet accepts one flow per calculation. Keep each section at its true flow and combine externally until supported.",
+      "workedTests": [
+        {
+          "description": "Drawing check. Total load divided by (490 × 20) in US GPM",
+          "expected": 18,
+          "actual": 18,
+          "passed": true
+        },
+        {
+          "description": "Drawing check. At 12 ft pump head, subtract both 50 ft mains at 4 ft/100 ft and 5 ft crossover loss. Residual valve head in ft",
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        {
+          "description": "Drawing check. At 12 ft pump head, subtract both 75 ft mains at 4 ft/100 ft and 2 ft crossover loss. Residual valve head in ft",
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        },
+        {
+          "description": "Drawing check. At 12 ft pump head, subtract both 90 ft mains at 4 ft/100 ft and 3 ft crossover loss. Residual valve head in ft",
+          "expected": 1.8,
+          "actual": 1.8,
+          "passed": true
+        },
+        {
+          "description": "Zone 1 at 3 US GPM, SI vs US head in ft to four decimals",
+          "expected": 0.7002,
+          "actual": 0.7002,
+          "passed": true
+        },
+        {
+          "description": "Zone 2 at 4 US GPM, SI vs US head in ft to four decimals",
+          "expected": 0.9336,
+          "actual": 0.9336,
+          "passed": true
+        },
+        {
+          "description": "Zone 3 at 5 US GPM, SI vs US head in ft to four decimals",
+          "expected": 0.9725,
+          "actual": 0.9725,
+          "passed": true
+        },
+        {
+          "description": "Common at 12 US GPM, SI vs US head in ft to four decimals",
+          "expected": 0.4721,
+          "actual": 0.4721,
+          "passed": true
+        },
+        {
+          "description": "Balanced training case. Common plus controlling branch in ft, independently checked in SI",
+          "expected": 1.4446,
+          "actual": 1.4446,
+          "passed": true
+        },
+        {
+          "description": "Largest L × flow² at equal bore and f, zone number",
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        {
+          "description": "Balance check. Branch 1 extra head in ft to match branch 3 at targets",
+          "expected": 0.2723,
+          "actual": 0.2723,
+          "passed": true
+        },
+        {
+          "description": "December16 independent Decimal/SI and evidence-contract research model",
+          "expected": "33/33 PASS; required1.4445547221569088ft at12USGPM; branch3controls; invalid/incomplete paths rejected; negative margins preserved",
+          "actual": "33/33 PASS; required1.4445547221569088ft at12USGPM; branch3controls; invalid/incomplete paths rejected; negative margins preserved",
+          "passed": true
+        }
+      ],
+      "review20261216": {
+        "roadmapId": "P5-M-06",
+        "purpose": "Depth: repair oldest pending mechanical handoff #133 with executable path/local-flow evidence guards",
+        "fieldQuestion": "Can a common-plus-parallel estimate accidentally count a shared section twice, use a component loss at the wrong flow or report a negative pump margin as available balancing head?",
+        "verifiedOn": "2026-12-16",
+        "sourceReview": [
+          {
+            "url": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_8_NA_Hydronic%20balancing.pdf#page=33",
+            "publisher": "Caleffi North America",
+            "edition": "idronics8, Hydronic Balancing,2011",
+            "section": "Actual PDF/printedpp33–35, figures4-10a/b and4-11",
+            "access": "Public web PDF open and actual sheets visually inspected December16. Publisher-hosted68page PDF; no separate drawing revision shown.",
+            "findings": "Three illustrated target branch flows3,10,5USGPM total18. Pump point12ft is an example, not a selected pump or actual site measurement.50ft,25ft,15ft main spans accumulate to50/75/90ft one-way; supply/return assumed equal. The source's assumed .04ft/ft main gradient is not a general Darcy default. Residuals3/4/1.8ft are calculated at that example point."
+          },
+          {
+            "url": "https://www.tacocomfort.com/wp-content/uploads/2019/08/Selecting-Sizing-a-Pump.pdf#page=4",
+            "publisher": "Taco Comfort Solutions",
+            "edition": "TD10, effective08.03.2015, supersedes08.15.2005",
+            "section": "Actual PDFp4, Step4 parallel circuits",
+            "access": "Public web PDF open and p4 visually inspected December16",
+            "findings": "Evaluate head at target flow for each parallel circuit. Highest target requirement governs; total flow sums branch targets. Target comparison does not solve unbalanced actual operating flows."
+          },
+          {
+            "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf#page=54",
+            "publisher": "US Department of Energy",
+            "edition": "DOE-HDBK-1012/3-92, June1992, Rev0",
+            "section": "Actual PDFp54/printedHT-03p32, Eq3-14 Darcy head loss",
+            "access": "Public82page PDF opened; page54 screenshot inspected December16",
+            "findings": "Use Darcy friction factor, not Fanning factor; L and D share length units and V is average velocity. Original US calculations use g32.174ft/s², independently checked in SI with9.80665m/s²; relative tolerance2e-6 covers that rounded gravity conversion."
+          },
+          {
+            "url": "https://forum.heatinghelp.com/discussion/168891/equivalent-length-for-pipes-in-parallel",
+            "edition": "Heating Help public discussion January2019",
+            "section": "Opening sunlight33 question and Jamie Hall response",
+            "access": "Actual public thread text read December16",
+            "findings": "100/75/50ft lengths are contributor-supplied hypothetical inputs only. Reply identifying longest run as controlling lacks the flow/bore/friction data required for a general claim. Retain original invented training3/4/5GPM,1in bores and factors explicitly. No field performance or installed equipment inferred."
+          }
+        ],
+        "drawingReview": {
+          "publisher": "Caleffi North America, Inc.",
+          "designation": "Figures4-10a/b,4-11; no fabrication drawing number",
+          "edition": "2011; separate revision/date unknown",
+          "sheet": "PDF/printed33–35 of68",
+          "units": "ft,USGPM,Btu/h,°F; pump curveft vsGPM",
+          "applicability": "Conceptual hydronic balancing training schematic and curve, not a dimensioned spool or installation detail",
+          "missing": "No bill of materials, pipe bores/wall schedules, fabrication cut dimensions, elevations, fitting quantities or complete equipment curves.50/25/15ft spans are layout inputs, not cut lengths.",
+          "reuse": "Publisher copyright retained. Link originals only; no permission to reproduce sheet/images established. Original arithmetic and checklist only.",
+          "workedCheck": "At18USGPM/12ft example point:12−2×50×.04−5=3ft;12−2×75×.04−2=4ft;12−2×90×.04−3=1.8ft. All3executed cases passed."
+        },
+        "evidenceContract": {
+          "scope": "One simple common split/rejoin, incompressible steady closed water loop, simultaneous specified positive branch target flows. Research model requires explicit shared-loss evidence, even if a justified zero; not a hydraulic network solver.",
+          "sections": "Stable unique section IDs, local flow, nonnegative finite head, ft units and matching rated flow. Shared section flow equals sum of active branch targets. Paths include each required common section once and only their own branch; reject duplicate/missing/foreign entries.",
+          "margin": "For known pump head at the SAME total target flow, residual_i=Hpump−Hpath_i. Preserve negative values and flag insufficient head; never clamp into a balancing-valve setting. Positive residual alone does not select/authorize a valve.",
+          "holds": "Changing zone states requires recomputation of local flow/resistance and an appropriate pump curve; no universal fixed friction factor. Distributed takeoffs, mixed fluids/units, open systems, multiple pumps and actual unbalanced flows remain outside this simplified model.",
+          "consumer": "Mechanical Hydronic circuit head worksheet and future Formulas & Reference handoff. Current main has one headFlow value for all rows; compute each local-flow section separately and combine externally. Do not silently enter a common and lower-flow branch in one single-flow sheet.",
+          "integrationTests": "Before publication, implement/test local-flow identity/path guards, wrong-rated-flow rejection and negative margin display; phone offline saved named sections must reopen with source/units/flows unchanged. No current app consumer for this model and no browser test executed here."
+        },
+        "independentCheck": {
+          "command": "Write reproductionPython to /tmp/mechanical-check.py and execute python /tmp/mechanical-check.py",
+          "reproductionPython": "import math,json,copy\nfrom decimal import Decimal as D\nPI=D('3.1415926535897932384626433832795028841971693993751')\ncases=[]\ndef check(name,actual,expected,tol=0):\n ok=abs(actual-expected)<=tol if isinstance(expected,(float,int)) and not isinstance(expected,bool) else actual==expected\n cases.append(dict(description=name,expected=expected,actual=actual,passed=ok))\n assert ok,(name,actual,expected)\ndef head(q,L,d,f,si=False):\n q,L,d,f=map(lambda x:D(str(x)),(q,L,d,f))\n if si:\n  q=q*D('.003785411784')/60;L=L*D('.3048');d=d*D('.0254');g=D('9.80665')\n else:\n  q=q*231/1728/60;d=d/12;g=D('32.174')\n v=q/(PI*d*d/4);h=f*L/d*v*v/(2*g)\n return float(h/D('.3048') if si else h)\nhs=[head(3,100,1,.025),head(4,75,1,.025),head(5,50,1,.025)]\ncommon=head(12,40,1.5,.02)\nfor i,(q,L,want) in enumerate([(3,100,.7002),(4,75,.9336),(5,50,.9725)]):\n check('branch '+str(i+1)+' ft',round(hs[i],4),want)\n check('branch '+str(i+1)+' independent SI ft',head(q,L,1,.025,True),hs[i],hs[i]*.000002)\ncheck('common ft',round(common,4),.4721)\ncheck('common independent SI ft',head(12,40,1.5,.02,True),common,common*.000002)\ncheck('required ft',round(common+max(hs),4),1.4446)\ncheck('longest is not controlling',hs.index(max(hs))+1,3)\ncheck('branch1 balance ft',round(max(hs)-hs[0],4),.2723)\ncheck('drawing total GPM',(29400+98000+49000)/(490*20),18)\nfor L,cross,want in [(50,5,3),(75,2,4),(90,3,1.8)]:\n check('drawing valve residual at '+str(L)+' ft',round(12-2*L*.04-cross,8),want)\nsections=[dict(id='common',flow=12,head=common,unit='ft',ratingFlow=12)]\nbranches=[dict(id='b'+str(i+1),flow=q,head=hs[i],unit='ft',ratingFlow=q,path=['common','b'+str(i+1)]) for i,q in enumerate((3,4,5))]\ndef model(shared,bs,pump=None):\n if not shared or not bs: raise ValueError('Missing shared or branch evidence')\n ids=[s['id'] for s in shared]+[b['id'] for b in bs]\n if len(set(ids))!=len(ids): raise ValueError('Duplicate section identity')\n total=sum(b['flow'] for b in bs)\n for s in shared+bs:\n  if isinstance(s['head'],bool) or not math.isfinite(s['head']) or s['head']<0 or not math.isfinite(s['flow']) or s['flow']<=0: raise ValueError('Invalid loss or flow')\n  if s['unit']!='ft' or not math.isclose(s['ratingFlow'],s['flow'],rel_tol=1e-9): raise ValueError('Unit or rated-flow mismatch')\n for s in shared:\n  if not math.isclose(s['flow'],total,rel_tol=1e-9):raise ValueError('Shared flow not sum of branches')\n paths=[]\n for b in bs:\n  if len(set(b['path']))!=len(b['path']) or set(b['path'])!={s['id'] for s in shared}|{b['id']}:raise ValueError('Incomplete, foreign or repeated path section')\n  paths.append(sum(s['head'] for s in shared)+b['head'])\n result=dict(flow=total,required=max(paths),paths=paths)\n if pump is not None:\n  if not math.isfinite(pump) or pump<0:raise ValueError('Invalid pump head')\n  result['residual']=[pump-h for h in paths]\n  result['sufficient']=min(result['residual'])>=0\n return result\nr=model(sections,branches)\ncheck('model target flow',r['flow'],12)\ncheck('common counted once on each candidate path',r['paths'][0],common+hs[0],1e-12)\ncheck('model controlling head',r['required'],common+hs[2],1e-12)\ncheck('adequate pump residual',model(sections,branches,2)['sufficient'],True)\ncheck('insufficient pump preserved',model(sections,branches,1)['sufficient'],False)\ncheck('negative residual not clamped',min(model(sections,branches,1)['residual'])<0,True)\ndef rejected(name,change):\n ss,bb=copy.deepcopy(sections),copy.deepcopy(branches)\n change(ss,bb)\n try:model(ss,bb);actual=False\n except (ValueError,KeyError,TypeError):actual=True\n check(name,actual,True)\nrejected('duplicate shared identity',lambda s,b:s.append(copy.deepcopy(s[0])))\nrejected('shared counted twice in path',lambda s,b:b[0]['path'].append('common'))\nrejected('missing shared in path',lambda s,b:b[0].update(path=['b1']))\nrejected('foreign branch in path',lambda s,b:b[0]['path'].append('b2'))\nrejected('missing head',lambda s,b:b[0].pop('head'))\nrejected('negative head',lambda s,b:b[0].update(head=-1))\nrejected('nonfinite head',lambda s,b:b[0].update(head=float('nan')))\nrejected('mixed unit',lambda s,b:b[0].update(unit='m'))\nrejected('component rated at wrong flow',lambda s,b:b[0].update(ratingFlow=12))\nrejected('shared flow not sum',lambda s,b:s[0].update(flow=3,ratingFlow=3))\nrejected('zero active branch flow',lambda s,b:b[0].update(flow=0,ratingFlow=0))\ncheck('explicit zero common loss allowed',model([dict(sections[0],head=0)],branches)['required'],max(hs),1e-12)\nprint(json.dumps(dict(count=len(cases),passed=all(c['passed'] for c in cases),cases=cases,branchHeads=hs,commonHead=common,requiredHead=r['required']),allow_nan=False))\n",
+          "count": 33,
+          "passed": true,
+          "branchHeadsFt": [
+            0.7001771202858915,
+            0.933569493714522,
+            0.9724682226192938
+          ],
+          "commonHeadFt": 0.4720864995376151,
+          "requiredHeadFt": 1.4445547221569088,
+          "cases": [
+            {
+              "description": "branch 1 ft",
+              "expected": 0.7002,
+              "actual": 0.7002,
+              "passed": true
+            },
+            {
+              "description": "branch 1 independent SI ft",
+              "expected": 0.7001771202858915,
+              "actual": 0.7001760635925885,
+              "passed": true
+            },
+            {
+              "description": "branch 2 ft",
+              "expected": 0.9336,
+              "actual": 0.9336,
+              "passed": true
+            },
+            {
+              "description": "branch 2 independent SI ft",
+              "expected": 0.933569493714522,
+              "actual": 0.933568084790118,
+              "passed": true
+            },
+            {
+              "description": "branch 3 ft",
+              "expected": 0.9725,
+              "actual": 0.9725,
+              "passed": true
+            },
+            {
+              "description": "branch 3 independent SI ft",
+              "expected": 0.9724682226192938,
+              "actual": 0.9724667549897063,
+              "passed": true
+            },
+            {
+              "description": "common ft",
+              "expected": 0.4721,
+              "actual": 0.4721,
+              "passed": true
+            },
+            {
+              "description": "common independent SI ft",
+              "expected": 0.4720864995376151,
+              "actual": 0.47208578707411397,
+              "passed": true
+            },
+            {
+              "description": "required ft",
+              "expected": 1.4446,
+              "actual": 1.4446,
+              "passed": true
+            },
+            {
+              "description": "longest is not controlling",
+              "expected": 3,
+              "actual": 3,
+              "passed": true
+            },
+            {
+              "description": "branch1 balance ft",
+              "expected": 0.2723,
+              "actual": 0.2723,
+              "passed": true
+            },
+            {
+              "description": "drawing total GPM",
+              "expected": 18,
+              "actual": 18,
+              "passed": true
+            },
+            {
+              "description": "drawing valve residual at 50 ft",
+              "expected": 3,
+              "actual": 3,
+              "passed": true
+            },
+            {
+              "description": "drawing valve residual at 75 ft",
+              "expected": 4,
+              "actual": 4,
+              "passed": true
+            },
+            {
+              "description": "drawing valve residual at 90 ft",
+              "expected": 1.8,
+              "actual": 1.8,
+              "passed": true
+            },
+            {
+              "description": "model target flow",
+              "expected": 12,
+              "actual": 12,
+              "passed": true
+            },
+            {
+              "description": "common counted once on each candidate path",
+              "expected": 1.1722636198235066,
+              "actual": 1.1722636198235066,
+              "passed": true
+            },
+            {
+              "description": "model controlling head",
+              "expected": 1.4445547221569088,
+              "actual": 1.4445547221569088,
+              "passed": true
+            },
+            {
+              "description": "adequate pump residual",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "insufficient pump preserved",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "description": "negative residual not clamped",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "duplicate shared identity",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "shared counted twice in path",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "missing shared in path",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "foreign branch in path",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "missing head",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "negative head",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "nonfinite head",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "mixed unit",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "component rated at wrong flow",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "shared flow not sum",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "zero active branch flow",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "explicit zero common loss allowed",
+              "expected": 0.9724682226192938,
+              "actual": 0.9724682226192938,
+              "passed": true
+            }
+          ]
+        },
+        "readiness": "Submitted research repair on fresh main; not merged/live/app-tested. Original eleven examples and historical offline/browser claims preserved, not counted as rerun. Integration owns app/cache/control publication."
+      }
     }
   ],
   "backlog": []
