@@ -2,6 +2,14 @@
 
 Baseline: December 3, 2026. Status values: pending, implemented, tested, independently validated, blocked. Do not promote without evidence. Integration owns this file; research streams own domain registers.
 
+## December 16 · Welding Settings explicit CTWD correction · P2-S-12
+
+Candidate v2.181 / trades-v2181 requires an explicit `1 in` CTWD selection before displaying the nine reviewed Lincoln 71 .052 in C25/DCEP source rows. The prior consumer permitted an unspecified CTWD and appended a general 3/4–1 in note. A browser regression reproduced that blank-selection defect before the one-condition correction. The app does not fill an actual CTWD or change any user setting. This source-specific requirement is separate from solid-wire ER70S-6 root settings and other products.
+
+Original Lincoln C3.12.57 issue03/26, actual p2 operating table and notes5/6 reopened and visually inspected. Thirteen source/independent arithmetic checks passed; source record `lincoln-71-052-c25-fcawg-c31257-202603`, unchanged settings blob `74f65aa5e43098e8cbce19dfebc930971c1afcf5`. Preserve all published paired rows, nominal metric labels, unknown position/pass/joint/travel and prior source conflicts. No interpolation, current inference, rotary/duty extension or automatic equipment setting added. Existing MC-6 index and other consumables remain unchanged.
+
+Expanded desktop/phone360×800 offline coverage checks unspecified and mismatched CTWD rejection, explicit1in acceptance, clearing/reopening missing and matched selections, retained other setup inputs and a prior saved note. Local actual counts and exact-head CI are recorded in issue#20. This is an isolated submitted correction, not a merged/live claim. Integration must inspect both final-head CI logs, merge with expected SHA and verify push/public/cache and affected offline workflow. Other handoffs remain pending; all schedules, independent Codes, weekly audit, December10reassessment and December20review remain unchanged.
+
 | ID | Owner | Status | Evidence / next action |
 |---|---|---|---|
 | P1-001 | All research / integration | pending | Independently verify existing register sources and applicability; defer ESAB CO2 points and other unsupported data. |

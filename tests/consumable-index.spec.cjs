@@ -79,6 +79,8 @@ test('phone offline Viking lookup keeps gas evidence unbound and rejects mismatc
 test('phone offline Welding Settings keeps Lincoln 71 .052 paired rows exact', async ({page, context}) => {
   await page.setViewportSize({width: 360, height: 800});
   await page.goto('/index.html');
+  const savedNotes = [{date:'2026-12-16', type:'Welding', text:'Retain prior Lincoln 71 note'}];
+  await page.evaluate(notes => localStorage.setItem('notes', JSON.stringify(notes)), savedNotes);
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
   await page.reload();
@@ -97,6 +99,12 @@ test('phone offline Welding Settings keeps Lincoln 71 .052 paired rows exact', a
   await select('indGas', '75% Ar / 25% CO2');
   await select('indPol', 'DCEP');
   await select('indPos', 'Vertical uphill');
+  await expect(page.locator('#indCTWD')).toHaveValue('');
+  await calculate.click();
+  await expect(output).toContainText('require 1 in CTWD');
+  await expect(output.locator('table')).toHaveCount(0);
+  await expect(page.locator('#indCTWD')).toHaveValue('');
+  await select('indCTWD', '1 in');
   await calculate.click();
   await expect(output).toContainText('Lincoln 71 · E71T-1M-H8 / E71T-9M-H8 · 0.052 in');
   await expect(output.locator('tbody tr')).toHaveCount(9);
@@ -127,6 +135,26 @@ test('phone offline Welding Settings keeps Lincoln 71 .052 paired rows exact', a
   await expect(page.locator('#indWire')).toHaveValue(filler);
   await expect(page.locator('#indCTWD')).toHaveValue('1 in');
   await expect(page.locator('#indPos')).toHaveValue('Vertical uphill');
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  await select('indCTWD', '');
+  await calculate.click();
+  await expect(output).toContainText('require 1 in CTWD');
+  await expect(output.locator('table')).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('#indCTWD')).toHaveValue('');
+  await expect(page.locator('#indWire')).toHaveValue(filler);
+  await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
+  await expect(page.locator('#indGas')).toHaveValue('75% Ar / 25% CO2');
+  await expect(page.locator('#indPol')).toHaveValue('DCEP');
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  await calculate.click();
+  await expect(output).toContainText('require 1 in CTWD');
+  await expect(output.locator('table')).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('notes')))).toEqual(savedNotes);
 });
 
 test('SMAW ranges match product, material, diameter, gas, polarity and position', async ({page}) => {

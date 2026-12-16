@@ -433,7 +433,7 @@ const consumableIndex = (() => {
         out.textContent = 'Match Lincoln 71 0.052 in with carbon steel, 75% Ar / 25% CO2 and DCEP to view the reviewed publication.';
         return true;
       }
-      if ($('indCTWD').value && $('indCTWD').value !== '1 in') {
+      if ($('indCTWD').value !== '1 in') {
         out.textContent = 'The reviewed Lincoln 71 0.052 in rows require 1 in CTWD. Change the selected actual CTWD or use another verified source.';
         return true;
       }
