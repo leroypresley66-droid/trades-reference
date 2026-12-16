@@ -58,6 +58,7 @@ function jobInputLabel(field) {
 }
 
 const formulaReopen = {
+  scaleSpeedCard:()=>$('scaleSpeedForm').requestSubmit(),
   pipeFillCard:()=>pipeFill.calculate(),
   rollingCard:()=>offset(),
   fitCard:()=>pipeFitCalc()
@@ -249,7 +250,7 @@ const jobFolderPicker = (() => {
     }
   };
 
-  for (const [cardId, resultId] of [['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['pipeFillCard','fillResult'], ['hydVelocityCard','hvResult'], ['headCard','headResult'], ['weldSettingsCard','recResult']]) {
+  for (const [cardId, resultId] of [['scaleSpeedCard','scaleSpeedResult'], ['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['pipeFillCard','fillResult'], ['hydVelocityCard','hvResult'], ['headCard','headResult'], ['weldSettingsCard','recResult']]) {
     const card = $(cardId), result = $(resultId);
     const weld = cardId === 'weldSettingsCard';
     const save = document.createElement('button'), message = document.createElement('span');
@@ -264,6 +265,7 @@ const jobFolderPicker = (() => {
     const anchor = weld ? card.querySelector('#recResult + .warn') : card.querySelector('.hydReadout') || result;
     anchor.after(save, message);
     function hasResult() {
+      if (cardId === 'scaleSpeedCard') return result.dataset.calculated === 'true';
       if(cardId==='fitCard'&&$('fitEndMode').value==='ends'&&result.textContent.trim())return true;
       if (cardId === 'rollingCard') return result.dataset.calculated === 'true' && !!result.textContent.trim();
       if (weld) return !!result.textContent.trim() && !!$('industrialMaterial').value && !!$('industrialThickness').value;
