@@ -1747,6 +1747,472 @@
         "sourceCheck": "Reopened SPX TR-017 original two-page issue04/2016 and ASHRAE2020 chapter40. Original range/approach definitions and Figure2 illustrative temperatures agree. Four independent Decimal examples re-executed:4/4 passed. Preserve historical forum-access limitation.",
         "availability": "Knowledge-register handoff only; no dedicated app field card or new calculator delivered."
       }
+    },
+    {
+      "id": "P5-M-13-qwc4-shell-pressure-drop-startup-2021",
+      "roadmapId": "P5-M-13",
+      "type": "Chiller installation, balancing and commissioning field checklist",
+      "topicFamily": "Chillers and commissioning",
+      "fieldQuestion": "Before accepting water flow and startup performance on a QWC4 chiller, what evidence should the crew retain?",
+      "publisher": "Johnson Controls / Quantech",
+      "product": "Quantech QWC4 dual-compressor water-cooled screw liquid chiller",
+      "sourceUrl": "https://docs.johnsoncontrols.com/chillers/api/khub/documents/UhA0DCapmMCYOWHfN3JSwg/content#page=4",
+      "edition": "Form QWC4-CL2 (221), New Release, issue date 02/28/2021, four pages",
+      "section": "PDF/printed p. 4, C. Chiller System, items 4–7 and 12; identification fields on p. 1",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "independently validated",
+      "applicability": "Startup checklist for the specified QWC4 dual-compressor water-cooled screw liquid chiller. The ±15% comparison applies only when shell pressure drop is used as the water-flow indication and must use the matching rating information for the actual unit and circuit.",
+      "units": "Use the same differential-pressure unit for measured and rating values. Percent deviation is dimensionless. The source does not establish a universal design pressure drop.",
+      "formula": {
+        "acceptableBand": "lower = 0.85 × rating pressure drop; upper = 1.15 × rating pressure drop",
+        "deviation": "percent deviation = 100 × (measured pressure drop / rating pressure drop − 1)",
+        "boundaryRule": "The published words 'within +/- 15%' make both endpoints inclusive for this record."
+      },
+      "fieldChecklist": [
+        "Record job, model, unit serial number, sales-order/rating document identifier, circuit (cooler or condenser), measurement date/time and responsible technician.",
+        "Establish chilled- and condenser-water flow, verify the flow switch opens when flow is reduced, and remove any pump-contact overrides used for the test.",
+        "If shell differential pressure is the flow indication, record the two tap locations, instrument identification, zero/check status, measured pressure drop, rating pressure drop and common unit. Compare to the matching rating information; do not substitute a generic chiller value.",
+        "Record entering and leaving water temperatures, leaving chilled-liquid setpoint, load state and both pump states. After full load at design leaving chilled-liquid temperature, save or print the operating data as directed by the manufacturer.",
+        "Record any deviation and corrective action. A pressure-drop mismatch is a prompt to verify valves, strainers, air, pump operation, taps and rating selection; it does not by itself identify the cause."
+      ],
+      "evidenceToRetain": [
+        "Completed manufacturer startup checklist with model and serial number",
+        "Applicable sales-order/rating pressure-drop information",
+        "Instrument IDs and measured cooler/condenser differential pressures with units",
+        "Flow-switch functional result and confirmation that temporary overrides were removed",
+        "Full-load operating-data export at design leaving chilled-liquid temperature",
+        "Exception/corrective-action record and final acceptance signatures"
+      ],
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/191639/ultrasonic-flow-meter",
+        "contributor": "EBEBRATT-Ed",
+        "date": "February 2023",
+        "reported": "The contributor reported a 250-ton Carrier chiller where liquid-filled gauges indicated low barrel flow, an ultrasonic reading suggested adequate flow, and the pump head was later found undersized. This is a reported troubleshooting scenario, not QWC4 manufacturer evidence and not a validation of either instrument."
+      },
+      "independentCheck": "For a 9.00 psi rating, the inclusive band is 7.65–10.35 psi. A measured 8.20 psi is −8.8889% and inside; 7.50 psi is −16.6667% and outside. For a 60.0 kPa rating, 69.0 kPa is exactly +15% and inside; 69.01 kPa is outside.",
+      "tests": [
+        {
+          "input": {
+            "ratingPressureDrop": 9,
+            "measuredPressureDrop": 8.2,
+            "unit": "psi"
+          },
+          "expected": "7.65–10.35 psi; deviation -8.8889%; inside inclusive band",
+          "actual": "7.65–10.35 psi; deviation -8.8889%; inside inclusive band",
+          "pass": true
+        },
+        {
+          "input": {
+            "ratingPressureDrop": 9,
+            "measuredPressureDrop": 7.5,
+            "unit": "psi"
+          },
+          "expected": "7.65–10.35 psi; deviation -16.6667%; outside inclusive band",
+          "actual": "7.65–10.35 psi; deviation -16.6667%; outside inclusive band",
+          "pass": true
+        },
+        {
+          "input": {
+            "ratingPressureDrop": 60,
+            "measuredPressureDrop": 69,
+            "unit": "kPa"
+          },
+          "expected": "51.00–69.00 kPa; deviation +15.0000%; inside inclusive band",
+          "actual": "51.00–69.00 kPa; deviation +15.0000%; inside inclusive band",
+          "pass": true
+        },
+        {
+          "input": {
+            "ratingPressureDrop": 60,
+            "measuredPressureDrop": 69.01,
+            "unit": "kPa"
+          },
+          "expected": "51.00–69.00 kPa; deviation +15.0167%; outside inclusive band",
+          "actual": "51.00–69.00 kPa; deviation +15.0167%; outside inclusive band",
+          "pass": true
+        }
+      ],
+      "limitations": "This record is not a universal chiller flow tolerance, pump-sizing method, capacity test or authorization to start equipment. Pressure drop can indicate flow only with the correct manufacturer rating/curve and valid instrumentation. Follow the current unit IOM, job commissioning plan, water-treatment requirements and authorized startup personnel. Forum observations are leads only.",
+      "readiness": "Source-backed checklist and unit/boundary/rejection evidence ready for integration review only. No QWC4 app consumer or automatic acceptance is published. Original four examples and dated evidence preserved; 21 additional checks executed December 15.",
+      "nextAction": "Integration should render this as an offline chiller startup checklist with explicit manufacturer/product scope, preserve units and source links, and test both inclusive boundaries. A future record may add a manufacturer curve-based flow lookup for a specific QWC4 configuration when the matching rating data is available.",
+      "validationRepair20261215": {
+        "roadmapId": "P5-M-13",
+        "purpose": "Breadth: chiller commissioning, different from morning glycol/hydronics. Repair existing PR145 rather than duplicate pending research.",
+        "reviewedHead": "60e3b8f5ffbf5f261e22d713691a4e168e44c4ac",
+        "reviewBase": "bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56",
+        "originalAccessedOn": "2026-12-12",
+        "originalVerifiedOn": "2026-12-12",
+        "sourceReview": "Original publisher four-page QWC4-CL2 (221), issue 02/28/2021, downloaded via TLS curl, text extracted and actual p.4 visually inspected. C.6 confirms shell pressure drop within +/-15% of rating information; C.4-7 and12 support the scoped evidence checklist. Interpretation of endpoints as inclusive is retained as this record's arithmetic convention. This is a pressure-drop comparison, not a universal flow tolerance or independent startup approval.",
+        "conversionSource": {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf#page=65",
+          "edition": "NIST SP811, 2008 Edition",
+          "section": "Appendix B.8 PDF p.65 / printed p.53, pound-force per square inch rows",
+          "publishedFactor": "1 psi = 6.894757 kPa",
+          "precision": "Published rounded factor, not an exact definition; used consistently in synthetic fixtures. No extra instrument precision or uncertainty tolerance inferred."
+        },
+        "originalFieldScreening": "Before comparison, require a positive finite rating DP and its identified rating document, finite nonnegative measured inlet-minus-outlet DP, recognized units, and the same actual unit/circuit/rating conditions. These are original data-quality guards, not additional quoted manufacturer clauses. Normalize to one unit before comparing; do not round percent or pressure first. Negative DP needs tap/orientation review. Zero measured DP is outside the positive rating band. No rating/unknown circuit means needs-review, never accepted.",
+        "originalWorkedExample": {
+          "ratingPsi": "9.00",
+          "measuredPsi": "8.20",
+          "normalizedMeasuredKPa": "56.5370074",
+          "normalizedRatingKPa": "62.052813",
+          "bandPsi": [
+            "7.65",
+            "10.35"
+          ],
+          "bandKPa": [
+            "52.74489105",
+            "71.36073495"
+          ],
+          "percentDeviation": "-8.88888888888889",
+          "result": "inside pressure-drop comparison band only; not chiller acceptance",
+          "basis": "Original synthetic training example; no unit rating or observed field performance asserted."
+        },
+        "independentMethod": "Executed Python Decimal with independent rational 85R <= 100M <= 115R cross-check after unit normalization. All original four conditions replayed plus endpoints, just-outside values, mixed units and missing/invalid/mismatched evidence. Round only for display.",
+        "executedChecks": [
+          {
+            "input": {
+              "case": "original 9psi/8.20psi",
+              "rating": "9",
+              "measured": "8.20",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "inside-band",
+            "actual": "inside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "original 9psi/7.50psi",
+              "rating": "9",
+              "measured": "7.50",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "outside-band",
+            "actual": "outside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "exact lower endpoint",
+              "rating": "9",
+              "measured": "7.65",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "inside-band",
+            "actual": "inside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "exact upper endpoint",
+              "rating": "9",
+              "measured": "10.35",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "inside-band",
+            "actual": "inside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "below lower; no display rounding before comparison",
+              "rating": "9",
+              "measured": "7.649",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "outside-band",
+            "actual": "outside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "above upper; no display rounding before comparison",
+              "rating": "9",
+              "measured": "10.351",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "outside-band",
+            "actual": "outside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "original metric upper endpoint",
+              "rating": "60",
+              "measured": "69",
+              "ratingUnit": "kPa",
+              "measuredUnit": "kPa",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "inside-band",
+            "actual": "inside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "original metric just over endpoint",
+              "rating": "60",
+              "measured": "69.01",
+              "ratingUnit": "kPa",
+              "measuredUnit": "kPa",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "outside-band",
+            "actual": "outside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "8.2psi converted to 56.5370074kPa",
+              "rating": "9",
+              "measured": "56.5370074",
+              "ratingUnit": "psi",
+              "measuredUnit": "kPa",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "inside-band",
+            "actual": "inside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "raw mixed-unit numbers must not be treated as same units",
+              "rating": "9",
+              "measured": "8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "kPa",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "outside-band",
+            "actual": "outside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "missing rating",
+              "rating": null,
+              "measured": "8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "invalid-input",
+            "actual": "invalid-input",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "zero rating",
+              "rating": "0",
+              "measured": "8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "invalid-input",
+            "actual": "invalid-input",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "negative rating",
+              "rating": "-9",
+              "measured": "8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "invalid-input",
+            "actual": "invalid-input",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "negative measured DP; orientation needs review",
+              "rating": "9",
+              "measured": "-8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "invalid-input",
+            "actual": "invalid-input",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unknown pressure unit",
+              "rating": "9",
+              "measured": "8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "unknown",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "unsupported-unit",
+            "actual": "unsupported-unit",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "cooler/condenser ratings cannot interchange",
+              "rating": "9",
+              "measured": "8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "condenser",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "circuit-mismatch",
+            "actual": "circuit-mismatch",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "missing rating document",
+              "rating": "9",
+              "measured": "8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": ""
+            },
+            "expected": "needs-rating-document",
+            "actual": "needs-rating-document",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "non-finite measured input",
+              "rating": "9",
+              "measured": "NaN",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "invalid-input",
+            "actual": "invalid-input",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "zero measured DP is valid but outside positive rating band",
+              "rating": "9",
+              "measured": "0",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "outside-band",
+            "actual": "outside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "upper endpoint after mixed-unit normalization",
+              "rating": "9",
+              "measured": "71.36073495",
+              "ratingUnit": "psi",
+              "measuredUnit": "kPa",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "inside-band",
+            "actual": "inside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "over upper endpoint after normalization",
+              "rating": "9",
+              "measured": "71.3608",
+              "ratingUnit": "psi",
+              "measuredUnit": "kPa",
+              "ratingCircuit": "cooler",
+              "measuredCircuit": "cooler",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "outside-band",
+            "actual": "outside-band",
+            "passed": true
+          }
+        ],
+        "forumReview": "Reopened Heating Help Ultrasonic Flow meter, February2023, EBEBRATT-Ed post. Contributor reported a 250-ton Carrier chiller, disagreement between gauge-based and ultrasonic assessments, and insufficient pump head. Those observations remain unverified and not QWC4 evidence. Universal ultrasonic/glycol claims are not promoted. Forum contains no usable DP/rating numbers; all numeric fixtures are original synthetic examples.",
+        "accessErrors": [
+          {
+            "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b8",
+            "attempt": 1,
+            "method": "web open",
+            "error": "Internal Error; URL not accessible via this tool"
+          },
+          {
+            "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b8",
+            "attempt": 2,
+            "method": "web open retry",
+            "error": "Internal Error; URL not accessible via this tool"
+          },
+          {
+            "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b8",
+            "attempt": 3,
+            "method": "TLS curl alternate route",
+            "error": "HTTP404, curl exit22"
+          }
+        ],
+        "sourceNextStep": "Use readable official SP811 PDF instead of broken web route; PDF successfully accessed and conversion row read. Recheck the live website locator only when needed. Three failed web-route attempts did not block the independently executed same-stream worked checks.",
+        "preservation": "All19 fresh-main fabrication/mechanical records and backlog retained byte-for-byte; original PR145 record/tests/field-lead provenance retained. No app, tests, cache or control file edits.",
+        "reuse": "Publisher sheet says Copyright2021, all rights reserved. Link source only; no manufacturer sheet/image reproduced. Checklist and numeric training checks are original.",
+        "nextAction": "Integration: review sources/applicability and current main, then publish an explicitly scoped checklist if approved; test units, no-rating/circuit mismatch rejection, exact endpoints and phone offline saved inputs. Both exact-head CI workflows required before merge."
+      }
     }
   ],
   "backlog": []
