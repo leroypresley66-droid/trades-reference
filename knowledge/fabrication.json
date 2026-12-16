@@ -1834,7 +1834,7 @@
         }
       ],
       "limitations": "This record is not a universal chiller flow tolerance, pump-sizing method, capacity test or authorization to start equipment. Pressure drop can indicate flow only with the correct manufacturer rating/curve and valid instrumentation. Follow the current unit IOM, job commissioning plan, water-treatment requirements and authorized startup personnel. Forum observations are leads only.",
-      "readiness": "Source-backed checklist and unit/boundary/rejection evidence ready for integration review only. No QWC4 app consumer or automatic acceptance is published. Original four examples and dated evidence preserved; 21 additional checks executed December 15.",
+      "readiness": "Source-backed checklist and unit/boundary/rejection evidence ready for integration review only. No QWC4 app consumer or automatic acceptance is published. Original four examples and dated evidence preserved; 23 additional checks executed December 15.",
       "nextAction": "Integration should render this as an offline chiller startup checklist with explicit manufacturer/product scope, preserve units and source links, and test both inclusive boundaries. A future record may add a manufacturer curve-based flow lookup for a specific QWC4 configuration when the matching rating data is available.",
       "validationRepair20261215": {
         "roadmapId": "P5-M-13",
@@ -2184,6 +2184,36 @@
             },
             "expected": "outside-band",
             "actual": "outside-band",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "both circuit labels missing must not match",
+              "rating": "9",
+              "measured": "8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "",
+              "measuredCircuit": "",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "unknown-circuit",
+            "actual": "unknown-circuit",
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unrecognized circuit labels must not match",
+              "rating": "9",
+              "measured": "8.2",
+              "ratingUnit": "psi",
+              "measuredUnit": "psi",
+              "ratingCircuit": "other",
+              "measuredCircuit": "other",
+              "ratingDocument": "TRAINING-RATING-ONLY"
+            },
+            "expected": "unknown-circuit",
+            "actual": "unknown-circuit",
             "passed": true
           }
         ],
