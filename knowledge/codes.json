@@ -1043,6 +1043,311 @@
         },
         "sourceScope": "2024 adopted rule historical reference; current consolidated text and governing project editions remain unknown."
       }
+    },
+    {
+      "id": "osha-1910-169-air-receiver-valve-path",
+      "roadmapId": "P6-C-01",
+      "type": "Pressure vessel installation and turnover checklist",
+      "sourceUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.169",
+      "edition": "Federal OSHA 29 CFR 1910.169, HTML source note 39 FR 23502 (1974), amended 49 FR 5322 (1984) and 61 FR 9227 (1996). Incorporated ASME BPVC Section VIII, 1968.",
+      "section": "§1910.169(a)(1), (a)(2)(i)–(ii), (b)(3)(i)–(iv). See §1910.6(g)(3) and OSHA May 8, 2008 interpretation, answers 1–2 and footnote 1. OSHA April 6, 1981 interpretation, substantive paragraphs beginning “Your reference”, “Note” and “Therefore”; edited November 9, 2000.",
+      "accessedOn": "2026-12-16",
+      "verifiedOn": "2026-12-16",
+      "verificationStatus": "source-checked",
+      "units": "psig on a common gauge basis for the training example. Percent of receiver maximum allowable working pressure (MAWP).",
+      "applicability": "Federal OSHA general industry, stationary shop compressed-air receiver serving air tools. Check state plan, local pressure-vessel rules and job specifications separately. Exclude transport equipment and special hazards of material conveying or work in compressed air. No construction-site determination.",
+      "fieldQuestion": "Can a compressor-head relief valve across a check valve count as the shop receiver safety valve?",
+      "summary": "The default rule prohibits any valve between the receiver and its credited safety valve(s); a separate compressor-head device is not automatically receiver protection. Trace every credited path. OSHA’s April 6, 1981 interpretation describes a jurisdiction-authorized stop-valve situation as de minimis only when its referenced conditions are met. A locked-open label alone establishes no exception. Hold a claimed exception for qualified review; this record does not establish its conditions.",
+      "editionCheck": {
+        "incorporationUrl": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.6",
+        "interpretationUrl": "https://www.osha.gov/laws-regs/standardinterpretations/2008-05-08",
+        "effectiveDate": "OSHA uses first installation of a previously uninstalled receiver, independent of manufacture. After August 27, 1971 the receiver construction provision applies. Earlier installations retain the other requirements including safety valve provisions. Refer exact cutoff or uncertain history for review.",
+        "scope": "Section VIII (1968) is cited for receiver construction under (a)(2)(i) and for safety valve construction, installation and maintenance under (a)(2)(ii). The 1969 addenda entry in §1910.6(g)(5) lists different standards.",
+        "publisherUrl": "https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1",
+        "publisher": "ASME BPVC.VIII.1-2025 catalog only. Contract edition, local adoption, amendments, exceptions and acceptance of later editions require job evidence."
+      },
+      "checklist": [
+        "Match the receiver tag and nameplate to the installation record and drawing. Record MAWP and first installation date.",
+        "Trace every credited receiver-to-safety-valve inlet route. Identify any intervening valve, including a check or locked-open valve. Keep a drain or service valve on another branch separate. Record hidden routes as unknown. The rule prohibits intervening valves; refer a claimed jurisdictional exception for review against the 1981 letter and exact referenced conditions.",
+        "Identify at least one spring-loaded receiver safety valve and a readily visible indicating pressure gauge. Check protection against disablement, including weather exposure.",
+        "Obtain the documented combined relieving capacity basis. Under (b)(3)(i) the receiver pressure during relief must stay at or below 1.10 × MAWP. This criterion does not establish set pressure, operating pressure or a test target.",
+        "Check evidence of frequent, regular safety valve tests under (b)(3)(iv). OSHA’s answer 2 concerns receiver pressure retesting. It does not waive safety valve testing. Resolve missing evidence before sign-off.",
+        "If an exception is claimed, retain the jurisdiction’s written authorization and the applicable exact-edition conditions, device arrangement and responsible review. Neither a catalog nor this training screen establishes de minimis treatment. Do not modify equipment from this record."
+      ],
+      "retain": [
+        "Receiver ID, nameplate and first-install record",
+        "Marked piping drawing, device tags, valve certificates and capacity review",
+        "Test dates and results, governing editions and disposition of discrepancies",
+        "For a claimed stop-valve exception: authorizing jurisdiction, written authorization, exact-edition provisions, evidence each condition is met, reviewer and disposition."
+      ],
+      "fieldLead": {
+        "url": "https://www.practicalmachinist.com/forum/threads/newer-quincy-compressor-has-a-relief-valve-problem.336767/",
+        "postDate": "2017-06-20",
+        "reported": "Practical Machinist, swatkins, post #7 clarified that the device in question was on the compressor head and the tank had a separate valve. Scenario only. No diagnosis or repair advice adopted.",
+        "accessReview20261216": "Earlier contributor report retained as historical scenario provenance, not newly verified. Two visible open attempts returned “URL ... is not accessible via this tool.” An earlier batched request also included this URL but its individual result is unavailable in this run context. Next step: reopen the original post when accessible before adopting any further factual detail. No forum diagnosis supports this correction."
+      },
+      "evidence": "OSHA rule and incorporation list agree on the 1968 reference. The dated interpretation distinguishes first installation from fabrication. Independent arithmetic checks use pressure rise as a fraction of MAWP on hypothetical engineering results. No field test requested.",
+      "limitations": "Only the federal text and interpretation were checked for requirements. Full 1968 Section VIII text was not inspected. Obtain authorized applicable clauses for materials, welding qualifications, examination, acceptance and construction tests. No relief sizing, setpoint selection, fixed testing interval, equipment modification or overall compliance finding. The 1981 interpretation is not a blanket waiver. Its referenced 1968 Appendix M UA-350/UA-354 and UG-134(e)(2) were not independently inspected; the enclosed copies are not exposed in the HTML. Keep claimed exceptions open pending authorized text and jurisdictional review. No calculator or compliance decision is implemented here.",
+      "readiness": "Reference only, pending integration review. Keep source links and edition limits visible. No third-party images or standards reproduced.",
+      "workedTests": [
+        {
+          "input": "Training only. MAWP 150 psig, documented peak 165.00 psig. Intervening valves: none.",
+          "expected": "within pressure criterion",
+          "actual": "within pressure criterion",
+          "passed": true
+        },
+        {
+          "input": "Training only. MAWP 150 psig, documented peak 165.01 psig. Intervening valves: none.",
+          "expected": "exceeds pressure criterion",
+          "actual": "exceeds pressure criterion",
+          "passed": true
+        },
+        {
+          "input": "Training only. MAWP 150 psig, documented peak 160.00 psig. Intervening valves: ['check'].",
+          "expected": "intervening valve",
+          "actual": "intervening valve",
+          "passed": true
+        },
+        {
+          "input": "Training only. MAWP 150 psig, documented peak 160.00 psig. Intervening valves: ['locked-open ball'].",
+          "expected": "intervening valve",
+          "actual": "intervening valve",
+          "passed": true
+        },
+        {
+          "name": "upper boundary",
+          "input": "[\"150\", \"165.00\"]",
+          "expected": "within pressure criterion",
+          "actual": "within pressure criterion",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "above boundary",
+          "input": "[\"150\", \"165.01\"]",
+          "expected": "exceeds pressure criterion",
+          "actual": "exceeds pressure criterion",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "below boundary",
+          "input": "[\"150\", \"164.99\"]",
+          "expected": "within pressure criterion",
+          "actual": "within pressure criterion",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "second MAWP boundary",
+          "input": "[\"200\", \"220\"]",
+          "expected": "within pressure criterion",
+          "actual": "within pressure criterion",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "second MAWP above",
+          "input": "[\"200\", \"220.01\"]",
+          "expected": "exceeds pressure criterion",
+          "actual": "exceeds pressure criterion",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "zero MAWP",
+          "input": "[\"0\", \"0\"]",
+          "expected": "hold: invalid or unmatched pressure evidence",
+          "actual": "hold: invalid or unmatched pressure evidence",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "negative MAWP",
+          "input": "[\"-150\", \"160\"]",
+          "expected": "hold: invalid or unmatched pressure evidence",
+          "actual": "hold: invalid or unmatched pressure evidence",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "missing MAWP",
+          "input": "[null, \"160\"]",
+          "expected": "hold: invalid or unmatched pressure evidence",
+          "actual": "hold: invalid or unmatched pressure evidence",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "missing peak",
+          "input": "[\"150\", null]",
+          "expected": "hold: invalid or unmatched pressure evidence",
+          "actual": "hold: invalid or unmatched pressure evidence",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "nonfinite peak",
+          "input": "[\"150\", \"NaN\"]",
+          "expected": "hold: invalid or unmatched pressure evidence",
+          "actual": "hold: invalid or unmatched pressure evidence",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "nonfinite MAWP",
+          "input": "[\"Infinity\", \"160\"]",
+          "expected": "hold: invalid or unmatched pressure evidence",
+          "actual": "hold: invalid or unmatched pressure evidence",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "negative peak",
+          "input": "[\"150\", \"-1\"]",
+          "expected": "hold: invalid or unmatched pressure evidence",
+          "actual": "hold: invalid or unmatched pressure evidence",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "mixed pressure basis",
+          "input": "[\"150\", \"165\", \"psig/psia\"]",
+          "expected": "hold: invalid or unmatched pressure evidence",
+          "actual": "hold: invalid or unmatched pressure evidence",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "direct path",
+          "input": "{\"exceptionClaim\": false, \"protectedPaths\": [[]]}",
+          "expected": "no intervening valve identified",
+          "actual": "no intervening valve identified",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "head across check valve",
+          "input": "{\"exceptionClaim\": false, \"protectedPaths\": [[\"check\"]]}",
+          "expected": "intervening valve: prohibited by rule",
+          "actual": "intervening valve: prohibited by rule",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "locked open ball valve",
+          "input": "{\"exceptionClaim\": false, \"protectedPaths\": [[\"locked-open ball\"]]}",
+          "expected": "intervening valve: prohibited by rule",
+          "actual": "intervening valve: prohibited by rule",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "two credited valves one obstructed",
+          "input": "{\"exceptionClaim\": false, \"protectedPaths\": [[], [\"check\"]]}",
+          "expected": "intervening valve: prohibited by rule",
+          "actual": "intervening valve: prohibited by rule",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "unknown route",
+          "input": "{\"exceptionClaim\": false, \"protectedPaths\": [null]}",
+          "expected": "hold: missing protected path",
+          "actual": "hold: missing protected path",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "no credited device",
+          "input": "{\"exceptionClaim\": false, \"protectedPaths\": []}",
+          "expected": "hold: missing protected path",
+          "actual": "hold: missing protected path",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "claimed authorized stop",
+          "input": "{\"exceptionClaim\": true, \"protectedPaths\": [[\"full-area stop\"]]}",
+          "expected": "hold: jurisdictional exception review",
+          "actual": "hold: jurisdictional exception review",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "check valve claimed exception",
+          "input": "{\"exceptionClaim\": true, \"protectedPaths\": [[\"check\"]]}",
+          "expected": "hold: jurisdictional exception review",
+          "actual": "hold: jurisdictional exception review",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        },
+        {
+          "name": "unrelated drain branch",
+          "input": "{\"otherBranches\": [[\"drain valve\"]], \"protectedPaths\": [[]]}",
+          "expected": "no intervening valve identified",
+          "actual": "no intervening valve identified",
+          "passed": true,
+          "basis": "2026-12-16 executed synthetic reference screen; not an app or equipment test"
+        }
+      ],
+      "review20261216": {
+        "objective": "P6-C-01 morning depth: repair existing PR #137 receiver valve-path applicability and reproducible validation gap.",
+        "topicFamily": "Pressure vessels; shop compressed-air receiver installation and turnover.",
+        "changeBasis": "The prior absolute-failure summary omitted the official 1981 de minimis interpretation. Preserve the prohibition, separate claimed exceptions for review, and execute independent pressure/path examples.",
+        "supersededWording": "Prior summary “Any intervening valve fails” is qualified by the linked 1981 interpretation. The four earlier worked tests remain historical examples with no exception claimed; this run executed the 22 additional cases only.",
+        "sources": [
+          {
+            "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.169",
+            "editionDate": "Federal OSHA 29 CFR 1910.169, HTML source note 39 FR 23502 (1974), amended 49 FR 5322 (1984) and 61 FR 9227 (1996). Incorporated ASME BPVC Section VIII, 1968.",
+            "section": "1910.169(a)(1), (a)(2)(i)-(ii), (b)(3)(i)-(iv)",
+            "access": "Official public HTML opened 2026-12-16; paragraphs inspected."
+          },
+          {
+            "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.6",
+            "editionDate": "Public HTML accessed 2026-12-16",
+            "section": "1910.6(g)(3) and (g)(5)",
+            "access": "1968 Section VIII reference cross-checked against 1910.169; separate 1969 addenda entry retained."
+          },
+          {
+            "url": "https://www.osha.gov/laws-regs/standardinterpretations/1981-04-06",
+            "editionDate": "April 6, 1981; HTML notes edit November 9, 2000",
+            "section": "Substantive discussion of Appendix M UA-354(a)/(b), UA-350 and UG-134(e)(2)",
+            "access": "Official public HTML opened and inspected. Letter describes jurisdiction-authorized conditional de minimis treatment. Enclosed normative clauses unavailable; no automatic exception approved."
+          },
+          {
+            "url": "https://www.osha.gov/laws-regs/standardinterpretations/2008-05-08",
+            "editionDate": "May 8, 2008",
+            "section": "Answers 1-2; footnote 1",
+            "access": "Official public HTML inspected; first installation distinct from manufacture and receiver retesting distinct from safety-valve tests."
+          },
+          {
+            "url": "https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1",
+            "editionDate": "ASME BPVC.VIII.1-2025 displayed heading",
+            "section": "Catalog heading only",
+            "access": "Public catalog reopened 2026-12-16; neither complete 1968 text nor clause authority."
+          }
+        ],
+        "independentCalculation": {
+          "variables": "M = positive finite MAWP, P = nonnegative finite hypothetical documented peak, both psig on same gauge basis.",
+          "formula": "P <= 1.10*M; independently cross-check 100*P <= 110*M using exact rational arithmetic.",
+          "workedExample": "M=150 psig: upper criterion 165.00 psig. P=165.00 => within; P=165.01 => exceeds. No intermediate rounding; tolerance zero for synthetic exact-decimal values.",
+          "limits": "Screening one pressure criterion cannot establish relieving capacity, set pressure, test target, qualification or compliance. Actual instrument uncertainty and engineering evidence remain job-specific. Unknown or unmatched pressure basis stays held."
+        },
+        "execution": {
+          "command": "Save reproductionPython to receiver-check.py, then python receiver-check.py. Python standard library only.",
+          "reproductionPython": "import json\nfrom decimal import Decimal, InvalidOperation\nfrom fractions import Fraction\nfrom pathlib import Path\n\ndef pressure(mawp, peak, units='psig/psig'):\n    try:\n        m, p = Decimal(str(mawp)), Decimal(str(peak))\n        if units != 'psig/psig' or not m.is_finite() or not p.is_finite() or m <= 0 or p < 0:\n            return 'hold: invalid or unmatched pressure evidence'\n        actual = 'within pressure criterion' if p <= m * Decimal('1.10') else 'exceeds pressure criterion'\n        independent = Fraction(str(p)) * 100 <= Fraction(str(m)) * 110\n        assert independent == (actual == 'within pressure criterion')\n        return actual\n    except (InvalidOperation, ValueError):\n        return 'hold: invalid or unmatched pressure evidence'\n\ndef paths(routes, exception_claim=False):\n    if not routes or any(route is None for route in routes):\n        return 'hold: missing protected path'\n    if any(route for route in routes):\n        return ('hold: jurisdictional exception review' if exception_claim\n                else 'intervening valve: prohibited by rule')\n    return 'no intervening valve identified'\n\n# Synthetic engineering results only. No equipment operation or compliance approval.\ncases = [\n ('upper boundary', ['150','165.00'], 'within pressure criterion'),\n ('above boundary', ['150','165.01'], 'exceeds pressure criterion'),\n ('below boundary', ['150','164.99'], 'within pressure criterion'),\n ('second MAWP boundary', ['200','220'], 'within pressure criterion'),\n ('second MAWP above', ['200','220.01'], 'exceeds pressure criterion'),\n ('zero MAWP', ['0','0'], 'hold: invalid or unmatched pressure evidence'),\n ('negative MAWP', ['-150','160'], 'hold: invalid or unmatched pressure evidence'),\n ('missing MAWP', [None,'160'], 'hold: invalid or unmatched pressure evidence'),\n ('missing peak', ['150',None], 'hold: invalid or unmatched pressure evidence'),\n ('nonfinite peak', ['150','NaN'], 'hold: invalid or unmatched pressure evidence'),\n ('nonfinite MAWP', ['Infinity','160'], 'hold: invalid or unmatched pressure evidence'),\n ('negative peak', ['150','-1'], 'hold: invalid or unmatched pressure evidence'),\n ('mixed pressure basis', ['150','165','psig/psia'], 'hold: invalid or unmatched pressure evidence'),\n]\nresults=[]\nfor name, args, expected in cases:\n    actual=pressure(*args)\n    results.append(dict(name=name,input=args,expected=expected,actual=actual,passed=actual==expected))\npath_cases=[\n ('direct path',[[]],False,'no intervening valve identified'),\n ('head across check valve',[['check']],False,'intervening valve: prohibited by rule'),\n ('locked open ball valve',[['locked-open ball']],False,'intervening valve: prohibited by rule'),\n ('two credited valves one obstructed',[[],['check']],False,'intervening valve: prohibited by rule'),\n ('unknown route',[None],False,'hold: missing protected path'),\n ('no credited device',[],False,'hold: missing protected path'),\n ('claimed authorized stop',[['full-area stop']],True,'hold: jurisdictional exception review'),\n ('check valve claimed exception',[['check']],True,'hold: jurisdictional exception review'),\n]\nfor name, routes, claim, expected in path_cases:\n    actual=paths(routes,claim)\n    results.append(dict(name=name,input=dict(protectedPaths=routes,exceptionClaim=claim),expected=expected,actual=actual,passed=actual==expected))\n# A drain valve on a separate branch is recorded, but never inserted into a relief route.\nlayout={'protectedPaths':[[]], 'otherBranches':[['drain valve']]}\nactual=paths(layout['protectedPaths'])\nresults.append(dict(name='unrelated drain branch',input=layout,expected='no intervening valve identified',actual=actual,passed=actual=='no intervening valve identified'))\nassert all(r['passed'] for r in results)\nPath('receiver-check-results.json').write_text(json.dumps(results,indent=2)+'\\n')\nprint(f'{len(results)}/{len(results)} independent pressure and path checks passed; pressure comparison cross-checked with exact rational arithmetic.')\n",
+          "actual": "22/22 passed; all valid numeric comparisons independently agreed between Decimal and Fraction.",
+          "pathModel": "Each supplied list represents the already-traced path to one credited device. An empty route contains no intervening valve; None is unknown. Other branches are separate inputs. This model does not prove a drawing’s connectivity or legal exception.",
+          "originalTests": "Four historical declared examples preserved; not included in the 22 executed count."
+        },
+        "preservation": "Reconciled PR #137 unique stable ID onto fresh main 691ca26edba44a2d4abab9bf0189cb2ccba25980; existing 13 main codes records and both backlog entries retained unchanged. Prior source-access date and tests retained through provenance fields.",
+        "priorVerifiedOn": "2026-12-12",
+        "intendedConsumer": "Stand-alone Codes reference card/checklist. Evidence-only until integration publishes it. Display source/edition, prohibition, exception-review hold and missing-evidence states. Do not auto-approve an installation or insert pressure settings into calculators.",
+        "integrationAcceptance": "Verify original sources and current heads; test direct route, unrelated branch, intervening valve, claimed exception and unknown-route display offline on a phone. Preserve all prior records. Require both exact-head CI logs before merge and post-merge push/live verification.",
+        "state": "Submitted research repair pending integration; not merged, live or offline-tested.",
+        "reuse": "Original explanations and synthetic inputs only; link to official sources and historical forum. No standards pages, forum image or third-party drawing reproduced."
+      }
     }
   ],
   "backlog": [
