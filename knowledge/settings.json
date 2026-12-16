@@ -5253,6 +5253,418 @@
         "recovery": "TLS curl recovered Form3010 on first attempt; both PDFs inspected. No three-target-source-failure fallback triggered.",
         "preservation": "All21 base settings records and backlog retained unchanged; source histories, conflicts and missing conditions retained. Two-file release scope settings and punchlist; app/cache unchanged."
       }
+    },
+    {
+      "id": "hobart-pipemaster-60-e6010-smaw-130809",
+      "roadmapId": "P2-S-12",
+      "type": "SMAW product-specific published current ranges and separated deposition example",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Pipemaster60.pdf#page=2",
+      "edition": "Hobart Pipemaster 60 sheet 612-A, revision code 130809 (August 9, 2013), replaces 130607",
+      "section": "PDF p. 1 welding positions and current; p. 2 Welding Parameters, position footnote, and Deposition Characteristics, 1/8 in row",
+      "accessedOn": "2026-12-16",
+      "verifiedOn": "2026-12-16",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Hobart Brothers",
+      "product": "Pipemaster 60",
+      "classification": "E6010",
+      "process": "SMAW",
+      "materialFamily": "Mild steel",
+      "polarities": [
+        "DCEP"
+      ],
+      "positions": "All listed positions, with separate manufacturer guidance for out-of-position work and downhill pipe welding",
+      "gas": null,
+      "flux": null,
+      "applicability": "Historical US Hobart Pipemaster 60 publication, exact product and nominal diameter. Current table is DCEP only. The table does not give separately enumerated limits by position. Scope excludes Pipemaster Pro-60, McKay 6010 PM, Fleetweld 5P+, AC and DCEN.",
+      "units": {
+        "diameter": "in and nominal mm",
+        "current": "A",
+        "voltage": "V",
+        "deposition": "lb/h and kg/h",
+        "efficiency": "percent"
+      },
+      "currentRanges": [
+        {
+          "diameterIn": 0.09375,
+          "diameterMmNominal": 2.4,
+          "polarity": "DCEP",
+          "minA": 40,
+          "optimumA": 50,
+          "maxA": 70
+        },
+        {
+          "diameterIn": 0.125,
+          "diameterMmNominal": 3.2,
+          "polarity": "DCEP",
+          "minA": 65,
+          "optimumA": 100,
+          "maxA": 130
+        },
+        {
+          "diameterIn": 0.15625,
+          "diameterMmNominal": 4,
+          "polarity": "DCEP",
+          "minA": 90,
+          "optimumA": 140,
+          "maxA": 175
+        },
+        {
+          "diameterIn": 0.1875,
+          "diameterMmNominal": 4.8,
+          "polarity": "DCEP",
+          "minA": 140,
+          "optimumA": 170,
+          "maxA": 225
+        }
+      ],
+      "publicationCount": 1,
+      "average": null,
+      "positionNotes": {
+        "outOfPosition": "The page 2 footnote calls for a 15% reduction from the displayed amperage in out-of-position welding. It does not print separate position-specific endpoints.",
+        "verticalDown": "Page 1 also gives a qualitative higher-current instruction for vertical down without defining a comparison baseline. Preserve both notes and do not derive a vertical-down setting."
+      },
+      "depositionExample": {
+        "basis": "Published deposition-characteristics test row, not the full operating-current range",
+        "diameterIn": 0.125,
+        "polarity": "DCEP",
+        "currentA": 100,
+        "voltageMinV": 26,
+        "voltageMaxV": 27,
+        "depositionLbH": 1.6,
+        "depositionKgH": 0.7,
+        "efficiencyPercent": 54
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/certifications/PIPEMASTER_60TypCert.pdf#page=1",
+          "section": "Typical certificate p. 1, Test Settings; tests dated May 9, 2016; generated December 1, 2016",
+          "finding": "Same named product and DCEP. For 3/16 in the certificate uses 160 A while the sheet lists a 170 A typical optimum. Certificate conditions are a separate test point and supply no comparable endpoints."
+        }
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=12477",
+        "date": "2007-08-20",
+        "reported": "jonesy70 reported 76–80 A. In the same thread, Sourdough suggested 92–110 A on July 24. Both intervals fall numerically within the Hobart 1/8 in range, but the electrode product, polarity and consistent joint and progression conditions were not established. Neither interval became a manufacturer or calculator value."
+      },
+      "limitations": "Typical product reference only. No machine preset, cross-brand substitution, production WPS or qualification. Do not pair the deposition row voltage or rate with other currents or extend it to other diameters. Current availability and newer equivalent publications were not verified. One comparable range publication means no calculated multi-source average.",
+      "readiness": "Evidence ready for index integration review. Keep the datasheet and certificate distinct and suppress position-specific numerical autofill.",
+      "workedTests": [
+        {
+          "input": "Multiply 1/8 in by 25.4 and round to the product table's 0.1 mm precision",
+          "expected": 3.2,
+          "actual": 3.2,
+          "units": "mm",
+          "passed": true
+        },
+        {
+          "input": "Check all optimum currents inside their same-row current ranges",
+          "expected": 4,
+          "actual": 4,
+          "units": "rows",
+          "passed": true
+        },
+        {
+          "input": "1.6 lb/h multiplied by 0.45359237 and rounded to the printed kg/h precision",
+          "expected": 0.7,
+          "actual": 0.7,
+          "units": "kg/h",
+          "passed": true
+        },
+        {
+          "input": "3/16 in certificate point compared with the datasheet optimum (170 A minus 160 A)",
+          "expected": 10,
+          "actual": 10,
+          "units": "A",
+          "passed": true
+        },
+        {
+          "input": "The two forum intervals, 76–80 and 92–110 A, checked only for numerical containment inside 65–130 A",
+          "expected": 2,
+          "actual": 2,
+          "units": "intervals",
+          "passed": true
+        },
+        {
+          "input": "1/8 in DCEN exact-match lookup against the published current table",
+          "expected": 0,
+          "actual": 0,
+          "units": "rows",
+          "passed": true
+        },
+        {
+          "name": "exact published row",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.09375, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEP\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "[40, 50, 70, \"published reference only; position-specific setting held\"]",
+          "actual": "[40, 50, 70, \"published reference only; position-specific setting held\"]",
+          "passed": true
+        },
+        {
+          "name": "exact published row",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.125, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEP\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "[65, 100, 130, \"published reference only; position-specific setting held\"]",
+          "actual": "[65, 100, 130, \"published reference only; position-specific setting held\"]",
+          "passed": true
+        },
+        {
+          "name": "exact published row",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.15625, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEP\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "[90, 140, 175, \"published reference only; position-specific setting held\"]",
+          "actual": "[90, 140, 175, \"published reference only; position-specific setting held\"]",
+          "passed": true
+        },
+        {
+          "name": "exact published row",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.1875, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEP\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "[140, 170, 225, \"published reference only; position-specific setting held\"]",
+          "actual": "[140, 170, 225, \"published reference only; position-specific setting held\"]",
+          "passed": true
+        },
+        {
+          "name": "mismatched or unknown condition",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.125, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEN\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "unmatched: no product-specific reference",
+          "actual": "unmatched: no product-specific reference",
+          "passed": true
+        },
+        {
+          "name": "mismatched or unknown condition",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.125, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"AC\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "unmatched: no product-specific reference",
+          "actual": "unmatched: no product-specific reference",
+          "passed": true
+        },
+        {
+          "name": "mismatched or unknown condition",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.125, \"manufacturer\": \"Hobart Brothers\", \"polarity\": null, \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "unmatched: no product-specific reference",
+          "actual": "unmatched: no product-specific reference",
+          "passed": true
+        },
+        {
+          "name": "mismatched or unknown condition",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.125, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEP\", \"process\": \"SMAW\", \"product\": \"Pipemaster Pro-60\"}",
+          "expected": "unmatched: no product-specific reference",
+          "actual": "unmatched: no product-specific reference",
+          "passed": true
+        },
+        {
+          "name": "mismatched or unknown condition",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.125, \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "unmatched: no product-specific reference",
+          "actual": "unmatched: no product-specific reference",
+          "passed": true
+        },
+        {
+          "name": "mismatched or unknown condition",
+          "input": "{\"classification\": \"E7018\", \"diameterIn\": 0.125, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEP\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "unmatched: no product-specific reference",
+          "actual": "unmatched: no product-specific reference",
+          "passed": true
+        },
+        {
+          "name": "mismatched or unknown condition",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.125, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEP\", \"process\": \"GTAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "unmatched: no product-specific reference",
+          "actual": "unmatched: no product-specific reference",
+          "passed": true
+        },
+        {
+          "name": "mismatched or unknown condition",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": 0.1, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEP\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "unmatched: no product-specific reference",
+          "actual": "unmatched: no product-specific reference",
+          "passed": true
+        },
+        {
+          "name": "mismatched or unknown condition",
+          "input": "{\"classification\": \"E6010\", \"diameterIn\": null, \"manufacturer\": \"Hobart Brothers\", \"polarity\": \"DCEP\", \"process\": \"SMAW\", \"product\": \"Pipemaster 60\"}",
+          "expected": "unmatched: no product-specific reference",
+          "actual": "unmatched: no product-specific reference",
+          "passed": true
+        },
+        {
+          "name": "nominal diameter conversion",
+          "input": "{\"factor\": 25.4, \"in\": 0.09375}",
+          "expected": 2.4,
+          "actual": 2.4,
+          "passed": true
+        },
+        {
+          "name": "optimum inside same-row range",
+          "input": "{\"diameterIn\": 0.09375, \"diameterMmNominal\": 2.4, \"maxA\": 70, \"minA\": 40, \"optimumA\": 50, \"polarity\": \"DCEP\"}",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "name": "nominal diameter conversion",
+          "input": "{\"factor\": 25.4, \"in\": 0.125}",
+          "expected": 3.2,
+          "actual": 3.2,
+          "passed": true
+        },
+        {
+          "name": "optimum inside same-row range",
+          "input": "{\"diameterIn\": 0.125, \"diameterMmNominal\": 3.2, \"maxA\": 130, \"minA\": 65, \"optimumA\": 100, \"polarity\": \"DCEP\"}",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "name": "nominal diameter conversion",
+          "input": "{\"factor\": 25.4, \"in\": 0.15625}",
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        },
+        {
+          "name": "optimum inside same-row range",
+          "input": "{\"diameterIn\": 0.15625, \"diameterMmNominal\": 4, \"maxA\": 175, \"minA\": 90, \"optimumA\": 140, \"polarity\": \"DCEP\"}",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "name": "nominal diameter conversion",
+          "input": "{\"factor\": 25.4, \"in\": 0.1875}",
+          "expected": 4.8,
+          "actual": 4.8,
+          "passed": true
+        },
+        {
+          "name": "optimum inside same-row range",
+          "input": "{\"diameterIn\": 0.1875, \"diameterMmNominal\": 4.8, \"maxA\": 225, \"minA\": 140, \"optimumA\": 170, \"polarity\": \"DCEP\"}",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "name": "15 percent arithmetic, not approved settings",
+          "input": "{\"A\": 65, \"endpoint\": \"low\", \"reduction\": 0.15}",
+          "expected": 55.25,
+          "actual": 55.25,
+          "passed": true
+        },
+        {
+          "name": "15 percent arithmetic, not approved settings",
+          "input": "{\"A\": 100, \"endpoint\": \"optimum\", \"reduction\": 0.15}",
+          "expected": 85,
+          "actual": 85,
+          "passed": true
+        },
+        {
+          "name": "15 percent arithmetic, not approved settings",
+          "input": "{\"A\": 130, \"endpoint\": \"high\", \"reduction\": 0.15}",
+          "expected": 110.5,
+          "actual": 110.5,
+          "passed": true
+        },
+        {
+          "name": "printed deposition conversion",
+          "input": "{\"kg/lb\": 0.45359237, \"lb/h\": 1.6}",
+          "expected": 0.7,
+          "actual": 0.7,
+          "passed": true
+        },
+        {
+          "name": "certificate point is not sheet optimum",
+          "input": "{\"certificateA\": 160, \"sheetA\": 170}",
+          "expected": 10,
+          "actual": 10,
+          "passed": true
+        },
+        {
+          "name": "forum interval containment only",
+          "input": "{\"publishedA\": [65, 130], \"reportedA\": [76, 80]}",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "name": "forum interval containment only",
+          "input": "{\"publishedA\": [65, 130], \"reportedA\": [92, 110]}",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "name": "one endpoint publication, certificate excluded",
+          "input": "{\"certificateIsEndpointRange\": false, \"endpointPublications\": [\"612-A rev130809\"]}",
+          "expected": 1,
+          "actual": 1,
+          "passed": true
+        }
+      ],
+      "review20261216": {
+        "objective": "P2-S-12 morning depth: repair existing PR #153 current-range applicability and reproducible validation evidence; no new product research.",
+        "fieldQuestion": "Can the historical Pipemaster 60 range or its out-of-position footnote establish an automatic vertical-down setting?",
+        "answer": "No automatic position-specific setting follows from this review. Keep the published table and both notes visible. Resolve progression, joint and procedure applicability before treating a calculated reduction as a setting.",
+        "priorAccessAndVerification": "2026-12-13 retained as original handoff provenance; six original declared worked examples retained. This review executed 29 additional distinct checks.",
+        "primaryEvidence": [
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Pipemaster60.pdf#page=2",
+            "edition": "612-A, INDEX, Revision Date 130809 (Replaces 130607); historical 2013 sheet",
+            "pages": [
+              1,
+              2
+            ],
+            "access": "Official two-page PDF reopened, downloaded by curl and rendered with Poppler; actual sheets visually inspected 2026-12-16. Page 2 row alignment, DCEP, position footnote and footer confirmed.",
+            "sha256": "744323aa5b82ca7469bb3f4381e0efb730e3380122611be696449aa0b25c64b7"
+          },
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/certifications/PIPEMASTER_60TypCert.pdf#page=1",
+            "edition": "Tests May 9, 2016; generated December 1, 2016",
+            "pages": [
+              1
+            ],
+            "access": "Original manufacturer certificate PDF opened 2026-12-16; Test Settings rows distinguish a certificate point from published range endpoints. No independent production WPS qualification inferred."
+          }
+        ],
+        "positionPolicy": {
+          "dataCharacter": "Four historical unpaired published current ranges. Optimum column retained; no current/voltage pairing constructed.",
+          "display": "Product details may display the original table with both position notes and source link. For this evidence contract, numerical position-specific autofill remains held, including unknown progression.",
+          "calculation": "For arithmetic only, a 15 percent reduction means multiply by 0.85, not divide by 1.15: the 1/8-inch row becomes 55.25 / 85 / 110.50 A for low / optimum / high. These are calculated illustrations, not additional manufacturer endpoints or approved downhill settings.",
+          "openItem": "Manufacturer clarification or an applicable controlled procedure is needed to resolve the combined position/progression guidance. A blanket all-position capability label is not a position-specific setting."
+        },
+        "selectionContract": {
+          "scope": "Original evidence-only reference-selection model, not app code and not a universal requirement for classification-first browsing.",
+          "exactKeys": [
+            "manufacturer",
+            "product",
+            "classification",
+            "process",
+            "nominal diameter",
+            "polarity"
+          ],
+          "heldConditions": [
+            "mismatched or unknown required key",
+            "unlisted diameter",
+            "position-specific equipment setting",
+            "certificate point used as endpoint range",
+            "deposition voltage/rate paired with other currents"
+          ],
+          "nominalDiameter": "Use only manufacturer-listed inch/mm nominal aliases; 1/8 inch = 3.175 mm exactly and is listed nominally as 3.2 mm. Do not treat arbitrary nearby diameters as equivalent.",
+          "averagePolicy": "One comparable endpoint publication; retain publicationCount=1 and average=null. Certificate points, forum intervals and calculated reductions are excluded from endpoint averaging. Distinct future comparable publications must follow the repository SOP."
+        },
+        "forumRecheck": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=12477",
+          "access": "Original AWS public thread reopened 2026-12-16.",
+          "reported": "July 24, 2007 Sourdough suggested 92–110 A; August 20 jonesy70 reported 76–80 A. Thread asks about 1/8-inch E6010 on 2-inch pipe and discusses progression, but neither report establishes this Hobart product and all comparable conditions.",
+          "independentCheck": "Both intervals are numerically inside 65–130 A. This arithmetic does not verify weld quality, polarity, product identity or suitability; neither report enters guidance or averages."
+        },
+        "independentCheck": {
+          "command": "Save reproductionPython as pipemaster-check.py in the proposed repository root; run python pipemaster-check.py. Standard library only.",
+          "reproductionPython": "import json\nfrom decimal import Decimal, ROUND_HALF_UP\nfrom fractions import Fraction\nfrom pathlib import Path\n\nr=next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records'] if x['id']=='hobart-pipemaster-60-e6010-smaw-130809')\nout=[]\ndef check(name, inputs, expected, actual):\n    if isinstance(expected, (list, dict, bool)):\n        expected, actual = json.dumps(expected,sort_keys=True), json.dumps(actual,sort_keys=True)\n    out.append(dict(name=name,input=json.dumps(inputs,sort_keys=True),expected=expected,actual=actual,passed=expected==actual))\n\n# A reference-selection model only, independent of the application. No equipment preset.\ndef reference(query):\n    for key, value in [('manufacturer','Hobart Brothers'),('product','Pipemaster 60'),('classification','E6010'),('process','SMAW'),('polarity','DCEP')]:\n        if query.get(key)!=value:\n            return 'unmatched: no product-specific reference'\n    rows=[x for x in r['currentRanges'] if x['diameterIn']==query.get('diameterIn')]\n    if len(rows)!=1: return 'unmatched: no product-specific reference'\n    row=rows[0]\n    return [row['minA'],row['optimumA'],row['maxA'],'published reference only; position-specific setting held']\n\nq=dict(manufacturer='Hobart Brothers',product='Pipemaster 60',classification='E6010',process='SMAW',polarity='DCEP')\nexpected_rows=[(0.09375,40,50,70),(0.125,65,100,130),(0.15625,90,140,175),(0.1875,140,170,225)]\nfor diameter,lo,opt,hi in expected_rows:\n    query={**q,'diameterIn':diameter}\n    check('exact published row',query,[lo,opt,hi,'published reference only; position-specific setting held'],reference(query))\nfor changes in [{'polarity':'DCEN'},{'polarity':'AC'},{'polarity':None},{'product':'Pipemaster Pro-60'},{'manufacturer':'Lincoln Electric'},{'classification':'E7018'},{'process':'GTAW'},{'diameterIn':0.1},{'diameterIn':None}]:\n    query={**q,'diameterIn':0.125,**changes}\n    check('mismatched or unknown condition',query,'unmatched: no product-specific reference',reference(query))\nfor row in r['currentRanges']:\n    exact=Fraction(str(row['diameterIn']))*Fraction(254,10)\n    nominal=Decimal(str(float(exact))).quantize(Decimal('0.1'),rounding=ROUND_HALF_UP)\n    check('nominal diameter conversion',{'in':row['diameterIn'],'factor':25.4},row['diameterMmNominal'],float(nominal))\n    check('optimum inside same-row range',row,True,row['minA']<=row['optimumA']<=row['maxA'])\n# This arithmetic demonstrates the footnote only; it does not resolve progression applicability.\nfor name,value,expected in [('low',65,55.25),('optimum',100,85),('high',130,110.5)]:\n    calculated=Decimal(value)*(Decimal(1)-Decimal('0.15'))\n    independent=Fraction(value)*Fraction(85,100)\n    assert Fraction(str(calculated))==independent\n    check('15 percent arithmetic, not approved settings',{'endpoint':name,'A':value,'reduction':0.15},expected,float(calculated))\ncheck('printed deposition conversion',{'lb/h':1.6,'kg/lb':0.45359237},0.7,float((Decimal('1.6')*Decimal('0.45359237')).quantize(Decimal('0.1'),rounding=ROUND_HALF_UP)))\ncheck('certificate point is not sheet optimum',{'sheetA':170,'certificateA':160},10,170-160)\nfor lo,hi in [(76,80),(92,110)]:\n    check('forum interval containment only',{'reportedA':[lo,hi],'publishedA':[65,130]},True,65<=lo<=hi<=130)\ncheck('one endpoint publication, certificate excluded',{'endpointPublications':['612-A rev130809'],'certificateIsEndpointRange':False},1,r['publicationCount'])\nassert all(t['passed'] for t in out)\nPath('pipemaster-check-results.json').write_text(json.dumps(out,indent=2)+'\\n')\nprint(f'{len(out)}/{len(out)} independent checks passed; no position-specific setting approved.')\n",
+          "actual": "29/29 passed. Four exact source-table matches; nine unknown/mismatch rejections; four nominal conversions; four range-order checks; three 15-percent calculations cross-checked using exact fractions; deposition conversion; certificate distinction; two forum interval checks; one endpoint-publication count.",
+          "depositionConversion": "1.6 lb/h * 0.45359237 kg/lb = 0.725747792 kg/h; rounds to 0.7 kg/h at the printed precision. Retain published values, do not invent extra precision in the source.",
+          "limits": "Synthetic reference model only. No browser, application matcher, machine or physical Android tests in this research occurrence."
+        },
+        "preservation": "Fresh main 691ca26edba44a2d4abab9bf0189cb2ccba25980, settings blob 74f65aa5e43098e8cbce19dfebc930971c1afcf5. Preserve all 22 main settings records and four backlog entries. Retain latest main Lincoln 71 .052 reconciliation rather than restoring the older copy inherited by #153. Preserve the unique Pipemaster record and six original examples.",
+        "intendedConsumer": "Consumables index product details and future Welding Settings evidence card. Original manufacturer table can be shown as reference with conditions; no automatic numerical position-specific setting, machine preset, inferred pairs or qualification.",
+        "integrationAcceptance": "Reopen sources and current head; retain both position notes, data characters and unknowns; test exact matches and rejections, position/progression hold, offline phone display and saved-input preservation in integration-owned code before publication. Both exact-head CI logs plus post-merge push/live verification required.",
+        "state": "Submitted repair pending integration; not merged/live/offline-tested. Existing PR reused; app/cache unchanged.",
+        "reuse": "Original explanations, normalized factual values and independent arithmetic; links only for manufacturer sheets and forum. No third-party artwork or full sheet reproduced."
+      }
     }
   ],
   "backlog": [
