@@ -3187,6 +3187,1197 @@
         ],
         "nextStep": "For current regional-web disposition, obtain a readable manufacturer row or manufacturer clarification. Retain the historical conflict and excluded value meanwhile. Future app integration must use a separately reviewed consumer and exact setup matching."
       }
+    },
+    {
+      "id": "lincoln-blue-max-mig-308lsi-gmaw-202310",
+      "roadmapId": "P2-S-12",
+      "manufacturer": "Lincoln Electric",
+      "product": "Blue Max MIG 308LSi",
+      "classificationStandard": "AWS A5.9",
+      "classification": [
+        "ER308Si",
+        "ER308LSi"
+      ],
+      "process": "GMAW",
+      "polarity": "DCEP",
+      "positions": [
+        "All"
+      ],
+      "material": "Austenitic stainless steel including 304 and 304L",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=286",
+      "edition": "Lincoln Electric Welding Consumables Catalog C1.10, October 2023",
+      "section": "PDF pp. 285–286, F-30/F-31, Blue Max MIG 308LSi, Typical Operating Procedures. Issue on PDF p. 658.",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "integrationStatus": "reviewed knowledge evidence; short-circuit automatic matching held; index and calculator implementation pending",
+      "publications": [
+        {
+          "key": "sheet",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/de1c0fab010b49e59fd76be749ad4b0c?v=14358155#page=2",
+          "edition": "Lincoln Electric C6.10.11, April 2020",
+          "section": "p. 1 product scope, gases, sizes and classifications. p. 2 Typical Operating Procedures, short circuit and axial spray, note 7."
+        },
+        {
+          "key": "catalog",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=286",
+          "edition": "Lincoln Electric C1.10, October 2023",
+          "section": "F-30/F-31, PDF pp. 285–286, same product and operating blocks."
+        }
+      ],
+      "applicability": "Use the exact diameter, gas composition, transfer mode, DCEP, contact-tip-to-work distance and feed for the named wire. All positions is a product listing. The rows give no separate position or pass settings. For this sheet, note 7 estimates electrode extension as CTWD minus 1/8 in. A generic 308L label or unspecified tri-mix cannot establish a match. December 15 recheck found an unresolved short-circuit gas conflict in the 2020 sheet. Its p. 2 table composition is preserved, not selected as controlling guidance. Catalog note 6 and sheet note 7 both give the same ESO estimate. Row-specific position, travel, pass and measured current remain unknown.",
+      "units": {
+        "wfs": "in/min",
+        "wfsMMin": "m/min",
+        "approxAmps": "A",
+        "volts": "V",
+        "publishedRanges": "V",
+        "calculatedReference": "V",
+        "lbH": "lb/h",
+        "kgH": "kg/h",
+        "gasPercent": "%",
+        "diameterIn": "in",
+        "nominalDiameterMm": "mm",
+        "ctwdIn": "in",
+        "nominalCtwdMm": "mm"
+      },
+      "profiles": [
+        {
+          "id": "short-035",
+          "diameterIn": 0.035,
+          "nominalDiameterMm": 0.9,
+          "mode": "short circuit",
+          "gasPercent": {
+            "He": 90,
+            "Ar": 7.5,
+            "CO2": 2.5
+          },
+          "ctwdIn": 0.5,
+          "nominalCtwdMm": 13,
+          "points": [
+            {
+              "id": "short-035-120",
+              "wfs": 120,
+              "wfsMMin": 3,
+              "approxAmps": 55,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 19,
+                  "maxV": 20
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 19,
+                  "maxV": 20
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 19,
+                "meanMaxV": 20,
+                "sharedMinV": 19,
+                "sharedMaxV": 20,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 2,
+                "kgH": 0.9,
+                "unitConflict": false,
+                "calculationHold": false
+              }
+            },
+            {
+              "id": "short-035-180",
+              "wfs": 180,
+              "wfsMMin": 4.6,
+              "approxAmps": 85,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 19,
+                  "maxV": 20
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 19,
+                  "maxV": 20
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 19,
+                "meanMaxV": 20,
+                "sharedMinV": 19,
+                "sharedMaxV": 20,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 3,
+                "kgH": 1.4,
+                "unitConflict": false,
+                "calculationHold": false
+              }
+            },
+            {
+              "id": "short-035-230",
+              "wfs": 230,
+              "wfsMMin": 5.8,
+              "approxAmps": 105,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 20,
+                  "maxV": 21
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 20,
+                  "maxV": 21
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 20,
+                "meanMaxV": 21,
+                "sharedMinV": 20,
+                "sharedMaxV": 21,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 3.9,
+                "kgH": 1.8,
+                "unitConflict": false,
+                "calculationHold": false
+              }
+            },
+            {
+              "id": "short-035-300",
+              "wfs": 300,
+              "wfsMMin": 7.6,
+              "approxAmps": 125,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 20,
+                  "maxV": 21
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 20,
+                  "maxV": 21
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 20,
+                "meanMaxV": 21,
+                "sharedMinV": 20,
+                "sharedMaxV": 21,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 5,
+                "kgH": 2.3,
+                "unitConflict": false,
+                "calculationHold": false
+              }
+            },
+            {
+              "id": "short-035-350",
+              "wfs": 350,
+              "wfsMMin": 8.9,
+              "approxAmps": 140,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 21,
+                  "maxV": 22
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 21,
+                  "maxV": 22
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 21,
+                "meanMaxV": 22,
+                "sharedMinV": 21,
+                "sharedMaxV": 22,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 5.9,
+                "kgH": 2.7,
+                "unitConflict": false,
+                "calculationHold": false
+              }
+            },
+            {
+              "id": "short-035-400",
+              "wfs": 400,
+              "wfsMMin": 10.2,
+              "approxAmps": 160,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 22,
+                  "maxV": 23
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 22,
+                  "maxV": 23
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 22,
+                "meanMaxV": 23,
+                "sharedMinV": 22,
+                "sharedMaxV": 23,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 6.7,
+                "kgH": 3.1,
+                "unitConflict": false,
+                "calculationHold": false
+              }
+            }
+          ],
+          "gasBasis": "Operating-table header, sheet p. 2 and catalog PDF p. 286; product-wide position is not a row position.",
+          "automaticGuidanceHold": true,
+          "guidanceHoldReason": "Unresolved 2020 p. 1 O2 versus p. 2 CO2 gas conflict; see gasConflict."
+        },
+        {
+          "id": "short-045",
+          "diameterIn": 0.045,
+          "nominalDiameterMm": 1.1,
+          "mode": "short circuit",
+          "gasPercent": {
+            "He": 90,
+            "Ar": 7.5,
+            "CO2": 2.5
+          },
+          "ctwdIn": 0.5,
+          "nominalCtwdMm": 13,
+          "points": [
+            {
+              "id": "short-045-100",
+              "wfs": 100,
+              "wfsMMin": 2.5,
+              "approxAmps": 100,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 19,
+                  "maxV": 20
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 19,
+                  "maxV": 20
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 19,
+                "meanMaxV": 20,
+                "sharedMinV": 19,
+                "sharedMaxV": 20,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 2.8,
+                "kgH": 1.1,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "short-045-125",
+              "wfs": 125,
+              "wfsMMin": 3.2,
+              "approxAmps": 120,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 19,
+                  "maxV": 20
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 19,
+                  "maxV": 20
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 19,
+                "meanMaxV": 20,
+                "sharedMinV": 19,
+                "sharedMaxV": 20,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 3.5,
+                "kgH": 1.5,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "short-045-150",
+              "wfs": 150,
+              "wfsMMin": 3.8,
+              "approxAmps": 135,
+              "volts": 21,
+              "publishedDeposition": {
+                "lbH": 4.2,
+                "kgH": 1.7,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "short-045-175",
+              "wfs": 175,
+              "wfsMMin": 4.4,
+              "approxAmps": 140,
+              "volts": 21,
+              "publishedDeposition": {
+                "lbH": 4.8,
+                "kgH": 2,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "short-045-220",
+              "wfs": 220,
+              "wfsMMin": 5.6,
+              "approxAmps": 170,
+              "volts": 22,
+              "publishedDeposition": {
+                "lbH": 6.1,
+                "kgH": 2.6,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "short-045-250",
+              "wfs": 250,
+              "wfsMMin": 6.4,
+              "approxAmps": 175,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 22,
+                  "maxV": 23
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 22,
+                  "maxV": 23
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 22,
+                "meanMaxV": 23,
+                "sharedMinV": 22,
+                "sharedMaxV": 23,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 6.9,
+                "kgH": 2.9,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "short-045-275",
+              "wfs": 275,
+              "wfsMMin": 7,
+              "approxAmps": 185,
+              "publishedRanges": [
+                {
+                  "sourceKey": "sheet",
+                  "minV": 22,
+                  "maxV": 23
+                },
+                {
+                  "sourceKey": "catalog",
+                  "minV": 22,
+                  "maxV": 23
+                }
+              ],
+              "calculatedReference": {
+                "label": "Calculated average",
+                "count": 2,
+                "meanMinV": 22,
+                "meanMaxV": 23,
+                "sharedMinV": 22,
+                "sharedMaxV": 23,
+                "conflict": false,
+                "guidanceHold": true,
+                "guidanceHoldReason": "Arithmetic retained for the identical printed operating-table headers only; short-circuit gas applicability remains unresolved."
+              },
+              "publishedDeposition": {
+                "lbH": 7.6,
+                "kgH": 3.2,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            }
+          ],
+          "gasBasis": "Operating-table header, sheet p. 2 and catalog PDF p. 286; product-wide position is not a row position.",
+          "automaticGuidanceHold": true,
+          "guidanceHoldReason": "Unresolved 2020 p. 1 O2 versus p. 2 CO2 gas conflict; see gasConflict."
+        },
+        {
+          "id": "spray-035",
+          "diameterIn": 0.035,
+          "nominalDiameterMm": 0.9,
+          "mode": "axial spray",
+          "gasPercent": {
+            "Ar": 98,
+            "O2": 2
+          },
+          "ctwdIn": 0.5,
+          "nominalCtwdMm": 13,
+          "points": [
+            {
+              "id": "spray-035-400",
+              "wfs": 400,
+              "wfsMMin": 10.2,
+              "approxAmps": 180,
+              "volts": 22,
+              "publishedDeposition": {
+                "lbH": 6.7,
+                "kgH": 3.1,
+                "unitConflict": false,
+                "calculationHold": false
+              }
+            },
+            {
+              "id": "spray-035-425",
+              "wfs": 425,
+              "wfsMMin": 10.8,
+              "approxAmps": 190,
+              "volts": 23,
+              "publishedDeposition": {
+                "lbH": 7.1,
+                "kgH": 3.3,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-035-450",
+              "wfs": 450,
+              "wfsMMin": 11.4,
+              "approxAmps": 200,
+              "volts": 23,
+              "publishedDeposition": {
+                "lbH": 7.5,
+                "kgH": 3.5,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-035-475",
+              "wfs": 475,
+              "wfsMMin": 12.1,
+              "approxAmps": 210,
+              "volts": 23,
+              "publishedDeposition": {
+                "lbH": 8,
+                "kgH": 3.7,
+                "unitConflict": false,
+                "calculationHold": false
+              }
+            }
+          ],
+          "gasBasis": "Operating-table header, sheet p. 2 and catalog PDF p. 286; product-wide position is not a row position.",
+          "automaticGuidanceHold": false,
+          "guidanceHoldReason": "No gas conflict found for this profile; app consumer still requires its own matching and rejection review."
+        },
+        {
+          "id": "spray-045",
+          "diameterIn": 0.045,
+          "nominalDiameterMm": 1.1,
+          "mode": "axial spray",
+          "gasPercent": {
+            "Ar": 98,
+            "O2": 2
+          },
+          "ctwdIn": 0.5,
+          "nominalCtwdMm": 13,
+          "points": [
+            {
+              "id": "spray-045-240",
+              "wfs": 240,
+              "wfsMMin": 6.1,
+              "approxAmps": 195,
+              "volts": 23,
+              "publishedDeposition": {
+                "lbH": 6.6,
+                "kgH": 2.8,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-045-260",
+              "wfs": 260,
+              "wfsMMin": 6.6,
+              "approxAmps": 230,
+              "volts": 24,
+              "publishedDeposition": {
+                "lbH": 7.2,
+                "kgH": 3,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-045-300",
+              "wfs": 300,
+              "wfsMMin": 7.6,
+              "approxAmps": 240,
+              "volts": 24,
+              "publishedDeposition": {
+                "lbH": 8.3,
+                "kgH": 3.5,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-045-325",
+              "wfs": 325,
+              "wfsMMin": 8.3,
+              "approxAmps": 250,
+              "volts": 25,
+              "publishedDeposition": {
+                "lbH": 9,
+                "kgH": 3.8,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-045-360",
+              "wfs": 360,
+              "wfsMMin": 9.1,
+              "approxAmps": 260,
+              "volts": 25,
+              "publishedDeposition": {
+                "lbH": 10,
+                "kgH": 4.2,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            }
+          ],
+          "gasBasis": "Operating-table header, sheet p. 2 and catalog PDF p. 286; product-wide position is not a row position.",
+          "automaticGuidanceHold": false,
+          "guidanceHoldReason": "No gas conflict found for this profile; app consumer still requires its own matching and rejection review."
+        },
+        {
+          "id": "spray-1-16",
+          "diameterIn": 0.0625,
+          "nominalDiameterMm": 1.6,
+          "mode": "axial spray",
+          "gasPercent": {
+            "Ar": 98,
+            "O2": 2
+          },
+          "ctwdIn": 0.75,
+          "nominalCtwdMm": 19,
+          "points": [
+            {
+              "id": "spray-1-16-175",
+              "wfs": 175,
+              "wfsMMin": 4.4,
+              "approxAmps": 260,
+              "volts": 25,
+              "publishedDeposition": {
+                "lbH": 9.2,
+                "kgH": 4.3,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-1-16-200",
+              "wfs": 200,
+              "wfsMMin": 5.1,
+              "approxAmps": 310,
+              "volts": 26,
+              "publishedDeposition": {
+                "lbH": 10.5,
+                "kgH": 4.9,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-1-16-250",
+              "wfs": 250,
+              "wfsMMin": 6.4,
+              "approxAmps": 330,
+              "volts": 26,
+              "publishedDeposition": {
+                "lbH": 13.1,
+                "kgH": 6.2,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-1-16-275",
+              "wfs": 275,
+              "wfsMMin": 7,
+              "approxAmps": 360,
+              "volts": 27,
+              "publishedDeposition": {
+                "lbH": 14.4,
+                "kgH": 6.8,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            },
+            {
+              "id": "spray-1-16-300",
+              "wfs": 300,
+              "wfsMMin": 7.6,
+              "approxAmps": 390,
+              "volts": 28,
+              "publishedDeposition": {
+                "lbH": 15.8,
+                "kgH": 7.4,
+                "unitConflict": true,
+                "calculationHold": true
+              }
+            }
+          ],
+          "gasBasis": "Operating-table header, sheet p. 2 and catalog PDF p. 286; product-wide position is not a row position.",
+          "automaticGuidanceHold": false,
+          "guidanceHoldReason": "No gas conflict found for this profile; app consumer still requires its own matching and rejection review."
+        }
+      ],
+      "pointBasis": "Both publications report the same rows. Common values stored once. Published current is approximate. Only voltage ranges at identical conditions use equal publication weights, one per edition. Mean endpoints use full precision before display. Keep single voltages as individual points. No cross-feed average.",
+      "travelSpeed": null,
+      "gasFlow": null,
+      "corroboration": "The catalog repeats the sheet and supplies no independent physical test. For each deposition pair compare intervals after allowing ±0.05 in each printed unit. Hold if |kg/h − 0.45359237 × lb/h| exceeds 0.05 × (1 + 0.45359237). Agreement under rounding does not establish actual production output.",
+      "conversionSource": {
+        "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/MP/nbsmiscellaneouspub228.pdf#page=22",
+        "edition": "NBS Miscellaneous Publication 228, 44th National Conference on Weights and Measures, 1959",
+        "section": "International yard and pound agreement, printed p. 10, exact inch and pound definitions."
+      },
+      "conflicts": [
+        "19 of 27 deposition pairs fail the rounding test. Retain both values for source inspection. Neither column takes precedence. Do not derive travel from held rates.",
+        "2020 sheet p. 1 short-circuit gas is He90/Ar7.5/O2 2.5; its p. 2 rows and 2023 catalog pp. 285–286 use He90/Ar7.5/CO2 2.5. Hold both short-circuit profiles from automatic guidance, including all ten voltage averages. See gasConflict for exact provenance."
+      ],
+      "limitations": "No automatic equipment settings or WPS qualification. Keep operator inputs distinct from published references. No translation between gases or modes. No duty rating, measured current, extension adjustment to settings or travel inferred. Do not assign operating points to .030 in from spool availability.",
+      "fieldObservation": {
+        "sourceUrl": "https://www.reddit.com/r/Welding/comments/1efxwhh",
+        "section": "r/Welding, 5ft stainless steel weld. MIG, July 30–31 2024, indexed replies on gas and settings",
+        "reported": "Replies describe tri-mix, .035 in 308L and a 20.0 / 275 wire-speed reading. Interpreting the latter as IPM for a unit exercise only.",
+        "scope": "No verified brand, Si classification, exact gas percentages, or calibrated output. Exclude from source averages and setting recommendations.",
+        "currentReview": "Historical reported observation retained, not reverified on December 15: web open inaccessible; direct JSON request HTTP 403. Exact-URL web search returned unrelated results. Keep out of manufacturer averages and guidance. Next step: reread the public thread when accessible; the 275 IPM conversion below is explicitly hypothetical and independently checked."
+      },
+      "readiness": "Knowledge evidence only. Blue Max 308LSi is absent from the current v2.179 consumables index and Welding Settings product charts. This release does not add app cards or automatic outputs. Both short-circuit profiles and all ten calculated voltage averages are held for gas clarification; nineteen deposition pairs remain held for unit conflicts. Eight remaining deposition pairs are compatible under the rounding check only, not independently measured rates. Spray points remain exact-condition manufacturer evidence for a future reviewed consumer. No rotary/travel or machine-duty inference.",
+      "workedTests": [
+        {
+          "input": "PDF sheet vs catalog. Matching printed entries including block headers, conditions and numeric columns",
+          "expected": 201,
+          "actual": 201,
+          "passed": true
+        },
+        {
+          "input": "Unique profile/feed identifiers across five groups",
+          "expected": 27,
+          "actual": 27,
+          "passed": true
+        },
+        {
+          "input": "Ranges at matching feeds with two distinct publication keys and identical mean and overlap",
+          "expected": 10,
+          "actual": 10,
+          "passed": true
+        },
+        {
+          "input": "Printed single voltages kept as points without range averaging",
+          "expected": 17,
+          "actual": 17,
+          "passed": true
+        },
+        {
+          "input": "At .035 in and 400 IPM compare approximate amps in short circuit then axial spray. Gas and mode change, so keep separate",
+          "expected": [
+            160,
+            180
+          ],
+          "actual": [
+            160,
+            180
+          ],
+          "passed": true
+        },
+        {
+          "input": "At .035 in short circuit and 400 IPM average lows and highs from two publications, then intersect in volts",
+          "expected": [
+            22,
+            23,
+            22,
+            23
+          ],
+          "actual": [
+            22,
+            23,
+            22,
+            23
+          ],
+          "passed": true
+        },
+        {
+          "input": "Incompatible mass pairs by profile using independent interval endpoints at half the printed 0.1-unit increment",
+          "expected": [
+            0,
+            7,
+            2,
+            5,
+            5
+          ],
+          "actual": [
+            0,
+            7,
+            2,
+            5,
+            5
+          ],
+          "passed": true
+        },
+        {
+          "input": "Rows on deposition hold",
+          "expected": 19,
+          "actual": 19,
+          "passed": true
+        },
+        {
+          "input": ".045 in short circuit at 100 IPM, 2.8 lb/h converted to kg/h to four decimals vs printed kg/h",
+          "expected": [
+            1.2701,
+            1.1
+          ],
+          "actual": [
+            1.2701,
+            1.1
+          ],
+          "passed": true
+        },
+        {
+          "input": "Forum scenario assuming 275 in/min. Convert to m/min",
+          "expected": 6.985,
+          "actual": 6.985,
+          "passed": true
+        },
+        {
+          "input": "Exact .035 in short circuit rows at 275 IPM",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "input": "Diameter .030 in appears in packaging only. Operating profiles",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      ],
+      "integrationHistory": {
+        "originPR": 136,
+        "originHead": "f8e833611057a829ca5bd31ed4b65c226c2ba865",
+        "reviewBase": "e27659c92ccddab6040052114b05106c2d025ab9",
+        "reviewBaseSettingsBlob": "150b7ae696db19d999d9991921fa5688fa3f6b2c",
+        "originalAccessedOn": "2026-12-12",
+        "originalVerifiedOn": "2026-12-12",
+        "originalWorkedTestsNote": "Original submission checks retained below as historical evidence. The 201-entry claim is not counted as a newly executed check. December 15 integration replay is separately identified."
+      },
+      "gasConflict": {
+        "status": "unresolved across publication sections",
+        "evidence": [
+          {
+            "sourceKey": "sheet",
+            "section": "p. 1 Shielding Gas, short circuiting transfer",
+            "gasPercent": {
+              "He": 90,
+              "Ar": 7.5,
+              "O2": 2.5
+            }
+          },
+          {
+            "sourceKey": "sheet",
+            "section": "p. 2 Typical Operating Procedures, both short-circuit blocks",
+            "gasPercent": {
+              "He": 90,
+              "Ar": 7.5,
+              "CO2": 2.5
+            }
+          },
+          {
+            "sourceKey": "catalog",
+            "section": "PDF p. 285 / F-30 Shielding Gas and p. 286 / F-31 both short-circuit blocks",
+            "gasPercent": {
+              "He": 90,
+              "Ar": 7.5,
+              "CO2": 2.5
+            }
+          }
+        ],
+        "decision": "The later catalog agrees with the operating tables but does not erase the 2020 sheet conflict. Retain the row-header CO2 composition as transcription, not a resolution. Hold both short-circuit profiles and their calculated voltage averages from automatic matching and guidance until manufacturer clarification. Never translate O2 to CO2. Axial spray 98Ar/2O2 is consistent in the inspected sources.",
+        "nextAction": "Request or locate Lincoln clarification or a corrected dated product sheet tying the short-circuit gas to these operating rows."
+      },
+      "reuseTerms": "Manufacturer publications are linked at the original publisher. Catalog states all rights reserved. This record contains factual numeric transcription and original checking explanations; no PDF, sheet image or manufacturer drawing is redistributed.",
+      "sourceAccessReview": [
+        {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/de1c0fab010b49e59fd76be749ad4b0c?v=14358155#page=2",
+          "method": "TLS-verified curl, pdftotext and visual sheet inspection",
+          "result": "HTTP success, both pages inspected; issue 04/20 on p. 2"
+        },
+        {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=286",
+          "method": "TLS-verified curl, pdftotext and visual sheet inspection",
+          "result": "HTTP success; pp. 285–286 inspected; C1.10 10/23 confirmed at PDF p. 658"
+        },
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/MP/nbsmiscellaneouspub228.pdf#page=22",
+          "method": "web open",
+          "result": "Internal Error; not accessible via this tool"
+        },
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/MP/nbsmiscellaneouspub228.pdf#page=22",
+          "method": "TLS-verified curl and pdftotext PDF p. 22 / printed p. 10",
+          "result": "HTTP success; exact inch and pound definitions read"
+        },
+        {
+          "url": "https://www.reddit.com/r/Welding/comments/1efxwhh",
+          "method": "web open",
+          "result": "Internal Error; not accessible via this tool"
+        },
+        {
+          "url": "https://www.reddit.com/r/Welding/comments/1efxwhh.json?limit=100",
+          "method": "TLS-verified curl",
+          "result": "HTTP 403; curl exit 22"
+        }
+      ],
+      "integrationWorkedTests": [
+        {
+          "input": "December 15 integration: numeric row tuples manually transcribed from sheet p. 2 and catalog PDF p. 286; seven numeric fields per row",
+          "expected": 27,
+          "actual": 27,
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: matching complete dual-publication voltage ranges with independently recalculated endpoint means and overlap",
+          "expected": 10,
+          "actual": 10,
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: single-voltage points without fabricated ranges",
+          "expected": 17,
+          "actual": 17,
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: Decimal interval-disjoint deposition pairs by profile, using ±0.05 in each printed mass-rate unit",
+          "expected": [
+            0,
+            7,
+            2,
+            5,
+            5
+          ],
+          "actual": [
+            0,
+            7,
+            2,
+            5,
+            5
+          ],
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: all nineteen disjoint deposition pairs retain both units and holds",
+          "expected": 19,
+          "actual": 19,
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: WFS inch/metric intervals disjoint at half printed increments (0.5 IPM, 0.05 m/min)",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: hypothetical 275 in/min × exact 0.0254 m/in, no interpolated operating settings",
+          "expected": 6.985,
+          "actual": 6.985,
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: 2.8 lb/h × exact 0.45359237 kg/lb, compared to printed 1.1 kg/h",
+          "expected": [
+            1.270058636,
+            1.1
+          ],
+          "actual": [
+            1.270058636,
+            1.1
+          ],
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: .045 in short circuit 100 IPM converted low lb/h interval endpoint exceeds printed high kg/h interval endpoint",
+          "expected": [
+            1.2473790175,
+            1.15
+          ],
+          "actual": [
+            1.2473790175,
+            1.15
+          ],
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: short-circuit profile holds for unresolved gas conflict; spray profiles remain separate",
+          "expected": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "actual": [
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: all ten short-circuit voltage averages withheld from automatic guidance",
+          "expected": 10,
+          "actual": 10,
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: same .035 in and 400 IPM remains different gas/mode references at approximate current",
+          "expected": [
+            160,
+            180
+          ],
+          "actual": [
+            160,
+            180
+          ],
+          "passed": true
+        },
+        {
+          "input": "December 15 integration: no exact .035 in short-circuit 275 IPM row and no .030 in operating profile",
+          "expected": [
+            0,
+            0
+          ],
+          "actual": [
+            0,
+            0
+          ],
+          "passed": true
+        }
+      ],
+      "independentMethod": "Decimal arithmetic and independent row transcription executed December 15. Units use NBS exact conversions. Deposition rounding intervals assume nearest 0.1 in each printed unit, a compatibility screen only. WFS intervals assume nearest integer IPM and nearest 0.1 m/min; nominal size/CTWD labels are preserved rather than treated as exact metric geometry. Historical 201-entry claim is not counted in this replay.",
+      "releaseReview20261215T2200Chicago": {
+        "roadmapId": "P2-S-12",
+        "scheduledFor": "2026-12-15T22:00:00-06:00",
+        "originPR": 136,
+        "reviewedHead": "190358f08d6984999e7c57ee8405e696473e92ba",
+        "reviewBase": "ece7c24b6e08acbd4069ee9ffc44ba2a77ba8eb5",
+        "reviewBaseSettingsBlob": "150b7ae696db19d999d9991921fa5688fa3f6b2c",
+        "sourceAccess": "December 15, 2026 Chicago: both original manufacturer PDFs downloaded with TLS-verified curl; operating sheets visually inspected and all 27 numeric row tuples independently transcribed/replayed against PDF p. 2 and p. 286. Issue dates 04/20 and 10/23 retained. NBS MP228 PDF p.22 exact conversion definitions reopened using TLS curl/pdftotext.",
+        "applicability": "Product-wide All positions does not establish a row-specific position or pass. Preserve DCEP, nominal diameter, transfer mode, gas and CTWD per profile. No inferred travel speed, duty limit or WPS qualification.",
+        "releaseScope": "Knowledge evidence only; no app/index/settings consumer in v2.179. All short-circuit guidance, ten calculated voltage averages and nineteen conflicting deposition pairs remain held. No app/cache change.",
+        "sourceConflicts": "2020 general short-circuit gas block O2 versus operating-table CO2 remains unresolved. 2023 corroborates operating header, not a manufacturer clarification of the 2020 discrepancy. Both deposition units retained without choosing precedence.",
+        "preservation": "All 20 base records/backlog and prior original/03:00 evidence preserved. Original 201-entry claim and prior 13 tests are historical; this occurrence executed the 13 checks below.",
+        "workedChecks": [
+          {
+            "input": "2026-12-15 22:00 replay: 27 source tuples from each original PDF and register, seven numeric fields per row",
+            "expected": 27,
+            "actual": 27,
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: equal publication weighting of complete voltage endpoints and common overlap",
+            "expected": 10,
+            "actual": 10,
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: single-voltage points retained without invented endpoints",
+            "expected": 17,
+            "actual": 17,
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: mass intervals disjoint at half each printed 0.1-unit increment by profile",
+            "expected": [
+              0,
+              7,
+              2,
+              5,
+              5
+            ],
+            "actual": [
+              0,
+              7,
+              2,
+              5,
+              5
+            ],
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: all conflicting deposition values retain calculation holds",
+            "expected": 19,
+            "actual": 19,
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: wire feed intervals disjoint at half printed increments",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: hypothetical 275 IPM x 0.0254, no operating interpolation",
+            "expected": 6.985,
+            "actual": 6.985,
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: 2.8 lb/h converted versus printed kg/h",
+            "expected": [
+              1.270058636,
+              1.1
+            ],
+            "actual": [
+              1.270058636,
+              1.1
+            ],
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: converted low imperial endpoint exceeds high metric endpoint",
+            "expected": [
+              1.2473790175,
+              1.15
+            ],
+            "actual": [
+              1.2473790175,
+              1.15
+            ],
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: gas-conflicted short-circuit profiles held",
+            "expected": [
+              true,
+              true,
+              false,
+              false,
+              false
+            ],
+            "actual": [
+              true,
+              true,
+              false,
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: all calculated short-circuit means held",
+            "expected": 10,
+            "actual": 10,
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: same diameter and WFS has different gas/mode currents",
+            "expected": [
+              160,
+              180
+            ],
+            "actual": [
+              160,
+              180
+            ],
+            "passed": true
+          },
+          {
+            "input": "2026-12-15 22:00 replay: no exact .035 275-IPM row and no .030 operating profile",
+            "expected": [
+              0,
+              0
+            ],
+            "actual": [
+              0,
+              0
+            ],
+            "passed": true
+          }
+        ],
+        "consumerNextAction": "Separate integration development must implement reviewed-record matching, gas/diameter/mode/CTWD and unknown/rejection tests plus phone offline/save tests before calculator publication; obtain manufacturer gas clarification first for short-circuit data."
+      }
     }
   ],
   "backlog": [
