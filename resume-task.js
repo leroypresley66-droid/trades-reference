@@ -19,6 +19,7 @@ const calculatorTasks = (() => {
       'fitAdjustmentB','fitDepthB','fitTB','fitDistance','fitGap'],
     weldSettingsCard: ['industrialMachine','industrialProcess','industrialMaterial','industrialThickness',
       'industrialSource','indWire','indGas','indPol','indCTWD','indPos','recJoint','recLeg','recEff'],
+    scaleSpeedCard: ['scaleUnit','scaleMode','scalePlate','scalePath','scaleSpeed','scaleDistance','scaleSeconds'],
     headCard: ['headFlow','headDensity'],
     hydVelocityCard: ['hvUnits','hvMode','hvId','hvValue']
   };

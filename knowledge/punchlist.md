@@ -2,6 +2,14 @@
 
 Baseline: December 3, 2026. Status values: pending, implemented, tested, independently validated, blocked. Do not promote without evidence. Integration owns this file; research streams own domain registers.
 
+## December 16 · Manual user-requested plate / weld speed conversion · P2-A-06
+
+Candidate v2.182 / trades-v2182 adds Automation → Plate scale ↔ weld-path speed, beside the existing rotary positioner tools. User's editable23¼in plate example is separate from actual weld-path diameter. Both rotate at one RPM without slip: weld speed=plate speed×weld diameter/plate diameter; reverse finds required plate-scale speed. Timed plate distance, sharedRPM, revolution time, unit-preserving in/mm conversion and zero/stopped handling are included. No welding setting, root-fill geometry or procedure qualification is inferred.
+
+NASA Glenn, Angular Displacement, Velocity, Acceleration (updated2021-05-13), original https://www.grc.nasa.gov/www/k-12/airplane/angdva.html reopened: v=ωr at common angular speed. Original ratio derivation and text; no source artwork copied.21independent conversion/domain checks passed. New desktop/phone360×800 offline scenarios check both directions, user examples, timed distance, metric equivalence, invalid/missing/zero inputs, stale result removal, mixed-fraction23¼ entry, resumed draft and exact job-copy reopening with prior notes/folders preserved.
+
+Uses existing last-task and job-folder save/backup structures; adds no migration or equipment preset. Final exact-head CI, merge/push/publication and deployed offline evidence belong in issue#20. This is a manual request, separate from scheduled outcome counts; no schedule, stream owner, weekly audit or December10/20review changed.
+
 ## December 16 · Welding Settings explicit CTWD correction · P2-S-12
 
 Candidate v2.181 / trades-v2181 requires an explicit `1 in` CTWD selection before displaying the nine reviewed Lincoln 71 .052 in C25/DCEP source rows. The prior consumer permitted an unspecified CTWD and appended a general 3/4–1 in note. A browser regression reproduced that blank-selection defect before the one-condition correction. The app does not fill an actual CTWD or change any user setting. This source-specific requirement is separate from solid-wire ER70S-6 root settings and other products.
