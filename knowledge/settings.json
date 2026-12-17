@@ -1186,9 +1186,9 @@
       "section": "PDF p.2, Recommended welding conditions and deposition rate",
       "edition": "October 2022",
       "accessedOn": "2026-12-08",
-      "verifiedOn": "2026-12-08",
+      "verifiedOn": "2026-12-15",
       "verificationStatus": "source-checked; original tables visually checked",
-      "integrationStatus": "pending independent technical validation",
+      "integrationStatus": ".045 numeric tuples and arithmetic rechecked; consumer provenance review pending; no physical production validation",
       "process": "FCAW-G",
       "product": "Kobelco FRONTIARC-711",
       "classification": [
@@ -1282,7 +1282,7 @@
       ],
       "evidenceType": "published approximate paired settings and deposition rows",
       "limitations": "Gas-specific voltage adjustment applies only to this product. No separately measured C25 current or deposition curve, travel speed, bead area, pass-specific range or qualification; do not assume CO2 deposition rate independently validated for C25. Do not extrapolate or treat ranges as a class-wide mapping. Uploaded historical version says voltage measured at feeder. Historical and 2022 sources differ for 1/16 in 190 IPM stick-out, excluded here. At 265 IPM neither .045 neighboring row is an exact match. Weldcote .045 ranges and Lincoln 71A85/HD-M paired data are different products; do not pool them.",
-      "readiness": "Reference only pending independent technical validation, not automatic setpoint recommendation.",
+      "readiness": "Evidence repair for integration. Existing .045 CO2/C25 chart consumers require clear labels distinguishing published CO2-linked rows and manufacturer-adjusted C25 voltage from separately measured C25 performance. Preserve source-term stick-out, unknown row position/transfer/joint/travel and edition-specific voltage measurement point. Conditional deposited-mass example is not an automatic recommended travel setting or a machine duty rating.",
       "workedTests": [
         {
           "input": "Five .045 rows from uploaded older FRONTIARC-711 p2 compared with manufacturer October 2022 p2",
@@ -1300,7 +1300,148 @@
           "status": "illustrative mass balance only; not a prescribed travel speed"
         }
       ],
-      "corroboration": "User-uploaded historical FRONTIARC-711 three-page brochure p2, visually inspected; manufacturer 2022 PDF p2 visually inspected. Both agree in .045 rows."
+      "corroboration": "User-uploaded historical FRONTIARC-711 three-page brochure p2, visually inspected; manufacturer 2022 PDF p2 visually inspected. Both agree in .045 rows.",
+      "review20261215": {
+        "originalVerifiedOn": "2026-12-08",
+        "objective": "P2-S-12/P2-A-06 depth: close independent arithmetic and provenance gap without changing published points",
+        "sourceAccess": "Original publisher two-page PDF downloaded with TLS verification; p.2 rendered and visually inspected; Oct.2022 printed at bottom. Historical manufacturer-authored two-page copy hosted by Gas Innovations read as text; no date/revision established for that copy.",
+        "historicalCorroborationUrl": "https://gasinnovations.com/wp-content/uploads/Frontiarc-711.pdf#page=2",
+        "historicalScope": "This hosted manufacturer document explicitly says DCEP and voltage measured at feeder. The 2022 sheet does not repeat those footnotes; preserve edition scope, do not silently transfer voltage measurement location to a measured arc-energy input. It corroborates all five .045 tuples. It does not resolve the different user-uploaded1/16 history.",
+        "wireMeasurement": {
+          "sourceTerm": "Wire Stick-Out",
+          "valueIn": 0.75,
+          "convertedMm": 19.05,
+          "limits": "No row-specific arc-gap/contact-tip sketch or CTWD definition on this sheet. Preserve source term and do not auto-fill a CTWD field from it. No numeric generic extension adjustment adopted.",
+          "generalReference": "https://www.kobelco-welding.jp/education-center/Fundamentals/Fundamentals03.html",
+          "section": "Section8 Wire extension; undated manufacturer educational page; qualitative evidence that extension affects performance, not FRONTIARC-specific bounds."
+        },
+        "c25Provenance": "The2022 instruction explicitly changes voltage by2 V for75Ar/25CO2; the page has no separately labeled measured C25 deposition/current series. Keep the adjustment labeled. Any reused rate/current is a table-derived comparison, not independently measured C25 performance. Do not infer travel, bead area, qualification or machine duty from the voltage adjustment.",
+        "consumerFinding": {
+          "file": "wire-charts.js",
+          "blob": "c577474b9bb96204ce6c9dc5e19e761f43734cec",
+          "base": "e27659c92ccddab6040052114b05106c2d025ab9",
+          "observation": "front25 copies amperage and deposited-rate columns from frontRows while lowering only voltage endpoints. That is the existing chart behavior. Integration should expose the inherited/table-derived provenance and review uses of this rate, rather than label it a separately measured C25 series.",
+          "availability": "Existing FRONTIARC charts already live in app code; this register repair adds evidence only and does not change that behavior.",
+          "tests": "Five isolated existing app chart checks executed in Node VM; unrelated chart-constructor dependencies stubbed; no full app or offline browser pass claimed."
+        },
+        "formulaEvidence": {
+          "primarySource": "https://www.twi-global.com/technical-knowledge/job-knowledge/welding-costs-continued-097?vAction=swpTextOnly",
+          "section": "TWI Job Knowledge97, Gene Mathers, opening deposition-rate definition and weigh/deposit/reweigh method; undated page",
+          "formula": "Original dimensional mass balance: R=60*rho*A*v; v=R/(60*rho*A). R deposited lb per arc-hour; rho deposit lb/in3; A deposited area per pass in2; v in/min.",
+          "assumptions": "Uniform net deposited cross-section, supplied deposit density, applicable steady deposited rate. No extra recovery factor after a deposited rate. No dilution, penetration or whole-joint area assumed. This is a conditional arithmetic example, not a production speed/WPS.",
+          "fieldValidation": "Record plate masses before/after and actual arc-on duration under the exact product/gas/setup; keep cleaning and scale resolution controlled. No such physical trial was run here."
+        },
+        "communityLead": {
+          "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=10280",
+          "contributor": "J.Fitz",
+          "date": "2016-10-11",
+          "section": "15:09 reply",
+          "reported": "Reported thin-tube burnthrough and a work distance near1/4 in; other replies used stickout/CTWD loosely.",
+          "status": "Unverified field observation with different self-shielded wire, process and equipment. It motivates measurement-endpoint clarity only; no setting, diagnosis or voltage correction transferred. Forum attachment rights unknown; link only."
+        },
+        "averaging": "Only one dated identified publication is used for operating ranges; the undated hosted copy is corroboration with unestablished publication identity, not an additional weighted edition. No fabricated averaged range.",
+        "sourceErrors": [
+          {
+            "url": "https://www.twi-global.com/technical-knowledge/job-knowledge/measurement-of-fillet-welds-065",
+            "error": "Web open Internal Error / not accessible; not relied on",
+            "nextAction": "Use retrieved TWI Job Knowledge97 for deposited-rate definition; geometric area remains an explicit synthetic user input."
+          }
+        ],
+        "discoveryNote": "The initially opened Kobelco ABC_2005-03 page concerned stainless rust, not this objective, and was discarded without adopting its content."
+      },
+      "independentChecks20261215": [
+        {
+          "input": "Five source .045 rows: WFS, current, CO2 voltage endpoints, deposited lb/h, source-term stick-out inches",
+          "expected": "[[140, 120, 23, 26, 4, 0.75], [200, 160, 25, 28, 6, 0.75], [290, 200, 27, 30, 8, 0.75], [330, 220, 27, 30, 9, 0.75], [400, 250, 28, 30, 10.5, 0.75]]",
+          "actual": "[[140, 120, 23, 26, 4, 0.75], [200, 160, 25, 28, 6, 0.75], [290, 200, 27, 30, 8, 0.75], [330, 220, 27, 30, 9, 0.75], [400, 250, 28, 30, 10.5, 0.75]]",
+          "passed": true
+        },
+        {
+          "input": "Manufacturer C25 adjustment: subtract2 V from each endpoint; no averaging or other-product transfer",
+          "expected": "[[21, 24], [23, 26], [25, 28], [25, 28], [26, 28]]",
+          "actual": "[[21, 24], [23, 26], [25, 28], [25, 28], [26, 28]]",
+          "passed": true
+        },
+        {
+          "input": "Synthetic8 lb/h deposited, area0.05 in2, assumed density0.283 lb/in3: mass balance in/min",
+          "expected": 9.422850412249705,
+          "actual": 9.422850412249705,
+          "passed": true
+        },
+        {
+          "input": "Independent inverse60*rho*A*v recovers8 lb/h",
+          "expected": 8,
+          "actual": 8.0,
+          "passed": true
+        },
+        {
+          "input": "Doubling user-supplied deposited area to0.10 in2 halves the conditional speed",
+          "expected": 4.711425206124853,
+          "actual": 4.7114252061248525,
+          "passed": true
+        },
+        {
+          "input": "Continuous60s at8 lb/h: deposited lb, not elapsed completion productivity",
+          "expected": 0.13333333333333333,
+          "actual": 0.13333333333333333,
+          "passed": true
+        },
+        {
+          "input": "Zero deposited area rejected",
+          "expected": "unavailable",
+          "actual": "unavailable",
+          "passed": true
+        },
+        {
+          "input": "Unknown deposit density rejected",
+          "expected": "unavailable",
+          "actual": "unavailable",
+          "passed": true
+        },
+        {
+          "input": "Source0.75 in stick-out converted to mm without relabeling as CTWD",
+          "expected": 19.05,
+          "actual": 19.05,
+          "passed": true
+        },
+        {
+          "input": "No exact .045 manufacturer row at265 IPM",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "input": "Isolated existing app chart: CO2 .045 290 IPM at27 V",
+          "expected": "[200,27,30,8,false]",
+          "actual": "[200,27,30,8,false]",
+          "passed": true
+        },
+        {
+          "input": "Isolated existing app chart: C25 .045 290 IPM at25 V",
+          "expected": "[200,25,28,8,false]",
+          "actual": "[200,25,28,8,false]",
+          "passed": true
+        },
+        {
+          "input": "Existing app carries same deposited-rate column into all five C25 rows; observed behavior, not separate measured C25 evidence",
+          "expected": "[4,6,8,9,10.5]",
+          "actual": "[4,6,8,9,10.5]",
+          "passed": true
+        },
+        {
+          "input": "Existing lookup rejects feed below140 IPM",
+          "expected": "[140,400]",
+          "actual": "[140,400]",
+          "passed": true
+        },
+        {
+          "input": "Existing lookup rejects feed above400 IPM",
+          "expected": "[140,400]",
+          "actual": "[140,400]",
+          "passed": true
+        }
+      ],
+      "historicalWorkedTestsNote": "Original workedTests retained as historical assertions; their status strings are not newly executed test counts. Fifteen explicit expected/actual checks were executed in the December15 review."
     },
     {
       "id": "lincoln-techrod-308-308l-16-smaw-202508",
