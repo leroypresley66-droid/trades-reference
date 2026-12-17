@@ -27,6 +27,19 @@ const consumableIndex = (() => {
     return link;
   }
 
+  function appendAverageCalculation(parent, lows, highs, unit) {
+    const count = lows.length;
+    const explain = (label, values) => {
+      const sum = values.reduce((total, value) => total + value, 0);
+      const mean = +(sum / count).toFixed(2);
+      return label + ': (' + values.join(' + ') + ') = ' + sum +
+        '; ' + sum + ' / ' + count + ' = ' + mean + ' ' + unit;
+    };
+    parent.append(element('p', 'Average calculation · ' + explain('Lower endpoints', lows)),
+      element('p', explain('Upper endpoints', highs)),
+      element('p', 'Equal weight per distinct publication. Round only the result; this calculated reference does not override a WPS or manufacturer limit.'));
+  }
+
   function addEntry(title, context, keywords, headers, rows, url) {
     const panel = document.createElement('details');
     panel.append(element('summary', title), element('p', context));
@@ -142,6 +155,7 @@ const consumableIndex = (() => {
       section.append(element('p', 'Calculated average ' + low + '–' + high + ' A'),
         element('p', (conflict ? 'Published ranges differ. ' : 'Published ranges agree. ') +
           (start > end ? 'No common range.' : 'Common overlap ' + start + '–' + end + ' A')));
+      appendAverageCalculation(section, lows, highs, 'A');
     }
     for (const {table, row} of sources) {
       const line = element('div', row.minA + '–' + row.maxA + ' A · ');
