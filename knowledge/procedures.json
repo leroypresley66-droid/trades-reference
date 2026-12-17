@@ -192,7 +192,7 @@
       "section": "SSTD pp.8–12, WPS 8.1 and PQR 8.2",
       "edition": "SSTD-8070-0137-WELD Rev B effective 2024-10-07; PQR AWS D1.1:2010, dated 2014-02-03",
       "accessedOn": "2026-12-09",
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-15",
       "verificationStatus": "source-checked",
       "type": "historical linked WPS/PQR reference",
       "applicability": "NASA SSC structural carbon steel; semi-automatic FCAW; flat position only, with the joint and thermal controls in the published WPS. Not process piping or automatic rotary qualification.",
@@ -294,7 +294,111 @@
       "evidence": "Official PDF pages 8–12 visually inspected; WPS identifies supporting PQR, which includes coupon variables and test summary. Arithmetic independently recalculated tensile stress from reported loads/areas. No signatures or personal identifiers reproduced.",
       "corroboration": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0137-WELD",
       "limitations": "Public NASA catalog currently displays Rev A 2019; linked PDF displays Rev B 2024; verify applicable revision with issuing office. PQR ranges are aggregate, not paired pass points; pass attachment not retrieved. No heat input without actual current; no transfer to .045 rotary, pressure piping, unbacked root or another contractor. Not independently established qualification.",
-      "readiness": "Historical evidence only; do not use for automatic setpoints or qualification."
+      "readiness": "Historical linked WPS/PQR research evidence only. Display source-specific preheat/interpass, Note E maintenance and PWHT fields separately after integration review. Preserve WPS500F versus PQR actual442F; resolve controlled revision and thermal timing before any job use. No generic default, setpoint autofill, qualified range or automatic start authorization.",
+      "thermalReview20261215": {
+        "objective": "P2-W-01/P2-W-08 depth: complete historical NASA thermal provenance and prevent WPS/PQR field collapse",
+        "sourceFileSha256": "c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd",
+        "sourcePages": "NASA SSTD-8070-0137-WELD Rev.B, effective October7,2024; PDF/printed p8 WPS thermal rows, p9 Note E and PWHT block, p11 original PQR PREHEAT/PWHT fields. Local images of all three sheets inspected December15.",
+        "originalVerifiedOn": "2026-12-09",
+        "numericFinding": "The original320F minimum is correct, not an OCR extra zero. WPS p8 specifies320F minimum preheat/interpass and500F maximum interpass. PQR p11 records320F preheat minimum,320F interpass minimum and442F interpass maximum.",
+        "maintenanceInstruction": {
+          "source": "WPS p9 Note E",
+          "temperatureF": 320,
+          "durationHours": 2.5,
+          "paraphrase": "Note E directs maintaining320F for2.5 hours, recording applicable continuous or special heating, and slow cooling to ambient immediately after the final pass.",
+          "openTiming": "The note does not explicitly identify a timer start, measurement location or recording interval. Do not invent a post-weld hold sequence, combine unspecified hot time, or assert that elapsed time alone fulfills it. Obtain the controlled thermal plan/issuing authority interpretation.",
+          "pwhtSeparation": "The WPS p9 PWHT temperature/time fields say None; PQR p11 PWHT fields say N/A. Preserve these separately from Note E; do not relabel maintenance as a prescribed PWHT cycle or delete Note E because PWHT is None."
+        },
+        "pqrThermalAsRecorded": {
+          "minimumPreheatF": 320,
+          "minimumInterpassF": 320,
+          "maximumInterpassF": 442,
+          "postweldHeatTreatment": "N/A"
+        },
+        "envelopeDecision": "The different WPS500F and PQR recorded442F maxima are source facts, not proof of an invalid WPS or an instruction to change its limit. A PQR reports a test coupon; determining permitted WPS qualification range requires the applicable controlled code edition and responsible organization review. Keep the original forms and explanation visible; neither silently replace500 with442 nor treat500 as a measured PQR temperature.",
+        "fieldChecklist": [
+          "Identify the approved WPS number/revision, supporting PQR and construction/code basis before using any thermal value. This is a structural SSC reference, not a pressure-piping or Section IX authorization.",
+          "Record preheat minimum, minimum/maximum interpass, maintenance instructions and PWHT in separate fields, with exact source page and units. Preserve None, N/A and unknown distinctly.",
+          "Obtain the approved maintenance timing and measurement plan before treating2.5h as an executable thermal cycle. Retain actual measurement location/method, instrument identification, timestamps and temperature history; resolve excursions with the responsible welding authority.",
+          "Keep WPS specified bounds separate from PQR actual test values. Reconcile differences through controlled evidence; a unit or numeric range check cannot certify qualification."
+        ],
+        "currentSourceConflict": "NASA public index still displays Rev.A dated July1,2019 while its linked released13-page PDF displays Rev.B with effective date October7,2024. Retrieval does not resolve controlled applicability. Keep issuer confirmation open.",
+        "drawingEvidence": {
+          "publisher": "NASA John C. Stennis Space Center; original laboratory PQR embedded in official released SSTD",
+          "document": "NASA-A36-FCAW(A), revision0 dated February3,2014",
+          "sheet": "PDF/printed p11 of13; PQR joint sketch, no separate drawing number visible",
+          "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=11",
+          "units": "in; angle degrees",
+          "shownDimensions": "Single-V backed coupon:1/4in root opening,1/8in face,45-degree groove angle;1.250in coupon thickness in base-metal fields.",
+          "applicability": "Historical tested coupon geometry only; not an approved new job drawing or thermal sampling-location sketch.",
+          "missingDimensions": "No general fit-up tolerance, bevel-length dimension, sensor position, thermal footprint or hold-start definition on this sheet.",
+          "reuse": "Original publisher link only. No images, signatures or personal identifiers reproduced."
+        },
+        "deduplication": "PR183 is the separate generic ISO13916/TWI thermal-measurement evidence checklist; this repair stays on the existing NASA linked WPS/PQR record and adds the missing Note E/PQR facts and worked comparisons. No duplicate record or generic temperature rule.",
+        "communitySearch": "Targeted public forum preheat/interpass/hold search returned no usable matching discussion. No contributor report or setting was invented or promoted."
+      },
+      "independentThermalChecks20261215": [
+        {
+          "input": "WPS minimum320F converted to C",
+          "expected": 160,
+          "actual": 160.0,
+          "passed": true
+        },
+        {
+          "input": "WPS maximum interpass500F converted to C",
+          "expected": 260,
+          "actual": 260.0,
+          "passed": true
+        },
+        {
+          "input": "PQR recorded maximum interpass442F converted to C, rounded once to2 decimals",
+          "expected": 227.78,
+          "actual": 227.78,
+          "passed": true
+        },
+        {
+          "input": "Note E duration2.5h converted independently to minutes and seconds",
+          "expected": "150 min; 9000 s",
+          "actual": "150 min; 9000 s",
+          "passed": true
+        },
+        {
+          "input": "WPS numeric field-only interval check at319,320,500,501F; no authorization implied",
+          "expected": "[false, true, true, false]",
+          "actual": "[false, true, true, false]",
+          "passed": true
+        },
+        {
+          "input": "460F synthetic reading: within WPS numeric interval but above PQR recorded maximum; no qualification inference",
+          "expected": "WPS field true; PQR recorded envelope false",
+          "actual": "WPS field true; PQR recorded envelope false",
+          "passed": true
+        },
+        {
+          "input": "Temperature difference WPS500F minus PQR442F; difference uses5/9 without subtracting32",
+          "expected": "58 F difference; 32.22 C difference",
+          "actual": "58 F difference; 32.22 C difference",
+          "passed": true
+        },
+        {
+          "input": "150min elapsed but no controlled start definition or continuous thermal history",
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        },
+        {
+          "input": "149min with supplied start/history remains shorter than2.5h; synthetic arithmetic only",
+          "expected": "duration short",
+          "actual": "duration short",
+          "passed": true
+        },
+        {
+          "input": "Actual PQR p11 drawing root gap1/4in and face1/8in converted independently; no fit-up tolerance inferred",
+          "expected": "6.350 mm gap; 3.175 mm face",
+          "actual": "6.350 mm gap; 3.175 mm face",
+          "passed": true
+        }
+      ]
     },
     {
       "id": "ua-86-member-test-gtaw-fcaw-202408",
