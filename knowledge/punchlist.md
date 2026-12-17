@@ -475,3 +475,14 @@ PR #177 is reconciled onto main e27659c with all current register evidence and s
 ## December 15 release backlog reconciliation · P8-002b
 
 Reused oldest open #121, original head2b437dd, on fresh maineaf035e; retained its unique cooling-tower record and all18 existing fabrication records. Four source-backed independent cases passed. This is a knowledge-register release candidate, not a published cooling-tower app tool. Release outcome and exact-head/push CI belong in issue #20. Current queue heads and explicit holds are in [release queue](release-queue.md); schedules, ownership, weekly audit and December10 reassessment are unchanged.
+
+
+## December 16 · B31.9 hydrotest evidence release review · P6-C-02
+
+Reused [PR #141](https://github.com/leroypresley66-droid/trades-reference/pull/141), stable record `asme-b31-9-2014-chilled-water-hydro-boundary`, proposed codes blob `0bdf0948750ebbe87e05b307cfdabeba2a102aa0`. Original source-checked head `0640dfe623cbf7e30b80b85aa621028be150c35c` had exact-head Reference run 49916974931 (62 records / 33 mutations) and Field run 49916975015 (308 tests) successful; actual logs inspected. Reopened the 2014 scan printed pp.44–45 / PDF56–57, EPA816-R-03-002 printed12–13 and publisher excerpt. Ten independent Fraction checks reproduce the 40-ft training head of17.333333psi, lower pressure137.333333psig and isolation differential117.333333psi. No test authorization or product rating inferred.
+
+This candidate reconciles only the hydrotest record and this release-review evidence on current main `8fe2df8a3526936d4defeac36918d75191ce05ce`; prior Codes records and all user/app data preserved. Documentation-only: app/cache remains v2.182. Both workflows must pass on the final head; original-head results above cannot substitute. Final commit, merge, push/deployment and changed-file verification belong in the existing issue #20 ledger entry.
+
+Knowledge evidence publication and an app guide are separate. The record is intended for the stand-alone Codes library; no new card, calculator or offline UI is supplied by this documentation release. Keep its 2014 historical label, unknown adoption/contract/errata, isolation/elevation/stress holds and original source links. App consumer and phone/offline tests remain pending.
+
+Queue at review45. Included141 only; older137 receiver record has a register conflict and a distinct pressure-vessel objective;164 B31.5 and185 B31.8 access handoffs remain separate pending reviews. No superseded closure. Next Codes review should examine the oldest remaining eligible handoff under the existing gates; shared-file overlap alone does not justify batching. Weekly audit, December10 reassessment and December20 inflow/release comparison retained.
