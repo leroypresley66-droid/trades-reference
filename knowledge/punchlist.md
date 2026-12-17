@@ -2,6 +2,29 @@
 
 Baseline: December 3, 2026. Status values: pending, implemented, tested, independently validated, blocked. Do not promote without evidence. Integration owns this file; research streams own domain registers.
 
+## Current delivery status · December 17, 2026
+
+**Read this section before the dated candidate entries below.** Those entries preserve what was known at review time; they are not today's release queue. [Current43-handoff inventory and next reviews](release-queue.md). Main reviewed: `f57547d45a45c40d8f256144ae82eb6bd11d2a77`; appv2.182. This status-maintenance change does not change app/cache, technical registers or user records.
+
+| Work | Current delivery state | Evidence / remaining work |
+|---|---|---|
+| Plate scale ↔ weld-path speed | App release merged in#199 /v2.182 | Retains shared-RPM diameter ratio, original offline/save verification in issue20; historical candidate text below is superseded for delivery state. |
+| Lincoln71 explicit1inCTWD | App release merged/published#198 /v2.181 | Released source-specific rejection/acceptance; later appv2.182 retains it. [Release/offline proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7783043266). |
+| MC-6 exact offline index | App release merged#192 /v2.180 | Read-only reference; not an automatic Welding Settings/rotary/duty consumer. Distinguish index coverage from calculator coverage. |
+| B31.9 hydrotest | Merged/public knowledge evidence#141 | No new hydrotest app card or full-code coverage claim. [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7797981443). |
+| Pipemaster60 | Merged/public knowledge evidence#153 | No new index/calculator consumer. [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7808435673). |
+| Pipeline continuity | Merged/public knowledge evidence#127 | Both post-merge checks now successful; Field50133435663 actual308passed. No continuity app card, eligibility decision or qualification. [Publication proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7817478878). |
+| Fleetweld arithmetic display | Submitted draft#200; not released | Local4workedexamples/6offlineexecutions passed; FieldCI50121573693 cancelled. Needs current-base review and both passing final-head checks. |
+| Pipefitting B-12 / mechanical head / SWX120 | Submitted#128/#133/#157; not published from these PRs | Next concrete source/base/release reviews in release-queue.md. Their greenheadCI does not establish technical release eligibility or app availability. |
+
+Status vocabulary: **submitted** means a PR exists; **technically reviewed** names exact sources/conditions and outstanding holds; **final candidate** names the validated head/tree and required checks; **merged evidence** means register content reached main; **app published** additionally requires a consumer and deployed-file proof; **offline tested** names the actual browser/device/workflow. Track each independently. No app consumer means no feature-delivered claim, even when a research PR is merged. Physical Android and browser emulation remain distinct.
+
+Integration must update this current summary and current queue in the same finalized candidate when required; retain dated history below. Record actual merge/push/public proof in issue20 without inventing passes. Preserve all current release gates, schedule ownership, independent Codes, weekly audit and December10/20reviews.
+
+---
+
+## Dated review history (not current delivery status)
+
 ## December 16 · Manual user-requested plate / weld speed conversion · P2-A-06
 
 Candidate v2.182 / trades-v2182 adds Automation → Plate scale ↔ weld-path speed, beside the existing rotary positioner tools. User's editable23¼in plate example is separate from actual weld-path diameter. Both rotate at one RPM without slip: weld speed=plate speed×weld diameter/plate diameter; reverse finds required plate-scale speed. Timed plate distance, sharedRPM, revolution time, unit-preserving in/mm conversion and zero/stopped handling are included. No welding setting, root-fill geometry or procedure qualification is inferred.
