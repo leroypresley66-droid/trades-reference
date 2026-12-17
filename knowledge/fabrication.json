@@ -1747,6 +1747,381 @@
         "sourceCheck": "Reopened SPX TR-017 original two-page issue04/2016 and ASHRAE2020 chapter40. Original range/approach definitions and Figure2 illustrative temperatures agree. Four independent Decimal examples re-executed:4/4 passed. Preserve historical forum-access limitation.",
         "availability": "Knowledge-register handoff only; no dedicated app field card or new calculator delivered."
       }
+    },
+    {
+      "id": "P5-M-10-amtrol-ex60-pressure-diaphragm-acceptance-202401",
+      "roadmapId": "P5-M-10",
+      "type": "Hydronic expansion tank training calculation",
+      "sourceUrl": "https://www.amtrol.com/wp-content/uploads/2023/11/MC4400_01_24_Submittal_Data_Book-37-38.pdf#page=1",
+      "section": "Amtrol MC4400, printed p. 37 / PDF p. 1, EXTROL In-Line Models EX-60 row and A/B outline. Xylem Bell & Gossett TEH-1196C, printed and PDF p. 16, equations (3)–(6) and the two sizing checks. Amtrol 2026 List Price Book, printed and PDF p. 12, EX models row for part 389732.",
+      "edition": "Amtrol MC4400 (01/24) submittal, Xylem TEH-1196C (May 2021), and Amtrol 2026 List Price Book (effective January 15, 2026).",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-16",
+      "verificationStatus": "independently validated",
+      "units": {
+        "volume": "US gal throughout this example",
+        "pressure": "psig for gauge readings and psia for the gas-law calculation",
+        "acceptanceFactor": "dimensionless",
+        "outline": "in and mm"
+      },
+      "applicability": "Preliminary volume check for an in-line EX-60 diaphragm tank in a closed, non-potable heating or chilled-water loop. The worked example assumes cold tank fill pressure equals the air precharge and the net fluid expansion is already known. Both cold and hot pressures are referenced to the tank connection.",
+      "fieldQuestion": "Can a 6.7 US gal EX-60 take 2.75 US gal of thermal expansion if the pressure-only calculation says it can?",
+      "fieldChecklist": [
+        "Record the fluid and concentration, loop volume, operating temperatures, and tank-location pressures from approved design information. Establish net expansion separately before checking capacity.",
+        "Match the actual model, supplier submittal and nameplate. Convert both tank pressures to absolute units and compare the required net expansion with each of the pressure-based and published construction limits.",
+        "Keep the marked-up submittal and calculations. Confirm relief and equipment limits independently and obtain installation and service clearances from the job or manufacturer."
+      ],
+      "formula": {
+        "absolutePressure": "Gauge pressure + local atmospheric pressure",
+        "pressureFactor": "1 − P_cold_abs / P_hot_abs when air precharge equals cold fill",
+        "pressureAllowance": "Nominal tank volume × pressure factor",
+        "pressureOnlyMinimumTankVolume": "Net expansion ÷ pressure factor when the factor is positive",
+        "diaphragmLimit": "Nominal tank volume × model-specific maximum acceptance factor if a direct volume is unavailable in the cited submittal",
+        "screen": "Net expansion must fit within both volume limits. Equal hot and cold pressure permits no positive expansion under this model."
+      },
+      "evidence": "The 01/24 EX-60 row lists 6.7 US gal of nominal volume and a maximum acceptance factor of 0.40, which give 2.68 US gal from the displayed inputs. The 2026 Amtrol EX-60 row gives 6.7 US gal nominal and directly lists 2.7 US gal maximum acceptance, consistent at its displayed precision. Both figures reject the 2.75 US gal example even though the pressure screen accepts it. The submittal lists 12 psig factory air precharge, 100 psig maximum working pressure, and 240 °F maximum operating temperature.",
+      "corroboration": [
+        "https://www.xylem.com/siteassets/brand/bell-amp-gossett/resources/manual/30547_xyl_reformat-teh-1196c-air-management_single_mmr6.pdf#page=16",
+        "https://www.amtrol.com/wp-content/uploads/2026/03/pricebook2026.pdf#page=12"
+      ],
+      "drawing": {
+        "publisher": "Amtrol Inc.",
+        "drawingNumber": "No separate outline drawing number shown. Publisher document number MC4400.",
+        "revision": "01/24",
+        "sheet": "Submittal data book printed p. 37 / PDF p. 1 of 2. EXTROL in-line outline, A and B.",
+        "model": "EX-60",
+        "dimensions": {
+          "diameterAIn": 11,
+          "diameterAMm": 279,
+          "heightBIn": 20,
+          "heightBMm": 508,
+          "connection": "1/2 in NPTM"
+        },
+        "limits": "Approximate outside dimensions. No installation tolerance, wrench allowance, mounting envelope or removal clearance shown on this outline.",
+        "reuse": "Public publisher PDF. Redistribution permission was not established. Link only."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/comment/970126/",
+        "section": "bob_50, January 2006, Teach me about expansion tanks",
+        "observation": "The contributor reported that limited-acceptance tanks can have a separate acceptance specification and cautioned against exceeding it. The manufacturer sources and worked check independently verify that distinction for this EX-60 example."
+      },
+      "limitations": "Training example uses synthetic 10 psig precharge and cold fill, 28 psig final tank pressure, 14.7 psia local atmosphere and 2.75 US gal net expansion. These are example inputs, not operating settings or an instruction to adjust the factory charge. The hot input is the allowable final tank pressure from the design and is separate from the relief-valve setting. Unequal precharge, other tank models, relief selection and fluid-property calculations are outside this worked check.",
+      "readiness": "Ready for review as an original source-linked field reference. App publication and any selector implementation require integration review.",
+      "workedTests": [
+        {
+          "description": "Separate pressure and diaphragm acceptance limits",
+          "input": {
+            "atmosphericPsia": 14.7,
+            "coldPsig": 10,
+            "prechargePsig": 10,
+            "hotPsig": 28,
+            "nominalTankGal": 6.7,
+            "ratedAcceptanceFactor": 0.4,
+            "netExpansionGal": 2.75
+          },
+          "expected": "pressureFactor=0.421546, pressureOnlyMinimumGal=6.523611, pressureAllowanceGal=2.824356, diaphragmLimitGal=2.68, diaphragmShortfallGal=0.07, pressurePass=true, diaphragmPass=false",
+          "actual": "pressureFactor=0.421546, pressureOnlyMinimumGal=6.523611, pressureAllowanceGal=2.824356, diaphragmLimitGal=2.68, diaphragmShortfallGal=0.07, pressurePass=true, diaphragmPass=false",
+          "passed": true
+        },
+        {
+          "description": "Equal cold and hot pressure provides no positive acceptance",
+          "input": {
+            "atmosphericPsia": 14.7,
+            "coldPsig": 10,
+            "prechargePsig": 10,
+            "hotPsig": 10,
+            "nominalTankGal": 6.7,
+            "netExpansionGal": 0.01
+          },
+          "expected": "pressureAllowanceGal=0, pressurePass=false",
+          "actual": "pressureAllowanceGal=0, pressurePass=false",
+          "passed": true
+        },
+        {
+          "description": "Compare submittal outline height B with an independent unit conversion",
+          "input": {
+            "heightIn": 20,
+            "mmPerIn": 25.4
+          },
+          "expected": 508,
+          "actual": 508,
+          "passed": true,
+          "units": "mm"
+        },
+        {
+          "description": "Check the 2026 publisher's directly listed acceptance at its published precision",
+          "input": {
+            "nominalTankGal": 6.7,
+            "ratedAcceptanceFactor": 0.4,
+            "priceBookMaxAcceptanceGal": 2.7,
+            "netExpansionGal": 2.75
+          },
+          "expected": "calculatedLimitAtCatalogPrecisionGal=2.7, priceBookPass=false",
+          "actual": "calculatedLimitAtCatalogPrecisionGal=2.7, priceBookPass=false",
+          "passed": true
+        }
+      ],
+      "review20261216": {
+        "objective": "P5-M-10 breadth: repair existing #154 expansion-tank pressure-basis and applicability guards. Different topic from morning parallel/distribution head; oldest reviewed in-scope thermal-expansion handoff.",
+        "fieldQuestion": "When must the equal-precharge expansion-tank formula be held instead of approving a pressure-only result?",
+        "sources": [
+          {
+            "url": "https://www.amtrol.com/wp-content/uploads/2023/11/MC4400_01_24_Submittal_Data_Book-37-38.pdf#page=1",
+            "edition": "MC4400 (01/24)",
+            "locator": "Printed37/PDF1, EX-60 row, factory-precharge box and A/B outline",
+            "access": "TLS curl, local rendered sheet visually inspected2026-12-16",
+            "sha256": "fd8f261b4c51d63c60739942e92ad4476c1bfff11e308ba737deb85d205e0231"
+          },
+          {
+            "url": "https://www.xylem.com/siteassets/brand/bell-amp-gossett/resources/manual/30547_xyl_reformat-teh-1196c-air-management_single_mmr6.pdf#page=16",
+            "edition": "TEH-1196C, May2021; footer on PDF36 verified",
+            "locator": "Printed/PDF16, equations3–6 and two sizing conditions",
+            "access": "Original PDF opened/downloaded; actual p16 rendered and visually inspected",
+            "sha256": "9c18e82dc3f0561fee0b8cb3236c670896dce3474f0a99105f231dcffebceb68"
+          },
+          {
+            "url": "https://www.amtrol.com/wp-content/uploads/2026/03/pricebook2026.pdf#page=12",
+            "edition": "Effective January15,2026",
+            "locator": "Printed/PDF12, EX-60 part389732",
+            "access": "Original publisher PDF opened; selected row directly checked via text"
+          }
+        ],
+        "evidenceContract": {
+          "dataCharacter": "Original preliminary screening model, not equipment approval, model selection or a charging procedure.",
+          "units": "USgal; input gauge pressures psig, local atmosphere psia. All pressures referred to tank connection; use absolute ratios only.",
+          "requiredInputs": [
+            "exact tank model",
+            "independently established net expansion",
+            "verified precharge",
+            "cold fill",
+            "allowable final tank pressure",
+            "local atmosphere",
+            "gauge/absolute unit identity",
+            "applicable manufacturer acceptance evidence"
+          ],
+          "equalPrechargeOnly": "Evaluate this simplified expression only when precharge equals cold-fill pressure. Reject missing or unequal values instead of silently substituting either. Exact equality in the synthetic test contract is a model condition, not a field measurement tolerance.",
+          "publicationPrecision": "Retain6.7×0.40=2.68USgal from2024 and directly published2.7USgal in2026 separately. Net requirements above2.68 and up to2.7 yield different screens and remain held until the applicable controlled submittal/part rating is established. No averaging, invented precision or automatic choice of the larger value.",
+          "factoryBasis": "The original manufacturer sheet states factory12psig. Original training10psig is synthetic, not factory charge or an instruction to change it. Unknown actual precharge remains unknown.",
+          "rejectedCases": "Wrong model, missing input, non-finite/negative example values, invalid atmosphere, ambiguous gauge basis, unequal precharge/fill and nonpositive allowed pressure rise held. Positive case means within these preliminary screens only, not approved.",
+          "limits": "Isothermal ideal-gas preliminary volume balance; assumes gas volume initially corresponds to nominal tank volume at equal precharge/fill. Not an unequal-precharge model. Fluid expansion, uncertainty/tolerances, nameplate identity, relief/stress/temperature limits, piping isolation and installation design remain separate."
+        },
+        "originalFieldChecklist": [
+          "Keep verified precharge, cold fill and final allowable tank pressure separate. Check that all refer to the tank connection. If precharge differs from fill, stop using the equal-precharge shortcut.",
+          "Record local atmosphere and the gauge/absolute basis. Convert each gauge pressure to absolute before forming a ratio; do not put a relief setting into the final-pressure field without the approved design basis.",
+          "Compare net expansion with pressure allowance and each applicable construction allowance. Hold the2.68–2.7gal source-precision interval for exact-rating review instead of silently choosing a larger allowance.",
+          "Read model/part and the controlled submittal together. The EX-60 outline supplies approximate outside dimensions only; obtain mounting/removal clearance and manufacturer instructions independently.",
+          "Retain source revision, pressure/volume inputs, calculation, equipment identity and every unresolved hold. A passing preliminary screen cannot authorize equipment selection or precharge adjustment."
+        ],
+        "workedExample": "Original invented6.7gal/10psig precharge=fill/28psig final/14.7psia atmosphere gives pressure acceptance1206/427=2.824355972gal. Incorrect gauge-only ratio yields603/140=4.307142857gal,52.5% larger. A separate invented equal12psig case gives1072/427=2.510538642gal;2.6gal demand then fails pressure even though below both published construction allowances. These are examples, not operating recommendations.",
+        "drawingRecheck": "Original AmtrolMC4400(01/24), printed37/PDF1, EX-60 A/B outline visually inspected. No separate drawing number.20in×25.4=508mm;11in×25.4=279.4mm versus published approximate279mm. Nominal/rounded values retained. No mounting, removal or wrench clearance, tolerance, piping cut lengths or material list supplied. Link only; reproduction rights unknown.",
+        "communityRecheck": {
+          "url": "https://forum.heatinghelp.com/discussion/comment/970126/",
+          "priorAttribution": "Original record reports bob_50, January2006, limited-acceptance distinction.",
+          "currentStatus": "Not reverified: original comment web open attempt1 and retry2 both returned Internal Error(); URL not accessible via this tool. Preserve as historical contributor report only; no field assertion promoted.",
+          "nextStep": "Reopen original thread/comment before expanding its attribution. Manufacturer sources independently support the two-limit distinction."
+        },
+        "independentCheck": {
+          "command": "python /tmp/m23/check.py",
+          "count": 27,
+          "result": "PASS",
+          "reproductionPython": "from fractions import Fraction as F\nimport json\nfrom pathlib import Path\nout=[]\ndef test(name,inputs,expected,actual):\n if isinstance(actual,F): actual=str(actual)\n assert actual==expected,(name,expected,actual)\n out.append(dict(name=name,input=json.dumps(inputs,sort_keys=True),expected=expected,actual=actual,passed=True))\nV=F('6.7'); atm=F('14.7'); cold=F(10); hot=F(28); factor=1-(cold+atm)/(hot+atm);allow=V*factor\nfor name,inputs,e,a in [\n ('absolute-pressure factor',{'cold':10,'hot':28,'atmosphere':14.7},'180/427',factor),\n ('pressure allowance',{'tankGal':6.7},'1206/427',allow),\n ('pressure-only minimum',{'netGal':2.75},'4697/720',F('2.75')/factor),\n ('construction limit',{'tankGal':6.7,'factor':0.4},'67/25',V*F('.4')),\n ('construction shortfall',{'netGal':2.75},'7/100',F('2.75')-V*F('.4')),\n ('incorrect gauge-only allowance',{'cold':10,'hot':28},'603/140',V*(1-cold/hot)),\n ('gauge-only overstatement percent',{},'105/2',(V*(1-cold/hot)/allow-1)*100),\n ('matched 12-psig illustration',{'precharge':12,'cold':12,'hot':28,'atm':14.7},'1072/427',V*(1-(12+atm)/(hot+atm))),\n ('outline height',{'inch':20,'mmPerIn':25.4},'508',F(20)*F('25.4')),\n ('outline diameter exact conversion',{'inch':11,'mmPerIn':25.4},'1397/5',F(11)*F('25.4'))]: test(name,inputs,e,a)\n# Original conservative evidence screen. It does not select, charge or approve equipment.\ndef screen(**q):\n if q.get('model')!='EX-60':return 'hold: model'\n required=['atm','precharge','cold','hot','net']\n if any(q.get(k) is None for k in required):return 'hold: missing input'\n if q.get('unit')!='psig':return 'hold: gauge basis'\n try: a,p,c,h,n=[F(str(q[k])) for k in required]\n except (ValueError, ZeroDivisionError): return 'hold: invalid input'\n if a<=0 or min(p,c,n)<0:return 'hold: invalid input'\n if p!=c:return 'hold: unequal precharge and fill'\n if h<=c:return 'hold: no positive pressure rise'\n allowance=F('6.7')*(1-(c+a)/(h+a))\n if n>allowance:return 'hold: pressure limit'\n low,high=F('2.68'),F('2.7')\n if low<n<=high:return 'hold: publication precision gap'\n if n>high:return 'hold: both construction limits exceeded'\n return 'within model screens only; not approved'\nb=dict(model='EX-60',atm=14.7,precharge=10,cold=10,hot=28,net=2.75,unit='psig')\nfor change,e in [({},'hold: both construction limits exceeded'),({'net':2.68},'within model screens only; not approved'),({'net':2.69},'hold: publication precision gap'),({'net':2.7},'hold: publication precision gap'),({'net':2.7001},'hold: both construction limits exceeded'),({'precharge':12},'hold: unequal precharge and fill'),({'precharge':None},'hold: missing input'),({'atm':None},'hold: missing input'),({'unit':'psia'},'hold: gauge basis'),({'hot':10},'hold: no positive pressure rise'),({'hot':9},'hold: no positive pressure rise'),({'model':'EX-30'},'hold: model'),({'net':-1},'hold: invalid input'),({'atm':0},'hold: invalid input'),({'net':'NaN'},'hold: invalid input'),({'hot':'Infinity'},'hold: invalid input'),({'precharge':12,'cold':12,'net':2.6},'hold: pressure limit')]:\n q={**b,**change};test('evidence guard',q,e,screen(**q))\nPath('/tmp/m23/results.json').write_text(json.dumps(out,indent=2)+'\\n')\nprint(f'{len(out)}/{len(out)} independent checks passed')\nprint('matched10 allowance',float(allow),'matched12 allowance',float(V*(1-(12+atm)/(hot+atm))))\n",
+          "cases": [
+            {
+              "name": "absolute-pressure factor",
+              "input": "{\"atmosphere\": 14.7, \"cold\": 10, \"hot\": 28}",
+              "expected": "180/427",
+              "actual": "180/427",
+              "passed": true
+            },
+            {
+              "name": "pressure allowance",
+              "input": "{\"tankGal\": 6.7}",
+              "expected": "1206/427",
+              "actual": "1206/427",
+              "passed": true
+            },
+            {
+              "name": "pressure-only minimum",
+              "input": "{\"netGal\": 2.75}",
+              "expected": "4697/720",
+              "actual": "4697/720",
+              "passed": true
+            },
+            {
+              "name": "construction limit",
+              "input": "{\"factor\": 0.4, \"tankGal\": 6.7}",
+              "expected": "67/25",
+              "actual": "67/25",
+              "passed": true
+            },
+            {
+              "name": "construction shortfall",
+              "input": "{\"netGal\": 2.75}",
+              "expected": "7/100",
+              "actual": "7/100",
+              "passed": true
+            },
+            {
+              "name": "incorrect gauge-only allowance",
+              "input": "{\"cold\": 10, \"hot\": 28}",
+              "expected": "603/140",
+              "actual": "603/140",
+              "passed": true
+            },
+            {
+              "name": "gauge-only overstatement percent",
+              "input": "{}",
+              "expected": "105/2",
+              "actual": "105/2",
+              "passed": true
+            },
+            {
+              "name": "matched 12-psig illustration",
+              "input": "{\"atm\": 14.7, \"cold\": 12, \"hot\": 28, \"precharge\": 12}",
+              "expected": "1072/427",
+              "actual": "1072/427",
+              "passed": true
+            },
+            {
+              "name": "outline height",
+              "input": "{\"inch\": 20, \"mmPerIn\": 25.4}",
+              "expected": "508",
+              "actual": "508",
+              "passed": true
+            },
+            {
+              "name": "outline diameter exact conversion",
+              "input": "{\"inch\": 11, \"mmPerIn\": 25.4}",
+              "expected": "1397/5",
+              "actual": "1397/5",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.75, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: both construction limits exceeded",
+              "actual": "hold: both construction limits exceeded",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.68, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "within model screens only; not approved",
+              "actual": "within model screens only; not approved",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.69, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: publication precision gap",
+              "actual": "hold: publication precision gap",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.7, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: publication precision gap",
+              "actual": "hold: publication precision gap",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.7001, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: both construction limits exceeded",
+              "actual": "hold: both construction limits exceeded",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.75, \"precharge\": 12, \"unit\": \"psig\"}",
+              "expected": "hold: unequal precharge and fill",
+              "actual": "hold: unequal precharge and fill",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.75, \"precharge\": null, \"unit\": \"psig\"}",
+              "expected": "hold: missing input",
+              "actual": "hold: missing input",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": null, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.75, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: missing input",
+              "actual": "hold: missing input",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.75, \"precharge\": 10, \"unit\": \"psia\"}",
+              "expected": "hold: gauge basis",
+              "actual": "hold: gauge basis",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 10, \"model\": \"EX-60\", \"net\": 2.75, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: no positive pressure rise",
+              "actual": "hold: no positive pressure rise",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 9, \"model\": \"EX-60\", \"net\": 2.75, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: no positive pressure rise",
+              "actual": "hold: no positive pressure rise",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-30\", \"net\": 2.75, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: model",
+              "actual": "hold: model",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": -1, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: invalid input",
+              "actual": "hold: invalid input",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 0, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.75, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: invalid input",
+              "actual": "hold: invalid input",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": 28, \"model\": \"EX-60\", \"net\": \"NaN\", \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: invalid input",
+              "actual": "hold: invalid input",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 10, \"hot\": \"Infinity\", \"model\": \"EX-60\", \"net\": 2.75, \"precharge\": 10, \"unit\": \"psig\"}",
+              "expected": "hold: invalid input",
+              "actual": "hold: invalid input",
+              "passed": true
+            },
+            {
+              "name": "evidence guard",
+              "input": "{\"atm\": 14.7, \"cold\": 12, \"hot\": 28, \"model\": \"EX-60\", \"net\": 2.6, \"precharge\": 12, \"unit\": \"psig\"}",
+              "expected": "hold: pressure limit",
+              "actual": "hold: pressure limit",
+              "passed": true
+            }
+          ],
+          "rounding": "Exact Fraction arithmetic; decimal figures for explanation rounded only at display. Source values and their precision retained."
+        },
+        "preservation": "All original #154 fields and four worked examples retained, apart from verifiedOn advanced with this dated review. Append only this unique record to fresh main's19 records; retain all top-level/backlog data.",
+        "intendedConsumer": "Evidence-only Formulas & Reference expansion-tank card with optional Mechanical link. Integration owns input/unknown-condition guards, source-precision holds, offline display/saves and publication. No current app expansion-tank consumer found in scoped index search.",
+        "readiness": "Source-checked repair submitted for integration review; not merged, live or app/offline-tested. No app/control/cache edits."
+      }
     }
   ],
   "backlog": []
