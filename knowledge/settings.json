@@ -409,14 +409,16 @@
     },
     {
       "id": "esab-corebright308l-332-ttw",
+      "roadmapId": "P2-S-04",
       "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/stainless-steel/self-shielded-flux-cored-wires-fcaw/core-bright-308l/",
-      "section": "Specifications; Deposition Data, 3/32 in rows",
-      "edition": "undated US product page",
-      "accessedOn": "2026-12-08",
-      "verifiedOn": "2026-12-08",
+      "section": "Specifications and Deposition Data, 3/32 in rows; ESAB COR-1149 PDF p. 2, Spray Transfer Deposition Table",
+      "edition": "current undated US product page; ESAB COR-1149, 09/2011",
+      "accessedOn": "2026-12-17",
+      "verifiedOn": "2026-12-17",
       "verificationStatus": "source-checked",
-      "integrationStatus": "pending independent source verification; arithmetic ready",
+      "integrationStatus": "evidence correction ready for integration review; conflicting 300 A row withheld from calculator guidance",
       "process": "FCAW-S",
+      "manufacturer": "ESAB",
       "product": "CORE-BRIGHT 308L",
       "classification": "E308LT0-3",
       "material": "austenitic stainless; listed grades 301, 302, 304, 304L, 321, 347; test coupon grade unspecified",
@@ -427,13 +429,16 @@
         "A",
         "V",
         "in/min",
+        "cm/min",
+        "electrical stickout in (mm)",
         "efficiency %",
         "lb/hr deposition"
       ],
+      "fieldQuestion": "For CORE-BRIGHT 308L 3/32 in at 300 A and 28 V, what does TTW mean and which of the printed 178 in/min or 402 cm/min WFS values can be used?",
       "groups": [
         {
           "diameter": "3/32 in",
-          "ctwd": "1 in (source TTW)",
+          "ctwd": "1 in electrical stickout (dated source; current page calls TTW)",
           "points": [
             [
               250,
@@ -470,11 +475,21 @@
               85,
               20.6
             ]
-          ]
+          ],
+          "measurement": {
+            "sourceMeaning": "electrical stickout",
+            "sourceDocument": "COR-1149 09/2011 p2",
+            "valueIn": 1,
+            "publishedMm": 25.4,
+            "calculatedMm": 25.4,
+            "ctwdIn": null,
+            "currentWebLabel": "TTW Dist.",
+            "equivalenceToCtwd": "unverified; do not map legacy ctwd field to calculator input"
+          }
         },
         {
           "diameter": "3/32 in",
-          "ctwd": "1.5 in (source TTW)",
+          "ctwd": "1.5 in electrical stickout (dated source; current page calls TTW)",
           "points": [
             [
               250,
@@ -504,20 +519,48 @@
               87,
               25.9
             ]
-          ]
+          ],
+          "measurement": {
+            "sourceMeaning": "electrical stickout",
+            "sourceDocument": "COR-1149 09/2011 p2",
+            "valueIn": 1.5,
+            "publishedMm": 38,
+            "calculatedMm": 38.1,
+            "ctwdIn": null,
+            "currentWebLabel": "TTW Dist.",
+            "equivalenceToCtwd": "unverified; do not map legacy ctwd field to calculator input"
+          }
         }
       ],
-      "limitations": "Confirm TTW reference before treating as CTWD. Machine, joint, thickness, position, polarity, travel speed and thermal controls unspecified. No WPS or field validation. No interpolation. Equipment and duty cycle must support current.",
+      "limitations": "The dated COR-1149 table explicitly labels electrical stickout; the current page labels numerically matching rows TTW Dist. Matching numbers do not independently establish equivalence of those measurement definitions. Legacy groups.ctwd strings are descriptive source labels, not numeric CTWD inputs. No CTWD equivalence or arc-length conversion is established here. Machine, joint, thickness, position, polarity, travel and thermal controls remain unknown. No automatic recommendations, WPS or qualification claim.",
       "conflicts": [
         {
           "currentA": 300,
           "voltage": 28,
           "ttwIn": 1.5,
+          "ttwMeaning": "electrical stickout",
           "wfsCmMin": 402,
           "wfsInMin": 178,
-          "reason": "402 cm/min converts to 158.27 in/min; excluded pending clarification"
+          "wfsCmMinConvertedToInMin": 158.2677,
+          "wfsInMinConvertedToCmMin": 452.12,
+          "relativeMismatchPctAgainstMetricConversion": 12.4677,
+          "reason": "Current ESAB page and dated COR-1149 table both publish 402 cm/min with 178 in/min. The values are not equivalent; retain both and exclude the row pending manufacturer clarification.",
+          "independentCheck": "At 1.5 in electrical stickout, the four non-conflicting neighboring rows average 0.0752985 lb/h deposition per ipm. The published 178 ipm row gives 0.0758427 (+0.7227%), while 402 cm/min converted to 158.2677 ipm gives 0.0852985 (+13.2804%). This supports 178 ipm as internally consistent but does not authorize correcting the manufacturer's metric value."
         },
         "December 8 repeat direct-source check: 402 cm/min divided by 2.54 = 158.2677 IPM, versus published 178 IPM; 12.47% discrepancy relative to converted value. Retain both, block row; manufacturer clarification required."
+      ],
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://www.gasandsupply.com/docs/ESA_1317835207_cor-1149_-_core-bright_308l_data_sheet.pdf",
+          "publisher": "ESAB",
+          "host": "Gas & Supply distributor copy",
+          "edition": "ESAB COR-1149, 09/2011",
+          "section": "PDF p. 1 product/classification; PDF p. 2 Spray Transfer Deposition Table",
+          "pageCount": 2,
+          "accessedOn": "2026-12-14",
+          "pageAccessCheck": "Both PDF pages rendered and were visually inspected. Page 2 labels WFS as ipm (cm/min) and the extension column as Electrical Stickout in (mm).",
+          "scope": "Same ESAB CORE-BRIGHT 308L E308LT0-3 product and same 3/32 in rows as the current official page. It resolves TTW terminology but repeats the 178 ipm / 402 cm/min conflict and does not state polarity."
+        }
       ],
       "workedTests": [
         {
@@ -529,11 +572,373 @@
           "input": "13.9 lb/hr deposition; assumed 6.95 lb deposited mass",
           "expected": "30 min arc-on",
           "status": "arithmetic checked"
+        },
+        {
+          "description": "Published metric WFS converted to imperial",
+          "input": "402 cm/min divided by 2.54 cm/in",
+          "expected": 158.2677,
+          "actual": 158.2677,
+          "units": "in/min; not the published 178 in/min",
+          "passed": true
+        },
+        {
+          "description": "Published imperial WFS converted to metric",
+          "input": "178 in/min multiplied by 2.54 cm/in",
+          "expected": 452.12,
+          "actual": 452.12,
+          "units": "cm/min; not the published 402 cm/min",
+          "passed": true
+        },
+        {
+          "description": "Independent deposition/WFS proportionality check within the 1.5 in electrical-stickout group",
+          "input": "Compare 13.5 lb/h divided by each conflicting WFS with the mean ratio from 250, 350, 400 and 450 A neighboring rows",
+          "expected": 0.7227,
+          "actual": 0.7227,
+          "units": "% deviation for the published 178 in/min value",
+          "neighborMeanLbHPerIpm": 0.0752985,
+          "publishedImperialRatioLbHPerIpm": 0.0758427,
+          "metricConvertedRatioLbHPerIpm": 0.0852985,
+          "metricConvertedDeviationPct": 13.2804,
+          "acceptance": "178 ipm stays within 1% of the neighbor mean; 402 cm/min converted to 158.2677 ipm differs by more than 10%",
+          "passed": true,
+          "status": "internal consistency check only; no published endpoint corrected"
+        },
+        {
+          "description": "published WFS whole-cm rounding",
+          "input": "('1 in electrical stickout (dated source; current page calls TTW)', 250, 112, 284)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "published WFS whole-cm rounding",
+          "input": "('1 in electrical stickout (dated source; current page calls TTW)', 300, 136, 345)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "published WFS whole-cm rounding",
+          "input": "('1 in electrical stickout (dated source; current page calls TTW)', 350, 184, 467)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "published WFS whole-cm rounding",
+          "input": "('1 in electrical stickout (dated source; current page calls TTW)', 400, 221, 561)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "published WFS whole-cm rounding",
+          "input": "('1 in electrical stickout (dated source; current page calls TTW)', 450, 273, 693)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "published WFS whole-cm rounding",
+          "input": "('1.5 in electrical stickout (dated source; current page calls TTW)', 250, 133, 338)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "published WFS whole-cm rounding",
+          "input": "('1.5 in electrical stickout (dated source; current page calls TTW)', 350, 227, 577)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "published WFS whole-cm rounding",
+          "input": "('1.5 in electrical stickout (dated source; current page calls TTW)', 400, 302, 767)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "published WFS whole-cm rounding",
+          "input": "('1.5 in electrical stickout (dated source; current page calls TTW)', 450, 343, 871)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "first group count",
+          "input": "1 in electrical stickout",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "description": "second group count",
+          "input": "1.5 in electrical stickout",
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        },
+        {
+          "description": "total retained row count",
+          "input": "5+4",
+          "expected": 9,
+          "actual": 9,
+          "passed": true
+        },
+        {
+          "description": "conflicting row excluded",
+          "input": "300 A / 28 V / 1.5 in",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "description": "metric WFS conversion",
+          "input": "402/2.54",
+          "expected": 158.267717,
+          "actual": 158.267717,
+          "passed": true
+        },
+        {
+          "description": "imperial WFS conversion",
+          "input": "178*2.54",
+          "expected": 452.12,
+          "actual": 452.12,
+          "passed": true
+        },
+        {
+          "description": "conflict exceeds whole-cm rounding",
+          "input": "abs(178*2.54-402)>0.5",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "1 in extension conversion",
+          "input": "1*25.4 mm",
+          "expected": 25.4,
+          "actual": 25.4,
+          "passed": true
+        },
+        {
+          "description": "1.5 in extension conversion",
+          "input": "1.5*25.4 mm, source rounds to38",
+          "expected": 38.1,
+          "actual": 38.1,
+          "passed": true
+        },
+        {
+          "description": "earlier arc energy illustration",
+          "input": "60*350*29/10/1000 kJ/in; no efficiency",
+          "expected": 60.9,
+          "actual": 60.9,
+          "passed": true
+        },
+        {
+          "description": "earlier deposition time illustration",
+          "input": "6.95lb /13.9lb/h *60 min/h",
+          "expected": 30,
+          "actual": 30,
+          "passed": true
         }
       ],
-      "applicability": "Exact ESAB CORE-BRIGHT 308L E308LT0-3 self-shielded stainless FCAW wire, 3/32 in deposition test rows at separately stated TTW distances; source lists austenitic stainless applications. Not transferable to a specific job or other wire; polarity and CTWD equivalence unresolved.",
-      "access": "Direct US manufacturer Specifications and Deposition Data retrieved; 300 A 1-1/2 in TTW row still lists 402 cm/min and 178 in/min. Neither value chosen.",
-      "readiness": "Reference only; conflicting row excluded from automatic recommendations, source terminology and polarity unresolved."
+      "applicability": "Exact ESAB CORE-BRIGHT 308L E308LT0-3 self-shielded stainless FCAW wire, 3/32 in deposition test rows at separately stated electrical stickout distances; source lists austenitic stainless applications. Not transferable to a specific job or other wire. Polarity remains unknown, and the source does not establish CTWD equivalence.",
+      "access": "December17 original current ESAB HTML and dated ESAB-authored COR-1149 09/2011 distributor-hosted PDF reopened. Both PDF sheets rendered and visually inspected; p2 labels Electrical Stickout. Both preserve the 178in/min/402cm/min conflict. No corrected endpoint selected.",
+      "readiness": "Reference only: nine retained 3/32 in operating points (5 at 1 in and 4 at 1.5 in source-labeled electrical stickout). All remain withheld from automatic settings because polarity and complete applicability are unknown. The additional conflicting 300 A/28 V/1.5 in row is excluded. No interpolation or current inference. Current webpage TTW label must not be silently treated as a verified CTWD definition.",
+      "review20261217": {
+        "objective": "P2-S-04 morning depth: repair PR171 row-count, measurement-contract and preservation gaps without resolving manufacturer conflict by inference.",
+        "fieldQuestion": "Which source-labeled measurement and how many retained 3/32in rows can integration display without treating electrical stickout as verified CTWD?",
+        "topicFamily": "FCAW-S stainless, source measurement and unit applicability.",
+        "sources": [
+          {
+            "url": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/stainless-steel/self-shielded-flux-cored-wires-fcaw/core-bright-308l/",
+            "edition": "Current undated US ESAB page, accessed2026-12-17",
+            "section": "Specifications/Deposition Data, ten 3/32in rows",
+            "access": "Public HTML opened, target TTW and402 rows inspected. Matching data corroborate table transcription, not independent publication/measurement definition."
+          },
+          {
+            "url": "https://www.gasandsupply.com/docs/ESA_1317835207_cor-1149_-_core-bright_308l_data_sheet.pdf",
+            "edition": "ESAB COR-1149 09/2011",
+            "section": "PDF p1 product/classification, p2 Spray Transfer Deposition Table",
+            "access": "Public PDF via web open plus TLS curl, 2pages; both rendered and visually inspected. Distributor host identified; ESAB original authorship/footer."
+          }
+        ],
+        "priorReview": {
+          "verifiedOn": "2026-12-14",
+          "priorReadiness": "Reference only. Eight non-conflicting 3/32 in rows remain separately attributable; the conflicting 300 A / 28 V / 1.5 in electrical-stickout row is excluded from automatic recommendations. TTW terminology is resolved; polarity and the WFS conflict remain unresolved.",
+          "priorFieldQuestion": "For CORE-BRIGHT 308L 3/32 in at 300 A and 28 V, what does TTW mean and which of the printed 178 in/min or 402 cm/min WFS values can be used?"
+        },
+        "corrections": [
+          "Nine retained rows, not eight: five plus four; tenth row held.",
+          "Dated source explicitly labels electrical stickout; current TTW semantics and CTWD equivalence remain unverified.",
+          "Restore two earlier main worked examples and earlier string conflict; preserve PR171 three worked checks and dated evidence."
+        ],
+        "dataCharacter": "Published paired operating points; no new range or average. Current website and dated source are not demonstrated independent publications for SOP averaging; do not double-count copies or average paired settings.",
+        "integrationContract": {
+          "display": "Original source-linked evidence table, 9retained/1conflicting counts, electrical-stickout label, unknown polarity and CTWD, both conflict endpoints.",
+          "hold": "All equipment-setting transfer held pending polarity and complete applicability. Conflicting WFS held even if imperial value looks internally consistent. No interpolation, inferred current, guessed CTWD or automatic setup.",
+          "acceptance": "Integration to exercise exact source labels, wrong/missing polarity, CTWD-only query, unresolved TTW, conflicting row and offline phone display with preserved saved records."
+        },
+        "independentCheck": "Exact2.54cm/in and25.4mm/in. Audit nine printed whole-cm WFS conversions within0.5cm/min solely as nearest-whole-unit consistency; 178ipm gives452.12cm/min, not402. 1.5in gives38.1mm; printed38mm retained as rounded, not exact38.1. Earlier350A29V10IPM arc-energy60.9kJ/in and6.95lb/13.9lb/h=30min illustrations recomputed, not recommendations.",
+        "execution": {
+          "command": "Save reproductionPython as /tmp/s05/check.py; provide this record before appended results as /tmp/s05/record.json and backlog file; run python /tmp/s05/check.py in isolated repo.",
+          "limits": "Synthetic arithmetic/transcription audit only. Whole-cm tolerance is original rounding check, not manufacturer acceptance. No app/equipment tests.",
+          "results": [
+            {
+              "description": "published WFS whole-cm rounding",
+              "input": "('1 in electrical stickout (dated source; current page calls TTW)', 250, 112, 284)",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "published WFS whole-cm rounding",
+              "input": "('1 in electrical stickout (dated source; current page calls TTW)', 300, 136, 345)",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "published WFS whole-cm rounding",
+              "input": "('1 in electrical stickout (dated source; current page calls TTW)', 350, 184, 467)",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "published WFS whole-cm rounding",
+              "input": "('1 in electrical stickout (dated source; current page calls TTW)', 400, 221, 561)",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "published WFS whole-cm rounding",
+              "input": "('1 in electrical stickout (dated source; current page calls TTW)', 450, 273, 693)",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "published WFS whole-cm rounding",
+              "input": "('1.5 in electrical stickout (dated source; current page calls TTW)', 250, 133, 338)",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "published WFS whole-cm rounding",
+              "input": "('1.5 in electrical stickout (dated source; current page calls TTW)', 350, 227, 577)",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "published WFS whole-cm rounding",
+              "input": "('1.5 in electrical stickout (dated source; current page calls TTW)', 400, 302, 767)",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "published WFS whole-cm rounding",
+              "input": "('1.5 in electrical stickout (dated source; current page calls TTW)', 450, 343, 871)",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "first group count",
+              "input": "1 in electrical stickout",
+              "expected": 5,
+              "actual": 5,
+              "passed": true
+            },
+            {
+              "description": "second group count",
+              "input": "1.5 in electrical stickout",
+              "expected": 4,
+              "actual": 4,
+              "passed": true
+            },
+            {
+              "description": "total retained row count",
+              "input": "5+4",
+              "expected": 9,
+              "actual": 9,
+              "passed": true
+            },
+            {
+              "description": "conflicting row excluded",
+              "input": "300 A / 28 V / 1.5 in",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "description": "metric WFS conversion",
+              "input": "402/2.54",
+              "expected": 158.267717,
+              "actual": 158.267717,
+              "passed": true
+            },
+            {
+              "description": "imperial WFS conversion",
+              "input": "178*2.54",
+              "expected": 452.12,
+              "actual": 452.12,
+              "passed": true
+            },
+            {
+              "description": "conflict exceeds whole-cm rounding",
+              "input": "abs(178*2.54-402)>0.5",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "1 in extension conversion",
+              "input": "1*25.4 mm",
+              "expected": 25.4,
+              "actual": 25.4,
+              "passed": true
+            },
+            {
+              "description": "1.5 in extension conversion",
+              "input": "1.5*25.4 mm, source rounds to38",
+              "expected": 38.1,
+              "actual": 38.1,
+              "passed": true
+            },
+            {
+              "description": "earlier arc energy illustration",
+              "input": "60*350*29/10/1000 kJ/in; no efficiency",
+              "expected": 60.9,
+              "actual": 60.9,
+              "passed": true
+            },
+            {
+              "description": "earlier deposition time illustration",
+              "input": "6.95lb /13.9lb/h *60 min/h",
+              "expected": 30,
+              "actual": 30,
+              "passed": true
+            }
+          ],
+          "reproductionPython": "import json\nfrom decimal import Decimal\nfrom fractions import Fraction as F\nfrom pathlib import Path\nr=json.loads(Path('/tmp/s05/record.json').read_text())\nout=[]\ndef check(name,inputs,expected,actual):\n    out.append(dict(description=name,input=str(inputs),expected=expected,actual=actual,passed=actual==expected))\n# Whole-cm rounding audit, not a prescribed manufacturer tolerance.\ncms=[[284,345,467,561,693],[338,577,767,871]]\nfor g,metric in zip(r['groups'],cms):\n    for row,cm in zip(g['points'],metric):\n        ipm=row[2];exact=F(ipm)*F(254,100)\n        dec=Decimal(ipm)*Decimal('2.54')\n        assert F(str(dec))==exact\n        check('published WFS whole-cm rounding',str((g['ctwd'],row[0],ipm,cm)),True,abs(exact-cm)<=F(1,2))\ncheck('first group count','1 in electrical stickout',5,len(r['groups'][0]['points']))\ncheck('second group count','1.5 in electrical stickout',4,len(r['groups'][1]['points']))\ncheck('total retained row count','5+4',9,sum(len(g['points']) for g in r['groups']))\ncheck('conflicting row excluded','300 A / 28 V / 1.5 in',False,any(p[0]==300 for p in r['groups'][1]['points']))\ncheck('metric WFS conversion','402/2.54',158.267717,round(float(F(402)/F('2.54')),6))\ncheck('imperial WFS conversion','178*2.54',452.12,float(F(178)*F('2.54')))\ncheck('conflict exceeds whole-cm rounding','abs(178*2.54-402)>0.5',True,abs(F(178)*F('2.54')-402)>F(1,2))\ncheck('1 in extension conversion','1*25.4 mm',25.4,float(F('25.4')))\ncheck('1.5 in extension conversion','1.5*25.4 mm, source rounds to38',38.1,float(F('1.5')*F('25.4')))\ncheck('earlier arc energy illustration','60*350*29/10/1000 kJ/in; no efficiency',60.9,float(F(60)*350*29/10/1000))\ncheck('earlier deposition time illustration','6.95lb /13.9lb/h *60 min/h',30,float(F('6.95')/F('13.9')*60))\nassert all(x['passed'] for x in out)\nr['workedTests']+=out\nr['review20261217']['execution']['results']=out\nr['review20261217']['execution']['reproductionPython']=Path(__file__).read_text()\nr['review20261217']['execution']['actual']=str(len(out))+'/'+str(len(out))+' PASS; Decimal/Fraction WFS arithmetic agreed.'\nPath('/tmp/s05/final-record.json').write_text(json.dumps(r,ensure_ascii=False))\nbase=Path('knowledge/settings.json');text=base.read_text();j=json.loads(text)\nold=next(v for v in j['records'] if v['id']==r['id'])\ndef block(v): return '\\n'.join('    '+s for s in json.dumps(v,indent=2,ensure_ascii=False).splitlines())\nassert text.count(block(old))==1\ntext=text.replace(block(old),block(r))\nback=next(v for v in j['backlog'] if v['id']=='P1-corebright-ttw-unit-conflict')\nnew=json.loads(Path('/tmp/s05/backlog.json').read_text())\nassert text.count(block(back))==1\ntext=text.replace(block(back),block(new))\nbase.write_text(text)\nprint(json.dumps(dict(checks=len(out),allPassed=True,rows=sum(len(g['points']) for g in r['groups']))))\n",
+          "actual": "20/20 PASS; Decimal/Fraction WFS arithmetic agreed."
+        },
+        "reuse": "Original explanation and factual values with source links; no third-party sheet redistribution or drawing. No technical drawing needed for a tabular measurement contract.",
+        "preservation": "All22 current main records and unrelated backlog retained; existing stable ID updated. Main earlier examples and string conflict restored alongside PR171 evidence. No app/control/cache/user-data edits.",
+        "state": "Submitted research repair, not merged/live/offline-tested.",
+        "communityDiscovery": {
+          "url": "https://metalworkforums.com/home/forum/metalwork-forums/welding/32002-cigweld-mig-welding-issue",
+          "status": "Two open attempts returned URL is not accessible via this tool; one retry. Search snippet only, contributor report not verified or adopted.",
+          "nextAction": "Reopen actual thread before using reported setup or measurement claims; current correction uses primary source only."
+        }
+      }
     },
     {
       "id": "esab-ds7100ultra-2016-045-gas-ranges",
@@ -5275,8 +5680,8 @@
     {
       "id": "P1-corebright-ttw-unit-conflict",
       "status": "blocked",
-      "evidence": "300 A, 1.5 in TTW row has incompatible WFS units",
-      "nextAction": "Obtain dated manufacturer datasheet and confirm polarity and TTW definition; preserve separate TTW groups."
+      "evidence": "COR-1149 09/2011 p2 labels electrical stickout, while undated web calls TTW. Both repeat178ipm/402cm/min at300A28V1.5in. Nine retained rows; polarity and CTWD equivalence unknown.",
+      "nextAction": "Obtain ESAB clarification of WFS and polarity and explicit measurement definitions. Do not auto-map groups.ctwd strings or promote a guessed endpoint. Integration may display held evidence, not equipment recommendations."
     }
   ]
 }
