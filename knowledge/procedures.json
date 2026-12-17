@@ -699,6 +699,1438 @@
         }
       ],
       "wpsSubmissionLeadCalendarDays": 14
+    },
+    {
+      "id": "cfr192229-gas-pipeline-two-continuity-checks",
+      "roadmapId": "P2-W-03",
+      "type": "Welder and welding operator continuity evidence screen",
+      "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.229",
+      "edition": "eCFR accessed December17,2026, displayed current through December15,2026; §§192.227/192.229. Compare assignment-date effective text; proposed rule and unverified later status separately held.",
+      "section": "49 CFR §§192.227(a), 192.229(b) and (c)(1); §192.7(b)(9)",
+      "accessedOn": "2026-12-17",
+      "verifiedOn": "2026-12-17",
+      "verificationStatus": "independently validated",
+      "applicability": "Document screening for the ordinary six-calendar-month paths in U.S. gas-pipeline work covered by Part 192 for a welder or welding operator qualified under §192.227(a), with intended pipe hoop stress at least 20% of specified minimum yield strength. Obtain the actual stress category and qualification route from the operator. Excludes alternate routes from the worked evaluator.",
+      "units": "Civil dates in calendar months, with day-of-month or month-end screening; stress threshold percent of SMYS. The dates are training values, independent of hours or shifts.",
+      "fieldQuestion": "Does a recent entry that the welder used the process supply both continuity records for a ≥20% SMYS gas-pipeline assignment?",
+      "evidenceChecks": {
+        "processUse": "Under §192.229(b), verify the operator's evidence of use of the proposed process within the preceding six calendar months. The paragraph also supplies a specific-process alternative based on an acceptable tested weld within 7½ months.",
+        "testedWeld": "For the ordinary §192.229(c)(1) route, establish one traceable weld tested and found acceptable within the preceding six calendar months under §6, §9, §12 or Appendix A of the incorporated API 1104. The alternative requires at least two acceptable welds each calendar year with intervals no greater than 7½ months. Review each alternative independently under the operator's approved process."
+      },
+      "editions": {
+        "regulatory": "49 CFR §192.7(b)(9) incorporates API 1104, 21st edition, September 2013, Errata 1–5, Addenda 1 and 2 for the cited work.",
+        "publisher": "API lists the 22nd edition, July 2021. Publisher listing is separate from incorporation.",
+        "contract": "Obtain the contract and applicable regulatory basis, including local obligations. Resolve any edition difference before release.",
+        "amendment": "The January 11, 2021 rule revision to §192.229(b) appears at 86 FR 2240; the effective date of that rule was delayed to March 21, 2021.",
+        "access": "The federal rule text and incorporation list were read. Complete incorporated API text and section-specific acceptance criteria remain unverified here."
+      },
+      "fieldChecklist": [
+        "Match welder or operator ID to the signed qualification record and the proposed WPS revision. Record process, proposed work date, line or weld ID and operator-confirmed stress category. Route compressor station restrictions under §192.229(a) and other paragraph (c) or (d) cases to separate review.",
+        "Retain dated, traceable same-process use evidence for every proposed process. Match a tested-weld reference to the welder or operator, report date, examination or test method, applicable API edition and acceptance reference, documented acceptable result and reviewer. Record the date used to show the weld was tested and found acceptable, rather than assuming a scheduled inspection or a weld date supplies it.",
+        "Check the two timing paths independently. If an alternate route is cited, obtain the history supporting that specific rule, including frequency and interval where applicable. Resolve date, authorization or record conflicts with the operator before assigning production work.",
+        "Before using the date-only screen, retain assignment-date effective-rule review, compressor-station pipe/component applicability, qualification route and referenced test basis, and operator-confirmed hoop-stress category with units. An unqualified scope Boolean or fresh continuity dates cannot override an assignment restriction. Keep proposals distinct from final/effective rules; unresolved status stays held."
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/legacy/interpretations/Interpretation%20Files/Pipeline/1990/PI90035.pdf#page=2",
+          "section": "PI-90-035, page 2, six-calendar-month discussion",
+          "scope": "Historical agency interpretation uses corresponding date or target month end, with the last eligible day inclusive. Used for training date arithmetic only; old API section citations are superseded."
+        },
+        {
+          "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+          "section": "§192.7(b)(9)",
+          "scope": "Current edition reference including addenda and errata."
+        },
+        {
+          "sourceUrl": "https://www.api.org/products-and-services/standards/important-standards-announcements/1104",
+          "section": "22nd edition announcement",
+          "scope": "Publisher edition metadata."
+        },
+        {
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2021-03-05/pdf/FR-2021-03-05.pdf#page=44",
+          "section": "86 FR 12835, Dates",
+          "scope": "Official delayed effective date of the Gas Pipeline Regulatory Reform rule."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://www.reddit.com/r/Welding/comments/1hozaei",
+        "section": "December 29, 2024 opening post, indexed public text",
+        "observation": "A shop owner under a different welding code described keeping track of FCAW use and asked what a continuity log should show. This prompted the record-traceability example only; no forum compliance advice was applied to Part 192."
+      },
+      "limitations": "Evidence screen only. The stored cases assume date-only records and ordinary six-month routes. The proposed work date and both evidence dates must be supported by the operator's records. The screen does not perform an API acceptance assessment, establish qualification, issue work authorization, compute hoop stress, implement the 7½-month alternatives or generalize to AWS, ASME or other pipeline rules.",
+      "readiness": "Ready for review as a procedure-record checklist. Leave any automated eligibility decision out of production workflows.",
+      "workedTests": [
+        {
+          "description": "Matching process and acceptable tested weld at a month-end six-month boundary",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Both continuity evidence checks supported",
+          "actual": "Both continuity evidence checks supported",
+          "passed": true
+        },
+        {
+          "description": "Next day past the month-end boundary",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-03-01",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Same-process evidence outside six-month window",
+          "actual": "Same-process evidence outside six-month window",
+          "passed": true
+        },
+        {
+          "description": "Only evidence of use in a different process",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": null,
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Missing same-process evidence",
+          "actual": "Missing same-process evidence",
+          "passed": true
+        },
+        {
+          "description": "Recent same-process use but no documented acceptable tested weld",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": null,
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": false,
+            "route": "standard-six-month"
+          },
+          "expected": "Missing acceptable tested-weld evidence",
+          "actual": "Missing acceptable tested-weld evidence",
+          "passed": true
+        },
+        {
+          "description": "Acceptability documented after the proposed weld date",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2027-03-02",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Test date follows proposed work",
+          "actual": "Test date follows proposed work",
+          "passed": true
+        },
+        {
+          "description": "Use of alternate route requires operator review",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "alternate"
+          },
+          "expected": "Review alternate route with operator",
+          "actual": "Review alternate route with operator",
+          "passed": true
+        },
+        {
+          "description": "Hoop-stress case outside this checklist",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 19.9,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Different qualification scope",
+          "actual": "Different qualification scope",
+          "passed": true
+        },
+        {
+          "description": "Six-month corresponding-date/month-end check",
+          "input": "2026-08-31",
+          "expected": "2027-02-28",
+          "actual": "2027-02-28",
+          "passed": true
+        },
+        {
+          "description": "Six-month corresponding-date/month-end check",
+          "input": "2027-08-31",
+          "expected": "2028-02-29",
+          "actual": "2028-02-29",
+          "passed": true
+        },
+        {
+          "description": "Six-month corresponding-date/month-end check",
+          "input": "2026-03-31",
+          "expected": "2026-09-30",
+          "actual": "2026-09-30",
+          "passed": true
+        },
+        {
+          "description": "Six-month corresponding-date/month-end check",
+          "input": "2026-02-28",
+          "expected": "2026-08-28",
+          "actual": "2026-08-28",
+          "passed": true
+        },
+        {
+          "description": "Six-month corresponding-date/month-end check",
+          "input": "2026-03-15",
+          "expected": "2026-09-15",
+          "actual": "2026-09-15",
+          "passed": true
+        },
+        {
+          "description": "Recent use does not refresh stale accepted test",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2027-02-01",
+            "acceptedTestDate": "2026-08-27",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Acceptable tested-weld evidence outside six-month window",
+          "actual": "Acceptable tested-weld evidence outside six-month window",
+          "passed": true
+        },
+        {
+          "description": "Recent test does not refresh stale process-use path",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-27",
+            "acceptedTestDate": "2027-02-01",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Same-process evidence outside six-month window",
+          "actual": "Same-process evidence outside six-month window",
+          "passed": true
+        },
+        {
+          "description": "Future use cannot support earlier assignment",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2027-03-01",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Process-use date follows proposed work",
+          "actual": "Process-use date follows proposed work",
+          "passed": true
+        },
+        {
+          "description": "Invalid calendar day is not a date",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-02-30",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Invalid same-process date",
+          "actual": "Invalid same-process date",
+          "passed": true
+        },
+        {
+          "description": "Missing qualification-route evidence",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": null,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Different qualification scope",
+          "actual": "Different qualification scope",
+          "passed": true
+        },
+        {
+          "description": "Unknown stress category",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": null,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Different qualification scope",
+          "actual": "Different qualification scope",
+          "passed": true
+        },
+        {
+          "description": "Untraceable result despite recent date",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-08-31",
+            "acceptedTestDate": "2026-08-31",
+            "workDate": "2027-02-28",
+            "hasTraceableAcceptedTest": false,
+            "route": "standard-six-month"
+          },
+          "expected": "Missing acceptable tested-weld evidence",
+          "actual": "Missing acceptable tested-weld evidence",
+          "passed": true
+        },
+        {
+          "description": "Leap-year terminal day included",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2027-08-31",
+            "acceptedTestDate": "2027-08-31",
+            "workDate": "2028-02-29",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Both continuity evidence checks supported",
+          "actual": "Both continuity evidence checks supported",
+          "passed": true
+        },
+        {
+          "description": "Day after leap-year terminal day",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2027-08-31",
+            "acceptedTestDate": "2027-08-31",
+            "workDate": "2028-03-01",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Same-process evidence outside six-month window",
+          "actual": "Same-process evidence outside six-month window",
+          "passed": true
+        },
+        {
+          "description": "Do not round every expiration to month end",
+          "input": {
+            "proposedProcess": "SMAW",
+            "hoopStressPctSmys": 20,
+            "qualifiedUnder227a": true,
+            "sameProcessDate": "2026-02-28",
+            "acceptedTestDate": "2026-02-28",
+            "workDate": "2026-08-29",
+            "hasTraceableAcceptedTest": true,
+            "route": "standard-six-month"
+          },
+          "expected": "Same-process evidence outside six-month window",
+          "actual": "Same-process evidence outside six-month window",
+          "passed": true
+        },
+        {
+          "description": "Calendar-month example spans 181 days, not a 180-day substitute",
+          "input": "2026-08-31 through 2027-02-28",
+          "expected": 181,
+          "actual": 181,
+          "passed": true
+        },
+        {
+          "description": "complete linked evidence",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Identity, process-use, acceptance references and dates supported; operator review remains",
+          "actual": "Identity, process-use, acceptance references and dates supported; operator review remains",
+          "passed": true
+        },
+        {
+          "description": "unknown scope",
+          "input": {
+            "scopeConfirmed": null,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: operator scope/route review",
+          "actual": "Hold: operator scope/route review",
+          "passed": true
+        },
+        {
+          "description": "alternate route",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "alternate",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: operator scope/route review",
+          "actual": "Hold: operator scope/route review",
+          "passed": true
+        },
+        {
+          "description": "missing subject",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: missing identity/process",
+          "actual": "Hold: missing identity/process",
+          "passed": true
+        },
+        {
+          "description": "missing process",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": null,
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: missing identity/process",
+          "actual": "Hold: missing identity/process",
+          "passed": true
+        },
+        {
+          "description": "wrong use identity",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W02",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: evidence belongs to unknown/different person",
+          "actual": "Hold: evidence belongs to unknown/different person",
+          "passed": true
+        },
+        {
+          "description": "wrong test identity",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W02",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: evidence belongs to unknown/different person",
+          "actual": "Hold: evidence belongs to unknown/different person",
+          "passed": true
+        },
+        {
+          "description": "unknown test identity",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": null,
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: evidence belongs to unknown/different person",
+          "actual": "Hold: evidence belongs to unknown/different person",
+          "passed": true
+        },
+        {
+          "description": "different process use",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "GTAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: proposed-process use not demonstrated",
+          "actual": "Hold: proposed-process use not demonstrated",
+          "passed": true
+        },
+        {
+          "description": "unknown use process",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": null,
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: proposed-process use not demonstrated",
+          "actual": "Hold: proposed-process use not demonstrated",
+          "passed": true
+        },
+        {
+          "description": "missing use reference",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: missing evidence reference",
+          "actual": "Hold: missing evidence reference",
+          "passed": true
+        },
+        {
+          "description": "missing test reference",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": null,
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: missing evidence reference",
+          "actual": "Hold: missing evidence reference",
+          "passed": true
+        },
+        {
+          "description": "unacceptable test",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": false,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: acceptable result/reference missing",
+          "actual": "Hold: acceptable result/reference missing",
+          "passed": true
+        },
+        {
+          "description": "unknown acceptance",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": null,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: acceptable result/reference missing",
+          "actual": "Hold: acceptable result/reference missing",
+          "passed": true
+        },
+        {
+          "description": "string is not accepted result",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": "true",
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: acceptable result/reference missing",
+          "actual": "Hold: acceptable result/reference missing",
+          "passed": true
+        },
+        {
+          "description": "missing acceptance basis",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": ""
+            }
+          },
+          "expected": "Hold: acceptable result/reference missing",
+          "actual": "Hold: acceptable result/reference missing",
+          "passed": true
+        },
+        {
+          "description": "date is not test finding",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": null,
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: invalid/missing date",
+          "actual": "Hold: invalid/missing date",
+          "passed": true
+        },
+        {
+          "description": "invalid date",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-02-30"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: invalid/missing date",
+          "actual": "Hold: invalid/missing date",
+          "passed": true
+        },
+        {
+          "description": "future test finding",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-12-17",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: future evidence",
+          "actual": "Hold: future evidence",
+          "passed": true
+        },
+        {
+          "description": "stale use with fresh test",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-06-15"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-09-02",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: stale process-use evidence",
+          "actual": "Hold: stale process-use evidence",
+          "passed": true
+        },
+        {
+          "description": "stale test with fresh use",
+          "input": {
+            "scopeConfirmed": true,
+            "route": "ordinary-six-month",
+            "welderId": "TRAIN-W01",
+            "proposedProcess": "SMAW",
+            "workDate": "2026-12-16",
+            "use": {
+              "recordId": "TRAIN-U01",
+              "welderId": "TRAIN-W01",
+              "process": "SMAW",
+              "date": "2026-09-01"
+            },
+            "test": {
+              "recordId": "TRAIN-T01",
+              "welderId": "TRAIN-W01",
+              "date": "2026-06-15",
+              "accepted": true,
+              "acceptanceReference": "TRAIN-report:operator-reviewed applicable API acceptance reference"
+            }
+          },
+          "expected": "Hold: stale acceptable-test evidence",
+          "actual": "Hold: stale acceptable-test evidence",
+          "passed": true
+        },
+        {
+          "description": "preserved calendar basis",
+          "input": "2026-08-31",
+          "expected": "2027-02-28",
+          "actual": "2027-02-28",
+          "passed": true
+        },
+        {
+          "description": "preserved calendar basis",
+          "input": "2027-08-31",
+          "expected": "2028-02-29",
+          "actual": "2028-02-29",
+          "passed": true
+        },
+        {
+          "description": "preserved calendar basis",
+          "input": "2026-02-28",
+          "expected": "2026-08-28",
+          "actual": "2026-08-28",
+          "passed": true
+        },
+        {
+          "description": "20 percent boundary",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Ordinary subset documented; separate continuity and operator review remain",
+          "actual": "Ordinary subset documented; separate continuity and operator review remain",
+          "passed": true
+        },
+        {
+          "description": "above boundary",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"20.0001\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Ordinary subset documented; separate continuity and operator review remain",
+          "actual": "Ordinary subset documented; separate continuity and operator review remain",
+          "passed": true
+        },
+        {
+          "description": "below boundary",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"19.9999\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: other continuity route review; no exemption inferred",
+          "actual": "Hold: other continuity route review; no exemption inferred",
+          "passed": true
+        },
+        {
+          "description": "zero is other route",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"0\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: other continuity route review; no exemption inferred",
+          "actual": "Hold: other continuity route review; no exemption inferred",
+          "passed": true
+        },
+        {
+          "description": "fraction not percent",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \".2\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"fraction of SMYS\"}",
+          "expected": "Hold: missing or invalid operator stress category",
+          "actual": "Hold: missing or invalid operator stress category",
+          "passed": true
+        },
+        {
+          "description": "unknown stress",
+          "input": "{\"compressorStation\": false, \"hoopStress\": null, \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: missing or invalid operator stress category",
+          "actual": "Hold: missing or invalid operator stress category",
+          "passed": true
+        },
+        {
+          "description": "NaN stress",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"NaN\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: missing or invalid operator stress category",
+          "actual": "Hold: missing or invalid operator stress category",
+          "passed": true
+        },
+        {
+          "description": "infinite stress",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"Infinity\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: missing or invalid operator stress category",
+          "actual": "Hold: missing or invalid operator stress category",
+          "passed": true
+        },
+        {
+          "description": "boolean stress",
+          "input": "{\"compressorStation\": false, \"hoopStress\": true, \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: missing or invalid operator stress category",
+          "actual": "Hold: missing or invalid operator stress category",
+          "passed": true
+        },
+        {
+          "description": "over100 stress",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"101\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: missing or invalid operator stress category",
+          "actual": "Hold: missing or invalid operator stress category",
+          "passed": true
+        },
+        {
+          "description": "negative stress",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"-1\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: missing or invalid operator stress category",
+          "actual": "Hold: missing or invalid operator stress category",
+          "passed": true
+        },
+        {
+          "description": "unknown jurisdiction",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": null, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: operator applicability review",
+          "actual": "Hold: operator applicability review",
+          "passed": true
+        },
+        {
+          "description": "unreviewed scope",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": false, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: operator applicability review",
+          "actual": "Hold: operator applicability review",
+          "passed": true
+        },
+        {
+          "description": "other qualification route",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(b)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: qualification route/reference review",
+          "actual": "Hold: qualification route/reference review",
+          "passed": true
+        },
+        {
+          "description": "missing qualification reference",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: qualification route/reference review",
+          "actual": "Hold: qualification route/reference review",
+          "passed": true
+        },
+        {
+          "description": "unknown station",
+          "input": "{\"compressorStation\": null, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: unknown compressor-station applicability",
+          "actual": "Hold: unknown compressor-station applicability",
+          "passed": true
+        },
+        {
+          "description": "station string not boolean",
+          "input": "{\"compressorStation\": \"false\", \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: unknown compressor-station applicability",
+          "actual": "Hold: unknown compressor-station applicability",
+          "passed": true
+        },
+        {
+          "description": "NDT station despite recent dates",
+          "input": "{\"compressorStation\": true, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\", \"testDate\": \"2026-12-17\", \"useDate\": \"2026-12-17\"}",
+          "expected": "Restriction: 192.229(a); recent continuity does not override",
+          "actual": "Restriction: 192.229(a); recent continuity does not override",
+          "passed": true
+        },
+        {
+          "description": "other basis station still separate",
+          "input": "{\"compressorStation\": true, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": false, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: separate compressor-station assignment review",
+          "actual": "Hold: separate compressor-station assignment review",
+          "passed": true
+        },
+        {
+          "description": "unknown basis station",
+          "input": "{\"compressorStation\": true, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": null, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: separate compressor-station assignment review",
+          "actual": "Hold: separate compressor-station assignment review",
+          "passed": true
+        },
+        {
+          "description": "unknown NDT outside station no extra prohibition",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": null, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Ordinary subset documented; separate continuity and operator review remain",
+          "actual": "Ordinary subset documented; separate continuity and operator review remain",
+          "passed": true
+        },
+        {
+          "description": "no metadata",
+          "input": "{}",
+          "expected": "Hold: assignment-date regulatory status review",
+          "actual": "Hold: assignment-date regulatory status review",
+          "passed": true
+        },
+        {
+          "description": "unknown effective-rule status",
+          "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": null, \"stressUnits\": \"percent of SMYS\"}",
+          "expected": "Hold: assignment-date regulatory status review",
+          "actual": "Hold: assignment-date regulatory status review",
+          "passed": true
+        }
+      ],
+      "review20261215": {
+        "objective": "P2-W-03: validate the two independent ordinary six-calendar-month evidence paths in existing PR #127; no automatic qualification decision.",
+        "sourceChecks": [
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.229",
+            "section": "192.229(b), (c)(1), (a), (c)(2), (d)",
+            "accessedOn": "2026-12-15",
+            "access": "Official eCFR body read; display up to date December 14, 2026 on refreshed section read.",
+            "finding": "Same-process use and acceptable tested-weld evidence remain separate. Alternatives and other scope cases need operator review."
+          },
+          {
+            "url": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/legacy/interpretations/Interpretation%20Files/Pipeline/1990/PI90035.pdf#page=2",
+            "section": "PI-90-035, December 31, 1990, actual page 2 of 2",
+            "accessedOn": "2026-12-15",
+            "access": "Official PDF text and page image inspected.",
+            "finding": "Add six calendar months using corresponding day, or destination month end when that day does not exist; terminal day inclusive. Historical section references are not current acceptance criteria."
+          }
+        ],
+        "validationGap": "Original seven worked cases did not isolate stale tested-weld evidence with fresh process use, or fresh tested-weld evidence with stale process use; leap-year, non-month-end and future-use cases also needed executable checks.",
+        "calendarRule": "For each supported evidence date independently, add six to the year/month index and clamp that date's day to the destination month's last day. Require evidence date <= proposed date <= resulting end date. Do not replace this with 180 days, round every end date to month end, or subtract six months from the proposed date as an inverse.",
+        "scope": "Date-only training screen for the original >=20% SMYS, 192.227(a), ordinary-route subset. Invalid/missing/future dates and unknown scope return a flag or operator review. No 7.5-month implementation or contractor authorization.",
+        "communityAccess": "Historical communityLead retained unchanged as provenance. December 15 direct Reddit open and one retry both returned Internal Error / URL not accessible via this tool. Contributor account not freshly verified and not used as legal evidence.",
+        "handoff": "Integration may publish an original reference checklist. Any future consumer must show the two evidence dates and two end dates, explicit route and unknowns; no green qualified/authorized label. Test phone-size offline reopen and preserve prior WPS/PQR/welder records. No app tests executed in this research occurrence.",
+        "preservation": "Reconcile only this stable record onto fresh main; retain existing seven records, backlog, original seven worked cases and all source/edition/access gaps. Primary API full-text acceptance and qualification are still outside this screen.",
+        "executedChecks": {
+          "originalCases": 7,
+          "newCases": 16,
+          "passed": 23,
+          "method": "Python standard-library civil-date arithmetic and independent expected outcomes; research oracle only, no app execution."
+        }
+      },
+      "review20261216": {
+        "objective": "P2-W-03 morning depth: repair the existing PR #127 traceability validation gap without repeating its prior calendar-date research.",
+        "topicFamily": "Qualification and continuity records; separate evidence identities and findings.",
+        "gap": "The existing 23 cases use dates plus a traceable-result Boolean. They do not demonstrate rejection of a different person’s record, unknown process in the use record, absent report IDs or missing documented acceptance basis. Preserve those cases and add an executable evidence-link screen.",
+        "sources": [
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.229",
+            "editionDate": "eCFR read 2026-12-16, displayed current through 2026-12-14",
+            "section": "192.229(b), (c)(1); scope exclusions (a), (c)(2), (d)",
+            "finding": "Process-use and acceptable-tested-weld paths remain separate. This review does not implement alternatives or interpret test acceptance."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+            "editionDate": "eCFR read 2026-12-16",
+            "section": "192.7(b)(9)",
+            "finding": "Displayed API 1104 21st edition (September 2013), Errata 1–5, Addenda 1–2. Keep publisher and contract editions separate; full incorporated acceptance text remains an access gap."
+          },
+          {
+            "url": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/legacy/interpretations/Interpretation%20Files/Pipeline/1990/PI90035.pdf#page=2",
+            "editionDate": "PHMSA PI-90-035, December 31, 1990",
+            "section": "Actual page 2 of 2",
+            "access": "Official PDF reopened, downloaded, page rendered with Poppler and visually inspected 2026-12-16.",
+            "finding": "Corresponding-day/end-of-target-month calendar arithmetic only; old API section references are not current criteria.",
+            "sha256": "d5c1f6431e780c080f4b916f6b4bf388c94e652990346c09f7cdd0d5bd3125e4"
+          }
+        ],
+        "originalFieldChecklist": [
+          "Match the subject’s stable ID separately to process-use and acceptable-test evidence; retain record IDs and resolve aliases with the operator rather than matching on a similar name.",
+          "Identify the process actually used and its date in the use record. Retain the tested weld/report reference, documented accepted result, acceptance basis and relevant date in the second record. Do not substitute a planned inspection or undated status.",
+          "Show both evidence dates and resulting six-month terminal dates independently. Missing links, ambiguous identity, unknown acceptance or unsupported scope stays on hold; a recent date does not repair documentary gaps.",
+          "Record operator review of applicable route, edition, stress category, qualification and all assignment restrictions. No screen output replaces this decision."
+        ],
+        "evidenceContract": {
+          "dataCharacter": "Synthetic TRAIN-* IDs and dates, original conservative review model. Required fields are a proposed completeness checklist, not a claim that regulation prescribes a particular record schema.",
+          "identity": "Exact stable-ID comparisons in this test model; real aliases or migrated records require reviewed mapping, never silent equality.",
+          "process": "Check proposed process against process-use evidence. No extra same-process restriction is inferred for the ordinary paragraph(c)(1) tested-weld route. Preserve tested-weld context for operator review.",
+          "acceptance": "A nonblank acceptance reference and explicit accepted result demonstrate presence only, not correctness, authority or qualification. Review the actual report and incorporated acceptance criteria.",
+          "scope": "scopeConfirmed is a synthetic assertion of the existing ordinary-route subset (192.227(a), >=20%SMYS); it is not computed and does not resolve compressor-station or other exclusions.",
+          "dates": "Date-only ISO YYYY-MM-DD training values; six calendar months forward, clamp to target last day only if necessary, inclusive terminal date. Not 180days and not a reverse subtraction."
+        },
+        "executedChecks": {
+          "count": 24,
+          "passed": 24,
+          "priorCases": 23,
+          "priorCasesStatus": "Preserved unchanged; not counted as rerun in this occurrence.",
+          "command": "Save reproductionPython to continuity-evidence-check.py and run python continuity-evidence-check.py (Python standard library).",
+          "reproductionPython": "import calendar,copy,json,re\nfrom datetime import date\nfrom pathlib import Path\n\ndef parse(value):\n    if not isinstance(value,str) or not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',value): return None\n    try: return date.fromisoformat(value)\n    except ValueError: return None\n\ndef end_date(d):\n    month_index=d.year*12+d.month-1+6\n    year,month=divmod(month_index,12); month+=1\n    return date(year,month,min(d.day,calendar.monthrange(year,month)[1]))\n\ndef screen(q):\n    # Original conservative evidence-completeness screen, not a regulatory eligibility engine.\n    if q.get('scopeConfirmed') is not True or q.get('route')!='ordinary-six-month':\n        return 'Hold: operator scope/route review'\n    person=q.get('welderId'); process=q.get('proposedProcess')\n    if not isinstance(person,str) or not person.strip() or not isinstance(process,str) or not process.strip():\n        return 'Hold: missing identity/process'\n    use=q.get('use',{}); test=q.get('test',{})\n    if use.get('welderId')!=person or test.get('welderId')!=person:\n        return 'Hold: evidence belongs to unknown/different person'\n    if use.get('process')!=process:\n        return 'Hold: proposed-process use not demonstrated'\n    for item in [use,test]:\n        if not isinstance(item.get('recordId'),str) or not item['recordId'].strip():\n            return 'Hold: missing evidence reference'\n    if test.get('accepted') is not True or not isinstance(test.get('acceptanceReference'),str) or not test['acceptanceReference'].strip():\n        return 'Hold: acceptable result/reference missing'\n    work=parse(q.get('workDate')); used=parse(use.get('date')); accepted=parse(test.get('date'))\n    if None in [work,used,accepted]: return 'Hold: invalid/missing date'\n    if used>work or accepted>work: return 'Hold: future evidence'\n    if work>end_date(used): return 'Hold: stale process-use evidence'\n    if work>end_date(accepted): return 'Hold: stale acceptable-test evidence'\n    return 'Identity, process-use, acceptance references and dates supported; operator review remains'\n\nbaseline={'scopeConfirmed':True,'route':'ordinary-six-month','welderId':'TRAIN-W01','proposedProcess':'SMAW','workDate':'2026-12-16','use':{'recordId':'TRAIN-U01','welderId':'TRAIN-W01','process':'SMAW','date':'2026-09-01'},'test':{'recordId':'TRAIN-T01','welderId':'TRAIN-W01','date':'2026-09-02','accepted':True,'acceptanceReference':'TRAIN-report:operator-reviewed applicable API acceptance reference'}}\nspecs=[\n ('complete linked evidence',{},'Identity, process-use, acceptance references and dates supported; operator review remains'),\n ('unknown scope',{'scopeConfirmed':None},'Hold: operator scope/route review'),\n ('alternate route',{'route':'alternate'},'Hold: operator scope/route review'),\n ('missing subject',{'welderId':''},'Hold: missing identity/process'),\n ('missing process',{'proposedProcess':None},'Hold: missing identity/process'),\n ('wrong use identity',{'use.welderId':'TRAIN-W02'},'Hold: evidence belongs to unknown/different person'),\n ('wrong test identity',{'test.welderId':'TRAIN-W02'},'Hold: evidence belongs to unknown/different person'),\n ('unknown test identity',{'test.welderId':None},'Hold: evidence belongs to unknown/different person'),\n ('different process use',{'use.process':'GTAW'},'Hold: proposed-process use not demonstrated'),\n ('unknown use process',{'use.process':None},'Hold: proposed-process use not demonstrated'),\n ('missing use reference',{'use.recordId':''},'Hold: missing evidence reference'),\n ('missing test reference',{'test.recordId':None},'Hold: missing evidence reference'),\n ('unacceptable test',{'test.accepted':False},'Hold: acceptable result/reference missing'),\n ('unknown acceptance',{'test.accepted':None},'Hold: acceptable result/reference missing'),\n ('string is not accepted result',{'test.accepted':'true'},'Hold: acceptable result/reference missing'),\n ('missing acceptance basis',{'test.acceptanceReference':''},'Hold: acceptable result/reference missing'),\n ('date is not test finding',{'test.date':None},'Hold: invalid/missing date'),\n ('invalid date',{'use.date':'2026-02-30'},'Hold: invalid/missing date'),\n ('future test finding',{'test.date':'2026-12-17'},'Hold: future evidence'),\n ('stale use with fresh test',{'use.date':'2026-06-15'},'Hold: stale process-use evidence'),\n ('stale test with fresh use',{'test.date':'2026-06-15'},'Hold: stale acceptable-test evidence'),\n]\nresults=[]\nfor name,changes,expected in specs:\n    q=copy.deepcopy(baseline)\n    for key,value in changes.items():\n        parts=key.split('.')\n        if len(parts)==2: q[parts[0]][parts[1]]=value\n        else: q[key]=value\n    actual=screen(q)\n    results.append(dict(description=name,input=q,expected=expected,actual=actual,passed=actual==expected))\nfor start,expected in [('2026-08-31','2027-02-28'),('2027-08-31','2028-02-29'),('2026-02-28','2026-08-28')]:\n    actual=end_date(parse(start)).isoformat()\n    results.append(dict(description='preserved calendar basis',input=start,expected=expected,actual=actual,passed=actual==expected))\nassert all(x['passed'] for x in results)\nPath('continuity-evidence-results.json').write_text(json.dumps(results,indent=2)+'\\n')\nprint(f'{len(results)}/{len(results)} independent evidence-link and calendar checks passed. No qualification or work authorization issued.')\n",
+          "result": "24/24 passed: 21 evidence/scope/date scenarios plus 3 calendar regression examples. Original expected outcomes compared with actual results.",
+          "limits": "Reference model only, no app/browser/offline/physical device execution. No qualification, test acceptance assessment or work authorization."
+        },
+        "communityAccess": {
+          "url": "https://www.reddit.com/r/Welding/comments/1hozaei",
+          "actualAttempts": 2,
+          "error": "Both direct open and one retry returned Internal Error: URL is not accessible via this tool.",
+          "nextAction": "Reopen original public post when accessible before adopting further contributor detail. Historical shop-owner lead retained unchanged; no community advice used as pipeline authority.",
+          "independentOutput": "Executed evidence-link and calendar checks despite the source-access hold."
+        },
+        "preservation": "Existing seven main procedure records and backlog retained byte-for-byte around appended record. Unique #127 record, original 23 cases, prior reviews and edition/access limits retained; no app, control-file or user-record edits.",
+        "intendedConsumer": "Procedure-record checklist/continuity evidence review, with two independently identified records and explicit holds. No automatic qualified/authorized label.",
+        "integrationAcceptance": "Verify report/source applicability, refresh heads, require both successful exact-head logs; any future UI must test wrong-person/process links, missing report/reference/acceptance, separate stale dates and offline reopening without losing existing WPS/PQR/welder records. Then merge/push/live verification under integration ownership.",
+        "state": "Submitted research repair, unmerged and not live/offline-tested. One existing PR reused.",
+        "reuse": "Original checklist and synthetic inputs only; source links retained. No PHMSA letter page, forum post or third-party drawing reproduced."
+      },
+      "review20261217": {
+        "objective": "P2-W-03 morning depth: explicit qualification-scope guard ahead of date/traceability checks in existing PR127.",
+        "topicFamily": "Welder qualification records and compressor-station assignment applicability.",
+        "fieldQuestion": "Can fresh process-use and tested-weld dates bypass missing scope evidence or the source-snapshot compressor-station NDT qualification restriction?",
+        "sources": [
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.229",
+            "edition": "Current eCFR HTML read2026-12-17, displayed through2026-12-15",
+            "section": "192.229(a),(b),(c)(1)-(2),(d)",
+            "access": "Actual official body inspected. Compressor-station restriction and >=20%SMYS ordinary-route subset distinguished. No current API acceptance assessment."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.227",
+            "edition": "Same displayed eCFR snapshot",
+            "section": "192.227(a)-(b)",
+            "access": "Actual body inspected for route split; qualification/approval not inferred from record presence."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+            "edition": "Same displayed eCFR snapshot",
+            "section": "192.7(b)(9), (c)(10)",
+            "access": "API1104 21st2013 with Errata1-5/Addenda1-2; ASMEIX2007 listed separately; full incorporated clauses not accessed."
+          },
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol3/xhtml/CFR-2025-title49-vol3-part192-subpartE.html",
+            "edition": "Official2025CFR, October1,2025",
+            "section": "192.227 and192.229, printedp476",
+            "access": "Actual official HTML opened as historical corroboration, not current-rule proof."
+          },
+          {
+            "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/html/2026-08083.htm",
+            "edition": "91FR22104-22107, April24,2026, FRDoc2026-08083, PHMSA-2026-1552",
+            "section": "ACTION,SUMMARY,GeneralDiscussion",
+            "access": "Actual official publication is NPRM proposing removal of restriction; no effective final amendment established from this notice."
+          }
+        ],
+        "regulatoryStatusConflict": {
+          "observed": "eCFR snapshot throughDecember15 retains192.229(a). OfficialApril24 notice is proposed rule. Targeted final-rule search returned this proposal plus secondary contradictory labels. No later effective final rule independently verified.",
+          "secondaryLead": "https://rcpintegrityservices.com/regulatory-watch/",
+          "secondaryAccess": "Search snippet labeled Final; actual open and find returned verification screen Please wait while your request is being verified; no target text. Not primary evidence, no bypass.",
+          "disposition": "Preserve conflict. Do not represent proposal as effective repeal or claim absence of later final rule. Integration/operator must verify effective rule for assignment date; unknown rule status held."
+        },
+        "originalScopeContract": {
+          "meaning": "Proposed evidence completeness and routing model, not prescribed record schema or qualification engine. Existing scopeConfirmed Boolean is insufficient for this explicit stage.",
+          "required": "Operator-reviewed Part192 applicability, assignment-date rule snapshot, qualification route/reference, explicit compressorStation Boolean and confirmed operator hoop-stress percentSMYS category. For station restrictions distinguish qualification based on NDT from examination of a production weld.",
+          "decisions": "With reviewed snapshot restriction, station+NDT flags192.229(a) regardless of recent dates. All station assignments otherwise go to separate review in this limited model. Outside station, unknown NDT flag does not invent an extra prohibition; qualification route/reference still required. Below20%SMYS is other-route review, not exemption. Numeric20 boundary included, units explicit.",
+          "limits": "No stress calculation, API acceptance, 7.5-month alternative, lower-stress route implementation, authorization, or real-person record. ExactDecimal stress boundary independently cross-checked by Fraction; no tolerance/rounding."
+        },
+        "originalChecklist": [
+          "Retain current effective-rule evidence for the assignment date; distinguish NPRM, final publication, effective date and job adoption/contract.",
+          "Match signed qualification ID/route/test basis; identify compressor-station pipe/components separately from generic pipeline work.",
+          "Get operator-reviewed hoop-stress category in percentSMYS; do not substitute0.2for20 or infer category from diameter alone.",
+          "Run separate continuity/identity/report checks only after scope; missing scope never becomes valid because dates are recent.",
+          "Keep qualified-person/operator review and restrictions visible; no green qualified/authorized output."
+        ],
+        "execution": {
+          "command": "Save reproductionPython as scope-check.py; python scope-check.py",
+          "actual": "23/23 original synthetic scope cases PASS; exactDecimal threshold comparisons cross-checked with Fraction. Prior47cases preserved, not rerun or counted.",
+          "reproductionPython": "import copy,json\nfrom decimal import Decimal,InvalidOperation\nfrom fractions import Fraction\nfrom pathlib import Path\n\ndef scope(q):\n    # Original conservative document gate, not job eligibility or qualification.\n    if q.get('ruleSnapshotConfirmed') is not True:\n        return 'Hold: assignment-date regulatory status review'\n    if q.get('compressorStation') is True and q.get('qualificationBasedOnNdt') is True:\n        return 'Restriction: 192.229(a); recent continuity does not override'\n    if q.get('part192Confirmed') is not True or q.get('operatorScopeReviewed') is not True:\n        return 'Hold: operator applicability review'\n    if q.get('qualificationRoute')!='192.227(a)' or not isinstance(q.get('qualificationReference'),str) or not q['qualificationReference'].strip():\n        return 'Hold: qualification route/reference review'\n    if type(q.get('compressorStation')) is not bool:\n        return 'Hold: unknown compressor-station applicability'\n    if q['compressorStation']:\n        return 'Hold: separate compressor-station assignment review'\n    if q.get('stressUnits')!='percent of SMYS' or isinstance(q.get('hoopStress'),bool):\n        return 'Hold: missing or invalid operator stress category'\n    try:\n        p=Decimal(str(q.get('hoopStress')))\n        if not p.is_finite() or p<0 or p>100:\n            return 'Hold: missing or invalid operator stress category'\n        assert (p>=20)==(Fraction(str(p))>=20)\n        if p<20: return 'Hold: other continuity route review; no exemption inferred'\n    except (ValueError,InvalidOperation):\n        return 'Hold: missing or invalid operator stress category'\n    return 'Ordinary subset documented; separate continuity and operator review remain'\n\nB=dict(ruleSnapshotConfirmed=True,part192Confirmed=True,operatorScopeReviewed=True,qualificationRoute='192.227(a)',qualificationReference='TRAIN-Q01',compressorStation=False,qualificationBasedOnNdt=True,hoopStress='20',stressUnits='percent of SMYS')\nS='Ordinary subset documented; separate continuity and operator review remain'\nR='Restriction: 192.229(a); recent continuity does not override'\nA='Hold: operator applicability review'\nQ='Hold: qualification route/reference review'\nC='Hold: unknown compressor-station applicability'\nT='Hold: separate compressor-station assignment review'\nI='Hold: missing or invalid operator stress category'\nL='Hold: other continuity route review; no exemption inferred'\ncases=[('20 percent boundary',{},S),('above boundary',{'hoopStress':'20.0001'},S),('below boundary',{'hoopStress':'19.9999'},L),('zero is other route',{'hoopStress':'0'},L),('fraction not percent',{'hoopStress':'.2','stressUnits':'fraction of SMYS'},I),('unknown stress',{'hoopStress':None},I),('NaN stress',{'hoopStress':'NaN'},I),('infinite stress',{'hoopStress':'Infinity'},I),('boolean stress',{'hoopStress':True},I),('over100 stress',{'hoopStress':'101'},I),('negative stress',{'hoopStress':'-1'},I),('unknown jurisdiction',{'part192Confirmed':None},A),('unreviewed scope',{'operatorScopeReviewed':False},A),('other qualification route',{'qualificationRoute':'192.227(b)'},Q),('missing qualification reference',{'qualificationReference':''},Q),('unknown station',{'compressorStation':None},C),('station string not boolean',{'compressorStation':'false'},C),('NDT station despite recent dates',{'compressorStation':True,'useDate':'2026-12-17','testDate':'2026-12-17'},R),('other basis station still separate',{'compressorStation':True,'qualificationBasedOnNdt':False},T),('unknown basis station',{'compressorStation':True,'qualificationBasedOnNdt':None},T),('unknown NDT outside station no extra prohibition',{'qualificationBasedOnNdt':None},S),('no metadata',None,A)]\ncases[-1]=('no metadata',None,'Hold: assignment-date regulatory status review')\ncases.append(('unknown effective-rule status',{'ruleSnapshotConfirmed':None},'Hold: assignment-date regulatory status review'))\nresults=[]\nfor name,changes,expected in cases:\n    q={} if changes is None else dict(B,**changes)\n    actual=scope(q)\n    results.append(dict(description=name,input=json.dumps(q,sort_keys=True),expected=expected,actual=actual,passed=actual==expected))\nassert all(r['passed'] for r in results)\nPath('/tmp/p06-results.json').write_text(json.dumps(results,indent=2))\nprint(json.dumps(dict(passed=len(results),total=len(results),example=results[17])))\n",
+          "results": [
+            {
+              "description": "20 percent boundary",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Ordinary subset documented; separate continuity and operator review remain",
+              "actual": "Ordinary subset documented; separate continuity and operator review remain",
+              "passed": true
+            },
+            {
+              "description": "above boundary",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"20.0001\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Ordinary subset documented; separate continuity and operator review remain",
+              "actual": "Ordinary subset documented; separate continuity and operator review remain",
+              "passed": true
+            },
+            {
+              "description": "below boundary",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"19.9999\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: other continuity route review; no exemption inferred",
+              "actual": "Hold: other continuity route review; no exemption inferred",
+              "passed": true
+            },
+            {
+              "description": "zero is other route",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"0\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: other continuity route review; no exemption inferred",
+              "actual": "Hold: other continuity route review; no exemption inferred",
+              "passed": true
+            },
+            {
+              "description": "fraction not percent",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \".2\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"fraction of SMYS\"}",
+              "expected": "Hold: missing or invalid operator stress category",
+              "actual": "Hold: missing or invalid operator stress category",
+              "passed": true
+            },
+            {
+              "description": "unknown stress",
+              "input": "{\"compressorStation\": false, \"hoopStress\": null, \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: missing or invalid operator stress category",
+              "actual": "Hold: missing or invalid operator stress category",
+              "passed": true
+            },
+            {
+              "description": "NaN stress",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"NaN\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: missing or invalid operator stress category",
+              "actual": "Hold: missing or invalid operator stress category",
+              "passed": true
+            },
+            {
+              "description": "infinite stress",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"Infinity\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: missing or invalid operator stress category",
+              "actual": "Hold: missing or invalid operator stress category",
+              "passed": true
+            },
+            {
+              "description": "boolean stress",
+              "input": "{\"compressorStation\": false, \"hoopStress\": true, \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: missing or invalid operator stress category",
+              "actual": "Hold: missing or invalid operator stress category",
+              "passed": true
+            },
+            {
+              "description": "over100 stress",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"101\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: missing or invalid operator stress category",
+              "actual": "Hold: missing or invalid operator stress category",
+              "passed": true
+            },
+            {
+              "description": "negative stress",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"-1\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: missing or invalid operator stress category",
+              "actual": "Hold: missing or invalid operator stress category",
+              "passed": true
+            },
+            {
+              "description": "unknown jurisdiction",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": null, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: operator applicability review",
+              "actual": "Hold: operator applicability review",
+              "passed": true
+            },
+            {
+              "description": "unreviewed scope",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": false, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: operator applicability review",
+              "actual": "Hold: operator applicability review",
+              "passed": true
+            },
+            {
+              "description": "other qualification route",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(b)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: qualification route/reference review",
+              "actual": "Hold: qualification route/reference review",
+              "passed": true
+            },
+            {
+              "description": "missing qualification reference",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: qualification route/reference review",
+              "actual": "Hold: qualification route/reference review",
+              "passed": true
+            },
+            {
+              "description": "unknown station",
+              "input": "{\"compressorStation\": null, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: unknown compressor-station applicability",
+              "actual": "Hold: unknown compressor-station applicability",
+              "passed": true
+            },
+            {
+              "description": "station string not boolean",
+              "input": "{\"compressorStation\": \"false\", \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: unknown compressor-station applicability",
+              "actual": "Hold: unknown compressor-station applicability",
+              "passed": true
+            },
+            {
+              "description": "NDT station despite recent dates",
+              "input": "{\"compressorStation\": true, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\", \"testDate\": \"2026-12-17\", \"useDate\": \"2026-12-17\"}",
+              "expected": "Restriction: 192.229(a); recent continuity does not override",
+              "actual": "Restriction: 192.229(a); recent continuity does not override",
+              "passed": true
+            },
+            {
+              "description": "other basis station still separate",
+              "input": "{\"compressorStation\": true, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": false, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: separate compressor-station assignment review",
+              "actual": "Hold: separate compressor-station assignment review",
+              "passed": true
+            },
+            {
+              "description": "unknown basis station",
+              "input": "{\"compressorStation\": true, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": null, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: separate compressor-station assignment review",
+              "actual": "Hold: separate compressor-station assignment review",
+              "passed": true
+            },
+            {
+              "description": "unknown NDT outside station no extra prohibition",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": null, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": true, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Ordinary subset documented; separate continuity and operator review remain",
+              "actual": "Ordinary subset documented; separate continuity and operator review remain",
+              "passed": true
+            },
+            {
+              "description": "no metadata",
+              "input": "{}",
+              "expected": "Hold: assignment-date regulatory status review",
+              "actual": "Hold: assignment-date regulatory status review",
+              "passed": true
+            },
+            {
+              "description": "unknown effective-rule status",
+              "input": "{\"compressorStation\": false, \"hoopStress\": \"20\", \"operatorScopeReviewed\": true, \"part192Confirmed\": true, \"qualificationBasedOnNdt\": true, \"qualificationReference\": \"TRAIN-Q01\", \"qualificationRoute\": \"192.227(a)\", \"ruleSnapshotConfirmed\": null, \"stressUnits\": \"percent of SMYS\"}",
+              "expected": "Hold: assignment-date regulatory status review",
+              "actual": "Hold: assignment-date regulatory status review",
+              "passed": true
+            }
+          ]
+        },
+        "communityAccess": {
+          "url": "https://www.reddit.com/r/Welding/comments/1hozaei",
+          "attempts": 2,
+          "error": "Both open attempts returned Internal Error / URL is not accessible via this tool.",
+          "nextStep": "Reopen actual post before adopting further detail; historical different-code shop-owner lead preserved, no community qualification advice promoted."
+        },
+        "preservation": "Append one existing stable record to fresh main, keeping7mainrecords/emptybacklog and47prior cases/reviews unchanged. No app/control/cache/user record changes.",
+        "intendedConsumer": "Procedure-record checklist only. No consumer of stableID found in current app/tests. Integration must show scope/unknown/effective-rule holds before dates, test station+NDT,recent dates,20boundary,percent/fraction mismatch and offline saved-record preservation if UI supplied.",
+        "state": "Submitted source-backed research correction; not merged/live/offline-tested.",
+        "reuse": "Original checklist and synthetic TRAIN-* inputs only; source links, no forum/standard/third-party drawing reproduced. No dimensioned drawing needed for qualification-scope objective."
+      }
     }
   ],
   "backlog": []
