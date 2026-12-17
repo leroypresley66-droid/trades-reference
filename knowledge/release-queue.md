@@ -151,4 +151,3 @@ These are decisions for the existing windows, not permission to release out of s
 | Reusable development | Shared consumables data and matching/rendering | During 08/12 development, expand generic structures/adapters while retaining independent review gates, source conditions, unknowns and existing saves. Do not auto-enable unreviewed records. |
 
 Research uses the required handoff checklist in README.md. Above target it repairs actionable existing in-stream work before discretionary expansion; distinct underserved needs and urgent accuracy work remain eligible. Finalize compatible batches and local preflight before full CI. Report submitted/source-verified/merged/live/offline-tested evidence separately. Weekly success is measured by usable field questions and verified waiting time, not research volume alone.
-
