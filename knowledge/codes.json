@@ -1043,6 +1043,144 @@
         },
         "sourceScope": "2024 adopted rule historical reference; current consolidated text and governing project editions remain unknown."
       }
+    },
+    {
+      "id": "asme-b31-9-2014-chilled-water-hydro-boundary",
+      "roadmapId": "P6-C-02",
+      "type": "Historical hydrotest boundary checklist",
+      "sourceUrl": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.09.2014.pdf",
+      "edition": "ASME B31.9-2014, Building Services Piping, issued April 28, 2014 (superseded)",
+      "section": "Chapter I §§900–900.1.3, pp. 1–3 (PDF 13–15). Chapter VI §§937.1, 937.2.1–5 and 937.3.1–5, pp. 44–45 (PDF 56–57).",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-16",
+      "verificationStatus": "source-checked",
+      "units": "psig at a common elevation in training examples. Pressure multiplier is dimensionless.",
+      "applicability": "Historical review of a commercial building chilled-water piping hydrotest within property limits. Verify service, material, size, wall, pressure and temperature against §900.1.2 and exclusions under §900.1.3. No boiler boundary, refrigeration circuit, pneumatic test or initial-service test determination.",
+      "publisherEdition": "ASME lists B31.9-2025. Catalog only for that edition. All paragraph references here are to 2014.",
+      "adoption": "Jurisdiction, adopted edition, effective date, local amendments and exceptions are unknown. Confirm with the authority having jurisdiction. Public access does not establish adoption.",
+      "contractEdition": "Unknown. Verify specification, addenda, approved test procedure and equipment restrictions independently. Resolve discrepancies before proceeding.",
+      "summary": "Can the pump or heat exchanger stay connected during a chilled-water piping hydrotest? Mark the piping limits and the pressure boundary separately. A component outside the piping code scope can still see pressure through an open connection.",
+      "fieldChecklist": [
+        "Trace each supply, return and bypass on the drawing and in the field. Mark both sides of each pump and heat exchanger. Section 900.1.3 excludes that equipment from piping scope. Establish separate authority and documented test limits for anything exposed.",
+        "Check the approved test boundary. Isolate equipment excluded from the test or unable to withstand it. For valve isolation verify that the closure can hold the differential without damage. Flag unknown limits or unverified paths for review (§§937.2.4, 937.3.3).",
+        "Check every elevation. The 2014 minimum screen of 1.5 times design pressure is subject to §937.3.4(b). Compare local pressure with every included component’s maximum test pressure and verify the bottom-of-riser stress limits. If limits conflict, hold for engineering review. Never pick a gauge setting from the multiplier alone.",
+        "Before filling, keep joints visible and uninsulated. Verify restraint or isolation for expansion joints unable to take the reactions. Check overpressure protection, medium compatibility and freeze risk, high vents, low drains, test equipment tightness and disconnection of low-pressure fill lines (§§937.2–937.3.3).",
+        "For turnover, document the examination of all joints and connections after at least 10 minutes at hydrotest pressure under §937.3.5. Log leaks, safe corrective work and repeat testing until leak-free. Follow the approved procedure for depressurization and reinstatement."
+      ],
+      "retain": [
+        "Marked boundary drawing with isolation tags and bypasses",
+        "Approved test basis, equipment limits, gauge locations and elevation checks",
+        "Test log, witness, leak and retest record, reinstatement sign-off"
+      ],
+      "corroboration": [
+        "https://files.asme.org/Catalog/Codes/PrintBook/35511.pdf",
+        "https://www.asme.org/codes-standards/find-codes-standards/b31-9-building-services-piping"
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/82106/pressure-testing-of-hydronic-equipment-in-the-field",
+        "date": "October 2004",
+        "reported": "Russ Hugenschmidt_2 reported different radiator test and operating pressures and asked about duration. This motivates distinguishing component data from a piping test basis. No forum values or equipment ratings adopted."
+      },
+      "evidence": "ASME 2014 front matter and contents (PDF 3–5) confirm issuance and §937 starting on printed p. 44. The Public.Resource.Org scan supplied the actual clauses. Section 937.3.3 requires an isolation check even where the equipment itself is outside piping scope. The examples below screen one component only, using invented training inputs independent of the forum.",
+      "reader": {
+        "publisher": "ASME",
+        "part": "B31.9-2014, single section of B31",
+        "pages": 88,
+        "access": "All 88 scan pages rendered locally. Visually checked title, contents p. 6, scope pp. 13–15 and leak testing pp. 56–57 (PDF numbering). Chapter VI, appendices I–IV, A–B and index headings matched the ASME contents at scan pages 55, 59, 69, 70, 73, 74, 75 and 79.",
+        "coverage": "No missing starts among those checked. Page-by-page completeness, amendments and errata remain unverified. Link only. No scan redistribution or offline PDF assumed."
+      },
+      "limitations": "Historical reference and hold points only. No test authorization, equipment rating, stress calculation, weld acceptance or jurisdiction ruling. The evidence list is a suggested field record. A clear component screen alone cannot release a test.",
+      "readiness": "Original checklist for independent review and offline display in stand-alone Codes without a job folder. Keep the historical label and the 2025 catalog entry separate. No calculator or planning dependency.",
+      "workedTests": [
+        {
+          "input": "Training only. Design 80 psig, same elevation, nominal 120 psig screen. Component exposed, maximum test pressure 110 psig.",
+          "expected": "hold for limit conflict",
+          "actual": "hold for limit conflict",
+          "passed": true
+        },
+        {
+          "input": "Training only. Design 80 psig, same elevation, nominal 120 psig screen. Component exposed, maximum test pressure unknown.",
+          "expected": "hold for missing limit",
+          "actual": "hold for missing limit",
+          "passed": true
+        },
+        {
+          "input": "Training only. Design 80 psig, same elevation, nominal 120 psig screen. Component exposed, maximum test pressure 120 psig.",
+          "expected": "component screen only",
+          "actual": "component screen only",
+          "passed": true
+        },
+        {
+          "input": "Training only. Design 80 psig, same elevation, nominal 120 psig screen. Component verified isolated, maximum test pressure unknown.",
+          "expected": "outside pressure boundary",
+          "actual": "outside pressure boundary",
+          "passed": true
+        }
+      ],
+      "review20261216": {
+        "objective": "P6-C-02 breadth: repair queued chilled-water hydrotest boundary evidence, preserving the historical 2014 scope and unknown adoption.",
+        "sources": [
+          {
+            "url": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.09.2014.pdf",
+            "edition": "ASME B31.9-2014, Building Services Piping, issued April 28, 2014 (superseded)",
+            "locator": "PDF pp. 56-57 / printed pp. 44-45; 937.2.4, 937.3.3 and 937.3.4",
+            "access": "Web open failed twice; public PDF download succeeded. Scan pages rendered, visually checked and OCR used only as an aid."
+          },
+          {
+            "url": "https://files.asme.org/Catalog/Codes/PrintBook/35511.pdf",
+            "edition": "ASME B31.9-2014 publisher excerpt, 5 pages",
+            "locator": "PDF p. 3 issuance/front matter and p. 5 contents",
+            "scope": "Publisher metadata/section-locator corroboration only; no clauses in this excerpt."
+          },
+          {
+            "url": "https://www.asme.org/codes-standards/find-codes-standards/b31-9-building-services-piping",
+            "edition": "Publisher listing B31.9-2025, accessed 2026-12-16",
+            "scope": "Catalog metadata, not the adopted or contract edition and not a new clause verification."
+          },
+          {
+            "url": "https://www.epa.gov/sites/default/files/2015-09/documents/epa816r03002_0.pdf#page=18",
+            "edition": "EPA 816-R-03-002, February 2003",
+            "locator": "Chapter 3, Water Pressure, printed pp. 12-13 / PDF pp. 18-19",
+            "scope": "Independent hydrostatic head derivation; not a piping test specification."
+          }
+        ],
+        "originalFieldChecklist": [
+          "Mark test-side and equipment-side pressures, gauge elevations, vents, blinds, bypasses and any shared connection. A closed-valve symbol alone does not prove a pressure boundary.",
+          "Retain valve closure capability for the actual pressure difference and test direction, plus body and adjacent component test limits. Unknown closure capability remains a hold even if the body limit appears sufficient.",
+          "Translate gauge pressure to each connected point using the test liquid's actual specific weight and elevation. Compare the local historical minimum screen and local component limits together. A passing low-gauge reading does not establish sufficient pressure at the high point.",
+          "An apparent minimum/maximum conflict requires engineering resolution of the test procedure or boundary; do not silently lower pressure, switch to gas, or label the equipment isolated.",
+          "Retain the approved edition/test procedure, local pressure schedule, verified isolation evidence, applicable stress review and examination/reinstatement records. A pressure-only screen cannot authorize the test."
+        ],
+        "formula": {
+          "kind": "Original training hydrostatic balance",
+          "equation": "P_at_z = P_gauge + gamma * (z_gauge - z) / 144",
+          "variables": "P in psig on a common atmospheric datum; z in ft positive upward; gamma in lbf/ft^3; 144 in^2/ft^2",
+          "assumptions": "Static connected incompressible liquid at a uniform stated specific weight; no trapped-gas leg or flowing pressure losses. Illustrative water gamma=62.4 lbf/ft^3, not an automatic glycol/temperature default.",
+          "isolationDifference": "abs(P_test_side - P_equipment_side) at the valve elevation; verify direction-dependent capability separately.",
+          "limits": "No pipe stress, blind design, material allowable, pressure-vessel limit or test release is computed."
+        },
+        "trainingExample": {
+          "inputs": "Invented design pressure 80 psig at both points; top gauge z=40 ft; lower component z=0 ft; water gamma=62.4 lbf/ft^3.",
+          "expectedActual": "Nominal historical screen 120 psig at top; lower pressure 137.333333 psig. Lower component maximum test pressure 130 psig conflicts; limiting lower pressure to 130 leaves only 112.666667 psig at top. With hypothetical maximum 140 psig, only the pressure-limit comparison clears; full test authorization remains unresolved.",
+          "valveExample": "Test side 137.333333 psig and equipment side 20 psig at the same valve elevation yield 117.333333 psi differential. A hypothetical 100 psi closure limit fails; unknown closure capability also holds. Body rating alone does not resolve this.",
+          "dataCharacter": "Calculated training values, not reported field settings or manufacturer ratings."
+        },
+        "sourceScope": "All clause claims remain confined to the superseded 2014 edition. Adoption, local amendments/effective dates, contract edition and current-edition clause comparison remain open. Preserves prior 88-page reader observations as historical evidence; this review checks only targeted leaves, not whole-document completeness or redistribution rights.",
+        "communityRecheck": {
+          "url": "https://forum.heatinghelp.com/discussion/82106/pressure-testing-of-hydronic-equipment-in-the-field",
+          "accessedOn": "2026-12-16",
+          "locator": "Opening post, Russ Hugenschmidt_2, October 2004",
+          "reported": "Contributor stated 110 psi test and 85 psi maximum operating pressures for a radiator and asked about test duration.",
+          "independentDisposition": "Original post reopened. Those historical product numbers are unverified and not used as a rating or test prescription. The independent invented two-elevation example checks the need to separate equipment limits from piping test pressure. No advice from replies promoted."
+        },
+        "executedChecks": {
+          "command": "python3 /tmp/c16/check.py",
+          "count": 14,
+          "result": "PASS",
+          "coverage": "Hydrostatic sign/unit conversion, upper/lower pressure conflict, consistent gauge relocation, isolation differential and unknown/limit boundary cases; prior record and all current-main records preserved."
+        },
+        "readiness": "Source-checked original checklist and training formula for integration review in stand-alone Codes, with optional Formulas & Reference evidence. No app/calculator change, live publication, test permission or physical-phone verification."
+      }
     }
   ],
   "backlog": [
