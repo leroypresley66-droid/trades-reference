@@ -1747,6 +1747,498 @@
         "sourceCheck": "Reopened SPX TR-017 original two-page issue04/2016 and ASHRAE2020 chapter40. Original range/approach definitions and Figure2 illustrative temperatures agree. Four independent Decimal examples re-executed:4/4 passed. Preserve historical forum-access limitation.",
         "availability": "Knowledge-register handoff only; no dedicated app field card or new calculator delivered."
       }
+    },
+    {
+      "id": "P5-M-09-roth-xpert-s5-loop-volume",
+      "roadmapId": "P5-M-09",
+      "type": "Radiant heating tubing reference and original capacity check",
+      "sourceUrl": "https://www.roth-america.com/product/radiant/radiant-tubing/xpert/",
+      "section": "X-PERT S5 5-layer PE-RT pipe, Size Specifications table, 1/2-inch row. Associated original five-layer cutaway.",
+      "edition": "Undated manufacturer product page checked 2026-12-13. Product identity corroborated by Hydronic Radiant and Snowmelt Product Catalog v.7.2023, PDF/printed p.4. Web dimensional-table revision is unknown.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-13",
+      "verificationStatus": "source-checked",
+      "fieldQuestion": "What fluid volume belongs to a known radiant loop, and what error results from treating nominal half-inch size as actual bore?",
+      "applicability": "Roth X-PERT S5 five-layer PE-RT tubing, nominal 1/2 inch, using the selected published dimensional row. The 250 ft and eight-loop cases are original training examples. They do not identify the tube brand installed in the community report.",
+      "units": {
+        "diameterAndWall": "in",
+        "length": "ft or m with consistent diameter units",
+        "capacity": "US gal or L",
+        "USGallon": "231 in^3 = 3.785411784 L",
+        "internationalFoot": "0.3048 m exactly"
+      },
+      "publishedData": {
+        "nominalSizeIn": 0.5,
+        "outsideDiameterIn": 0.625,
+        "wallIn": 0.07,
+        "insideDiameterIn": 0.485,
+        "waterContentUsGalPerFt": 0.0096,
+        "material": "Non-crosslinked PE-RT with EVOH oxygen barrier",
+        "scope": "Only this row was checked. Catalog p.4 confirms the product family and nominal size. Its packaging lengths are not circuit design limits."
+      },
+      "formula": {
+        "usCapacity": "V_USgal = pi * ID_in^2 / 4 * L_ft * 12 / 231",
+        "metricCapacity": "V_L = pi * ID_m^2 / 4 * L_m * 1000",
+        "dimensionalCheck": "ID = OD - 2 * wall for the selected nominal table dimensions",
+        "assumptions": "Uniform round bore at the stated dimensions. Use total wetted tubing length including both manifold leaders. Add manifold, common piping and equipment volumes separately. No temperature or pressure expansion model."
+      },
+      "calculatedData": {
+        "geometricUsGalPerFt": 0.009597157557670896,
+        "training250FtUsGal": 2.399289389417724,
+        "training250FtLiters": 9.082298327928017,
+        "eightTrainingLoopsUsGal": 19.19431511534179,
+        "publishedRoundedRate250FtUsGal": 2.4,
+        "nominalBoreOverstatementPercent": 6.28122010840686,
+        "lengthSensitivity247_5To252_5FtUsGal": [
+          2.3752964955235467,
+          2.423282283311901
+        ],
+        "rounding": "Retain the published 0.0096 separately. It agrees with the geometric rate rounded to four decimal places. Display precision is not dimensional tolerance."
+      },
+      "fieldChecklist": [
+        "Identify tubing from its markings and current product documentation. Nominal half-inch size alone does not establish the bore. Record the supplied or measured ID and its basis.",
+        "Record the full supply-to-return loop length, including leaders to the manifold. Keep every circuit separate before summing their volumes. Do not multiply room area by an assumed spacing without a verified layout.",
+        "For the existing Formulas & Reference capacity tool, choose Actual ID, enter 0.485 in and a known length for this selected product. Review Pipe capacity. Leave OD blank when pipe material weight is not being evaluated.",
+        "For a whole-system fill estimate, inventory additional wetted components. Fluid concentration, temperature and manufacturer mixing instructions are separate inputs. Volume or repeated circulation alone cannot prove air removal."
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.roth-america.com/app/uploads/2021/04/Radiant_Product_Catalog_v.7.2023.pdf#page=4",
+          "edition": "v.7.2023",
+          "section": "PDF/printed p.4, Section 1 Tubing",
+          "checked": "Actual sheet inspected. Confirms X-PERT S5 multilayer PE-RT and nominal half-inch product family. It does not independently publish the web dimensional table."
+        },
+        {
+          "sourceUrl": "https://www.roth-america.com/app/uploads/2021/02/Radiant-Panel-Installlation-Manual.pdf#page=5",
+          "edition": "Undated inspected copy, PDF title includes Sep04. Treat as historical, not a current pressure-test specification.",
+          "section": "PDF p.5, section 4, Installation of PEX-tubing",
+          "checked": "Manifold-to-heated-area leader length is explicit. Used only to support including leaders. No pressure, startup or installation limit is promoted from this older manual."
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf#page=18",
+          "edition": "NIST Handbook 44, 2024 Appendix C",
+          "section": "Printed C-5, C-6 and C-18, PDF pp.5, 6 and 18",
+          "checked": "12 in/ft, international foot 0.3048 m, 231 in^3 per US gal and 3.785411784 L per US gal."
+        }
+      ],
+      "drawingEvidence": {
+        "publisher": "Roth North America",
+        "sourceUrl": "https://www.roth-america.com/app/uploads/2020/08/FHS_X-PERT_S52_cutout._layers.jpg",
+        "drawingNumber": "Not supplied",
+        "revisionDate": "Not supplied. URL upload folder is not a drawing revision.",
+        "sheet": "Single annotated product cutaway image, no sheet number",
+        "units": "No dimensions or units on the illustration. Associated web table uses inches.",
+        "applicability": "Layer identification only. Two PE-RT layers, two adhesive layers and one EVOH layer were visually counted. The image supplies no loop length, scale or tube tolerance.",
+        "workedCheck": "2 + 2 + 1 = 5 layers, matching the publisher description. OD minus two walls is a separate check against the table, not a measurement from the illustration.",
+        "reuse": "No redistribution permission established. Link the publisher image only. No image reproduced in this register."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/comment/1395190",
+        "section": "Opening post by chingo, October 2015",
+        "reported": "Contributor described two eight-loop manifolds and one four-loop manifold with nominal half-inch PEX runs of 250 ft, plus or minus 1%.",
+        "use": "Reused only one eight-loop group and its reported lengths as hypothetical inputs. Actual installed product, bore, measured loop lengths, flow and cause of the reported performance issue remain unverified. Roth PE-RT was not identified in that installation. No pump or purge advice from the post was promoted."
+      },
+      "limitations": "A nominal-dimension fluid-volume estimate, not a pressure test, purge procedure, freeze-protection prescription, pump sizing method or installation approval. No bore tolerance, thermal expansion or deformation allowance was established. The 250 ft example is not a permitted maximum circuit length. Selected product identity must match. Other brands, PEX and other Roth sizes require their own dimensional data. Common components and system losses remain outside these tube-only examples.",
+      "readiness": "Ready for integration review as a product-specific radiant reference and worked capacity example. The existing generic capacity calculator was checked offline in US and metric units. No product preset, new formula card or app change is published by this research handoff.",
+      "workedTests": [
+        {
+          "description": "ID from OD and two walls, inches",
+          "expected": 0.485,
+          "actual": 0.485,
+          "passed": true
+        },
+        {
+          "description": "Geometric capacity per foot, US gal/ft",
+          "expected": 0.009597157557670896,
+          "actual": 0.009597157557670896,
+          "passed": true
+        },
+        {
+          "description": "250 ft loop, US gallons",
+          "expected": 2.399289389417724,
+          "actual": 2.399289389417724,
+          "passed": true
+        },
+        {
+          "description": "Eight equal training loops, US gallons",
+          "expected": 19.19431511534179,
+          "actual": 19.19431511534179,
+          "passed": true
+        },
+        {
+          "description": "Manufacturer rounded row times length, US gallons",
+          "expected": 2.4,
+          "actual": 2.4,
+          "passed": true
+        },
+        {
+          "description": "Using nominal 0.5 in as bore overstates volume, percent",
+          "expected": 6.28122010840686,
+          "actual": 6.28122010840686,
+          "passed": true
+        },
+        {
+          "description": "Metric cylinder volume, liters",
+          "expected": 9.082298327928017,
+          "actual": 9.082298327928017,
+          "passed": true
+        },
+        {
+          "description": "247.5 ft sensitivity, US gallons",
+          "expected": 2.3752964955235467,
+          "actual": 2.3752964955235467,
+          "passed": true
+        },
+        {
+          "description": "252.5 ft sensitivity, US gallons",
+          "expected": 2.423282283311901,
+          "actual": 2.423282283311901,
+          "passed": true
+        },
+        {
+          "description": "Existing app offline US capacity",
+          "expected": 2.399289389417724,
+          "actual": 2.39928939,
+          "passed": true
+        },
+        {
+          "description": "Existing app offline metric capacity",
+          "expected": 9.082298327928017,
+          "actual": 9.08229833,
+          "passed": true
+        },
+        {
+          "description": "Annotated layer count in the original manufacturer cutaway",
+          "input": {
+            "peRt": 2,
+            "adhesive": 2,
+            "evoh": 1
+          },
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        }
+      ],
+      "loopInventoryReview20261217": {
+        "roadmapId": "P5-M-09",
+        "objective": "Repair the existing radiant-loop capacity handoff with explicit per-loop inventory, length basis and separate common-component evidence; one breadth objective.",
+        "accessedOn": "2026-12-17",
+        "topicFamily": "Radiant heating loop fluid inventory",
+        "fieldQuestion": "Can unequal circuits, missing leader lengths or duplicate common components silently inherit the eight-identical-loop training volume?",
+        "sourceChecks": [
+          {
+            "sourceUrl": "https://www.roth-america.com/product/radiant/radiant-tubing/xpert/",
+            "edition": "Undated live manufacturer table, dimensional-table revision unknown",
+            "section": "Size Specifications, selected1/2in X-PERT S5 row",
+            "finding": "OD0.625,wall0.070,ID0.485in,watercontent0.0096USgal/ft; confirms only selected product/nominal row, not measured bore tolerance."
+          },
+          {
+            "sourceUrl": "https://www.roth-america.com/app/uploads/2021/04/Radiant_Product_Catalog_v.7.2023.pdf#page=4",
+            "edition": "v.7.2023",
+            "section": "Actual PDF/printed p4",
+            "finding": "Actual sheet rendered and visually inspected; PE-RT/EVOH family and nominal half-inch size. Coil packaging lengths are not permitted loop design limits."
+          },
+          {
+            "sourceUrl": "https://www.roth-america.com/app/uploads/2021/02/Radiant-Panel-Installlation-Manual.pdf#page=5",
+            "edition": "Undated historical file with PDF title Sep04",
+            "section": "Actual PDF p5 section4",
+            "finding": "Actual sheet rendered and visually inspected: manifold-to-heated-area leader and return-to-manifold context. Used for length bookkeeping only; PEX instructions not promoted to current PE-RT installation, pressure, purge or startup guidance."
+          },
+          {
+            "sourceUrl": "https://forum.heatinghelp.com/discussion/comment/1395190",
+            "edition": "Opening post chingo,October2015",
+            "section": "Opening paragraph,manifold/loop counts",
+            "finding": "Post reopened: contributor reports two8-loop and one4-loop half-inch PEX manifolds,250ft±1percent lengths. This is reported field context,not a verified Roth installation or a manufacturer dimensional tolerance. No hydraulic/purge diagnosis promoted."
+          }
+        ],
+        "downloads": [
+          {
+            "name": "cutaway",
+            "url": "https://www.roth-america.com/app/uploads/2020/08/FHS_X-PERT_S52_cutout._layers.jpg",
+            "status": 200,
+            "attempt": 1,
+            "sizeBytes": 48255,
+            "sha256": "9eb5ce5d408c475743bc1a173db7ce2c4fc80b85a248d64f61269e3b8e8f63d2"
+          },
+          {
+            "name": "catalog",
+            "url": "https://www.roth-america.com/app/uploads/2021/04/Radiant_Product_Catalog_v.7.2023.pdf",
+            "status": 200,
+            "attempt": 1,
+            "sizeBytes": 3786117,
+            "sha256": "d7e515ae163dfbe57cc79cadab997df4119167a795d622f53143a51fab7e438e",
+            "pages": 41
+          },
+          {
+            "name": "manual",
+            "url": "https://www.roth-america.com/app/uploads/2021/02/Radiant-Panel-Installlation-Manual.pdf",
+            "status": 200,
+            "attempt": 1,
+            "sizeBytes": 3156262,
+            "sha256": "14057002cfe03e810f9b0e6899d6a923391d0bd83489c59c162aa35cb52a215b",
+            "pages": 6
+          }
+        ],
+        "drawingReview": {
+          "publisher": "Roth North America",
+          "sourceUrl": "https://www.roth-america.com/app/uploads/2020/08/FHS_X-PERT_S52_cutout._layers.jpg",
+          "drawingNumber": null,
+          "revisionDate": null,
+          "sheet": "One annotated product cutaway, no sheet number",
+          "units": "No dimensions or scale on image",
+          "actualAccess": "Publisher image downloaded HTTP200 and visually inspected December17",
+          "applicability": "Layer identification only; not a dimensioned spool or loop layout. Loop length, bore tolerance and material list absent.",
+          "workedCheck": {
+            "input": "2PE-RT layers+2adhesive layers+1EVOH layer",
+            "expected": 5,
+            "actual": 5,
+            "passed": true
+          },
+          "reuse": "Link-only; reproduction permission unknown; no image redistributed."
+        },
+        "evidenceContract": {
+          "product": "Roth X-PERT S5 nominal1/2in, selected0.485inpublished bore",
+          "requiredPerLoop": [
+            "Unique circuit ID matched against explicit expected loop list",
+            "Exact selected product and bore basis",
+            "Recorded takeoff provenance; a metadata field is not independent proof of its accuracy",
+            "Explicitft orm units",
+            "Either total supply-to-return length including both leaders OR heated length plus separately known supply and return leaders"
+          ],
+          "reject": [
+            "Missing expected circuit,duplicate IDs,unknown or nonfinite/zero length",
+            "Unknown leader silently treated as zero",
+            "Both total and split lengths entered together",
+            "Nominal0.5in used as measured bore",
+            "Unknown/mismatched product,bore,unit or length provenance",
+            "Duplicate common component or missing component volume"
+          ],
+          "partialTotal": "Tube-only volume may be calculated from complete circuit evidence. Ancillary components unknown => system total unknown, not0. Shared components supplied with separate IDs/units/provenance added once.",
+          "limits": "Original bookkeeping/evidence model,not a manufacturer-prescribed measurement method or proof of installed dimensions. No assumed bore tolerance,statistical uncertainty,air removal,system heat load or hydraulic performance."
+        },
+        "formula": {
+          "tubeGal": "Sum(pi*ID_in^2/4*L_ft*12/231) across individually recorded circuits",
+          "lengthBasis": "Total supply-to-return OR heated+supplyLeader+returnLeader; never both",
+          "metricCrossCheck": "SI cylinder with ID0.485*0.0254m,lengthft*0.3048m,convertm3 toL and divide3.785411784L/USgal",
+          "componentTotal": "Known separately inventoriedUSgal volumes added once; missing ancillary inventory keeps systemGalnull",
+          "assumptions": "Uniform circular published nominal bore; no thermal/pressure deformation or tolerance inferred. All new volumes are synthetic training examples."
+        },
+        "examples": {
+          "mixedLoops": "250ft+252ft=502ft; geometric tube-only4.817773093950791USgal. 8x250ft remains19.194315115341794USgal only when all eight full circuit lengths match.",
+          "leaders": "240ft heated+5ft supplyleader+7ft returnleader=252ft; unknownleaderholds.",
+          "components": "Synthetic separately supplied0.5USgal common-component inventory raises mixed-loop total to5.317773093950791USgal; this is not a manufacturer manifold capacity. Unknown component inventory leaves system volume unknown.",
+          "communitySensitivity": "247.5..252.5ft remains a what-if based on contributor-reported±1percent,not a guaranteed length or bore tolerance."
+        },
+        "independentChecks": {
+          "command": "python /tmp/m23-check.py",
+          "passed": 27,
+          "failed": 0,
+          "cases": [
+            {
+              "input": "Selected published OD minus two walls",
+              "expected": 0.485,
+              "actual": 0.485,
+              "tolerance": 1e-14,
+              "passed": true
+            },
+            {
+              "input": "8 explicit complete 250ft circuits, tube-only gal",
+              "expected": 19.19431511534179,
+              "actual": 19.194315115341794,
+              "tolerance": 1e-11,
+              "passed": true
+            },
+            {
+              "input": "Unequal250ft/252ft loop sum, gal",
+              "expected": 4.817773093950789,
+              "actual": 4.817773093950791,
+              "tolerance": 1e-11,
+              "passed": true
+            },
+            {
+              "input": "240heated+5supply+7return =252ft",
+              "expected": 252,
+              "actual": 252.0,
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "76.2m total length equals250ft",
+              "expected": 2.399289389417724,
+              "actual": 2.3992893894177243,
+              "tolerance": 1e-11,
+              "passed": true
+            },
+            {
+              "input": "Known0.5gal common component counted once",
+              "expected": 5.317773093950789,
+              "actual": 5.317773093950791,
+              "tolerance": 1e-11,
+              "passed": true
+            },
+            {
+              "input": "Unknown ancillary inventory does not become zero",
+              "expected": null,
+              "actual": null,
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Published rounded0.0096 agrees at4decimalplaces",
+              "expected": "0.0096",
+              "actual": "0.0096",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Nominal0.5in substituted for0.485in overstatementpercent",
+              "expected": 6.28122010840686,
+              "actual": 6.281220108406845,
+              "tolerance": 1e-11,
+              "passed": true
+            },
+            {
+              "input": "Contributor-reported1percent length sensitivity lower250ft case",
+              "expected": 2.3752964955235467,
+              "actual": 2.375296495523547,
+              "tolerance": 1e-11,
+              "passed": true
+            },
+            {
+              "input": "Contributor-reported1percent length sensitivity upper250ft case",
+              "expected": 2.423282283311901,
+              "actual": 2.4232822833119014,
+              "tolerance": 1e-11,
+              "passed": true
+            },
+            {
+              "input": "Inspected product cutaway layer count",
+              "expected": 5,
+              "actual": 5,
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Missing loop",
+              "expected": "hold: loop inventory",
+              "actual": "hold: loop inventory",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Duplicate expected IDs",
+              "expected": "hold: expected loop IDs",
+              "actual": "hold: expected loop IDs",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Duplicate actual loop IDs",
+              "expected": "hold: loop inventory",
+              "actual": "hold: loop inventory",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Unknown full length",
+              "expected": "hold: invalid/unknown length or volume",
+              "actual": "hold: invalid/unknown length or volume",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Unknown return leader",
+              "expected": "hold: invalid/unknown length or volume",
+              "actual": "hold: invalid/unknown length or volume",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Both total and split lengths",
+              "expected": "hold: ambiguous length basis",
+              "actual": "hold: ambiguous length basis",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Unknown length basis",
+              "expected": "hold: length basis",
+              "actual": "hold: length basis",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Nominal size used as bore",
+              "expected": "hold: product/bore evidence",
+              "actual": "hold: product/bore evidence",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Unknown product",
+              "expected": "hold: product/bore evidence",
+              "actual": "hold: product/bore evidence",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Unknown length unit",
+              "expected": "hold: length unit",
+              "actual": "hold: length unit",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Missing takeoff provenance",
+              "expected": "hold: length evidence",
+              "actual": "hold: length evidence",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Zero circuit length",
+              "expected": "hold: invalid/unknown length or volume",
+              "actual": "hold: invalid/unknown length or volume",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Nonfinite circuit length",
+              "expected": "hold: invalid/unknown length or volume",
+              "actual": "hold: invalid/unknown length or volume",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Double-counted component",
+              "expected": "hold: duplicate component",
+              "actual": "hold: duplicate component",
+              "tolerance": null,
+              "passed": true
+            },
+            {
+              "input": "Unknown component quantity",
+              "expected": "hold: invalid/unknown length or volume",
+              "actual": "hold: invalid/unknown length or volume",
+              "tolerance": null,
+              "passed": true
+            }
+          ],
+          "reproductionPython": "import json, math\nfrom decimal import Decimal, InvalidOperation\nfrom pathlib import Path\n\nPI=Decimal('3.141592653589793238462643383279502884')\nRATE=PI*Decimal('.485')**2/4*12/231\nPRODUCT='Roth X-PERT S5 1/2 in'\nresults=[]\ndef check(label,expected,actual,tolerance=None):\n    ok=abs(Decimal(str(expected))-Decimal(str(actual)))<=Decimal(str(tolerance)) if tolerance is not None else expected==actual\n    results.append(dict(input=label,expected=expected,actual=actual,tolerance=tolerance,passed=ok))\n    assert ok,results[-1]\ndef number(v,positive=False):\n    if isinstance(v,bool) or v is None:raise ValueError('missing number')\n    d=Decimal(str(v))\n    if not d.is_finite() or d<0 or (positive and d==0):raise ValueError('invalid number')\n    return d\ndef inventory(expected_ids,rows,components=None):\n    try:\n        if not expected_ids or len(expected_ids)!=len(set(expected_ids)):return 'hold: expected loop IDs'\n        if len(rows)!=len(expected_ids) or {r.get('id') for r in rows}!=set(expected_ids):return 'hold: loop inventory'\n        seen=set();length=Decimal(0)\n        for r in rows:\n            if r['id'] in seen:return 'hold: duplicate ID'\n            seen.add(r['id'])\n            if r.get('product')!=PRODUCT or r.get('insideDiameterIn')!='0.485':return 'hold: product/bore evidence'\n            if not isinstance(r.get('lengthEvidence'),str) or not r['lengthEvidence'].strip():return 'hold: length evidence'\n            if r.get('unit') not in ['ft','m']:return 'hold: length unit'\n            mode=r.get('lengthBasis')\n            if mode=='total supply-to-return':\n                if any(r.get(k) is not None for k in ['heated','supplyLeader','returnLeader']):return 'hold: ambiguous length basis'\n                l=number(r.get('total'),True)\n            elif mode=='heated plus separate leaders':\n                if r.get('total') is not None:return 'hold: ambiguous length basis'\n                l=number(r.get('heated'),True)+number(r.get('supplyLeader'))+number(r.get('returnLeader'))\n            else:return 'hold: length basis'\n            length+=l if r['unit']=='ft' else l/Decimal('.3048')\n        tubes=RATE*length\n        extra=None\n        if components is not None:\n            extra=Decimal(0)\n            for c in components:\n                if not c.get('id') or c['id'] in seen:return 'hold: duplicate component'\n                seen.add(c['id'])\n                if c.get('unit')!='US gal' or not c.get('evidence'):return 'hold: component evidence'\n                extra+=number(c.get('volume'))\n        return dict(tubeGal=float(tubes),componentGal=None if extra is None else float(extra),systemGal=None if extra is None else float(tubes+extra),lengthFt=float(length))\n    except (ValueError,InvalidOperation,KeyError,TypeError):return 'hold: invalid/unknown length or volume'\ndef row(i,length='250',**kw):\n    r=dict(id=i,product=PRODUCT,insideDiameterIn='0.485',lengthEvidence='Synthetic recorded takeoff, not a field measurement',unit='ft',lengthBasis='total supply-to-return',total=length)\n    r.update(kw);return r\ndef si_gallons(length_ft):\n    return math.pi*(.485*.0254)**2/4*(length_ft*.3048)*1000/3.785411784\ncheck('Selected published OD minus two walls',.485,float(Decimal('.625')-2*Decimal('.070')),1e-14)\neight=inventory([str(i) for i in range(8)],[row(str(i)) for i in range(8)])\ncheck('8 explicit complete 250ft circuits, tube-only gal',si_gallons(2000),eight['tubeGal'],1e-11)\nmixed=inventory(['A','B'],[row('A'),row('B','252')])\ncheck('Unequal250ft/252ft loop sum, gal',si_gallons(502),mixed['tubeGal'],1e-11)\nleaders=row('A',None,lengthBasis='heated plus separate leaders',heated='240',supplyLeader='5',returnLeader='7')\ncheck('240heated+5supply+7return =252ft',252,inventory(['A'],[leaders])['lengthFt'])\ncheck('76.2m total length equals250ft',si_gallons(250),inventory(['A'],[row('A','76.2',unit='m')])['tubeGal'],1e-11)\ncomponents=[dict(id='manifold',volume='0.5',unit='US gal',evidence='Synthetic separately supplied inventory')]\ncheck('Known0.5gal common component counted once',si_gallons(502)+.5,inventory(['A','B'],[row('A'),row('B','252')],components)['systemGal'],1e-11)\ncheck('Unknown ancillary inventory does not become zero',None,mixed['systemGal'])\ncheck('Published rounded0.0096 agrees at4decimalplaces','0.0096',str(RATE.quantize(Decimal('.0001'))))\ncheck('Nominal0.5in substituted for0.485in overstatementpercent',6.28122010840686,float(((Decimal('.5')/Decimal('.485'))**2-1)*100),1e-11)\ncheck('Contributor-reported1percent length sensitivity lower250ft case',si_gallons(247.5),float(RATE*Decimal('247.5')),1e-11)\ncheck('Contributor-reported1percent length sensitivity upper250ft case',si_gallons(252.5),float(RATE*Decimal('252.5')),1e-11)\ncheck('Inspected product cutaway layer count',5,2+2+1)\ncases=[\n ('Missing loop',['A','B'],[row('A')],None,'hold: loop inventory'),\n ('Duplicate expected IDs',['A','A'],[row('A'),row('A')],None,'hold: expected loop IDs'),\n ('Duplicate actual loop IDs',['A','B'],[row('A'),row('A')],None,'hold: loop inventory'),\n ('Unknown full length',['A'],[row('A',None)],None,'hold: invalid/unknown length or volume'),\n ('Unknown return leader',['A'],[dict(leaders,returnLeader=None)],None,'hold: invalid/unknown length or volume'),\n ('Both total and split lengths',['A'],[dict(leaders,total='252')],None,'hold: ambiguous length basis'),\n ('Unknown length basis',['A'],[row('A',lengthBasis=None)],None,'hold: length basis'),\n ('Nominal size used as bore',['A'],[row('A',insideDiameterIn='0.5')],None,'hold: product/bore evidence'),\n ('Unknown product',['A'],[row('A',product=None)],None,'hold: product/bore evidence'),\n ('Unknown length unit',['A'],[row('A',unit=None)],None,'hold: length unit'),\n ('Missing takeoff provenance',['A'],[row('A',lengthEvidence='')],None,'hold: length evidence'),\n ('Zero circuit length',['A'],[row('A','0')],None,'hold: invalid/unknown length or volume'),\n ('Nonfinite circuit length',['A'],[row('A','NaN')],None,'hold: invalid/unknown length or volume'),\n ('Double-counted component',['A'],[row('A')],components+components,'hold: duplicate component'),\n ('Unknown component quantity',['A'],[row('A')],[dict(components[0],volume=None)],'hold: invalid/unknown length or volume'),\n]\nfor label,ids,rows,extras,expected in cases:check(label,expected,inventory(ids,rows,extras))\nPath('/tmp/m23-results.json').write_text(json.dumps(results,indent=2))\nprint(json.dumps(dict(passed=len(results),failed=0,eight=eight,mixed=mixed),indent=2))\n",
+          "crossCheck": "Decimal US geometry versus separate SI math.pi cylinder result,1e-11USgal tolerance; identity/length/count/duplication holds exact. Twelve older worked tests and historical app comparisons preserved,not claimed rerun."
+        },
+        "fieldChecklist": [
+          "List every expected circuit ID and mark missing measurements explicitly.",
+          "Record exact tube product,bore source,and length provenance. Mark total supply-to-return or separate heated/supply/return leader fields.",
+          "Calculate and retain each tube-only volume before summing. Do not replace missing loops with a repeated250ft value.",
+          "Inventory manifolds,common piping and equipment separately; add known components once. Missing ancillary evidence means whole-system total remains unknown.",
+          "Treat published rounded watercontent,calculated geometric capacity,and reported field sensitivity as distinct evidence. Retain source links and unknown tolerance."
+        ],
+        "preservation": "Reconcile old167head onto freshmaind16063f53bd96c759096205698d9c1a7024cb231; preserve19mainrecords/backlog and all original targetfields. No app/control/cache or user-record changes.",
+        "intendedConsumer": "Future radiant volume reference or original per-circuit worksheet via Formulas & Reference; existing generic capacity tool remains separate. Integration owns UI,matched/rejected/offline/save tests and publication.",
+        "delivery": "Research submitted only; no new app consumer,phone/offline test,merge or deployment this occurrence.",
+        "rights": "Original method and factual metadata with source links only. No publisher sheet,cutaway,post,image or drawing redistributed."
+      }
     }
   ],
   "backlog": []
