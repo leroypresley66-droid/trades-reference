@@ -2131,6 +2131,135 @@
         "state": "Submitted source-backed research correction; not merged/live/offline-tested.",
         "reuse": "Original checklist and synthetic TRAIN-* inputs only; source links, no forum/standard/third-party drawing reproduced. No dimensioned drawing needed for qualification-scope objective."
       }
+    },
+    {
+      "id": "lanl-wps-3001-1-sc-r2-document-check-200703",
+      "roadmapId": "P2-W-05",
+      "topicFamily": "Procedure records and revision control",
+      "fieldQuestion": "Two phones show the same WPS number. How can the crew check the revision and supporting record list before using a printed copy?",
+      "sourceUrl": "https://engstandards.lanl.gov/esm/welding/welding_specs/3001-1-SC%20Rev_2.pdf#page=1",
+      "edition": "Los Alamos National Laboratory WPS 3001-1-SC, revision 2, March 13, 2007",
+      "section": "PDF pp. 1–2 of 2. Page 1 header, supporting PQR line, joint note and footer. Page 2 WPS number, revision and footer.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-17",
+      "verificationStatus": "source-checked",
+      "applicability": "Historical LANL GMAW-SC document identification exercise. Apply the job’s controlled document system and obtain the applicable procedure, GWS and WFP references. The example checks packet identity only.",
+      "units": {
+        "documentIds": "literal text, including suffixes",
+        "dates": "YYYY-MM-DD",
+        "elapsedTime": "calendar days",
+        "counts": "sheets and distinct record identifiers"
+      },
+      "observed": {
+        "issuer": "Los Alamos National Laboratory",
+        "wps": "3001-1-SC",
+        "revision": "2",
+        "sheetCount": 2,
+        "page1HeaderDate": "2007-03-13",
+        "page1FooterDate": "2007-03-27",
+        "page1SupportingPqrIds": [
+          "Z-WS-10-AO",
+          "Z-WS-10-AV",
+          "Z-WS-10-AH",
+          "Z-WS-10-B",
+          "Z-WS-10-E"
+        ],
+        "page2": "The number and revision repeat. Leave the unfilled header date unassigned."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+          "edition": "ASME suggested Form QW-482, current accessible PDF: sheet1 footer (07/17), sheet2 footer (07/13). Template dates are not the governing code edition.",
+          "section": "Actual PDF sheets1–2, header and continuation identifiers, distinct footer dates",
+          "accessedOn": "2026-12-17",
+          "finding": "The suggested layout separates organization, WPS number and date, revision and date, and supporting PQR numbers. The continuation identifies the WPS and revision. The form date cannot establish the job code edition."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://groups.google.com/g/materials-welding/c/mOCt-z4_vvU",
+        "edition": "Materials & Welding, Change in WPS & PQR, opening post by S. Kharwar, May 4, 2018",
+        "accessedOn": "2026-12-13",
+        "reported": "The writer described an inspector questioning an older material designation and asked about revising the WPS and PQR together.",
+        "use": "Document-control scenario only. No material assignment, PQR editing right or qualification decision is inferred from the thread."
+      },
+      "fieldChecklist": [
+        "Compare the issuer, job-controlled WPS number and revision on each sheet with the released copy. Keep the issue date, revision date, footer and phone save time in separate fields. Escalate mismatched or incomplete identifiers.",
+        "Read each supporting PQR identifier against the controlled list, including its suffix. Flag missing, extra and repeated references separately. Obtain the underlying records for review.",
+        "Keep both drafts and the original records when a number collides across devices. Compare revisions, changes and supporting links before confirming an update. Refer a changed technical variable to the responsible welding authority.",
+        "Retain the released revision, its approval and distribution record, the supporting record index and the affected weld IDs. Resolve discrepancies before relying on the packet."
+      ],
+      "integrationHandoff": "Keep local draft number/revision and save time separate from issuer, controlled document date, revision date, approval evidence and the supporting ID list. Preserve old drafts. Provide a comparison warning without assigning qualification status.",
+      "limitations": "Only the two WPS sheets and suggested form were inspected. The five references identify records, without proving their contents, validity or availability. Footer meaning, governing edition, variable changes, requalification and site authorization remain unresolved. No technical ranges or joint dimensions transferred. Link to originals only. Training scenarios are synthetic.",
+      "workedTests": [
+        {
+          "input": "Subtract the page 1 WPS header date from the printed page 1 footer date, in calendar days.",
+          "expected": 14,
+          "actual": 14,
+          "passed": true
+        },
+        {
+          "input": "Training only. Sheet 1 revision 2, sheet 2 revision 2, both numbered 3001-1-SC. Packet labels in order: Z-WS-10-E, Z-WS-10-B, Z-WS-10-AH, Z-WS-10-AV, Z-WS-10-AO.",
+          "expected": "2/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "actual": "2/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "passed": true
+        },
+        {
+          "input": "Training only. Sheet 1 revision 2, sheet 2 revision 2, both numbered 3001-1-SC. Packet labels in order: Z-WS-10-AO, Z-WS-10-AV, Z-WS-10-AH, Z-WS-10-B, Z-WS-10-AO.",
+          "expected": "2/2 sheet identifiers match. Missing Z-WS-10-E. Repeated Z-WS-10-AO.",
+          "actual": "2/2 sheet identifiers match. Missing Z-WS-10-E. Repeated Z-WS-10-AO.",
+          "passed": true
+        },
+        {
+          "input": "Training only. Sheet 1 revision 2, sheet 2 revision 1, both numbered 3001-1-SC. Packet labels in order: Z-WS-10-AO, Z-WS-10-AV, Z-WS-10-AH, Z-WS-10-B, Z-WS-10-E.",
+          "expected": "1/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "actual": "1/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "passed": true
+        }
+      ],
+      "review20261217": {
+        "objective": "P2-W-05 breadth: repair existing #161 packet-comparison evidence and distinguish current mixed template footer dates from actual WPS revisions.",
+        "sourceAccess": [
+          {
+            "url": "https://engstandards.lanl.gov/esm/welding/welding_specs/3001-1-SC%20Rev_2.pdf#page=1",
+            "edition": "Los Alamos National Laboratory WPS 3001-1-SC, revision 2, March 13, 2007",
+            "accessedOn": "2026-12-17",
+            "method": "Both actual publisher-hosted WPS sheets opened and screenshot-inspected; identity, supporting list and dates compared."
+          },
+          {
+            "url": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+            "edition": "ASME suggested Form QW-482, current accessible PDF: sheet1 footer (07/17), sheet2 footer (07/13). Template dates are not the governing code edition.",
+            "accessedOn": "2026-12-17",
+            "method": "Both actual ASME sheets screenshot-inspected. Prior blanket footer07/13 description is incomplete; no conclusion whether URL content changed or earlier inspection missed sheet1 date."
+          }
+        ],
+        "priorCorroboration": {
+          "sourceUrl": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+          "edition": "ASME suggested Form QW-482, footer (07/13)",
+          "section": "Sheet 1 header and sheet 2 continuation header and footer",
+          "accessedOn": "2026-12-13",
+          "finding": "The suggested layout separates organization, WPS number and date, revision and date, and supporting PQR numbers. The continuation identifies the WPS and revision. The form date cannot establish the job code edition."
+        },
+        "comparisonContract": [
+          "Establish the controlled issuer/WPS/revision and expected sheet index before comparing local copies. A local save time, file name, template footer or number alone does not supply release authority.",
+          "Preserve literal supporting-ID suffixes. Missing, extra and repeated labels must be listed separately; AO is not automatically A0. A reordered list can match without proving any supporting record's contents or qualification.",
+          "Compare completed WPS revision fields independently from template footer dates. The current suggested format has two different template dates; that alone is not a completed WPS revision mismatch.",
+          "Keep missing-sheet and missing-support evidence simultaneously visible. A complete label match remains only a document-identity screen; approval, release, PQR contents, technical variables and applicable edition remain unassessed."
+        ],
+        "limitations": "Original training method, not a mandatory ASME form/schema or code-prescribed document-control procedure. No right to revise a PQR, variable qualification, material assignment, code edition or job approval inferred. Underlying PQR documents and GWS/WFP requirements remain outside this inspection. This review adds no normative SectionIX clause access.",
+        "checks": {
+          "count": 20,
+          "result": "20/20 PASS",
+          "command": "python inline (embedded)",
+          "script": "from collections import Counter\nfrom datetime import date\nfrom copy import deepcopy\nimport json\nexpected_refs=[\"Z-WS-10-AO\",\"Z-WS-10-AV\",\"Z-WS-10-AH\",\"Z-WS-10-B\",\"Z-WS-10-E\"]\nmaster=dict(issuer=\"TRAIN-issuer\",wps=\"3001-1-SC\",revision=\"2\",sheets=2)\npages=[dict(issuer=master[\"issuer\"],wps=master[\"wps\"],revision=\"2\",sheet=i,templateFooter=f) for i,f in [(1,\"07/17\"),(2,\"07/13\")]]\ndef compare(pages,refs,master):\n flags=set()\n if not master or any(not master.get(k) for k in [\"issuer\",\"wps\",\"revision\",\"sheets\"]): return [\"hold controlled identity\"]\n if sorted(p.get(\"sheet\",0) for p in pages)!=list(range(1,master[\"sheets\"]+1)): flags.add(\"hold sheet completeness\")\n if any(any(p.get(k)!=master[k] for k in [\"issuer\",\"wps\",\"revision\"]) for p in pages): flags.add(\"hold WPS identity\")\n if refs is None: flags.add(\"hold PQR index evidence\")\n else:\n  c=Counter(refs)\n  if set(expected_refs)-set(c): flags.add(\"missing PQR labels\")\n  if set(c)-set(expected_refs): flags.add(\"extra PQR labels\")\n  if any(n>1 for n in c.values()): flags.add(\"repeated PQR labels\")\n return sorted(flags) or [\"labels consistent; qualification unassessed\"]\ndef changed(key,value):\n p=deepcopy(pages);p[1][key]=value;return p\ncases=[\n(\"baseline mixed template footers\",pages,expected_refs,master,[\"labels consistent; qualification unassessed\"]),\n(\"reordered PQR\",pages,list(reversed(expected_refs)),master,[\"labels consistent; qualification unassessed\"]),\n(\"duplicate hides missing\",pages,expected_refs[:-1]+[expected_refs[0]],master,[\"missing PQR labels\",\"repeated PQR labels\"]),\n(\"AO is not A0\",pages,[\"Z-WS-10-A0\"]+expected_refs[1:],master,[\"extra PQR labels\",\"missing PQR labels\"]),\n(\"one sheet missing\",pages[:1],expected_refs,master,[\"hold sheet completeness\"]),\n(\"duplicate sheet\",pages+[pages[0]],expected_refs,master,[\"hold sheet completeness\"]),\n(\"out of range sheet\",changed(\"sheet\",3),expected_refs,master,[\"hold sheet completeness\"]),\n(\"revision mismatch\",changed(\"revision\",\"1\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"blank revision\",changed(\"revision\",\"\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"different WPS\",changed(\"wps\",\"3001-1\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"different issuer\",changed(\"issuer\",\"OTHER\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"no controlled master\",pages,expected_refs,None,[\"hold controlled identity\"]),\n(\"master revision unknown\",pages,expected_refs,dict(master,revision=\"\"),[\"hold controlled identity\"]),\n(\"empty PQR index\",pages,[],master,[\"missing PQR labels\"]),\n(\"extra PQR label\",pages,expected_refs+[\"TRAIN-extra\"],master,[\"extra PQR labels\"]),\n(\"unknown PQR index\",pages,None,master,[\"hold PQR index evidence\"]),\n(\"sheet order irrelevant\",list(reversed(pages)),expected_refs,master,[\"labels consistent; qualification unassessed\"]),\n(\"template date not WPS rev\",changed(\"revision\",\"07/13\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"simultaneous missing sheet and PQR\",pages[:1],expected_refs[:-1],master,[\"hold sheet completeness\",\"missing PQR labels\"])]\nout=[]\nfor name,p,r,m,want in cases:\n actual=compare(p,r,m);out.append(dict(case=name,expected=want,actual=actual,passed=actual==want))\ndays=(date(2007,3,27)-date(2007,3,13)).days\nout.append(dict(case=\"header footer calendar difference\",expected=14,actual=days,passed=days==14))\nprint(json.dumps(dict(total=len(out),passed=sum(x[\"passed\"] for x in out),results=out)))\nassert len(out)==20 and all(x[\"passed\"] for x in out)\n"
+        },
+        "community": {
+          "url": "https://groups.google.com/g/materials-welding/c/mOCt-z4_vvU",
+          "accessedOn": "2026-12-17",
+          "locator": "S. Kharwar opening post, May4,2018",
+          "reported": "Contributor described a material-designation revision question and inspector concern. Original post reopened; this supports only the document-control scenario, not correctness of a designation, reply advice or authorization to alter underlying records."
+        },
+        "handoff": "Future comparison UI must keep packet labels, controlled release and technical qualification separate; show simultaneous holds, preserve both drafts and supporting links, and test current app offline/save/cancel behavior under integration ownership. Historical December13 offline result is not a current app test."
+      }
     }
   ],
   "backlog": []
