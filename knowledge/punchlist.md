@@ -2,21 +2,22 @@
 
 Baseline: December 3, 2026. Status values: pending, implemented, tested, independently validated, blocked. Do not promote without evidence. Integration owns this file; research streams own domain registers.
 
-## Current delivery status · December 17, 2026
+## Current delivery status · December 18, 2026
 
-**Read this section before the dated candidate entries below.** Those entries preserve what was known at review time; they are not today's release queue. [Current43-handoff inventory and next reviews](release-queue.md). Main reviewed before this receiver handoff: `d16063f53bd96c759096205698d9c1a7024cb231`; appv2.182. This receiver handoff changes only its Codes evidence and current status summaries; app/cache and user records are preserved.
+**Read this section before the dated candidate entries below.** Those entries preserve what was known at review time; they are not today's release queue. [Current 42-handoff inventory and next reviews](release-queue.md). Reviewed main `fef604e1c38cf660519aa81d6b9a46af60413f21`; app v2.182. This SWX120 reconciliation preserves the receiver release and all existing app, knowledge and user records. Submitted evidence, merged knowledge and available app features remain separate.
 
 | Work | Current delivery state | Evidence / remaining work |
 |---|---|---|
 | Plate scale ↔ weld-path speed | App release merged in#199 /v2.182 | Retains shared-RPM diameter ratio, original offline/save verification in issue20; historical candidate text below is superseded for delivery state. |
 | Lincoln71 explicit1inCTWD | App release merged/published#198 /v2.181 | Released source-specific rejection/acceptance; later appv2.182 retains it. [Release/offline proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7783043266). |
 | MC-6 exact offline index | App release merged#192 /v2.180 | Read-only reference; not an automatic Welding Settings/rotary/duty consumer. Distinguish index coverage from calculator coverage. |
-| Shop receiver protection · P6-C-01 | Source-reviewed register evidence in #137; no app card | 42 independent cases re-executed. Exact1968 exception clauses remain held. Merge/push/publication confirmation belongs in issue20; a proposed branch is not main publication. |
+| Shop receiver protection · P6-C-01 | Merged/public knowledge evidence #137; no app card | [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7832976575). Main fef604e; both push checks successful (Reference 50244176413; Field 50244176374, actual 308 passed). Exact 1968 exception clauses remain held. |
 | B31.9 hydrotest | Merged/public knowledge evidence#141 | No new hydrotest app card or full-code coverage claim. [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7797981443). |
 | Pipemaster60 | Merged/public knowledge evidence#153 | No new index/calculator consumer. [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7808435673). |
 | Pipeline continuity | Merged/public knowledge evidence#127 | Both post-merge checks now successful; Field50133435663 actual308passed. No continuity app card, eligibility decision or qualification. [Publication proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7817478878). |
 | Fleetweld arithmetic display | Submitted draft#200; not released | Local4workedexamples/6offlineexecutions passed; FieldCI50121573693 cancelled. Needs current-base review and both passing final-head checks. |
-| Pipefitting B-12 / mechanical head / SWX120 | Submitted#128/#133/#157; not published from these PRs | Next concrete source/base/release reviews in release-queue.md. Their greenheadCI does not establish technical release eligibility or app availability. |
+| Pipefitting B-12 / mechanical head | Submitted #128/#133; release eligibility unknown here | Preserve separate owner/source/base reviews in release-queue.md. No publication from these PRs is claimed. |
+| SWX120 · P2-S-12 | Technically reviewed #157; reconciled final candidate awaiting fresh CI | Original Hobart revision 240205, both sheets checked again; 35/35 cases passed. Settings blob 3c3f2bf18177823865b83f0ced6a82e9d7a0c72a is unchanged. Queue conflict after #137 corrected. No SWX120 app consumer; unspecified mixing basis and electrical conditions remain held. |
 
 Status vocabulary: **submitted** means a PR exists; **technically reviewed** names exact sources/conditions and outstanding holds; **final candidate** names the validated head/tree and required checks; **merged evidence** means register content reached main; **app published** additionally requires a consumer and deployed-file proof; **offline tested** names the actual browser/device/workflow. Track each independently. No app consumer means no feature-delivered claim, even when a research PR is merged. Physical Android and browser emulation remain distinct.
 
@@ -532,3 +533,20 @@ Reopened official eCFR 192.227, 192.229 and 192.7, displayed through December 15
 Executed 24/24 evidence-link/calendar checks and 23/23 scope checks from the stored reproduction scripts; prior 23 cases preserved without claiming rerun. All seven main procedure records, empty backlog and all current settings including Pipemaster retained. Complete-tree validation and both successful exact-head CI logs on the final reconciled head are required. Prior-head Reference 50047969474 (63 records/33 mutations) and Field 50047969480 (308 tests) were inspected but cannot substitute for final-head checks.
 
 Knowledge-only release candidate: no continuity app card or phone/offline workflow added. Final head, CI, merge/push/deployed-file evidence belongs in issue #20. Queue 43; #127 only included. Other qualification/WPS/forms handoffs serve distinct objectives and remain pending; shared procedure file alone is not a compatible batch. No superseded closure. Preserve independent Codes, schedules, weekly audit, December 10 reassessment and December 20 inflow/release review.
+
+
+## December 17 · Consumables release review · P2-S-12 · SWX120
+
+Existing #157 finalized on reviewed main d16063f53bd96c759096205698d9c1a7024cb231. Source-reviewed register evidence only: exact SWX120 / SDX S2Si-EM12K as-welded and specified PWHT combinations, handling limits and original recovered-flux arithmetic. Both original publisher sheets (revision240205) and product/FAQ scope checked. Thirty-five independent source/identity/ratio/temperature cases passed, including unknown/mismatch/empty/rejection boundaries. Keep manufacturer parts basis unknown and preserve separate rounded temperature pairs; no production mass/volume recipe, electrical settings, new averages or qualification inferred.
+
+Current delivery: submitted final register candidate, not an app feature. No SWX120 index/Welding Settings/rotary/reverse/duty consumer exists in reviewed source; app/cache remainsv2.182. Preserve all23main settings records, backlog and prior target evidence. Final exact-head CI, expected-head merge, push and public-file verification belong in issue20. Research evidence, merged register content, live app features and offline tests remain separate. No new phone/device workflow tested.
+
+Only157included. Next separate consumables review158;178andlater manufacturer families remain held for their own original-source/applicability review. No superseded closure, newPR or schedule change. Preserve weekly audit,December10reassessment andDecember20review.
+
+## December 18 · Consumables candidate reconciliation · P2-S-12 / P8-002b
+
+Resume existing #157 from 9cf4bff98f80a71a7d663250758ca021dd87f99b on fresh main fef604e1c38cf660519aa81d6b9a46af60413f21. The previous exact-head Reference 50222239544 (65 records, zero errors, 33/33 mutations) and Field 50222239577 (308 passed) logs are successful, but a reproduced release-queue conflict after #137 requires this new head and new CI. The technical SWX120 record and all earlier evidence are unchanged; preserve the receiver's merged/public record and the prior dated SWX review.
+
+Reopened original Hobart SWX_120.pdf, revision 240205 (replaces 190909), both sheets downloaded, rendered and visually inspected; exact product page and July 17, 2026 flux FAQ reopened. PDF SHA256 2137a9ff8eab390ee289c487227f0f0ee62cd3071dde6754b5e0352b81ac1586; two pages, 251450 bytes. Re-executed 35/35 source/identity/rejection/ratio/temperature cases. For the original training example, 30 recovered parts require 10 new parts (25% fresh); 7.5 new gives 20% and rejects. Parts mass/volume basis remains unspecified; no production recipe or electrical setting is inferred. No comparable electrical endpoint publications exist here to average.
+
+Only #157 included. Latest completed 02:00 #187 Fabshield and earlier other product handoffs remain separate pending source/release reviews; previous 14:00 SWX check and 22:00 finalization are cross-referenced in issue #20. Queue 42 before this branch correction; no new PR or superseded closure. Next separate consumables candidate #158. Final exact-head CI, expected-head merge, push and public-file checks remain required. No app consumer, new offline/device test, cache/version change or scheduling change. Preserve all user records, weekly audit and December 10/20 reviews.
