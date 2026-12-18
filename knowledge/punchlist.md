@@ -4,13 +4,14 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 
 ## Current delivery status · December 17, 2026
 
-**Read this section before the dated candidate entries below.** Those entries preserve what was known at review time; they are not today's release queue. [Current43-handoff inventory and next reviews](release-queue.md). Main reviewed: `f57547d45a45c40d8f256144ae82eb6bd11d2a77`; appv2.182. This status-maintenance change does not change app/cache, technical registers or user records.
+**Read this section before the dated candidate entries below.** Those entries preserve what was known at review time; they are not today's release queue. [Current43-handoff inventory and next reviews](release-queue.md). Main reviewed before this receiver handoff: `d16063f53bd96c759096205698d9c1a7024cb231`; appv2.182. This receiver handoff changes only its Codes evidence and current status summaries; app/cache and user records are preserved.
 
 | Work | Current delivery state | Evidence / remaining work |
 |---|---|---|
 | Plate scale ↔ weld-path speed | App release merged in#199 /v2.182 | Retains shared-RPM diameter ratio, original offline/save verification in issue20; historical candidate text below is superseded for delivery state. |
 | Lincoln71 explicit1inCTWD | App release merged/published#198 /v2.181 | Released source-specific rejection/acceptance; later appv2.182 retains it. [Release/offline proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7783043266). |
 | MC-6 exact offline index | App release merged#192 /v2.180 | Read-only reference; not an automatic Welding Settings/rotary/duty consumer. Distinguish index coverage from calculator coverage. |
+| Shop receiver protection · P6-C-01 | Source-reviewed register evidence in #137; no app card | 42 independent cases re-executed. Exact1968 exception clauses remain held. Merge/push/publication confirmation belongs in issue20; a proposed branch is not main publication. |
 | B31.9 hydrotest | Merged/public knowledge evidence#141 | No new hydrotest app card or full-code coverage claim. [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7797981443). |
 | Pipemaster60 | Merged/public knowledge evidence#153 | No new index/calculator consumer. [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7808435673). |
 | Pipeline continuity | Merged/public knowledge evidence#127 | Both post-merge checks now successful; Field50133435663 actual308passed. No continuity app card, eligibility decision or qualification. [Publication proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7817478878). |
