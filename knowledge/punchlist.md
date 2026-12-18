@@ -531,3 +531,12 @@ Reopened official eCFR 192.227, 192.229 and 192.7, displayed through December 15
 Executed 24/24 evidence-link/calendar checks and 23/23 scope checks from the stored reproduction scripts; prior 23 cases preserved without claiming rerun. All seven main procedure records, empty backlog and all current settings including Pipemaster retained. Complete-tree validation and both successful exact-head CI logs on the final reconciled head are required. Prior-head Reference 50047969474 (63 records/33 mutations) and Field 50047969480 (308 tests) were inspected but cannot substitute for final-head checks.
 
 Knowledge-only release candidate: no continuity app card or phone/offline workflow added. Final head, CI, merge/push/deployed-file evidence belongs in issue #20. Queue 43; #127 only included. Other qualification/WPS/forms handoffs serve distinct objectives and remain pending; shared procedure file alone is not a compatible batch. No superseded closure. Preserve independent Codes, schedules, weekly audit, December 10 reassessment and December 20 inflow/release review.
+
+
+## December 17 · Consumables release review · P2-S-12 · SWX120
+
+Existing #157 finalized on reviewed main d16063f53bd96c759096205698d9c1a7024cb231. Source-reviewed register evidence only: exact SWX120 / SDX S2Si-EM12K as-welded and specified PWHT combinations, handling limits and original recovered-flux arithmetic. Both original publisher sheets (revision240205) and product/FAQ scope checked. Thirty-five independent source/identity/ratio/temperature cases passed, including unknown/mismatch/empty/rejection boundaries. Keep manufacturer parts basis unknown and preserve separate rounded temperature pairs; no production mass/volume recipe, electrical settings, new averages or qualification inferred.
+
+Current delivery: submitted final register candidate, not an app feature. No SWX120 index/Welding Settings/rotary/reverse/duty consumer exists in reviewed source; app/cache remainsv2.182. Preserve all23main settings records, backlog and prior target evidence. Final exact-head CI, expected-head merge, push and public-file verification belong in issue20. Research evidence, merged register content, live app features and offline tests remain separate. No new phone/device workflow tested.
+
+Only157included. Next separate consumables review158;178andlater manufacturer families remain held for their own original-source/applicability review. No superseded closure, newPR or schedule change. Preserve weekly audit,December10reassessment andDecember20review.
