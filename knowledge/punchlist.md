@@ -4,7 +4,7 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 
 ## Current delivery status · December 17, 2026
 
-**Read this section before the dated candidate entries below.** Those entries preserve what was known at review time; they are not today's release queue. [Current43-handoff inventory and next reviews](release-queue.md). Main reviewed before this receiver handoff: `d16063f53bd96c759096205698d9c1a7024cb231`; appv2.182. This status-maintenance change does not change app/cache, technical registers or user records.
+**Read this section before the dated candidate entries below.** Those entries preserve what was known at review time; they are not today's release queue. [Current43-handoff inventory and next reviews](release-queue.md). Main reviewed before this receiver handoff: `d16063f53bd96c759096205698d9c1a7024cb231`; appv2.182. This receiver handoff changes only its Codes evidence and current status summaries; app/cache and user records are preserved.
 
 | Work | Current delivery state | Evidence / remaining work |
 |---|---|---|
