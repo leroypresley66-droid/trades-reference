@@ -204,6 +204,7 @@ test('SMAW ranges match product, material, diameter, gas, polarity and position'
 
 test('offline Fleetweld comparisons keep distinct editions, polarity and saved selection', async ({page, context}) => {
   test.setTimeout(90000);
+  await page.setViewportSize({width:360, height:800});
   await page.goto('/index.html');
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);
@@ -233,11 +234,17 @@ test('offline Fleetweld comparisons keep distinct editions, polarity and saved s
     await calculate.click();
     await expect(output).toContainText('Calculated average ' + average + ' A');
     await expect(output).toContainText('Common overlap ' + overlap + ' A');
+    if (size === '1/8') {
+      await expect(output).toContainText('Lower endpoints: (75 + 65 + 65) = 205; 205 / 3 = 68.33 A');
+      await expect(output).toContainText('Upper endpoints: (135 + 130 + 130) = 395; 395 / 3 = 131.67 A');
+      expect(await output.evaluate(node => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    }
     await expect(output.locator('a')).toHaveCount(count);
     await expect(output.locator('table')).toHaveCount(0);
     await select('indPol', 'DCEN');
     await calculate.click();
     await expect(output).not.toContainText('Calculated average');
+    await expect(output).not.toContainText('Average calculation');
     await expect(output).toContainText(size === '3/16' ? 'No reviewed' : 'DCEN · 1 publication');
   }
   await select('indPol','AC');
