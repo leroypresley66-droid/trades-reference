@@ -10,7 +10,7 @@ Reviewed main `fef604e1c38cf660519aa81d6b9a46af60413f21`; 42 open handoffs at se
 | General integration / mechanical | [#133](https://github.com/leroypresley66-droid/trades-reference/pull/133) parallel head | Both head checks successful; +3/−6 | Review pump point flow/state/configuration guard; hold unsupported operating-point claims; finalize one release candidate. |
 | Consumables03/22 | [#157](https://github.com/leroypresley66-droid/trades-reference/pull/157) SWX120 | Both head checks successful; +2/−15 | Original wire/flux/treatment/handling source check and current-register reconciliation. Unspecified parts basis remains held. |
 | Codes21 after urgent gates | #148 next Codes review | #137 already merged/public knowledge; no app card | Review current sources/head and exact CI in the Codes integration window; keep access/edition holds. |
-| Index08 / calculator12 / consumables review | #200 Fleetweld arithmetic | Ready for review on reconciled a8d7e325 head, not merged | Use ledger7842787313 and current exact-head CI; old cancelled Field is not a passing gate. Reconcile relevant changes only. |
+| Index08 / calculator12 / consumables review | #200 Fleetweld arithmetic | December18 calculator reconciliation; not merged | Prior a8d7e325 passed both checks; B-12 control conflicts require a fresh head. Preserve source/offline proof7842787313; require final exact-head logs and normal release review. |
 
 These are review candidates, not automatic merge commands. Accuracy/saved-record failures and required open release gates take precedence. Keep21Codes priority and03/22consumables-only ownership. Do not batch merely because two PRs edit the same register.
 
@@ -154,3 +154,11 @@ Research uses the required handoff checklist in README.md. Above target it repai
 ## December18 · B-12 register release review
 
 #128 only included,42open at selection,no newPR or superseded closure. Unchanged technical evidence is finalized with current control summaries on fresh main; both new exact-head logs and expected-head merge remain mandatory. Actual cut dimensions and approval remain held; no app/cache/version or user-record change. [Delivery proof and actual queue after release](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7844154767) is authoritative; the dated snapshot above is not a later open-count claim. Other41handoffs remain separate; next general review #133 after the128gate,21Codespriority#148 preserved. Weekly audit,December10reassessment,December20comparison and every scheduled stream remain unchanged.
+
+## December18 · Existing #200 index handoff reconciliation
+
+Only #200 included;42open before/after submission,no newPR or superseded closure. Source-backed Fleetweld endpoint arithmetic retained; all current knowledge/app data and both pipeline/Fleetweld history entries preserved. Actual punchlist conflict required fresh-main reconciliation and new CI. Previous cancelled Field50121573693 supplies no release approval. Other open handoffs stay separate with eligibility unknown here. Final head/tree, focused/local/full-CI counts, source proof and next release action belong in issue20. Preserve independent Codes,03/22scope,09/21priorities,weeklyaudit andDecember10/20reviews.
+
+## December18 · Calculator development reconciliation
+
+Reviewed main8edc217; current open queue41, #128 merged/public reference evidence per ledger7844154767. The42-row inventory above is the dated pre-B12 snapshot, not a current count. Only #200 included; main/current knowledge and both B-12 and Fleetweld histories retained. All four app/test/version blobs unchanged; actual control-file conflicts resolved in isolation. Final head/tree, local checks and new required CI belong in issue20. Submitted development only, no release operation. No newPR/supersession/closures; other40PRs retain unknown eligibility here. Consumables03/22 and Codes21 priorities preserved.
