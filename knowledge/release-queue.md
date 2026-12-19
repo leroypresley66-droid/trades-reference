@@ -1,17 +1,17 @@
 # Release evidence and next reviews · December 18, 2026
 
-Reviewed main `c3844257ee926b2e35ea649c937e6a4be53bf1c3`;40 open handoffs at selection. This21:00 occurrence finalizes only #148 / P6-C-04 as knowledge evidence. It is the oldest reviewed eligible Codes handoff; no app consumer is supplied. Final CI, expected-head merge, push/public proof and actual queue after operation are in the unique21:00 [issue20 ledger entry](https://github.com/leroypresley66-droid/trades-reference/issues/20). This snapshot does not predeclare a merge. #128 and #200 are completed releases, not recurring gates; their dated histories remain below.
+Reviewed main `1dcfb96bd5c5090d8bf3ff916b46b6a5e5ace4a2`;39 open handoffs before the necessary citation-correction PR. #148 merged/public reference evidence; its final-head Field308passed,post-push Reference passed,post-push Field50437511391 pending at this correction selection. A post-merge exact locator check found an inherited89FR instruction error:192.7 is instruction3(a),while2 concerns192.3. The21:00 occurrence stays on P6-C-04 to correct both citations; no new trade objective. The prior40checks did not cover this locator. Confirmed final state,runIDs and actual queue are in the unique21:00 [issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
 
 ## Next concrete release reviews
 
-| Scope / owner | Next handoff | Confirmed state at selection | Next action |
-|---|---|---|---|
-| Codes21 active gate | #148 API1104 evidence | Technically reviewed; fresh finalized candidate | Inspect both final-head logs, merge with expected SHA when eligible, verify push and deployed register. Full API text and job qualification remain held. No app card. |
-| Codes21 after148 | #159 construction return ratings | Pending separate source/head review | Oldest next Codes handoff;164/170/181/185/188 remain distinct pending topics, not a compatible API1104 batch. |
-| General integration / mechanical | #133 | Pending original source/current-head review | Review latest same-flow pump-point and configuration evidence; do not reuse the old snapshot head or infer eligibility from CI. |
-| Consumables03/22 | #157 SWX120 | Pending separate manufacturer/source review | Confirm exact wire/flux/treatment and recovered-flux parts basis; preserve unspecified-basis hold. |
+| Scope / owner | Next handoff | State / next action |
+|---|---|---|
+| Codes active accuracy gate | API1104 amendment-locator correction after148 | Fresh isolated correction; four original-source locator checks and full-tree validation. Require both new exact-head logs before merge,push/public verification afterward. No API qualification decision or app card. |
+| Codes after correction | #159 construction return ratings | Next oldest distinct Codes review;164/170/181/185/188 remain separate pending field objectives. |
+| General integration | #133 mechanical | Review current source/head under normal gates. |
+| Consumables03/22 | #157 SWX120 | Original manufacturer/applicability/parts-basis review; keep unsupported basis held. |
 
-Completed source/publication gates: #128 B-12 reference [7844154767](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7844154767); #200 Fleetweld v2.183 [7850757107](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7850757107). Both #200 push logs now successful: Reference50367582819/Field50367582785, actual308browser passes. No remerge. Queue40, included148 only, held outside this objective159/164/170/181/185/188, superseded0; unknown eligibility stays unknown. Actual release and queue39 only after confirmed operation are reported in the ledger.
+Completed #128,#200 and #148 are not repeat-merge instructions. #148's source-locator correction is a new necessary PR on its merged main,not a second field objective. Current app/cachev2.183 and all user data remain unchanged. Included148 plus its citation correction; no superseded closure. Other39handoffs retained; actual arrivals/releases/queueafter belong in issue20. Preserve weeklyaudit,December10reassessment,December20comparison and every schedule.
 
 
 ## Status and carry-forward rules
