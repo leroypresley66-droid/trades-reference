@@ -1,20 +1,15 @@
-# Release evidence and next reviews · December 18, 2026
+# Release evidence and next reviews · December 19, 2026
 
-Reviewed main `1dcfb96bd5c5090d8bf3ff916b46b6a5e5ace4a2`;39 open handoffs before the necessary citation-correction PR. #148 merged/public reference evidence; its final-head Field308passed,post-push Reference passed,post-push Field50437511391 pending at this correction selection. A post-merge exact locator check found an inherited89FR instruction error:192.7 is instruction3(a),while2 concerns192.3. The21:00 occurrence stays on P6-C-04 to correct both citations; no new trade objective. The prior40checks did not cover this locator. Confirmed final state,runIDs and actual queue are in the unique21:00 [issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
+Reviewed main87effb9e197336b0ff572bec312c2631dff77aaa;38 open PRs. Previous157 is merged/public reference evidence and both push workflows passed. Current03 objective: finish oldest remaining consumables158, preserving newly merged SWX120. The source-verified FabCOR86R record/162 checks are unchanged; fresh main reconciliation resolves its actual settings conflict. Current status is **final candidate, not merged/live**; require both new exact-head logs. Actual release and pending-run proof belongs in the [unique December19 03 issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
 
-## Next concrete release reviews
-
-22consumablesreview:39openPRs atselection;157onlyincluded,reviewedhead69d4e48a. Fresh main69076fc retains Codes148/202 release histories. SWX120reference facts/35checks verified;unspecifiedparts basis and equipment guidance held. Require new exact-headCI after current-main/control reconciliation. No newPR or supersededclosure;other38headsretained. Next consumables158afterthisgate;Codes159/general133remainseparate. Actual queueafter,finalhead/CI/merge/publication in unique22issue20entry. Previous202pushField50439436656pendingatselection;resolvebeforeanothermerge. Preserve schedules,weeklyaudit,December10/20reviews.
-
-| Scope / owner | Next handoff | State / next action |
+| Scope | Handoff | State / next action |
 |---|---|---|
-| Codes active accuracy gate | API1104 amendment-locator correction after148 | Fresh isolated correction; four original-source locator checks and full-tree validation. Require both new exact-head logs before merge,push/public verification afterward. No API qualification decision or app card. |
-| Codes after correction | #159 construction return ratings | Next oldest distinct Codes review;164/170/181/185/188 remain separate pending field objectives. |
-| General integration | #133 mechanical | Review current source/head under normal gates. |
-| Consumables03/22 | #157 SWX120 active reference release | Source/35checks verified; finalize exact-head CI and publication. Production parts basis held; no app consumer. |
+| Consumables03/22 | #158 FabCOR86R | Included reference-only candidate; retain all25 combined settings records, source contexts/conflicts and no automatic settings. Complete exact-head CI, expected-SHA merge, post-push/public proof. |
+| Consumables after158 | #160 SuperGlaze5356 | Original manufacturer access held; reverify or proceed with next technically verified eligible handoff. Other consumables remain distinct/unreviewed, not same-file batches. |
+| General integration | #133 mechanical | Oldest general handoff; separate source/head/release review. |
+| Codes integration | #159 construction return ratings | Next distinct Codes review;148/202 and157 are completed histories, not repeat-merge instructions. |
 
-Completed #128,#200 and #148 are not repeat-merge instructions. #148's source-locator correction is a new necessary PR on its merged main,not a second field objective. Current app/cachev2.183 and all user data remain unchanged. Included148 plus its citation correction; no superseded closure. Other39handoffs retained; actual arrivals/releases/queueafter belong in issue20. Preserve weeklyaudit,December10reassessment,December20comparison and every schedule.
-
+Queue38 before;158 only included;0newPR/superseded closure. App/cachev2.183 unchanged; no new FabCOR app consumer/offline workflow. Preserve all schedules, weeklyaudit,December10reassessment andDecember20review. Update actual queueafter/release state through this occurrence's ledger; do not predeclare unrun passes.
 
 ## Status and carry-forward rules
 
@@ -164,3 +159,22 @@ Only #200 included;42open before/after submission,no newPR or superseded closure
 ## December18 · Calculator development reconciliation
 
 Reviewed main8edc217; current open queue41, #128 merged/public reference evidence per ledger7844154767. The42-row inventory above is the dated pre-B12 snapshot, not a current count. Only #200 included; main/current knowledge and both B-12 and Fleetweld histories retained. All four app/test/version blobs unchanged; actual control-file conflicts resolved in isolation. Final head/tree, local checks and new required CI belong in issue20. Submitted development only, no release operation. No newPR/supersession/closures; other40PRs retain unknown eligibility here. Consumables03/22 and Codes21 priorities preserved.
+
+## Dated queue history before December19 03
+
+# Release evidence and next reviews · December 18, 2026
+
+Reviewed main `1dcfb96bd5c5090d8bf3ff916b46b6a5e5ace4a2`;39 open handoffs before the necessary citation-correction PR. #148 merged/public reference evidence; its final-head Field308passed,post-push Reference passed,post-push Field50437511391 pending at this correction selection. A post-merge exact locator check found an inherited89FR instruction error:192.7 is instruction3(a),while2 concerns192.3. The21:00 occurrence stays on P6-C-04 to correct both citations; no new trade objective. The prior40checks did not cover this locator. Confirmed final state,runIDs and actual queue are in the unique21:00 [issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
+
+## Next concrete release reviews
+
+22consumablesreview:39openPRs atselection;157onlyincluded,reviewedhead69d4e48a. Fresh main69076fc retains Codes148/202 release histories. SWX120reference facts/35checks verified;unspecifiedparts basis and equipment guidance held. Require new exact-headCI after current-main/control reconciliation. No newPR or supersededclosure;other38headsretained. Next consumables158afterthisgate;Codes159/general133remainseparate. Actual queueafter,finalhead/CI/merge/publication in unique22issue20entry. Previous202pushField50439436656pendingatselection;resolvebeforeanothermerge. Preserve schedules,weeklyaudit,December10/20reviews.
+
+| Scope / owner | Next handoff | State / next action |
+|---|---|---|
+| Codes active accuracy gate | API1104 amendment-locator correction after148 | Fresh isolated correction; four original-source locator checks and full-tree validation. Require both new exact-head logs before merge,push/public verification afterward. No API qualification decision or app card. |
+| Codes after correction | #159 construction return ratings | Next oldest distinct Codes review;164/170/181/185/188 remain separate pending field objectives. |
+| General integration | #133 mechanical | Review current source/head under normal gates. |
+| Consumables03/22 | #157 SWX120 active reference release | Source/35checks verified; finalize exact-head CI and publication. Production parts basis held; no app consumer. |
+
+Completed #128,#200 and #148 are not repeat-merge instructions. #148's source-locator correction is a new necessary PR on its merged main,not a second field objective. Current app/cachev2.183 and all user data remain unchanged. Included148 plus its citation correction; no superseded closure. Other39handoffs retained; actual arrivals/releases/queueafter belong in issue20. Preserve weeklyaudit,December10reassessment,December20comparison and every schedule.

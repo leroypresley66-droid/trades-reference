@@ -2,7 +2,13 @@
 
 Baseline: December 3, 2026. Status values: pending, implemented, tested, independently validated, blocked. Do not promote without evidence. Integration owns this file; research streams own domain registers.
 
-## Current delivery evidence · December 18, 2026
+## Current delivery evidence · December 19, 2026
+
+Consumables P2-S-12: #157 SWX120 reference evidence is merged/public as87effb9e; both post-push workflows passed (Reference50442681806, Field50442681817). No repeat merge is needed. #158 FabCOR86R is the current source-reviewed reference-release candidate, reconciled on87effb9e with all24 main settings records and the unchanged FabCOR record retained. Five published paired points/162 independent checks verified; no new app/index/calculator consumer, equipment default, travel or duty inference. Require both new exact-head CI logs before release; final merge/push/public proof belongs in the [December19 03 issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20). This candidate wording does not declare shipment.
+
+Queue38 at selection;158 included,0 newPR/superseded closure. SuperGlaze160 remains held for original source access;171/175/178/179/187/189/194/196/197 are distinct product objectives pending review. Next consumables review160, subject to its access hold; proceed with the oldest verified subset rather than bypassing that hold. General133 and Codes159 remain separate. App/cachev2.183 and all user records unchanged. Preserve weekly audit,December10 reassessment,December20 comparison and all slots.
+
+## Dated delivery evidence · December 18, 2026
 
 Consumables22review: existing #157 SWX120 reference-evidence candidate finalized on main69076fc. Exact named wire/flux/treatment and35independent checks verified;production mass/volume recipe and all missing equipment endpoints held. No app consumer/version change. [Actual final head/CI/merge/public status](https://github.com/leroypresley66-droid/trades-reference/issues/20) belongs in the22ledger entry; no unrun release outcome is predeclared. Prior Codes202post-pushField50439436656 must finish before a new release.
 
