@@ -5665,6 +5665,538 @@
         "state": "Submitted repair pending integration; not merged/live/offline-tested. Existing PR reused; app/cache unchanged.",
         "reuse": "Original explanations, normalized factual values and independent arithmetic; links only for manufacturer sheets and forum. No third-party artwork or full sheet reproduced."
       }
+    },
+    {
+      "id": "hobart-swx120-sdx-s2si-em12k-flux-handling-20240205",
+      "roadmapId": "P2-S-12",
+      "type": "SAW wire/flux identity and handling reference",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SWX_120.pdf#page=1",
+      "section": "PDF p. 1, Current, Storage, Re-Drying, Recycling and AWS Classifications. PDF p. 2, revision footer.",
+      "edition": "Hobart SWX 120, revision 240205 (February 5, 2024), replaces 190909.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-16",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Hobart Brothers LLC",
+      "product": "SWX 120",
+      "process": "SAW",
+      "flux": "SWX 120",
+      "wire": "SDX S2Si-EM12K",
+      "applicability": "Match the exact flux, wire and weld condition for the reported classification. Product handling reference with no numerical welding setup published in this sheet.",
+      "units": {
+        "mixture": "Equal parts on a consistent basis. Manufacturer does not identify mass or volume.",
+        "temperature": "Published degrees F and degrees C retained separately",
+        "time": "hours"
+      },
+      "fluxClassification": {
+        "system": "EN ISO 14174",
+        "designation": "S A AB 1 57 AC H5",
+        "edition": null
+      },
+      "publishedCombinationClassifications": [
+        {
+          "wire": "SDX S2Si-EM12K",
+          "condition": "As-welded",
+          "specification": "AWS A5.17/A5.17M",
+          "specificationEdition": null,
+          "usDesignation": "F7A6-EM12K",
+          "siDesignation": "F48A5-EM12K",
+          "testPolarity": null,
+          "testDiameterIn": null
+        },
+        {
+          "wire": "SDX S2Si-EM12K",
+          "condition": "PWHT",
+          "sourceTreatment": "1 h at 1150 degrees F (620 degrees C)",
+          "specification": "AWS A5.17/A5.17M",
+          "specificationEdition": null,
+          "usDesignation": "F7P8-EM12K",
+          "siDesignation": "F48P6-EM12K",
+          "testPolarity": null,
+          "testDiameterIn": null
+        }
+      ],
+      "fluxPublishedPolarities": [
+        "DCEP",
+        "DCEN",
+        "AC"
+      ],
+      "publishedHandling": {
+        "reDryingTrigger": "Opened packaging exposed to moist conditions",
+        "reDryingTemperatureF": {
+          "min": 570,
+          "max": 660
+        },
+        "reDryingTemperatureC": {
+          "min": 300,
+          "max": 350
+        },
+        "minimumReDryingHours": 2,
+        "maximumReDryingCycles": 3,
+        "holdingAfterReDryingF": {
+          "nominal": 300,
+          "tolerance": 45
+        },
+        "holdingAfterReDryingC": {
+          "nominal": 150,
+          "tolerance": 25
+        },
+        "minimumNewParts": 1,
+        "recoveredParts": 3,
+        "conditions": "Exclude moisture and oil. Remove slag and mill scale."
+      },
+      "unknownOperatingFields": {
+        "wireDiameterIn": null,
+        "shieldingGas": null,
+        "currentA": null,
+        "voltageV": null,
+        "wireFeedIpm": null,
+        "travelIpm": null,
+        "depositionLbHr": null,
+        "electrodeExtensionIn": null,
+        "testPolarity": null
+      },
+      "fieldQuestion": "How much fresh SWX 120 is needed when returning eligible recovered flux to the feed system?",
+      "fieldChecklist": [
+        "Match the labels, lot, current sheet and approved procedure. Record packaging and flux history.",
+        "Inspect eligible recovered material using the equipment manufacturer's approved method and segregate contamination.",
+        "Record both quantities on one approved basis. Resolve the unspecified mass/volume basis before using the training arithmetic as a production mixing instruction."
+      ],
+      "independentExample": {
+        "kind": "Original training arithmetic",
+        "formula": "N >= R / 3; N / (N + R) >= 1 / 4",
+        "explanation": "Thirty equal recovered parts need at least ten fresh parts. Adding one quarter of the recovered quantity yields only 20% new material in the blend.",
+        "temperatureCheck": "570–660 degrees F converts to 298.89–348.89 degrees C. Preserve the independently rounded publisher Celsius range."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?f=6&p=107575&t=13188#p107575",
+        "section": "Welder chimp, Submerged arc troubles, May 10, 2018; initial report April 5, 2018",
+        "reported": "The contributor reported repeated feed-hose blockage, then improvement after increasing new flux relative to old.",
+        "verification": "Wire and flux identity were unreported. The post motivates checking the product instructions. Its causal inference and pressure setting remain unverified. Recheck 2026-12-16: original forum URL failed twice with 'URL ... is not accessible via this tool'. Attribution retained as historical contributor-reported context, not newly verified fact or established blockage cause."
+      },
+      "corroboration": [
+        "https://www.hobartbrothers.com/product/product-details/swx-120/",
+        "https://www.hobartbrothers.com/resources/technical-articles/submerged-arc-welding-flux-faqs/"
+      ],
+      "sourceConflict": "The product page displays No AWS Classification; the datasheet instead specifies wire/flux combinations. Keep that scope difference visible.",
+      "limitations": "Flux-level polarities do not identify the classification test polarity. Operating values and test diameter remain unknown. Recovered granular flux must still meet the approved process's condition requirements. The ratio alone cannot diagnose a blockage. No job WPS qualification is established.",
+      "readiness": "Evidence-only for exact wire/flux details and original training arithmetic. Production mass/volume mixing recipe held until the unspecified parts basis is resolved. No generic EM12K substitution or numerical Welding Settings, rotary, duty or reverse guidance.",
+      "rights": "Links only for publisher graphics and forum material; reproduction permission has not been established.",
+      "workedTests": [
+        {
+          "description": "Minimum new material from three-to-one recovered/new ratio",
+          "input": "30 equal parts of eligible recovered SWX 120, consistent measuring basis",
+          "expected": "10 fresh parts; 40 total parts; 25% fresh",
+          "actual": "10 fresh parts; 40 total parts; 25% fresh",
+          "passed": true
+        },
+        {
+          "description": "Reject adding one quarter of recovered quantity",
+          "input": "30 recovered parts plus 7.5 fresh parts; same measuring basis",
+          "expected": "20% fresh; below 25% minimum",
+          "actual": "20% fresh; below 25% minimum",
+          "passed": true
+        },
+        {
+          "description": "Keep publisher temperature pairs as separately rounded values",
+          "input": "570 and 660 degrees F; source also prints 300 and 350 degrees C",
+          "expected": "298.89, 348.89 degrees C",
+          "actual": "298.89, 348.89 degrees C",
+          "passed": true
+        },
+        {
+          "description": "Ratio boundary acceptance using a fresh-to-recovered comparison",
+          "input": "30 recovered parts; fresh candidates 9.99, 10, 12 parts",
+          "expected": "reject, accept, accept",
+          "actual": "reject, accept, accept",
+          "passed": true
+        }
+      ],
+      "sourceReview20261216": {
+        "objective": "Repair PR #157 P2-S-12 SWX 120 identity and recovered-flux calculation applicability on fresh main.",
+        "accessedOn": "2026-12-16",
+        "sources": [
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SWX_120.pdf#page=1",
+            "edition": "Hobart SWX 120, revision 240205 (February 5, 2024), replaces 190909.",
+            "locator": "PDF p. 1 Current, Recycling, AWS Classifications and PWHT footnote; p. 2 revision footer",
+            "method": "Publisher PDF opened, downloaded and sheet visually inspected"
+          },
+          {
+            "url": "https://www.hobartbrothers.com/product/product-details/swx-120/",
+            "edition": "Undated live page, accessed 2026-12-16",
+            "locator": "AWS field; Product Sizes & Specifications",
+            "scope": "Flux-level catalog field is not a classification coupon record"
+          },
+          {
+            "url": "https://www.hobartbrothers.com/resources/technical-articles/submerged-arc-welding-flux-faqs/",
+            "edition": "July 17, 2026; TJ Sneeringer",
+            "locator": "Can Hobart SAW wires be paired with other brands of flux?",
+            "scope": "Named manufacturer wire/flux pairings are classified together; does not corroborate a numerical setup"
+          }
+        ],
+        "historicalEvidence": "December 13 source dates and workedTests preserved. This recheck is not another publication for averaging.",
+        "identityGuard": {
+          "flux": "SWX 120",
+          "wire": "SDX S2Si-EM12K",
+          "conditions": [
+            "As-welded",
+            "PWHT: 1 h at published 1150 F (620 C)"
+          ],
+          "unknowns": [
+            "specification edition",
+            "test polarity",
+            "test wire diameter",
+            "electrical settings",
+            "travel speed",
+            "classification coupon position"
+          ],
+          "reject": [
+            "another manufacturer's generic EM12K substituted for named wire",
+            "SubCOR combination rows attributed to SDX",
+            "flux-level AC/DCEP/DCEN inferred as coupon test polarity"
+          ]
+        },
+        "ratioContract": {
+          "kind": "Calculated training arithmetic only",
+          "variables": "R: nonnegative eligible recovered parts; N: nonnegative new parts on one consistent explicitly chosen basis",
+          "minimumNewFormula": "N_min = R / 3",
+          "acceptanceFormula": "3*N >= R",
+          "newFractionFormula": "N / (N + R), only when N + R > 0",
+          "manufacturerPartBasis": null,
+          "allowMassVolumeConversion": false,
+          "allowDensityInference": false,
+          "emptyBlend": "No mixture; fraction undefined; not a production batch",
+          "limits": "Arithmetic cannot establish dryness, cleanliness, re-drying history, usable recovery, measuring basis or procedure acceptance."
+        },
+        "scopeClarification": "Retain the sourceConflict history. Flux-level No AWS Classification on the page does not erase named wire/flux combination designations in the sheet. Do not present a combination's designation as a universal flux classification.",
+        "executedChecks": {
+          "command": "python3 /tmp/m15/check.py",
+          "count": 16,
+          "result": "PASS",
+          "expectedActual": "R=30: N_min=10; N=9.99 rejects, N=10/12 accepts; N=7.5 gives 20% fresh and rejects. R=0,N=12 gives 100%; R=N=0 fraction undefined. 570/660 F -> 298.89/348.89 C; holding 255/345 F -> 123.89/173.89 C; 1150 F -> 621.11 C. Published rounded pairs retained; no replacement limit."
+        },
+        "integrationAcceptance": "Show exact pair/treatment and source; reject generic-wire, wrong flux and inferred test conditions. Keep parts basis unknown. Formulas & Reference may use the training example after integration's own matching/rejection/save/offline tests. No app consumer or physical-device test was run by research."
+      },
+      "integrationReview20261217": {
+        "roadmapId": "P2-S-12",
+        "objective": "Finalize existing #157 exact SWX120/SDX S2Si-EM12K evidence and training-arithmetic release handoff; no app consumer.",
+        "accessedOn": "2026-12-17",
+        "sourceDownload": {
+          "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SWX_120.pdf",
+          "status": 200,
+          "attempts": 2,
+          "bytes": 251450,
+          "pages": 2,
+          "sha256": "2137a9ff8eab390ee289c487227f0f0ee62cd3071dde6754b5e0352b81ac1586"
+        },
+        "actualInspection": "Both actual publisher PDF sheets rendered locally and visually inspected; p1 classifications, recycling, storage and re-drying; p2 revision240205 replaces190909. Original product page and FAQ July17,2026 reopened.",
+        "sourceScope": "Named wire/flux/treatment combinations only; flux-level No AWS Classification catalog field retained separately. Flux operating polarities do not establish coupon test polarity.",
+        "conditions": {
+          "manufacturer": "Hobart Brothers LLC",
+          "flux": "SWX 120",
+          "wire": "SDX S2Si-EM12K",
+          "process": "SAW",
+          "asWelded": [
+            "F7A6-EM12K",
+            "F48A5-EM12K"
+          ],
+          "pwht": [
+            "F7P8-EM12K",
+            "F48P6-EM12K"
+          ],
+          "pwhtSourceTreatment": "1 h at 1150 F (620 C)",
+          "testPolarity": null,
+          "testDiameterIn": null,
+          "electricalSettings": null,
+          "manufacturerPartsBasis": null
+        },
+        "independentChecks": {
+          "command": "python /tmp/c22-swx/check.py",
+          "passed": 35,
+          "failed": 0,
+          "cases": [
+            {
+              "input": "Flux ISO identity",
+              "expected": "S A AB 1 57 AC H5",
+              "actual": "S A AB 1 57 AC H5",
+              "passed": true
+            },
+            {
+              "input": "Named as-welded US classification",
+              "expected": "F7A6-EM12K",
+              "actual": "F7A6-EM12K",
+              "passed": true
+            },
+            {
+              "input": "Named as-welded SI classification",
+              "expected": "F48A5-EM12K",
+              "actual": "F48A5-EM12K",
+              "passed": true
+            },
+            {
+              "input": "Named PWHT US classification",
+              "expected": "F7P8-EM12K",
+              "actual": "F7P8-EM12K",
+              "passed": true
+            },
+            {
+              "input": "Named PWHT SI classification",
+              "expected": "F48P6-EM12K",
+              "actual": "F48P6-EM12K",
+              "passed": true
+            },
+            {
+              "input": "PWHT source treatment",
+              "expected": "1 h at 1150 degrees F (620 degrees C)",
+              "actual": "1 h at 1150 degrees F (620 degrees C)",
+              "passed": true
+            },
+            {
+              "input": "Published minimum re-drying hours",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "input": "Published maximum re-drying cycles",
+              "expected": 3,
+              "actual": 3,
+              "passed": true
+            },
+            {
+              "input": "Flux polarity list, not coupon polarity",
+              "expected": [
+                "DCEP",
+                "DCEN",
+                "AC"
+              ],
+              "actual": [
+                "DCEP",
+                "DCEN",
+                "AC"
+              ],
+              "passed": true
+            },
+            {
+              "input": "Electrical/diameter/coupon fields remain unknown",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": "Manufacturer parts basis remains unspecified",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "input": "Density inference disallowed",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": "Exact named as-welded pair",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": "Wrong flux",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": "Generic wire substitution",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": "Different treatment",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": "Unknown condition",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": "Unknown wire",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": "R30: N minimum on consistent training basis",
+              "expected": "10",
+              "actual": "10",
+              "passed": true
+            },
+            {
+              "input": "R30,N9.99 ratio criterion",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": "R30,N10 ratio criterion",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": "R30,N12 ratio criterion",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "input": "30 recovered plus7.5 new fraction",
+              "expected": "0.2",
+              "actual": "0.2",
+              "passed": true
+            },
+            {
+              "input": "Adding quarter of recovered fails minimum",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "input": "Fresh-only fraction",
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "input": "Empty blend fraction undefined",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "input": "Negative quantity rejected",
+              "expected": "invalid",
+              "actual": "invalid",
+              "passed": true
+            },
+            {
+              "input": "Nonfinite quantity rejected",
+              "expected": "invalid",
+              "actual": "invalid",
+              "passed": true
+            },
+            {
+              "input": "570F to C, round final only",
+              "expected": "298.89",
+              "actual": "298.89",
+              "passed": true
+            },
+            {
+              "input": "660F to C, round final only",
+              "expected": "348.89",
+              "actual": "348.89",
+              "passed": true
+            },
+            {
+              "input": "255F to C, round final only",
+              "expected": "123.89",
+              "actual": "123.89",
+              "passed": true
+            },
+            {
+              "input": "345F to C, round final only",
+              "expected": "173.89",
+              "actual": "173.89",
+              "passed": true
+            },
+            {
+              "input": "1150F to C, round final only",
+              "expected": "621.11",
+              "actual": "621.11",
+              "passed": true
+            },
+            {
+              "input": "No comparable endpoint publication to average",
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "input": "Neither named combination establishes test polarity/diameter",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ],
+          "reproductionPython": "import json\nfrom decimal import Decimal, InvalidOperation\nfrom fractions import Fraction\nfrom pathlib import Path\n\nroot=Path('/tmp/c22-swx')\nt=json.loads(Path('/tmp/c22-swx-target.json').read_text())\nresults=[]\ndef check(label, expected, actual):\n    results.append(dict(input=label,expected=expected,actual=actual,passed=expected==actual))\n    assert expected==actual,results[-1]\n\ncheck('Flux ISO identity','S A AB 1 57 AC H5',t['fluxClassification']['designation'])\naw,pw=t['publishedCombinationClassifications']\ncheck('Named as-welded US classification','F7A6-EM12K',aw['usDesignation'])\ncheck('Named as-welded SI classification','F48A5-EM12K',aw['siDesignation'])\ncheck('Named PWHT US classification','F7P8-EM12K',pw['usDesignation'])\ncheck('Named PWHT SI classification','F48P6-EM12K',pw['siDesignation'])\ncheck('PWHT source treatment','1 h at 1150 degrees F (620 degrees C)',pw['sourceTreatment'])\ncheck('Published minimum re-drying hours',2,t['publishedHandling']['minimumReDryingHours'])\ncheck('Published maximum re-drying cycles',3,t['publishedHandling']['maximumReDryingCycles'])\ncheck('Flux polarity list, not coupon polarity',['DCEP','DCEN','AC'],t['fluxPublishedPolarities'])\ncheck('Electrical/diameter/coupon fields remain unknown',True,all(v is None for v in t['unknownOperatingFields'].values()))\ncontract=t['sourceReview20261216']['ratioContract']\ncheck('Manufacturer parts basis remains unspecified',None,contract['manufacturerPartBasis'])\ncheck('Density inference disallowed',False,contract['allowDensityInference'])\ndef identity(flux,wire,condition):\n    return flux=='SWX 120' and wire=='SDX S2Si-EM12K' and condition in ['As-welded','PWHT: 1 h at published 1150 F (620 C)']\nfor label,args,expected in [\n ('Exact named as-welded pair',('SWX 120','SDX S2Si-EM12K','As-welded'),True),\n ('Wrong flux',('SWX 150','SDX S2Si-EM12K','As-welded'),False),\n ('Generic wire substitution',('SWX 120','EM12K','As-welded'),False),\n ('Different treatment',('SWX 120','SDX S2Si-EM12K','PWHT: other'),False),\n ('Unknown condition',('SWX 120','SDX S2Si-EM12K',None),False),\n ('Unknown wire',('SWX 120',None,'As-welded'),False)]:check(label,expected,identity(*args))\n\ndef blend(r,n):\n    try:\n        r,n=Decimal(str(r)),Decimal(str(n))\n        if not all(x.is_finite() and x>=0 for x in [r,n]):return 'invalid'\n        if r+n==0:return None\n        accepted=3*n>=r\n        assert accepted==(3*Fraction(n)>=Fraction(r))\n        return accepted,n/(n+r)\n    except InvalidOperation:return 'invalid'\ncheck('R30: N minimum on consistent training basis','10',str(Decimal(30)/3))\nfor n,expected in [('9.99',False),('10',True),('12',True)]:check('R30,N'+n+' ratio criterion',expected,blend('30',n)[0])\ncheck('30 recovered plus7.5 new fraction','0.2',str(blend('30','7.5')[1]))\ncheck('Adding quarter of recovered fails minimum',False,blend('30','7.5')[0])\ncheck('Fresh-only fraction','1',str(blend('0','12')[1]))\ncheck('Empty blend fraction undefined',None,blend('0','0'))\ncheck('Negative quantity rejected','invalid',blend('-1','1'))\ncheck('Nonfinite quantity rejected','invalid',blend('30','NaN'))\nfor f,expected in [('570','298.89'),('660','348.89'),('255','123.89'),('345','173.89'),('1150','621.11')]:\n    actual=(Decimal(f)-32)*5/9\n    exact=(Fraction(f)-32)*5/9\n    check(f+'F to C, round final only',expected,str(actual.quantize(Decimal('.01'))))\n    assert abs(actual-Decimal(exact.numerator)/Decimal(exact.denominator))<Decimal('1e-24')\ncheck('No comparable endpoint publication to average',0,len([v for v in t['unknownOperatingFields'].values() if v is not None]))\ncheck('Neither named combination establishes test polarity/diameter',True,all(x['testPolarity'] is None and x['testDiameterIn'] is None for x in [aw,pw]))\n(root/'results.json').write_text(json.dumps(results,indent=2))\nprint(json.dumps(dict(passed=len(results),failed=0,examples=results[18:25]),indent=2))\n",
+          "interpretation": "Original synthetic arithmetic/evidence tests only. No app operation or new manufacturer endpoints. Four original worked examples and prior16-check summary preserved, not claimed rerun."
+        },
+        "holds": [
+          "Production mass or volume blend recipe remains held until manufacturer parts basis is established; no density conversion.",
+          "Qualification coupon polarity, wire diameter, specification edition and electrical/travel/deposition conditions unknown.",
+          "No SWX120 app/index/settings/rotary/reverse/duty consumer; no supported endpoints to average.",
+          "Historical forum attribution retained without new verification or causal diagnosis."
+        ],
+        "preservation": "Current main23records/backlog and all source conflicts/historical target fields retained. Only one unique existing research record added to current main; no unrelated app/control imports from old ancestry.",
+        "sourceErrors": [
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SWX_120.pdf",
+            "attempt": 1,
+            "method": "Python urllib default request with TLS verification",
+            "error": "HTTP Error 403: Forbidden",
+            "recovery": "Second TLS-verified request with Mozilla/5.0 User-Agent succeeded HTTP200; no TLS bypass."
+          }
+        ],
+        "delivery": "Source-reviewed register evidence only. Both final-head CI logs and expected-head merge/push/public verification required before claiming publication. App/cache/user records unchanged.",
+        "baseMain": "d16063f53bd96c759096205698d9c1a7024cb231",
+        "reviewedHead": "5190f0a94c26fb9a4b5c9e4bc1e33692cfeaa3e2"
+      },
+      "integrationReview20261218": {
+        "roadmapId": "P2-S-12",
+        "accessedOn": "2026-12-18",
+        "reviewedResearchHead": "69d4e48a1f34a79c042f7544b1eafe8c56836eee",
+        "baseMain": "69076fc87a5ffbeff5da9282e5f6ca8d97e15278",
+        "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SWX_120.pdf#page=1",
+        "edition": "240205 (February5,2024),replaces190909",
+        "section": "PDF1classifications/storage/re-drying/recycling;PDF2revisionfooter",
+        "download": {
+          "status": 200,
+          "attempts": 1,
+          "bytes": 251450,
+          "pages": 2,
+          "sha256": "2137a9ff8eab390ee289c487227f0f0ee62cd3071dde6754b5e0352b81ac1586"
+        },
+        "inspection": "Both actual publisher sheets rendered and visually inspected. Exact SDX S2Si-EM12K/SWX120 as-welded F7A6/F48A5 and published one-hour1150F(620C) PWHT F7P8/F48P6 retained with EM12K suffixes. No coupon polarity,diameter or electrical/travel endpoints supplied.",
+        "corroboration": {
+          "productUrl": "https://www.hobartbrothers.com/product/product-details/swx-120/",
+          "finding": "Original manufacturer FAQ reopened:wire/flux combinations are classified together;generic or cross-brand substitution not established. Article date not displayed in retrieved body;earlier dated review retained historically.",
+          "faqUrl": "https://www.hobartbrothers.com/resources/technical-articles/submerged-arc-welding-flux-faqs/"
+        },
+        "independentChecks": {
+          "command": "python /tmp/n22-check.py",
+          "passed": 35,
+          "failed": 0,
+          "example": "R30consistent training parts:N10 gives25percent fresh;N7.5 gives20percent and rejects. FormulaN>=R/3;fractions/Decimalagree.570/660F convert298.89/348.89C;source300/350C remain separately rounded labels.",
+          "scope": "Training/source/identity checks only,no app implementation,production mixing basis or manufacturer numerical operating points."
+        },
+        "holds": "Mass-versus-volume parts basis unknown;production recipe held. Coupon polarity,diameter,specification edition,electrical/travel/deposition conditions unknown. No supported ranges to average or rotary/duty/reverse consumer.",
+        "preservation": "All23currentmainsettingsrecords/fourbacklog entries,prior candidate evidence/source conflicts and original forum attribution retained. No app/cache/user record mutation.",
+        "delivery": "Reference-evidence release candidate only. Both exact-head logs,expected-head merge,push/public proof required. No SWX120 index/settings card or offline workflow added.",
+        "accessErrors": [
+          {
+            "url": "https://www.hobartbrothers.com/products/submerged-arc-fluxes-wires/swarm/swx-120/",
+            "attempts": 1,
+            "error": "URL is not accessible via this tool",
+            "recovery": "Used existing record original product-details URL successfully;no invented alternate evidence."
+          }
+        ]
+      }
     }
   ],
   "backlog": [

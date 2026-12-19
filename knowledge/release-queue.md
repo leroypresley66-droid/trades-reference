@@ -4,12 +4,14 @@ Reviewed main `1dcfb96bd5c5090d8bf3ff916b46b6a5e5ace4a2`;39 open handoffs before
 
 ## Next concrete release reviews
 
+22consumablesreview:39openPRs atselection;157onlyincluded,reviewedhead69d4e48a. Fresh main69076fc retains Codes148/202 release histories. SWX120reference facts/35checks verified;unspecifiedparts basis and equipment guidance held. Require new exact-headCI after current-main/control reconciliation. No newPR or supersededclosure;other38headsretained. Next consumables158afterthisgate;Codes159/general133remainseparate. Actual queueafter,finalhead/CI/merge/publication in unique22issue20entry. Previous202pushField50439436656pendingatselection;resolvebeforeanothermerge. Preserve schedules,weeklyaudit,December10/20reviews.
+
 | Scope / owner | Next handoff | State / next action |
 |---|---|---|
 | Codes active accuracy gate | API1104 amendment-locator correction after148 | Fresh isolated correction; four original-source locator checks and full-tree validation. Require both new exact-head logs before merge,push/public verification afterward. No API qualification decision or app card. |
 | Codes after correction | #159 construction return ratings | Next oldest distinct Codes review;164/170/181/185/188 remain separate pending field objectives. |
 | General integration | #133 mechanical | Review current source/head under normal gates. |
-| Consumables03/22 | #157 SWX120 | Original manufacturer/applicability/parts-basis review; keep unsupported basis held. |
+| Consumables03/22 | #157 SWX120 active reference release | Source/35checks verified; finalize exact-head CI and publication. Production parts basis held; no app consumer. |
 
 Completed #128,#200 and #148 are not repeat-merge instructions. #148's source-locator correction is a new necessary PR on its merged main,not a second field objective. Current app/cachev2.183 and all user data remain unchanged. Included148 plus its citation correction; no superseded closure. Other39handoffs retained; actual arrivals/releases/queueafter belong in issue20. Preserve weeklyaudit,December10reassessment,December20comparison and every schedule.
 
