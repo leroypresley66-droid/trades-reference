@@ -1,18 +1,18 @@
 # Release evidence and next reviews · December 18, 2026
 
-Reviewed main `fef604e1c38cf660519aa81d6b9a46af60413f21`; 42 open handoffs at selection. This occurrence handles only the #128 B-12 reference-evidence release gate. [Confirmed state and exact-head/push/public proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7844154767) lives in one ledger entry; finish that gate first if it remains pending. This inventory is a dated snapshot, not a live open-PR count. #137 is already merged/public knowledge, with no app card. Other comparison counts are explicitly historical December17 values; current technical eligibility remains unknown until its scoped review.
+Reviewed main `c3844257ee926b2e35ea649c937e6a4be53bf1c3`;40 open handoffs at selection. This21:00 occurrence finalizes only #148 / P6-C-04 as knowledge evidence. It is the oldest reviewed eligible Codes handoff; no app consumer is supplied. Final CI, expected-head merge, push/public proof and actual queue after operation are in the unique21:00 [issue20 ledger entry](https://github.com/leroypresley66-droid/trades-reference/issues/20). This snapshot does not predeclare a merge. #128 and #200 are completed releases, not recurring gates; their dated histories remain below.
 
 ## Next concrete release reviews
 
-| Scope / owner | Next handoff | Confirmed check state at snapshot | Next action |
+| Scope / owner | Next handoff | Confirmed state at selection | Next action |
 |---|---|---|---|
-| General integration / active gate | #128 B-12 register evidence | [Confirmed delivery and remaining gate](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7844154767) | No actual cut or app feature release. Keep drawing/fit-up holds. After this gate, review oldest remaining general handoff #133. |
-| General integration / mechanical | [#133](https://github.com/leroypresley66-droid/trades-reference/pull/133) parallel head | Both head checks successful; +3/−6 | Review pump point flow/state/configuration guard; hold unsupported operating-point claims; finalize one release candidate. |
-| Consumables03/22 | [#157](https://github.com/leroypresley66-droid/trades-reference/pull/157) SWX120 | Both head checks successful; +2/−15 | Original wire/flux/treatment/handling source check and current-register reconciliation. Unspecified parts basis remains held. |
-| Codes21 after urgent gates | #148 next Codes review | #137 already merged/public knowledge; no app card | Review current sources/head and exact CI in the Codes integration window; keep access/edition holds. |
-| Index08 / calculator12 / consumables review | #200 Fleetweld arithmetic | December18 calculator reconciliation; not merged | Prior a8d7e325 passed both checks; B-12 control conflicts require a fresh head. Preserve source/offline proof7842787313; require final exact-head logs and normal release review. |
+| Codes21 active gate | #148 API1104 evidence | Technically reviewed; fresh finalized candidate | Inspect both final-head logs, merge with expected SHA when eligible, verify push and deployed register. Full API text and job qualification remain held. No app card. |
+| Codes21 after148 | #159 construction return ratings | Pending separate source/head review | Oldest next Codes handoff;164/170/181/185/188 remain distinct pending topics, not a compatible API1104 batch. |
+| General integration / mechanical | #133 | Pending original source/current-head review | Review latest same-flow pump-point and configuration evidence; do not reuse the old snapshot head or infer eligibility from CI. |
+| Consumables03/22 | #157 SWX120 | Pending separate manufacturer/source review | Confirm exact wire/flux/treatment and recovered-flux parts basis; preserve unspecified-basis hold. |
 
-These are review candidates, not automatic merge commands. Accuracy/saved-record failures and required open release gates take precedence. Keep21Codes priority and03/22consumables-only ownership. Do not batch merely because two PRs edit the same register.
+Completed source/publication gates: #128 B-12 reference [7844154767](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7844154767); #200 Fleetweld v2.183 [7850757107](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7850757107). Both #200 push logs now successful: Reference50367582819/Field50367582785, actual308browser passes. No remerge. Queue40, included148 only, held outside this objective159/164/170/181/185/188, superseded0; unknown eligibility stays unknown. Actual release and queue39 only after confirmed operation are reported in the ledger.
+
 
 ## Status and carry-forward rules
 
@@ -22,7 +22,7 @@ Carry a valid unchanged candidate forward rather than creating another PR or red
 
 After every integration occurrence, replace this current summary with its queue count, included/held/superseded heads, blocker/next action and actual delivery state; retain dated history below. Link actual release proof from the master punchlist. Do not leave completed releases in the current next-action queue. Targets do not waive gates. Weekly audit, December10reassessment, December20comparison and all schedules remain unchanged.
 
-## Open handoff snapshot before the B-12 release gate (not a live dashboard)
+## Dated handoff snapshot before the B-12 release gate (not a live dashboard)
 
 | PR | Review owner | Actual head | Delivery state | Historical comparison · Dec17 | Specific next action / remaining review |
 |---|---|---|---|---|---|
