@@ -2,6 +2,18 @@
 
 Baseline: December 3, 2026. Status values: pending, implemented, tested, independently validated, blocked. Do not promote without evidence. Integration owns this file; research streams own domain registers.
 
+## Current delivery evidence · December 19, 2026 · integration review
+
+**P5-M-06 / P8-002b:** oldest general handoff #133 is a source-reviewed reference-release candidate on main `c4286d17468cbf3b6eb259a16c5cba8058a8fc45`. Original DOE Eq3-14, Caleffi Figures4-10a/b and Taco Step4 reopened; 83 independent path, pump-point and equivalent-length checks passed. Preserve all19 main fabrication/mechanical records and the complete parallel-branch record, including source limits and distinct training cases. No new parallel-network app consumer, pump selection or valve setting. App/cache v2.183 unchanged. Require both new exact-head CI logs before expected-SHA merge. [Final candidate, CI and publication outcome](https://github.com/leroypresley66-droid/trades-reference/issues/20) is recorded in the December19 09 entry; candidate wording does not predeclare release.
+
+**Confirmed completed releases:** #157 SWX120 and #158 FabCOR86R reference evidence are merged and public. #158 merge `c4286d1` retained all25 settings records; all3 public blobs matched. Both push checks passed: Reference50496077082 (67records/33mutation checks), Field50496077042 (actual308passed). [FabCOR publication proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7868417840); the formerly pending Field result was confirmed in the09review. Neither handoff added its own searchable index/calculator consumer. Do not repeat either merge.
+
+Queue37 at selection; #133 only included. #139 is the next oldest distinct general handoff, pending original-source/reconciliation review. #160 retains its consumables source-access hold; #159 remains Codes priority for the21window. No shared-file-only batch, superseded closure or schedule change. Keep all user records, independent Codes, weekly audit and December10/20reviews. Dated history follows; current delivery states above supersede candidate wording below.
+
+---
+
+## Prior delivery snapshots (dated history)
+
 ## Current delivery evidence · December 19, 2026
 
 Consumables P2-S-12: #157 SWX120 reference evidence is merged/public as87effb9e; both post-push workflows passed (Reference50442681806, Field50442681817). No repeat merge is needed. #158 FabCOR86R is the current source-reviewed reference-release candidate, reconciled on87effb9e with all24 main settings records and the unchanged FabCOR record retained. Five published paired points/162 independent checks verified; no new app/index/calculator consumer, equipment default, travel or duty inference. Require both new exact-head CI logs before release; final merge/push/public proof belongs in the [December19 03 issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20). This candidate wording does not declare shipment.
