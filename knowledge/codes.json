@@ -3038,6 +3038,692 @@
         "delivery": "Knowledge evidence only; no new Codes card, calculator, equipment setting or offline workflow. Both final-head CI logs, expected-head merge, push CI and deployed register checks required before claiming publication.",
         "preservation": "All 14 main records and 2 backlog entries retained unchanged, along with original research record and dated source/access/test holds. App/cache and user records unchanged."
       }
+    },
+    {
+      "id": "ok-pressure-vessel-entry-service-2025",
+      "roadmapId": "P6-C-02",
+      "type": "Entry-to-service evidence checklist",
+      "sourceUrl": "https://oklahoma.gov/content/dam/ok/en/labor/documents/safety-and-health/safety-standards/bpv/2025-docs/Boiler%20and%20Pressure%20Vessel%20Safety%20Act%20and%20Rules%207-11-25.pdf",
+      "edition": "Oklahoma Boiler and Pressure Vessel Safety Act and OAC 380:25 agency compilation, current as of July 11, 2025. Oklahoma Department of Labor identifies this as the version used for inspections, compliance and enforcement.",
+      "section": "40 O.S. §§141.2, 141.13, 141.14(B) and 141.15; OAC 380:25-3-1(a), 380:25-3-4, 380:25-3-13, 380:25-3-26 and 380:25-3-27 (agency compilation printed pp. 2-5, 12-16 and 25-34). Boiler / Pressure Vessel Installation Permit, file Boiler_Install_Permit_060126.pdf, pp. 1-2.",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-19",
+      "verificationStatus": "source-checked",
+      "units": "Document identifiers, dates and pressure-vessel nameplate fields. Preserve the permit and job units for capacity and pressure; this checklist supplies no conversion or numeric acceptance value.",
+      "applicability": "New pressure-vessel installations in Oklahoma that are covered by the Boiler and Pressure Vessel Safety Act and are not within an applicable statutory exemption. Used, secondhand, reinstalled, non-standard, API owner-user and federally controlled vessels require separate screening.",
+      "publisherEdition": {
+        "designation": "ASME BPVC Section VIII, Divisions 1, 2 and 3, 2025 publisher edition",
+        "sourceUrl": "https://www.asme.org/codes-standards/bpvc-standards/bpvc-2025",
+        "access": "ASME publisher edition and scope listing checked. Full normative text, addenda and code cases were not inspected."
+      },
+      "adoption": {
+        "jurisdiction": "Oklahoma Department of Labor boiler and pressure-vessel program",
+        "designation": "OAC 380:25-3-4 adopts the latest edition and most current addenda and code cases for the listed BPVC sections, including Section VIII Divisions 1, 2 and 3.",
+        "effectiveDate": "2025-07-11",
+        "sourceUrl": "https://oklahoma.gov/labor/safety-and-health/safety-standards/boiler-pressure-vessels/rules-and-regulations.html",
+        "access": "The agency compilation was read at the cited printed pages. It states that the official Administrative Code must be obtained from the Oklahoma Secretary of State; rules.ok.gov was blocked by robots.txt during this review.",
+        "effectiveDateBasis": "The ODOL rules portal explicitly labels July 11, 2025 Effective Date; the compilation cover separately says Current as of July 11, 2025. Retain both source roles. No independent official rulemaking history or automatic job-specific 2025 construction-edition determination is established."
+      },
+      "contractEdition": "Open. Record the job specification, purchase order, approved design basis, vessel data report edition, jurisdictional ruling and any owner requirement separately. Do not assume the publisher's current edition is the vessel's construction edition.",
+      "summary": "A covered new vessel moves through distinct evidence gates: applicability and exemption screening; pre-installation permit and installer identification; construction and installation records including the Manufacturer's Data Report; jurisdictional inspection and Oklahoma identification; then a valid certificate of operation before service. A permit, data report or successful inspection by itself is not the operating certificate.",
+      "fieldQuestion": "What evidence must be fixed before a newly installed Oklahoma pressure vessel is released for operation?",
+      "fieldChecklist": [
+        "Screen the object and service against 40 O.S. §141.2 before using this checklist. Record vessel type, location, capacity, pressure, contents, ownership and the exact exemption decision. Escalate uncertain coverage to the Oklahoma chief boiler inspector rather than assuming an exemption.",
+        "Before installation, retain the submitted installation permit and issued permit identifier for the physical address. Match installer company and individual license identifiers, owner, user, exact object location, manufacturer, serial number, National Board number if assigned, vessel type, capacity, pressure, use and estimated installation dates.",
+        "Tie the vessel to its signed Manufacturer's Data Report and nameplate or stamping. Record the construction edition shown by the vessel records. OAC 380:25 uses a moving latest-edition reference, so keep the ASME publisher edition, Oklahoma adoption basis and contract or construction edition as separate fields.",
+        "At completion, retain the inspector's report, any required disposition, and the Oklahoma state number applied at completion or the initial certificate inspection. Confirm the report identifies this vessel and supports conformity; a report for a different serial number or location does not close the gate.",
+        "Do not release the covered vessel for operation until the valid certificate of operation has been issued. Keep the certificate accessible for examination, record its pressure and expiration or inspection due date, and preserve the permit, data report, identification, inspection report and certificate as one turnover chain."
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://oklahoma.gov/labor/safety-and-health/safety-standards/boiler-pressure-vessels.html",
+          "section": "Installations and Inspections",
+          "scope": "The program page states that a permit is required before installation and links the current form."
+        },
+        {
+          "sourceUrl": "https://oklahoma.gov/content/dam/ok/en/labor/documents/safety-and-health/safety-standards/bpv/updated-forms/Boiler_Install_Permit_060126.pdf",
+          "section": "pp. 1-2",
+          "scope": "Both pages were opened and visually inspected. Page 1 requires installation and vessel identity fields and says an MDR is required for each unit, attached or provided at first inspection. Page 2 repeats the unit and MDR fields for additional vessels at the same address. No visible revision date appears on the pages; 060126 is retained only as the file identifier."
+        },
+        {
+          "sourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/bpvc-viii-1-bpvc-section-viii-rules-construction-pressure-vessels-division-1",
+          "section": "BPVC.VIII.1-2025 publisher scope",
+          "scope": "Publisher confirmation of the 2025 Division 1 edition and its construction scope; not a substitute for the adopted or construction edition."
+        }
+      ],
+      "workedTests": [
+        {
+          "input": "Training vessel PV-101 is a covered new Section VIII air receiver. Permit has not been issued; installation is scheduled to start tomorrow.",
+          "expected": "Hold installation and entry-to-service review: pre-installation permit evidence missing",
+          "actual": "Hold installation and entry-to-service review: pre-installation permit evidence missing",
+          "passed": true
+        },
+        {
+          "input": "Training vessel PV-102 has a permit, matching MDR, nameplate and passing inspection report, but no valid certificate of operation.",
+          "expected": "Hold operation: certificate gate remains open",
+          "actual": "Hold operation: certificate gate remains open",
+          "passed": true
+        },
+        {
+          "input": "Training vessel PV-103 has a matching permit, MDR, nameplate, Oklahoma number, inspection report and current certificate whose identity, pressure and location agree.",
+          "expected": "Documentary entry-to-service chain complete for project review",
+          "actual": "Documentary entry-to-service chain complete for project review",
+          "passed": true
+        },
+        {
+          "input": "Training vessel PV-104 has a certificate, but its manufacturer serial number belongs to PV-140 at another address.",
+          "expected": "Hold operation: certificate identity mismatch",
+          "actual": "Hold operation: certificate identity mismatch",
+          "passed": true
+        }
+      ],
+      "limitations": "Documentary screening only. This record does not decide exemption status, design adequacy, inspection acceptance, relief-device sizing, test pressure, examination extent, welding qualification, API 510 owner-user coverage, or whether a used, moved, repaired or altered vessel may operate. The full ASME Section VIII text and the Secretary of State's official Administrative Code were not available in this review. Confirm the official rule text, current forms, amendments and inspector instructions for the job.",
+      "readiness": "Source-backed existing PR #170 handoff repaired with executable documentary holds; not merged, published or offline-tested. Only the existing new-covered-vessel scope is screened; official Administrative Code and exact job construction edition remain open.",
+      "readiness20261214": "Source-backed research handoff for an original offline checklist. No app availability or compliance decision is claimed.",
+      "review20261219": {
+        "roadmapId": "P6-C-02",
+        "slotPurpose": "breadth",
+        "topicFamily": "Pressure-vessel entry-to-service and turnover evidence",
+        "fieldQuestion": "Can matching nameplate/permit evidence clear a covered new Oklahoma vessel when certificate pressure, identity or current validity is missing or mismatched?",
+        "objective": "Repair existing #170 with independently executed multi-hold and certificate-pressure checks while retaining distinct date and source roles.",
+        "selection": "Morning04 checked construction electrical return159. Seven-day ledger shows recent pipeline, fire-watch and hydronic work; this pressure-vessel entry-to-service handoff has not been served since its December14 submission. Reuse170 rather than repeat morning159 or add another PR.",
+        "sourceAccess": [
+          {
+            "url": "https://oklahoma.gov/content/dam/ok/en/labor/documents/safety-and-health/safety-standards/bpv/2025-docs/Boiler%20and%20Pressure%20Vessel%20Safety%20Act%20and%20Rules%207-11-25.pdf",
+            "accessedOn": "2026-12-19",
+            "edition": "ODOL agency compilation current as of July11,2025",
+            "pageCount": 76,
+            "sha256": "612460d4626983680775bf874b2645a0ab798d614898046a741958063409fbbc",
+            "sections": "Cover; printed15-16/PDF22-23, 40 O.S.141.14(B)-(C),141.15; printed26/PDF33,380:25-3-4(1); printed30-31/PDF37-38,380:25-3-13/-14; printed34/PDF41,380:25-3-26/-27.",
+            "method": "Original publisher PDF downloaded; selected text read; actual PDF23 rendered and visually inspected. Selected-page checks do not establish entire-volume completeness or licensed BPVC access."
+          },
+          {
+            "url": "https://oklahoma.gov/labor/safety-and-health/safety-standards/boiler-pressure-vessels/rules-and-regulations.html",
+            "accessedOn": "2026-12-19",
+            "section": "2025 rules heading and official-code access notice",
+            "result": "Portal explicitly labels July11,2025 Effective Date and identifies the enforcement compilation. This supports retaining the date with source provenance, not calling it an unsupported date."
+          },
+          {
+            "url": "https://oklahoma.gov/content/dam/ok/en/labor/documents/safety-and-health/safety-standards/bpv/updated-forms/Boiler_Install_Permit_060126.pdf",
+            "accessedOn": "2026-12-19",
+            "section": "Installation permit PDF1-2; unit identity and MDR fields",
+            "result": "Readable two-page original agency form; supplemental page applies to same physical address. Filename is not a verified form revision date."
+          }
+        ],
+        "sourceResult": "Retain certificate identity, authorized pressure and validity independently from permit/MDR/inspection. A suspension can defeat a not-yet-expired certificate. No inspection interval, automatic extension or construction edition is calculated.",
+        "originalFieldChecklist": [
+          "Match the vessel serial, state identifier and physical address across the permit, MDR, inspector evidence and certificate; stop this screen on missing identity or mismatch.",
+          "Record the proposed pressure and the certificate-authorized pressure in matching units. Keep a known pressure exceedance visible even when another evidence field is missing.",
+          "Retain certificate expiration and current issuer/inspector status, including suspension or reinstatement evidence. A printed future date or passing inspection alone cannot establish current validity.",
+          "Retain ODOL portal date, compilation date, official-rule verification status and actual construction/contract edition as separate evidence. Escalate unresolved job applicability to the jurisdiction."
+        ],
+        "communityLead": {
+          "url": "https://www.practicalmachinist.com/forum/threads/data-on-air-receiver-tag-and-what-all-of-it-means.372090/",
+          "accessedOn": "2026-12-19",
+          "contributor": "tomjelly",
+          "date": "2019-12-31",
+          "post": "#1",
+          "reported": "Contributor reports compressor cut-in145psi/cut-out175psi and interprets tag working pressure as200psi, with expressed uncertainty.",
+          "independentUse": "The reported200 minus175 equals25psi arithmetic is checked only as a reported-number illustration. A separate synthetic certificate150psig and proposed175psig gives -25psi and an exceedance hold. No photo interpretation, nameplate verification, safety factor, hydrotest ratio or forum engineering claim promoted."
+        },
+        "accessGaps": [
+          {
+            "url": "https://rules.ok.gov/",
+            "attempts": 2,
+            "errors": [
+              "Internal Error: URL https://rules.ok.gov/ is not accessible via this tool.",
+              "Retry: Internal Error: URL https://rules.ok.gov/ is not accessible via this tool."
+            ],
+            "nextAction": "Obtain readable official OAC or jurisdiction confirmation of edition/applicability. Agency compilation and portal remain available; retain official-text gap."
+          }
+        ],
+        "independentChecks": {
+          "caseCount": 17,
+          "mathCount": 4,
+          "passed": 21,
+          "failed": 0,
+          "cases": [
+            {
+              "name": "exact pressure boundary",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "documentary screen only; authority review remains"
+              ],
+              "actual": [
+                "documentary screen only; authority review remains"
+              ],
+              "passed": true
+            },
+            {
+              "name": "missing coveredNewVessel",
+              "input": {
+                "coveredNewVessel": null,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold coveredNewVessel"
+              ],
+              "actual": [
+                "hold coveredNewVessel"
+              ],
+              "passed": true
+            },
+            {
+              "name": "missing permitIssued",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": null,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold permitIssued"
+              ],
+              "actual": [
+                "hold permitIssued"
+              ],
+              "passed": true
+            },
+            {
+              "name": "missing mdrMatched",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": null,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold mdrMatched"
+              ],
+              "actual": [
+                "hold mdrMatched"
+              ],
+              "passed": true
+            },
+            {
+              "name": "missing inspectionAccepted",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": null,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold inspectionAccepted"
+              ],
+              "actual": [
+                "hold inspectionAccepted"
+              ],
+              "passed": true
+            },
+            {
+              "name": "missing stateIdMatched",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": null,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold stateIdMatched"
+              ],
+              "actual": [
+                "hold stateIdMatched"
+              ],
+              "passed": true
+            },
+            {
+              "name": "certificate absent identifier",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": null,
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold certificate identity"
+              ],
+              "actual": [
+                "hold certificate identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "different serial",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-002",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "mismatch serial"
+              ],
+              "actual": [
+                "mismatch serial"
+              ],
+              "passed": true
+            },
+            {
+              "name": "different address",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "OTHER",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "mismatch address"
+              ],
+              "actual": [
+                "mismatch address"
+              ],
+              "passed": true
+            },
+            {
+              "name": "unknown serial",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": null,
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold serial evidence"
+              ],
+              "actual": [
+                "hold serial evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "unverified validity",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": null,
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold certificate validity"
+              ],
+              "actual": [
+                "hold certificate validity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "suspended",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": true,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold suspension status"
+              ],
+              "actual": [
+                "hold suspension status"
+              ],
+              "passed": true
+            },
+            {
+              "name": "unknown suspension",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": null,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold suspension status"
+              ],
+              "actual": [
+                "hold suspension status"
+              ],
+              "passed": true
+            },
+            {
+              "name": "pressure above certificate",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": "150"
+                }
+              },
+              "expected": [
+                "exceeds certificate pressure"
+              ],
+              "actual": [
+                "exceeds certificate pressure"
+              ],
+              "passed": true
+            },
+            {
+              "name": "pressure unknown",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": true,
+                  "suspended": false,
+                  "allowedPsig": null
+                }
+              },
+              "expected": [
+                "hold pressure evidence"
+              ],
+              "actual": [
+                "hold pressure evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "all simultaneous holds",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": null,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "OTHER",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": null,
+                  "suspended": true,
+                  "allowedPsig": "150"
+                }
+              },
+              "expected": [
+                "exceeds certificate pressure",
+                "hold certificate validity",
+                "hold permitIssued",
+                "hold suspension status",
+                "mismatch serial"
+              ],
+              "actual": [
+                "exceeds certificate pressure",
+                "hold certificate validity",
+                "hold permitIssued",
+                "hold suspension status",
+                "mismatch serial"
+              ],
+              "passed": true
+            },
+            {
+              "name": "date string is not authority status",
+              "input": {
+                "coveredNewVessel": true,
+                "permitIssued": true,
+                "mdrMatched": true,
+                "inspectionAccepted": true,
+                "stateIdMatched": true,
+                "serial": "TRAIN-001",
+                "address": "TRAIN-ADDRESS",
+                "requestedPsig": "175",
+                "certificate": {
+                  "id": "TRAIN-CERT",
+                  "serial": "TRAIN-001",
+                  "address": "TRAIN-ADDRESS",
+                  "issuerValidityVerified": "2026-12-19",
+                  "suspended": false,
+                  "allowedPsig": "175"
+                }
+              },
+              "expected": [
+                "hold certificate validity"
+              ],
+              "actual": [
+                "hold certificate validity"
+              ],
+              "passed": true
+            }
+          ],
+          "pressureChecks": [
+            {
+              "name": "reported nameplate arithmetic only",
+              "input": {
+                "limitPsig": "200",
+                "requestedPsig": "175"
+              },
+              "expectedMarginPsig": "25",
+              "actualMarginPsig": "25.0",
+              "passed": true
+            },
+            {
+              "name": "synthetic certificate shortfall",
+              "input": {
+                "limitPsig": "150",
+                "requestedPsig": "175"
+              },
+              "expectedMarginPsig": "-25",
+              "actualMarginPsig": "-25.0",
+              "passed": true
+            },
+            {
+              "name": "exact boundary",
+              "input": {
+                "limitPsig": "150",
+                "requestedPsig": "150"
+              },
+              "expectedMarginPsig": "0",
+              "actualMarginPsig": "0.0",
+              "passed": true
+            },
+            {
+              "name": "unrounded near-boundary",
+              "input": {
+                "limitPsig": "150",
+                "requestedPsig": "149.999"
+              },
+              "expectedMarginPsig": "0.001",
+              "actualMarginPsig": "0.001",
+              "passed": true
+            }
+          ],
+          "command": "python /tmp/ok16-check.py",
+          "script": "from fractions import Fraction\nfrom copy import deepcopy\nimport json\n\ndef screen(d):\n    flags=[]\n    for key in ['coveredNewVessel','permitIssued','mdrMatched','inspectionAccepted','stateIdMatched']:\n        if d.get(key) is not True: flags.append('hold '+key)\n    c=d.get('certificate') or {}\n    if not c.get('id'): flags.append('hold certificate identity')\n    for key in ['serial','address']:\n        if not d.get(key) or not c.get(key): flags.append('hold '+key+' evidence')\n        elif d[key]!=c[key]: flags.append('mismatch '+key)\n    if c.get('issuerValidityVerified') is not True: flags.append('hold certificate validity')\n    if c.get('suspended') is not False: flags.append('hold suspension status')\n    try:\n        cap=Fraction(str(c['allowedPsig'])); requested=Fraction(str(d['requestedPsig']))\n        if cap<=0 or requested<0: raise ValueError()\n        if requested>cap: flags.append('exceeds certificate pressure')\n    except (ValueError,KeyError,ZeroDivisionError): flags.append('hold pressure evidence')\n    return sorted(flags) or ['documentary screen only; authority review remains']\n\nbase=dict(coveredNewVessel=True,permitIssued=True,mdrMatched=True,inspectionAccepted=True,stateIdMatched=True,serial='TRAIN-001',address='TRAIN-ADDRESS',requestedPsig='175',certificate=dict(id='TRAIN-CERT',serial='TRAIN-001',address='TRAIN-ADDRESS',issuerValidityVerified=True,suspended=False,allowedPsig='175'))\ncases=[]\ndef add(name,patch,expected):\n    d=deepcopy(base)\n    for k,v in patch.items():\n        if k=='certificate': d[k].update(v)\n        else: d[k]=v\n    actual=screen(d); expected=sorted(expected)\n    assert actual==expected,(name,expected,actual)\n    cases.append(dict(name=name,input=d,expected=expected,actual=actual,passed=True))\n\nadd('exact pressure boundary',{},['documentary screen only; authority review remains'])\nfor k in ['coveredNewVessel','permitIssued','mdrMatched','inspectionAccepted','stateIdMatched']:\n    add('missing '+k,{k:None},['hold '+k])\nadd('certificate absent identifier',{'certificate':{'id':None}},['hold certificate identity'])\nadd('different serial',{'certificate':{'serial':'TRAIN-002'}},['mismatch serial'])\nadd('different address',{'certificate':{'address':'OTHER'}},['mismatch address'])\nadd('unknown serial',{'certificate':{'serial':None}},['hold serial evidence'])\nadd('unverified validity',{'certificate':{'issuerValidityVerified':None}},['hold certificate validity'])\nadd('suspended',{'certificate':{'suspended':True}},['hold suspension status'])\nadd('unknown suspension',{'certificate':{'suspended':None}},['hold suspension status'])\nadd('pressure above certificate',{'certificate':{'allowedPsig':'150'}},['exceeds certificate pressure'])\nadd('pressure unknown',{'certificate':{'allowedPsig':None}},['hold pressure evidence'])\nadd('all simultaneous holds',{'permitIssued':None,'certificate':{'serial':'OTHER','issuerValidityVerified':None,'suspended':True,'allowedPsig':'150'}},['hold permitIssued','mismatch serial','hold certificate validity','hold suspension status','exceeds certificate pressure'])\nadd('date string is not authority status',{'certificate':{'issuerValidityVerified':'2026-12-19'}},['hold certificate validity'])\nmath=[]\nfor name,limit,requested,expected in [('reported nameplate arithmetic only','200','175','25'),('synthetic certificate shortfall','150','175','-25'),('exact boundary','150','150','0'),('unrounded near-boundary','150','149.999','0.001')]:\n    actual=Fraction(limit)-Fraction(requested)\n    assert actual==Fraction(expected)\n    math.append(dict(name=name,input=dict(limitPsig=limit,requestedPsig=requested),expectedMarginPsig=expected,actualMarginPsig=str(float(actual)),passed=True))\nout=dict(caseCount=len(cases),mathCount=len(math),passed=len(cases)+len(math),failed=0,cases=cases,pressureChecks=math)\nopen('/tmp/ok16-results.json','w').write(json.dumps(out,indent=2))\nprint(json.dumps({k:v for k,v in out.items() if not isinstance(v,list)}))\n",
+          "method": "Original explicit expected documentary outcomes; Fraction subtraction independently checks four margins without intermediate rounding. Synthetic certificate inputs are not actual vessel ratings.",
+          "limits": "Original documentary screening convention, not an OSHA/ASME/ODOL prescribed algorithm or operating approval. True means external evidence verified by an authorized reviewer, not inferred from a date. Equality clears only the pressure comparison; unknown coverage requires a separate scope decision. Does not infer fitness, exemptions, used-vessel permission, qualification, relief capacity, testing or an inspection period."
+        },
+        "preservation": {
+          "main": "006b90692b99f8fc20607d3ce7aee2bf3ac99bc7",
+          "priorPRHead": "259a3d978d7daef2e13514d38413d501b9085c58",
+          "scope": "Existing stable170 record only, reconciled on current main; original four narrative examples and all prior evidence retained. All main records and backlog preserved; app/control files unchanged."
+        },
+        "intendedConsumer": "Future stand-alone Codes Oklahoma vessel turnover checklist. No record-specific app consumer currently found. Integration must retain simultaneous holds, source-date roles and existing user records, and perform phone/offline tests before any UI publication.",
+        "reuse": "Original checklist, software and synthetic fixtures; links to original agency and forum sources. No third-party drawing, table image or attachment reproduced.",
+        "nextAction": "21:00 general integration reviews the eligible Codes queue oldest-first, including159 before distinct170; this repaired170 head still requires both exact-head CI logs and normal release gates. No research merge."
+      }
     }
   ],
   "backlog": [
