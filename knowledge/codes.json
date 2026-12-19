@@ -33,22 +33,22 @@
     {
       "id": "cfr1927-api1104-e21",
       "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
-      "section": "192.7(b)(9)",
-      "edition": "eCFR Title 49 displayed current through 2026-12-04",
-      "verifiedOn": "2026-12-08",
+      "section": "49 CFR §§192.7(a), (b)(9), (c)(10), (f)(1), and 192.225(a). 89 FR 33264–33284, DATES and instructions 2 and 13. 91 FR 22032–22036, instruction 2. 91 FR 48304, DATES.",
+      "edition": "eCFR Title 49 displayed current through 2026-12-10. Federal Register final rule April 29, 2024, direct final rule April 24, 2026, and confirmation July 31, 2026.",
+      "verifiedOn": "2026-12-13",
       "verificationStatus": "source-checked",
       "type": "regulation",
-      "access": "Public full regulatory section inspected; authoritative but unofficial eCFR; API standard text not inspected.",
-      "applicability": "US gas pipelines subject to Part 192",
-      "units": "not applicable",
-      "summary": "Displayed incorporation specifies API 1104 edition 21 (September 2013), errata 1–5 through September 2018 and addenda 1 (2014), 2 (2016); cross-references 192.225(a), 192.227(a), 192.229(b),(c), 192.241(c), appendix B.",
-      "limitations": "Not API full text. Page flags April 2026 amendments; verify effective dates and project applicability before use.",
+      "access": "Public eCFR and Federal Register text inspected. The API edition 22 cover preview and official reading room landing page opened. Full edition 21 and its addenda and errata were not inspected.",
+      "applicability": "Edition and cross-reference review for U.S. gas pipelines subject to 49 CFR Part 192. This record does not cover Part 195. Determine state jurisdiction, operator requirements, applicable job dates and any documented project-specific authorization separately.",
+      "units": "Edition, amendment and section identifiers and calendar dates. No measured quantities.",
+      "summary": "Part 192 incorporates API 1104 edition 21 (September 2013), Errata 1–5 (April 2014 through September 2018) and Addenda 1 (2014) and 2 (2016). The final rule was effective June 28, 2024. The ASTM A53/A53M-24 pipe material update to §192.7(f)(1) has a confirmed January 1, 2027 effective date. That rule leaves §192.7(b)(9) untouched. The API section 5 route in §192.225(a) excludes Note 2 in §5.4.2.2.",
+      "limitations": "Federal edition and citation screen only. Other notices may affect separate job requirements. No API clauses beyond the CFR cross-references or named exception were assessed. This record does not establish qualification, continuity, code acceptance, retroactivity, NDE or pressure-test criteria.",
       "relatedIds": [
         "cfr192225"
       ],
       "priority": "P1/P6",
       "status": "pending",
-      "readiness": "regulatory reference only; no qualification decision",
+      "readiness": "Regulatory edition screen ready for integration review. API edition 21 full-text reader and project qualification decisions remain open.",
       "workedTests": [
         {
           "input": "API 1104 edition 22 selected for Part 192",
@@ -59,10 +59,1290 @@
           "input": "Use Section IX incorporation in 192.7(c)(10) as authority for weld acceptance under 192.241(c)",
           "expected": "Flag unsupported cross-reference; the displayed API entry lists 192.241(c), the Section IX entry does not.",
           "check": "Independent set comparison of listed regulatory cross-references: three common entries; 192.241(c) only in API list. Not a technical qualification or acceptance determination."
+        },
+        {
+          "input": "Training Part 192 gas welding package lists API edition 22 as its only basis",
+          "expected": "Edition mismatch",
+          "actual": "Edition mismatch",
+          "passed": true
+        },
+        {
+          "input": "Use ASME IX alone for the API acceptance cross-reference in §192.241(c)",
+          "expected": "API listing only",
+          "actual": "API listing only",
+          "passed": true
+        },
+        {
+          "input": "Treat 91 FR 22032 as a replacement for the §192.7(b)(9) API listing on its effective date",
+          "expected": "January 1, 2027 materials update leaves API paragraph untouched",
+          "actual": "January 1, 2027 materials update leaves API paragraph untouched",
+          "passed": true
         }
       ],
-      "accessedOn": "2026-12-08",
-      "evidence": "Fresh direct section retrieval, paragraph (b)(9), confirms edition 21 and listed errata/addenda; paragraph (a) identifies PHMSA and NARA inspection access.; December 8 recheck of 192.7(b)(9) confirms same edition and amendments. Paragraph (c)(10) separately lists ASME IX 2007 for 192.225(a), 192.227(a), appendix B; no automatic equivalence. April 24 cross-reference notices remain unresolved."
+      "accessedOn": "2026-12-13",
+      "evidence": "Fresh direct section retrieval, paragraph (b)(9), confirms edition 21 and listed errata/addenda; paragraph (a) identifies PHMSA and NARA inspection access.; December 8 recheck of 192.7(b)(9) confirms same edition and amendments. Paragraph (c)(10) separately lists ASME IX 2007 for 192.225(a), 192.227(a), appendix B; no automatic equivalence. April 24 cross-reference notices remain unresolved. December 13 recheck: the official final rule and current eCFR agree on the edition package. The April A53/A53M rule affects §192.7(f)(1), with January 1, 2027 confirmed. The current §192.225(a) text confirms the specific exclusion.",
+      "roadmapId": "P6-C-04",
+      "publisherEdition": "API edition 22 (July 2021). The preview cover also identifies Errata 1 (September 2023) and Addendum 1 (September 2026).",
+      "adoption": "49 CFR §192.7(b)(9) lists API edition 21 with the errata and addenda identified above for §§192.225(a), 192.227(a), 192.229(b) and (c), 192.241(c), and Appendix B. The official incorporation date was June 28, 2024.",
+      "contractEdition": "Unknown and job-specific. Record the contract edition and amendments separately from the regulatory edition and the current publisher edition.",
+      "fieldChecklist": [
+        "Identify the line, operator, jurisdiction and date of work. Keep the project specification and a dated copy of the incorporation basis together. Route a mismatch to the operator's code lead.",
+        "Document the §192.225(a) route used for the WPS/PQR. If using the API section 5 route, flag the named exclusion. Retain the procedure and supporting qualification evidence and check the welder records separately under §§192.227 and 192.229.",
+        "Keep material documentation separate from the welding edition check. Retain the inspection and acceptance basis under §192.241 and the job-specified test and turnover records. Obtain the controlling documents before deciding any acceptance limit."
+      ],
+      "corroboration": [
+        "https://www.govinfo.gov/content/pkg/FR-2024-04-29/html/2024-08624.htm",
+        "https://www.govinfo.gov/content/pkg/FR-2026-04-24/html/2026-08073.htm",
+        "https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15584.htm",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.225",
+        "https://www.api.org/products-and-services/standards/important-standards-announcements/1104",
+        "https://store.accuristech.com/pip/products/preview/2229358#page=1",
+        "https://publications.api.org/Default.aspx"
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2025-08/American-Petroleum-Institute-Letter-PI-25-0010-8-18-2025-API-Standard-1104.pdf#page=1",
+        "date": "2025-08-18",
+        "reported": "API reported operator and contractor concerns about using edition 22 and asked PHMSA about substituting it. The request is an industry report, with the edition mapping verified separately against the rule. Document identity corrected December 15: this is an API-authored request addressed to PHMSA, not a PHMSA reply or approval; hosting alone supplies no substitution authority."
+      },
+      "requestAuthorityReview": {
+        "reviewedOn": "2026-12-15",
+        "roadmapId": "P6-C-04",
+        "slotPurpose": "breadth; existing pipeline handoff repair, distinct from morning boiler/steam family",
+        "fieldQuestion": "Does the August 2025 API letter hosted by PHMSA establish permission to substitute edition 22 for the edition incorporated in Part 192?",
+        "documentRole": {
+          "issuer": "American Petroleum Institute",
+          "recipient": "PHMSA Office of Pipeline Safety",
+          "date": "2025-08-18",
+          "pages": 4,
+          "locator": "PDF p.1 letterhead/date/request statement and footnotes; pp.2–3 questions; p.4 issuer closing",
+          "status": "Industry request, not agency response"
+        },
+        "regulatoryCorroboration": {
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2025-08-21/html/2025-15988.htm",
+          "edition": "90 FR 40749–40766, August 21, 2025, effective January 10, 2026",
+          "section": "IV.B API 1104",
+          "finding": "PHMSA deferred determining whether to incorporate edition 22 to future review. The final rule publication alone does not replace the API 1104 edition."
+        },
+        "currentRegisterCheck": {
+          "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+          "edition": "eCFR Title49 displayed current through December11,2026; accessed December15",
+          "section": "192.7(b)(9)",
+          "finding": "Edition21 and its specified amendment package remain listed."
+        },
+        "originalChecklist": [
+          "Read issuer, recipient, date and document role before treating an agency-hosted file as an interpretation. Retain the request separately from any agency response.",
+          "For an edition mismatch retain the dated incorporation entry, exact edition/amendments, any actual agency disposition or job-specific authorization, and the contract requirement. Route unresolved authority to the operator/code lead.",
+          "Do not infer requalification, continued use of older PQRs, base-metal group equivalence or weld acceptance from the request or forum replies. Obtain controlling edition text and job-specific qualification evidence."
+        ],
+        "communityLead": {
+          "sourceUrl": "https://www.eng-tips.com/threads/api-1104-22-edition-pqr-qualification.515004/",
+          "section": "Opening post by FATHY99, December25,2023; replies in same thread",
+          "reported": "Contributor asked whether an X65 pipe-to-pipe PQR covers differently designated fittings. Replies invoke different code routes. This is a reported field question, not a verified qualification determination.",
+          "independentCheck": "The request and CFR checks establish why a chosen edition and authority must be identified first. They do not resolve the contributor’s material-group claim; exact API Table1/full text was not inspected and no equivalence is promoted."
+        },
+        "accessGaps": "No matching agency response was established by the scoped PHMSA interpretation-index/search check. That does not prove that none exists. API edition21 full text, errata/addenda and job-specific qualification remain unverified; publisher-preview claims in the prior handoff are historical evidence, not reverified by this request-role repair.",
+        "workedTests": [
+          {
+            "description": "Classify the actual issuer and document role rather than its host",
+            "input": {
+              "host": "PHMSA",
+              "issuer": "API",
+              "recipient": "PHMSA",
+              "role": "request",
+              "adoptedEdition": 21,
+              "publisherEdition": 22
+            },
+            "expected": "Industry request",
+            "actual": "Industry request",
+            "passed": true
+          },
+          {
+            "description": "Edition identifiers differ; this comparison does not determine qualification",
+            "input": {
+              "incorporated": 21,
+              "publisher": 22
+            },
+            "expected": "Mismatch",
+            "actual": "Mismatch",
+            "passed": true
+          },
+          {
+            "description": "Elapsed calendar days from request to subsequent final-rule publication",
+            "input": {
+              "request": "2025-08-18",
+              "rulePublication": "2025-08-21"
+            },
+            "expected": 3,
+            "actual": 3,
+            "passed": true
+          },
+          {
+            "description": "A later document must still be inspected for its actual adoption decision",
+            "input": {
+              "ruleDisposition": "future review",
+              "requestDisposition": "asks questions"
+            },
+            "expected": "No edition replacement established",
+            "actual": "No edition replacement established",
+            "passed": true
+          }
+        ],
+        "reuse": "Source links and original checklist only; no letter signature, attachment, image or standard text reproduced.",
+        "readiness": "Repaired source-role evidence for integration review; not an app release or qualification/substitution decision."
+      },
+      "evidenceCompletenessReview20261218": {
+        "roadmapId": "P6-C-04",
+        "reviewedOn": "2026-12-18",
+        "slotPurpose": "depth; oldest existing pipeline applicability handoff repair",
+        "fieldQuestion": "Can an incomplete Part 192 edition package be treated as ready for a qualification decision merely because its cover says API 1104?",
+        "sourceChecks": [
+          {
+            "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+            "edition": "eCFR Title 49 displayed current through December 16, 2026; accessed December 18",
+            "section": "192.7(a), (b)(9), (c)(10)",
+            "finding": "Displayed API incorporation remains edition 21 with errata 1-5 and addenda 1-2; Section IX is a separate 2007 entry. This is an edition screen, not full standard access."
+          },
+          {
+            "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.225",
+            "edition": "eCFR Title 49 displayed current through December 16, 2026; accessed December 18",
+            "section": "192.225(a)-(b)",
+            "finding": "Procedure routes, the named section 5 exception, destructive qualification-test basis and retained detailed procedure/test records were checked against the displayed text."
+          },
+          {
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2025-08-21/html/2025-15988.htm",
+            "edition": "90 FR 40749-40766, August 21, 2025; effective January 10, 2026",
+            "section": "IV.B, API 1104",
+            "finding": "Edition 22 consideration is deferred for future review. This rule is not a replacement-edition adoption."
+          }
+        ],
+        "originalChecklist": [
+          "Retain jurisdiction/operator identity and date-specific regulation snapshot before selecting a qualification route. Resolve future or different job dates separately.",
+          "List each incorporated erratum and addendum; keep publisher, legal incorporation and contract editions in separate fields. A cover or industry request does not establish adoption.",
+          "Retain WPS and supporting test records; identify the exact route and, for section 5, the named exception. Retain separate acceptance and turnover references. These are original evidence-management prompts, not an exhaustive statutory checklist.",
+          "Resolve missing evidence and visible mismatches together. A missing operator must not hide a known edition mismatch. Even complete metadata leaves technical qualification, material coverage, examination, acceptance and testing held for controlling text and qualified review."
+        ],
+        "communityLead": {
+          "sourceUrl": "https://www.eng-tips.com/threads/api-1104-22-edition-pqr-qualification.515004/",
+          "section": "FATHY99 opening, December 25, 2023; original page reopened December 18",
+          "reported": "Contributor asks about an X65 pipe-to-pipe PQR and differently designated fittings. This is a reported question; replies do not verify material-group equivalence.",
+          "independentCheck": "CFR incorporation and route checks establish the need to identify the governing basis. The contributor material-coverage claim remains unresolved; no API Table 1 equivalence inferred."
+        },
+        "independentChecks": {
+          "kind": "Original executable training metadata hold/rejection examples, not an app calculator or a legal eligibility engine",
+          "units": "Edition identifiers, document references and ISO calendar dates; no engineering quantities",
+          "assumptions": "Synthetic Part 192 API-route metadata; only the inspected December 16 snapshot/date pair is in this illustrative screen. Nonempty references do not establish document validity. State, contract, timing and exact standard clauses still require actual review.",
+          "scopeLimit": "No empty hold list authorizes work. Every result retains qualificationDecision=Held; ASME IX and Part 195 require separate screening. Future/past different dates require new effective-text checks. Original check is deliberately conservative, not a universal regulatory applicability rule.",
+          "workedTests": [
+            {
+              "description": "Complete metadata still does not qualify a procedure",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [],
+              "actual": [],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Missing jurisdiction",
+              "input": {
+                "jurisdiction": "",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:jurisdiction"
+              ],
+              "actual": [
+                "missing:jurisdiction"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Missing operator",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:operator"
+              ],
+              "actual": [
+                "missing:operator"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Missing contractDocument",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:contractDocument"
+              ],
+              "actual": [
+                "missing:contractDocument"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Missing procedureRecord",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:procedureRecord"
+              ],
+              "actual": [
+                "missing:procedureRecord"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Missing qualificationEvidence",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:qualificationEvidence"
+              ],
+              "actual": [
+                "missing:qualificationEvidence"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Missing acceptanceBasis",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:acceptanceBasis"
+              ],
+              "actual": [
+                "missing:acceptanceBasis"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Missing turnoverEvidence",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:turnoverEvidence"
+              ],
+              "actual": [
+                "missing:turnoverEvidence"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Edition22 mismatch retained with missing operator",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 22,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 22,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "incorporation-mismatch-or-unknown",
+                "missing:operator"
+              ],
+              "actual": [
+                "incorporation-mismatch-or-unknown",
+                "missing:operator"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Missing one erratum",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "amendment-package-mismatch-or-unknown"
+              ],
+              "actual": [
+                "amendment-package-mismatch-or-unknown"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Duplicate amendment copy",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5",
+                  "errata1"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "amendment-package-mismatch-or-unknown"
+              ],
+              "actual": [
+                "amendment-package-mismatch-or-unknown"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Request hosted by agency",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "industry-request"
+              },
+              "expected": [
+                "request-or-host-is-not-incorporation-authority"
+              ],
+              "actual": [
+                "request-or-host-is-not-incorporation-authority"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Unknown Note2 treatment",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": null,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "section5-exclusion-unconfirmed"
+              ],
+              "actual": [
+                "section5-exclusion-unconfirmed"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "String true is not evidence",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": "true",
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "section5-exclusion-unconfirmed"
+              ],
+              "actual": [
+                "section5-exclusion-unconfirmed"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Different contract edition",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 22,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "contract-basis-review-required"
+              ],
+              "actual": [
+                "contract-basis-review-required"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Part195 needs separate review",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 195,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "outside-Part192-screen"
+              ],
+              "actual": [
+                "outside-Part192-screen"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "ASME IX route needs separate screen",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "ASME-IX",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "route-not-covered-by-this-API-screen"
+              ],
+              "actual": [
+                "route-not-covered-by-this-API-screen"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "API12 metadata only",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API12",
+                "note2Excluded": null,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [],
+              "actual": [],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "API AppendixA metadata only",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API-AppA",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [],
+              "actual": [],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "API AppendixB metadata only",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API-AppB",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [],
+              "actual": [],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Future job date is not approved by snapshot",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2027-01-01",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "date-specific-review-required"
+              ],
+              "actual": [
+                "date-specific-review-required"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Impossible calendar date",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-02-30",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "date-specific-review-required",
+                "invalid:workDate"
+              ],
+              "actual": [
+                "date-specific-review-required",
+                "invalid:workDate"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Unknown jurisdiction string is missing evidence",
+              "input": {
+                "jurisdiction": "Unknown",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:jurisdiction"
+              ],
+              "actual": [
+                "missing:jurisdiction"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Boolean operator is missing evidence",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": true,
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:operator"
+              ],
+              "actual": [
+                "missing:operator"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Whitespace operator missing",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "   ",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "missing:operator"
+              ],
+              "actual": [
+                "missing:operator"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Unknown edition",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": null,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "contract-basis-review-required",
+                "incorporation-mismatch-or-unknown"
+              ],
+              "actual": [
+                "contract-basis-review-required",
+                "incorporation-mismatch-or-unknown"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Boolean edition not integer edition",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": true,
+                "amendments": [
+                  "addendum1",
+                  "addendum2",
+                  "errata1",
+                  "errata2",
+                  "errata3",
+                  "errata4",
+                  "errata5"
+                ],
+                "contractEdition": true,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "contract-basis-review-required",
+                "incorporation-mismatch-or-unknown"
+              ],
+              "actual": [
+                "contract-basis-review-required",
+                "incorporation-mismatch-or-unknown"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            },
+            {
+              "description": "Unknown amendments",
+              "input": {
+                "jurisdiction": "Training federal Part192 scope",
+                "operator": "Training operator",
+                "contractDocument": "Training specification",
+                "procedureRecord": "Training WPS record",
+                "qualificationEvidence": "Training supporting evidence reference",
+                "acceptanceBasis": "Training 192.241 review reference",
+                "turnoverEvidence": "Training package reference",
+                "workDate": "2026-12-16",
+                "snapshotDate": "2026-12-16",
+                "part": 192,
+                "edition": 21,
+                "amendments": null,
+                "contractEdition": 21,
+                "route": "API5",
+                "note2Excluded": true,
+                "authorityRole": "incorporation-entry"
+              },
+              "expected": [
+                "amendment-package-mismatch-or-unknown"
+              ],
+              "actual": [
+                "amendment-package-mismatch-or-unknown"
+              ],
+              "passed": true,
+              "qualificationDecision": "Held: exact standard and job-specific review required"
+            }
+          ],
+          "reproductionPython": "import copy, json, re\nfrom datetime import date\nfrom pathlib import Path\n\nAMENDMENTS = {'errata1','errata2','errata3','errata4','errata5','addendum1','addendum2'}\ndef screen(x):\n    holds=[]\n    for k in ['jurisdiction','operator','contractDocument','procedureRecord','qualificationEvidence','acceptanceBasis','turnoverEvidence']:\n        if not isinstance(x.get(k),str) or x[k].strip().lower() in ['', 'unknown', 'n/a', 'none']: holds.append('missing:'+k)\n    for k in ['workDate','snapshotDate']:\n        v=x.get(k)\n        try:\n            if not isinstance(v,str) or not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}',v): raise ValueError()\n            date.fromisoformat(v)\n        except (ValueError,TypeError): holds.append('invalid:'+k)\n    if x.get('snapshotDate')!='2026-12-16' or x.get('workDate')!=x.get('snapshotDate'):\n        holds.append('date-specific-review-required')\n    if type(x.get('part')) is not int or x['part']!=192: holds.append('outside-Part192-screen')\n    if type(x.get('edition')) is not int or x['edition']!=21: holds.append('incorporation-mismatch-or-unknown')\n    amendments=x.get('amendments')\n    if not isinstance(amendments,list) or any(not isinstance(v,str) for v in amendments) or set(amendments)!=AMENDMENTS or len(amendments)!=7:\n        holds.append('amendment-package-mismatch-or-unknown')\n    if x.get('contractEdition')!=x.get('edition') or type(x.get('contractEdition')) is not int:\n        holds.append('contract-basis-review-required')\n    route=x.get('route')\n    if route not in ['API5','API12','API-AppA','API-AppB']: holds.append('route-not-covered-by-this-API-screen')\n    if route=='API5' and x.get('note2Excluded') is not True: holds.append('section5-exclusion-unconfirmed')\n    if x.get('authorityRole')!='incorporation-entry': holds.append('request-or-host-is-not-incorporation-authority')\n    return sorted(holds)\n\nbase=dict(jurisdiction='Training federal Part192 scope',operator='Training operator',contractDocument='Training specification',procedureRecord='Training WPS record',qualificationEvidence='Training supporting evidence reference',acceptanceBasis='Training 192.241 review reference',turnoverEvidence='Training package reference',workDate='2026-12-16',snapshotDate='2026-12-16',part=192,edition=21,amendments=sorted(AMENDMENTS),contractEdition=21,route='API5',note2Excluded=True,authorityRole='incorporation-entry')\ncases=[('Complete metadata still does not qualify a procedure',{},[])]\nfor key in ['jurisdiction','operator','contractDocument','procedureRecord','qualificationEvidence','acceptanceBasis','turnoverEvidence']:\n    cases.append(('Missing '+key,{key:''},['missing:'+key]))\ncases += [\n ('Edition22 mismatch retained with missing operator',{'edition':22,'contractEdition':22,'operator':''},['incorporation-mismatch-or-unknown','missing:operator']),\n ('Missing one erratum',{'amendments':sorted(AMENDMENTS-{'errata5'})},['amendment-package-mismatch-or-unknown']),\n ('Duplicate amendment copy',{'amendments':sorted(AMENDMENTS)+['errata1']},['amendment-package-mismatch-or-unknown']),\n ('Request hosted by agency',{'authorityRole':'industry-request'},['request-or-host-is-not-incorporation-authority']),\n ('Unknown Note2 treatment',{'note2Excluded':None},['section5-exclusion-unconfirmed']),\n ('String true is not evidence',{'note2Excluded':'true'},['section5-exclusion-unconfirmed']),\n ('Different contract edition',{'contractEdition':22},['contract-basis-review-required']),\n ('Part195 needs separate review',{'part':195},['outside-Part192-screen']),\n ('ASME IX route needs separate screen',{'route':'ASME-IX'},['route-not-covered-by-this-API-screen']),\n ('API12 metadata only',{'route':'API12','note2Excluded':None},[]),\n ('API AppendixA metadata only',{'route':'API-AppA'},[]),\n ('API AppendixB metadata only',{'route':'API-AppB'},[]),\n ('Future job date is not approved by snapshot',{'workDate':'2027-01-01'},['date-specific-review-required']),\n ('Impossible calendar date',{'workDate':'2026-02-30'},['date-specific-review-required','invalid:workDate']),\n ('Unknown jurisdiction string is missing evidence',{'jurisdiction':'Unknown'},['missing:jurisdiction']),\n ('Boolean operator is missing evidence',{'operator':True},['missing:operator']),\n ('Whitespace operator missing',{'operator':'   '},['missing:operator']),\n ('Unknown edition',{'edition':None},['contract-basis-review-required','incorporation-mismatch-or-unknown']),\n ('Boolean edition not integer edition',{'edition':True,'contractEdition':True},['contract-basis-review-required','incorporation-mismatch-or-unknown']),\n ('Unknown amendments',{'amendments':None},['amendment-package-mismatch-or-unknown'])]\nresults=[]\nfor label,change,expected in cases:\n    x=copy.deepcopy(base);x.update(change);actual=screen(x);expected=sorted(expected)\n    results.append(dict(description=label,input=x,expected=expected,actual=actual,passed=expected==actual,qualificationDecision='Held: exact standard and job-specific review required'))\nassert all(x['passed'] for x in results),[x for x in results if not x['passed']]\nPath('/tmp/c04-results.json').write_text(json.dumps(results,indent=2)+'\\n')\nprint(str(len(results))+'/'+str(len(results))+' PASS; no qualification or acceptance approval in any case')\n",
+          "command": "python reproduction.py; writes /tmp/c04-results.json",
+          "result": "28/28 PASS"
+        },
+        "preservation": "Prior record fields, examples, conflicts, publisher-preview evidence and requestAuthorityReview retained. No controlling-standard access or qualification claim added.",
+        "accessGaps": "Full incorporated API edition 21, errata/addenda and job-specific WPS/PQR applicability remain uninspected. Prior letter and publisher-preview details retained as historical evidence, not newly reverified. No fabrication drawing is needed for this document-basis screen; no third-party graphics reproduced.",
+        "readiness": "Submitted evidence/check handoff for integration review. No app consumer or release implemented; integration must keep metadata-only and qualification-hold labels."
+      },
+      "integrationReview20261218": {
+        "roadmapId": "P6-C-04",
+        "reviewedOn": "2026-12-18",
+        "objective": "Publish the existing Part 192 API1104 edition/evidence screen as knowledge evidence; no new app card or qualification decision.",
+        "reviewedResearchHead": "e1117ee1ca2360b6408fb825bc000dce58509d19",
+        "baseMain": "c3844257ee926b2e35ea649c937e6a4be53bf1c3",
+        "sources": [
+          {
+            "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+            "edition": "Title49 eCFR displayed current through December17,2026; accessed December18",
+            "section": "192.7(a),(b)(9),(c)(10)",
+            "finding": "API21 September2013 with Errata1-5 and Addenda1-2 remains listed; separate ASMEIX2007 listing. Retain exact cross-reference sets and inspection-access instructions."
+          },
+          {
+            "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-E/section-192.225",
+            "edition": "Title49 eCFR displayed current through December17,2026; accessed December18",
+            "section": "192.225(a)-(b)",
+            "finding": "API5 named Note2 exception; API12/AppA/AppB or separate ASMEIX route. Destructive qualification-test basis and retained detailed procedure/test results confirmed. No underlying standard clauses inspected."
+          },
+          {
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2024-04-29/html/2024-08624.htm",
+            "edition": "89FR33264-33284; April29,2024; effective June28,2024",
+            "section": "DATES; instructions2 and13",
+            "finding": "Edition-package incorporation date and procedure-route revision cross-checked."
+          },
+          {
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2025-08-21/html/2025-15988.htm",
+            "edition": "90FR40749-40766; August21,2025; effective January10,2026",
+            "section": "IV.B API1104",
+            "finding": "Edition22 considered for future review, not incorporated by this rule."
+          },
+          {
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/html/2026-08073.htm",
+            "edition": "91FR22032-22036; April24,2026",
+            "section": "DATES and instruction2",
+            "finding": "ASTM A53/A53M24 change targets192.7(f)(1), not API paragraph(b)(9)."
+          },
+          {
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/FR-2026-07-31/html/2026-15584.htm",
+            "edition": "91FR48304; July31,2026",
+            "section": "DATES",
+            "finding": "January1,2027 A53 rule effective date confirmed; early-compliance permission belongs to that materials rule, not API substitution."
+          },
+          {
+            "sourceUrl": "https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2025-08/American-Petroleum-Institute-Letter-PI-25-0010-8-18-2025-API-Standard-1104.pdf#page=1",
+            "edition": "API letter August18,2025; four-page PDF",
+            "section": "p1 issuer/addressee/request; p4 API closing",
+            "finding": "API-authored industry request hosted by PHMSA, not an agency disposition or substitution approval."
+          },
+          {
+            "sourceUrl": "https://www.api.org/products-and-services/standards/important-standards-announcements/1104",
+            "edition": "Undated publisher announcement accessed December18,2026",
+            "section": "22nd edition announcement",
+            "finding": "Publisher edition22 confirmed separately from legal incorporation. No normative technical claims taken from catalog scope."
+          }
+        ],
+        "communityLead": {
+          "sourceUrl": "https://www.eng-tips.com/threads/api-1104-22-edition-pqr-qualification.515004/",
+          "section": "FATHY99 opening post December25,2023, reopened December18",
+          "reported": "Pipe X65-to-fitting material-coverage question; no equivalence or qualification inferred from replies. Exact API Table1 remains uninspected."
+        },
+        "independentChecks": {
+          "executed": "python /tmp/i21-api-reproduction.py; python /tmp/i21-independent.py",
+          "researchCasesPassed": 28,
+          "independentDocumentChecksPassed": 12,
+          "failed": 0,
+          "example": "Synthetic edition22 plus missing operator retains both incorporation-mismatch-or-unknown and missing:operator. Complete metadata leaves qualificationDecision Held.",
+          "basis": "Independent list/set, calendar and document-role comparisons against retrieved official text; original28-case training harness rerun separately. No engineering units or equipment outputs."
+        },
+        "accessFailures": [
+          {
+            "sourceUrl": "https://store.accuristech.com/pip/products/preview/2229358",
+            "attempts": 2,
+            "error": "URL is not accessible via this tool",
+            "nextAction": "Obtain authorized preview/full edition before refreshing prior errata/addendum cover claims. Historical publisherEdition field retained with this explicit current verification limit."
+          }
+        ],
+        "holds": "Full API21 and incorporated errata/addenda, exact qualification/material coverage, acceptance and job-date/jurisdiction/contract decisions remain open. Prior preview cover labels are retained as dated evidence, not newly reverified. No matching PHMSA response established in this occurrence; this is not proof none exists.",
+        "preservation": "All other14 main Codes records, backlog and every prior field/example in the selected research record retained. Current v2.183 app/tests/cache, settings/procedures/fabrication and user records retained unchanged.",
+        "delivery": "Documentation-only release candidate. No record-specific Codes card, app evidence screen, calculator, automatic qualification or new offline workflow. Exact-head CI, expected-head merge, push CI and deployed-register proof remain required; actual outcome in issue20."
+      }
     },
     {
       "id": "cfr192241-weld-inspection",
