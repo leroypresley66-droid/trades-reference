@@ -9474,6 +9474,973 @@
         "reuse": "Source links, factual values and original explanation/tests only; no publisher sheet,forum photo or technical drawing reproduced. No dimensioned drawing needed for row-integrity objective.",
         "integrationHandoff": "Submitted evidence for offline index detail and later exact paired-point selection in Welding Settings; no app consumer implemented. Integration must test complete context/rejections, offline phone and save/input preservation before publishing. Keep independent Codes and all other streams unchanged."
       }
+    },
+    {
+      "id": "lincoln-ultracore71a85-045-allposition-c3126-202408",
+      "roadmapId": "P2-S-12",
+      "type": "Manufacturer FCAW-G paired operating points",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+      "edition": "C3.12.6 Issue 08/24",
+      "section": "PDF p. 1 product/gas; p. 2 .045 in All Positions block and note 5",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-19",
+      "verificationStatus": "independently validated",
+      "applicability": "Lincoln Electric UltraCore 71A85 .045 in (1.1 mm nominal), mild steel FCAW-G, DCEP (DC+), 75–85% argon with balance CO2, 1 in (25 mm nominal) CTWD; six rows explicitly under All Positions. No joint, thickness, pass or vertical progression identified by the operating block.",
+      "units": "WFS in/min and m/min; voltage V; approximate current A; melt-off and deposited mass lb/h and kg/h; CTWD in and nominal mm; gas volume percent and CFH.",
+      "fieldQuestion": "Which .045 in UltraCore 71A85 rows are actually published for all positions, and does a forum's 1 in stickout mean the manufacturer's 1 in CTWD?",
+      "consumable": {
+        "manufacturer": "Lincoln Electric",
+        "product": "UltraCore 71A85",
+        "process": "FCAW-G",
+        "classification": [
+          "AWS A5.20/A5.20M:2005 E71T-1M-H8",
+          "E71T-9M-H8"
+        ],
+        "diameterIn": 0.045,
+        "diameterMmNominal": 1.1,
+        "polarity": "DCEP",
+        "shieldingGas": {
+          "argonPercent": {
+            "low": 75,
+            "high": 85
+          },
+          "balance": "CO2",
+          "publishedFlowCfh": {
+            "low": 40,
+            "high": 50
+          }
+        },
+        "position": "All Positions (source label)",
+        "progression": null,
+        "ctwdIn": 1,
+        "ctwdMmNominal": 25,
+        "transferMode": null
+      },
+      "publications": [
+        {
+          "key": "c110-202310",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=138",
+          "edition": "C1.10 Issue 10/23 (edition on PDF p. 658)",
+          "section": "PDF pp. 137–138 / printed D-32–D-33; .045 in All Positions block",
+          "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557"
+        },
+        {
+          "key": "c3126-202408",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+          "edition": "C3.12.6 Issue 08/24",
+          "section": "PDF p. 1 product/gas; p. 2 .045 in All Positions block and note 5",
+          "sha256": "b76fdfc267b471f50128f517b28f1b03f3b0d9311ea70452f7bf5274d27fefe4"
+        }
+      ],
+      "operatingPoints": [
+        {
+          "id": "uc71a85-045-all-175",
+          "wireFeedInMin": 175,
+          "wireFeedMMin": 4.4,
+          "voltageV": {
+            "low": 21,
+            "high": 26
+          },
+          "approximateCurrentA": 125,
+          "meltOffLbH": 4,
+          "meltOffKgH": 1.8,
+          "depositionLbH": 3.5,
+          "depositionKgH": 1.6,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 42,
+            "highSum": 52,
+            "low": 21,
+            "high": 26,
+            "commonOverlap": {
+              "low": 21,
+              "high": 26
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 21,
+                "high": 26
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 21,
+                "high": 26
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-250",
+          "wireFeedInMin": 250,
+          "wireFeedMMin": 6.4,
+          "voltageV": {
+            "low": 22,
+            "high": 27
+          },
+          "approximateCurrentA": 150,
+          "meltOffLbH": 5.7,
+          "meltOffKgH": 2.6,
+          "depositionLbH": 5,
+          "depositionKgH": 2.3,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 44,
+            "highSum": 54,
+            "low": 22,
+            "high": 27,
+            "commonOverlap": {
+              "low": 22,
+              "high": 27
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 22,
+                "high": 27
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 22,
+                "high": 27
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-300",
+          "wireFeedInMin": 300,
+          "wireFeedMMin": 7.6,
+          "voltageV": {
+            "low": 23,
+            "high": 28
+          },
+          "approximateCurrentA": 165,
+          "meltOffLbH": 6.8,
+          "meltOffKgH": 3.1,
+          "depositionLbH": 6,
+          "depositionKgH": 2.7,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 46,
+            "highSum": 56,
+            "low": 23,
+            "high": 28,
+            "commonOverlap": {
+              "low": 23,
+              "high": 28
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 23,
+                "high": 28
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 23,
+                "high": 28
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-350",
+          "wireFeedInMin": 350,
+          "wireFeedMMin": 8.9,
+          "voltageV": {
+            "low": 23,
+            "high": 29
+          },
+          "approximateCurrentA": 190,
+          "meltOffLbH": 8,
+          "meltOffKgH": 3.6,
+          "depositionLbH": 7,
+          "depositionKgH": 3.2,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 46,
+            "highSum": 58,
+            "low": 23,
+            "high": 29,
+            "commonOverlap": {
+              "low": 23,
+              "high": 29
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 23,
+                "high": 29
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 23,
+                "high": 29
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-400",
+          "wireFeedInMin": 400,
+          "wireFeedMMin": 10.2,
+          "voltageV": {
+            "low": 25,
+            "high": 30
+          },
+          "approximateCurrentA": 205,
+          "meltOffLbH": 9.1,
+          "meltOffKgH": 4.1,
+          "depositionLbH": 8,
+          "depositionKgH": 3.6,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 50,
+            "highSum": 60,
+            "low": 25,
+            "high": 30,
+            "commonOverlap": {
+              "low": 25,
+              "high": 30
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 25,
+                "high": 30
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 25,
+                "high": 30
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-450",
+          "wireFeedInMin": 450,
+          "wireFeedMMin": 11.4,
+          "voltageV": {
+            "low": 26,
+            "high": 31
+          },
+          "approximateCurrentA": 225,
+          "meltOffLbH": 10.3,
+          "meltOffKgH": 4.7,
+          "depositionLbH": 9,
+          "depositionKgH": 4.1,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 52,
+            "highSum": 62,
+            "low": 26,
+            "high": 31,
+            "commonOverlap": {
+              "low": 26,
+              "high": 31
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 26,
+                "high": 31
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 26,
+                "high": 31
+              }
+            }
+          ]
+        }
+      ],
+      "unreported": {
+        "joint": null,
+        "thickness": null,
+        "pass": null,
+        "travelSpeed": null,
+        "dutyCycle": null,
+        "rotaryDiameter": null,
+        "verticalProgression": null
+      },
+      "evidence": "Both dated original publisher tables were visually inspected. Six rows and each paired voltage interval, approximate current, melt-off and deposition value match. Count each of these two distinct publications once; preserve equal repeated ranges across editions. Voltage endpoint means are calculated separately per exact WFS row. Single approximate currents and isolated mass/feed values are not averaged into new ranges; no global low/high envelope, interpolation, pair synthesis or equipment setpoint.",
+      "extensionCheck": {
+        "sourceNote": "Note 5 estimates ESO by subtracting 1/4 in (6.0 mm) from CTWD.",
+        "ctwdIn": 1,
+        "estimatedEsoIn": 0.75,
+        "metricPrintedCalculationMm": 19,
+        "exactImperialConversionMm": 19.05,
+        "limitation": "The source uses rounded nominal 25/6 mm counterparts. ESO is an estimate and not a synonym for CTWD."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=7923",
+        "edition": "castweldsolutions, August 5, 2015, 3:46 pm as displayed",
+        "section": "Second post, three UltraCore 71A85 examples",
+        "reported": "Contributor listed .045 UltraCore 71A85, C25 and 1 in stickout with 175 IPM/21–26 V, 250/22–27 and 300/23–28. Their separate starting example 20 V/200 IPM is a field observation, not a published row.",
+        "independentResult": "All three quoted voltage/WFS pairs match the two manufacturer publications. The contributor's extension wording is ambiguous. Do not adopt it as 1 in ESO: source CTWD is 1 in, estimated ESO 3/4 in. No forum values qualify settings or establish progression."
+      },
+      "conflicts": [
+        {
+          "description": "Both dated publications' mechanical/composition note 4 says As-Welded with 100% CO2, while product and operating blocks explicitly say 75–85% Ar/balance CO2.",
+          "handling": "Preserve the source discrepancy. No mechanical qualification or 100% CO2 operating guidance is extracted; the selected operating blocks do not refer to note 4."
+        },
+        {
+          "description": "An undated two-page batch extract, printed pp. 346–347, https://ch-delivery.lincolnelectric.com/api/public/content/25379af603ca4a01a646456274f138f2?v=2d4b3cc8 , prints C-class headers but M-class conformance tables, omits the all-position/F&H split and gives different .045 currents at 500/550/600 IPM (245/265/280 A vs dated 215/230/245 A).",
+          "handling": "Discovery source only, excluded from averages and usable settings; edition unknown. Six selected lower rows agree numerically but the extract does not establish comparable positional conditions. Do not count this copy as a third publication."
+        }
+      ],
+      "limitations": "Typical manufacturer operating data are reference values, not a qualified WPS or evidence of welder qualification. Approximate current is not measured current. No inference to generic E71T-1, other products, diameter, DCEN, pure CO2/argon, different CTWD or unspecified progression. 500–600 IPM is outside the selected all-position group. Maintain the WPS limit and user-entered values. No travel, duty, heat-input or rotary recommendation without additional inputs. Printed rounded unit pairs can yield slightly different ratios; retain both.",
+      "readiness": "Research repair submitted in existing PR179, not merged or live. Six source rows/averages and earlier mass-basis evidence preserved. Extension evidence requires explicit measurement endpoints; reported stickout or an inverted estimate cannot establish CTWD. Existing main deposition helper assumes 1-inch CTWD; three isolated calls expose missing extension validation. Integration owns correction and browser/offline verification.",
+      "workedTests": [
+        {
+          "description": "175 IPM to published 0.1 m/min precision",
+          "input": {
+            "inMin": 175
+          },
+          "expected": 4.4,
+          "actual": 4.4,
+          "passed": true
+        },
+        {
+          "description": "400 IPM to published 0.1 m/min precision",
+          "input": {
+            "inMin": 400
+          },
+          "expected": 10.2,
+          "actual": 10.2,
+          "passed": true
+        },
+        {
+          "description": "400 IPM row deposited mass conversion, printed kg/h",
+          "input": {
+            "lbH": 8
+          },
+          "expected": 3.6,
+          "actual": 3.6,
+          "passed": true
+        },
+        {
+          "description": "CTWD to estimated ESO using source imperial note",
+          "input": {
+            "ctwdIn": 1,
+            "deductionIn": 0.25
+          },
+          "expected": 0.75,
+          "actual": 0.75,
+          "passed": true
+        },
+        {
+          "description": "Repeated voltage lows across distinct 2023 and 2024 publications retain equal weights at 400 IPM",
+          "input": {
+            "lows": [
+              25,
+              25
+            ],
+            "count": 2
+          },
+          "expected": 25,
+          "actual": 25,
+          "passed": true
+        },
+        {
+          "description": "Repeated voltage highs at 400 IPM",
+          "input": {
+            "highs": [
+              30,
+              30
+            ],
+            "count": 2
+          },
+          "expected": 30,
+          "actual": 30,
+          "passed": true
+        },
+        {
+          "description": "Forum first three published pairs independently matched",
+          "input": {
+            "reported": [
+              [
+                175,
+                21,
+                26
+              ],
+              [
+                250,
+                22,
+                27
+              ],
+              [
+                300,
+                23,
+                28
+              ]
+            ]
+          },
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        {
+          "description": "500 IPM has zero matching rows in the selected all-position group; reject lookup",
+          "input": {
+            "requestedInMin": 500,
+            "selectedRowsInMin": [
+              175,
+              250,
+              300,
+              350,
+              400,
+              450
+            ]
+          },
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      ],
+      "review20261217": {
+        "objective": "P2-S-12 breadth: repair existing UltraCore 71A85 handoff #179 with an explicit mass-basis contract to prevent applying deposition efficiency twice.",
+        "source": {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+          "edition": "C3.12.6 Issue 08/24",
+          "accessedOn": "2026-12-17",
+          "locator": "Actual PDF p2 selected mass-column headings and six .045-inch All Positions rows; p1 applicability and p2 note5/footer",
+          "method": "Original publisher PDF opened and actual p2 screenshot inspected. Prior 2023 catalog evidence preserved, not claimed newly reverified."
+        },
+        "massBasis": {
+          "meltOff": "Published electrode melt-off mass rate; keep its source column separate from deposited mass.",
+          "deposition": "Published deposited-mass rate; use directly in conditional deposited-mass arithmetic. Do not multiply it by deposition efficiency a second time.",
+          "efficiency": "Retain the publisher's 86–88 percent interval independently. Ratios of rounded source columns are calculated illustrations, not replacement published efficiency values or additional averaging members.",
+          "rounding": "Original compatibility hypothesis: each one-decimal mass value represents a nearest-rounding interval of plus/minus0.05 in its own mass-rate unit. Ratio extrema use low deposit/high melt and high deposit/low melt. Check overlap with the published efficiency interval. This is not manufacturer process uncertainty or an acceptance tolerance."
+        },
+        "trainingExample": {
+          "inputs": "Original synthetic one-minute arc-on at the exact 300IPM row; source melt-off6.8lb/h and deposition6.0lb/h. No machine duty allowance inferred.",
+          "expectedActual": "25ft wire, 0.1lb deposited and17/150lb melt-off. Erroneously multiplying already-deposited0.1lb by hypothetical0.87 efficiency yields0.087lb, a13percent undercount.",
+          "limits": "Use actual arc-on time, not elapsed setup/cleaning time. No density, solid-wire mass, slag/spatter allocation, weld volume, speed, current estimate, qualification or production yield inferred."
+        },
+        "independentChecks": {
+          "count": 23,
+          "result": "23/23 PASS",
+          "command": "python inline (embedded reproduction)",
+          "script": "from fractions import Fraction as F\nimport json\nrows=[[175,4,3.5,1.8,1.6],[250,5.7,5,2.6,2.3],[300,6.8,6,3.1,2.7],[350,8,7,3.6,3.2],[400,9.1,8,4.1,3.6],[450,10.3,9,4.7,4.1]]\nexpected=[[175,4,3.5,1.8,1.6],[250,5.7,5,2.6,2.3],[300,6.8,6,3.1,2.7],[350,8,7,3.6,3.2],[400,9.1,8,4.1,3.6],[450,10.3,9,4.7,4.1]]\nout=[]\nfor actual,want in zip(rows,expected):\n out.append(dict(case=\"source mass tuple \"+str(actual[0]),expected=want,actual=actual,passed=actual==want))\n for label,m,d in [(\"imperial\",actual[1],actual[2]),(\"metric\",actual[3],actual[4])]:\n  m,d=F(str(m)),F(str(d));q=F(\"0.05\")\n  low=(d-q)/(m+q)*100;high=(d+q)/(m-q)*100\n  overlap=max(low,F(86))<min(high,F(88))\n  out.append(dict(case=str(actual[0])+\" \"+label+\" rounding compatibility\",centerPercent=float(d/m*100),ratioLow=float(low),ratioHigh=float(high),expected=True,actual=overlap,passed=overlap))\ntraining=[(\"wire ft\",F(300)/12,F(25)),(\"deposit lb\",F(6)/60,F(1,10)),(\"melt-off lb\",F(\"6.8\")/60,F(17,150)),(\"wrong double-efficiency lb\",F(6)/60*F(\"0.87\"),F(87,1000)),(\"relative undercount\",1-F(\"0.087\")/F(\"0.1\"),F(13,100))]\nfor name,actual,want in training:\n out.append(dict(case=name,expected=str(want),actual=str(actual),passed=actual==want))\nprint(json.dumps(dict(passed=sum(x[\"passed\"] for x in out),total=len(out),results=out)))\nassert len(out)==23 and all(x[\"passed\"] for x in out)\n"
+        },
+        "community": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=7923",
+          "accessedOn": "2026-12-17",
+          "locator": "castweldsolutions, August5,2015,3:46pm",
+          "result": "Original post reopened. Its three quoted WFS/voltage pairs remain manufacturer-comparable, but stickout wording and progression remain unresolved. No contributor mass, efficiency or duty evidence was reported; none added to calculations."
+        },
+        "integrationHandoff": "Future offline index or conditional mass/planning consumers must label electrode melt-off versus deposited mass, preserve inputs and original columns, reject double efficiency, and require exact applicability and actual arc-on time. No app consumer implemented or tested here. Keep all prior source conflicts, averaged voltage provenance and progression/extension holds."
+      },
+      "readiness20261217": "Integration handoff for exact offline index and Welding Settings comparison with gas/diameter/polarity/CTWD/position checks; require progression review for vertical use. Six voltage averages with count/source ranges/overlap visible. Keep source conflicts visible. Rotary/deposition estimates require explicit operator inputs and independent checks; no duty or automatic speed/current inference.",
+      "extensionReview20261219": {
+        "roadmapId": "P2-S-12",
+        "slotPurpose": "breadth",
+        "topicFamily": "Manual FCAW-G gun extension measurement and applicability",
+        "fieldQuestion": "Does reported 1-inch stickout identify the published 1-inch CTWD setup, and what must a lookup hold when the datum or extension is unknown?",
+        "selection": "Morning05 served stainless CORE-BRIGHT rounding171. Recent settings breadth covered stainless GMAW196 and metal-core158; this existing mild-steel FCAW179 handoff was last reviewed December17 for mass basis. The new objective closes its extension-measurement validation gap, not a repeat of mass calculations or a new product.",
+        "sourceAccess": [
+          {
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+            "edition": "C3.12.6 Issue08/24",
+            "section": "PDF1 applicability; actual PDF2 .045-inch All Positions CTWD column, note5 and issue footer",
+            "accessedOn": "2026-12-19",
+            "pageCount": 2,
+            "sha256": "b76fdfc267b471f50128f517b28f1b03f3b0d9311ea70452f7bf5274d27fefe4",
+            "method": "Original publisher web PDF plus direct download; actual page2 rendered and visually inspected. Byte hash matches retained2024 sheet. Existing2023 catalog remains historical evidence, not newly re-opened or counted as another publication."
+          },
+          {
+            "url": "https://www.millerwelds.com/en-us/resources/knowledge-hub/welding-basics/what-are-stickout-electrode-extension-and-contact-tip-to-work-distance",
+            "publisher": "Miller Electric",
+            "edition": "Posted November8,2024",
+            "section": "Defining key terms; linked chart1 illustration",
+            "accessedOn": "2026-12-19",
+            "result": "Manufacturer explanation distinguishes contact-tip electrode extension, nozzle-referenced stickout and CTWD. Used for terminology only, not UltraCore settings or verification of the exact AWS edition."
+          }
+        ],
+        "sourceDiagram": {
+          "publisher": "Miller Electric",
+          "url": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/a64a8a-chart1.jpg",
+          "parentArticleDate": "2024-11-08",
+          "drawingNumber": null,
+          "revision": null,
+          "sheet": null,
+          "units": "Unscaled explanatory illustration; no numeric dimensions supplied",
+          "accessedOn": "2026-12-19",
+          "actualImageInspected": true,
+          "applicability": "Terminology/endpoint illustration; not an equipment installation or dimensioned manufacturing drawing. Independent numeric check uses original hypothetical coordinates below.",
+          "reuse": "Link only; image redistribution terms not established. No publisher image reproduced in register."
+        },
+        "measurementContract": {
+          "ctwd": "Contact-tip end to work surface; identify both endpoints. A nozzle-to-work distance is a different measurement when the tip is recessed or protruding.",
+          "electrodeExtension": "Contact-tip end to where wire melts off; distinct from CTWD during an arc.",
+          "visibleStickout": "Miller article uses nozzle end to where wire melts off. Preserve a contributor's actual wording; do not silently map ambiguous stickout to either CTWD or electrode extension.",
+          "manufacturerEstimate": "The UltraCore sheet estimates ESO = CTWD minus1/4inch (nominal6.0mm). This is an estimate, not a measured universal arc length. Do not invert it to claim a verified CTWD setup from an ESO-only report.",
+          "nominalUnits": "Source CTWD1inch/25mm and deduction1/4inch/6mm are printed nominal pairs. Imperial estimate0.75inch converts exactly to19.05mm; source nominal subtraction25−6=19mm. Difference0.05mm is not a manufacturer tolerance.",
+          "lookupGate": "Require explicit applicable CTWD evidence and original conditions. Ambiguous stickout, nozzle distance, ESO-only or inferred CTWD stays held. Passing the extension screen alone supplies no operating approval, vertical progression or qualification.",
+          "originalFieldChecklist": [
+            "Record product/diameter/gas/polarity, position/progression and applicable WPS.",
+            "State the measurement name, units and both physical endpoints; distinguish contact tip from nozzle.",
+            "Retain actual CTWD evidence separately from any estimated ESO and nominal unit display.",
+            "Keep unknown or conflicting measurement evidence visible; do not auto-fill equipment settings from a forum example."
+          ]
+        },
+        "originalGeometryExample": {
+          "axis": "Straight, collinear training geometry normal to a flat work surface at coordinate0; coordinates in inches, not to scale and not a welding instruction.",
+          "inputs": "Contact-tip coordinate1, nozzle0.875 (tip recessed1/8inch behind nozzle), wire/arc endpoint0.25.",
+          "expectedActual": "CTWD1; electrode extension0.75; nozzle-referenced visible extension0.625. With a flush tip, visible extension equals electrode extension0.75, while CTWD remains1.",
+          "limits": "No live measurement, gun angle, equipment setup, universal arc length, current prediction or weld qualification inferred."
+        },
+        "independentChecks": {
+          "passed": 25,
+          "failed": 0,
+          "checks": [
+            {
+              "name": "recessed tip CTWD",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "0.875",
+                "arc": "0.25"
+              },
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "name": "recessed tip electrode extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "0.875",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "recessed tip nozzle-referenced visible extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "0.875",
+                "arc": "0.25"
+              },
+              "expected": "5/8",
+              "actual": "5/8",
+              "passed": true
+            },
+            {
+              "name": "flush tip CTWD",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "name": "flush tip electrode extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "flush tip nozzle-referenced visible extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "protruding tip CTWD",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1.125",
+                "arc": "0.25"
+              },
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "name": "protruding tip electrode extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1.125",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "protruding tip nozzle-referenced visible extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1.125",
+                "arc": "0.25"
+              },
+              "expected": "7/8",
+              "actual": "7/8",
+              "passed": true
+            },
+            {
+              "name": "one-inch nozzle-to-work with recessed tip CTWD",
+              "inputs": {
+                "tip": "1.125",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "9/8",
+              "actual": "9/8",
+              "passed": true
+            },
+            {
+              "name": "one-inch nozzle-to-work with recessed tip electrode extension",
+              "inputs": {
+                "tip": "1.125",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "7/8",
+              "actual": "7/8",
+              "passed": true
+            },
+            {
+              "name": "one-inch nozzle-to-work with recessed tip nozzle-referenced visible extension",
+              "inputs": {
+                "tip": "1.125",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "one-inch electrode extension plus assumed arc",
+              "inputs": {
+                "electrodeExtensionIn": "1",
+                "assumedArcIn": "0.25"
+              },
+              "expected": "5/4",
+              "actual": "5/4",
+              "passed": true
+            },
+            {
+              "name": "one-inch visible extension with recessed tip and assumed arc",
+              "inputs": {
+                "visibleIn": "1",
+                "recessIn": "0.125",
+                "assumedArcIn": "0.25"
+              },
+              "expected": "11/8",
+              "actual": "11/8",
+              "passed": true
+            },
+            {
+              "name": "source note imperial estimate",
+              "inputs": {
+                "ctwdIn": 1,
+                "deductionIn": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "exact imperial estimate to mm",
+              "inputs": {
+                "esoIn": "0.75",
+                "mmPerIn": "25.4"
+              },
+              "expected": "381/20",
+              "actual": "381/20",
+              "passed": true
+            },
+            {
+              "name": "source nominal metric calculation",
+              "inputs": {
+                "ctwdNominalMm": 25,
+                "deductionNominalMm": 6
+              },
+              "expected": "19",
+              "actual": "19",
+              "passed": true
+            },
+            {
+              "name": "nominal difference is not tolerance",
+              "inputs": {
+                "exactMm": "19.05",
+                "nominalMm": 19
+              },
+              "expected": "1/20",
+              "actual": "1/20",
+              "passed": true
+            },
+            {
+              "name": "explicit CTWD",
+              "inputs": {
+                "kind": "CTWD",
+                "value": "1",
+                "provenance": "contact-tip-to-work measurement"
+              },
+              "expected": "extension screen only",
+              "actual": "extension screen only",
+              "passed": true
+            },
+            {
+              "name": "ambiguous forum stickout",
+              "inputs": {
+                "kind": "stickout",
+                "value": "1",
+                "provenance": "reported"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "explicit ESO",
+              "inputs": {
+                "kind": "electrode extension",
+                "value": "1",
+                "provenance": "measured"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "nozzle distance",
+              "inputs": {
+                "kind": "nozzle-to-work",
+                "value": "1",
+                "provenance": "measured"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "unknown datum",
+              "inputs": {
+                "kind": null,
+                "value": "1",
+                "provenance": "measured"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "note-derived CTWD",
+              "inputs": {
+                "kind": "CTWD",
+                "value": "1",
+                "provenance": "inverted estimate"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "missing CTWD",
+              "inputs": {
+                "kind": "CTWD",
+                "value": null,
+                "provenance": "contact-tip-to-work measurement"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            }
+          ],
+          "command": "python /tmp/uc17-check.py",
+          "script": "from fractions import Fraction as F\nimport json\nout=[]\ndef check(name,expected,actual,inputs):\n    good=expected==actual\n    out.append(dict(name=name,inputs=inputs,expected=str(expected),actual=str(actual),passed=good))\n    assert good,(name,expected,actual)\n# Coordinate axis normal to a flat training work surface, work=0; dimensions in inches.\nfor name,tip,nozzle,arc,want in [\n ('recessed tip','1','0.875','0.25',['1','0.75','0.625']),\n ('flush tip','1','1','0.25',['1','0.75','0.75']),\n ('protruding tip','1','1.125','0.25',['1','0.75','0.875']),\n ('one-inch nozzle-to-work with recessed tip','1.125','1','0.25',['1.125','0.875','0.75'])]:\n    for label,expected,actual in zip(['CTWD','electrode extension','nozzle-referenced visible extension'],want,[F(tip),F(tip)-F(arc),F(nozzle)-F(arc)]):\n        check(name+' '+label,F(expected),actual,dict(tip=tip,nozzle=nozzle,arc=arc))\ncheck('one-inch electrode extension plus assumed arc',F('1.25'),F(1)+F('0.25'),{'electrodeExtensionIn':'1','assumedArcIn':'0.25'})\ncheck('one-inch visible extension with recessed tip and assumed arc',F('1.375'),F(1)+F('0.125')+F('0.25'),{'visibleIn':'1','recessIn':'0.125','assumedArcIn':'0.25'})\ncheck('source note imperial estimate',F('0.75'),F(1)-F('0.25'),{'ctwdIn':1,'deductionIn':'0.25'})\ncheck('exact imperial estimate to mm',F('19.05'),F('0.75')*F('25.4'),{'esoIn':'0.75','mmPerIn':'25.4'})\ncheck('source nominal metric calculation',F(19),F(25)-F(6),{'ctwdNominalMm':25,'deductionNominalMm':6})\ncheck('nominal difference is not tolerance',F('0.05'),F('19.05')-F(19),{'exactMm':'19.05','nominalMm':19})\ndef gate(kind,value,provenance):\n    return 'extension screen only' if kind=='CTWD' and str(value)=='1' and provenance=='contact-tip-to-work measurement' else 'hold extension evidence'\nfor label,k,v,p,e in [\n ('explicit CTWD','CTWD','1','contact-tip-to-work measurement','extension screen only'),\n ('ambiguous forum stickout','stickout','1','reported','hold extension evidence'),\n ('explicit ESO','electrode extension','1','measured','hold extension evidence'),\n ('nozzle distance','nozzle-to-work','1','measured','hold extension evidence'),\n ('unknown datum',None,'1','measured','hold extension evidence'),\n ('note-derived CTWD','CTWD','1','inverted estimate','hold extension evidence'),\n ('missing CTWD','CTWD',None,'contact-tip-to-work measurement','hold extension evidence')]:\n    check(label,e,gate(k,v,p),dict(kind=k,value=v,provenance=p))\njson.dump(dict(passed=len(out),failed=0,checks=out),open('/tmp/uc17-results.json','w'),indent=2)\nprint(json.dumps(dict(passed=len(out),failed=0)))\n",
+          "method": "Separately entered exact Fraction expectations for12 coordinate differences,6 additional geometry/unit checks and7 measurement-evidence controls. No intermediate rounding.",
+          "scope": "Original research geometry and reference-screen checks; no app implementation or browser test."
+        },
+        "communityAccess": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=7923",
+          "accessedOn": "2026-12-19",
+          "contributor": "castweldsolutions",
+          "date": "2015-08-05 15:46 as displayed",
+          "section": "Second post",
+          "reported": "Contributor reports .045UltraCore71A85/C25 with1-inch stickout and three WFS/voltage pairs. No contact-tip/nozzle datum or measured arc length is supplied.",
+          "check": "Source estimate with1-inch CTWD produces0.75-inch ESO. Treating the forum number as1-inch ESO instead would give1.25-inch CTWD under the estimate, not the same setup. The report remains ambiguous; no forum qualification, progression or setting promoted."
+        },
+        "existingConsumerAudit": {
+          "method": "Actual main helper isolated in Node vm; no DOM/browser execution",
+          "confirmedExtensionGaps": 3,
+          "cases": [
+            {
+              "name": "missing CTWD",
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "volts": 25,
+                "wfs": 300
+              },
+              "intendedHoldResult": null,
+              "observedDepositionLbH": 6,
+              "gap": true
+            },
+            {
+              "name": "explicit 0.75 inch CTWD",
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "volts": 25,
+                "wfs": 300,
+                "ctwdIn": 0.75
+              },
+              "intendedHoldResult": null,
+              "observedDepositionLbH": 6,
+              "gap": true
+            },
+            {
+              "name": "one inch ESO only",
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "volts": 25,
+                "wfs": 300,
+                "extensionKind": "ESO",
+                "extensionIn": 1
+              },
+              "intendedHoldResult": null,
+              "observedDepositionLbH": 6,
+              "gap": true
+            }
+          ],
+          "baseMain": "006b90692b99f8fc20607d3ce7aee2bf3ac99bc7",
+          "location": "index.html ultraCoreDeposition and observedTravel; wire-charts.js UltraCore entry",
+          "command": "node /tmp/uc17-app-audit.cjs",
+          "script": "const fs=require('fs'),vm=require('vm');\nconst text=fs.readFileSync('index.html','utf8');\nconst start=text.indexOf('const ultraCoreRates ='),end=text.indexOf('const nonFeedProcesses',start);\nconst ctx={}; vm.createContext(ctx);vm.runInContext(text.slice(start,end)+'\\nthis.lookup=ultraCoreDeposition;',ctx);\nconst base={product:'UltraCore71A85',wire:'E71T-1M',wireDia:.045,gas:'c25',polarity:'DCEP',process:'FCAW-G',modelArea:.1,volts:25,wfs:300};\nconst cases=[['missing CTWD',base],['explicit 0.75 inch CTWD',{...base,ctwdIn:.75}],['one inch ESO only',{...base,extensionKind:'ESO',extensionIn:1}]];\nconst result=cases.map(([name,input])=>({name,input,intendedHoldResult:null,observedDepositionLbH:ctx.lookup(input),gap:ctx.lookup(input)!==null}));\nif(!result.every(x=>x.observedDepositionLbH===6))throw Error('Unexpected app behavior; re-review');\nfs.writeFileSync('/tmp/uc17-app-results.json',JSON.stringify({method:'Actual main helper isolated in Node vm; no DOM/browser execution',confirmedExtensionGaps:result.length,cases:result},null,2));\nconsole.log(JSON.stringify(result.map(x=>({name:x.name,intended:x.intendedHoldResult,actual:x.observedDepositionLbH,gap:x.gap}))));\n",
+          "interpretation": "The current estimator explicitly says it assumes1-inch CTWD. Its helper does not read extension evidence; injected missing/0.75inch-CTWD/1inch-ESO inputs all return6lb/h at300IPM/25V. These are3confirmed gaps against the proposed explicit-evidence gate, not3passing rejection tests or a browser/UI defect reproduction.",
+          "nextAction": "Integration review should add explicit CTWD evidence handling or keep the result visibly conditional and unavailable as an exact-match recommendation when extension is unknown/mismatched. Preserve all inputs/saves; test positive/missing/mismatched/nozzle/ESO cases offline on phone. Research does not edit app/control files."
+        },
+        "preservation": {
+          "main": "006b90692b99f8fc20607d3ce7aee2bf3ac99bc7",
+          "priorPRHead": "2f64999481e82b8fad10121685757e65361bd493",
+          "scope": "All25main settings records and4backlog entries retained; every prior179field except verifiedOn/readiness unchanged, prior readiness retained. Both publications, all6points/averages, conflicts, user observations and December17mass checks preserved."
+        },
+        "readiness": "Submitted source-backed repair only; no new average membership, product settings, app functionality, release or offline/physical-device claim. Existing consumer assumptions and measurement gaps remain explicitly open.",
+        "nextAction": "03/22 consumables integration reviews the existing179head and source, reads both exact-head CI logs and addresses the extension assumption in its owned app workflow. Preserve earlier160source hold and older eligible handoffs; do not duplicate PR179.",
+        "reuse": "Original geometry, checklist and checks; direct links to manufacturer sources/diagram and community post. No third-party table, image or drawing copied."
+      }
     }
   ],
   "backlog": [
