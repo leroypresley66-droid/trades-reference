@@ -1,3 +1,7 @@
+## December 19 regression review · PR #204
+
+The prior d2dc7b5 Field run 50521491680 failed the same phone calculator-layout test on desktop and Android emulation. The final candidate restores the Calculate button's original calcAction class. Keep the complete existing phone-layout assertions, both browser projects and exact-head release gates. Version/cache remains candidate v2.184. Use the regression entry in issue #20 for final corrected-head and push/deployment evidence. No merge is predeclared.
+
 # Release evidence and next reviews · December 19, 2026
 
 ## Recovery snapshot on main `30bd5471ff506b98cc77d2a1caeb1444d8326154`
