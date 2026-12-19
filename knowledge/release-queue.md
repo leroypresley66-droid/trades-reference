@@ -1,15 +1,17 @@
-# Release evidence and next reviews · December 19, 2026
+# Release evidence and next reviews · December 19, 2026 · general integration
 
-Reviewed main87effb9e197336b0ff572bec312c2631dff77aaa;38 open PRs. Previous157 is merged/public reference evidence and both push workflows passed. Current03 objective: finish oldest remaining consumables158, preserving newly merged SWX120. The source-verified FabCOR86R record/162 checks are unchanged; fresh main reconciliation resolves its actual settings conflict. Current status is **final candidate, not merged/live**; require both new exact-head logs. Actual release and pending-run proof belongs in the [unique December19 03 issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
+Reviewed main `c4286d17468cbf3b6eb259a16c5cba8058a8fc45`;37 open PRs. Previous #158 is merged/public reference evidence and BOTH push workflows passed (Reference50496077082, Field50496077042 actual308passed). #157 also completed. Neither is an active merge instruction.
+
+One objective: reconcile oldest general #133 P5-M-06 on fresh main, preserving its complete source-backed path/pump-point/conditional equivalent-length evidence and all current records. Original DOE/Caleffi/Taco sheets reopened; 83 independent checks passed. Current status: technically reviewed reference candidate, not merged/live. Both NEW exact-head CI logs required after relevant app/test/base/control reconciliation. App/cachev2.183 unchanged; no parallel-network app consumer. Final head, pending CI IDs and actual release outcome belong in the unique December19 09 [issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
 
 | Scope | Handoff | State / next action |
 |---|---|---|
-| Consumables03/22 | #158 FabCOR86R | Included reference-only candidate; retain all25 combined settings records, source contexts/conflicts and no automatic settings. Complete exact-head CI, expected-SHA merge, post-push/public proof. |
-| Consumables after158 | #160 SuperGlaze5356 | Original manufacturer access held; reverify or proceed with next technically verified eligible handoff. Other consumables remain distinct/unreviewed, not same-file batches. |
-| General integration | #133 mechanical | Oldest general handoff; separate source/head/release review. |
-| Codes integration | #159 construction return ratings | Next distinct Codes review;148/202 and157 are completed histories, not repeat-merge instructions. |
+| General active | #133 parallel hydronic paths | Included reference-only release candidate;20 combined fabrication/mechanical records. Require both new exact-head logs, refreshed main/head/comparisons, expected-SHA merge, push/public verification. Do not infer current eligibility from prior-head green CI. |
+| General after133 | #139 procedure crack disposition | Next oldest distinct handoff; original-source, applicability and current-base review pending. |
+| Consumables03/22 | #160 SuperGlaze5356 | Original web operating point access held; geometry checks do not validate equipment settings. |
+| Codes21 | #159 construction return ratings | Next distinct Codes review. Keep Codes independent; general-file overlap alone does not justify a batch. |
 
-Queue38 before;158 only included;0newPR/superseded closure. App/cachev2.183 unchanged; no new FabCOR app consumer/offline workflow. Preserve all schedules, weeklyaudit,December10reassessment andDecember20review. Update actual queueafter/release state through this occurrence's ledger; do not predeclare unrun passes.
+Queue37 before;133 only included;0newPR/closures. Other36 retained; present eligibility not inferred. This candidate does not predeclare unrun tests, merge or deployment. Preserve every schedule, user records, weekly audit and December10/20reviews.
 
 ## Status and carry-forward rules
 
@@ -178,3 +180,19 @@ Reviewed main `1dcfb96bd5c5090d8bf3ff916b46b6a5e5ace4a2`;39 open handoffs before
 | Consumables03/22 | #157 SWX120 active reference release | Source/35checks verified; finalize exact-head CI and publication. Production parts basis held; no app consumer. |
 
 Completed #128,#200 and #148 are not repeat-merge instructions. #148's source-locator correction is a new necessary PR on its merged main,not a second field objective. Current app/cachev2.183 and all user data remain unchanged. Included148 plus its citation correction; no superseded closure. Other39handoffs retained; actual arrivals/releases/queueafter belong in issue20. Preserve weeklyaudit,December10reassessment,December20comparison and every schedule.
+
+
+## Prior current-summary snapshot (dated history)
+
+# Release evidence and next reviews · December 19, 2026
+
+Reviewed main87effb9e197336b0ff572bec312c2631dff77aaa;38 open PRs. Previous157 is merged/public reference evidence and both push workflows passed. Current03 objective: finish oldest remaining consumables158, preserving newly merged SWX120. The source-verified FabCOR86R record/162 checks are unchanged; fresh main reconciliation resolves its actual settings conflict. Current status is **final candidate, not merged/live**; require both new exact-head logs. Actual release and pending-run proof belongs in the [unique December19 03 issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
+
+| Scope | Handoff | State / next action |
+|---|---|---|
+| Consumables03/22 | #158 FabCOR86R | Included reference-only candidate; retain all25 combined settings records, source contexts/conflicts and no automatic settings. Complete exact-head CI, expected-SHA merge, post-push/public proof. |
+| Consumables after158 | #160 SuperGlaze5356 | Original manufacturer access held; reverify or proceed with next technically verified eligible handoff. Other consumables remain distinct/unreviewed, not same-file batches. |
+| General integration | #133 mechanical | Oldest general handoff; separate source/head/release review. |
+| Codes integration | #159 construction return ratings | Next distinct Codes review;148/202 and157 are completed histories, not repeat-merge instructions. |
+
+Queue38 before;158 only included;0newPR/superseded closure. App/cachev2.183 unchanged; no new FabCOR app consumer/offline workflow. Preserve all schedules, weeklyaudit,December10reassessment andDecember20review. Update actual queueafter/release state through this occurrence's ledger; do not predeclare unrun passes.
