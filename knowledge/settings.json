@@ -9474,6 +9474,940 @@
         "reuse": "Source links, factual values and original explanation/tests only; no publisher sheet,forum photo or technical drawing reproduced. No dimensioned drawing needed for row-integrity objective.",
         "integrationHandoff": "Submitted evidence for offline index detail and later exact paired-point selection in Welding Settings; no app consumer implemented. Integration must test complete context/rejections, offline phone and save/input preservation before publishing. Keep independent Codes and all other streams unchanged."
       }
+    },
+    {
+      "id": "lincoln-superglaze5356-364-argon-web-20261213",
+      "roadmapId": "P2-S-12",
+      "sourceUrl": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+      "edition": "Undated Lincoln Electric product web table, accessed December 13, 2026. Related guide C8.100 issue 01/16 retained separately.",
+      "section": "Typical Operating Procedures, 1.2 mm (3/64 in) row; Conformance AWS A5.10 ER5356",
+      "accessedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "verificationStatus": "source-checked",
+      "manufacturer": "Lincoln Electric",
+      "product": "SuperGlaze 5356",
+      "productCode": "ED030314",
+      "classificationStandard": "AWS A5.10 (edition not supplied on product page)",
+      "classification": [
+        "ER5356"
+      ],
+      "process": "GMAW",
+      "material": "Aluminum",
+      "diameterIn": 0.046875,
+      "nominalDiameterMm": 1.2,
+      "polarity": "DCEP",
+      "shieldingGas": "100% Ar",
+      "gasFlowCfh": [
+        30,
+        50
+      ],
+      "publishedGasFlowLMin": [
+        14,
+        24
+      ],
+      "ctwdIn": [
+        0.5,
+        0.625
+      ],
+      "publishedCtwdMm": [
+        12.7,
+        15.9
+      ],
+      "positions": null,
+      "transferMode": null,
+      "units": {
+        "wfs": "in/min",
+        "wfsMMin": "m/min",
+        "volts": "V",
+        "approxAmps": "A",
+        "gasFlow": "CFH and L/min",
+        "ctwd": "in and mm"
+      },
+      "pointType": "One published typical point, approximate current. A point is not a range or a measured user result.",
+      "points": [
+        {
+          "wfs": 500,
+          "wfsMMin": 12.7,
+          "volts": 23,
+          "approxAmps": 210,
+          "deposition": null,
+          "travelSpeed": null
+        }
+      ],
+      "applicability": "Exact SuperGlaze 5356 nominal 3/64 in (manufacturer nominal 1.2 mm), GMAW, 100% argon, DCEP and published CTWD. Web row gives no position, base-metal grade/temper, thickness, joint, travel, bead size, machine or transfer-mode conditions. Do not borrow these from another publication or classification-only example.",
+      "sourceChecks": [
+        {
+          "url": "https://qacd10.lincolnelectric.com/en-GB/Products/superglaze5356_gmaw",
+          "section": "Typical Operating Procedures, same 1.2 mm row; Conformance",
+          "result": "Same 500 in/min / 12.7 m/min, 23.0 V, approximately 210 A and applicability. Regional web copy corroborates transcription but is not a distinct publication for averaging."
+        },
+        {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/3353e67959b74173b336498aface1f3f?v=d5d4eabf#page=64",
+          "edition": "Aluminum GMAW Welding Guide, C8.100 issue 01/16; issue visually checked on PDF p. 70 back cover",
+          "section": "Table 6-3, printed p. 64 / PDF p. 64, 5356 3/64 CV 1/4 horizontal fillet row",
+          "result": "Actual sheet visually inspected. Separate historical example: nominal 3/64 (1.2 mm), CV, 1/4 in (6.4 mm) material, horizontal fillet, 500 in/min, 208 A, 23 V, 1/4 in weld size, one pass, travel 27.1 in/min. Base alloy/temper and row-specific gas/CTWD are not stated on this sheet. Do not attach the product web conditions to this row, copy its travel to the web point, or average its 208 A with the web point's approximate 210 A."
+        }
+      ],
+      "publicationComparison": {
+        "distinctComparableRangeCount": 0,
+        "webTablePublicationCount": 1,
+        "calculatedAverage": null,
+        "reason": "No multi-publication comparable endpoint ranges. Regional copies deduplicated; historical guide is a separate joint/mode-specific point with incomplete matching conditions. Missing endpoints remain unknown."
+      },
+      "fieldObservation": {
+        "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=5352",
+        "section": "5356 help, Jonnie Fraz, June 12-14, 2014 (dates as displayed)",
+        "reported": "Contributor reported 3/64 5356 at 400 in/min and 23 V on 1/4 in 6063 tube, poor initial fusion and smoke/spatter, later identifying SuperGlaze and machine mode 75, straight spray. Later diameter wording also says .045; gas was typed as 25 cfm. Keep diameter wording and gas-unit uncertainty; do not silently convert that report into 25 CFH.",
+        "independentCheck": "400 in/min converts to 10.16 m/min and is 20% below the web point's 500 in/min. This is only an arithmetic comparison. The page is not a machine-program validation or proof of the cause of the reported defect. Do not infer current at 400 in/min, adopt another contributor's adjustment, or promote the reported start settings as verified guidance."
+      },
+      "fieldChecklist": [
+        "Confirm spool trade name, classification and nominal diameter from the label; keep 3/64 in distinct from a literal .045 in entry unless the manufacturer explicitly maps that size.",
+        "Verify argon, DCEP and the contact-tip-to-work reference surface. CTWD is not free electrode extension or nozzle setback.",
+        "Show the published row as a reference beside the operator's entries. An exact voltage or feed alone is insufficient to match the full condition set; unknown position/mode conditions remain visible.",
+        "For a cold-start complaint retain the actual machine program, start/ramp settings, gas units, base alloy/temper, thickness, joint, cleaning and observed fusion. Use equipment-specific troubleshooting and the governing WPS; this row alone cannot diagnose or approve the weld."
+      ],
+      "independentCheck": "Python Fraction arithmetic checks exact size, feed, CTWD and training wire/gas quantities. Factual conversion inputs are independent of arc-current inference. Calculated gas volume includes arc time only; purge, leaks and flowmeter conditions excluded.",
+      "workedTests": [
+        {
+          "input": "3/64 in x 25.4 mm/in",
+          "expected": 1.190625,
+          "actual": 1.190625,
+          "passed": true
+        },
+        {
+          "input": "500 in/min x 0.0254 m/in",
+          "expected": 12.7,
+          "actual": 12.7,
+          "passed": true
+        },
+        {
+          "input": "5/8 in CTWD x 25.4 mm/in, before rounding",
+          "expected": 15.875,
+          "actual": 15.875,
+          "passed": true
+        },
+        {
+          "input": "Forum-reported 400 in/min converted to m/min",
+          "expected": 10.16,
+          "actual": 10.16,
+          "passed": true
+        },
+        {
+          "input": "Training 30 arc seconds at published 500 in/min; wire length in inches, not deposited mass",
+          "expected": 250,
+          "actual": 250,
+          "passed": true
+        },
+        {
+          "input": "(500-400)/500 x 100, percent difference in feed only",
+          "expected": 20,
+          "actual": 20,
+          "passed": true
+        },
+        {
+          "input": "Training 40 CFH x 30/3600 h, gas volume in cubic feet, no purge allowance",
+          "expected": 0.3333333333333333,
+          "actual": 0.3333333333333333,
+          "passed": true
+        }
+      ],
+      "accessNotes": "Web retrieval exposed both original publisher regional tables and the complete linked guide; screenshot inspected PDF pp. 64 and 70. A direct curl attempt to the US product URL returned HTTP 403, although the web tool retrieved the table. Subsequent local HTML extraction lacked a file; no product-info PDF URL or publication date inferred. Guide and forum retrieval succeeded. No three targeted source failures.",
+      "reuse": "Original explanation and worked examples, short factual row extraction. Link to publisher guide and forum; no third-party page image or drawing reproduced.",
+      "limitations": "Manufacturer reference only, not a qualified WPS or a universal ER5356 recommendation. No automatic equipment settings, interpolation, current inference, deposition, travel, duty or rotary speed from this point. Do not combine with steel C25 guidance, SuperGlaze 5356 Plus or generic Miller aluminum ranges. Web publication date, position and mode remain unknown. Synthetic quantities are not field measurements.",
+      "readiness": "Historical guide CV row and arc-energy arithmetic checked December19 for reference review. Original product web table still inaccessible; stored web point remains excluded from calculator guidance. No app or release claimed.",
+      "review20261217": {
+        "objective": "P2-S-12: repair existing #160 exact nominal-size/single-point applicability and source-access holds, without new product research.",
+        "fieldQuestion": "Can a literal .045-inch spool or400IPM/23V input inherit the stored3/64 SuperGlaze5356 operating point?",
+        "priorVerification": {
+          "status": "independently validated",
+          "verifiedOn": "2026-12-13",
+          "readiness": "Research handoff for product-specific offline index / Welding Settings review. Existing app has generic aluminum ranges, not this sourced product row. Integration must retain conditions and missing fields, preserve user inputs and verify exact matching/rejection/offline behavior before publication. Rotary requires separate validated travel or pass geometry; duty requires a machine rating.",
+          "scope": "Original web transcription and seven examples retained as historical evidence, not claimed reverified by current access."
+        },
+        "sources": [
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+            "edition": "Undated product web table",
+            "locator": "Typical Operating Procedures3/64in/nominal1.2mm row",
+            "access": "Initial open returned product page; targeted operating-table find and line-open failed. Current numerical table not independently reverified."
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en-GB/Products/superglaze5356_gmaw",
+            "edition": "Undated regional copy, same publication",
+            "locator": "Typical Operating Procedures",
+            "access": "Initial product-page open succeeded; targeted table find and line-open failed. Not a second endpoint publication."
+          },
+          {
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/3353e67959b74173b336498aface1f3f?v=d5d4eabf#page=64",
+            "edition": "Aluminum GMAW Welding Guide C8.100, issue01/16",
+            "locator": "Actual PDF/printed64 table6-3,5356/3/64/CV/1/4in horizontal fillet row; PDF70issue footer",
+            "access": "Original70-page PDF opened/downloaded; actual sheets64/70 rendered and visually inspected2026-12-17",
+            "sha256": "afe2da21fe9a774f84b677ef0c69ab7b08f8666c9a252c3111b2d62c4cb13694"
+          }
+        ],
+        "integrationHold": {
+          "webPointCalculatorEligible": false,
+          "currentWebTableReverificationRequired": true,
+          "automaticEquipmentSettings": false,
+          "reason": "Keep stored undated web500IPM/23V/~210A reference visibly historical/unreverified in this review. Fresh guide208A/27.1IPM row has its own joint/mode and unknown row-specific gas/CTWD; do not borrow those conditions or transfer travel."
+        },
+        "matchingContract": {
+          "dataCharacter": "Original research-only candidate filter; no app matcher or guidance implemented.",
+          "nominalSize": "3/64in=0.046875in=1.190625mm. Manufacturer nominal1.2mm alias is product/source-specific, not proof a literal .045in or exact1.2mm entry is identical. Preserve source labels and unknown spool identity.",
+          "requiredKeys": [
+            "manufacturer",
+            "exact product",
+            "classification",
+            "process",
+            "nominal-size evidence",
+            "polarity",
+            "gas",
+            "CTWD applicability",
+            "same published voltage/feed point"
+          ],
+          "singlePoint": "400IPM/23V does not match the stored500IPM/23V point. Do not infer current by scale/interpolation, invent ranges or silently fill user inputs.",
+          "uncertainty": "Unknown position/mode remain visible. Even an exact stored-point candidate remains under current-web-reverification hold; known conditions do not establish a WPS or qualified setting.",
+          "averaging": "No comparable endpoint publications. Point values208 and~210A cannot be averaged into209A; regional copies count once. Leave publicationComparison.calculatedAverage=null."
+        },
+        "independentExamples": {
+          "diameter": "At equal wire length, the geometric wire-envelope area/volume ratio of3/64in to literal.045in is625/576=1.085069444 (+8.506944%). This is geometry only, not a deposition/mass/efficiency model.",
+          "wire": "30synthetic arc seconds consume250in at500IPM versus200in at400IPM;20%less feed length, not20%less current.",
+          "gas": "If the reported25cfm were literal,30seconds gives12.5ft³. If25CFH were intended,30seconds gives5/24ft³. Factor60difference shows why the unknown unit cannot be silently corrected. Neither rate is recommended.",
+          "sourceComparison": "The fresh2016 guide row has208A; historical stored web point~210A. Their2A arithmetic difference does not establish a conflict-resolution average or common current limit."
+        },
+        "communityRecheck": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=5352",
+          "locator": "Jonnie Fraz opening postJune12,2014; follow-upsJune13at9:59pm andJune14at3:47pm (displayed times)",
+          "accessedOn": "2026-12-17",
+          "reported": "Contributor reported400IPM/23V and initial fusion trouble, first3/64wire and later .045/mode75/straight-spray wording; later identified Lincoln SuperGlaze. Gas typed25cfm without space. A different contributor's3/64/.048 andpulse-on-pulse report is not attributed to Jonnie.",
+          "disposition": "Retain all diameter/gas-unit/machine-program uncertainty. No diagnosis, current inference, advice from replies or reported setting promoted. Independent geometry/feed/gas-unit arithmetic only."
+        },
+        "fieldChecklist": [
+          "Read the actual spool label before selecting a nominal alias. Preserve a literal.045 entry instead of silently changing it to3/64.",
+          "Display source point and applicability beside the operator's inputs; never overwrite an unmatched400IPM query with500IPM.",
+          "Keep guide joint/mode/position/travel separate from the undated web point. Missing row-specific gas/CTWD cannot be supplied from another publication.",
+          "Record gas-flow unit exactly as reported and seek clarification if ambiguous; do not reinterpret CFM as CFH.",
+          "Reopen the original web operating table before releasing numerical guidance; preserve all current access holds and original source dates."
+        ],
+        "sourceFailures": [
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+            "tool": "web find Typical Operating",
+            "attempt": 1,
+            "error": "Internal Error(); URL not accessible via this tool"
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en-GB/Products/superglaze5356_gmaw",
+            "tool": "web find500",
+            "attempt": 1,
+            "error": "Internal Error(); URL not accessible via this tool"
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+            "tool": "web open line350 retry",
+            "attempt": 2,
+            "error": "Internal Error(); URL not accessible via this tool"
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en-GB/Products/superglaze5356_gmaw",
+            "tool": "web open line270 retry",
+            "attempt": 2,
+            "error": "Internal Error(); URL not accessible via this tool"
+          }
+        ],
+        "sourceNextStep": "Obtain a readable current original operating-table view or dated manufacturer sheet before releasing the historical web point for calculator guidance. No guessed PDF URL, publication date or replacement settings.",
+        "independentCheck": {
+          "command": "python /tmp/w02/check.py",
+          "count": 28,
+          "result": "PASS",
+          "reproductionPython": "from fractions import Fraction as F\nfrom pathlib import Path\nimport json\nout=[]\ndef check(name,inputs,e,a):\n if isinstance(a,F):a=str(a)\n assert a==e,(name,e,a)\n out.append(dict(name=name,input=json.dumps(inputs,sort_keys=True),expected=e,actual=a,passed=True))\nfor name,inputs,e,a in [\n ('3/64 exact inch',{},'3/64',F('0.046875')),\n ('3/64 exact mm',{'mmPerIn':25.4},'381/320',F(3,64)*F('25.4')),\n ('literal .045 mm',{},'1143/1000',F('.045')*F('25.4')),\n ('diameter difference inch',{},'3/1600',F(3,64)-F('.045')),\n ('diameter ratio',{},'25/24',F(3,64)/F('.045')),\n ('wire-envelope area ratio',{},'625/576',(F(3,64)/F('.045'))**2),\n ('wire-envelope area difference percent',{},'1225/144',((F(3,64)/F('.045'))**2-1)*100),\n ('500IPM metric',{},'127/10',500*F('.0254')),\n ('400IPM metric',{},'254/25',400*F('.0254')),\n ('500IPM thirty-second wire inch',{},'250',F(500,2)),\n ('400IPM thirty-second wire inch',{},'200',F(400,2)),\n ('feed difference percent',{},'20',F(500-400,500)*100),\n ('25CFM thirty-second gas ft3',{},'25/2',25*F(30,60)),\n ('25CFH thirty-second gas ft3',{},'5/24',25*F(30,3600)),\n ('gas unit ratio',{},'60',(25*F(30,60))/(25*F(30,3600))),\n ('guide current versus stored web current, no averaging',{},'2',F(210-208))]:check(name,inputs,e,a)\n# Historical stored-reference candidate matching only, never automatic guidance.\ndef candidate(q):\n for k,v in dict(manufacturer='Lincoln Electric',product='SuperGlaze 5356',classification='ER5356',process='GMAW',gas='100% Ar',polarity='DCEP').items():\n  if q.get(k)!=v:return 'reject mismatch or unknown'\n if q.get('diameter') not in ['3/64 in','1.2 mm manufacturer nominal']:return 'reject diameter'\n if q.get('wfs')!=500 or q.get('volts')!=23:return 'reject unmatched point; no interpolation'\n if q.get('ctwd') is None:return 'hold missing CTWD'\n if not F(1,2)<=F(str(q['ctwd']))<=F(5,8):return 'reject CTWD'\n return 'stored candidate only; current web verification hold'\nb=dict(manufacturer='Lincoln Electric',product='SuperGlaze 5356',classification='ER5356',process='GMAW',gas='100% Ar',polarity='DCEP',diameter='3/64 in',wfs=500,volts=23,ctwd=.5)\nfor change,e in [({},'stored candidate only; current web verification hold'),({'diameter':'1.2 mm manufacturer nominal'},'stored candidate only; current web verification hold'),({'diameter':'.045 in'},'reject diameter'),({'diameter':None},'reject diameter'),({'diameter':'1.2 mm exact'},'reject diameter'),({'wfs':400},'reject unmatched point; no interpolation'),({'volts':24},'reject unmatched point; no interpolation'),({'polarity':'DCEN'},'reject mismatch or unknown'),({'gas':'75% Ar / 25% CO2'},'reject mismatch or unknown'),({'product':'SuperGlaze 5356 Plus'},'reject mismatch or unknown'),({'ctwd':None},'hold missing CTWD'),({'ctwd':.375},'reject CTWD')]:\n q={**b,**change};check('reference applicability',q,e,candidate(q))\nPath('/tmp/w02/results.json').write_text(json.dumps(out,indent=2)+'\\n');print(f'{len(out)}/{len(out)} independent checks passed')\nprint('geometric area increase percent',float(F(1225,144)))\n",
+          "cases": [
+            {
+              "name": "3/64 exact inch",
+              "input": "{}",
+              "expected": "3/64",
+              "actual": "3/64",
+              "passed": true
+            },
+            {
+              "name": "3/64 exact mm",
+              "input": "{\"mmPerIn\": 25.4}",
+              "expected": "381/320",
+              "actual": "381/320",
+              "passed": true
+            },
+            {
+              "name": "literal .045 mm",
+              "input": "{}",
+              "expected": "1143/1000",
+              "actual": "1143/1000",
+              "passed": true
+            },
+            {
+              "name": "diameter difference inch",
+              "input": "{}",
+              "expected": "3/1600",
+              "actual": "3/1600",
+              "passed": true
+            },
+            {
+              "name": "diameter ratio",
+              "input": "{}",
+              "expected": "25/24",
+              "actual": "25/24",
+              "passed": true
+            },
+            {
+              "name": "wire-envelope area ratio",
+              "input": "{}",
+              "expected": "625/576",
+              "actual": "625/576",
+              "passed": true
+            },
+            {
+              "name": "wire-envelope area difference percent",
+              "input": "{}",
+              "expected": "1225/144",
+              "actual": "1225/144",
+              "passed": true
+            },
+            {
+              "name": "500IPM metric",
+              "input": "{}",
+              "expected": "127/10",
+              "actual": "127/10",
+              "passed": true
+            },
+            {
+              "name": "400IPM metric",
+              "input": "{}",
+              "expected": "254/25",
+              "actual": "254/25",
+              "passed": true
+            },
+            {
+              "name": "500IPM thirty-second wire inch",
+              "input": "{}",
+              "expected": "250",
+              "actual": "250",
+              "passed": true
+            },
+            {
+              "name": "400IPM thirty-second wire inch",
+              "input": "{}",
+              "expected": "200",
+              "actual": "200",
+              "passed": true
+            },
+            {
+              "name": "feed difference percent",
+              "input": "{}",
+              "expected": "20",
+              "actual": "20",
+              "passed": true
+            },
+            {
+              "name": "25CFM thirty-second gas ft3",
+              "input": "{}",
+              "expected": "25/2",
+              "actual": "25/2",
+              "passed": true
+            },
+            {
+              "name": "25CFH thirty-second gas ft3",
+              "input": "{}",
+              "expected": "5/24",
+              "actual": "5/24",
+              "passed": true
+            },
+            {
+              "name": "gas unit ratio",
+              "input": "{}",
+              "expected": "60",
+              "actual": "60",
+              "passed": true
+            },
+            {
+              "name": "guide current versus stored web current, no averaging",
+              "input": "{}",
+              "expected": "2",
+              "actual": "2",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": \"3/64 in\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "stored candidate only; current web verification hold",
+              "actual": "stored candidate only; current web verification hold",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": \"1.2 mm manufacturer nominal\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "stored candidate only; current web verification hold",
+              "actual": "stored candidate only; current web verification hold",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": \".045 in\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "reject diameter",
+              "actual": "reject diameter",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": null, \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "reject diameter",
+              "actual": "reject diameter",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": \"1.2 mm exact\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "reject diameter",
+              "actual": "reject diameter",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": \"3/64 in\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 400}",
+              "expected": "reject unmatched point; no interpolation",
+              "actual": "reject unmatched point; no interpolation",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": \"3/64 in\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 24, \"wfs\": 500}",
+              "expected": "reject unmatched point; no interpolation",
+              "actual": "reject unmatched point; no interpolation",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": \"3/64 in\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEN\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "reject mismatch or unknown",
+              "actual": "reject mismatch or unknown",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": \"3/64 in\", \"gas\": \"75% Ar / 25% CO2\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "reject mismatch or unknown",
+              "actual": "reject mismatch or unknown",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.5, \"diameter\": \"3/64 in\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356 Plus\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "reject mismatch or unknown",
+              "actual": "reject mismatch or unknown",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": null, \"diameter\": \"3/64 in\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "hold missing CTWD",
+              "actual": "hold missing CTWD",
+              "passed": true
+            },
+            {
+              "name": "reference applicability",
+              "input": "{\"classification\": \"ER5356\", \"ctwd\": 0.375, \"diameter\": \"3/64 in\", \"gas\": \"100% Ar\", \"manufacturer\": \"Lincoln Electric\", \"polarity\": \"DCEP\", \"process\": \"GMAW\", \"product\": \"SuperGlaze 5356\", \"volts\": 23, \"wfs\": 500}",
+              "expected": "reject CTWD",
+              "actual": "reject CTWD",
+              "passed": true
+            }
+          ],
+          "limits": "After at least three actual targeted source failures, executed bounded independent geometry, unit and synthetic matching checks. Sixteen arithmetic plus twelve candidate tests. No app, machine, offline or physical-phone test."
+        },
+        "preservation": "Retain all original record evidence, seven worked examples and conflicts. Status/readiness changes scoped to current web-access hold; original status/readiness recorded above. All22main settings records/backlog and other top-level data preserved.",
+        "intendedConsumer": "Consumables index historical product details and future Welding Settings candidate/hold display. Formula evidence can support wire-consumption and unit-reference cards, not current inference, travel/RPM/duty calculations.",
+        "rights": "Original explanation and factual arithmetic; link-only sources, no manufacturer table image, forum image or full text redistributed.",
+        "state": "Submitted research repair pending integration; not merged/live. App/control/cache unchanged."
+      },
+      "volumeBasisReview20261218": {
+        "objective": "P2-S-12: attempt to repair existing #160 web-table access hold, then execute bounded original geometry check after three actual product-source failures.",
+        "accessedOn": "2026-12-18",
+        "webTableReverified": false,
+        "sourceFailures": [
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+            "attempt": 1,
+            "method": "Web open",
+            "error": "Internal Error; URL https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314 is not accessible via this tool.",
+            "nextStep": "Integration/research must reopen the original current operating table through an authorized publisher route or retain the existing guidance hold; a catalog link is not a verified row."
+          },
+          {
+            "url": "https://www.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+            "attempt": 1,
+            "method": "Web open",
+            "error": "Internal Error; URL https://www.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314 is not accessible via this tool.",
+            "nextStep": "Integration/research must reopen the original current operating table through an authorized publisher route or retain the existing guidance hold; a catalog link is not a verified row."
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en-GB/Products/superglaze5356_gmaw",
+            "attempt": 1,
+            "method": "Web open",
+            "error": "Internal Error; URL https://qacd10.lincolnelectric.com/en-GB/Products/superglaze5356_gmaw is not accessible via this tool.",
+            "nextStep": "Integration/research must reopen the original current operating table through an authorized publisher route or retain the existing guidance hold; a catalog link is not a verified row."
+          },
+          {
+            "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b8",
+            "attempt": 1,
+            "method": "Web open",
+            "error": "Internal Error; URL https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b8 is not accessible via this tool.",
+            "nextStep": "Use an accessible authorized NIST unit-definition copy for documentary corroboration; do not claim this failed page was inspected."
+          },
+          {
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+            "attempt": 1,
+            "method": "Web open",
+            "error": "Internal Error; URL https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf is not accessible via this tool.",
+            "nextStep": "Use an accessible authorized NIST unit-definition copy for documentary corroboration; do not claim this failed page was inspected."
+          }
+        ],
+        "successfulSources": [
+          {
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/3353e67959b74173b336498aface1f3f?v=d5d4eabf#page=64",
+            "edition": "Lincoln Aluminum GMAW Welding Guide C8.100, issue01/16",
+            "section": "Actual PDF/printed64,Table6-3; issuefooterPDF70 of70",
+            "access": "Original70page PDF opened; actualp64 screenshot inspected and p70 issuefooter read December18",
+            "scope": "3/64in5356 guide-row nominal-size context only. Guide is a separate joint/mode-specific source, not current web500IPM/23V/~210A revalidation. No missing gas/CTWD/travel conditions borrowed."
+          },
+          {
+            "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=5352",
+            "edition": "June12–14,2014 as displayed",
+            "section": "Jonnie Fraz openingJune12 1:39am and follow-upJune13 9:59pm;SuperGlaze confirmationJune14 3:47pm",
+            "access": "Actual posts reopened/read December18",
+            "reported": "Contributor reports400IPM/23V,first3/64in wording,later .045 and machine-mode75,gas written25cfm. These are reported settings and inconsistent labels, not calibrated measurements or verified process guidance.",
+            "check": "Use400in/min only as a reported factual input for original conditional geometry;30seconds is a synthetic duration. Product identity/actual wire diameter/machine program and gas units cannot be corrected from arithmetic."
+          }
+        ],
+        "originalFormula": {
+          "formula": "Circular fed-wire volume = pi*d^2/4 * WFS * seconds/60; volume ratio at equal feed and time = (d1/d2)^2.",
+          "variables": "d in inches; WFS in inches/min; duration in seconds; volume in in^3. Independent SI witness uses mm and mm^3 with exact25.4mm/in.",
+          "assumptions": "Ideal round,constant-diameter wire; two named nominal labels are treated as exact hypothetical diameters solely for the comparison. Real wire tolerance/shape/measurement,actual feed calibration and deposition efficiency unknown.",
+          "limits": "Fed-wire geometry is not deposited weld volume, mass, amperage, heat input, transfer mode, travel speed, machine duty or a production yield. No density chosen and no corrected WFS recommended. No manufacturer nominal1.2mm label substituted as measured diameter."
+        },
+        "workedExample": {
+          "input": "Reported400IPM with hypothetical30s arc-on; compare ideal diameters3/64in andliteral.045in.",
+          "expected": "Feed200in. d1/d2=25/24; volume ratio625/576=1.0850694444. .045 model understates3/64 nominal volume7.84% using3/64 as denominator;3/64 volume exceeds.045 model8.50694444% using.045 as denominator.",
+          "actual": "Feed200in; volumes0.3451456772742693 and0.3180862561759666in^3; ratiosandpercentagesagree. Independentmm^3 geometry agrees within1e-30mm^3 numerical tolerance.",
+          "passed": true
+        },
+        "independentCheck": {
+          "command": "python /tmp/c14/check.py",
+          "reproductionPython": "from fractions import Fraction as F\nfrom decimal import Decimal as D,getcontext\nimport json\ngetcontext().prec=40\npi=D('3.141592653589793238462643383279502884')\nout=[]\ndef check(n,a,e,tol=D(0)):\n ok=abs(a-e)<=tol if isinstance(a,D) and isinstance(e,D) else a==e\n assert ok,(n,a,e)\n out.append(dict(description=n,expected=str(e),actual=str(a),passed=ok))\nd1=F(3,64);d2=F('0.045')\ncheck('exact nominal diameter ratio',d1/d2,F(25,24))\ncheck('nominal circular area ratio',(d1/d2)**2,F(625,576))\ncheck('area percent greater than literal .045',((d1/d2)**2-1)*100,F(1225,144))\ncheck('percent underprediction using literal .045 for 3/64',(1-(d2/d1)**2)*100,F(196,25))\ncheck('3/64 exact mm',d1*F('25.4'),F('1.190625'))\ncheck('literal .045 exact mm',d2*F('25.4'),F('1.143'))\ncheck('nominal manufacturer1.2mm not exact diameter',d1*F('25.4')==F('1.2'),False)\ndef dec(x):return D(x.numerator)/D(x.denominator)\ndef volume(d,wfs,seconds):return pi*dec(d)**2/D(4)*D(wfs)*D(seconds)/D(60)\nv1=volume(d1,400,30);v2=volume(d2,400,30)\ncheck('30second feed length, in',F(400)*F(30,60),F(200))\ncheck('30second nominal3/64 wire volume in3/pi',F(200)*d1*d1/4,F(225,2048))\ncheck('30second literal.045 wire volume in3/pi',F(200)*d2*d2/4,F(81,800))\ncheck('volume ratio equals area ratio',v1/v2,dec(F(625,576)),D('1e-35'))\nmm=dec(d1*F('25.4'));feedmm=D(400)*D('25.4')*D(30)/D(60)\nvmm3=pi*mm**2/D(4)*feedmm\ncheck('independent mm3 geometry conversion',vmm3,v1*D('25.4')**3,D('1e-30'))\nprint(json.dumps(dict(passed=len(out),total=len(out),checks=out,nominalWireVolumeIn3=str(v1),literalWireVolumeIn3=str(v2)),indent=2))\n",
+          "count": 12,
+          "passed": true,
+          "expected": "12/12 PASS",
+          "actual": "12/12 PASS",
+          "checks": [
+            {
+              "description": "exact nominal diameter ratio",
+              "expected": "25/24",
+              "actual": "25/24",
+              "passed": true
+            },
+            {
+              "description": "nominal circular area ratio",
+              "expected": "625/576",
+              "actual": "625/576",
+              "passed": true
+            },
+            {
+              "description": "area percent greater than literal .045",
+              "expected": "1225/144",
+              "actual": "1225/144",
+              "passed": true
+            },
+            {
+              "description": "percent underprediction using literal .045 for 3/64",
+              "expected": "196/25",
+              "actual": "196/25",
+              "passed": true
+            },
+            {
+              "description": "3/64 exact mm",
+              "expected": "381/320",
+              "actual": "381/320",
+              "passed": true
+            },
+            {
+              "description": "literal .045 exact mm",
+              "expected": "1143/1000",
+              "actual": "1143/1000",
+              "passed": true
+            },
+            {
+              "description": "nominal manufacturer1.2mm not exact diameter",
+              "expected": "False",
+              "actual": "False",
+              "passed": true
+            },
+            {
+              "description": "30second feed length, in",
+              "expected": "200",
+              "actual": "200",
+              "passed": true
+            },
+            {
+              "description": "30second nominal3/64 wire volume in3/pi",
+              "expected": "225/2048",
+              "actual": "225/2048",
+              "passed": true
+            },
+            {
+              "description": "30second literal.045 wire volume in3/pi",
+              "expected": "81/800",
+              "actual": "81/800",
+              "passed": true
+            },
+            {
+              "description": "volume ratio equals area ratio",
+              "expected": "1.085069444444444444444444444444444444444",
+              "actual": "1.085069444444444444444444444444444444445",
+              "passed": true
+            },
+            {
+              "description": "independent mm3 geometry conversion",
+              "expected": "5655.924302816796190296525739487300937925",
+              "actual": "5655.924302816796190296525739487300937923",
+              "passed": true
+            }
+          ]
+        },
+        "integrationHold": "Current web table remains unverified; do not enable stored500IPM/23V/~210A point, infer current at400IPM, interpolate/extrapolate, create new endpoints or average points. No density/deposition/rotary/duty guidance added. Existing exact nominal-size matching and all unknowns remain. This geometry example may be reviewed for a future reference explanation only.",
+        "intendedConsumer": "Wire & Electrode Index / Welding Settings and later wire-quantity explanations. No current app consumer of this stable ID found; integration owns exactmatch/rejection/input/save/offline testing and release. No app or physical-device test performed.",
+        "preservation": "All original target fields,seven original examples,28-check review20261217 and prior failure history retained; no claim of rerunning those28checks. All currentmain23settingsrecords/backlog unchanged. Only knowledge/settings.json changes on an isolated currentmain tree.",
+        "rights": "Original geometry explanation/tests and source links only. No publisher sheet/table image/forum post/photo reproduced. Operating table is not a dimensioned fabrication drawing."
+      },
+      "review20261219": {
+        "objective": "P2-S-12. Preserve the distinct joint-specific CV guide row and independently check its arc-energy arithmetic while the original product web table remains inaccessible.",
+        "verifiedOn": "2026-12-19",
+        "accessHold": "Original web operating-table access remains blocked. Search snippets reproduce values but do not establish successful live page inspection. Do not remove the stored web point hold or infer unknown web travel, position or mode.",
+        "source": {
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/3353e67959b74173b336498aface1f3f?v=d5d4eabf#page=64",
+          "edition": "Lincoln Aluminum GMAW Welding Guide C8.100 issue01/16",
+          "section": "Actual printed/PDF p64 of70, Table6-3, 5356 /3/64 /CV /1/4 /Horz. /Fillet row; issue footer on p70.",
+          "sha256": "afe2da21fe9a774f84b677ef0c69ab7b08f8666c9a252c3111b2d62c4cb13694",
+          "inspection": "TLS curl HTTP200,3300317bytes; actual sheet visually checked and PDF text independently extracted."
+        },
+        "formulaSource": {
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/c6c88b1a1fd5495c9a6c9fe887750379?v=41bf5aa5#page=38",
+          "edition": "Lincoln Submerged Arc Welding Guide, publication date not independently verified in this occurrence",
+          "section": "Printed p38, Section2.8 Heat Input. Only the dimensional V×I×60/(1000×travel) formula used. No SAW settings transferred to aluminum.",
+          "scope": "Treat V×I as a steady represented arc-power proxy for this CV row. Integrated instantaneous power requires waveform measurements. No thermal efficiency or net workpiece heat assumed."
+        },
+        "historicalRow": {
+          "source": "C8.100-0116:table6-3:p64",
+          "filler": "5356",
+          "diameter": "3/64 nominal",
+          "process": "CV",
+          "thicknessIn": 0.25,
+          "position": "Horizontal",
+          "joint": "Fillet",
+          "currentA": 208,
+          "voltageV": 23,
+          "wfsIpm": 500,
+          "travelIpm": 27.1,
+          "passes": 1,
+          "weldSizeIn": 0.25,
+          "pointId": "lincoln-c8100-0116-t63-5356-364-cv-horizontal-quarter",
+          "baseAlloyTemper": null,
+          "rowSpecificGas": null,
+          "rowSpecificFlow": null,
+          "ctwdIn": null,
+          "polarityFromThisRow": null,
+          "equipmentProgram": null,
+          "valueType": "historical joint-specific manufacturer example",
+          "consumerEligibility": "historical reference and arithmetic only; not a generic production setting"
+        },
+        "originalFormula": {
+          "arcEnergyKjIn": "voltageV ×currentA ×60 /(1000 ×travelIpm)",
+          "arcTimeSeconds": "60 ×assumedWeldLengthIn /travelIpm",
+          "fedWireIn": "wfsIpm ×arcTimeSeconds /60",
+          "energyKjMm": "energyKjIn /25.4",
+          "netWorkpieceHeat": "unknown; efficiency not supplied",
+          "limits": "Twelve-inch length is a training assumption, not the source test length. Arc time excludes setup, starts/stops and cleaning. Fed wire is not deposited volume or mass. Do not use simple V×I for an unspecified pulse waveform."
+        },
+        "workedExample": {
+          "assumedWeldLengthIn": 12,
+          "currentA": 208,
+          "voltageV": 23,
+          "travelIpm": 27.1,
+          "wfsIpm": 500,
+          "powerProxyKw": 4.784,
+          "arcEnergyKjIn": 10.591881918819189,
+          "arcEnergyKjMm": 0.41700322515036176,
+          "arcSeconds": 26.568265682656826,
+          "fedWireIn": 221.4022140221402,
+          "netWorkpieceHeat": null
+        },
+        "checks": [
+          {
+            "description": "CV electrical power proxy",
+            "input": "23 V × 208 A /1000",
+            "expected": "4.784 kW",
+            "actual": "4.784 kW",
+            "passed": true
+          },
+          {
+            "description": "Arc energy per inch",
+            "input": "60 ×23×208 /(1000×27.1)",
+            "expected": "14352/1355",
+            "actual": "14352/1355",
+            "passed": true
+          },
+          {
+            "description": "Twelve-inch arc time",
+            "input": "12 in /27.1 in/min ×60",
+            "expected": "7200/271",
+            "actual": "7200/271",
+            "passed": true
+          },
+          {
+            "description": "Wire length over twelve inches",
+            "input": "500 in/min ×time/60",
+            "expected": "60000/271",
+            "actual": "60000/271",
+            "passed": true
+          },
+          {
+            "description": "Metric travel conversion",
+            "input": "27.1 in/min ×25.4 mm/in",
+            "expected": "688.34",
+            "actual": "688.34",
+            "passed": true
+          },
+          {
+            "description": "Energy unit conversion",
+            "input": "kJ/in divided by25.4",
+            "expected": "14352/34417",
+            "actual": "14352/34417",
+            "passed": true
+          },
+          {
+            "description": "Wire-to-weld length ratio",
+            "input": "500 /27.1",
+            "expected": "5000/271",
+            "actual": "5000/271",
+            "passed": true
+          },
+          {
+            "description": "Exact historical arithmetic context",
+            "input": {
+              "source": "C8.100-0116:table6-3:p64",
+              "filler": "5356",
+              "diameter": "3/64 nominal",
+              "process": "CV",
+              "thicknessIn": 0.25,
+              "position": "Horizontal",
+              "joint": "Fillet",
+              "currentA": 208,
+              "voltageV": 23,
+              "wfsIpm": 500,
+              "travelIpm": 27.1,
+              "passes": 1,
+              "weldSizeIn": 0.25
+            },
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "description": "Reject changed source",
+            "input": {
+              "source": "stored-web-point",
+              "filler": "5356",
+              "diameter": "3/64 nominal",
+              "process": "CV",
+              "thicknessIn": 0.25,
+              "position": "Horizontal",
+              "joint": "Fillet",
+              "currentA": 208,
+              "voltageV": 23,
+              "wfsIpm": 500,
+              "travelIpm": 27.1,
+              "passes": 1,
+              "weldSizeIn": 0.25
+            },
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "description": "Reject changed process",
+            "input": {
+              "source": "C8.100-0116:table6-3:p64",
+              "filler": "5356",
+              "diameter": "3/64 nominal",
+              "process": "Pulse",
+              "thicknessIn": 0.25,
+              "position": "Horizontal",
+              "joint": "Fillet",
+              "currentA": 208,
+              "voltageV": 23,
+              "wfsIpm": 500,
+              "travelIpm": 27.1,
+              "passes": 1,
+              "weldSizeIn": 0.25
+            },
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "description": "Reject changed currentA",
+            "input": {
+              "source": "C8.100-0116:table6-3:p64",
+              "filler": "5356",
+              "diameter": "3/64 nominal",
+              "process": "CV",
+              "thicknessIn": 0.25,
+              "position": "Horizontal",
+              "joint": "Fillet",
+              "currentA": 210,
+              "voltageV": 23,
+              "wfsIpm": 500,
+              "travelIpm": 27.1,
+              "passes": 1,
+              "weldSizeIn": 0.25
+            },
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "description": "Reject changed diameter",
+            "input": {
+              "source": "C8.100-0116:table6-3:p64",
+              "filler": "5356",
+              "diameter": ".045 literal",
+              "process": "CV",
+              "thicknessIn": 0.25,
+              "position": "Horizontal",
+              "joint": "Fillet",
+              "currentA": 208,
+              "voltageV": 23,
+              "wfsIpm": 500,
+              "travelIpm": 27.1,
+              "passes": 1,
+              "weldSizeIn": 0.25
+            },
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "description": "Reject changed position",
+            "input": {
+              "source": "C8.100-0116:table6-3:p64",
+              "filler": "5356",
+              "diameter": "3/64 nominal",
+              "process": "CV",
+              "thicknessIn": 0.25,
+              "position": "Vertical-up",
+              "joint": "Fillet",
+              "currentA": 208,
+              "voltageV": 23,
+              "wfsIpm": 500,
+              "travelIpm": 27.1,
+              "passes": 1,
+              "weldSizeIn": 0.25
+            },
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "description": "Reject changed travelIpm",
+            "input": {
+              "source": "C8.100-0116:table6-3:p64",
+              "filler": "5356",
+              "diameter": "3/64 nominal",
+              "process": "CV",
+              "thicknessIn": 0.25,
+              "position": "Horizontal",
+              "joint": "Fillet",
+              "currentA": 208,
+              "voltageV": 23,
+              "wfsIpm": 500,
+              "travelIpm": null,
+              "passes": 1,
+              "weldSizeIn": 0.25
+            },
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "description": "Reject equipment guidance intent",
+            "input": {
+              "source": "C8.100-0116:table6-3:p64",
+              "filler": "5356",
+              "diameter": "3/64 nominal",
+              "process": "CV",
+              "thicknessIn": 0.25,
+              "position": "Horizontal",
+              "joint": "Fillet",
+              "currentA": 208,
+              "voltageV": 23,
+              "wfsIpm": 500,
+              "travelIpm": 27.1,
+              "passes": 1,
+              "weldSizeIn": 0.25
+            },
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "independentMethod": "Fraction arithmetic using both energy-per-time and direct energy-per-length routes. Metric speed and energy independently computed in coherent units. Seven numeric equalities plus exact-context/rejection checks executed.",
+        "communityReview": {
+          "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=5352",
+          "section": "Jonnie Fraz June12–14,2014 posts reopened",
+          "reported": "Reported feed/voltage and setup remain contributor statements. No matching current/travel pair was reported. Neither the historical guide CV row nor unavailable web point establishes the cause of the reported start defect."
+        },
+        "integrationHandoff": "Keep guide and stored web point visibly separate, including208A versus approximately210A. Do not average them. Formulas & Reference may use the explicitly labeled historical arithmetic example after review. Welding Settings and rotary/duty consumers must not inherit guide travel into the unverified web record. Unknown gas, CTWD and other row conditions remain unresolved.",
+        "drawingAccess": "Table6-3 supplies named joint/position, material thickness and weld size but is not a dimensioned spool or tap drawing. No pipe drawing check relevant to this consumable-row arithmetic objective.",
+        "reuse": "Source links, factual inputs and original explanations only; no publisher sheet or forum attachment reproduced.",
+        "sourceFailures": [
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+            "method": "web open",
+            "attempt": 1,
+            "error": "Internal Error; URL not accessible via this tool"
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+            "method": "web open retry",
+            "attempt": 2,
+            "error": "Internal Error; URL not accessible via this tool"
+          },
+          {
+            "url": "https://www.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+            "method": "web open",
+            "attempt": 1,
+            "error": "Internal Error; URL not accessible via this tool"
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030314",
+            "method": "TLS curl",
+            "attempt": 1,
+            "error": "HTTP403 Forbidden; curl exit22"
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED030312",
+            "method": "web open alternate package",
+            "attempt": 1,
+            "error": "Internal Error; URL not accessible via this tool"
+          }
+        ],
+        "nextSourceStep": "Integration should obtain a readable original product table or dated manufacturer sheet for the exact 3/64 nominal wire and conditions. Until then retain the hold. Readable guide is a distinct publication with unmatched conditions."
+      },
+      "readiness20261218": "Research repair: original guide and independent nominal/unit matching checked; current web operating-table reinspection remains held. No calculator guidance or automatic setting from stored web point until original table is reverified."
     }
   ],
   "backlog": [
