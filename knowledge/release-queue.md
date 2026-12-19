@@ -1,5 +1,13 @@
 # Release evidence and next reviews · December 19, 2026
 
+## Current manual review · Oklahoma vessel handoff #170
+
+User-requested P6-C-02 release candidate only. Includes existing #170, record ok-pressure-vessel-entry-service-2025; preserves all15main Codes records and2backlog entries. Accessible primary agency compilation and21replayed documentary/pressure checks support this scoped reference subset. Official OAC portal returned403 and its candidate titlePDF failed; exact job edition/full BPVC remain held. No app consumer, equipment setting or operating approval.
+
+Original170head e00371fb passed Reference50545303745 and Field50545303739; actual project logs154desktop+154Android passed. Necessary access-status/control corrections create a new final head requiring both new CI logs. [Actual final-head, expected-SHA merge, push and public verification](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7876948633) remain authoritative. Candidate text never predeclares unrun outcomes.
+
+Queue37 at selection. Included170 only at direct user request; held outside this objective:159(shared-return),164/185(readers),181(fire-watch),188(marine),139(general),204(FabCOR app),179(extension evidence). This is not a compatible batch merely because some share a register. No superseded closures. Next Codes159, general139; consumables integration reviews204/179 and older eligible evidence with160source hold retained. All schedules and audits unchanged.
+
 ## Recovery snapshot on main `30bd5471ff506b98cc77d2a1caeb1444d8326154`
 
 #133 is merged and public. The hydronics register contains all 20 records. The PR passed Reference 50502687091 and Field 50502687109. Pages and main push Reference passed, with push Field 50504469194 running at snapshot. Use [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) for final logs and any newer release. Do not merge #133 again.
