@@ -15,6 +15,12 @@ Open queue 37 → 36 before this recovery PR. The 34 register-only comparisons y
 | Manual record reconciliation | #171, #173, #189, #190, #191 | Existing evidence changed. Inspect each three-way diff separately and retain conflicts. The append-only helper refused all five. |
 | App integration | #180 Tools, #193 procedure records | Resolve existing favorites failures on #180 and review #193 against current saved forms and tests. Neither belongs in a register batch. |
 
+## December 19 calculator candidate · P2-S-12
+
+The isolated v2.184 development candidate consumes the existing verified FabCOR 86R .045 record in Welding Settings. Shared paired-row rendering supports both Lincoln 71 and FabCOR with explicit reviewed profiles and fail-closed metadata/numeric checks. Exact C10/DCEP/flat-horizontal/¾ in CTWD and 35–50 cfh context required, with an explicit table-reference purpose. Unknown mode is disclosed. No pulse or short-circuit pairing, interpolation, thickness scaling, automatic setpoints, travel or duty data added. Existing record values remain unchanged.
+
+Candidate offline tests cover all five tuples, changed/unknown conditions, unsupported gas and polarity, exact flow endpoints, stale-result clearing, selection restoration and prior notes. Review the complete consumables results and both CI logs on the final head before release. The 12 development occurrence submits this candidate for a later applicable integration window. Existing chart and H4 index work remain separate, and no research PR is closed.
+
 ## First calculator handoff after gates · P2-S-12
 
 Use `hobart-fabcor86r-045-c10-paired-20261015` from settings blob `3946876b1dfd0ca52510f6edc99fde78e7c0f91c` as a coverage check. Verify the latest blob and [Hobart revision 261015, pp. 1–2](https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabcor86R.pdf#page=2) before publication.
