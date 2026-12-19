@@ -1,4 +1,4 @@
-# Trades Reference Assistant — operating protocol (December 13, 2026)
+# Trades Reference Assistant — operating protocol (December 19, 2026)
 
 This operational file consolidates current instructions; knowledge/README.md remains the research submission gate; knowledge/punchlist.md is the priority and historical evidence register; knowledge/research-sources.md is the candidate source directory. Completed historical release handoffs are evidence, not recurring work. Integration owns these control files. Do not change schedule, domain ownership, weekly audit or unrelated tasks.
 
@@ -40,6 +40,39 @@ The fewer-than-10-open-PR target is a review trigger, never permission to skip a
 - Each integration entry reports arrivals, verified releases, actual queue before/after, oldest reviewed eligible handoff, test/source holds and the next candidate. Update current punchlist labels from confirmed merge/push/live evidence; retain dated history. A candidate is not delivered. Scheduler completion, manual work and scheduled productive outcomes remain separate; do not backfill the manual December 15 09:00 implementation as an additional scheduled release.
 
 The December 15 recovery inventory initially contained 50 heads: 46 had both prior-head CI checks green and 47 were behind reviewed main. These are dated observations, not current eligibility claims. Refresh them rather than repeatedly starting new discretionary branches. Restore normal discretionary expansion as the queue returns below target, subject to the unchanged priority and release rules.
+
+## Accelerated review procedure · P8-002b
+
+Use the existing integration hours. For a ready single PR, keep its branch and finish the gate. For conflicts or potential batches, start with the oldest eligible handoff and write down the one field question the release answers. Check related heads concurrently for compatible evidence. Exclude and log every hold individually. A failed or unrelated item must not keep the verified subset waiting. Never mix stream ownership or weaken a check for speed.
+
+### Prepare a register change
+
+From a clean, isolated checkout of freshly resolved main, use Python 3, Git and Node. Keep the plan outside the checkout. A dry run for one or more additions uses `python3 scripts/reconcile.py /tmp/plan.json`. Example input shape with placeholders to replace from current GitHub reads follows.
+
+```json
+{
+  "main": "<full current main commit>",
+  "domain": "procedures",
+  "question": "Which crack measurement and uncertainty control the disposition?",
+  "items": [
+    {"pr": 139, "head": "<full reviewed PR head>", "id": "phmsa-195230-onshore-crack-disposition"}
+  ]
+}
+```
+
+- The helper reads public GitHub metadata, compares current main to each head, and extracts only the new record from its merge base. It checks the exact head blob, preserves the current register text and validates the complete proposed tree in a temporary clone. A green preview proves structural compatibility only. Review the reverse comparison, all dependencies and any disagreement with GitHub's historical PR file count. For edits, stacked work, changed backlogs, collisions, mixed files or uncertain dependencies, isolate the hold and reconcile manually.
+- For each verified item add a `review` object with the same `question`, `approved` set to true, and nonblank `source` (URL, edition and page), `applicability`, `check` (inputs and expected vs actual) and `dependencies` (including inherited changes and conflict disposition). Never mark an unresolved item approved. Use `--export /tmp/reviewed-batch` with a new directory. The proposal and `review.json` map each PR, head, merge base, record and blob to the reviewed result. Nothing is pushed, closed or merged.
+- Refresh main, the target blob and every head before applying. Discard stale proposals. Review the exact resulting diff in isolation, preserve distinct sources and conflicts, update the control files and rerun `node scripts/validate-reference.cjs`. Use one isolated combined PR for multiple verified handoffs serving that question. Link proof for each distinct change before any superseded closure under the release gate.
+
+### Finish the same release while checks run
+
+Use `python3 scripts/follow_release.py pull_request HEAD_SHA --minutes 20` or equivalent connector reads. After an expected-head merge, use `python3 scripts/follow_release.py push MERGE_SHA --minutes 20`. These read-only checks stop at the requested bound, a failure or completion. Exit 0 means the selected workflow summaries succeeded, 1 indicates pending or missing results, and 2 flags failed or ambiguous results. Resolve tool errors and unknowns explicitly. Use the printed job IDs for actual log reads. A summary alone never authorizes merge or proves deployment.
+
+Use the waiting time for independent checks and release proof on this same objective. Inspect Reference validation and both Field app tests project logs, counts and the required browser-tests result. Both projects must cover the complete Playwright configuration without skips. For historical unsplit runs inspect the combined log. Refresh both directions and exact refs, then finish an eligible release in this occurrence when possible. Read main push logs and compare deployed HTTP bytes with the merged blobs. Run the affected offline workflow for app releases. If time expires, pass exact IDs and remaining steps to the next eligible slot rather than reopening the PR or restarting green checks.
+
+### Calculator handoff
+
+After required gates, prioritize verified records missing an app consumer. Check existing offline search, charts and calculator behavior first. Record exact IDs, conditions, source-row keys, the gap, a positive case and mismatched-condition controls in the release queue. At 08 extend the shared offline index, at 12 use the same reviewed data in Welding Settings, and at 03/22 review the coherent consumables release. Preserve input, saved records, exact pairs, separate estimates and the averaging SOP. Extend rotary or duty calculations only with the needed independent evidence. Keep Codes separate.
 
 ## Finalize before full CI · P8-002b
 
