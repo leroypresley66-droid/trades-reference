@@ -1,4 +1,29 @@
-# Release evidence and next reviews · December 19, 2026 · general integration
+# Release evidence and next reviews · December 19, 2026
+
+## Recovery snapshot on main `30bd5471ff506b98cc77d2a1caeb1444d8326154`
+
+#133 is merged and public. The hydronics register contains all 20 records. The PR passed Reference 50502687091 and Field 50502687109. Pages and main push Reference passed, with push Field 50504469194 running at snapshot. Use [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) for final logs and any newer release. Do not merge #133 again.
+
+Open queue 37 → 36 before this recovery PR. The 34 register-only comparisons yielded 29 structurally valid single additions and five edits. The other two PRs change the app. Refresh all heads and source evidence before using this snapshot. No superseded closures.
+
+| Existing owner | Handoff | Action before release |
+|---|---|---|
+| General | #139 crack disposition | Oldest outstanding general review. On head `89e5aa030ba2c161f59a43ab1c5a475f790c4bc8` current-main comparison isolates one procedures addition, while the historical PR lists 34 files. Verify original regulation, measurements, retained uncertainty and ancestry. Preview only, proposed blob `b4ca339905ce55efeb1c4924625935f900f424ff`. |
+| Codes | #159 shared return | Oldest Codes review. Check construction scope and ratings. Keep the independent library separate. |
+| Codes batch candidate | #164 and #185 historical reader page coverage | Joint preview preserved both records, 70 total and 33/33 mutation checks. Recheck publisher contents, exact editions, missing pages and access boundaries. Hold #185 until its prior Android spool timeout is cleared. Ship the verified subset only. |
+| Consumables | #160 SuperGlaze 5356 | Original operating point still needs direct verification. Keep unavailable values out of guidance and proceed to other eligible handoffs. |
+| Manual record reconciliation | #171, #173, #189, #190, #191 | Existing evidence changed. Inspect each three-way diff separately and retain conflicts. The append-only helper refused all five. |
+| App integration | #180 Tools, #193 procedure records | Resolve existing favorites failures on #180 and review #193 against current saved forms and tests. Neither belongs in a register batch. |
+
+## First calculator handoff after gates · P2-S-12
+
+Use `hobart-fabcor86r-045-c10-paired-20261015` from settings blob `3946876b1dfd0ca52510f6edc99fde78e7c0f91c` as a coverage check. Verify the latest blob and [Hobart revision 261015, pp. 1–2](https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabcor86R.pdf#page=2) before publication.
+
+- **Already available.** On the v2.183 tree in a 360 × 800 offline browser, searching `FabCOR 86R .045` returned the existing C10 chart. All five current, voltage and deposition rows matched. The chart rejected 239 and 726 IPM, and marked 495 IPM as an interpolated estimate. A prior note survived. The separate C15 certificate examples remain distinct.
+- **08 index.** Adding `H4` to that query returned zero cards. Reuse the chart and attach reviewed exact classification, edition and row IDs. Check for one precise result without duplicate cards. Preserve the generic family search and the separate MC-6 product.
+- **12 settings.** The reviewed paired-record adapter currently admits Lincoln 71 only. Make it reusable. Test FabCOR 86R E70C-6M H4, .045 in, MCAW, DCEP, 90% Ar / 10% CO₂, flat or horizontal, ¾ in CTWD with published gas flow conditions. Check 570 IPM → 350 A, 30 V, 15.6 lb/h. Reject mismatched product, C15, C25, DCEN, diameter, position or CTWD and unknown required conditions. Never promote intermediate estimates to published pairs. Preserve inputs, notes and offline saves. This handoff supplies no machine duty rating or travel speed.
+
+## Previous 09 review · historical candidate before #133 merged
 
 Reviewed main `c4286d17468cbf3b6eb259a16c5cba8058a8fc45`;37 open PRs. Previous #158 is merged/public reference evidence and BOTH push workflows passed (Reference50496077082, Field50496077042 actual308passed). #157 also completed. Neither is an active merge instruction.
 

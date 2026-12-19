@@ -7,7 +7,11 @@ on:
 permissions:
   contents: read
 jobs:
-  browser-tests:
+  browser-project:
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop-chromium, android-mobile-emulation]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -17,13 +21,39 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - run: npm test
+      - name: Check project coverage
+        env:
+          PROJECTS: ${{ toJSON(strategy.job-total) }}
+          PROJECT_INDEX: ${{ strategy.job-index }}
+          PROJECT: ${{ matrix.project }}
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const names = require('./playwright.config.cjs').projects.map(p => p.name);
+          assert.equal(names.length, Number(process.env.PROJECTS));
+          assert.equal(names[Number(process.env.PROJECT_INDEX)], process.env.PROJECT);
+          JS
+      - run: npm test -- --project="${{ matrix.project }}"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: field-test-report
+          name: field-test-report-${{ matrix.project }}
           path: |
             playwright-report/
             test-results/
           if-no-files-found: ignore
           retention-days: 14
+
+  # Preserve the required check name. A skipped, cancelled or failed leg blocks it.
+  browser-tests:
+    needs: browser-project
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every browser project
+        env:
+          RESULT: ${{ needs.browser-project.result }}
+        run: test "$RESULT" = success
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s scripts -p 'test_*.py'
