@@ -1,5 +1,21 @@
 # Trades Reference Assistant master punch list
 
+## December 20 · FabCOR calculator applicability repair · P2-S-12
+
+Reused #205 for one coherent FabCOR index/settings handoff on fresh main053c44d178dfaf138faecdc70149c9e089fb8886. The shared adapter now binds its unknown-transfer wording to an explicit null transfer mode and requires published-point character/page metadata before displaying the reviewed rows. Changed/missing applicability, field-observation substitution and null rows remain unavailable rather than becoming published settings or aborting the register loop. Checks are reusable profile data; no new source values, interpolation, travel/duty inference or storage changes.
+
+Candidate v2.185/cache2185; not merged/live. Existing #205 full-classification lookup and exact-tuple/source guards retained. Current main release proof and every knowledge register retained. Original Hobart PDF261015 actual sheet2 inspected; cached web text exposes older250721 and is not counted as another comparable publication. Actual source attempts, independent checks, offline/browser results and final CI/head mapping are in issue20. Release requires both new exact-head logs and normal03/22 gates; do not reuse the former head's green checks. Queue33 before, no newPR or closure. Preserve independent Codes, all schedules and weekly/December10/20 reviews.
+
+---
+
+## December 20 · FabCOR full-classification index candidate · P2-S-12
+
+Candidate v2.185/cache v2185 makes the existing reviewed FabCOR 86R .045 C10 chart searchable by E70C-6M H4, MCAW, diameter, polarity, flat/horizontal and optional Hobart/FabCOR name. The shared adapter upgrades an existing chart only when source URL, process, diameter, gas and every paired tuple match the reviewed record. Chart count remains38; MC-6 remains a distinct comparison. The reviewed FabCOR card shows five source rows, exact context/unknown transfer mode and direct publication link; its family interpolation control is replaced by reference-only rows. Other chart interpolation remains intact. No equipment/input transfer, extra gas rows or register changes.
+
+Submitted development, not merged/live. Final CI/release evidence belongs to issue20. Exact source/tuple mismatches withhold this classification binding. Acceptance: phone offline search, correct five tuples, C25/C15/H4R/wrong-diameter/position/polarity rejection, unchanged selections/notes and existing MC-6/FabCOR calculator behavior. #204 already merged; this is its separate index follow-up. Integration at03/22 reviews and publishes through unchanged gates. Preserve the historical queue and all scheduled work.
+
+---
+
 ## December 20 · Part195 crack-disposition reference release · P2-W-08 / P8-002b
 
 Existing #139 is reconciled on current main for a reference-only publication. StableID phmsa-195230-onshore-crack-disposition preserves the strict greater-than8percent removal trigger in its confirmed new-onshore Part195 subset, independent interval/rounding checks and separate disposition/qualification holds. Actual eCFR195.230/200/228/214/222/234/3 and official2025annual195.230 XML reopened;48Fraction/Decimal/unit checks passed. All8main procedure records/backlog retained, plus this original handoff. App/cache remainsv2.184/v2184; no new app consumer, welding approval, calculator or input/storage change. Exact API/ASME normative access and job-edition/disposition evidence stay unresolved; no edition substitution.

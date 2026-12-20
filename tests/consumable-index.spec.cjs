@@ -1,5 +1,67 @@
 const {test, expect} = require('@playwright/test');
 
+test('FabCOR full classification lookup stays exact offline on a phone', async ({page,context}) => {
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('/index.html');
+  const notes=[{text:'Preserve existing spool welding note'}];
+  await page.evaluate(value=>localStorage.setItem('notes',JSON.stringify(value)),notes);
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await expect(page.locator('#consumableCount')).toHaveText('38 matching charts');
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  await page.locator('#industrialThickness').selectOption('3/8 in');
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  await page.locator('#browseConsumables').click();
+  const query=page.locator('#consumableQuery');
+  const cards=page.locator('#consumableResults details:visible');
+  await query.fill('E70C-6M H4 MCAW .045 C10 DCEP');
+  await expect(cards).toHaveCount(2); // MC-6 and FabCOR retain distinct provenance.
+  for(const good of ['FabCOR E70C-6M H4 MCAW .045 C10 DCEP flat',
+    'Hobart FabCOR 1.2mm 90/10 horizontal', 'FabCOR .045in H4']) {
+    await query.fill(good);await expect(cards).toHaveCount(1);
+  }
+  await cards.locator('summary').click();
+  await expect(cards).toContainText('35–50 cfh');
+  await expect(cards).toContainText('Transfer mode unknown');
+  await expect(cards).toContainText('no interpolation');
+  await expect(cards.locator('tbody tr')).toHaveCount(5);
+  const expected=[[240,200,24,6],[340,250,26,8.7],[420,300,28,11.2],[570,350,30,15.6],[725,400,33,19.8]];
+  expect(await cards.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(c=>Number(c.textContent))))).toEqual(expected);
+  await expect(cards.locator('a')).toHaveAttribute('href',/Fabcor86R.pdf#page=2$/);
+  await expect(cards.locator('input,button')).toHaveCount(0);
+  expect(await cards.evaluate(c=>c.scrollWidth<=c.clientWidth+1)).toBe(true);
+  for(const bad of ['H4R','H8','C25','C15','DCEN','AC','.052','1.2in','.045mm','vertical','overhead','pulse','SAW']) {
+    await query.fill('FabCOR H4 '+bad);await expect(cards).toHaveCount(0);
+  }
+  await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
+  await page.reload();
+  await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('notes')))).toEqual(notes);
+});
+
+for (const mismatch of ['source','tuple']) test('FabCOR classification search rejects changed ' + mismatch, async ({page}) => {
+  await page.route('**/knowledge/settings.json',async route=>{
+    const response=await route.fetch();const doc=await response.json();
+    const record=doc.records.find(r=>r.id==='hobart-fabcor86r-045-c10-paired-20261015');
+    if(mismatch==='tuple')record.operatingPoints[3].voltageV=31;
+    else record.sourceUrl='https://example.com/unreviewed.pdf';
+    await route.fulfill({response,json:doc});
+  });
+  await page.goto('/index.html');
+  await expect(page.locator('#consumableCount')).toHaveText('38 matching charts');
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  await page.locator('#browseConsumables').click();
+  await page.locator('#consumableQuery').fill('FabCOR H4 .045');
+  await expect(page.locator('#consumableResults details:visible')).toHaveCount(0);
+});
+
 test('offline wire search and interpolation preserve the settings form', async ({page, context}) => {
   await page.goto('/index.html');
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
@@ -410,7 +472,7 @@ test('MC-6 offline lookup separates published rates and keeps the pulsed example
   await page.locator('#browseConsumables').click();
   const query = page.locator('#consumableQuery');
   const cards = page.locator('#consumableResults details:visible');
-  await query.fill('E70C-6M H4 MCAW .045 C10 DCEP');
+  await query.fill('MC-6 E70C-6M H4 MCAW .045 C10 DCEP');
   await expect(cards).toHaveCount(1);
   await cards.locator('summary').click();
   for (const value of ['Metalshield MC-6', '90% Ar / 10% CO2', '200 in/min (5.1 m/min)',
@@ -554,3 +616,36 @@ test('malformed reviewed wire data stays unavailable in Welding Settings', async
   await expect(page.locator('#recResult')).toContainText('record is unavailable');
   await expect(page.locator('#recResult table')).toHaveCount(0);
 });
+
+for (const mutation of ['pulse','missing-mode','field-value','missing-page','null-row']) {
+  test('FabCOR calculator holds changed publication applicability: ' + mutation, async ({page}) => {
+    const errors=[]; page.on('pageerror', e=>errors.push(e.message));
+    await page.route('**/knowledge/settings.json', async route => {
+      const response=await route.fetch(); const doc=await response.json();
+      const r=doc.records.find(r=>r.id==='hobart-fabcor86r-045-c10-paired-20261015');
+      if(mutation==='pulse') r.transferMode='pulsed spray';
+      if(mutation==='missing-mode') delete r.transferMode;
+      if(mutation==='field-value') r.operatingPoints[0].valueType='reported field observation';
+      if(mutation==='missing-page') delete r.operatingPoints[0].sourcePage;
+      if(mutation==='null-row') r.operatingPoints[0]=null;
+      await route.fulfill({response,json:doc});
+    });
+    await page.goto('/index.html');
+    await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+    await page.locator('#tabs [data-tab="welding"]').click();
+    await page.locator('#weldSettingsCard').evaluate(c=>c.open=true);
+    for(const [id,value] of [['industrialProcess','MCAW'],['industrialMaterial','Carbon steel'],
+      ['industrialThickness','3/8 in'],['indWire','E70C-6M H4 .045 in · FabCOR 86R'],
+      ['indGas','90% Ar / 10% CO2'],['indPol','DCEP'],['indPos','Flat'],['indCTWD','3/4 in']])
+      await page.locator('#'+id).selectOption(value);
+    await page.locator('#indTableUse').evaluate(el=>el.closest('details').open=true);
+    await page.locator('#indTableUse').selectOption('reference');
+    await page.locator('#indTableFlow').fill('45');
+    await page.getByRole('button',{name:'Calculate starting settings',exact:true}).click();
+    await expect(page.locator('#recResult')).toContainText('record is unavailable');
+    await expect(page.locator('#recResult table')).toHaveCount(0);
+    expect(errors).toEqual([]);
+    await expect(page.locator('#indWire')).toHaveValue('E70C-6M H4 .045 in · FabCOR 86R');
+    await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
+  });
+}
