@@ -3265,6 +3265,1247 @@
         },
         "readiness": "Research evidence only for Mechanical circuit head / Formulas & Reference; no new app consumer or offline/device tests. Integration must preserve the distinction between design-target paths and synthetic unthrottled equivalent-length illustration, reject undeclared assumptions and preserve existing inputs/saves. All prior record fields/reviews/conflicts and main records retained."
       }
+    },
+    {
+      "id": "P5-M-07-pump-hydraulic-shaft-electrical-power",
+      "roadmapId": "P5-M-07",
+      "type": "Pump power boundaries and efficiency field check",
+      "sourceUrl": "https://www.energy.gov/sites/default/files/2014/05/f16/pumplcc_1001.pdf#page=8",
+      "edition": "DOE/GO-102001-1190, January 2001; Hydraulic Institute / Europump / U.S. DOE executive summary",
+      "section": "Printed p.6 / PDF p.8, Energy Costs; Figure 2 printed p.12 / PDF p.14; publication/date PDF p.19",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "fieldQuestion": "Which power belongs to the water, pump shaft, and electrical supply, and can a nameplate alone establish the operating load?",
+      "coverage": {
+        "purpose": "breadth",
+        "family": "pump power and efficiency",
+        "selection": "Morning P5-M-04 covered boiler flow; recent evening handoffs covered radiant tubing, chiller commissioning and cooling towers. No pump-power record or pending PR matched this objective; current Mechanical horsepower control uses torque/rpm only."
+      },
+      "applicability": "Steady incompressible liquid at a known operating point. Total differential pump head, actual flow, density and operating-point efficiencies must share a basis. Educational estimates, not motor selection or an operating authorization.",
+      "units": "US gpm, ft of pumped fluid, SG dimensionless, mechanical hp; SI m3/s, m3/h, m, kg/m3, W and kW. Efficiencies are fractions, not percentages.",
+      "formulas": {
+        "hydraulicHp": "Q_gpm * H_ft * SG / 3960 (conventional approximate US coefficient)",
+        "shaftHp": "hydraulicHp / etaPump",
+        "electricalEquivalentHp": "shaftHp / etaMotor (direct drive with other losses excluded)",
+        "hydraulicW": "rho_kg_m3 * g_m_s2 * Q_m3_s * H_m",
+        "electricalW": "hydraulicW / (etaPump * etaMotor)",
+        "wireToWaterEfficiency": "etaPump * etaMotor for the stated two-loss model",
+        "variables": {
+          "Q": "Actual volume flow; US gallon basis for 3960.",
+          "H": "Total differential pump head at that flow; not discharge gauge pressure alone or building height by default.",
+          "rho": "Supplied fluid density at operating temperature.",
+          "g": "Supplied gravitational acceleration; worked SI example uses 9.80665 m/s2.",
+          "SG": "Fluid specific gravity using a documented reference density.",
+          "etaPump": "Hydraulic output divided by pump shaft input at the operating point.",
+          "etaMotor": "Mechanical motor output divided by electrical motor input at that load."
+        }
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://handbook.ashrae.org/Handbooks/S24/IP/s24_ch44/s24_ch44_ip.aspx",
+          "edition": "ASHRAE Handbook 2024 HVAC Systems and Equipment, IP, Chapter 44",
+          "section": "Sections 7 Pump Power and 8 Pump Efficiency, equations 3-5",
+          "scope": "Hydronic water power, 3960 convention, specific-gravity correction and operating-point pump efficiency; no current code-adoption claim."
+        }
+      ],
+      "sourceCoefficientNote": "DOE prints metric divisor 366 for Q in m3/h, H in m and output kW. Preserve that published coefficient separately; do not silently identify it with rho=1000 kg/m3 and g=9.80665 m/s2. At Q=36 m3/h, H=10 m those bases give 0.983606557 kW versus 0.980665 kW (about 0.300% difference). Neither rounded convention is an exact unit identity; do not average the results.",
+      "communityLead": {
+        "sourceUrl": "https://www.eng-tips.com/threads/pump-and-motor.526090/",
+        "section": "Snickster, January 22, 2025, reply #13; Thuba replies #1 and #11 January 21",
+        "reported": "Thuba reported installing a 3.7 kW motor on a pump described as 5.5 kW and later reported smoke. Snickster used rounded 132 ft, 40 gpm, SG 1 and an assumed 50% pump efficiency to obtain about 2.7 shaft hp.",
+        "independentCheck": "132*40/(3960*0.5)=2.666666667 hp, rounding to 2.7. Arithmetic passes; assumed efficiency and rounded nameplate interpretation do not validate the real operating point or diagnose damage. Using 9 m3/h, 40 m, supplied rho=1000 and g=9.80665 gives 0.980665 hydraulic kW; at assumed etaPump=.5, shaft is 1.96133 kW, not electrical input. Motor/drive losses remain separate.",
+        "rights": "Link only; do not reproduce contributor attachments. No actual pump curve, measured flow or measured efficiency was verified."
+      },
+      "drawingEvidence": {
+        "publisher": "Hydraulic Institute / Europump / U.S. DOE",
+        "sourceUrl": "https://www.energy.gov/sites/default/files/2014/05/f16/pumplcc_1001.pdf#page=14",
+        "drawingNumber": "Figure 2, Sketch of pumping system in which the control valve fails",
+        "revision": "January 2001 publication; separate drawing revision not stated",
+        "sheet": "Printed p.12 / PDF p.14 of 19",
+        "units": "Text m3/h and rounded US gpm; tank marked 2.0 bar",
+        "inspection": "Actual rendered sheet inspected. Schematic shows storage tank, pump, heat exchanger, FCV and pressure tank; example text compares 110 with intended 80 m3/h. 110/80=1.375, a 37.5% excess in the example design flow. This does not establish the actual operating flow.",
+        "missing": "No pipe dimensions, elevations, fitting schedule or material list. Tank pressure reference and total pump head are not fixed by the sketch. No cut length, fitting count or shaft load can be established from it.",
+        "reuse": "Publicly readable publisher PDF; redistribution permission for the drawing not established. Retain link only; original guidance below."
+      },
+      "originalFieldChecklist": [
+        "Label the power boundary: liquid output, shaft input, or electrical input.",
+        "Record simultaneous flow and differential total head, fluid/temperature/density, speed and impeller; retain the exact pump curve and measured operating point.",
+        "Use load-specific pump and motor efficiencies. A missing efficiency stays unknown; 60%/90% examples are training inputs, not defaults.",
+        "Account for drives, couplings and auxiliaries separately when present; avoid double-counting losses already included in measured input.",
+        "A motor nameplate states a rating; it is not measured absorbed power. Do not select a motor or diagnose overload from this arithmetic alone."
+      ],
+      "limitations": "No approved pump/motor sizing, electrical current, power factor, NPSH, allowable operating region or glycol efficiency correction. Efficiencies must be greater than zero and at most one; reject missing/invalid inputs. Training zero-flow result is algebra only, not permission to dead-head a pump.",
+      "readiness": "Evidence ready for integration review. Proposed original three-boundary formula card belongs to stand-alone Formulas & Reference with a Mechanical link; no app/control edits or UI delivery in this research submission. Integration must add validation, provenance, unit and offline saved-record tests before publication.",
+      "workedTests": [
+        {
+          "description": "Hydraulic power",
+          "expected": 2.525252525,
+          "actual": 2.525252525,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 100,
+            "headFt": 100,
+            "SG": 1
+          }
+        },
+        {
+          "description": "Pump shaft with etaPump .60",
+          "expected": 4.208754209,
+          "actual": 4.208754209,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 100,
+            "headFt": 100,
+            "SG": 1,
+            "etaPump": 0.6
+          }
+        },
+        {
+          "description": "Motor input with etaMotor .90",
+          "expected": 4.676393565,
+          "actual": 4.676393565,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 100,
+            "headFt": 100,
+            "SG": 1,
+            "etaPump": 0.6,
+            "etaMotor": 0.9
+          }
+        },
+        {
+          "description": "Combined efficiency",
+          "expected": 0.54,
+          "actual": 0.54,
+          "passed": true,
+          "input": {
+            "etaPump": 0.6,
+            "etaMotor": 0.9
+          }
+        },
+        {
+          "description": "Forum rounded-unit shaft check",
+          "expected": 2.666666667,
+          "actual": 2.666666667,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 40,
+            "headFt": 132,
+            "SG": 1,
+            "etaPump": 0.5
+          }
+        },
+        {
+          "description": "Forum metric hydraulic with supplied density",
+          "expected": 0.980665,
+          "actual": 0.980665,
+          "passed": true,
+          "input": {
+            "rhoKgM3": 1000,
+            "gMS2": 9.80665,
+            "flowM3H": 9,
+            "headM": 40
+          }
+        },
+        {
+          "description": "Forum metric shaft at assumed .5",
+          "expected": 1.96133,
+          "actual": 1.96133,
+          "passed": true,
+          "input": {
+            "rhoKgM3": 1000,
+            "gMS2": 9.80665,
+            "flowM3H": 9,
+            "headM": 40,
+            "etaPump": 0.5
+          }
+        },
+        {
+          "description": "DOE printed metric divisor replay",
+          "expected": 0.983606557,
+          "actual": 0.983606557,
+          "passed": true,
+          "input": {
+            "flowM3H": 36,
+            "headM": 10,
+            "SG": 1,
+            "publishedDivisor": 366
+          }
+        },
+        {
+          "description": "Sketch example percent excess",
+          "expected": 37.5,
+          "actual": 37.5,
+          "passed": true,
+          "input": {
+            "designFlowM3H": 110,
+            "intendedFlowM3H": 80
+          }
+        },
+        {
+          "description": "Ideal efficiency both 1",
+          "expected": 2.525252525,
+          "actual": 2.525252525,
+          "passed": true,
+          "input": {
+            "flowUSgpm": 100,
+            "headFt": 100,
+            "SG": 1,
+            "etaPump": 1,
+            "etaMotor": 1
+          }
+        },
+        {
+          "description": "Reject efficiency 0, negative or >1",
+          "expected": "Reject all three",
+          "actual": "Reject all three",
+          "passed": true,
+          "input": {
+            "invalidEfficiencies": [
+              0,
+              -1,
+              1.01
+            ]
+          }
+        }
+      ],
+      "inputBoundaryReview20261219": {
+        "objective": "P5-M-07 breadth: make the existing three-boundary pump-power handoff executable for invalid inputs and explicit power/context boundaries; retain zero-flow algebra separately from an operating-load estimate.",
+        "verifiedOn": "2026-12-19",
+        "fieldQuestion": "Can missing or percentage-form efficiencies, ambiguous head or a zero-flow calculation be treated as measured motor electrical input?",
+        "answer": "No. The original isolated method holds unsupported inputs and contexts. A typed positive-flow reference result still does not verify the supplied operating point, select equipment or diagnose damage.",
+        "sourceChecks": [
+          {
+            "publisher": "Hydraulic Institute / Europump / U.S. DOE",
+            "sourceUrl": "https://www.energy.gov/sites/default/files/2014/05/f16/pumplcc_1001.pdf",
+            "edition": "DOE/GO-102001-1190, January 2001, Executive Summary",
+            "section": "Physical PDF 8 / printed 6 input-power equations; PDF14 / printed12 Figure2; PDF19 publication identification",
+            "accessedOn": "2026-12-19",
+            "httpStatus": 200,
+            "downloadAttempts": 1,
+            "sizeBytes": 688834,
+            "pageCount": 19,
+            "sha256": "048ceaf9d6c1f3e448cffe83ae8d9a1499b3af875fd932d3dfbda229c20c22dc",
+            "actualPagesVisuallyInspected": [
+              8,
+              14,
+              19
+            ],
+            "finding": "The US input-power equation divides by both efficiencies. The printed metric divisor 366 remains a separate approximate convention. Auxiliary/drive losses are not established by the simplified reference."
+          },
+          {
+            "publisher": "ASHRAE",
+            "sourceUrl": "https://handbook.ashrae.org/Handbooks/S24/IP/s24_ch44/s24_ch44_ip.aspx",
+            "edition": "2024 HVAC Systems and Equipment, IP, Chapter44",
+            "section": "7 Pump Power and 8 Pump Efficiency",
+            "access": "Public chapter text reopened; 3960 convention, head/flow definitions and output/input efficiency text checked. No code-adoption, sizing or operating-region requirement extracted."
+          }
+        ],
+        "inputContract": {
+          "numericFields": [
+            "flowUSgpm",
+            "headFt",
+            "SG",
+            "etaPump",
+            "etaMotor"
+          ],
+          "numericRule": "Actual finite int/float values only; booleans, strings, null and nonfinite values held. Positive-flow reference requires Q,H,SG>0 and 0<etaPump,etaMotor<=1. No unit guessing or percent auto-conversion.",
+          "requiredContext": {
+            "headBasis": "total_differential_pump_head",
+            "flowUnits": "US_gpm",
+            "efficiencyUnits": "fraction",
+            "powerBoundary": "direct_drive_motor_input",
+            "pointBasis": "same_operating_point_supplied"
+          },
+          "mode": "positive_flow_reference or explicitly algebra_only. Only algebra_only accepts Q=0 or H=0 and labels its output not an operating load.",
+          "contextLimit": "Tags document the caller-supplied basis; they do not authenticate a measurement or curve. Motor input is not facility wall input with unknown drive, transmission or auxiliary losses. No pump minimum-flow or equipment acceptance threshold invented."
+        },
+        "independentCheck": {
+          "command": "python /tmp/pump-power23-check.py",
+          "variables": "Q in US gpm; H in ft of pumped fluid; SG unitless on documented reference basis; efficiencies as fractions; outputs conventional hp-equivalent.",
+          "formulas": [
+            "hydraulic hp = Q*H*SG/3960",
+            "shaft hp = hydraulic hp/etaPump",
+            "motor-input-equivalent hp = shaft hp/etaMotor",
+            "combined efficiency = etaPump*etaMotor"
+          ],
+          "assumptions": "3960 is the preserved approximate US convention. Supplied training flow/head/SG/efficiencies are illustrative, not actual job or manufacturer operating data. Direct drive; other losses excluded.",
+          "expectedActual": [
+            {
+              "description": "Three power boundaries at supplied same-point inputs",
+              "input": {
+                "flowUSgpm": 100,
+                "headFt": 100,
+                "SG": 1,
+                "etaPump": 0.6,
+                "etaMotor": 0.9,
+                "headBasis": "total_differential_pump_head",
+                "flowUnits": "US_gpm",
+                "efficiencyUnits": "fraction",
+                "powerBoundary": "direct_drive_motor_input",
+                "pointBasis": "same_operating_point_supplied",
+                "mode": "positive_flow_reference"
+              },
+              "expected": {
+                "hydraulicHp": "250/99",
+                "shaftHp": "1250/297",
+                "motorInputEquivalentHp": "12500/2673",
+                "combinedEfficiency": "27/50",
+                "scope": "reference_only_not_equipment_approval"
+              },
+              "actual": {
+                "hydraulicHp": "250/99",
+                "shaftHp": "1250/297",
+                "motorInputEquivalentHp": "12500/2673",
+                "combinedEfficiency": "27/50",
+                "scope": "reference_only_not_equipment_approval"
+              },
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "None"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "''"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "'100'"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "True"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "False"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "nan"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "-inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "-1"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid flowUSgpm",
+              "input": {
+                "field": "flowUSgpm",
+                "value": "0"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "None"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "''"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "'100'"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "True"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "False"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "nan"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "-inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "-1"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid headFt",
+              "input": {
+                "field": "headFt",
+                "value": "0"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "None"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "''"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "'100'"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "True"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "False"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "nan"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "-inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "-1"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid SG",
+              "input": {
+                "field": "SG",
+                "value": "0"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "None"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "''"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "'100'"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "True"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "False"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "nan"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "-inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "-1"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaPump",
+              "input": {
+                "field": "etaPump",
+                "value": "0"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "None"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "''"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "'100'"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "True"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "False"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "nan"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "-inf"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "-1"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold invalid etaMotor",
+              "input": {
+                "field": "etaMotor",
+                "value": "0"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold efficiency above one / unconverted percent",
+              "input": {
+                "field": "etaPump",
+                "value": 1.01
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold efficiency above one / unconverted percent",
+              "input": {
+                "field": "etaPump",
+                "value": 60
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold efficiency above one / unconverted percent",
+              "input": {
+                "field": "etaPump",
+                "value": 90
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold efficiency above one / unconverted percent",
+              "input": {
+                "field": "etaMotor",
+                "value": 1.01
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold efficiency above one / unconverted percent",
+              "input": {
+                "field": "etaMotor",
+                "value": 60
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold efficiency above one / unconverted percent",
+              "input": {
+                "field": "etaMotor",
+                "value": 90
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context headBasis",
+              "input": {
+                "field": "headBasis",
+                "value": "discharge_gauge_only"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context headBasis",
+              "input": {
+                "field": "headBasis",
+                "value": "tank_pressure"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context headBasis",
+              "input": {
+                "field": "headBasis",
+                "value": "building_height"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context headBasis",
+              "input": {
+                "field": "headBasis",
+                "value": null
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context flowUnits",
+              "input": {
+                "field": "flowUnits",
+                "value": "m3/h"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context flowUnits",
+              "input": {
+                "field": "flowUnits",
+                "value": "US_gph"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context flowUnits",
+              "input": {
+                "field": "flowUnits",
+                "value": null
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context efficiencyUnits",
+              "input": {
+                "field": "efficiencyUnits",
+                "value": "percent"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context efficiencyUnits",
+              "input": {
+                "field": "efficiencyUnits",
+                "value": null
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context powerBoundary",
+              "input": {
+                "field": "powerBoundary",
+                "value": "wall_with_unknown_VFD"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context powerBoundary",
+              "input": {
+                "field": "powerBoundary",
+                "value": "nameplate_rating"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context powerBoundary",
+              "input": {
+                "field": "powerBoundary",
+                "value": null
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context pointBasis",
+              "input": {
+                "field": "pointBasis",
+                "value": "nameplate_only"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context pointBasis",
+              "input": {
+                "field": "pointBasis",
+                "value": null
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context mode",
+              "input": {
+                "field": "mode",
+                "value": "production_approval"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Hold unsupported context mode",
+              "input": {
+                "field": "mode",
+                "value": null
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "description": "Both ideal efficiencies",
+              "input": {
+                "etaPump": 1,
+                "etaMotor": 1
+              },
+              "expected": "250/99",
+              "actual": "250/99",
+              "passed": true
+            },
+            {
+              "description": "Ideal pump only",
+              "input": {
+                "etaPump": 1,
+                "etaMotor": 0.9
+              },
+              "expected": "2500/891",
+              "actual": "2500/891",
+              "passed": true
+            },
+            {
+              "description": "Ideal motor only",
+              "input": {
+                "etaPump": 0.6,
+                "etaMotor": 1
+              },
+              "expected": "1250/297",
+              "actual": "1250/297",
+              "passed": true
+            },
+            {
+              "description": "Explicit positive reference scaling",
+              "input": {
+                "field": "SG",
+                "value": 1.1
+              },
+              "expected": "25/9",
+              "actual": "25/9",
+              "passed": true
+            },
+            {
+              "description": "Explicit positive reference scaling",
+              "input": {
+                "field": "flowUSgpm",
+                "value": 25
+              },
+              "expected": "125/198",
+              "actual": "125/198",
+              "passed": true
+            },
+            {
+              "description": "Zero boundary only as labeled algebra",
+              "input": {
+                "field": "flowUSgpm",
+                "mode": "algebra_only"
+              },
+              "expected": [
+                "0",
+                "0",
+                "0",
+                "algebra_only_not_operating_load"
+              ],
+              "actual": [
+                "0",
+                "0",
+                "0",
+                "algebra_only_not_operating_load"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Zero boundary only as labeled algebra",
+              "input": {
+                "field": "headFt",
+                "mode": "algebra_only"
+              },
+              "expected": [
+                "0",
+                "0",
+                "0",
+                "algebra_only_not_operating_load"
+              ],
+              "actual": [
+                "0",
+                "0",
+                "0",
+                "algebra_only_not_operating_load"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Forum rounded example shaft hp; assumed pump efficiency",
+              "input": {
+                "Q_USgpm": 40,
+                "H_ft": 132,
+                "SG": 1,
+                "etaPump": 0.5
+              },
+              "expected": "8/3",
+              "actual": "8/3",
+              "passed": true
+            },
+            {
+              "description": "Independent SI hydraulic kW with supplied density and gravity",
+              "input": {
+                "rhoKgM3": 1000,
+                "gMS2": 9.80665,
+                "Q_m3_h": 9,
+                "H_m": 40
+              },
+              "expected": "0.980665",
+              "actual": "0.980665",
+              "passed": true
+            },
+            {
+              "description": "Independent SI shaft kW with assumed half efficiency",
+              "input": {
+                "hydraulicKW": ".980665",
+                "etaPump": ".5"
+              },
+              "expected": "1.96133",
+              "actual": "1.96133",
+              "passed": true
+            },
+            {
+              "description": "DOE Figure2 design-flow ratio only",
+              "input": {
+                "designM3H": 110,
+                "intendedM3H": 80
+              },
+              "expected": "11/8",
+              "actual": "11/8",
+              "passed": true
+            },
+            {
+              "description": "DOE Figure2 percent design-flow excess; no actual operating flow inferred",
+              "input": {
+                "designM3H": 110,
+                "intendedM3H": 80
+              },
+              "expected": "75/2",
+              "actual": "75/2",
+              "passed": true
+            },
+            {
+              "description": "DOE metric 366 and supplied rho/g convention remain distinct",
+              "input": {
+                "DOE_Qm3H": 36,
+                "H_m": 10,
+                "SG": 1,
+                "rhoKgM3": 1000,
+                "gMS2": 9.80665
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            }
+          ],
+          "passed": 86,
+          "failed": 0,
+          "invalidInputAndContextHolds": 72,
+          "reproductionPython": "import copy,json,math\nfrom fractions import Fraction as F\nfrom decimal import Decimal as D\nfrom pathlib import Path\n\ncontext=dict(flowUSgpm=100,headFt=100,SG=1,etaPump=.6,etaMotor=.9,headBasis='total_differential_pump_head',flowUnits='US_gpm',efficiencyUnits='fraction',powerBoundary='direct_drive_motor_input',pointBasis='same_operating_point_supplied',mode='positive_flow_reference')\ndef finite(v):\n try:return type(v) in (int,float) and math.isfinite(v)\n except (OverflowError,TypeError):return False\ndef power(x):\n if not isinstance(x,dict):return None\n for k in ['flowUSgpm','headFt','SG','etaPump','etaMotor']:\n  if not finite(x.get(k)):return None\n if x['flowUSgpm']<0 or x['headFt']<0 or x['SG']<=0:return None\n if not all(0<x[k]<=1 for k in ['etaPump','etaMotor']):return None\n for k in ['headBasis','flowUnits','efficiencyUnits','powerBoundary','pointBasis']:\n  if x.get(k)!=context[k]:return None\n if x.get('mode') not in ['positive_flow_reference','algebra_only']:return None\n if x['mode']=='positive_flow_reference' and (x['flowUSgpm']==0 or x['headFt']==0):return None\n q,h,sg,ep,em=[F(str(x[k])) for k in ['flowUSgpm','headFt','SG','etaPump','etaMotor']]\n ph=q*h*sg/3960;ps=ph/ep;pe=ps/em\n assert ph<=ps<=pe\n return dict(hydraulicHp=str(ph),shaftHp=str(ps),motorInputEquivalentHp=str(pe),combinedEfficiency=str(ep*em),scope='algebra_only_not_operating_load' if x['mode']=='algebra_only' else 'reference_only_not_equipment_approval')\n\ncases=[]\ndef check(label,inputs,expected,actual):cases.append(dict(description=label,input=inputs,expected=expected,actual=actual,passed=expected==actual))\ncheck('Three power boundaries at supplied same-point inputs',context,dict(hydraulicHp='250/99',shaftHp='1250/297',motorInputEquivalentHp='12500/2673',combinedEfficiency='27/50',scope='reference_only_not_equipment_approval'),power(context))\nfor field in ['flowUSgpm','headFt','SG','etaPump','etaMotor']:\n for bad in [None,'','100',True,False,float('nan'),float('inf'),float('-inf'),-1,0]:\n  x=copy.deepcopy(context);x[field]=bad;check('Hold invalid '+field,{'field':field,'value':repr(bad)},None,power(x))\nfor field in ['etaPump','etaMotor']:\n for bad in [1.01,60,90]:\n  x=copy.deepcopy(context);x[field]=bad;check('Hold efficiency above one / unconverted percent',{'field':field,'value':bad},None,power(x))\nbadcontexts={'headBasis':['discharge_gauge_only','tank_pressure','building_height',None],'flowUnits':['m3/h','US_gph',None],'efficiencyUnits':['percent',None],'powerBoundary':['wall_with_unknown_VFD','nameplate_rating',None],'pointBasis':['nameplate_only',None],'mode':['production_approval',None]}\nfor field,values in badcontexts.items():\n for bad in values:\n  x=copy.deepcopy(context);x[field]=bad;check('Hold unsupported context '+field,{'field':field,'value':bad},None,power(x))\nfor ep,em,label,expected in [(1,1,'Both ideal efficiencies','250/99'),(1,.9,'Ideal pump only','2500/891'),(.6,1,'Ideal motor only','1250/297')]:\n x=copy.deepcopy(context);x.update(etaPump=ep,etaMotor=em);check(label,{'etaPump':ep,'etaMotor':em},expected,power(x)['motorInputEquivalentHp'])\nfor field,value,expected in [('SG',1.1,'25/9'),('flowUSgpm',25,'125/198')]:\n x=copy.deepcopy(context);x[field]=value;check('Explicit positive reference scaling',{'field':field,'value':value},expected,power(x)['hydraulicHp'])\nfor field in ['flowUSgpm','headFt']:\n x=copy.deepcopy(context);x.update({field:0,'mode':'algebra_only'});a=power(x);check('Zero boundary only as labeled algebra',{'field':field,'mode':'algebra_only'},['0','0','0','algebra_only_not_operating_load'],[a['hydraulicHp'],a['shaftHp'],a['motorInputEquivalentHp'],a['scope']])\ncheck('Forum rounded example shaft hp; assumed pump efficiency',{'Q_USgpm':40,'H_ft':132,'SG':1,'etaPump':.5},'8/3',str(F(40)*132/(3960*F(1,2))))\ncheck('Independent SI hydraulic kW with supplied density and gravity',{'rhoKgM3':1000,'gMS2':9.80665,'Q_m3_h':9,'H_m':40},'0.980665',str((D(1000)*D('9.80665')*(D(9)/3600)*40/1000).normalize()))\ncheck('Independent SI shaft kW with assumed half efficiency',{'hydraulicKW':'.980665','etaPump':'.5'},'1.96133',str(D('.980665')/D('.5')))\ncheck('DOE Figure2 design-flow ratio only',{'designM3H':110,'intendedM3H':80},'11/8',str(F(110,80)))\ncheck('DOE Figure2 percent design-flow excess; no actual operating flow inferred',{'designM3H':110,'intendedM3H':80},'75/2',str((F(110,80)-1)*100))\ncheck('DOE metric 366 and supplied rho/g convention remain distinct',{'DOE_Qm3H':36,'H_m':10,'SG':1,'rhoKgM3':1000,'gMS2':9.80665},False,F(36*10,366)==F('0.980665'))\nassert all(c['passed'] for c in cases),[c for c in cases if not c['passed']]\nPath('/tmp/pump-power23-results.json').write_text(json.dumps(cases,indent=2,allow_nan=False)+'\\n')\nprint(str(len(cases))+'/'+str(len(cases))+' PASS; 72 invalid-input/context holds; positive, unity and explicitly algebra-only zero cases; separate source/drawing checks')\nprint(json.dumps(power(context),indent=2))\n",
+          "scriptSha256": "c2bc531d83685b19c10ed2c29df8a53354b681e29bc6e71a4bc902b4641668bf",
+          "firstRunCorrection": "First run failed two text-format comparisons only: 275/99 versus canonical 25/9 and 0.980665 versus 0.980665000. Canonical/normalized expected output fixed; numerical values were equivalent. Final complete rerun passed all86. No source value or application assertion changed."
+        },
+        "originalWorkedExample": {
+          "input": {
+            "flowUSgpm": 100,
+            "headFt": 100,
+            "SG": 1,
+            "etaPump": 0.6,
+            "etaMotor": 0.9
+          },
+          "expectedExact": [
+            "250/99 hydraulic hp",
+            "1250/297 shaft hp",
+            "12500/2673 motor-input-equivalent hp",
+            "27/50 combined efficiency"
+          ],
+          "actualRounded": [
+            "2.525252525 hp",
+            "4.208754209 hp",
+            "4.676393565 hp",
+            "0.54"
+          ],
+          "passed": true,
+          "limits": "Algebraic reference; not observed electrical demand, nameplate output, wall input, motor current, damage diagnosis or sizing approval."
+        },
+        "drawingRecheck": {
+          "publisher": "Hydraulic Institute / Europump / U.S. DOE",
+          "sourceUrl": "https://www.energy.gov/sites/default/files/2014/05/f16/pumplcc_1001.pdf#page=14",
+          "drawingNumber": "Figure2, pumping-system schematic",
+          "revisionDate": "January2001 publication; separate drawing revision not stated",
+          "sheet": "Physical14 of19 / printed12",
+          "units": "m3/h; rounded US gpm; pressure tank2.0bar",
+          "applicability": "Original illustrative diagram, not a dimensioned job spool. No material list, pipe lengths/elevations or complete pump differential-head evidence.",
+          "workedCheck": "110/80=11/8=1.375; excess=(110-80)/80*100=37.5%. Expected and actual exact rational values agree. Text design-flow comparison is not a measured actual flow or pump load. Tank2bar alone is held as a pump-head basis.",
+          "missingDimensions": "No cut-length or fitting-count check possible; no geometry invented.",
+          "reuse": "Link only; publisher figure not redistributed; original checklist and arithmetic only."
+        },
+        "communityRecheck": {
+          "sourceUrl": "https://www.eng-tips.com/threads/pump-and-motor.526090/",
+          "section": "Thuba January21,2025 #1/#11 and Snickster January22 #13",
+          "accessedOn": "2026-12-19",
+          "reported": "Contributor reported a 3.7kW motor on a pump described as5.5kW and smoke. Reply13 assumed50% pump efficiency and used rounded40USgpm/132ft/SG1.",
+          "independentCheck": "40*132/(3960*0.5)=8/3hp, rounds2.7; SI supplied9m3/h,40m,rho1000,g9.80665 gives0.980665hydraulic kW and1.96133shaft kW at assumed0.5. No actual load, suitability, nameplate error or cause of smoke established.",
+          "reuse": "Post link only. No attachment or photograph copied."
+        },
+        "originalFieldChecklist": [
+          "Name the three boundaries before using a number: fluid output, shaft input, motor electrical input.",
+          "Record actual flow and total differential head at the same point; tank pressure or discharge gauge alone is insufficient.",
+          "Record the SG reference and pump/motor efficiency sources. Enter fractions, not an unconverted percentage or an assumed nameplate efficiency.",
+          "Keep zero-flow arithmetic labeled as algebra only; it does not describe real dead-head electrical demand.",
+          "For drives or auxiliaries, retain the unresolved wall-input boundary. Do not infer current, overload cause or motor suitability.",
+          "Retain source, inputs, expected/actual check and unresolved curve/operating limits with the field note."
+        ],
+        "deliveryStatus": "Submitted research repair in reused PR186; no app/control files changed, no merge/publication/offline app test. Integration owns the future Formulas & Reference card and Mechanical consumer.",
+        "remainingGaps": [
+          "No actual measured duty point, verified efficiency curve, NPSH/operating-region evidence or motor/drive input measurement.",
+          "Input contract and executable reference model are original research, not an implemented app validator or commissioning acceptance rule.",
+          "Air-system and additional steam/condensate breadth remain future topics; existing handoff repair priority was used here."
+        ]
+      }
     }
   ],
   "backlog": []
