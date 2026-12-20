@@ -1,5 +1,15 @@
 # Release evidence and next reviews · December 19, 2026
 
+## Current 21:00 Codes review · B31.5 reader evidence #164
+
+One field objective, P6-C-07: publish verified historical B31.5 reader/navigation evidence while retaining exact-edition amendment/access holds. Existing #164 only; no duplicate PR. Reviewed research head `4dc72fb6752dce9b0d14483d70bcf0b7aa2db5f5`, Codes blob `5883a25a503bd6d4803a80a5d377190598aa57d9`; final control changes require fresh CI. Main `fcc891c3` contains 16 Codes records; candidate retains all and adds one, with 70 total records. App/cache v2.183/v2183 unchanged. Source fingerprints, page checks and temperature-interval conversion are independently rechecked; no design, legal adoption or complete-edition approval.
+
+Queue 36 before review. Included #164. Held compatible #185: original 2016 publisher contents and amendment completeness remain unknown; do not treat matching catalog page count as full coverage. #159 remains the next distinct general Codes review, #139 general, #204/179 consumables. The other open heads remain outside this one field objective; no eligibility inferred, no superseded closures. Final queue, CI IDs/logs, merge and public verification are reported in the [December 19 21:00 issue #20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20). Candidate is not a release claim.
+
+#170 is already merged/public reference evidence, with both push workflows verified in comment 7876948633. The previous manual candidate snapshot is retained below as history. Next applicable review should finish any actual pending release verification first, then review #159 or a technically eligible stand-alone reader subset. Preserve every schedule and audit, including the December 20 comparison. No automation changes.
+
+---
+
 ## Current manual review · Oklahoma vessel handoff #170
 
 User-requested P6-C-02 release candidate only. Includes existing #170, record ok-pressure-vessel-entry-service-2025; preserves all15main Codes records and2backlog entries. Accessible primary agency compilation and21replayed documentary/pressure checks support this scoped reference subset. Official OAC portal returned403 and its candidate titlePDF failed; exact job edition/full BPVC remain held. No app consumer, equipment setting or operating approval.

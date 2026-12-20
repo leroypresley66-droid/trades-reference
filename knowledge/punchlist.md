@@ -1,5 +1,17 @@
 # Trades Reference Assistant master punch list
 
+## Current integration review · December 19, 2026 · P6-C-07
+
+**B31.5 historical reader evidence: final release candidate in existing #164.** Stable ID `asme-b315-2022-official-preview-access-202301`, Codes blob `5883a25a503bd6d4803a80a5d377190598aa57d9`. Reconciled on main `fcc891c3`; all 16 previous Codes records and backlog retained. Independent original publisher contents and historical 2016 reader fingerprints verified; currently posted errata sheets explicitly identify 2019 and are held from automatic cross-edition application. No complete-edition, amendment-complete, governing-edition or embedding-rights claim. Links and original metadata/checklist only. This is register evidence, with no new Codes app card; v2.183/cache v2183 unchanged.
+
+Both pre-control head CI logs passed, including 154 desktop and 154 Android-emulation tests. These control updates require new exact-head checks. Actual final head, expected-SHA merge, push CI and public-byte proof belong to the [December 19 21:00 ledger entry](https://github.com/leroypresley66-droid/trades-reference/issues/20); this candidate wording does not predeclare those outcomes. No offline or physical-device validation claimed.
+
+Queue 36 at selection; included #164 only. Compatible reader #185 remains held for independent 2016 publisher contents and case/amendment evidence. #159 is the next distinct general Codes construction-rating review; #139 general procedures and #204 consumables app work remain separate. No superseded closures. Preserve the weekly audit, December 10 reassessment, December 20 comparison and all schedules.
+
+**Resolved prior gate:** #170 Oklahoma vessel reference evidence merged at `fcc891c3`; both push workflows and public files were verified in [manual comment 7876948633](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7876948633). Do not repeat that merge. Older candidate snapshots below are dated history.
+
+---
+
 ## User-requested Oklahoma vessel publication repair · P6-C-02
 
 Existing #170 is the source-reviewed reference release candidate on main006b906. Original head e00371fb has both completed CI checks,154desktop+154Android passed. The user requested finishing this specific handoff; the corrected candidate retains all source evidence and explicitly separates the accessible ODOL enforcement compilation from unresolved official OAC access. Only a register publication is proposed; no new Codes app card or operating permission. App/cache remainsv2.183. Final exact-head CI, merge, push and public proof are in [the manual review ledger](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7876948633); no outcome is predeclared here.
