@@ -1,5 +1,15 @@
 # Release evidence and next reviews · December 19, 2026
 
+## Consumables reference review · December 20, 2026 · P2-S-12 / P8-002b
+
+Existing #160 retains the original SuperGlaze web-point hold and publishes only verified historical C8.100 issue01/16 row/arithmetic and access-gap evidence. Record lincoln-superglaze5356-364-argon-web-20261213 is explicitly blocked for web-point calculator guidance. The separate 208A guide example is not the approximate210A web point; no averaging, inherited gas/CTWD/travel or automatic equipment setting. All25main settings records/backlog retained. App/cache remains v2.184/v2184; no new product/index/formula card. Publication state and final exact-head/push/public-file proof are in the December20 03:00 issue20 ledger entry.
+
+Queue34 before review. Included #160 only, oldest pending consumables evidence with a verifiable historical reference subset. #171 unit/applicability conflict remains held; latest02 #189 and previous14 #160 reviewed without combining unrelated products. #175/178/179/187/194/196/197 remain distinct pending handoffs; no superseded closure. #204 calculator and #158 source evidence already merged/public per7880481903/7868417840; do not repeat. After this reference review, next consumables candidate is #171 subject to its conflict hold; proceed with verified subsets through unchanged gates.
+
+Seven-day queue comparison for December13 00:00 through December20 00:00 Chicago:20 starting open+59arrivals−36merged−9otherclosures=34open. GitHub event counts are not verified-live publication counts. Full ledger-qualified release/closure proof, oldest eligible wait and unknowns belong to this occurrence ledger. Preserve the weekly audit, December10 history and all schedules.
+
+---
+
 ## Current 22:00 consumables review · FabCOR calculator #204
 
 One P2-S-12 field objective: expose the already verified FabCOR 86R .045 published table in Welding Settings with exact condition guards and offline input preservation. Existing #204 reviewed head `82b003397a8ed60f5e8cd088f508029e0aa95fca`, source record `hobart-fabcor86r-045-c10-paired-20261015`. Latest main `861c3517` differs from that app base only in Codes and control files; all current registers/history are retained in isolation. Four app/test blobs retained exactly, including the restored calcAction class. Version/cache candidate v2.184/v2184. Fresh final-head CI required after control reconciliation; previous green checks are not substitutes.
