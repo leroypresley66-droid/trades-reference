@@ -10538,6 +10538,1841 @@
         "publicationMeaning": "Register publication is not a searchable product/card or a Formulas & Reference consumer. Integration must implement/test any future consumer separately.",
         "reuse": "Original explanation and factual checks; publisher documents/screenshots not redistributed."
       }
+    },
+    {
+      "id": "lincoln-860-l61-saw-pair-20250604",
+      "roadmapId": "P2-S-12",
+      "type": "SAW wire/flux pairing and publication-specific test evidence",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+      "edition": "Lincolnweld 860-EN-04/06/25, generated 2025-06-04; European manufacturer sheet",
+      "section": "PDF p. 1 Classification and Mechanical Properties, Typical, All Weld Metal; p. 2 Test Results disclaimer",
+      "accessedOn": "2026-12-19",
+      "verifiedOn": "2026-12-19",
+      "verificationStatus": "independently validated",
+      "applicability": "Lincoln Electric Lincolnweld 860 flux paired specifically with Lincolnweld L-61 electrode in SAW. Reference identification and publication comparison only. Mechanical values are typical all-weld-metal test results, not production acceptance limits or operating settings.",
+      "units": "Strength MPa and source ksi; impact J and source ft·lbf at stated °C/°F; elongation percent; stress relief °C/°F and hours.",
+      "fieldQuestion": "What evidence must stay attached to an 860/L-61 selection before it can be used as a settings reference?",
+      "consumable": {
+        "manufacturer": "Lincoln Electric",
+        "process": "SAW",
+        "electrode": "Lincolnweld L-61",
+        "electrodeClassification": "EM12K",
+        "flux": "Lincolnweld 860",
+        "fluxClassification": "EN ISO 14174 S A AB 1 56 AC H5",
+        "fluxElectrodeClassification": "AWS A5.17 / A5.23 F7A4-EM12K",
+        "diameterIn": null,
+        "polarity": null,
+        "position": null,
+        "configuration": null
+      },
+      "publications": [
+        {
+          "key": "860-en-20250604",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+          "edition": "860-EN-04/06/25 (2025-06-04)",
+          "section": "PDF p. 1",
+          "sha256": "71c015eff8ddbc0985d01193c021603b3907fa68e3fffdb9b874527ef5a9ed1a",
+          "market": "Europe",
+          "rows": [
+            {
+              "condition": "As welded",
+              "yieldMpa": 430,
+              "tensileMpa": 510,
+              "elongationPercent": 32,
+              "impact": [
+                {
+                  "temperatureC": 0,
+                  "joules": 100
+                },
+                {
+                  "temperatureC": -20,
+                  "joules": 60
+                },
+                {
+                  "temperatureC": -40,
+                  "joules": 40
+                }
+              ]
+            },
+            {
+              "condition": "Stress relieved",
+              "yieldMpa": 400,
+              "tensileMpa": 505,
+              "elongationPercent": 32,
+              "impact": [
+                {
+                  "temperatureC": -20,
+                  "joules": 115
+                }
+              ],
+              "stressReliefTemperatureC": null,
+              "stressReliefHours": null
+            }
+          ]
+        },
+        {
+          "key": "c110-202310-e5",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=214",
+          "edition": "C1.10 Issue 10/23, date on PDF p. 658",
+          "section": "PDF p. 214 / printed E-5, L-61 rows and footnotes 1–3",
+          "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+          "market": "US catalog",
+          "rows": [
+            {
+              "condition": "As-welded",
+              "pairClassification": "F7A4-EM12K-H8",
+              "yieldMpa": 410,
+              "yieldKsi": 59,
+              "tensileMpa": 500,
+              "tensileKsi": 72,
+              "elongationPercent": 31,
+              "impact": [
+                {
+                  "temperatureC": -40,
+                  "temperatureF": -40,
+                  "joules": 58,
+                  "ftLbf": 43
+                }
+              ]
+            },
+            {
+              "condition": "Stress-relieved",
+              "pairClassification": "F6P5-EM12K-H8",
+              "yieldMpa": 340,
+              "yieldKsi": 49,
+              "tensileMpa": 440,
+              "tensileKsi": 64,
+              "elongationPercent": 37,
+              "impact": [
+                {
+                  "temperatureC": -46,
+                  "temperatureF": -50,
+                  "joules": 222,
+                  "ftLbf": 164
+                }
+              ],
+              "stressReliefTemperatureC": 621,
+              "stressReliefTemperatureF": 1150,
+              "stressReliefHours": 1
+            }
+          ]
+        }
+      ],
+      "unreported": {
+        "currentA": null,
+        "voltageV": null,
+        "wireFeedSpeed": null,
+        "travelSpeed": null,
+        "depositionRate": null,
+        "ctwd": null,
+        "gas": null,
+        "dutyCycle": null
+      },
+      "evidence": "Both original publications downloaded and actual p. 1 / p. 214 rendered and visually inspected. European p. 2 inspected as text for its application-specific qualification caution. The European flux classification contains AC; this is not evidence of the polarity used for any mechanical test row. The US catalog separately identifies as-welded and stress-relieved pair classifications. The catalog references 0.2% offset yield measurement.",
+      "conflicts": [
+        {
+          "description": "Publication/market differences retained: AW yield 430 vs 410 MPa, tensile 510 vs 500 MPa, elongation 32 vs 31%, -40°C impact 40 vs 58 J. European SR time/temperature are unreported; do not copy the US 621°C/1 h condition to it.",
+          "resolution": "Keep each result bound to its edition and weld condition. Neither series invalidates the other without manufacturer clarification; do not average mechanical results or use either as a production limit."
+        }
+      ],
+      "originalChecklist": [
+        "Confirm exact flux trade name and electrode; do not substitute another L-61 pairing or generic neutral flux.",
+        "Retain publication/market, package/lot certificate and AW or SR condition separately; confirm any required heat treatment from the applicable evidence.",
+        "Obtain exact electrode diameter, polarity, configuration, extension and paired operating data before calculator use; leave absent fields unknown.",
+        "Compare project WPS and applicable qualification evidence before use. A product sheet alone does not establish WPS, welder or job qualification."
+      ],
+      "limitations": "No operating window, paired settings, procedure qualification or job approval is established. Neither sheet supplies diameter, polarity or electrical/travel settings for these rows. No averaging is applicable: these are mechanical test observations, not comparable parameter ranges. No rotary speed, heat input, deposition, duty or reverse-calculation guidance can be inferred. European H5 flux designation and US H8 pairing suffix remain source-specific. No licensed table or third-party artwork reproduced; facts and original checklist only.",
+      "readiness": "Source-verified research handoff in PR #178, not merged, published or offline-tested. The 860/L-61 chemistry set is reference-only. Existing mechanical publication differences remain separate. Welding Settings remains unavailable without exact paired manufacturer operating data and conditions.",
+      "workedTests": [
+        {
+          "description": "US catalog AW impact unit pair: 58 J to nearest whole ft·lbf",
+          "input": {
+            "joules": 58,
+            "joulesPerFtLbf": 1.3558179483314003
+          },
+          "expected": 43,
+          "actual": 43,
+          "passed": true
+        },
+        {
+          "description": "US catalog SR impact unit pair: 222 J to nearest whole ft·lbf",
+          "input": {
+            "joules": 222,
+            "joulesPerFtLbf": 1.3558179483314003
+          },
+          "expected": 164,
+          "actual": 164,
+          "passed": true
+        },
+        {
+          "description": "US stress relief temperature conversion, nearest °F",
+          "input": {
+            "temperatureC": 621
+          },
+          "expected": 1150,
+          "actual": 1150,
+          "passed": true
+        },
+        {
+          "description": "US AW impact temperature conversion",
+          "input": {
+            "temperatureC": -40
+          },
+          "expected": -40,
+          "actual": -40,
+          "passed": true
+        },
+        {
+          "description": "European vs US AW impact difference at identical stated -40°C; preserve rather than average",
+          "input": {
+            "europeJ": 40,
+            "usJ": 58
+          },
+          "expected": 18,
+          "actual": 18,
+          "passed": true
+        }
+      ],
+      "verificationRepair20261216": {
+        "roadmapId": "P2-S-12",
+        "objective": "Repair PR178 publication-specific 860/L61 mechanical-test evidence and its unit/unknown-condition checks; no new product or operating settings.",
+        "originHead": "94c79d3b292b89a2b4e373f77455cda2e29f8c88",
+        "reviewBase": "bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56",
+        "originalAccessedOn": "2026-12-14",
+        "originalVerifiedOn": "2026-12-14",
+        "sourceAccess": "TLS curl downloads of both original PDFs succeeded; current SHA256 values exactly match the original record. Actual EU p.1 and US PDF214/E-5 sheets rendered and visually inspected; EU p.2 disclaimer and catalog issue footer PDF658 read. EU embedded generation date2025-06-04 resolves the printed04/06/25 locator. No inferred test polarity from AC in flux classification.",
+        "conversionSource": {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+          "edition": "NIST SP811, 2008 Edition",
+          "section": "AppendixB.8 PDF61/printed49, ft-lbf to J; PDF78/printed66, ksi to MPa",
+          "publishedFactors": {
+            "joulesPerFtLbf": "1.355818",
+            "mpaPerKsi": "6.894757"
+          },
+          "precision": "Published rounded conversion factors, not asserted exact; historical more-precise input retained in original tests."
+        },
+        "originalUnitExplanation": "Compare physical units before comparing source observations. Four US strength unit pairs have overlapping possible intervals under an explicitly assumed +/-0.5 last printed unit in MPa and ksi. This numerical hypothesis is not publisher uncertainty, proof of physical equality or a production acceptance tolerance. At point values500MPa/6.894757=about72.519ksi, nearest whole73 rather than printed72; both printed values are retained, with no silent correction. Likewise -46C converts to -50.8F, not exactly the printed -50F; +/-0.5 degree intervals can overlap. US621C/1150F SR footnote remains separate from unreported EU SR time/temperature. No averaging of mechanical observations, market differences or AW/SR conditions.",
+        "workedChecks": [
+          {
+            "input": "Current original PDF SHA256 860-en-20250604",
+            "expected": "71c015eff8ddbc0985d01193c021603b3907fa68e3fffdb9b874527ef5a9ed1a",
+            "actual": "71c015eff8ddbc0985d01193c021603b3907fa68e3fffdb9b874527ef5a9ed1a",
+            "passed": true
+          },
+          {
+            "input": "Current original PDF SHA256 c110-202310-e5",
+            "expected": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+            "actual": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+            "passed": true
+          },
+          {
+            "input": "EU AW manually transcribed strength/elongation and three impacts",
+            "expected": [
+              430,
+              510,
+              32,
+              100,
+              60,
+              40
+            ],
+            "actual": [
+              430,
+              510,
+              32,
+              100,
+              60,
+              40
+            ],
+            "passed": true
+          },
+          {
+            "input": "EU SR manually transcribed strength/elongation and impact",
+            "expected": [
+              400,
+              505,
+              32,
+              -20,
+              115
+            ],
+            "actual": [
+              400,
+              505,
+              32,
+              -20,
+              115
+            ],
+            "passed": true
+          },
+          {
+            "input": "US AW manually transcribed source tuple",
+            "expected": [
+              410,
+              59,
+              500,
+              72,
+              31,
+              58,
+              43,
+              -40,
+              -40
+            ],
+            "actual": [
+              410,
+              59,
+              500,
+              72,
+              31,
+              58,
+              43,
+              -40,
+              -40
+            ],
+            "passed": true
+          },
+          {
+            "input": "US SR manually transcribed source tuple",
+            "expected": [
+              340,
+              49,
+              440,
+              64,
+              37,
+              222,
+              164,
+              -46,
+              -50
+            ],
+            "actual": [
+              340,
+              49,
+              440,
+              64,
+              37,
+              222,
+              164,
+              -46,
+              -50
+            ],
+            "passed": true
+          },
+          {
+            "input": "Whole ft-lbf conversion from published J, As-welded",
+            "expected": 43,
+            "actual": 43,
+            "passed": true
+          },
+          {
+            "input": "One-last-unit rounding-interval compatibility hypothesis As-welded yieldMpa",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "One-last-unit rounding-interval compatibility hypothesis As-welded tensileMpa",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "Whole ft-lbf conversion from published J, Stress-relieved",
+            "expected": 164,
+            "actual": 164,
+            "passed": true
+          },
+          {
+            "input": "One-last-unit rounding-interval compatibility hypothesis Stress-relieved yieldMpa",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "One-last-unit rounding-interval compatibility hypothesis Stress-relieved tensileMpa",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "US SR temperature direct C-to-F, retain printed -50F separately",
+            "expected": -50.8,
+            "actual": -50.8,
+            "passed": true
+          },
+          {
+            "input": "US SR temperature intervals can overlap under +/-0.5 degree rounding",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "AW impact temperature exact Celsius/Fahrenheit crossing",
+            "expected": -40,
+            "actual": -40,
+            "passed": true
+          },
+          {
+            "input": "Stress-relief 621C direct conversion",
+            "expected": 1149.8,
+            "actual": 1149.8,
+            "passed": true
+          },
+          {
+            "input": "US SR footnote remains one hour at stated source temperature",
+            "expected": [
+              621,
+              1150,
+              1
+            ],
+            "actual": [
+              621,
+              1150,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "input": "EU SR heat treatment must remain unreported",
+            "expected": [
+              null,
+              null
+            ],
+            "actual": [
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "input": "Row test diameter/polarity/position/configuration remain unknown",
+            "expected": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "actual": [
+              null,
+              null,
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "input": "All eight operating fields remain unreported",
+            "expected": 8,
+            "actual": 8,
+            "passed": true
+          },
+          {
+            "input": "No eligible numeric operating-parameter ranges to average",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "input": "Different AW publication observations stay distinct; no mean substituted",
+            "expected": [
+              20,
+              10,
+              18
+            ],
+            "actual": [
+              20,
+              10,
+              18
+            ],
+            "passed": true
+          },
+          {
+            "input": "Forum reported 865/L61 cannot identify the source 860/L61 pair",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "input": "Existing app L61/960 coupon training cannot identify L61/860",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "communityLead": {
+          "url": "https://groups.google.com/g/materials-welding/c/D0YHB_qWnwo",
+          "title": "POAK MRKS ON SAW WELDING",
+          "contributor": "masthan / M. Masthan",
+          "reportedDates": [
+            "2010-06-09",
+            "2010-06-13"
+          ],
+          "reported": "Opening post reported surface pock marks with L61 wire/865 flux. Later contributor reported a PQR activity using L61/860 and changes to cleaning/travel practice. Contributor observations only; no defect cause, procedure qualification, numeric setting or successful remedy independently established. Attachments/letters/photos not reproduced.",
+          "independentUse": "Original exact-pair rejection fixture verifies that the reported865/L61 identity cannot identify the860/L61 evidence. No community technical claim promoted to verified guidance."
+        },
+        "appCrossReference": "Current main has an L61/960 coupon-training reference (3/32in, DCEP, twin arc,1G,1in plate). It is a different flux/configuration source and must not fill unknowns for860/L61. Exact-pair rejection fixture added. No current860 record consumer identified in index/settings. No current, volts, WFS, travel, deposition, duty, rotary or reverse inference from strength/impact data.",
+        "dataCharacter": "Four separate publication/condition observations; zero published operating ranges eligible for the SOP mean. Preserve EU F7A4-EM12K, US AW F7A4-EM12K-H8 and US SR F6P5-EM12K-H8 exactly as published; standard editions, actual test diameter/polarity/position/configuration unknown. No qualification decision from catalog classification.",
+        "handoff": "Evidence-only index/reference detail. Welding Settings must remain unavailable for this860/L61 pair until exact original operating data and applicable conditions are verified. Integration must perform separate matching/unknown rejection and phone offline/save tests before any consumer publication. Optional Formulas & Reference unit examples may use the stated assumptions, not turn material test results into equipment parameters.",
+        "preservation": "All21 fresh-main settings records/backlog, source differences, original five tests and unknowns retained. Same stable record reused; only settings.json changed. Source PDFs remain link-only, copyrighted publisher images/tables not redistributed."
+      },
+      "chemicalCompositionSets": [
+        {
+          "id": "lincoln-860-l61-eu-20250604-weld-metal-chemistry",
+          "publicationKey": "860-en-20250604",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+          "edition": "860-EN-04/06/25 (2025-06-04)",
+          "section": "Page 1, CHEMICAL COMPOSITION (WEIGHT %), TYPICAL, ALL WELD METAL; L-61 row",
+          "manufacturer": "Lincoln Electric",
+          "process": "SAW",
+          "electrode": "Lincolnweld L-61",
+          "flux": "Lincolnweld 860",
+          "basis": "typical all-weld-metal",
+          "dataCharacter": "Published typical composition and strict source bounds; no operating parameters or source ranges.",
+          "electrodeComposition": false,
+          "chemistryTestCondition": null,
+          "diameterIn": null,
+          "polarity": null,
+          "position": null,
+          "configuration": null,
+          "values": [
+            {
+              "element": "C",
+              "value": 0.1,
+              "sourceText": "0.10",
+              "relation": "typical",
+              "unit": "wt%"
+            },
+            {
+              "element": "Mn",
+              "value": 1.2,
+              "sourceText": "1.2",
+              "relation": "typical",
+              "unit": "wt%"
+            },
+            {
+              "element": "Si",
+              "value": 0.3,
+              "sourceText": "0.3",
+              "relation": "typical",
+              "unit": "wt%"
+            },
+            {
+              "element": "P",
+              "value": 0.025,
+              "sourceText": "<0.025",
+              "relation": "<",
+              "unit": "wt%"
+            },
+            {
+              "element": "S",
+              "value": 0.02,
+              "sourceText": "<0.020",
+              "relation": "<",
+              "unit": "wt%"
+            }
+          ],
+          "unreportedElements": [
+            "Mo",
+            "Fe",
+            "all other elements"
+          ],
+          "applicability": "Only this publication and flux/electrode combination. The chemistry table does not identify AW/SR, diameter, polarity, dilution, wire-feed/travel settings or test procedure. Adjacent mechanical AW/SR rows do not assign a chemistry condition.",
+          "limits": "Typical results are not a material certificate, specification acceptance limit, WPS/PQR qualification or guarantee of field deposit chemistry. Strict source bounds stay <. Blank Mo is unknown; no zero or balance Fe inferred. Do not average with electrode analysis or another flux.",
+          "intendedConsumer": "Evidence-only handoff for a future Consumables index product reference card. Welding Settings, rotary and duty calculators must not consume these as operating settings."
+        }
+      ],
+      "readiness20261216": "Reference-only consumables index handoff with source links and separate publication rows. Welding Settings must show unavailable for this pair until exact paired manufacturer operating data and applicability are verified. No app change or live availability claimed.",
+      "chemistryReview20261219": {
+        "roadmapId": "P2-S-12",
+        "scheduledKey": "2026-12-19T15:00-06:00",
+        "objective": "Repair the existing 860/L-61 handoff with normalized all-weld-metal chemistry, strict bounds and independently checked dimensional examples.",
+        "fieldQuestion": "Does the L-61 chemistry row describe the wire itself or the typical weld metal made with 860 flux, and how must its units and strict bounds be retained?",
+        "sourceAccess": {
+          "date": "2026-12-19",
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+          "pageCount": 2,
+          "pagesChecked": [
+            1,
+            2
+          ],
+          "method": "Web PDF text and direct original-publisher download; actual page 1 rendered and chemistry table visually inspected; page 2 disclaimer read.",
+          "sha256": "71c015eff8ddbc0985d01193c021603b3907fa68e3fffdb9b874527ef5a9ed1a",
+          "reuse": "Original factual normalization and explanation; link to publisher PDF. No table image, logo, attachment or full document redistributed; broader reproduction permission unknown."
+        },
+        "communityLead": {
+          "url": "https://groups.google.com/g/materials-welding/c/D0YHB_qWnwo",
+          "accessedOn": "2026-12-19",
+          "contributor": "masthan / M. Masthan",
+          "dates": [
+            "2010-06-09",
+            "2010-06-13"
+          ],
+          "reported": "Opening post reports pock marks using L61/865; later contributor mentions PQR work with L61/860. Observations only.",
+          "independentUse": "Pair-identity rejection check prevents using the opening 865/L61 report as 860/L61 evidence. No defect mechanism, remedy, settings or qualification promoted."
+        },
+        "independentCheck": {
+          "command": "python /tmp/saw15-build.py",
+          "inputs": "Source chemistry in wt%; hypothetical 1000 g sample that follows those typical/bounded values. This dimensional illustration is not a prediction of actual chemistry.",
+          "formula": "mass g = wt% / 100 * 1000 g; ppm by mass = wt% / 100 * 1000000.",
+          "method": "Expected results entered separately; Fraction computes grams, Decimal computes ppm. Strict-bound equality/below-boundary and pair/basis rejection cases executed. Source transcription checked against rendered manufacturer table.",
+          "expectedSummary": "C 1 g / 1000 ppm; Mn 12 g / 12000 ppm; Si 3 g / 3000 ppm; P <0.25 g / <250 ppm; S <0.20 g / <200 ppm.",
+          "rounding": "Exact rational/decimal arithmetic for these finite values; no intermediate rounding.",
+          "checks": [
+            {
+              "name": "C source row",
+              "expected": "0.10",
+              "actual": "0.10",
+              "pass": true
+            },
+            {
+              "name": "C grams per hypothetical 1 kg",
+              "expected": 1,
+              "actual": 1,
+              "pass": true
+            },
+            {
+              "name": "C ppm",
+              "expected": 1000,
+              "actual": 1000,
+              "pass": true
+            },
+            {
+              "name": "Mn source row",
+              "expected": "1.2",
+              "actual": "1.2",
+              "pass": true
+            },
+            {
+              "name": "Mn grams per hypothetical 1 kg",
+              "expected": 12,
+              "actual": 12,
+              "pass": true
+            },
+            {
+              "name": "Mn ppm",
+              "expected": 12000,
+              "actual": 12000,
+              "pass": true
+            },
+            {
+              "name": "Si source row",
+              "expected": "0.3",
+              "actual": "0.3",
+              "pass": true
+            },
+            {
+              "name": "Si grams per hypothetical 1 kg",
+              "expected": 3,
+              "actual": 3,
+              "pass": true
+            },
+            {
+              "name": "Si ppm",
+              "expected": 3000,
+              "actual": 3000,
+              "pass": true
+            },
+            {
+              "name": "P source row",
+              "expected": "<0.025",
+              "actual": "<0.025",
+              "pass": true
+            },
+            {
+              "name": "P grams per hypothetical 1 kg",
+              "expected": 0.25,
+              "actual": 0.25,
+              "pass": true
+            },
+            {
+              "name": "P ppm",
+              "expected": 250,
+              "actual": 250,
+              "pass": true
+            },
+            {
+              "name": "S source row",
+              "expected": "<0.020",
+              "actual": "<0.020",
+              "pass": true
+            },
+            {
+              "name": "S grams per hypothetical 1 kg",
+              "expected": 0.2,
+              "actual": 0.2,
+              "pass": true
+            },
+            {
+              "name": "S ppm",
+              "expected": 200,
+              "actual": 200,
+              "pass": true
+            },
+            {
+              "name": "P boundary equality rejected",
+              "expected": false,
+              "actual": false,
+              "pass": true
+            },
+            {
+              "name": "P below boundary accepted",
+              "expected": true,
+              "actual": true,
+              "pass": true
+            },
+            {
+              "name": "S boundary equality rejected",
+              "expected": false,
+              "actual": false,
+              "pass": true
+            },
+            {
+              "name": "S below boundary accepted",
+              "expected": true,
+              "actual": true,
+              "pass": true
+            },
+            {
+              "name": "exact pair and basis",
+              "expected": true,
+              "actual": true,
+              "pass": true
+            },
+            {
+              "name": "forum opening 865/L-61",
+              "expected": false,
+              "actual": false,
+              "pass": true
+            },
+            {
+              "name": "other register 960/L-61",
+              "expected": false,
+              "actual": false,
+              "pass": true
+            },
+            {
+              "name": "adjacent L-60 row",
+              "expected": false,
+              "actual": false,
+              "pass": true
+            },
+            {
+              "name": "electrode chemistry request",
+              "expected": false,
+              "actual": false,
+              "pass": true
+            }
+          ],
+          "passed": 24,
+          "failed": 0,
+          "scope": "Research extraction and independent arithmetic/identity fixture only; no app execution or physical weld test."
+        },
+        "preservation": {
+          "baseMain": "006b90692b99f8fc20607d3ce7aee2bf3ac99bc7",
+          "reviewedPRHead": "c3e4e5e2b8ddd984e02a2c7a9fa59373d9442f0d",
+          "baseRegisterBlob": "3946876b1dfd0ca52510f6edc99fde78e7c0f91c",
+          "reviewedPRRegisterBlob": "e6c9b01700be79e261cd71fd30b6fabafae48da9",
+          "dependencies": "Only the existing stable record is carried forward from #178; all its publications, conflicts, previous checks and repair history preserved. Main records and backlog retained. No dependency on #204 or other pending app consumers."
+        },
+        "integrationAcceptance": [
+          "Display chemistry as typical all-weld-metal for the exact 860/L-61 publication with source link and strict < signs.",
+          "Keep Mo, Fe and chemistry test conditions unknown; reject other flux/electrode/basis matches.",
+          "Keep operating settings unavailable; do not infer WFS/current, qualification or a certificate.",
+          "Integration owns app matching, saved-record preservation, offline phone tests and release gates; none executed or claimed in this research run."
+        ],
+        "nextAction": "03/22 consumables integration reviews this repaired head and exact-head CI, preserving reference-only chemistry and withholding unsupported operating settings."
+      },
+      "mechanicalConditionReview20261220": {
+        "roadmapId": "P2-S-12",
+        "verifiedOn": "2026-12-20",
+        "purpose": "Breadth: SAW publication/condition-bound mechanical reference lookup. Repair existing178; no new product or operating window.",
+        "fieldQuestion": "Can a reference lookup transfer the US stress-relief condition to the EU SR observation or treat mechanical results as equipment settings?",
+        "selectionEvidence": "Compared roadmap, current26-record settings register,33openPRs and seven-day ledger. Morning05 addressed MX-A100 FCAW unpaired operating ranges; recent17slots addressed stainless short circuit, FCAW extension and metal-core. This SAW mechanical condition contract is distinct from December19 chemistry extraction and December16 unit reconciliation. Existing SAW handoff178 is reused under queue recovery.",
+        "sourceAccess": [
+          {
+            "name": "eu",
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed",
+            "http": 200,
+            "bytes": 46893,
+            "pages": 2,
+            "sha256": "71c015eff8ddbc0985d01193c021603b3907fa68e3fffdb9b874527ef5a9ed1a",
+            "textPages": [
+              1,
+              2
+            ],
+            "visualPage": 1
+          },
+          {
+            "name": "us",
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da",
+            "http": 200,
+            "bytes": 10082952,
+            "pages": 658,
+            "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+            "textPages": [
+              214,
+              658
+            ],
+            "visualPage": 214
+          }
+        ],
+        "sourceLocators": [
+          "Lincoln860-EN-04/06/25, generated2025-06-04, PDF1 mechanical L-61 AW/SR rows and footnote; PDF2 application-specific test-result disclaimer read. ActualPDF1 visually inspected.",
+          "LincolnC1.10 issue10/23 (PDF658 date), PDF214/printedE-5 L-61 AW/SR rows and footnote3. ActualPDF214 visually inspected."
+        ],
+        "sourceFacts": "US SR footnote specifies1hour at621C/1150F; EU SR row has no time/temperature. Publications and AW/SR observations remain separate. EU flux H5 and US pair H8 are not interchangeable condition identifiers; classification AC does not prove the test polarity. No new operating or qualification claim.",
+        "referenceRows": [
+          {
+            "id": "860-en-20250604-AW",
+            "publication": "860-en-20250604",
+            "condition": "AW",
+            "data": {
+              "condition": "As welded",
+              "yieldMpa": 430,
+              "tensileMpa": 510,
+              "elongationPercent": 32,
+              "impact": [
+                {
+                  "temperatureC": 0,
+                  "joules": 100
+                },
+                {
+                  "temperatureC": -20,
+                  "joules": 60
+                },
+                {
+                  "temperatureC": -40,
+                  "joules": 40
+                }
+              ]
+            },
+            "heatTreatment": {
+              "temperatureC": null,
+              "temperatureF": null,
+              "hours": null
+            },
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+            "sourceSection": "PDF p. 1"
+          },
+          {
+            "id": "860-en-20250604-SR",
+            "publication": "860-en-20250604",
+            "condition": "SR",
+            "data": {
+              "condition": "Stress relieved",
+              "yieldMpa": 400,
+              "tensileMpa": 505,
+              "elongationPercent": 32,
+              "impact": [
+                {
+                  "temperatureC": -20,
+                  "joules": 115
+                }
+              ],
+              "stressReliefTemperatureC": null,
+              "stressReliefHours": null
+            },
+            "heatTreatment": {
+              "temperatureC": null,
+              "temperatureF": null,
+              "hours": null
+            },
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+            "sourceSection": "PDF p. 1"
+          },
+          {
+            "id": "c110-202310-e5-AW",
+            "publication": "c110-202310-e5",
+            "condition": "AW",
+            "data": {
+              "condition": "As-welded",
+              "pairClassification": "F7A4-EM12K-H8",
+              "yieldMpa": 410,
+              "yieldKsi": 59,
+              "tensileMpa": 500,
+              "tensileKsi": 72,
+              "elongationPercent": 31,
+              "impact": [
+                {
+                  "temperatureC": -40,
+                  "temperatureF": -40,
+                  "joules": 58,
+                  "ftLbf": 43
+                }
+              ]
+            },
+            "heatTreatment": {
+              "temperatureC": null,
+              "temperatureF": null,
+              "hours": null
+            },
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=214",
+            "sourceSection": "PDF p. 214 / printed E-5, L-61 rows and footnotes 1–3"
+          },
+          {
+            "id": "c110-202310-e5-SR",
+            "publication": "c110-202310-e5",
+            "condition": "SR",
+            "data": {
+              "condition": "Stress-relieved",
+              "pairClassification": "F6P5-EM12K-H8",
+              "yieldMpa": 340,
+              "yieldKsi": 49,
+              "tensileMpa": 440,
+              "tensileKsi": 64,
+              "elongationPercent": 37,
+              "impact": [
+                {
+                  "temperatureC": -46,
+                  "temperatureF": -50,
+                  "joules": 222,
+                  "ftLbf": 164
+                }
+              ],
+              "stressReliefTemperatureC": 621,
+              "stressReliefTemperatureF": 1150,
+              "stressReliefHours": 1
+            },
+            "heatTreatment": {
+              "temperatureC": 621,
+              "temperatureF": 1150,
+              "hours": 1
+            },
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=214",
+            "sourceSection": "PDF p. 214 / printed E-5, L-61 rows and footnotes 1–3"
+          }
+        ],
+        "contract": {
+          "kind": "Original research-only evidence lookup; not app implementation",
+          "requiredIdentity": [
+            "manufacturer",
+            "process",
+            "flux",
+            "electrode",
+            "basis",
+            "purpose",
+            "publication",
+            "condition"
+          ],
+          "allowedPurpose": "reference",
+          "basis": "typical all-weld-metal",
+          "selection": "Exactly one publication key plus AW or SR and exact pair/basis must match. Unknown/missing/extra query conditions reject; do not infer compatibility from classification strings. Returned data is a detached copy. A nonmatch means unsupported reference query, not proof the actual combination is impossible.",
+          "unknowns": "The EU SR time/temperature stay null; missing test diameter/polarity/configuration remain unknown in the original record. Requests adding AC,3/32in,621C or1hour are not established by the reference lookup.",
+          "prohibitions": "No cross-market or AW/SR averaging, borrowed heat treatment, operating settings, qualification or certificate. The reference row does not predict a field weld. The original SOP range average has zero comparable operating ranges here.",
+          "temperature": "621C*9/5+32=1149.8F; retain published1150F as a separate rounded label, not exact equality or a furnace tolerance.1hour=60min=3600s is only the published US test duration, not a heat-treatment recommendation."
+        },
+        "originalFieldChecklist": [
+          "Confirm the860flux andL-61wire identity;865or960reports do not identify this pair.",
+          "Choose the publication and AW/SR observation before displaying any property. Show exact source links, conditions and unknowns.",
+          "For EU SR, display unreported time/temperature; do not fill from the US footnote. Retain US621C/1150F/1hour as publication-specific test context.",
+          "Keep operating controls unavailable until exact manufacturer operating data and all applicable conditions exist; retain separate WPS/qualification and job applicability review."
+        ],
+        "communityLead": {
+          "url": "https://groups.google.com/g/materials-welding/c/D0YHB_qWnwo",
+          "accessedOn": "2026-12-20",
+          "reported": "M.Masthan June9,2010 reports pock marks with L-61/865; later June13 contribution mentions860/PQR activity. Reports only; no verified remedy, settings or qualification.",
+          "independentUse": "Executed865and960identity rejection cases; the report supplies no test condition that can fill EU SR unknowns. Primary exact860/L-61 publications govern reference facts. Link only; attachments/photos not reproduced."
+        },
+        "independentCheck": {
+          "command": "python3 /tmp/settings17-check.py",
+          "passed": 44,
+          "failed": 0,
+          "method": "Four literal source tuples independently rechecked against rendered sheets; exact-reference/source-heat preservation and mismatched/missing/extra identity cases; Decimal temperature/duration arithmetic; returned-copy isolation. Original bounded research fixtures, not production app tests.",
+          "checks": [
+            {
+              "name": "exact-reference-860-en-20250604-AW",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "AW"
+              },
+              "expected": {
+                "condition": "As welded",
+                "yieldMpa": 430,
+                "tensileMpa": 510,
+                "elongationPercent": 32,
+                "impact": [
+                  {
+                    "temperatureC": 0,
+                    "joules": 100
+                  },
+                  {
+                    "temperatureC": -20,
+                    "joules": 60
+                  },
+                  {
+                    "temperatureC": -40,
+                    "joules": 40
+                  }
+                ]
+              },
+              "actual": {
+                "condition": "As welded",
+                "yieldMpa": 430,
+                "tensileMpa": 510,
+                "elongationPercent": 32,
+                "impact": [
+                  {
+                    "temperatureC": 0,
+                    "joules": 100
+                  },
+                  {
+                    "temperatureC": -20,
+                    "joules": 60
+                  },
+                  {
+                    "temperatureC": -40,
+                    "joules": 40
+                  }
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "condition-specific-heat-860-en-20250604-AW",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "AW"
+              },
+              "expected": {
+                "temperatureC": null,
+                "temperatureF": null,
+                "hours": null
+              },
+              "actual": {
+                "temperatureC": null,
+                "temperatureF": null,
+                "hours": null
+              },
+              "passed": true
+            },
+            {
+              "name": "exact-reference-860-en-20250604-SR",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": {
+                "condition": "Stress relieved",
+                "yieldMpa": 400,
+                "tensileMpa": 505,
+                "elongationPercent": 32,
+                "impact": [
+                  {
+                    "temperatureC": -20,
+                    "joules": 115
+                  }
+                ],
+                "stressReliefTemperatureC": null,
+                "stressReliefHours": null
+              },
+              "actual": {
+                "condition": "Stress relieved",
+                "yieldMpa": 400,
+                "tensileMpa": 505,
+                "elongationPercent": 32,
+                "impact": [
+                  {
+                    "temperatureC": -20,
+                    "joules": 115
+                  }
+                ],
+                "stressReliefTemperatureC": null,
+                "stressReliefHours": null
+              },
+              "passed": true
+            },
+            {
+              "name": "condition-specific-heat-860-en-20250604-SR",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": {
+                "temperatureC": null,
+                "temperatureF": null,
+                "hours": null
+              },
+              "actual": {
+                "temperatureC": null,
+                "temperatureF": null,
+                "hours": null
+              },
+              "passed": true
+            },
+            {
+              "name": "exact-reference-c110-202310-e5-AW",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "c110-202310-e5",
+                "condition": "AW"
+              },
+              "expected": {
+                "condition": "As-welded",
+                "pairClassification": "F7A4-EM12K-H8",
+                "yieldMpa": 410,
+                "yieldKsi": 59,
+                "tensileMpa": 500,
+                "tensileKsi": 72,
+                "elongationPercent": 31,
+                "impact": [
+                  {
+                    "temperatureC": -40,
+                    "temperatureF": -40,
+                    "joules": 58,
+                    "ftLbf": 43
+                  }
+                ]
+              },
+              "actual": {
+                "condition": "As-welded",
+                "pairClassification": "F7A4-EM12K-H8",
+                "yieldMpa": 410,
+                "yieldKsi": 59,
+                "tensileMpa": 500,
+                "tensileKsi": 72,
+                "elongationPercent": 31,
+                "impact": [
+                  {
+                    "temperatureC": -40,
+                    "temperatureF": -40,
+                    "joules": 58,
+                    "ftLbf": 43
+                  }
+                ]
+              },
+              "passed": true
+            },
+            {
+              "name": "condition-specific-heat-c110-202310-e5-AW",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "c110-202310-e5",
+                "condition": "AW"
+              },
+              "expected": {
+                "temperatureC": null,
+                "temperatureF": null,
+                "hours": null
+              },
+              "actual": {
+                "temperatureC": null,
+                "temperatureF": null,
+                "hours": null
+              },
+              "passed": true
+            },
+            {
+              "name": "exact-reference-c110-202310-e5-SR",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "c110-202310-e5",
+                "condition": "SR"
+              },
+              "expected": {
+                "condition": "Stress-relieved",
+                "pairClassification": "F6P5-EM12K-H8",
+                "yieldMpa": 340,
+                "yieldKsi": 49,
+                "tensileMpa": 440,
+                "tensileKsi": 64,
+                "elongationPercent": 37,
+                "impact": [
+                  {
+                    "temperatureC": -46,
+                    "temperatureF": -50,
+                    "joules": 222,
+                    "ftLbf": 164
+                  }
+                ],
+                "stressReliefTemperatureC": 621,
+                "stressReliefTemperatureF": 1150,
+                "stressReliefHours": 1
+              },
+              "actual": {
+                "condition": "Stress-relieved",
+                "pairClassification": "F6P5-EM12K-H8",
+                "yieldMpa": 340,
+                "yieldKsi": 49,
+                "tensileMpa": 440,
+                "tensileKsi": 64,
+                "elongationPercent": 37,
+                "impact": [
+                  {
+                    "temperatureC": -46,
+                    "temperatureF": -50,
+                    "joules": 222,
+                    "ftLbf": 164
+                  }
+                ],
+                "stressReliefTemperatureC": 621,
+                "stressReliefTemperatureF": 1150,
+                "stressReliefHours": 1
+              },
+              "passed": true
+            },
+            {
+              "name": "condition-specific-heat-c110-202310-e5-SR",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "c110-202310-e5",
+                "condition": "SR"
+              },
+              "expected": {
+                "temperatureC": 621,
+                "temperatureF": 1150,
+                "hours": 1
+              },
+              "actual": {
+                "temperatureC": 621,
+                "temperatureF": 1150,
+                "hours": 1
+              },
+              "passed": true
+            },
+            {
+              "name": "reject-manufacturer-Other",
+              "input": {
+                "manufacturer": "Other",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-process-GMAW",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "GMAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-flux-Lincolnweld 865",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 865",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-flux-Lincolnweld 960",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 960",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-electrode-Lincolnweld L-60",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-60",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-basis-electrode composition",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "electrode composition",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-purpose-operating-settings",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "operating-settings",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-purpose-qualification",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "qualification",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-publication-unknown",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "unknown",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-condition-aw",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "aw"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-condition-None",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": null
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-condition-True",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": true
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-missing-manufacturer",
+              "input": {
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-missing-process",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-missing-flux",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-missing-electrode",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-missing-basis",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-missing-purpose",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-missing-publication",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "condition": "SR"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-missing-condition",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-inferred-polarity",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR",
+                "polarity": "AC"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-inferred-diameterIn",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR",
+                "diameterIn": "3/32"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-inferred-stressReliefHours",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR",
+                "stressReliefHours": 1
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject-inferred-stressReliefTemperatureC",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR",
+                "stressReliefTemperatureC": 621
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "EU-SR-no-US-time-temperature",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": {
+                "temperatureC": null,
+                "temperatureF": null,
+                "hours": null
+              },
+              "actual": {
+                "temperatureC": null,
+                "temperatureF": null,
+                "hours": null
+              },
+              "passed": true
+            },
+            {
+              "name": "US-SR-source-footnote",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "c110-202310-e5",
+                "condition": "SR"
+              },
+              "expected": {
+                "temperatureC": 621,
+                "temperatureF": 1150,
+                "hours": 1
+              },
+              "actual": {
+                "temperatureC": 621,
+                "temperatureF": 1150,
+                "hours": 1
+              },
+              "passed": true
+            },
+            {
+              "name": "US-SR-duration-seconds",
+              "input": {
+                "publishedHours": 1,
+                "units": "s"
+              },
+              "expected": 3600,
+              "actual": 3600,
+              "passed": true
+            },
+            {
+              "name": "US-SR-temperature-exact-C-to-F",
+              "input": {
+                "sourceC": 621,
+                "publishedFSeparately": 1150
+              },
+              "expected": "1149.8",
+              "actual": "1149.8",
+              "passed": true
+            },
+            {
+              "name": "EU-SR-source-impact-location",
+              "input": {
+                "publication": "860-en-20250604"
+              },
+              "expected": [
+                -20,
+                115
+              ],
+              "actual": [
+                -20,
+                115
+              ],
+              "passed": true
+            },
+            {
+              "name": "US-SR-source-impact-location",
+              "input": {
+                "publication": "c110-202310-e5"
+              },
+              "expected": [
+                -46,
+                222
+              ],
+              "actual": [
+                -46,
+                222
+              ],
+              "passed": true
+            },
+            {
+              "name": "isolated-return-does-not-mutate-source",
+              "input": {
+                "action": "mutate a returned copy only"
+              },
+              "expected": 400,
+              "actual": 400,
+              "passed": true
+            },
+            {
+              "name": "returned-copy-isolation",
+              "input": {
+                "manufacturer": "Lincoln Electric",
+                "process": "SAW",
+                "flux": "Lincolnweld 860",
+                "electrode": "Lincolnweld L-61",
+                "basis": "typical all-weld-metal",
+                "purpose": "reference",
+                "publication": "860-en-20250604",
+                "condition": "SR"
+              },
+              "expected": 400,
+              "actual": 400,
+              "passed": true
+            },
+            {
+              "name": "visually-rechecked-source-tuple-860-en-20250604-AW",
+              "input": {
+                "source": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+                "section": "PDF p. 1"
+              },
+              "expected": [
+                430,
+                510,
+                32,
+                100,
+                60,
+                40
+              ],
+              "actual": [
+                430,
+                510,
+                32,
+                100,
+                60,
+                40
+              ],
+              "passed": true
+            },
+            {
+              "name": "visually-rechecked-source-tuple-860-en-20250604-SR",
+              "input": {
+                "source": "https://ch-delivery.lincolnelectric.com/api/public/content/0e809ae7c416440fb8ae5c6952393cd5?v=03ac7eed#page=1",
+                "section": "PDF p. 1"
+              },
+              "expected": [
+                400,
+                505,
+                32,
+                115
+              ],
+              "actual": [
+                400,
+                505,
+                32,
+                115
+              ],
+              "passed": true
+            },
+            {
+              "name": "visually-rechecked-source-tuple-c110-202310-e5-AW",
+              "input": {
+                "source": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=214",
+                "section": "PDF p. 214 / printed E-5, L-61 rows and footnotes 1–3"
+              },
+              "expected": [
+                410,
+                500,
+                31,
+                58
+              ],
+              "actual": [
+                410,
+                500,
+                31,
+                58
+              ],
+              "passed": true
+            },
+            {
+              "name": "visually-rechecked-source-tuple-c110-202310-e5-SR",
+              "input": {
+                "source": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=214",
+                "section": "PDF p. 214 / printed E-5, L-61 rows and footnotes 1–3"
+              },
+              "expected": [
+                340,
+                440,
+                37,
+                222
+              ],
+              "actual": [
+                340,
+                440,
+                37,
+                222
+              ],
+              "passed": true
+            }
+          ],
+          "reproductionPython": "import json,copy,hashlib\nfrom decimal import Decimal as D\nfrom pathlib import Path\nprior=json.loads(Path('/tmp/settings17-prior.json').read_text())\nrows=[]\nfor pub in prior['publications']:\n for row in pub['rows']:\n  condition='AW' if row['condition'].lower().replace('-',' ')=='as welded' else 'SR'\n  rows.append(dict(id=pub['key']+'-'+condition,publication=pub['key'],condition=condition,data=copy.deepcopy(row),heatTreatment={'temperatureC':row.get('stressReliefTemperatureC'),'temperatureF':row.get('stressReliefTemperatureF'),'hours':row.get('stressReliefHours')},sourceUrl=pub['sourceUrl'],sourceSection=pub['section']))\ndef select(query):\n # Original evidence lookup, not application code or qualification logic.\n if not isinstance(query,dict):return None\n exact={'manufacturer':'Lincoln Electric','process':'SAW','flux':'Lincolnweld 860','electrode':'Lincolnweld L-61','basis':'typical all-weld-metal','purpose':'reference'}\n if any(query.get(k)!=v for k,v in exact.items()):return None\n if set(query)!=set(exact)|{'publication','condition'}:return None\n match=[r for r in rows if r['publication']==query['publication'] and r['condition']==query['condition']]\n return copy.deepcopy(match[0]) if len(match)==1 else None\nquery=dict(manufacturer='Lincoln Electric',process='SAW',flux='Lincolnweld 860',electrode='Lincolnweld L-61',basis='typical all-weld-metal',purpose='reference',publication='860-en-20250604',condition='SR')\nresults=[]\ndef check(name,expected,actual,inputs):\n assert expected==actual,(name,expected,actual)\n results.append(dict(name=name,input=inputs,expected=expected,actual=actual,passed=True))\nfor row in rows:\n q=dict(query,publication=row['publication'],condition=row['condition'])\n actual=select(q)\n check('exact-reference-'+row['id'],row['data'],actual['data'],q)\n check('condition-specific-heat-'+row['id'],row['heatTreatment'],actual['heatTreatment'],q)\nfor key,value in [('manufacturer','Other'),('process','GMAW'),('flux','Lincolnweld 865'),('flux','Lincolnweld 960'),('electrode','Lincolnweld L-60'),('basis','electrode composition'),('purpose','operating-settings'),('purpose','qualification'),('publication','unknown'),('condition','aw'),('condition',None),('condition',True)]:\n q=dict(query);q[key]=value\n check('reject-'+key+'-'+str(value),None,select(q),q)\nfor key in list(query):\n q=dict(query);del q[key]\n check('reject-missing-'+key,None,select(q),q)\nfor key,value in [('polarity','AC'),('diameterIn','3/32'),('stressReliefHours',1),('stressReliefTemperatureC',621)]:\n q=dict(query);q[key]=value\n check('reject-inferred-'+key,None,select(q),q)\neu=select(query);us=select(dict(query,publication='c110-202310-e5'))\ncheck('EU-SR-no-US-time-temperature',{'temperatureC':None,'temperatureF':None,'hours':None},eu['heatTreatment'],query)\ncheck('US-SR-source-footnote',{'temperatureC':621,'temperatureF':1150,'hours':1},us['heatTreatment'],dict(query,publication='c110-202310-e5'))\ncheck('US-SR-duration-seconds',3600,int(D(str(us['heatTreatment']['hours']))*D(60)*D(60)),{'publishedHours':1,'units':'s'})\ncheck('US-SR-temperature-exact-C-to-F','1149.8',str(D('621')*D(9)/D(5)+D(32)),{'sourceC':621,'publishedFSeparately':1150})\ncheck('EU-SR-source-impact-location',[-20,115],[eu['data']['impact'][0]['temperatureC'],eu['data']['impact'][0]['joules']],{'publication':eu['publication']})\ncheck('US-SR-source-impact-location',[-46,222],[us['data']['impact'][0]['temperatureC'],us['data']['impact'][0]['joules']],{'publication':us['publication']})\ncheck('isolated-return-does-not-mutate-source',400,rows[1]['data']['yieldMpa'],{'action':'mutate a returned copy only'})\neu['data']['yieldMpa']=999\ncheck('returned-copy-isolation',400,select(query)['data']['yieldMpa'],query)\ngolden=[[430,510,32,100,60,40],[400,505,32,115],[410,500,31,58],[340,440,37,222]]\nfor row,expected in zip(rows,golden):\n d=row['data'];actual=[d['yieldMpa'],d['tensileMpa'],d['elongationPercent']]+[v['joules'] for v in d['impact']]\n check('visually-rechecked-source-tuple-'+row['id'],expected,actual,{'source':row['sourceUrl'],'section':row['sourceSection']})\nPath('/tmp/settings17-results.json').write_text(json.dumps({'rows':rows,'checks':results,'passed':len(results),'failed':0},indent=2)+'\\n')\nprint(str(len(results))+'/'+str(len(results))+' PASS')\n",
+          "reproductionInputs": "Existing original record is included in full alongside this review; save that record without this added review to /tmp/settings17-prior.json, then run the embedded script.",
+          "scriptSha256": "11df7d1c56c1e879f9cbaad5fbbc9de50731403f2f7818bcf9569859d4926cfb"
+        },
+        "appAudit": "Current main index.html and consumable-index.js have no860/L61 product consumer. Existing L61/960 coupon training remains a different source. Formulas/reference heat conversion is a dimensional example only; no new card/calculator, rotary/duty or offline behavior implemented/tested.",
+        "preservation": {
+          "baseMain": "053c44d178dfaf138faecdc70149c9e089fb8886",
+          "priorHead": "a9bedab661acc593b597e8ce46f48ff64ab18ecf",
+          "baseSettingsBlob": "3cc374cd4e4db0b7abdf29735e1307e165ad8039",
+          "scope": "All original target fields, publications, conflicts, chemistry and prior checks preserved unchanged; all26main settings records/backlog unchanged. Only settings.json research evidence added."
+        },
+        "reuse": "Original explanations, lookup fixture and factual values; source PDFs linked, no publisher table image or forum attachment redistributed. Broader reproduction permission unknown. No dimensioned fabrication drawing required for this condition-identity objective.",
+        "state": "Submitted reference-contract repair only, not merged/live/offline-tested. Integration owns any app consumer and release.",
+        "nextAction": "03/22 verifies this head and original conditions plus both exact-headCIlogs before publishing evidence. A future index needs publication/AW-SR selection, explicitunknowns, rejection and phoneoffline tests; Welding Settings remains held for absent operating data."
+      }
     }
   ],
   "backlog": [
