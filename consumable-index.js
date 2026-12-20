@@ -70,6 +70,7 @@ const consumableIndex = (() => {
     const context = chart.process + ' · ' + family + ' family comparison. Confirm the exact classification and setup on the product sheet.';
     const keywords = [chart.process, family, chart.gas, chart.process === 'GMAW' ? 'MIG' : ''].join(' ');
     const panel = addEntry(wireChartLabel(chart), context, keywords, headers, rows, chart.source);
+    entries.at(-1).chart = chart;
     if (rows.length < 2) continue;
 
     const input = document.createElement('input');
@@ -462,6 +463,28 @@ const consumableIndex = (() => {
       element('p', 'Published paired rows from one manufacturer publication. Select an exact row only; no interpolation, thickness adjustment, travel speed, duty cycle or automatic equipment setting is supplied.'),
       element('p', profile.note), source);
     pairedWireReferences.set(profile.filler, reference);
+    // Upgrade an existing chart only when every published tuple and source agree.
+    // The same adapter can serve later reviewed products without duplicate cards.
+    const entry = entries.find(({chart}) => chart && chart.source === record.sourceUrl &&
+      chart.process === record.process && chart.dia === record.diameterIn &&
+      chart.gas === 'c' + profile.gasComposition?.carbonDioxidePercent &&
+      JSON.stringify(chart.rows) === JSON.stringify(points.map(([w,a,v,d]) => [w,a,v,v,d])));
+    if (entry) {
+      const terms = new Set([record.product, ...record.product.split(' '), record.manufacturer,
+        ...record.manufacturer.split(' '), ...record.classification.split(' '), record.process,
+        record.polarity, ...record.positions, 'in', 'mm', 'c' + record.gas.carbonDioxidePercent,
+        record.gas.argonPercent + '/' + record.gas.carbonDioxidePercent].map(normalize));
+      entry.panel.replaceChildren(element('summary', profile.title), reference.cloneNode(true));
+      entry.matches = (raw, token, next) => {
+        const size = raw.match(/^(\d*\.\d+)(in|mm|\")?$/);
+        if (size) {
+          const unit = size[2] || next;
+          return (unit !== 'mm' && Number(size[1]) === record.diameterIn) ||
+            (!['in','"'].includes(unit) && Number(size[1]) === record.diameterMmNominal);
+        }
+        return terms.has(token);
+      };
+    }
   }
 
   function showStickRange() {

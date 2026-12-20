@@ -1,5 +1,13 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 20 · FabCOR full-classification index candidate · P2-S-12
+
+Candidate v2.185/cache v2185 makes the existing reviewed FabCOR 86R .045 C10 chart searchable by E70C-6M H4, MCAW, diameter, polarity, flat/horizontal and optional Hobart/FabCOR name. The shared adapter upgrades an existing chart only when source URL, process, diameter, gas and every paired tuple match the reviewed record. Chart count remains38; MC-6 remains a distinct comparison. The reviewed FabCOR card shows five source rows, exact context/unknown transfer mode and direct publication link; its family interpolation control is replaced by reference-only rows. Other chart interpolation remains intact. No equipment/input transfer, extra gas rows or register changes.
+
+Submitted development, not merged/live. Final CI/release evidence belongs to issue20. Exact source/tuple mismatches withhold this classification binding. Acceptance: phone offline search, correct five tuples, C25/C15/H4R/wrong-diameter/position/polarity rejection, unchanged selections/notes and existing MC-6/FabCOR calculator behavior. #204 already merged; this is its separate index follow-up. Integration at03/22 reviews and publishes through unchanged gates. Preserve the historical queue and all scheduled work.
+
+---
+
 ## Consumables reference review · December 20, 2026 · P2-S-12 / P8-002b
 
 Existing #160 retains the original SuperGlaze web-point hold and publishes only verified historical C8.100 issue01/16 row/arithmetic and access-gap evidence. Record lincoln-superglaze5356-364-argon-web-20261213 is explicitly blocked for web-point calculator guidance. The separate 208A guide example is not the approximate210A web point; no averaging, inherited gas/CTWD/travel or automatic equipment setting. All25main settings records/backlog retained. App/cache remains v2.184/v2184; no new product/index/formula card. Publication state and final exact-head/push/public-file proof are in the December20 03:00 issue20 ledger entry.
