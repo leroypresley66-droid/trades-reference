@@ -1,5 +1,13 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 20 · Part195 crack-disposition reference release · P2-W-08 / P8-002b
+
+Existing #139 is reconciled on current main for a reference-only publication. StableID phmsa-195230-onshore-crack-disposition preserves the strict greater-than8percent removal trigger in its confirmed new-onshore Part195 subset, independent interval/rounding checks and separate disposition/qualification holds. Actual eCFR195.230/200/228/214/222/234/3 and official2025annual195.230 XML reopened;48Fraction/Decimal/unit checks passed. All8main procedure records/backlog retained, plus this original handoff. App/cache remainsv2.184/v2184; no new app consumer, welding approval, calculator or input/storage change. Exact API/ASME normative access and job-edition/disposition evidence stay unresolved; no edition substitution.
+
+Queue34before review;139oldest general handoff included alone.149deposit evidence,140flange interfaces,145chiller gauges and other procedure records answer distinct questions, not a coherent same-objective batch. No superseded closures.205index development is pending separate consumables release;159Codes remains distinct. Both exact-head full CI logs, expected-head merge and post-push/public-file proof required; final publication state belongs to this occurrence issue20entry. Next general candidate140subject to source/holds/current-head review. Preserve historical statuses, weekly audit, December10reassessment, completed seven-day comparison and all schedules.
+
+---
+
 ## Consumables reference review · December 20, 2026 · P2-S-12 / P8-002b
 
 Existing #160 retains the original SuperGlaze web-point hold and publishes only verified historical C8.100 issue01/16 row/arithmetic and access-gap evidence. Record lincoln-superglaze5356-364-argon-web-20261213 is explicitly blocked for web-point calculator guidance. The separate 208A guide example is not the approximate210A web point; no averaging, inherited gas/CTWD/travel or automatic equipment setting. All25main settings records/backlog retained. App/cache remains v2.184/v2184; no new product/index/formula card. Publication state and final exact-head/push/public-file proof are in the December20 03:00 issue20 ledger entry.
