@@ -1,5 +1,15 @@
 # Trades Reference Assistant master punch list
 
+## Consumables reference review · December 20, 2026 · P2-S-12 / P8-002b
+
+Existing #160 retains the original SuperGlaze web-point hold and publishes only verified historical C8.100 issue01/16 row/arithmetic and access-gap evidence. Record lincoln-superglaze5356-364-argon-web-20261213 is explicitly blocked for web-point calculator guidance. The separate 208A guide example is not the approximate210A web point; no averaging, inherited gas/CTWD/travel or automatic equipment setting. All25main settings records/backlog retained. App/cache remains v2.184/v2184; no new product/index/formula card. Publication state and final exact-head/push/public-file proof are in the December20 03:00 issue20 ledger entry.
+
+Queue34 before review. Included #160 only, oldest pending consumables evidence with a verifiable historical reference subset. #171 unit/applicability conflict remains held; latest02 #189 and previous14 #160 reviewed without combining unrelated products. #175/178/179/187/194/196/197 remain distinct pending handoffs; no superseded closure. #204 calculator and #158 source evidence already merged/public per7880481903/7868417840; do not repeat. After this reference review, next consumables candidate is #171 subject to its conflict hold; proceed with verified subsets through unchanged gates.
+
+Seven-day queue comparison for December13 00:00 through December20 00:00 Chicago:20 starting open+59arrivals−36merged−9otherclosures=34open. GitHub event counts are not verified-live publication counts. Full ledger-qualified release/closure proof, oldest eligible wait and unknowns belong to this occurrence ledger. Preserve the weekly audit, December10 history and all schedules.
+
+---
+
 ## Current consumables integration · December 19, 2026 · P2-S-12
 
 Existing #204 is the source-reviewed v2.184/cache v2184 release candidate connecting the verified FabCOR 86R .045 record to Welding Settings. The reusable adapter retains Lincoln 71. Exact MCAW/carbon steel/C10/DCEP/flat-horizontal/¾ in CTWD, explicit Published table reference and actual 35–50 cfh flow are required. All five source rows remain paired; no input setpoints, inferred transfer mode, interpolation, thickness scaling, travel or duty data. C15 certificate examples and H4 index search remain separate. All four knowledge registers and prior user storage remain unchanged. Both final-head CI logs and public/offline verification are required; actual release proof belongs to the [December 19 22:00 ledger entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
