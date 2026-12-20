@@ -2131,6 +2131,1172 @@
         "state": "Submitted source-backed research correction; not merged/live/offline-tested.",
         "reuse": "Original checklist and synthetic TRAIN-* inputs only; source links, no forum/standard/third-party drawing reproduced. No dimensioned drawing needed for qualification-scope objective."
       }
+    },
+    {
+      "id": "phmsa-195230-onshore-crack-disposition",
+      "roadmapId": "P2-W-08",
+      "topicFamily": "Welding inspection and acceptance — repair procedure evidence",
+      "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.230",
+      "edition": "49 CFR Part 195, eCFR Title 49. Section 195.230 displayed through Dec 8, 2026. Cross-references checked in December 2026. Confirm effective text and project requirements for the work date.",
+      "section": "§195.230(a)–(c), read with §§195.200, 195.228(a)–(b), 195.214(a)–(b), 195.222, 195.234(b)–(c) and 195.3(b)(19), (c)(7).",
+      "accessedOn": "2026-12-12",
+      "verifiedOn": "2026-12-20",
+      "verificationStatus": "source-checked",
+      "units": "Crack and full weld length in the same linear unit (mm in examples). Ratio expressed in percent.",
+      "applicability": "New onshore steel hazardous liquid pipeline construction confirmed under US Part 195 Subpart D. One confirmed crack in an unacceptable weld with documented lengths. Exclude gas lines, in-service assessment, §195.424 movements and offshore work. The specific §195.230(a) exception concerns offshore installation from a pipelay vessel.",
+      "fieldQuestion": "If a rejected weld has one crack measuring exactly 8% of the weld length, does that authorize repair?",
+      "summary": "No. More than 8% requires weld removal in this scope. At or below 8%, the length test alone does not decide between removal and repair. Keep the weld on hold for documented disposition. API 1104 Appendix A cannot be used to accept a crack under §195.228(b).",
+      "fieldLead": {
+        "url": "https://groups.google.com/g/materials-welding/c/oIMHSNEDvYc/m/deugl_tBAgAJ",
+        "post": "Materials & Welding, Saidur Rahman, March 14, 2016, opening question",
+        "reported": "The writer reported an approximately 100 mm crack on radiography and asked whether the joint had to be cut out. Jurisdiction, actual weld length and applicability to that job are unverified. Only the approximate crack length inspired the synthetic cases."
+      },
+      "references": [
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.200",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.228",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.214",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.222",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.234",
+        "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.3"
+      ],
+      "checklist": [
+        "Match the weld ID to the inspection report, joint map, original procedure revision and prior repairs. Confirm defect classification and traceable lengths. Hold ambiguous measurements or multiple cracks for technical review.",
+        "Compare 100 times the crack length with 8 times the full weld length before rounding. Use the full weld length, not the radiograph coverage. If greater, route for removal. Otherwise obtain the authorized disposition under the applicable standard and operator specification.",
+        "If repair is allowed, verify the written §195.214-qualified repair procedure for any crack or any defect in a previously repaired area. Link detailed qualification records, destructive test results and separate welder or operator evidence under §195.222. Confirm the repair procedure preserves the original procedure’s specified minimum mechanical properties.",
+        "Verify removal to sound metal and the preheat assessment for adverse conditions. Retain the repaired segment inspection result and acceptance decision. Check visual inspection and applicable NDT coverage, written NDT procedures, trained personnel and interpretation records under §§195.228 and 195.234."
+      ],
+      "editionCaution": "§195.3(b)(19) lists API 1104 21st edition (Sept 2013), Errata 1–5 and Addenda 1–2 for §§195.214(a) and 195.228(b). §195.214(a) also names ASME IX, but §195.3(c)(7) lists IX 2007 against §195.222(a) only. Resolve the procedure edition with the responsible authority before relying on that route. No automatic edition substitution.",
+      "corroboration": {
+        "sourceUrl": "https://primis.phmsa.dot.gov/enforcement-documents/320206003M/320206003M_Notice%20of%20Amendment_11122020.pdf",
+        "section": "PHMSA Wheatland notice, item 1, November 2020",
+        "finding": "The agency reproduced all three repair provisions and documented resolution of a missing repair/removal procedure. This corroborates the federal screen only."
+      },
+      "limitations": "Neither the incorporated API nor ASME full text was reviewed. No independent weld acceptance, aggregation rule, repair permission, numerical preheat, NDT extent or qualification range is inferred. Contract restrictions and measurement uncertainty can require escalation.",
+      "readiness": "Source-verified procedure inspection reference for release review. Retain removal/disposition/measurement holds; no automatic weld acceptance or repair permission. Final delivery evidence is in issue20.",
+      "workedTests": [
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 1251 mm.",
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 1250 mm.",
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 1249 mm.",
+          "expected": "remove",
+          "actual": "remove",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 1000 mm.",
+          "expected": "remove",
+          "actual": "remove",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 2000 mm.",
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length unknown.",
+          "expected": "incomplete",
+          "actual": "incomplete",
+          "passed": true
+        },
+        {
+          "input": "Training, onshore Part 195. One confirmed 100 mm crack, full weld length 0 mm.",
+          "expected": "incomplete",
+          "actual": "incomplete",
+          "passed": true
+        }
+      ],
+      "calculation": "100 mm in 1250 mm equals 8%. In 1249 mm it is about 8.0064%, which displays as 8.0% at one decimal but exceeds the boundary. Examples assume exact lengths. Hold means disposition pending. Incomplete means obtain validated dimensions.",
+      "review20261216": {
+        "objective": "P2-W-08 breadth: repair #139 with reproducible measurement-boundary evidence, not automatic weld acceptance or repair authorization.",
+        "sources": [
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.230",
+            "edition": "Current eCFR retrieved 2026-12-16; displayed Title 49 currency December 11, 2026 on initial open",
+            "locator": "195.230(a)-(c)",
+            "scope": "Strict greater-than trigger and qualified repair/reinspection requirements; title currency is not this section's amendment date."
+          },
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol3/xml/CFR-2025-title49-vol3-sec195-230.xml",
+            "edition": "Official annual CFR, revised October 1, 2025",
+            "locator": "195.230(a)-(c)",
+            "scope": "Downloaded XML confirms same substantive text; current eCFR inspected separately."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.200",
+            "locator": "195.200",
+            "scope": "Construction scope; original record deliberately narrower new-onshore subset retained."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.228",
+            "locator": "195.228(a)-(b)",
+            "scope": "Inspection and API Appendix A crack-acceptance exclusion."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.214",
+            "locator": "195.214(a)-(b)",
+            "scope": "Procedure qualification, destructive testing and detailed retained records; no full incorporated-standard claim."
+          }
+        ],
+        "originalEvidenceContract": {
+          "kind": "Conservative documentary training screen; interval treatment is original arithmetic, not a code-prescribed uncertainty method.",
+          "required": [
+            "operator-confirmed onshore Part 195 Subpart D scope",
+            "one confirmed crack in an unacceptable weld",
+            "same weld ID for crack measurement and complete weld length",
+            "same units and validated finite positive ordered bounds",
+            "inspection method, measurement resolution and uncertainty basis retained"
+          ],
+          "ratioBounds": "r_min = 100*C_min/L_max; r_max = 100*C_max/L_min. Compare unrounded quantities, using exact cross-products where possible.",
+          "outcomes": [
+            {
+              "condition": "r_min > 8 in the confirmed subset",
+              "result": "removal trigger established throughout the supplied interval; controlled disposition required"
+            },
+            {
+              "condition": "r_min <= 8 and r_max > 8",
+              "result": "hold for measurement/technical review; threshold straddled"
+            },
+            {
+              "condition": "r_max <= 8, including exact equality",
+              "result": "hold for authorized disposition; no repair or acceptance permission"
+            }
+          ],
+          "reject": [
+            "unconfirmed or offshore/pipelay-vessel scope",
+            "multiple cracks or unverified defect classification",
+            "RT coverage used instead of established weld length",
+            "missing/mismatched weld identity or mixed units",
+            "invalid, zero, negative, nonfinite or reversed dimensions"
+          ],
+          "limitations": "Do not invent measurement tolerance, aggregate multiple cracks, infer jurisdiction from forum content or lower a required disposition on rounded display alone."
+        },
+        "trainingChecks": {
+          "command": "python3 /tmp/w18/check.py",
+          "count": 16,
+          "result": "PASS",
+          "exactCases": "C=100 mm; L=1251,1250,1249 mm -> disposition hold, disposition hold, removal trigger. The last displays as 8.0% to one decimal yet exceeds 8%.",
+          "intervalCase": "Invented C=[99,101] mm and L=[1249,1251] mm -> r=[7.913669,8.086469]% and measurement hold. A nominal 100/1250 equality does not resolve that interval.",
+          "additionalCases": "C=[100.1,100.2],L=1250 -> removal trigger throughout bounds; C=[99.8,99.9],L=1250 -> disposition hold. Unit-equivalent exact ratios unchanged; scope/count/identity/unit and invalid-input guards reject.",
+          "dataCharacter": "Forum approximate 100 mm is a scenario lead only. All weld lengths and uncertainty bounds are invented training inputs, not a reconstructed inspection report."
+        },
+        "fieldChecklistAddendum": [
+          "Record confirmed scope, weld ID, drawing/joint-map revision, defect identity, full weld length, inspection coverage, length units, method/resolution and credible measurement bounds before using a percentage.",
+          "Keep interval or unrounded result beside any rounded percentage. A straddling interval stays on hold for the responsible inspection/engineering authority to resolve.",
+          "Neither equality nor a below-threshold interval approves repair. Retain authorized disposition, written qualified repair procedure, supporting test evidence and final repaired-segment inspection.",
+          "Preserve original report and corrected dimensions as separate evidence with author/date; do not silently replace the approximate field report or prior saved record."
+        ],
+        "communityRecheck": {
+          "url": "https://groups.google.com/g/materials-welding/c/oIMHSNEDvYc/m/deugl_tBAgAJ",
+          "accessedOn": "2026-12-16",
+          "locator": "Saidur Rahman, March 14, 2016, opening post",
+          "reported": "Contributor reported about 100 mm crack length on RT and a cut-out question under API 1104; actual weld length and US jurisdiction were not established.",
+          "disposition": "Original post reopened. Reply's purported API excerpts have unverified edition and applicability and are not accepted as normative evidence. Only independently checked federal scope/text and original arithmetic support this handoff."
+        },
+        "editionAndAccess": "Original API/ASME incorporation caution retained as prior evidence, not newly full-text verified here. This review does not resolve the procedure-route edition gap, contract requirements or API repair/aggregation/acceptance clauses. Do not infer a qualification decision.",
+        "integrationHandoff": "Original reference/checklist evidence for procedure inspection records. Integration must test exact threshold, uncertainty/missing evidence/mixed units/scope rejection, preserved inputs and phone offline/save behavior. No app/calculator/browser or physical-device test executed by research."
+      },
+      "releaseReview20261220": {
+        "roadmapId": "P2-W-08 / P8-002b",
+        "objective": "Publish oldest general handoff139 as a source-verified procedure/inspection reference, preserving current main and unresolved qualification/disposition gates.",
+        "reviewedOn": "2026-12-20",
+        "sourceAccess": [
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.230",
+            "edition": "eCFR Title49 displayed through December17,2026, accessed December20,2026; title currency is not section amendment date.",
+            "section": "195.230(a)-(c)"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.200",
+            "edition": "eCFR Title49 displayed through December17,2026, accessed December20,2026; title currency is not section amendment date.",
+            "section": "195.200"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.228",
+            "edition": "eCFR Title49 displayed through December17,2026, accessed December20,2026; title currency is not section amendment date.",
+            "section": "195.228(a)-(b)"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.214",
+            "edition": "eCFR Title49 displayed through December17,2026, accessed December20,2026; title currency is not section amendment date.",
+            "section": "195.214(a)-(b)"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.222",
+            "edition": "eCFR Title49 displayed through December17,2026, accessed December20,2026; title currency is not section amendment date.",
+            "section": "195.222"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-D/section-195.234",
+            "edition": "eCFR Title49 displayed through December17,2026, accessed December20,2026; title currency is not section amendment date.",
+            "section": "195.234(b)-(c)"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.3",
+            "edition": "eCFR Title49 displayed through December17,2026, accessed December20,2026; title currency is not section amendment date.",
+            "section": "195.3(b)(19),(c)(7)"
+          }
+        ],
+        "corroboration": {
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol3/xml/CFR-2025-title49-vol3-sec195-230.xml",
+          "edition": "Official annualCFR revised October1,2025",
+          "section": "195.230(a)-(c)",
+          "access": "Verified TLS download and actual XML text parsed December20",
+          "bytes": 2245,
+          "sha256": "98f5c7c1f0d2d2d9f143d99107198699c8e70b5499640750cdf2e3087cb4693f",
+          "result": "Same strict greater-than8percent, repair/reinspection and qualified written repair procedure provisions as current displayed eCFR."
+        },
+        "scope": "Confirmed new onshore steel hazardous-liquid pipeline construction under Part195. One confirmed crack, unacceptable weld, complete weld length, linked measurement identity and common units. Narrow original subset retained; not a rule for gas, offshore vessel installation, in-service assessment or another construction standard.",
+        "federalReferenceCheck": "Reopened actual source sections: strict greater-than threshold is a removal trigger only; equality/below does not authorize repair or acceptance. AppendixA cannot accept cracks. Written repair procedure, mechanical-property preservation, removal to sound metal, adverse-condition preheat and repaired-segment inspection remain separate obligations. No numerical preheat or NDT extent added.",
+        "editionHold": "Current displayed195.3 retains API1104twenty-first edition plus listed errata/addenda and ASMEIX2007 listed against195.222(a), while195.214 namesIX. Original route-edition caution retained. Full API/ASME editions not inspected; qualification/aggregation/contract/job effective edition must be resolved separately. The page flags future Federal Register modifications; none treated as already-effective job requirements or used to substitute an edition.",
+        "communityRecheck": {
+          "url": "https://groups.google.com/g/materials-welding/c/oIMHSNEDvYc/m/deugl_tBAgAJ",
+          "accessedOn": "2026-12-20",
+          "post": "SaidurRahman opening post March14,2016",
+          "reported": "Approximately100mm crack on RT; API1104 project question.",
+          "limits": "Actual weld length, US jurisdiction, controlling edition and applicability unknown. Reply excerpts not normative evidence. All weld lengths/uncertainty intervals below remain invented training inputs."
+        },
+        "agencyCorroborationRecheck": {
+          "url": "https://primis.phmsa.dot.gov/enforcement-documents/320206003M/320206003M_Notice%20of%20Amendment_11122020.pdf",
+          "edition": "PHMSA notice November12,2020",
+          "section": "Item1, PDF1-2 of6",
+          "result": "Original agency publication reopened; repair/removal procedure deficiency and documented satisfactory response corroborate the process requirement only, not another job approval."
+        },
+        "independentChecks": {
+          "command": "python /tmp/release09-check.py",
+          "count": 48,
+          "passed": 48,
+          "failed": 0,
+          "coverage": "Reexecuted exact48-case reproduction from December18ledger7839850950:10threshold/interval families times4unit representations plus8invalid dimension cases. Fraction cross-products independently agree with70-digit Decimal ratios. Historical16case summary retained, not claimed as an executed old-script replay.",
+          "cases": [
+            {
+              "description": "Below exact boundary",
+              "input": {
+                "bounds": [
+                  "100",
+                  "100",
+                  "1251",
+                  "1251"
+                ],
+                "unit": "mm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.993605115907274180655475619504396482813749000799360511590727418065548",
+                "7.993605115907274180655475619504396482813749000799360511590727418065548"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Below exact boundary",
+              "input": {
+                "bounds": [
+                  "10",
+                  "10",
+                  "1251/10",
+                  "1251/10"
+                ],
+                "unit": "cm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.993605115907274180655475619504396482813749000799360511590727418065548",
+                "7.993605115907274180655475619504396482813749000799360511590727418065548"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Below exact boundary",
+              "input": {
+                "bounds": [
+                  "1/10",
+                  "1/10",
+                  "1251/1000",
+                  "1251/1000"
+                ],
+                "unit": "m"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.993605115907274180655475619504396482813749000799360511590727418065548",
+                "7.993605115907274180655475619504396482813749000799360511590727418065548"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Below exact boundary",
+              "input": {
+                "bounds": [
+                  "500/127",
+                  "500/127",
+                  "6255/127",
+                  "6255/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.993605115907274180655475619504396482813749000799360511590727418065548",
+                "7.993605115907274180655475619504396482813749000799360511590727418065548"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Exact equality",
+              "input": {
+                "bounds": [
+                  "100",
+                  "100",
+                  "1250",
+                  "1250"
+                ],
+                "unit": "mm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "8",
+                "8"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Exact equality",
+              "input": {
+                "bounds": [
+                  "10",
+                  "10",
+                  "125",
+                  "125"
+                ],
+                "unit": "cm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "8",
+                "8"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Exact equality",
+              "input": {
+                "bounds": [
+                  "1/10",
+                  "1/10",
+                  "5/4",
+                  "5/4"
+                ],
+                "unit": "m"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "8",
+                "8"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Exact equality",
+              "input": {
+                "bounds": [
+                  "500/127",
+                  "500/127",
+                  "6250/127",
+                  "6250/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "8",
+                "8"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Just above, display rounds to8.0",
+              "input": {
+                "bounds": [
+                  "100",
+                  "100",
+                  "1249",
+                  "1249"
+                ],
+                "unit": "mm"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "8.006405124099279423538831064851881505204163330664531625300240192153723",
+                "8.006405124099279423538831064851881505204163330664531625300240192153723"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Just above, display rounds to8.0",
+              "input": {
+                "bounds": [
+                  "10",
+                  "10",
+                  "1249/10",
+                  "1249/10"
+                ],
+                "unit": "cm"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "8.006405124099279423538831064851881505204163330664531625300240192153723",
+                "8.006405124099279423538831064851881505204163330664531625300240192153723"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Just above, display rounds to8.0",
+              "input": {
+                "bounds": [
+                  "1/10",
+                  "1/10",
+                  "1249/1000",
+                  "1249/1000"
+                ],
+                "unit": "m"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "8.006405124099279423538831064851881505204163330664531625300240192153723",
+                "8.006405124099279423538831064851881505204163330664531625300240192153723"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Just above, display rounds to8.0",
+              "input": {
+                "bounds": [
+                  "500/127",
+                  "500/127",
+                  "6245/127",
+                  "6245/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "8.006405124099279423538831064851881505204163330664531625300240192153723",
+                "8.006405124099279423538831064851881505204163330664531625300240192153723"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Nominal equality but interval straddles",
+              "input": {
+                "bounds": [
+                  "99",
+                  "101",
+                  "1249",
+                  "1251"
+                ],
+                "unit": "mm"
+              },
+              "expected": "measurement-hold",
+              "actual": "measurement-hold",
+              "decimalActual": "measurement-hold",
+              "ratioPercentBounds": [
+                "7.913669064748201438848920863309352517985611510791366906474820143884892",
+                "8.086469175340272217774219375500400320256204963971176941553242594075260"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Nominal equality but interval straddles",
+              "input": {
+                "bounds": [
+                  "99/10",
+                  "101/10",
+                  "1249/10",
+                  "1251/10"
+                ],
+                "unit": "cm"
+              },
+              "expected": "measurement-hold",
+              "actual": "measurement-hold",
+              "decimalActual": "measurement-hold",
+              "ratioPercentBounds": [
+                "7.913669064748201438848920863309352517985611510791366906474820143884892",
+                "8.086469175340272217774219375500400320256204963971176941553242594075260"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Nominal equality but interval straddles",
+              "input": {
+                "bounds": [
+                  "99/1000",
+                  "101/1000",
+                  "1249/1000",
+                  "1251/1000"
+                ],
+                "unit": "m"
+              },
+              "expected": "measurement-hold",
+              "actual": "measurement-hold",
+              "decimalActual": "measurement-hold",
+              "ratioPercentBounds": [
+                "7.913669064748201438848920863309352517985611510791366906474820143884892",
+                "8.086469175340272217774219375500400320256204963971176941553242594075260"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Nominal equality but interval straddles",
+              "input": {
+                "bounds": [
+                  "495/127",
+                  "505/127",
+                  "6245/127",
+                  "6255/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "measurement-hold",
+              "actual": "measurement-hold",
+              "decimalActual": "measurement-hold",
+              "ratioPercentBounds": [
+                "7.913669064748201438848920863309352517985611510791366906474820143884892",
+                "8.086469175340272217774219375500400320256204963971176941553242594075260"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Entire crack interval above threshold",
+              "input": {
+                "bounds": [
+                  "1001/10",
+                  "501/5",
+                  "1250",
+                  "1250"
+                ],
+                "unit": "mm"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "8.008",
+                "8.016"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Entire crack interval above threshold",
+              "input": {
+                "bounds": [
+                  "1001/100",
+                  "501/50",
+                  "125",
+                  "125"
+                ],
+                "unit": "cm"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "8.008",
+                "8.016"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Entire crack interval above threshold",
+              "input": {
+                "bounds": [
+                  "1001/10000",
+                  "501/5000",
+                  "5/4",
+                  "5/4"
+                ],
+                "unit": "m"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "8.008",
+                "8.016"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Entire crack interval above threshold",
+              "input": {
+                "bounds": [
+                  "1001/254",
+                  "501/127",
+                  "6250/127",
+                  "6250/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "8.008000000000000000000000000000000000000000000000000000000000000000000",
+                "8.016000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Entire crack interval below threshold",
+              "input": {
+                "bounds": [
+                  "499/5",
+                  "999/10",
+                  "1250",
+                  "1250"
+                ],
+                "unit": "mm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.984",
+                "7.992"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Entire crack interval below threshold",
+              "input": {
+                "bounds": [
+                  "499/50",
+                  "999/100",
+                  "125",
+                  "125"
+                ],
+                "unit": "cm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.984",
+                "7.992"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Entire crack interval below threshold",
+              "input": {
+                "bounds": [
+                  "499/5000",
+                  "999/10000",
+                  "5/4",
+                  "5/4"
+                ],
+                "unit": "m"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.984",
+                "7.992"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Entire crack interval below threshold",
+              "input": {
+                "bounds": [
+                  "499/127",
+                  "999/254",
+                  "6250/127",
+                  "6250/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.984000000000000000000000000000000000000000000000000000000000000000000",
+                "7.992000000000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Upper ratio equals boundary",
+              "input": {
+                "bounds": [
+                  "99",
+                  "100",
+                  "1250",
+                  "1251"
+                ],
+                "unit": "mm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.913669064748201438848920863309352517985611510791366906474820143884892",
+                "8"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Upper ratio equals boundary",
+              "input": {
+                "bounds": [
+                  "99/10",
+                  "10",
+                  "125",
+                  "1251/10"
+                ],
+                "unit": "cm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.913669064748201438848920863309352517985611510791366906474820143884892",
+                "8"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Upper ratio equals boundary",
+              "input": {
+                "bounds": [
+                  "99/1000",
+                  "1/10",
+                  "5/4",
+                  "1251/1000"
+                ],
+                "unit": "m"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.913669064748201438848920863309352517985611510791366906474820143884892",
+                "8"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Upper ratio equals boundary",
+              "input": {
+                "bounds": [
+                  "495/127",
+                  "500/127",
+                  "6250/127",
+                  "6255/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "7.913669064748201438848920863309352517985611510791366906474820143884892",
+                "8"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Lower ratio equals boundary, upper exceeds",
+              "input": {
+                "bounds": [
+                  "100",
+                  "101",
+                  "1249",
+                  "1250"
+                ],
+                "unit": "mm"
+              },
+              "expected": "measurement-hold",
+              "actual": "measurement-hold",
+              "decimalActual": "measurement-hold",
+              "ratioPercentBounds": [
+                "8",
+                "8.086469175340272217774219375500400320256204963971176941553242594075260"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Lower ratio equals boundary, upper exceeds",
+              "input": {
+                "bounds": [
+                  "10",
+                  "101/10",
+                  "1249/10",
+                  "125"
+                ],
+                "unit": "cm"
+              },
+              "expected": "measurement-hold",
+              "actual": "measurement-hold",
+              "decimalActual": "measurement-hold",
+              "ratioPercentBounds": [
+                "8",
+                "8.086469175340272217774219375500400320256204963971176941553242594075260"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Lower ratio equals boundary, upper exceeds",
+              "input": {
+                "bounds": [
+                  "1/10",
+                  "101/1000",
+                  "1249/1000",
+                  "5/4"
+                ],
+                "unit": "m"
+              },
+              "expected": "measurement-hold",
+              "actual": "measurement-hold",
+              "decimalActual": "measurement-hold",
+              "ratioPercentBounds": [
+                "8",
+                "8.086469175340272217774219375500400320256204963971176941553242594075260"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Lower ratio equals boundary, upper exceeds",
+              "input": {
+                "bounds": [
+                  "500/127",
+                  "505/127",
+                  "6245/127",
+                  "6250/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "measurement-hold",
+              "actual": "measurement-hold",
+              "decimalActual": "measurement-hold",
+              "ratioPercentBounds": [
+                "8",
+                "8.086469175340272217774219375500400320256204963971176941553242594075260"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Large above-threshold margin",
+              "input": {
+                "bounds": [
+                  "100",
+                  "100",
+                  "1000",
+                  "1000"
+                ],
+                "unit": "mm"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "10",
+                "10"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Large above-threshold margin",
+              "input": {
+                "bounds": [
+                  "10",
+                  "10",
+                  "100",
+                  "100"
+                ],
+                "unit": "cm"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "10",
+                "10"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Large above-threshold margin",
+              "input": {
+                "bounds": [
+                  "1/10",
+                  "1/10",
+                  "1",
+                  "1"
+                ],
+                "unit": "m"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "10.0",
+                "10.0"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Large above-threshold margin",
+              "input": {
+                "bounds": [
+                  "500/127",
+                  "500/127",
+                  "5000/127",
+                  "5000/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "removal-trigger",
+              "actual": "removal-trigger",
+              "decimalActual": "removal-trigger",
+              "ratioPercentBounds": [
+                "1E+1",
+                "1E+1"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Large below-threshold margin",
+              "input": {
+                "bounds": [
+                  "100",
+                  "100",
+                  "2000",
+                  "2000"
+                ],
+                "unit": "mm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "5",
+                "5"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Large below-threshold margin",
+              "input": {
+                "bounds": [
+                  "10",
+                  "10",
+                  "200",
+                  "200"
+                ],
+                "unit": "cm"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "5",
+                "5"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Large below-threshold margin",
+              "input": {
+                "bounds": [
+                  "1/10",
+                  "1/10",
+                  "2",
+                  "2"
+                ],
+                "unit": "m"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "5.0",
+                "5.0"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Large below-threshold margin",
+              "input": {
+                "bounds": [
+                  "500/127",
+                  "500/127",
+                  "10000/127",
+                  "10000/127"
+                ],
+                "unit": "in"
+              },
+              "expected": "disposition-hold",
+              "actual": "disposition-hold",
+              "decimalActual": "disposition-hold",
+              "ratioPercentBounds": [
+                "5",
+                "5"
+              ],
+              "passed": true
+            },
+            {
+              "description": "missing",
+              "input": [
+                null,
+                "100",
+                "1250",
+                "1250"
+              ],
+              "expected": "incomplete",
+              "actual": "incomplete",
+              "passed": true
+            },
+            {
+              "description": "zero",
+              "input": [
+                "100",
+                "100",
+                "0",
+                "1250"
+              ],
+              "expected": "incomplete",
+              "actual": "incomplete",
+              "passed": true
+            },
+            {
+              "description": "negative",
+              "input": [
+                "-1",
+                "100",
+                "1250",
+                "1250"
+              ],
+              "expected": "incomplete",
+              "actual": "incomplete",
+              "passed": true
+            },
+            {
+              "description": "nonfinite",
+              "input": [
+                "NaN",
+                "100",
+                "1250",
+                "1250"
+              ],
+              "expected": "incomplete",
+              "actual": "incomplete",
+              "passed": true
+            },
+            {
+              "description": "infinite",
+              "input": [
+                "100",
+                "100",
+                "Infinity",
+                "1250"
+              ],
+              "expected": "incomplete",
+              "actual": "incomplete",
+              "passed": true
+            },
+            {
+              "description": "reversed crack",
+              "input": [
+                "101",
+                "99",
+                "1250",
+                "1250"
+              ],
+              "expected": "incomplete",
+              "actual": "incomplete",
+              "passed": true
+            },
+            {
+              "description": "reversed weld",
+              "input": [
+                "99",
+                "101",
+                "1251",
+                "1249"
+              ],
+              "expected": "incomplete",
+              "actual": "incomplete",
+              "passed": true
+            },
+            {
+              "description": "boolean",
+              "input": [
+                true,
+                "100",
+                "1250",
+                "1250"
+              ],
+              "expected": "incomplete",
+              "actual": "incomplete",
+              "passed": true
+            }
+          ],
+          "script": "from fractions import Fraction as F\nfrom decimal import Decimal,localcontext\nimport json\nfrom pathlib import Path\n\ndef screen(c0,c1,l0,l1):\n    raw=[c0,c1,l0,l1]\n    if any(isinstance(v,bool) for v in raw):return 'incomplete'\n    try:c0,c1,l0,l1=map(F,raw)\n    except (ValueError,TypeError,ZeroDivisionError):return 'incomplete'\n    if min(c0,c1,l0,l1)<=0 or c0>c1 or l0>l1:return 'incomplete'\n    if 100*c0>8*l1:return 'removal-trigger'\n    if 100*c1>8*l0:return 'measurement-hold'\n    return 'disposition-hold'\n\ndef decimal_screen(c0,c1,l0,l1):\n    with localcontext() as ctx:\n        ctx.prec=70\n        d=lambda v:Decimal(v.numerator)/Decimal(v.denominator)\n        lo=Decimal(100)*d(c0)/d(l1);hi=Decimal(100)*d(c1)/d(l0)\n        return ('removal-trigger' if lo>8 else 'measurement-hold' if hi>8 else 'disposition-hold'),str(lo),str(hi)\n\ncases=[\n ('Below exact boundary',('100','100','1251','1251'),'disposition-hold'),\n ('Exact equality',('100','100','1250','1250'),'disposition-hold'),\n ('Just above, display rounds to8.0',('100','100','1249','1249'),'removal-trigger'),\n ('Nominal equality but interval straddles',('99','101','1249','1251'),'measurement-hold'),\n ('Entire crack interval above threshold',('100.1','100.2','1250','1250'),'removal-trigger'),\n ('Entire crack interval below threshold',('99.8','99.9','1250','1250'),'disposition-hold'),\n ('Upper ratio equals boundary',('99','100','1250','1251'),'disposition-hold'),\n ('Lower ratio equals boundary, upper exceeds',('100','101','1249','1250'),'measurement-hold'),\n ('Large above-threshold margin',('100','100','1000','1000'),'removal-trigger'),\n ('Large below-threshold margin',('100','100','2000','2000'),'disposition-hold')]\nunits={'mm':F(1),'cm':F(10),'m':F(1000),'in':F('25.4')}\nout=[]\nfor label,bounds,expected in cases:\n    for unit,scale in units.items():\n        q=[F(v)/scale for v in bounds]\n        actual=screen(*q);alternate,lo,hi=decimal_screen(*q)\n        out.append(dict(description=label,input=dict(bounds=[str(v) for v in q],unit=unit),expected=expected,actual=actual,decimalActual=alternate,ratioPercentBounds=[lo,hi],passed=actual==expected==alternate))\ninvalid=[('missing',(None,'100','1250','1250')),('zero',('100','100','0','1250')),('negative',('-1','100','1250','1250')),('nonfinite',('NaN','100','1250','1250')),('infinite',('100','100','Infinity','1250')),('reversed crack',('101','99','1250','1250')),('reversed weld',('99','101','1251','1249')),('boolean',(True,'100','1250','1250'))]\nfor label,q in invalid:\n    actual=screen(*q);out.append(dict(description=label,input=list(q),expected='incomplete',actual=actual,passed=actual=='incomplete'))\nassert all(v['passed'] for v in out),[v for v in out if not v['passed']]\nPath('/tmp/p06-results.json').write_text(json.dumps(out,indent=2)+'\\n')\nprint(str(len(out))+'/'+str(len(out))+' PASS;40 exactFraction/Decimal/unit checks plus8invalid-input checks')\nfor label,vals,expected in cases[:4]:\n q=list(map(F,vals));print(label,decimal_screen(*q),screen(*q))\n\n",
+          "scriptSha256": "9591149597ac4c594330967f9410a16b644d5de5debe807ed6f910b86a842903",
+          "example": "100/1250=8percent ->disposition hold;100/1249≈8.006405percent ->removal trigger even when display rounds8.0. C[99,101]/L[1249,1251] gives[7.913669,8.086469]percent ->measurement hold. Expected=actual.",
+          "limits": "Original conservative interval arithmetic is not a code-prescribed uncertainty method. No uncertainty/tolerance invented for a real weld; cannot approve a repair or lower disposition based on a rounded display."
+        },
+        "preservation": "All original target fields, seven workedTests, dated16case summary, source conflicts and limitations preserved; only verifiedOn/readiness advance. All8current-main procedure records and backlog retained in original text. Main now has9procedure records. No other waiting procedure PR included or superseded.",
+        "consumer": "Repository/public knowledge reference only. No actual app consumer for this stableID/195.230/interval screen found in index.html or procedure-quick.js. No app setting, stored record schema, version/cache or calculator changes. Future UI needs independent scope/identity/units/uncertainty holds and phone/offline/save tests.",
+        "priorVerifiedOn": "2026-12-16",
+        "priorReadiness": "Procedure review reference pending integration. Keep hold and removal outcomes separate. Never mark a weld acceptable from this percentage.",
+        "review": {
+          "question": "Which crack measurement and uncertainty control the Part195 removal screen?",
+          "approved": true,
+          "source": "eCFR195.230(a)-(c), current displayed December17,2026; official annualCFR2025-10-01 XML corroboration; exact URLs/sections above.",
+          "applicability": "Reference-only confirmed onshore construction subset; qualification/repair authorization and code access holds retained.",
+          "check": "48/48actual Fraction/Decimal/unit/invalid-dimension checks;100mm/1249mm removal trigger, equality/straddling intervals hold.",
+          "dependencies": "Reconciled original139record onto main95c22290c03dbdda69ef1e66b7b1657e53537b94 preserving all8main procedure records/backlog; no app dependency or compatible same-question second handoff. Approval is for this reference publication only."
+        },
+        "publicationState": "Final reference-only release candidate. Merge/push/deployed-file verification is recorded separately in issue20; no qualification, production approval or live app feature inferred.",
+        "reuse": "Original paraphrases/checklist/math, links to originals; no third-party post, standard, photo or drawing reproduced."
+      }
     }
   ],
   "backlog": []
