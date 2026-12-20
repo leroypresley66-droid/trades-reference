@@ -1,5 +1,11 @@
 # Trades Reference Assistant master punch list
 
+## User-requested Oklahoma vessel publication repair · P6-C-02
+
+Existing #170 is the source-reviewed reference release candidate on main006b906. Original head e00371fb has both completed CI checks,154desktop+154Android passed. The user requested finishing this specific handoff; the corrected candidate retains all source evidence and explicitly separates the accessible ODOL enforcement compilation from unresolved official OAC access. Only a register publication is proposed; no new Codes app card or operating permission. App/cache remainsv2.183. Final exact-head CI, merge, push and public proof are in [the manual review ledger](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7876948633); no outcome is predeclared here.
+
+Queue37 at selection;170 only included, no superseded closures or newPR. #159 remains the oldest distinct Codes review; #139 remains general. #204 and the179extension gap remain separate consumables/app work. Preserve every scheduled stream, weekly audit and December10/20reviews.
+
 Baseline: December 3, 2026. Status values: pending, implemented, tested, independently validated, blocked. Do not promote without evidence. Integration owns this file; research streams own domain registers.
 
 ## Current delivery evidence · December 19, 2026 · backlog recovery
