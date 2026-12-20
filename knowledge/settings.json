@@ -10538,6 +10538,979 @@
         "publicationMeaning": "Register publication is not a searchable product/card or a Formulas & Reference consumer. Integration must implement/test any future consumer separately.",
         "reuse": "Original explanation and factual checks; publisher documents/screenshots not redistributed."
       }
+    },
+    {
+      "id": "hobart-7018xlm-e7018-1-h4r-smaw-20250915",
+      "roadmapId": "P2-S-12",
+      "type": "SMAW covered-electrode published current ranges, paired optimum points and calculated multi-publication averages",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/7018XLM.pdf?v=1719107517#page=2",
+      "edition": "Hobart 7018 XLM datasheet revision 250915, replacing 250911",
+      "section": "PDF p. 1, product applicability, current, positions and technique; PDF p. 2, diameter/current table, optimum parameters, deposition values and footnotes",
+      "pageCount": 2,
+      "accessedOn": "2026-12-20",
+      "verifiedOn": "2026-12-20",
+      "verificationStatus": "independently validated",
+      "sourceInspection": "December17: actual datasheet p2 and catalog printed/PDF p66 visually inspected after successful TLS curl downloads; datasheet p1 technique/position text and catalog p3 INDEX CAT-FM REV12/25 read. Prior dated reviews retained.",
+      "manufacturer": "Hobart Brothers LLC",
+      "product": "Hobart 7018 XLM",
+      "classification": "E7018-1 H4R",
+      "classificationClaims": [
+        "AWS A5.1 E7018-1 H4R",
+        "ASME SFA5.1 E7018-1 H4R",
+        "CWB E4918-1-H4"
+      ],
+      "process": "SMAW",
+      "materialFamily": "Mild steel and joining mild steel to low-alloy steels",
+      "positions": [
+        "Flat",
+        "Horizontal",
+        "Vertical-up",
+        "Overhead"
+      ],
+      "excludedPositions": [
+        "Vertical-down"
+      ],
+      "polarities": [
+        "DCEP",
+        "AC"
+      ],
+      "gas": null,
+      "flux": null,
+      "mode": "Covered electrode",
+      "units": {
+        "diameter": "in with manufacturer nominal mm",
+        "current": "A",
+        "voltage": "V",
+        "depositionRate": "lb/h with manufacturer kg/h",
+        "depositionEfficiency": "%"
+      },
+      "applicability": "Exact Hobart 7018 XLM E7018-1 H4R electrode, listed diameter, DCEP or AC, and flat, horizontal, vertical-up or overhead welding. The datasheet says vertical-down is not recommended. Match the product label, diameter, polarity and position before using a published range.",
+      "publishedRangeSets": [
+        {
+          "sourceId": "hobart-7018xlm-datasheet-250915",
+          "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/7018XLM.pdf?v=1719107517#page=2",
+          "edition": "Hobart 7018 XLM datasheet revision 250915, replacing 250911",
+          "pageSection": "PDF p. 2, diameter/current table",
+          "ranges": [
+            {
+              "diameterIn": 0.09375,
+              "diameterMmNominal": 2.4,
+              "polarities": [
+                "DCEP",
+                "AC"
+              ],
+              "minA": 70,
+              "maxA": 110
+            },
+            {
+              "diameterIn": 0.125,
+              "diameterMmNominal": 3.2,
+              "polarities": [
+                "DCEP",
+                "AC"
+              ],
+              "minA": 90,
+              "maxA": 160
+            },
+            {
+              "diameterIn": 0.15625,
+              "diameterMmNominal": 4,
+              "polarities": [
+                "DCEP",
+                "AC"
+              ],
+              "minA": 110,
+              "maxA": 230
+            },
+            {
+              "diameterIn": 0.1875,
+              "diameterMmNominal": 4.8,
+              "polarities": [
+                "DCEP",
+                "AC"
+              ],
+              "minA": 190,
+              "maxA": 300
+            }
+          ],
+          "publicationKey": "hobart:7018xlm:datasheet:250915"
+        },
+        {
+          "sourceId": "hobart-filler-metals-catalog-2025-p66",
+          "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/2026/01/24-07559_-_ITW101_-_Hobart_Filler_Metals_Catalog_2025_-_FINAL_Web_Use_2.pdf#page=66",
+          "edition": "Hobart Filler Metals Catalog; INDEX CAT-FM REV 12/25 on printed/PDF p3; 2025 in original filename",
+          "pageSection": "PDF p. 66, printed p. 66, Hobart 7018XLM available diameters, recommended operating ranges and current type",
+          "ranges": [
+            {
+              "diameterIn": 0.09375,
+              "diameterMmNominal": 2.4,
+              "polarities": [
+                "DCEP",
+                "AC"
+              ],
+              "minA": 70,
+              "maxA": 110
+            },
+            {
+              "diameterIn": 0.125,
+              "diameterMmNominal": 3.2,
+              "polarities": [
+                "DCEP",
+                "AC"
+              ],
+              "minA": 90,
+              "maxA": 160
+            },
+            {
+              "diameterIn": 0.15625,
+              "diameterMmNominal": 4,
+              "polarities": [
+                "DCEP",
+                "AC"
+              ],
+              "minA": 110,
+              "maxA": 230
+            },
+            {
+              "diameterIn": 0.1875,
+              "diameterMmNominal": 4.8,
+              "polarities": [
+                "DCEP",
+                "AC"
+              ],
+              "minA": 190,
+              "maxA": 300
+            }
+          ],
+          "publicationKey": "hobart:filler-metals-catalog:CAT-FM:REV12/25",
+          "pageCount": 120
+        }
+      ],
+      "calculatedReference": {
+        "label": "Calculated average",
+        "method": "Match the exact product E7018-1 H4R/SMAW/diameter/polarity and applicable conditions. Count datasheet250915 and catalog INDEX CAT-FM REV12/25 once each by publication identity; copies/query strings are not extra publications. Sum lows and highs separately, divide each by2, round only displayed results. Equal endpoints from these distinct publications both count. Source intervals are unpaired; no current/voltage/deposition pairing is fabricated.",
+        "parameter": "current",
+        "unit": "A",
+        "scope": "Hobart 7018 XLM only; DCEP or AC; exact listed diameter. The calculated range cannot set equipment or override a WPS or either publication.",
+        "ranges": [
+          {
+            "diameterIn": 0.09375,
+            "diameterMmNominal": 2.4,
+            "polarities": [
+              "DCEP",
+              "AC"
+            ],
+            "sourceCount": 2,
+            "meanMinA": 70,
+            "meanMaxA": 110,
+            "sharedMinA": 70,
+            "sharedMaxA": 110,
+            "sourceIds": [
+              "hobart-7018xlm-datasheet-250915",
+              "hobart-filler-metals-catalog-2025-p66"
+            ],
+            "lowSumA": 140,
+            "highSumA": 220,
+            "conflict": false,
+            "commonOverlapStatus": "Common range"
+          },
+          {
+            "diameterIn": 0.125,
+            "diameterMmNominal": 3.2,
+            "polarities": [
+              "DCEP",
+              "AC"
+            ],
+            "sourceCount": 2,
+            "meanMinA": 90,
+            "meanMaxA": 160,
+            "sharedMinA": 90,
+            "sharedMaxA": 160,
+            "sourceIds": [
+              "hobart-7018xlm-datasheet-250915",
+              "hobart-filler-metals-catalog-2025-p66"
+            ],
+            "lowSumA": 180,
+            "highSumA": 320,
+            "conflict": false,
+            "commonOverlapStatus": "Common range"
+          },
+          {
+            "diameterIn": 0.15625,
+            "diameterMmNominal": 4,
+            "polarities": [
+              "DCEP",
+              "AC"
+            ],
+            "sourceCount": 2,
+            "meanMinA": 110,
+            "meanMaxA": 230,
+            "sharedMinA": 110,
+            "sharedMaxA": 230,
+            "sourceIds": [
+              "hobart-7018xlm-datasheet-250915",
+              "hobart-filler-metals-catalog-2025-p66"
+            ],
+            "lowSumA": 220,
+            "highSumA": 460,
+            "conflict": false,
+            "commonOverlapStatus": "Common range"
+          },
+          {
+            "diameterIn": 0.1875,
+            "diameterMmNominal": 4.8,
+            "polarities": [
+              "DCEP",
+              "AC"
+            ],
+            "sourceCount": 2,
+            "meanMinA": 190,
+            "meanMaxA": 300,
+            "sharedMinA": 190,
+            "sharedMaxA": 300,
+            "sourceIds": [
+              "hobart-7018xlm-datasheet-250915",
+              "hobart-filler-metals-catalog-2025-p66"
+            ],
+            "lowSumA": 380,
+            "highSumA": 600,
+            "conflict": false,
+            "commonOverlapStatus": "Common range"
+          }
+        ],
+        "conditions": "DCEP or AC; exact listed nominal diameter; covered electrode with no external shielding gas or external flux. Catalog says all positions; retain datasheet's more specific allowed flat/horizontal/vertical-up/overhead and vertical-down exclusion. These are general published current intervals, not position-specific adjusted intervals; do not scale endpoints by15%. Extension/equipment-specific or other unreported-condition requests remain unsupported."
+      },
+      "publishedOptimumPoints": [
+        {
+          "diameterIn": 0.09375,
+          "diameterMmNominal": 2.4,
+          "polarity": "DCEP",
+          "currentA": 90,
+          "voltageV": 22,
+          "depositionLbHr": 1.8,
+          "depositionKgHr": 0.82,
+          "depositionEfficiencyPct": 62.7
+        },
+        {
+          "diameterIn": 0.125,
+          "diameterMmNominal": 3.2,
+          "polarity": "DCEP",
+          "currentA": 130,
+          "voltageV": 26.5,
+          "depositionLbHr": 2.6,
+          "depositionKgHr": 1.18,
+          "depositionEfficiencyPct": 73.1
+        },
+        {
+          "diameterIn": 0.15625,
+          "diameterMmNominal": 4,
+          "polarity": "DCEP",
+          "currentA": 170,
+          "voltageV": 28,
+          "depositionLbHr": 3.9,
+          "depositionKgHr": 1.77,
+          "depositionEfficiencyPct": 62.5
+        },
+        {
+          "diameterIn": 0.1875,
+          "diameterMmNominal": 4.8,
+          "polarity": "DCEP",
+          "currentA": 250,
+          "voltageV": 28.5,
+          "depositionLbHr": 5.2,
+          "depositionKgHr": 2.36,
+          "depositionEfficiencyPct": 69.2
+        }
+      ],
+      "optimumPointConditions": "The datasheet footnote says deposition values were calculated at the optimum parameters with DCEP and a 2 in stub-loss allowance. It instructs reducing optimum amperage by 15% out of position. This is not permission to scale either endpoint of a published range or to infer travel speed.",
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://www.hobartbrothers.com/product/product-details/hobart-7018-xlm/",
+          "edition": "Current official product page accessed 2026-12-14; page revision date not stated",
+          "section": "Product description, AWS classification, product sizes and welding positions",
+          "scope": "Corroborates the current product identity, E7018-1 H4R classification, SMAW process, mild-steel base-metal listing, package diameters, DCEP/AC use and flat/horizontal, vertical-up and overhead positions. It does not add operating ranges."
+        },
+        {
+          "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/certifications/7018_XLMTypCert.pdf#page=1",
+          "edition": "Hobart 7018 XLM typical certificate; tested 2017-06-14 and generated 2017-06-27",
+          "section": "PDF p. 1, classification and Test Settings",
+          "scope": "Confirms a historical AWS A5.1/A5.1M:2012 / ASME SFA 5.1 E7018-1 H4R certificate and AC/DCEP test settings. It is not a current lot certificate or a second operating-range publication. The travel-speed column prints only a ±1 in/min tolerance without a nominal value, so travel speed remains unknown."
+        }
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://www.garagejournal.com/forum/threads/bought-my-first-welder-the-journey-begins-learning-to-weld.527925/page-2#post-10416175",
+        "section": "The Garage Journal, post #79, October 23, 2024",
+        "reported": "Contributor Hohn, post #79 dated October 23, 2024, reports 1/8 in 7018 at displayed 125 A, then 100 A, estimates about 95 A practical output and later describes a 95 A setting on a shared 120 V circuit with a 50 ft cord. The same post praises Hobart XLM 7018, but does not explicitly bind every numbered trial to that exact product. These are contributor-reported settings/estimates, not independently measured output.",
+        "independentCheck": "95, 100 and 125 lie numerically within the Hobart 1/8 in reference interval 90–160 A. This is a mathematical comparison only: exact product association, polarity, position, calibrated arc current, joint and acceptance are unknown. It cannot verify an XLM field operating point, circuit capability or duty cycle. The 130 A optimum times 0.85 equals 110.5 A as a separate arithmetic illustration; it does not validate the reported trials."
+      },
+      "unreported": {
+        "travelSpeed": null,
+        "heatInput": null,
+        "joint": null,
+        "baseMetalThickness": null,
+        "preheat": null,
+        "interpass": null,
+        "actualArcOutput": null
+      },
+      "limitations": "Manufacturer recommended operating ranges and typical optimum data for this exact product, not universal E7018 settings, equipment setpoints, a WPS, a qualification claim or permission to weld vertical-down. DCEP and AC share the published current ranges, but the voltage/deposition optimum points are DCEP only. Do not apply the 15% out-of-position note to the range endpoints. Do not transfer values to Hobart 418, 718MC, 18AC, another E7018 brand or DCEN. The historical certificate and forum report remain separate evidence classes.",
+      "readiness": "December 19 certificate and current-range sources rechecked. Historical test conditions remain excluded from calculator inputs. Await consumables integration review, exact-head CI and offline acceptance checks.",
+      "readiness20261217": "December17 source-access hold for catalog p66 resolved. Two-publication current averages source-verified for exact-product reference review only. Await integration review, current-head CI and app matching/offline tests. Field numeric product association remains unknown; historical certificate not reopened today. No automatic setpoints or position-scaled endpoints.",
+      "workedTests": [
+        {
+          "description": "Nominal metric diameter cross-check using inches × 25.4 rounded to the manufacturer's 0.1 mm labels",
+          "input": "3/32, 1/8, 5/32 and 3/16 in",
+          "expected": "2.4, 3.2, 4.0 and 4.8 mm",
+          "actual": "2.4, 3.2, 4.0 and 4.8 mm",
+          "passed": true
+        },
+        {
+          "description": "Datasheet deposition-rate metric pairs independently converted with 1 lb = 0.45359237 kg",
+          "input": "1.8, 2.6, 3.9 and 5.2 lb/h",
+          "expected": "0.82, 1.18, 1.77 and 2.36 kg/h",
+          "actual": "0.82, 1.18, 1.77 and 2.36 kg/h",
+          "passed": true
+        },
+        {
+          "description": "Equal-weight endpoint average and common-overlap check across the revision-250915 datasheet and 2025 catalog for each exact diameter/polarity group",
+          "input": "Four diameters × DCEP or AC; two distinct Hobart publications with matching ranges",
+          "expected": "8 of 8 calculated averages equal the matching source ranges and common overlaps",
+          "actual": "8 of 8 calculated averages equal the matching source ranges and common overlaps",
+          "passed": true
+        },
+        {
+          "description": "Fifteen-percent out-of-position reduction applied only to published DCEP optimum amperage",
+          "input": [
+            90,
+            130,
+            170,
+            250
+          ],
+          "expected": "76.5, 110.5, 144.5 and 212.5 A",
+          "actual": "76.5, 110.5, 144.5 and 212.5 A",
+          "passed": true
+        },
+        {
+          "description": "Historical certificate settings remain inside the current published ranges for overlapping diameters",
+          "input": "5/32 in: 190 A AC and 185 A DCEP against 110–230 A; 3/16 in: 240 A AC and 225 A DCEP against 190–300 A",
+          "expected": "4 of 4 inside their exact-diameter ranges",
+          "actual": "4 of 4 inside their exact-diameter ranges",
+          "passed": true
+        },
+        {
+          "description": "Field-observation bounds check without promotion to guidance",
+          "input": "Reported 95, 100 and 125 A for 1/8 in 7018 compared with Hobart 7018 XLM 90–160 A",
+          "expected": "3 of 3 values inside 90–160 A; retained as unverified field observation",
+          "actual": "3 of 3 values inside 90–160 A; retained as unverified field observation",
+          "passed": true
+        },
+        {
+          "description": "Exact-match rejection cases",
+          "input": "Hobart 7018 XLM with DCEN or vertical-down",
+          "expected": "Rejected: DCEN is unlisted and vertical-down is not recommended",
+          "actual": "Rejected: DCEN is unlisted and vertical-down is not recommended",
+          "passed": true
+        },
+        {
+          "description": "December16 reproducible publication/endpoint/footnote/membership checks, research model only",
+          "input": "Four source rows;8 exact diameter/polarity endpoint means; four15% reductions independently cross-checked with fractions;4deposition conversions;3reported-number memberships; exact match plus8rejections;2endpoint-scaling separation checks",
+          "expected": "38/38 independent checks PASS",
+          "actual": "38/38 independent checks PASS",
+          "passed": true
+        },
+        {
+          "description": "December17 second-publication endpoint sums, publication identities and copy/conflict rejection checks; research model, not app execution",
+          "input": "Eight exact diameter/polarity groups; two actual verified publications; synthetic duplicate, distinct-edition, conflicting-copy and no-overlap cases; unsupported conditions and excluded evidence",
+          "expected": "70/70 independent checks PASS",
+          "actual": "70/70 independent checks PASS",
+          "passed": true
+        },
+        {
+          "description": "Certificate current margins in A by electrode and polarity, with no fallback to another diameter",
+          "input": "A minus minimum and maximum minus A. In order 5/32 AC then DCEP, 1/4 AC then DCEP, 3/16 AC then DCEP.",
+          "expected": "80/40,75/45,unlisted,unlisted,50/60,35/75",
+          "actual": "80/40,75/45,unlisted,unlisted,50/60,35/75",
+          "passed": true
+        },
+        {
+          "description": "Certificate-only temperatures rounded once to whole degrees Celsius",
+          "input": "(F minus 32) × 5/9 for 225 and 300 °F",
+          "expected": "107,149",
+          "actual": "107,149",
+          "passed": true
+        },
+        {
+          "description": "Travel tolerance magnitude in mm/min, with no nominal speed",
+          "input": "1 in/min × 25.4 mm/in. No nominal speed given.",
+          "expected": "25.4 mm/min tolerance only",
+          "actual": "25.4 mm/min tolerance only",
+          "passed": true
+        },
+        {
+          "description": "Historical 1/8 in test count",
+          "input": "Count certificate rows matching the 1/8 in forum example",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      ],
+      "review20261216": {
+        "roadmapId": "P2-S-12",
+        "objective": "Repair field-observation product attribution and provide reproducible endpoint/position applicability checks on fresh main for PR175",
+        "verifiedOn": "2026-12-16",
+        "originalFieldObservation": {
+          "sourceUrl": "https://www.garagejournal.com/forum/threads/bought-my-first-welder-the-journey-begins-learning-to-weld.527925/page-2#post-10416175",
+          "section": "The Garage Journal, post #79, October 23, 2024",
+          "reported": "The contributor identified Hobart XLM 7018 as the electrode used in the practice discussion and reported trying a 1/8 in 7018 at a 125 A machine setting, then 100 A, with about 95 A described as the machine's real-world output on a shared 120 V circuit and 50 ft extension cord. Breaker trips and voltage-drop conditions were also reported.",
+          "independentCheck": "The reported 95, 100 and 125 A values all lie inside Hobart's published 90–160 A range for 1/8 in 7018 XLM. The datasheet's 130 A DCEP optimum reduced by 15% is 110.5 A, but the forum report does not establish position, polarity, calibrated output, arc voltage, joint, thickness or weld acceptance. Preserve it as a field observation only."
+        },
+        "sourceReview": [
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/7018XLM.pdf?v=1719107517#page=2",
+            "section": "Revision250915, actual PDF p2 visually inspected through public web PDF screenshot; p1 current/position text read",
+            "result": "Four ranges and four optimum points corroborated; 15% footnote refers to optimum amperage, deposition uses DCEP and2in stub loss. Page1 excludes vertical-down. Direct Python PDF download returned HTTP403; web reader succeeded.",
+            "access": "Public reading only; no permission to redistribute full PDF or sheet image established. Link original; retain original explanation/data only."
+          },
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/2026/01/24-07559_-_ITW101_-_Hobart_Filler_Metals_Catalog_2025_-_FINAL_Web_Use_2.pdf#page=66",
+            "result": "Web reader Internal Error: URL not accessible via this tool; independent Python download HTTP403. Prior December14 catalog inspection and source rows retained, not claimed reverified December16. Integration must reopen p66 and confirm same edition/conditions before consuming the two-publication mean."
+          },
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/certifications/7018_XLMTypCert.pdf#page=1",
+            "result": "Python HTTP403. Retain historical certificate metadata and earlier test evidence; no December16 certificate inspection claimed."
+          },
+          {
+            "url": "https://www.garagejournal.com/forum/threads/bought-my-first-welder-the-journey-begins-learning-to-weld.527925/page-2#post-10416175",
+            "result": "Actual public post #79 text read December16; product association of numerical trials unresolved; no image/video copied."
+          }
+        ],
+        "matchingContract": {
+          "intendedConsumer": "Wire & Electrode Index and Welding Settings exact-product reference, integration-owned",
+          "rangeData": "Unpaired current intervals; match manufacturer/product/classification/SMAW/nominal diameter/polarity. Keep source sets and publication identities visible; no transfer to another E7018.",
+          "positionData": "Show allowed positions but keep optimum footnote separately visible. Never scale source interval endpoints by15% or infer position-specific manufacturer endpoints. Unknown/downhill positions rejected in this reference-review model.",
+          "optimumData": "Preserve original four DCEP-labelled optimum point records and deposition conditions; no AC voltage/deposition inference, no automatic equipment setting.",
+          "averaging": "Retain historical two-publication endpoint means. Reopen held catalog before app consumption; distinct sourceId once, no certificate/field/isolated optimum/derived15% values in means.",
+          "releaseTests": "Integration must test exact and rejected matches, separate AC range versus DCEP optimum/deposition display, original footnote and held-source labels, offline phone search and saved-input/record retention. Model here is research evidence, not app behavior."
+        },
+        "independentCheck": {
+          "command": "python /tmp/hobart7018-check.py (write reproductionPython below to that path; run from repository root)",
+          "reproductionPython": "from decimal import Decimal, ROUND_HALF_UP\nfrom fractions import Fraction\nimport json\nfrom pathlib import Path\nr=json.loads(Path('knowledge/settings.json').read_text())\nr=next(x for x in r['records'] if x['id']=='hobart-7018xlm-e7018-1-h4r-smaw-20250915')\nn=0\ndef check(actual,expected):\n global n\n assert actual==expected,(actual,expected)\n n+=1\nrows=r['publishedRangeSets'][0]['ranges']\nexpected=[(70,110),(90,160),(110,230),(190,300)]\nfor i,row in enumerate(rows):\n check((row['minA'],row['maxA']),expected[i])\nfor i,row in enumerate(rows):\n for pol in ('DCEP','AC'):\n  pubs={p['sourceId']:p['ranges'][i] for p in r['publishedRangeSets']}\n  lows=[p['minA'] for p in pubs.values()]; highs=[p['maxA'] for p in pubs.values()]\n  check((sum(lows)/len(lows),sum(highs)/len(highs),max(lows),min(highs)),(*expected[i],*expected[i]))\nfor amps,value in zip((90,130,170,250),('76.50','110.50','144.50','212.50')):\n check(Decimal(amps)*Decimal('.85'),Decimal(value))\n check(Fraction(amps)*Fraction(85,100),Fraction(Decimal(value)))\nfor lb,kg in zip(('1.8','2.6','3.9','5.2'),('.82','1.18','1.77','2.36')):\n check((Decimal(lb)*Decimal('.45359237')).quantize(Decimal('.01'),rounding=ROUND_HALF_UP),Decimal(kg))\nfor a in (95,100,125): check(90<=a<=160,True)\n# Range membership alone never establishes brand identity, calibrated output or weld acceptance.\nbase=dict(manufacturer='Hobart',product='7018 XLM',classification='E7018-1 H4R',process='SMAW',diameterIn=.125,polarity='DCEP',position='Flat')\ndef reference_match(q):\n return all(q.get(k)==base[k] for k in ('manufacturer','product','classification','process','diameterIn')) and q.get('polarity') in ('DCEP','AC') and q.get('position') in ('Flat','Horizontal','Vertical-up','Overhead')\ncheck(reference_match(base),True)\nfor key,value in [('manufacturer','Lincoln'),('product','18AC'),('classification','E7018'),('process','GTAW'),('diameterIn',.12),('polarity','DCEN'),('position','Vertical-down'),('position',None)]:\n q=dict(base);q[key]=value;check(reference_match(q),False)\n# Only reference membership is modeled; no automatic settings or position-adjusted range.\ncheck(Decimal(130)*Decimal('.85'),Decimal('110.50'))\ncheck((Decimal(90)*Decimal('.85'),Decimal(160)*Decimal('.85'))==(Decimal(90),Decimal(160)),False)\nprint(str(n)+'/'+str(n)+' independent checks PASS')\n",
+          "expected": "38/38 independent checks PASS",
+          "actual": "38/38 independent checks PASS",
+          "passed": true
+        },
+        "status": "Source-backed repair submitted for integration review; catalog/certificate access gaps retained; not merged/live, no app publication"
+      },
+      "review20261217": {
+        "roadmapId": "P2-S-12",
+        "objective": "Resolve PR175 held second-publication access and missing endpoint sums/publication-copy handling",
+        "verifiedOn": "2026-12-17",
+        "previousReadiness": "Research repair only. Reopen held catalog p66 before integrating its mean; keep field numeric product association unknown. No automatic setpoints or position-scaled endpoints.",
+        "sourceReview": [
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/7018XLM.pdf?v=1719107517#page=2",
+            "edition": "Hobart 7018 XLM datasheet revision 250915, replacing 250911",
+            "pageCount": 2,
+            "inspectedPages": "PDF p2 actual table visual; p1 position/current text",
+            "sha256": "bd43f2d8ae5ecfba02e5f7cfd64dfed259c51fa630a374a7ffedd7847f3c039b",
+            "attempts": "Web PDF open succeeded; TLS curl download succeeded on first attempt. Actual table has four A intervals, DCEP or AC, plus separate optimum/deposition data and15% optimum-only footnote."
+          },
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/2026/01/24-07559_-_ITW101_-_Hobart_Filler_Metals_Catalog_2025_-_FINAL_Web_Use_2.pdf#page=66",
+            "edition": "Hobart Filler Metals Catalog; INDEX CAT-FM REV 12/25 on printed/PDF p3; 2025 in original filename",
+            "pageCount": 120,
+            "inspectedPages": "PDF p1 cover, p3 revision/footer text; actual PDF/printed p66 visual product table",
+            "sha256": "54aa2c53952674ddcb0cb63c2f50b7dacb5ff594b342d61812f442231f1f7c01",
+            "attempts": "Web reader failed twice (one retry): InternalError, URL not accessible via this tool. TLS curl download succeeded first attempt. Actual p66 left column identifies7018XLM, lists E7018 H4R and E7018-1 H4R, DCEP or AC, all positions and the same four ranges. Do not borrow neighboring18AC product values or DCEN. No separate product-page revision printed. PDF metadata date2025-12-16 is file metadata, not a new publication/edition."
+          },
+          {
+            "url": "https://www.garagejournal.com/forum/threads/bought-my-first-welder-the-journey-begins-learning-to-weld.527925/page-2#post-10416175",
+            "section": "Hohn post79, October23,2024",
+            "attempts": "Web open/find succeeded; actual post text reread. Retain reported95/100/125A with uncertain exact-product trial association; no field/certificate/optimum points included in averages."
+          }
+        ],
+        "sourceRights": "Public original manufacturer documents read for factual checks; no redistribution license established. Link originals; do not copy sheet images/tables into app. Catalog page-count/access observation is not an audit of every page or a full-code-library coverage claim.",
+        "comparison": "Four nominal sizes3/32,1/8,5/32,3/16in (manufacturer2.4,3.2,4.0,4.8mm), DCEP/AC, same current intervals70–110,90–160,110–230,190–300A. Two distinct publication identities; datum copies do not add weight. Generic catalog all-positions wording does not remove the datasheet's vertical-down exclusion. Catalog dual E7018/E7018-1 listing remains visible; this handoff uses the shared E7018-1 H4R claim only.",
+        "workedExample": {
+          "diameterIn": 0.125,
+          "nominalMm": 3.2,
+          "polarities": [
+            "DCEP",
+            "AC"
+          ],
+          "unit": "A",
+          "sourceIds": [
+            "hobart-7018xlm-datasheet-250915",
+            "hobart-filler-metals-catalog-2025-p66"
+          ],
+          "input": "90–160 A from datasheet250915;90–160 A from catalog REV12/25",
+          "formula": "mean low=(90+90)/2; mean high=(160+160)/2; overlap=max(lows) through min(highs)",
+          "expected": "90–160 A calculated average, count2, low sum180A, high sum320A, common range90–160A",
+          "actual": "90–160 A calculated average, count2, low sum180A, high sum320A, common range90–160A",
+          "passed": true
+        },
+        "independentCheck": {
+          "command": "python /tmp/s10/averaging-check.py from repository root; save reproductionPython at that path",
+          "reproductionPython": "from copy import deepcopy\nfrom decimal import Decimal, ROUND_HALF_UP\nfrom fractions import Fraction\nimport json\nfrom pathlib import Path\n\nr = next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records']\n         if x['id'] == 'hobart-7018xlm-e7018-1-h4r-smaw-20250915')\nexpected = [(70, 110), (90, 160), (110, 230), (190, 300)]\nn = 0\ndef check(actual, wanted):\n    global n\n    assert actual == wanted, (actual, wanted)\n    n += 1\n\ndef select_and_average(rows, query):\n    publications = {}\n    for row in rows:\n        if row.get('kind') != 'published current interval':\n            continue\n        if any(row.get(k) != query.get(k) for k in\n               ('manufacturer','product','classification','process','diameterIn','polarity','mode')):\n            continue\n        if query.get('position') not in row['positions']:\n            continue\n        if any(query.get(k) is not None for k in ('gas','flux','extension','equipment')):\n            continue\n        lo, hi = row.get('minA'), row.get('maxA')\n        if lo is None or hi is None or lo > hi:\n            continue\n        key = row['publicationKey']\n        endpoints = (Fraction(str(lo)), Fraction(str(hi)))\n        if key in publications and publications[key] != endpoints:\n            return 'HOLD conflicting copies'\n        publications[key] = endpoints\n    if not publications:\n        return None\n    lows, highs = zip(*publications.values())\n    count = len(publications)\n    overlap = (max(lows), min(highs)) if max(lows) <= min(highs) else None\n    return (count, sum(lows), sum(highs), sum(lows)/count, sum(highs)/count, overlap)\n\nrows = []\nfor publication in r['publishedRangeSets']:\n    for source_row in publication['ranges']:\n        for polarity in source_row['polarities']:\n            rows.append(dict(manufacturer=r['manufacturer'],product=r['product'],\n                classification=r['classification'],process=r['process'],mode=r['mode'],\n                diameterIn=source_row['diameterIn'],polarity=polarity,positions=r['positions'],\n                publicationKey=publication['publicationKey'],sourceUrl=publication['sourceUrl'],\n                kind='published current interval',minA=source_row['minA'],maxA=source_row['maxA']))\n\nfor i, row in enumerate(r['calculatedReference']['ranges']):\n    lo, hi = expected[i]\n    for polarity in ('DCEP','AC'):\n        query = dict(manufacturer=r['manufacturer'],product=r['product'],classification=r['classification'],\n            process='SMAW',mode='Covered electrode',diameterIn=row['diameterIn'],polarity=polarity,position='Flat')\n        wanted = (2, Fraction(2*lo), Fraction(2*hi), Fraction(lo), Fraction(hi), (Fraction(lo),Fraction(hi)))\n        check(select_and_average(rows,query), wanted)\n        check((row['lowSumA'],row['highSumA'],row['sourceCount'],row['meanMinA'],row['meanMaxA'],\n               row['sharedMinA'],row['sharedMaxA']), (2*lo,2*hi,2,lo,hi,lo,hi))\n        copy = deepcopy(next(x for x in rows if x['diameterIn']==row['diameterIn'] and x['polarity']==polarity))\n        copy['sourceUrl'] += '&download=1'\n        check(select_and_average(rows+[copy],query), wanted)\n        # Synthetic edition tests exercise counting only; they assert no third real publication.\n        distinct = deepcopy(copy); distinct['publicationKey'] = 'SYNTHETIC-test-edition-only'\n        check(select_and_average(rows+[distinct],query),\n              (3,Fraction(3*lo),Fraction(3*hi),Fraction(lo),Fraction(hi),(Fraction(lo),Fraction(hi))))\n        copy['maxA'] += 1\n        check(select_and_average(rows+[copy],query), 'HOLD conflicting copies')\n\nquery = dict(manufacturer=r['manufacturer'],product=r['product'],classification=r['classification'],\n    process='SMAW',mode='Covered electrode',diameterIn=.125,polarity='DCEP',position='Flat')\nfor key,value in [('manufacturer','Other'),('product','18AC'),('classification','E7018 H8'),\n                  ('process','GTAW'),('mode','Mechanized'),('diameterIn',.12),('polarity','DCEN'),\n                  ('position','Vertical-down'),('position',None),('gas','Argon'),('flux','External'),\n                  ('extension',.5),('equipment','Specific machine')]:\n    q = dict(query); q[key] = value\n    check(select_and_average(rows,q), None)\nfor position in ('Horizontal','Vertical-up','Overhead'):\n    q = dict(query); q['position'] = position\n    check(select_and_average(rows,q)[0], 2)\nfor kind in ('field observation','certificate point','optimum point','calculated 15% point'):\n    copy = deepcopy(next(x for x in rows if x['diameterIn']==.125 and x['polarity']=='DCEP'))\n    copy.update(kind=kind, publicationKey='excluded-test', minA=1,maxA=999)\n    check(select_and_average(rows+[copy],query)[0:3], (2,Fraction(180),Fraction(320)))\nfor change in ({'minA':None},{'maxA':None},{'minA':200,'maxA':100}):\n    copy = deepcopy(next(x for x in rows if x['diameterIn']==.125 and x['polarity']=='DCEP'))\n    copy.update(change); copy['publicationKey']='invalid-test'\n    check(select_and_average(rows+[copy],query)[0:3], (2,Fraction(180),Fraction(320)))\n# Synthetic no-overlap example is a method test, not manufacturer guidance.\npair = [deepcopy(next(x for x in rows if x['diameterIn']==.125 and x['polarity']=='DCEP')) for _ in range(2)]\npair[0].update(publicationKey='synthetic-a',minA=90,maxA=100)\npair[1].update(publicationKey='synthetic-b',minA=110,maxA=160)\ncheck(select_and_average(pair,query), (2,Fraction(200),Fraction(260),Fraction(100),Fraction(130),None))\nfor i,(lo,hi) in enumerate(expected):\n    sources=r['publishedRangeSets']\n    check((sum(Decimal(str(s['ranges'][i]['minA'])) for s in sources)/Decimal(2),\n           sum(Decimal(str(s['ranges'][i]['maxA'])) for s in sources)/Decimal(2)),(Decimal(lo),Decimal(hi)))\ncheck(len({p['publicationKey'] for p in r['publishedRangeSets']}),2)\ncheck(set(r['calculatedReference']['ranges'][1]['sourceIds']),set(p['sourceId'] for p in r['publishedRangeSets']))\nprint(f'{n}/{n} independent checks PASS')\n",
+          "scope": "Independent Fraction/Decimal checks across8 diameter/polarity groups; retained sums, duplicate-copy invariance, equal endpoints in a synthetic distinct edition, conflicting-copy hold, mismatches/unknowns, excluded evidence classes/incomplete rows and synthetic no-overlap. Synthetic cases test the method only; actual publication count stays2. This does not execute the app.",
+          "expected": "70/70 independent checks PASS",
+          "actual": "70/70 independent checks PASS",
+          "passed": true
+        },
+        "intendedConsumer": "Wire & Electrode Index and Welding Settings exact-product reference. Integration must keep source/count/sums/overlap and original footnotes visible, test exact/mismatched/unknown-condition selections including AC range without inferred AC optimum/deposition, and phone offline saved-input retention. No validated current-to-WFS, rotary or duty relation supplied.",
+        "status": "Source-access and arithmetic handoff repair; submitted is distinct from merged/live/offline-tested. Research edits settings register only; prior review20261216, conflicts and historical certificate/field evidence preserved."
+      },
+      "historicalTestSets": [
+        {
+          "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/certifications/7018_XLMTypCert.pdf#page=1",
+          "testedOn": "2017-06-14",
+          "issuedOn": "2017-06-27",
+          "section": "Hobart 7018 XLM typical certificate, Test Settings, PDF p. 1 of 2. Diameter and electrode length are read from the individual size entries.",
+          "publicationKey": "hobart:7018xlm:typical-certificate:20170627",
+          "evidenceType": "historical manufacturer test conditions",
+          "process": "SMAW",
+          "classification": "E7018-1 H4R",
+          "specificationAsPrinted": "AWS A5.1/A5.1M:2012/ASME SFA 5.1",
+          "position": null,
+          "joint": null,
+          "baseMetalThicknessIn": null,
+          "preheatF": 225,
+          "preheatCPublished": 107,
+          "interpassF": 300,
+          "interpassCPublished": 149,
+          "travelSpeedIpm": null,
+          "travelSpeedTolerancePlusMinusIpm": 1,
+          "heatInputKjIn": null,
+          "points": [
+            {
+              "diameterIn": 0.15625,
+              "lengthIn": 14,
+              "polarity": "AC",
+              "currentA": 190,
+              "voltageV": 25
+            },
+            {
+              "diameterIn": 0.15625,
+              "lengthIn": 14,
+              "polarity": "DCEP",
+              "currentA": 185,
+              "voltageV": 25
+            },
+            {
+              "diameterIn": 0.25,
+              "lengthIn": 18,
+              "polarity": "AC",
+              "currentA": 330,
+              "voltageV": 26
+            },
+            {
+              "diameterIn": 0.25,
+              "lengthIn": 18,
+              "polarity": "DCEP",
+              "currentA": 320,
+              "voltageV": 26
+            },
+            {
+              "diameterIn": 0.1875,
+              "lengthIn": 14,
+              "polarity": "AC",
+              "currentA": 240,
+              "voltageV": 29
+            },
+            {
+              "diameterIn": 0.1875,
+              "lengthIn": 14,
+              "polarity": "DCEP",
+              "currentA": 225,
+              "voltageV": 29
+            }
+          ],
+          "includeInRangeAverage": false,
+          "eligibleForCalculator": false,
+          "limitations": "These published settings describe only the historical tests. The listed preheat and interpass values do not define field limits. No nominal travel speed is given. Do not calculate heat input from the tolerance. Do not assume production output, qualification, lot identity, AC deposition, a voltage range or an operating recommendation."
+        }
+      ],
+      "review20261219": {
+        "objective": "P2-S-12. Can a historical test expand the listed diameters or supply a nominal travel speed?",
+        "decision": "Keep six paired test observations distinct from the two current-range publications. Four points fall inside the corresponding published intervals. The 1/4 × 18 in AC and DCEP test rows have no matching diameter in either reviewed operating table. Keep both for provenance, exclude both from guidance and do not infer present availability.",
+        "scope": "The top-level unreported fields describe operating guidance. Certificate temperatures apply only to the historical tests. The ±1 in/min value is a tolerance around an unspecified speed. Time, heat input, duty and rotary guidance cannot be derived from it.",
+        "fieldCheck": "Check the carton and applicable WPS for product, classification, diameter and polarity before referring to a range. For 1/4 in, obtain a matching manufacturer operating sheet before using any range. The 2017 certificate has no 1/8 in row to corroborate the settings reported in the linked forum post.",
+        "handoff": "The offline index may label these as historical tests in a separate evidence view. Welding Settings must leave the 1/4 in range unavailable. Neither ranges nor optima gain a publication or interpolation anchor. Preserve existing two-publication count, unknowns and conflict handling.",
+        "inspection": "Original publisher PDFs downloaded with curl and visually checked. Link only. Retain factual inputs and independent calculations, no reproduced sheet, signature or qualification claim.",
+        "sources": [
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/certifications/7018_XLMTypCert.pdf#page=1",
+            "location": "2017-06-27 certificate, p. 1 of 2, test settings",
+            "sha256": "fd6bd4964dcc1a60d242470b2419f1123f22e5e769041a73c0a623f64e12e605"
+          },
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/7018XLM.pdf?v=1719107517#page=2",
+            "location": "Revision 250915, p. 2 of 2, current and diameter tables",
+            "sha256": "bd43f2d8ae5ecfba02e5f7cfd64dfed259c51fa630a374a7ffedd7847f3c039b"
+          },
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/2026/01/24-07559_-_ITW101_-_Hobart_Filler_Metals_Catalog_2025_-_FINAL_Web_Use_2.pdf#page=66",
+            "location": "Catalog REV 12/25 on p. 3, p. 66 of 120, left 7018XLM column",
+            "sha256": "54aa2c53952674ddcb0cb63c2f50b7dacb5ff594b342d61812f442231f1f7c01"
+          }
+        ],
+        "forumCheck": "Reopened Hohn, Garage Journal post #79, 2024-10-23 at fieldObservation.sourceUrl. Reported dial values only. The exact product for each trial, polarity and measured arc current remain uncertain."
+      },
+      "depositedMassBasisReview20261220": {
+        "roadmapId": "P2-S-12",
+        "objective": "Close the existing175 mass-quantity handoff gap: distinguish published deposited mass rate from input-consumption rate and prevent double application of efficiency or stub allowance in a future consumer.",
+        "fieldQuestion": "Should a published2.6lb/h deposited-metal rate be multiplied again by73.1percent efficiency, and does a report of5lb rods burned establish deposited mass?",
+        "sourceAccess": [
+          {
+            "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/7018XLM.pdf?v=1719107517#page=2",
+            "edition": "Hobart 7018 XLM datasheet revision 250915, replacing 250911",
+            "section": "PDF1 product/classification/current; PDF2 optimum-parameter/deposition-rate/efficiency columns, DCEP/two-inch-stub footnote and revision footer",
+            "accessedOn": "2026-12-20",
+            "method": "Original PDF opened, TLS curl download, both actual sheets rendered and visually inspected; table and footnote text compared.",
+            "pageCount": 2,
+            "bytes": 304742,
+            "sha256": "bd43f2d8ae5ecfba02e5f7cfd64dfed259c51fa630a374a7ffedd7847f3c039b"
+          },
+          {
+            "url": "https://www.hobartbrothers.com/resources/filler-metal-glossary/",
+            "edition": "Undated original Hobart glossary; accessed2026-12-20",
+            "section": "Deposition efficiency, Deposition rate, Cycle time and Operator factor entries",
+            "method": "Original publisher HTML opened and actual definitions read.",
+            "scope": "Deposition is joint-deposited metal per time; efficiency compares deposited mass with used filler; melt-off/input consumption and total cycle time are different quantities. No numeric machine/operator factor or XLM production duration supplied."
+          }
+        ],
+        "sourceCrossCheck": {
+          "sourceRowCount": 4,
+          "dataCharacter": "Published DCEP optimum points with deposited mass rates and separate efficiencies; not additional endpoint ranges or extra independent publications.",
+          "stubAllowanceInAsPrinted": 2,
+          "interpretation": "The two-inch-stub footnote already accompanies the published deposition data. Do not apply another inferred stub fraction to those published outputs. Preserve the source allowance explicitly; actual shop stub length and all loss categories are unmeasured.",
+          "unchangedOtherEvidence": "Existing sheet/catalog two-publication current averages, certificate conditions and prior source conflicts retained. Catalog/certificate not newly downloaded or claimed reverified in this occurrence; neither is promoted into deposition anchors."
+        },
+        "normalizationHandoff": {
+          "quantityKind": "published deposited-metal mass rate",
+          "reportedRateUnit": "lb/h; independently rounded kg/h",
+          "efficiencyKind": "published deposited-mass to used-filler-mass percentage, contextual separate quantity",
+          "applyEfficiencyAgainToPublishedDepositedRate": false,
+          "applyAdditionalStubMultiplier": false,
+          "timeBasis": "Publisher reference-rate basis; actual test timing/production interval unreported. Example2minutes is an invented compatible interval, not a measured field arc-on period or elapsed production time.",
+          "allowedConditions": "Exact Hobart7018XLM,E7018-1H4R,SMAW, listed diameter and paired DCEP optimum source point, including source stub allowance. DCEP/AC current intervals remain separate; no AC deposition value or out-of-position rate inferred.",
+          "holdFor": [
+            "Different product/diameter/polarity or current/voltage point",
+            "Unknown mass kind (used filler, molten metal, deposited metal or stock weight)",
+            "Unsupported elapsed-time/operator-factor conversion",
+            "Missing actual joint/position or production validation",
+            "Using the historical certificate or mixed-electrode report as a deposition source"
+          ],
+          "limits": "A declared consumed-mass rate would require its own compatible efficiency basis to derive deposit; that is a different input kind. Covered-electrode linear feed, rod counts, stock procurement, actual yield/loss split, duty cycle, WFS, travel and heat input remain unsupported. No generic SMAW efficiency or source-point interpolation introduced."
+        },
+        "originalWorkedExample": {
+          "inputs": "Published1/8in DCEP optimum130A/26.5V, deposition2.6lb/h, separate73.1percent efficiency; assume a compatible2minute reference interval.",
+          "formula": "M_deposit=R_deposit*t/60. Applying eta again would instead give R_deposit*eta*t/60 and double count efficiency.",
+          "expected": "Correct13/150=.0866666667lb; incorrect9503/150000=.0633533333lb; relative understatement26.9percent.",
+          "actual": "Correct13/150=.0866666667lb; incorrect9503/150000=.0633533333lb; relative understatement26.9percent.",
+          "passed": true,
+          "scope": "Original conditional arithmetic. Not a field mass measurement, guaranteed output, production time, machine setting or weld acceptance."
+        },
+        "communityRecheck": {
+          "url": "https://www.garagejournal.com/forum/threads/bought-my-first-welder-the-journey-begins-learning-to-weld.527925/page-2#post-10416175",
+          "contributor": "Hohn",
+          "post": "GarageJournal#79,October23,2024",
+          "accessedOn": "2026-12-20",
+          "reported": "Contributor describes mixed electrode practice and reports5lb rods burned, plus dial settings/output estimates and XLM praise.",
+          "independentCheck": "The statement concerns reported consumable use, not weighed joint deposit; exact product mix, polarity, measured current, mass denominator and matching test conditions are unknown. It cannot verify a manufacturer point or deposition rate. A separate invented5lb compatible-used-filler/73.1percent example yields3.655lb deposited and1.345lb denominator remainder; neither is an estimate of this contributor’s actual deposit or an assigned spatter/stub/slag loss."
+        },
+        "fieldChecklist": [
+          "Name the mass quantity and its source before selecting a formula: used filler, deposited weld metal and stock/carton mass are not interchangeable.",
+          "For an already published deposited-metal rate, retain the source conditions and apply only a compatible declared time interval. Keep efficiency and source stub allowance visible; do not apply them again.",
+          "Record actual mass/time measurements and process interruptions separately. Do not turn a rod-consumption anecdote, machine dial or supplier typical point into production output.",
+          "Keep current-range comparisons and source-paired optima distinct. Obtain independent job/WPS/qualification and machine thermal evidence before any production recommendation."
+        ],
+        "checks": {
+          "command": "python /tmp/xlm10-check.py",
+          "passed": 38,
+          "failed": 0,
+          "results": [
+            {
+              "name": "actual datasheet optimum tuple 1",
+              "input": "PDF2 row1",
+              "expected": "(Fraction(3, 32), Fraction(90, 1), Fraction(22, 1), Fraction(9, 5), Fraction(41, 50), Fraction(627, 10))",
+              "actual": "(Fraction(3, 32), Fraction(90, 1), Fraction(22, 1), Fraction(9, 5), Fraction(41, 50), Fraction(627, 10))",
+              "passed": true
+            },
+            {
+              "name": "published deposited rate times assumed interval 1",
+              "input": "rate*2/60lb",
+              "expected": "3/50",
+              "actual": "3/50",
+              "passed": true
+            },
+            {
+              "name": "double-applied efficiency counterexample 1",
+              "input": "rate*eta*2/60lb",
+              "expected": "1881/50000",
+              "actual": "1881/50000",
+              "passed": true
+            },
+            {
+              "name": "relative underestimate percent 1",
+              "input": "100*(correct-wrong)/correct",
+              "expected": "373/10",
+              "actual": "373/10",
+              "passed": true
+            },
+            {
+              "name": "inverse rate from conditional mass 1",
+              "input": "mass*60/2lb/h",
+              "expected": "9/5",
+              "actual": "9/5",
+              "passed": true
+            },
+            {
+              "name": "independent Decimal seconds check 1",
+              "input": "120s at rate/3600",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "published metric precision 1",
+              "input": "lb/h*.45359237 kg/lb",
+              "expected": "0.82",
+              "actual": "0.82",
+              "passed": true
+            },
+            {
+              "name": "data stay DCEP only 1",
+              "input": "source optimum footnote",
+              "expected": "DCEP",
+              "actual": "DCEP",
+              "passed": true
+            },
+            {
+              "name": "actual datasheet optimum tuple 2",
+              "input": "PDF2 row2",
+              "expected": "(Fraction(1, 8), Fraction(130, 1), Fraction(53, 2), Fraction(13, 5), Fraction(59, 50), Fraction(731, 10))",
+              "actual": "(Fraction(1, 8), Fraction(130, 1), Fraction(53, 2), Fraction(13, 5), Fraction(59, 50), Fraction(731, 10))",
+              "passed": true
+            },
+            {
+              "name": "published deposited rate times assumed interval 2",
+              "input": "rate*2/60lb",
+              "expected": "13/150",
+              "actual": "13/150",
+              "passed": true
+            },
+            {
+              "name": "double-applied efficiency counterexample 2",
+              "input": "rate*eta*2/60lb",
+              "expected": "9503/150000",
+              "actual": "9503/150000",
+              "passed": true
+            },
+            {
+              "name": "relative underestimate percent 2",
+              "input": "100*(correct-wrong)/correct",
+              "expected": "269/10",
+              "actual": "269/10",
+              "passed": true
+            },
+            {
+              "name": "inverse rate from conditional mass 2",
+              "input": "mass*60/2lb/h",
+              "expected": "13/5",
+              "actual": "13/5",
+              "passed": true
+            },
+            {
+              "name": "independent Decimal seconds check 2",
+              "input": "120s at rate/3600",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "published metric precision 2",
+              "input": "lb/h*.45359237 kg/lb",
+              "expected": "1.18",
+              "actual": "1.18",
+              "passed": true
+            },
+            {
+              "name": "data stay DCEP only 2",
+              "input": "source optimum footnote",
+              "expected": "DCEP",
+              "actual": "DCEP",
+              "passed": true
+            },
+            {
+              "name": "actual datasheet optimum tuple 3",
+              "input": "PDF2 row3",
+              "expected": "(Fraction(5, 32), Fraction(170, 1), Fraction(28, 1), Fraction(39, 10), Fraction(177, 100), Fraction(125, 2))",
+              "actual": "(Fraction(5, 32), Fraction(170, 1), Fraction(28, 1), Fraction(39, 10), Fraction(177, 100), Fraction(125, 2))",
+              "passed": true
+            },
+            {
+              "name": "published deposited rate times assumed interval 3",
+              "input": "rate*2/60lb",
+              "expected": "13/100",
+              "actual": "13/100",
+              "passed": true
+            },
+            {
+              "name": "double-applied efficiency counterexample 3",
+              "input": "rate*eta*2/60lb",
+              "expected": "13/160",
+              "actual": "13/160",
+              "passed": true
+            },
+            {
+              "name": "relative underestimate percent 3",
+              "input": "100*(correct-wrong)/correct",
+              "expected": "75/2",
+              "actual": "75/2",
+              "passed": true
+            },
+            {
+              "name": "inverse rate from conditional mass 3",
+              "input": "mass*60/2lb/h",
+              "expected": "39/10",
+              "actual": "39/10",
+              "passed": true
+            },
+            {
+              "name": "independent Decimal seconds check 3",
+              "input": "120s at rate/3600",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "published metric precision 3",
+              "input": "lb/h*.45359237 kg/lb",
+              "expected": "1.77",
+              "actual": "1.77",
+              "passed": true
+            },
+            {
+              "name": "data stay DCEP only 3",
+              "input": "source optimum footnote",
+              "expected": "DCEP",
+              "actual": "DCEP",
+              "passed": true
+            },
+            {
+              "name": "actual datasheet optimum tuple 4",
+              "input": "PDF2 row4",
+              "expected": "(Fraction(3, 16), Fraction(250, 1), Fraction(57, 2), Fraction(26, 5), Fraction(59, 25), Fraction(346, 5))",
+              "actual": "(Fraction(3, 16), Fraction(250, 1), Fraction(57, 2), Fraction(26, 5), Fraction(59, 25), Fraction(346, 5))",
+              "passed": true
+            },
+            {
+              "name": "published deposited rate times assumed interval 4",
+              "input": "rate*2/60lb",
+              "expected": "13/75",
+              "actual": "13/75",
+              "passed": true
+            },
+            {
+              "name": "double-applied efficiency counterexample 4",
+              "input": "rate*eta*2/60lb",
+              "expected": "2249/18750",
+              "actual": "2249/18750",
+              "passed": true
+            },
+            {
+              "name": "relative underestimate percent 4",
+              "input": "100*(correct-wrong)/correct",
+              "expected": "154/5",
+              "actual": "154/5",
+              "passed": true
+            },
+            {
+              "name": "inverse rate from conditional mass 4",
+              "input": "mass*60/2lb/h",
+              "expected": "26/5",
+              "actual": "26/5",
+              "passed": true
+            },
+            {
+              "name": "independent Decimal seconds check 4",
+              "input": "120s at rate/3600",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "published metric precision 4",
+              "input": "lb/h*.45359237 kg/lb",
+              "expected": "2.36",
+              "actual": "2.36",
+              "passed": true
+            },
+            {
+              "name": "data stay DCEP only 4",
+              "input": "source optimum footnote",
+              "expected": "DCEP",
+              "actual": "DCEP",
+              "passed": true
+            },
+            {
+              "name": "published row count",
+              "input": "PDF2 optimum table",
+              "expected": "4",
+              "actual": "4",
+              "passed": true
+            },
+            {
+              "name": "current range publication count unchanged",
+              "input": "separate sheet and catalog",
+              "expected": "2",
+              "actual": "2",
+              "passed": true
+            },
+            {
+              "name": "current averages not extended by optimum rows",
+              "input": "four current means retained",
+              "expected": "[2, 2, 2, 2]",
+              "actual": "[2, 2, 2, 2]",
+              "passed": true
+            },
+            {
+              "name": "source DCEP/stub footnote",
+              "input": "actualPDF2",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "conditional consumed mass is not deposited mass",
+              "input": "invented5lb used filler at matching73.1percent efficiency",
+              "expected": "731/200",
+              "actual": "731/200",
+              "passed": true
+            },
+            {
+              "name": "conditional input-minus-deposit remainder",
+              "input": "same invented mass basis; loss categories unassigned",
+              "expected": "269/200",
+              "actual": "269/200",
+              "passed": true
+            }
+          ],
+          "script": "from pathlib import Path\nfrom fractions import Fraction as F\nfrom decimal import Decimal,localcontext,ROUND_HALF_UP\nimport json,fitz\nr=json.loads(Path('/tmp/xlm10-record.json').read_text());out=[]\ndef check(n,inputs,e,a):\n ok=e==a;out.append(dict(name=n,input=inputs,expected=str(e),actual=str(a),passed=ok));assert ok,(n,e,a)\nsource=[('0.09375','90','22','1.8','.82','62.7'),('.125','130','26.5','2.6','1.18','73.1'),('.15625','170','28','3.9','1.77','62.5'),('.1875','250','28.5','5.2','2.36','69.2')]\nminutes=F(2);mass_expected=[F('.06'),F(13,150),F('.13'),F(13,75)]\nwrong_expected=[F('.03762'),F(9503,150000),F('.08125'),F(8996,75000)]\nfor i,(p,s) in enumerate(zip(r['publishedOptimumPoints'],source)):\n actual=tuple(F(str(p[k])) for k in ['diameterIn','currentA','voltageV','depositionLbHr','depositionKgHr','depositionEfficiencyPct'])\n check('actual datasheet optimum tuple '+str(i+1),'PDF2 row'+str(i+1),tuple(map(F,s)),actual)\n rate=F(str(p['depositionLbHr']));eta=F(str(p['depositionEfficiencyPct']))/100\n m=rate*minutes/60;wrong=m*eta\n check('published deposited rate times assumed interval '+str(i+1),'rate*2/60lb',mass_expected[i],m)\n check('double-applied efficiency counterexample '+str(i+1),'rate*eta*2/60lb',wrong_expected[i],wrong)\n check('relative underestimate percent '+str(i+1),'100*(correct-wrong)/correct',100-F(s[5]),100*(m-wrong)/m)\n check('inverse rate from conditional mass '+str(i+1),'mass*60/2lb/h',rate,m*60/minutes)\n with localcontext() as ctx:\n  ctx.prec=60\n  # Distinct numerical implementation: per-second rate times120s.\n  independent=Decimal(s[3])/Decimal(3600)*Decimal(120)\n  exact=Decimal(m.numerator)/Decimal(m.denominator)\n  check('independent Decimal seconds check '+str(i+1),'120s at rate/3600',True,abs(independent-exact)<Decimal('1e-55'))\n converted=(Decimal(s[3])*Decimal('.45359237')).quantize(Decimal('.01'),rounding=ROUND_HALF_UP)\n check('published metric precision '+str(i+1),'lb/h*.45359237 kg/lb',Decimal(s[4]),converted)\n check('data stay DCEP only '+str(i+1),'source optimum footnote','DCEP',p['polarity'])\ncheck('published row count','PDF2 optimum table',4,len(r['publishedOptimumPoints']))\ncheck('current range publication count unchanged','separate sheet and catalog',2,len(r['publishedRangeSets']))\ncheck('current averages not extended by optimum rows','four current means retained',[2,2,2,2],[x['sourceCount'] for x in r['calculatedReference']['ranges']])\ntext=fitz.open('/tmp/xlm10.pdf')[1].get_text()\ncheck('source DCEP/stub footnote','actualPDF2',True,'DCEP polarity' in text and '2” stub loss' in text)\ncheck('conditional consumed mass is not deposited mass','invented5lb used filler at matching73.1percent efficiency',F('3.655'),F(5)*F('.731'))\ncheck('conditional input-minus-deposit remainder','same invented mass basis; loss categories unassigned',F('1.345'),F(5)-F('3.655'))\nPath('/tmp/xlm10-results.json').write_text(json.dumps(dict(passed=len(out),failed=0,results=out),indent=2)+'\\n')\nprint(json.dumps(dict(passed=len(out),failed=0,example=dict(correctMassLb=str(mass_expected[1]),wrongMassLb=str(wrong_expected[1]),underestimatePct='26.9'))))\n",
+          "sha256": "4540669c5f5de7f2395d996ac38591a4aaabdf90e59ac8c407332b6f1e7bec83",
+          "reproduction": "Save this stable record as /tmp/xlm10-record.json and original linked datasheet as /tmp/xlm10.pdf. Python standard library plus PyMuPDF.",
+          "coverage": "Four source optimum tuples, compatible conditional mass versus deliberately double-applied efficiency, exact relative bias/inverse rates, independent Decimal seconds arithmetic, metric rounding and DCEP-only points; source row/publication/stub context and two synthetic consumed-mass checks. Prior tests remain history, not claimed as an exact rerun.",
+          "limits": "Research calculation/data-kind contract only. No current app consumer, app test, browser/offline/physical weld, production rate or qualification determination."
+        },
+        "priorDates": {
+          "accessedOn": "2026-12-19",
+          "verifiedOn": "2026-12-19"
+        },
+        "preservation": "All prior candidate fields, tuples, efficiencies, current averages/publication identities, source conflicts, historical certificate/field reports and tests retained. All26current-main settings records/backlog preserved. Only this research register changes; no app/control/cache/version/test or user-record mutation.",
+        "state": "Source-backed supplementary evidence submitted in reused175, not merged/live. Shared index or mass/deposition consumer remains integration-owned; no supported consumer is claimed from research.",
+        "nextAction": "Consumables integration reviews exact current head/source/math/conditions and full CI logs. Any later consumer must distinguish mass kinds and source allowances, reject unsupported AC/elapsed-production mapping, preserve inputs/records and pass phone offline/save tests.",
+        "reuse": "Original paraphrases/math/checklist with links to publisher and contributor. No source table/illustration/photo/standard/signature reproduced. No dimensioned drawing needed for this mass-quantity objective."
+      }
     }
   ],
   "backlog": [
