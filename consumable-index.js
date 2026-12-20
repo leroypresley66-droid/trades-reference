@@ -7,7 +7,6 @@ const consumableIndex = (() => {
     'lincoln-techrod-308-308l-16-smaw-202508',
     'lincoln-techrod-316-316l-16-smaw-202508'
   ]);
-  const reviewedPairedPointIds = new Set(['lincoln-71-052-c25-fcawg-c31257-202603']);
   const rods = [];
   const entries = [];
   const pairedWireReferences = new Map();
@@ -404,56 +403,97 @@ const consumableIndex = (() => {
     results.append(panel);
   }
 
+  // Reviewed publication adapters share rendering and matching. No source values are copied to inputs.
+  const pairedProfiles = new Map([
+    ['lincoln-71-052-c25-fcawg-c31257-202603', {
+      filler:'E71T-1 .052 in · Lincoln 71', product:'Lincoln 71', process:'FCAW-G',
+      gas:'75% Ar / 25% CO2', diameter:0.052, ctwd:1, ctwdText:'1 in', count:9,
+      title:'Lincoln 71 · E71T-1M-H8 / E71T-9M-H8 · 0.052 in',
+      context:'Lincoln Electric · FCAW-G · 75% Ar / 25% CO2 · DCEP · 1 in CTWD · all-position product listing',
+      note:'The product listing says all positions, but this operating block does not give position-, pass- or joint-specific rows. Follow the applicable WPS and verify on a test coupon.',
+      rows:'points', fields:['wfs','approxAmps','volts','deposition'],
+      status:'source-checked; original tables visually checked'
+    }],
+    ['hobart-fabcor86r-045-c10-paired-20261015', {
+      filler:'E70C-6M H4 .045 in · FabCOR 86R', product:'FabCOR 86R', process:'MCAW',
+      gas:'90% Ar / 10% CO2', diameter:0.045, ctwd:0.75, ctwdText:'3/4 in', count:5,
+      title:'Hobart FabCOR 86R · E70C-6M H4 · 0.045 in',
+      context:'MCAW · 90% Ar / 10% CO2 · DCEP · CTWD: 3/4 in · Flat / Horizontal · 35–50 cfh',
+      note:'Published typical paired points from one publication. Transfer mode unknown. Pulse programs and short-circuit settings are unavailable. The separate C25 voltage note does not create C25 paired rows. Follow the applicable WPS.',
+      rows:'operatingPoints', fields:['wireFeedIpm','currentA','voltageV','depositionLbHr'],
+      status:'independently validated', positions:['Flat','Horizontal'], flow:[35,50],
+      classification:'AWS A5.18 E70C-6M H4', manufacturer:'Hobart Brothers LLC',
+      gasComposition:{argonPercent:90,carbonDioxidePercent:10}
+    }]
+  ]);
+
   function addReviewedPairedPoints(record) {
-    if (record.product !== 'Lincoln 71' || record.process !== 'FCAW-G' ||
-        record.diameterIn !== 0.052 || record.polarity !== 'DCEP' ||
-        record.shieldingGas !== '75% Ar / 25% CO2' || record.ctwdIn !== 1 ||
-        !Array.isArray(record.points) || record.points.length !== 9) return;
-    const points = record.points.filter(point => [point.wfs, point.approxAmps, point.volts,
-      point.deposition].every(value => Number.isFinite(value) && value > 0));
-    if (points.length !== record.points.length) return;
-    const filler = 'E71T-1 .052 in · Lincoln 71';
+    const profile = pairedProfiles.get(record.id);
+    if (!profile || record.verificationStatus !== profile.status ||
+        record.product !== profile.product || record.process !== profile.process ||
+        record.diameterIn !== profile.diameter || record.polarity !== 'DCEP' ||
+        record.ctwdIn !== profile.ctwd) return;
+    if (profile.flow && (record.manufacturer !== profile.manufacturer ||
+        record.classification !== profile.classification ||
+        Object.entries(profile.gasComposition).some(([key,value]) => record.gas?.[key] !== value) || record.gas?.flowCfh?.min !== profile.flow[0] ||
+        record.gas?.flowCfh?.max !== profile.flow[1] ||
+        JSON.stringify(record.positions) !== JSON.stringify(profile.positions))) return;
+    if (!profile.flow && record.shieldingGas !== profile.gas) return;
+    const raw = record[profile.rows];
+    if (!Array.isArray(raw) || raw.length !== profile.count) return;
+    const points = raw.map(point => profile.fields.map(key => point[key]));
+    if (points.some(row => row.some(v => typeof v !== 'number' || !Number.isFinite(v) || v <= 0))) return;
+    if (new Set(points.map(row => row[0])).size !== points.length) return;
     const reference = element('section', '');
-    reference.append(element('strong', 'Lincoln 71 · E71T-1M-H8 / E71T-9M-H8 · 0.052 in'),
-      element('p', 'Lincoln Electric · FCAW-G · 75% Ar / 25% CO2 · DCEP · 1 in CTWD · all-position product listing'));
+    reference.dataset.recordId = record.id;
+    reference.append(element('strong', profile.title), element('p', profile.context));
     const table = document.createElement('table');
     table.className = 'quick-settings';
     const heading = table.createTHead().insertRow();
     for (const label of ['Wire IPM', 'Approx. amps', 'Volts', 'Deposit lb/h']) heading.append(element('th', label));
     const body = table.createTBody();
-    for (const point of points) {
+    for (const values of points) {
       const row = body.insertRow();
-      for (const value of [point.wfs, point.approxAmps, point.volts, point.deposition]) {
-        row.insertCell().textContent = value;
-      }
+      for (const value of values) row.insertCell().textContent = value;
     }
     const source = sourceLink(record.sourceUrl);
     source.textContent = record.edition + ' · ' + record.section;
     reference.append(table,
       element('p', 'Published paired rows from one manufacturer publication. Select an exact row only; no interpolation, thickness adjustment, travel speed, duty cycle or automatic equipment setting is supplied.'),
-      element('p', 'The product listing says all positions, but this operating block does not give position-, pass- or joint-specific rows. Follow the applicable WPS and verify on a test coupon.'),
-      source);
-    pairedWireReferences.set(filler, reference);
+      element('p', profile.note), source);
+    pairedWireReferences.set(profile.filler, reference);
   }
 
   function showStickRange() {
     const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
-    if (process === 'FCAW-G' && wire === 'E71T-1 .052 in · Lincoln 71') {
+    const profile = [...pairedProfiles.values()].find(p => p.filler === wire);
+    if (profile) {
       const out = $('recResult');
-      if (material !== 'Carbon steel' || $('indGas').value !== '75% Ar / 25% CO2' ||
-          $('indPol').value !== 'DCEP') {
-        out.textContent = 'Match Lincoln 71 0.052 in with carbon steel, 75% Ar / 25% CO2 and DCEP to view the reviewed publication.';
+      if (process !== profile.process || material !== 'Carbon steel' ||
+          $('indGas').value !== profile.gas || $('indPol').value !== 'DCEP') {
+        out.textContent = 'Match ' + profile.product + ' ' + profile.diameter + ' in with carbon steel, ' + profile.gas + ' and DCEP to view the reviewed publication.';
         return true;
       }
-      if ($('indCTWD').value !== '1 in') {
-        out.textContent = 'The reviewed Lincoln 71 0.052 in rows require 1 in CTWD. Change the selected actual CTWD or use another verified source.';
+      if ($('indCTWD').value !== profile.ctwdText) {
+        out.textContent = 'The reviewed ' + profile.product + ' ' + profile.diameter + ' in rows require ' + profile.ctwdText + ' CTWD. Change the selected actual CTWD or use another verified source.';
+        return true;
+      }
+      if (profile.positions && !profile.positions.includes($('indPos').value)) {
+        out.textContent = 'Match ' + profile.positions.join(' or ') + ' to view these ' + profile.product + ' rows.';
+        return true;
+      }
+      if (profile.flow && ($('indTableUse').value !== 'reference' ||
+          !Number.isFinite($('indTableFlow').valueAsNumber) ||
+          $('indTableFlow').valueAsNumber < profile.flow[0] ||
+          $('indTableFlow').valueAsNumber > profile.flow[1])) {
+        out.textContent = 'Select Published table reference and enter actual gas flow of 35–50 cfh. Pulse, short-circuit or unknown conditions have no paired settings here.';
         return true;
       }
       const reference = pairedWireReferences.get(wire);
       if (reference) out.replaceChildren(reference.cloneNode(true));
-      else out.textContent = 'The reviewed Lincoln 71 0.052 in record is unavailable. Reconnect and reload the settings register.';
+      else out.textContent = 'The reviewed ' + profile.product + ' ' + profile.diameter + ' in record is unavailable. Reconnect and reload the settings register.';
       return true;
     }
     if (process !== 'SMAW') return false;
@@ -527,7 +567,7 @@ const consumableIndex = (() => {
       if (reviewedProductIds.has(record.id) && record.verificationStatus === 'source-checked') {
         addReviewedProduct(record);
       }
-      if (reviewedPairedPointIds.has(record.id) && record.verificationStatus === 'source-checked; original tables visually checked') {
+      if (pairedProfiles.has(record.id)) {
         addReviewedPairedPoints(record);
       }
     }

@@ -1,5 +1,15 @@
 # Trades Reference Assistant master punch list
 
+## Current consumables integration · December 19, 2026 · P2-S-12
+
+Existing #204 is the source-reviewed v2.184/cache v2184 release candidate connecting the verified FabCOR 86R .045 record to Welding Settings. The reusable adapter retains Lincoln 71. Exact MCAW/carbon steel/C10/DCEP/flat-horizontal/¾ in CTWD, explicit Published table reference and actual 35–50 cfh flow are required. All five source rows remain paired; no input setpoints, inferred transfer mode, interpolation, thickness scaling, travel or duty data. C15 certificate examples and H4 index search remain separate. All four knowledge registers and prior user storage remain unchanged. Both final-head CI logs and public/offline verification are required; actual release proof belongs to the [December 19 22:00 ledger entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
+
+Queue 35 at selection. Included #204 only, the verified calculator consumer priority. Older #160 remains held for original operating-table access; #171 retains the CORE-BRIGHT unit conflict and missing conditions. Other products are separate technical objectives, not a same-file batch. No research PR superseded or closed. Coordinate the remaining evidence queue with 03:00; preserve every schedule, weekly audit and December 10/20 reviews.
+
+**Completed previous gate:** #164 B31.5 reference evidence is merged/public at `861c3517`, with both push workflows, Pages and all changed public bytes verified in [comment 7879816310](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7879816310). No repeated merge. Older candidate snapshots below are history.
+
+---
+
 ## Current integration review · December 19, 2026 · P6-C-07
 
 **B31.5 historical reader evidence: final release candidate in existing #164.** Stable ID `asme-b315-2022-official-preview-access-202301`, Codes blob `5883a25a503bd6d4803a80a5d377190598aa57d9`. Reconciled on main `fcc891c3`; all 16 previous Codes records and backlog retained. Independent original publisher contents and historical 2016 reader fingerprints verified; currently posted errata sheets explicitly identify 2019 and are held from automatic cross-edition application. No complete-edition, amendment-complete, governing-edition or embedding-rights claim. Links and original metadata/checklist only. This is register evidence, with no new Codes app card; v2.183/cache v2183 unchanged.
@@ -612,3 +622,7 @@ Candidate v2.183/cache trades-v2183 only; main publication remains v2.182 until 
 ## December 18 · Fleetweld calculator current-main reconciliation · P2-S-12 / P8-002b
 
 Existing #200 only. Fresh main8edc217 preserves B-12 merged/public proof and all current knowledge registers. Actual three punchlist and four release-queue conflict hunks were reproduced against fef604e. Preserve main controls and both complete Fleetweld candidate histories; do not restore obsolete #128 submitted labels. All four app/test/version blobs remain byte-identical to a8d7e325. Candidate v2.183/trades-v2183; main appv2.182 until release. Source membership, Excalibur historical-edition hold, MC-6 arithmetic deferral and user storage remain unchanged. Current queue41; no new PR/merge/closure. New exact-head CI and consumables release review remain required. Actual source/check/head/CI evidence is in issue20. Preserve standalone Codes, all schedules, weekly audit and December10/20reviews.
+
+## Prior #204 regression provenance · December 19
+
+Head d2dc7b5 failed both browser projects because Calculate lost calcAction. Corrected source head 82b00339 restored that class without changing existing assertions or paired data. The corrected head passed both prior CI checks. This integration rebases the same four app/test blobs on current main and finalizes current controls before new full CI.

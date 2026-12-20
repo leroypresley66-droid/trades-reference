@@ -440,3 +440,117 @@ test('MC-6 offline lookup separates published rates and keeps the pulsed example
   await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('notes')))).toEqual(savedNotes);
 });
+
+test('FabCOR paired table requires exact conditions and preserves offline inputs', async ({page, context}) => {
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('/index.html');
+  const notes = [{text:'Retain FabCOR field notes'}];
+  await page.evaluate(value => localStorage.setItem('notes',JSON.stringify(value)),notes);
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  async function openSettings() {
+    await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+    await page.locator('#tabs [data-tab="welding"]').click();
+    await page.locator('#weldSettingsCard > summary').click();
+  }
+  await openSettings();
+  const select = (id,value) => page.locator('#'+id).selectOption(value);
+  const calculate = page.getByRole('button',{name:'Calculate starting settings',exact:true});
+  const output = page.locator('#recResult');
+  const filler = 'E70C-6M H4 .045 in · FabCOR 86R';
+  await select('industrialProcess','MCAW');
+  await select('industrialMaterial','Carbon steel');
+  await select('industrialThickness','3/8 in');
+  await select('indWire',filler);
+  await select('indGas','90% Ar / 10% CO2');
+  await select('indPol','DCEP');
+  await select('indPos','Flat');
+  await calculate.click();
+  await expect(output).toContainText('require 3/4 in CTWD');
+  await select('indCTWD','3/4 in');
+  await calculate.click();
+  await expect(output).toContainText('Select Published table reference');
+  await page.locator('#indTableUse').locator('..').locator('..').locator('summary').click();
+  await select('indTableUse','reference');
+  await page.locator('#indTableFlow').fill('45');
+  await calculate.click();
+  await expect(output.locator('tbody tr')).toHaveCount(5);
+  const expected = [[240,200,24,6],[340,250,26,8.7],[420,300,28,11.2],[570,350,30,15.6],[725,400,33,19.8]];
+  for (let i=0;i<expected.length;i++) {
+    expect(await output.locator('tbody tr').nth(i).locator('td').allTextContents()).toEqual(expected[i].map(String));
+  }
+  await expect(output).toContainText('Transfer mode unknown');
+  await expect(output).toContainText('one manufacturer publication');
+  await expect(output).toContainText('no interpolation');
+  await expect(output).toContainText('revision 261015');
+  await expect(output.locator('a')).toHaveAttribute('href',/Fabcor86R.pdf#page=2$/);
+  await expect(output.locator('input,button')).toHaveCount(0);
+  // Stale results disappear immediately, including changes to new conditions.
+  await page.locator('#indTableFlow').fill('34.9');
+  await expect(output).toBeEmpty();
+  await calculate.click();
+  await expect(output.locator('table')).toHaveCount(0);
+  for (const flow of ['','50.1']) {
+    await page.locator('#indTableFlow').fill(flow); await calculate.click();
+    await expect(output).toContainText('35–50 cfh');
+    await expect(output.locator('table')).toHaveCount(0);
+  }
+  for (const flow of ['35','50','45']) {
+    await page.locator('#indTableFlow').fill(flow); await calculate.click();
+    await expect(output.locator('tbody tr')).toHaveCount(5);
+  }
+  for (const [id,invalid,valid] of [
+    ['indTableUse','pulse','reference'],['indTableUse','short','reference'],['indTableUse','','reference'],
+    ['indCTWD','1/2 in','3/4 in'],['indCTWD','','3/4 in'],
+    ['indPos','Vertical uphill','Flat'],['indPos','Overhead','Flat'],
+    ['indGas','75% Ar / 25% CO2','90% Ar / 10% CO2'],['indGas','85% Ar / 15% CO2','90% Ar / 10% CO2'],
+    ['indPol','DCEN','DCEP']
+  ]) {
+    // Inject a gas option to exercise rejection even when normal filtering omits it.
+    await page.evaluate(({id,invalid})=>{
+      const el=document.getElementById(id);
+      if(![...el.options].some(o=>o.value===invalid))el.add(new Option(invalid,invalid));
+    },{id,invalid});
+    await select(id,invalid); await calculate.click();
+    await expect(output.locator('table')).toHaveCount(0);
+    await select(id,valid);
+  }
+  await select('indPos','Horizontal'); await calculate.click();
+  await expect(output.locator('tbody tr')).toHaveCount(5);
+  await page.reload();
+  await expect(page.locator('#indWire')).toHaveValue(filler);
+  await expect(page.locator('#indCTWD')).toHaveValue('3/4 in');
+  await expect(page.locator('#indTableFlow')).toHaveValue('45');
+  await expect(page.locator('#indTableUse')).toHaveValue('reference');
+  await expect(page.locator('#indPos')).toHaveValue('Horizontal');
+  await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
+  await openSettings(); await calculate.click();
+  await expect(output.locator('tbody tr')).toHaveCount(5);
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('notes')))).toEqual(notes);
+});
+
+test('malformed reviewed wire data stays unavailable in Welding Settings', async ({page}) => {
+  await page.route('**/knowledge/settings.json', async route => {
+    const response = await route.fetch();
+    const doc = await response.json();
+    const record = doc.records.find(r=>r.id==='hobart-fabcor86r-045-c10-paired-20261015');
+    record.operatingPoints[0].voltageV = '24';
+    await route.fulfill({response,json:doc});
+  });
+  await page.goto('/index.html');
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  for (const [id,value] of [
+    ['industrialProcess','MCAW'],['industrialMaterial','Carbon steel'],
+    ['industrialThickness','3/8 in'],['indWire','E70C-6M H4 .045 in · FabCOR 86R'],
+    ['indGas','90% Ar / 10% CO2'],['indPol','DCEP'],['indPos','Flat'],['indCTWD','3/4 in']
+  ]) await page.locator('#'+id).selectOption(value);
+  await page.locator('#indTableUse').locator('..').locator('..').locator('summary').click();
+  await page.locator('#indTableUse').selectOption('reference');
+  await page.locator('#indTableFlow').fill('45');
+  await page.getByRole('button',{name:'Calculate starting settings',exact:true}).click();
+  await expect(page.locator('#recResult')).toContainText('record is unavailable');
+  await expect(page.locator('#recResult table')).toHaveCount(0);
+});
