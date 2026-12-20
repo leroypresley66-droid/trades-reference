@@ -1,5 +1,15 @@
 # Release evidence and next reviews · December 19, 2026
 
+## Current 22:00 consumables review · FabCOR calculator #204
+
+One P2-S-12 field objective: expose the already verified FabCOR 86R .045 published table in Welding Settings with exact condition guards and offline input preservation. Existing #204 reviewed head `82b003397a8ed60f5e8cd088f508029e0aa95fca`, source record `hobart-fabcor86r-045-c10-paired-20261015`. Latest main `861c3517` differs from that app base only in Codes and control files; all current registers/history are retained in isolation. Four app/test blobs retained exactly, including the restored calcAction class. Version/cache candidate v2.184/v2184. Fresh final-head CI required after control reconciliation; previous green checks are not substitutes.
+
+Queue 35 before. Included #204 only under verified-calculator priority. #160 source hold and #171 unit/applicability conflict remain held; #175/178/179/187/189/194/196/197 are distinct products outside this coherent FabCOR consumer update, not presumed eligible or superseded. #158 FabCOR source evidence is already merged; do not merge it again. The older C10 chart and separate C15 certificate remain separate; H4 search remains index work. Exact matches, C25/C15/DCEN/wrong CTWD/position/mode/flow rejection, stale-result clearing, notes and restored offline selections must pass. No travel or machine-duty extension supported.
+
+#164 is now merged/public reference evidence with all push and Pages checks confirmed in comment 7879816310; its prior candidate snapshot below is historical. Final release/push/public/offline proof and queue after belong in the [December 19 22:00 issue #20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20). Next 03 integration should finish any actual pending release check, then revisit oldest eligible consumables evidence while retaining the #160 source hold. Preserve every schedule and audit, including the December 20 comparison.
+
+---
+
 ## Current 21:00 Codes review · B31.5 reader evidence #164
 
 One field objective, P6-C-07: publish verified historical B31.5 reader/navigation evidence while retaining exact-edition amendment/access holds. Existing #164 only; no duplicate PR. Reviewed research head `4dc72fb6752dce9b0d14483d70bcf0b7aa2db5f5`, Codes blob `5883a25a503bd6d4803a80a5d377190598aa57d9`; final control changes require fresh CI. Main `fcc891c3` contains 16 Codes records; candidate retains all and adds one, with 70 total records. App/cache v2.183/v2183 unchanged. Source fingerprints, page checks and temperature-interval conversion are independently rechecked; no design, legal adoption or complete-edition approval.
