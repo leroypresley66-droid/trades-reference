@@ -10538,6 +10538,1702 @@
         "publicationMeaning": "Register publication is not a searchable product/card or a Formulas & Reference consumer. Integration must implement/test any future consumer separately.",
         "reuse": "Original explanation and factual checks; publisher documents/screenshots not redistributed."
       }
+    },
+    {
+      "id": "kobelco-mxa100-12mm-position-current-202306",
+      "roadmapId": "P2-S-12",
+      "type": "Metal-cored manufacturer current-range evidence",
+      "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/pdf/handbook.pdf#page=59",
+      "edition": "KOBELCO Welding Handbook, printed issue code 2023.6 F (June 2023); 443-page original PDF",
+      "section": "PDF p. 59, printed p. 57, MX-A100 Welding parameters (A), 1.2 mm row. Issue code on PDF p. 442.",
+      "accessedOn": "2026-12-20",
+      "verifiedOn": "2026-12-20",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Kobe Steel / KOBELCO",
+      "product": "FAMILIARC MX-A100",
+      "classification": "AWS A5.18 E70C-6M",
+      "process": "MCAW (GMAW-C); manufacturer handbook categorizes the product under FCAW",
+      "polarity": "DCEP",
+      "diameterMm": 1.2,
+      "applicability": "Two position-specific current intervals for the named metric diameter and exact product. These are unpaired current ranges; the source does not bind voltage, wire feed or extension to this row. Do not substitute another nominal diameter merely because it appears close in inches.",
+      "units": [
+        "mm",
+        "in",
+        "A",
+        "percent"
+      ],
+      "ranges": [
+        {
+          "positions": [
+            "1F",
+            "1G"
+          ],
+          "currentA": [
+            150,
+            350
+          ]
+        },
+        {
+          "positions": [
+            "2F",
+            "2G"
+          ],
+          "currentA": [
+            150,
+            300
+          ]
+        }
+      ],
+      "conditions": {
+        "shieldingGasAsPrinted": "Ar-CO2",
+        "argonPercent": null,
+        "co2Percent": null,
+        "ctwdMm": null,
+        "electrodeExtensionMm": null,
+        "voltageV": null,
+        "wireFeedMMin": null,
+        "depositionKgH": null,
+        "travelSpeed": null,
+        "pass": null,
+        "joint": null,
+        "baseGrade": null,
+        "rowTransferMode": null
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.kobelco-welding.jp/handbook/products/view/242/",
+          "edition": "Undated original manufacturer Quick View, accessed 2026-12-15",
+          "section": "Welding parameters (A), 1.2 mm row; classification/gas/polarity above table",
+          "result": "Matches both selected current intervals. Treat matching handbook/web transcription as one publication lineage unless independence is established."
+        }
+      ],
+      "separateRegionalSource": {
+        "sourceUrl": "https://kobelcowelding.nl/wp-content/uploads/Catalogue/KWE_Catalog_ENGLISH_2026_ISO_web.pdf#page=16",
+        "edition": "KOBELCO Welding of Europe catalog, Version 2026.04 printed on PDF p. 99; 100-page file",
+        "section": "PDF/printed p. 16, MX-A100 header and Recommended Parameter Range, for flat position",
+        "observedSetup": {
+          "gasPercent": {
+            "Ar": 80,
+            "CO2": 20
+          },
+          "wireStickoutMmFor12mm": 20
+        },
+        "disposition": "The European graph and its explicit gas/extension context stay separate from the older unpaired table with unspecified mixture/extension. No graph-digitized current/voltage/feed points, inferred CTWD, gas substitution or cross-edition average are supplied. Other mechanical property and regional specification differences are outside this extraction."
+      },
+      "sourceConflict": {
+        "sourceUrl": "https://www.kobelco-welding.jp/handbook/products/view/242/",
+        "section": "Welding parameters (A), adjacent 1.6 mm 1F/1G row",
+        "webAsPrintedA": [
+          250,
+          200
+        ],
+        "originalPdfAsPrintedA": [
+          250,
+          500
+        ],
+        "disposition": "Reversed website endpoints fail screening. This is an adjacent-diameter locator warning, not an added 1.6 mm guidance row. No silent endpoint repair or import. Next step: obtain manufacturer clarification/current corrected page before integrating that web row."
+      },
+      "fieldQuestion": "Can one current interval for 1.2 mm MX-A100 be reused for both flat and horizontal work, or must the position stay attached?",
+      "communityLead": {
+        "sourceUrl": "https://www.eng-tips.com/threads/gmaw-metal-cored-wire.347113/",
+        "edition": "Public discussion June 19, 2013",
+        "section": "holdpt opening post #1 and gtaw reply #3",
+        "reportedObservation": "Opening contributor reported porosity, incomplete fusion and cracking after trying unspecified metal-core wire in place of 71T-1. Reply suggested checking manufacturer voltage/feed/CTWD. No MX-A100 identity or failure cause was established.",
+        "independentCheck": "Original position-screening examples show why a broad range is insufficient: 301 A lies in the published flat interval but outside the horizontal interval. This arithmetic does not diagnose the reported failures or validate their metallurgy. No field values or qualification assertions enter manufacturer guidance."
+      },
+      "originalExplanation": "Keep the position attached to the interval. Its horizontal width is 150 A versus 200 A flat, a 25 percent narrower numerical interval. A current inside an interval alone does not establish a usable operating point; voltage, feed, extension, gas mixture and the WPS still need independent evidence.",
+      "evidence": "Visually inspected original PDF p. 59 and issue p. 442; cross-checked selected row endpoints with original Quick View. Visually inspected European p. 16 and edition p. 99. Independent Decimal and endpoint-order/boundary calculations executed after access failures and retained below.",
+      "averagingPolicy": {
+        "eligibleDistinctPublicationCount": 1,
+        "result": "Retain published position-specific ranges; no calculated average.",
+        "excluded": "Matching undated webpage copy, different regional graph/setup, other diameters, and contributor reports."
+      },
+      "limitations": "Reference evidence, not WPS qualification or machine settings. No inferred volts/feed pairs, deposition, travel, rotation, duty time or automatic amperage selection. No universal all-position setting or penetration claim. Exact 1.2 mm is 0.047244... in; this record does not establish .045 in equivalence.",
+      "readiness": "Submitted reference-context repair for existing197. Integration may review a source-linked metric product reference; full equipment settings remain held for unbound conditions. Current app/cachev2.184 unchanged; no new index/card/live or offline claim.",
+      "reuse": "Link-only manufacturer sheets and forum; no table images, drawings, photos or PDF redistribution. Original factual normalization and arithmetic. Original handbook reports copy:no in PDF permissions; no bulk source text is included.",
+      "sourceAccessAttempts": [
+        {
+          "url": "https://www.kobelco.co.jp/english/products/welding/pdf/handbook.pdf",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.kobelco.co.jp/english/products/welding/pdf/handbook.pdf",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.kobelco.co.jp/english/welding/files/handbook.pdf",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.kobelco.co.jp/english/welding/files/handbook.pdf",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://kobelcowelding.nl/wp-content/uploads/Catalogue/KWE_Catalog_ENGLISH_2026_ISO_web.pdf",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://kobelcowelding.nl/wp-content/uploads/Catalogue/KWE_Catalog_ENGLISH_2026_ISO_web.pdf",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.mig-welding.co.uk/forum/threads/what-wire-is-this.151226/",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.mig-welding.co.uk/forum/threads/what-wire-is-this.151226/",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.kobelco.co.jp/english/welding/files/handbook.pdf",
+          "attempt": 1,
+          "tool": "TLS-verified curl --fail --max-time 45",
+          "error": "exit 22; HTTP 404"
+        }
+      ],
+      "sourceAccessRecovery": "Both manufacturer PDFs were successfully downloaded through TLS-verified curl after web-open failures; replacement /english/welding/files/ URL returned 404. Use the original /english/products/welding/pdf/ URL and page-specific links next time. MIG forum remained inaccessible after retry; the Eng-Tips original post was accessible. No source claim is based only on an inaccessible search snippet.",
+      "workedTests": [
+        {
+          "description": "1.2 mm converted to inches, six decimals",
+          "input": {
+            "mm": 1.2
+          },
+          "expected": 0.047244,
+          "actual": 0.047244,
+          "passed": true
+        },
+        {
+          "description": "A .045 inch wire is not exactly 1.2 mm",
+          "input": {
+            "in": 0.045
+          },
+          "expected": 1.143,
+          "actual": 1.143,
+          "passed": true
+        },
+        {
+          "description": "Flat interval width, A",
+          "input": {
+            "low": 150,
+            "high": 350
+          },
+          "expected": 200,
+          "actual": 200,
+          "passed": true
+        },
+        {
+          "description": "Horizontal interval width, A",
+          "input": {
+            "low": 150,
+            "high": 300
+          },
+          "expected": 150,
+          "actual": 150,
+          "passed": true
+        },
+        {
+          "description": "Horizontal width reduction versus flat, percent",
+          "input": {
+            "flatWidthA": 200,
+            "horizontalWidthA": 150
+          },
+          "expected": 25,
+          "actual": 25,
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 149 A",
+          "input": {
+            "currentA": 149,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "outside both",
+          "actual": "outside both",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 150 A",
+          "input": {
+            "currentA": 150,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "inside both",
+          "actual": "inside both",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 300 A",
+          "input": {
+            "currentA": 300,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "inside both",
+          "actual": "inside both",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 301 A",
+          "input": {
+            "currentA": 301,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "flat only",
+          "actual": "flat only",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 350 A",
+          "input": {
+            "currentA": 350,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "flat only",
+          "actual": "flat only",
+          "passed": true
+        },
+        {
+          "description": "Inclusive interval screening at 351 A",
+          "input": {
+            "currentA": 351,
+            "flatA": [
+              150,
+              350
+            ],
+            "horizontalA": [
+              150,
+              300
+            ]
+          },
+          "expected": "outside both",
+          "actual": "outside both",
+          "passed": true
+        },
+        {
+          "description": "Reversed web interval must fail endpoint-order screening",
+          "input": {
+            "low": 250,
+            "high": 200
+          },
+          "expected": "Reject",
+          "actual": "Reject",
+          "passed": true
+        }
+      ],
+      "referenceContextReview20261220": {
+        "objective": "P2-S-12 depth: preserve position/source/nominal-size identity and distinguish an in-range current from complete setup eligibility.",
+        "previousAccessedOn": "2026-12-15",
+        "previousVerifiedOn": "2026-12-15",
+        "previousReadiness": "Source-backed register handoff for consumables integration. No reviewed MX-A100 entry exists in main v2.178 wire-charts.js or consumable-index.js. Index may display the exact metric product and source-linked unpaired ranges after review; automatic settings remain held because row mixture, extension, voltage and feed are unbound. Require original-source recheck, exact setup/position rejection and offline tests plus both exact-head CI logs before a consumer release.",
+        "sources": [
+          {
+            "url": "https://www.kobelco.co.jp/english/products/welding/pdf/handbook.pdf#page=59",
+            "edition": "KOBELCO Welding Handbook2023.6 F,443pages",
+            "section": "Actual PDF59/printed57 product/table/position pictogram; actual PDF442 issue footer",
+            "access": "Web open InternalError; direct TLS curl succeeded first attempt,25133989bytes,SHA256853a6f038f776e8636e171fcaa7e80bc2e37435e0baf41d45a9461312767ca31. Both actual sheets rendered/visually inspected and text separately extracted."
+          },
+          {
+            "url": "https://www.kobelco-welding.jp/handbook/products/view/242/",
+            "edition": "Undated original manufacturer Quick View, accessedDecember20,2026",
+            "section": "Product/classification/gas/polarity and Welding parameters(A),1.2mm row",
+            "finding": "Selected two intervals match handbook. Adjacent1.6mm1F/1G website250–200 remains reversed versus datedPDF250–500; retain conflict and exclude from this record guidance. Same publication lineage; not an additional average member."
+          }
+        ],
+        "scope": "Exact named FAMILIARC MX-A100, AWS A5.18 E70C-6M, nominal1.2mm,DCEP, source gas labelAr-CO2 and position labels1F/1G/2F/2G. Manufacturer headingFCAW preserved; no welding-procedure process qualification inferred from normalization as metal-cored.",
+        "sourceId": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+        "method": "Original reference-only filter; requires source/product/classification/polarity/nominal-size evidence and exact source position label. Broad Flat/unknown labels require an explicit integration mapping, not silent row selection. Inside an unpaired current interval never returns equipment eligibility. User-entered gas/extension/volts/feed do not become a published tuple or fill missing source conditions.",
+        "workedExample": "Synthetic301A query:1F/1G lies inside150–350A,2F/2G lies outside150–300A. All cases remain equipment-ineligible because a complete published setup is unbound. Horizontal interval width150A is25% below flat width200A; that is numerical width, not productivity or a process derating factor.",
+        "unknowns": "Exact historical-row gas mixture,extension/CTWD,voltage,wirefeed,pass,joint/basegrade and row-specific transfer setting remain unknown. Product feature text mentions spray-transfer arc but supplies no matched voltage/feed/extension tuple for a queried current. The regional2026.04 graph/setup remains separate, not reverified or imported here.",
+        "checks": [
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 149,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 150,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 300,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 350,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 351,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1G",
+              "currentA": 149,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1G",
+              "currentA": 150,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1G",
+              "currentA": 300,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1G",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1G",
+              "currentA": 350,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1G",
+              "currentA": 351,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2F",
+              "currentA": 149,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2F",
+              "currentA": 150,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2F",
+              "currentA": 300,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2F",
+              "currentA": 350,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2F",
+              "currentA": 351,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2G",
+              "currentA": 149,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2G",
+              "currentA": 150,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2G",
+              "currentA": 300,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "inside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "inside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2G",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2G",
+              "currentA": 350,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "position-bound inclusive current screen",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "2G",
+              "currentA": 351,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                300
+              ],
+              "outside",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "europe2026graph",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold source",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold source",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "generic E70C-6M",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold identity/polarity",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold identity/polarity",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "E71T-1",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold identity/polarity",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold identity/polarity",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEN",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold identity/polarity",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold identity/polarity",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "AC",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold identity/polarity",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold identity/polarity",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "in",
+              "manufacturerNominal": true,
+              "diameter": 0.045,
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold nominal diameter",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold nominal diameter",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": 1.4,
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold nominal diameter",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold nominal diameter",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": true,
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold nominal diameter",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold nominal diameter",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": 1,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold nominal diameter",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold nominal diameter",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "Flat",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold position mapping",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold position mapping",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "3F",
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold position mapping",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold position mapping",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": null,
+              "currentA": 301,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold position mapping",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold position mapping",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 301,
+              "intent": "equipment settings"
+            },
+            "expected": [
+              "hold unpaired setup",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold unpaired setup",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": 301,
+              "intent": "equipment settings",
+              "gas": "80Ar20CO2",
+              "extensionMm": 20,
+              "voltageV": 28,
+              "wireFeed": 10
+            },
+            "expected": [
+              "hold unpaired setup",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold unpaired setup",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": "NaN",
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold current input",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold current input",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "unmatched or incomplete context",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": true,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "hold current input",
+              null,
+              null,
+              false
+            ],
+            "actual": [
+              "hold current input",
+              null,
+              null,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": {
+              "case": "reference lookup without supplied current",
+              "source": "kobelco:handbook:2023.6F:p57:MX-A100:1.2mm",
+              "product": "FAMILIARC MX-A100",
+              "classification": "AWS A5.18 E70C-6M",
+              "polarity": "DCEP",
+              "diameterUnit": "mm",
+              "manufacturerNominal": true,
+              "diameter": "1.2",
+              "position": "1F",
+              "currentA": null,
+              "intent": "published range reference"
+            },
+            "expected": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "not supplied",
+              false
+            ],
+            "actual": [
+              "published range only",
+              [
+                150,
+                350
+              ],
+              "not supplied",
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "exact1.2mm inch",
+            "expected": "6/127",
+            "actual": "6/127",
+            "passed": true
+          },
+          {
+            "input": "literal.045in mm",
+            "expected": "1143/1000",
+            "actual": "1143/1000",
+            "passed": true
+          },
+          {
+            "input": "horizontal width reduction percent",
+            "expected": "25",
+            "actual": "25",
+            "passed": true
+          },
+          {
+            "input": "301A above horizontal endpoint",
+            "expected": "1",
+            "actual": "1",
+            "passed": true
+          }
+        ],
+        "executed": "45/45:24 position/current endpoint cases,16 source/identity/nominal/type/intent holds,1 reference lookup without current and4 exact Fraction unit/interval witnesses. Some endpoint arithmetic overlaps historical coverage; these are not45new manufacturer settings. Original12workedTests retained but not separately replayed/count-added.",
+        "reproductionPython": "from decimal import Decimal,InvalidOperation\nfrom fractions import Fraction as F\nfrom pathlib import Path\nimport json,sys\ndoc=json.loads(Path(sys.argv[1]).read_text())\nr=next(r for r in doc['records'] if r['id']=='kobelco-mxa100-12mm-position-current-202306')\nsource='kobelco:handbook:2023.6F:p57:MX-A100:1.2mm'\ndef number(x):\n if x is None or isinstance(x,bool):return None\n try:d=Decimal(str(x))\n except (InvalidOperation,ValueError):return None\n return d if d.is_finite() else None\ndef screen(q):\n if q.get('source')!=source:return ('hold source',None,None,False)\n if q.get('product')!=r['product'] or q.get('classification')!=r['classification'] or q.get('polarity')!=r['polarity']:\n  return ('hold identity/polarity',None,None,False)\n if q.get('diameterUnit')!='mm' or q.get('manufacturerNominal') is not True or number(q.get('diameter'))!=Decimal('1.2'):\n  return ('hold nominal diameter',None,None,False)\n row=next((x for x in r['ranges'] if q.get('position') in x['positions']),None)\n if row is None:return ('hold position mapping',None,None,False)\n if q.get('intent')!='published range reference':\n  return ('hold unpaired setup',None,None,False)\n current=number(q.get('currentA'))\n if q.get('currentA') is not None and current is None:return ('hold current input',None,None,False)\n state='not supplied' if current is None else ('inside' if row['currentA'][0]<=current<=row['currentA'][1] else 'outside')\n return ('published range only',row['currentA'],state,False)\nbase=dict(source=source,product=r['product'],classification=r['classification'],polarity='DCEP',diameterUnit='mm',manufacturerNominal=True,diameter='1.2',position='1F',currentA=301,intent='published range reference')\ncases=[]\ndef check(name,q,expected):\n actual=screen(q)\n cases.append(dict(input={'case':name,**q},expected=list(expected),actual=list(actual),passed=actual==expected))\nfor pos in ['1F','1G','2F','2G']:\n hi=350 if pos in ('1F','1G') else 300\n for current in [149,150,300,301,350,351]:\n  check('position-bound inclusive current screen',{**base,'position':pos,'currentA':current},('published range only',[150,hi],'inside' if 150<=current<=hi else 'outside',False))\nfor change,state in [\n ({'source':'europe2026graph'},'hold source'),\n ({'product':'generic E70C-6M'},'hold identity/polarity'),\n ({'classification':'E71T-1'},'hold identity/polarity'),\n ({'polarity':'DCEN'},'hold identity/polarity'),\n ({'polarity':'AC'},'hold identity/polarity'),\n ({'diameterUnit':'in','diameter':.045},'hold nominal diameter'),\n ({'diameter':1.4},'hold nominal diameter'),\n ({'diameter':True},'hold nominal diameter'),\n ({'manufacturerNominal':1},'hold nominal diameter'),\n ({'position':'Flat'},'hold position mapping'),\n ({'position':'3F'},'hold position mapping'),\n ({'position':None},'hold position mapping'),\n ({'intent':'equipment settings'},'hold unpaired setup'),\n ({'intent':'equipment settings','gas':'80Ar20CO2','extensionMm':20,'voltageV':28,'wireFeed':10},'hold unpaired setup'),\n ({'currentA':'NaN'},'hold current input'),\n ({'currentA':True},'hold current input')\n]:\n check('unmatched or incomplete context',{**base,**change},(state,None,None,False))\ncheck('reference lookup without supplied current',{**base,'currentA':None},('published range only',[150,350],'not supplied',False))\nassert all(c['passed'] for c in cases),[c for c in cases if not c['passed']]\nassert all(c['actual'][-1] is False for c in cases)\noracles=[]\nfor name,a,e in [('exact1.2mm inch',F('1.2')/F('25.4'),F(6,127)),('literal.045in mm',F('.045')*F('25.4'),F(1143,1000)),('horizontal width reduction percent',(F(350-150)-F(300-150))/F(350-150)*100,F(25)),('301A above horizontal endpoint',F(301)-F(300),F(1))]:\n assert a==e\n oracles.append(dict(input=name,expected=str(e),actual=str(a),passed=True))\nPath('/tmp/mxa100-05-results.json').write_text(json.dumps(cases,indent=2)+'\\n')\nPath('/tmp/mxa100-05-oracles.json').write_text(json.dumps(oracles,indent=2)+'\\n')\nprint(str(len(cases))+'/'+str(len(cases))+' context/position checks PASS; '+str(len(oracles))+'/4 Fraction checks PASS; equipment eligibility always false')\n",
+        "dataCharacter": "Unpaired published current intervals from one identified handbook lineage; no averaged result,paired voltage/feed/current setpoint,interpolation or graph digitization. Same web copy does not raise publication count; other products/diameters and regional graph remain excluded.",
+        "community": {
+          "url": "https://www.eng-tips.com/threads/gmaw-metal-cored-wire.347113/",
+          "section": "holdpt opening#1 June19,2013 and gtaw#3 June19/#5 June20; reopenedDecember20",
+          "reported": "Contributor reported porosity/incomplete fusion/cracking after using an unspecified metal-core product and later said values were within manufacturer ranges. No MX-A100 identity,measured paired values or qualified-procedure evidence established. Reply motivates keeping paired setup evidence distinct from a broad range. No failure diagnosis,metallurgy or qualification claim adopted."
+        },
+        "sheetAndReuse": "Original publisher position pictogram and table inspected; source labels show four positions in two interval groups. It is not a dimensioned spool/assembly or BOM; no length/fitting count inferred. Source images/PDF not redistributed; original explanation and short factual normalization/link only. Existing copy:no permissions note retained.",
+        "consumer": "Proposed offline index/reference-only MX-A100 detail under integration. Current main index/wire-charts/index.html search found no MX-A100 consumer. No actual app filter/automatic settings/UI/record migration implemented. Any future adapter needs exact-source/size/position and mismatched-condition/phone-offline/save tests.",
+        "limits": "This is a research reference contract, not an exhaustive app input parser or welding approval. Requires a mapping query object; missing or false product evidence holds. Current interval membership alone cannot validate gas ratio,extension,voltage/feed,thermal duty,WPS,travel,rotation,deposition or production results."
+      }
     }
   ],
   "backlog": [
