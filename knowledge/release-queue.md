@@ -1,5 +1,18 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 21 · CORE-BRIGHT reference evidence release review · P2-S-04 / P8-002b
+
+Existing [PR #171](https://github.com/leroypresley66-droid/trades-reference/pull/171) is reconciled on main `bea6eb92fb796338eac1a4ac6e3d085875af641b` for one reference-only objective: distinguish the nine retained 3/32 in source points by electrical stickout and retain the conflicting tenth observation outside usable points. Reviewed research head `592054c8f5e15fa9c462977fe33c1c557b088673`, settings blob `46439ecefb7850d7b256e852d6aa0d243a5d8b6b`, stable ID `esab-corebright308l-332-ttw`. All 26 current main settings records and all backlog IDs remain; the target record and its existing conflict backlog alone change. Source conflicts, earlier evidence and user records are preserved.
+
+Original ESAB CORE-BRIGHT 308L product page and ESAB-authored COR-1149 09/2011, actual PDF sheet 2, reopened December 21. Nine source tuples corroborated. Executed 40 source/unit/measurement-matching checks and 13 Fraction/Decimal rounding-sensitivity checks: 53/53 PASS. 178 in/min converts to 452.12 cm/min, not the published 402 cm/min; no endpoint is corrected. Both raw values stay visible as conflicting evidence. The source labels electrical stickout; current web TTW labeling does not establish physical CTWD equivalence. Polarity remains unknown. No automatic equipment settings, interpolation, travel/duty or qualification claim is authorized.
+
+Queue 31 before review. Include #171 alone as an evidence-register release; its unresolved row and equipment applicability stay held, rather than blocking the independently verified reference subset. #175/178/179/187/189/194/196/197 are separate product objectives, not compatible merely because they share settings.json. Latest 02 research reverified #171 (issue 20 comment 7905595337); previous 14 repaired Fabshield #187's consumed-mass contract (7893702278), retained for a later separate review. No new PR or superseded closure. Next consumables candidate is #175, subject to fresh source and applicability review; #171 numerical equipment transfer still requires manufacturer clarification of WFS/polarity/measurement identity.
+
+This is the final candidate description, not a claim of merge or deployment. Require both new exact-head pull_request logs, expected-SHA merge, main push checks and public register bytes before publication. No app/tests/cache/storage changes; v2.185/cache2185 remains. Existing #205 is already merged/live with affected offline workflow proof in issue 20 comment 7901668927; its candidate sections below are dated history. Final #171 head, test counts, CI IDs and released/pending outcome belong to the December 21 03:00 issue 20 entry. Preserve independent Codes, all schedules, weekly audit, December 10 reassessment and completed seven-day review.
+
+---
+
+
 ## December 20 · Consumables release review · P2-S-12 / P8-002b
 
 Existing #205 is the final FabCOR index/applicability candidate, v2.185/cache2185, reconciled on main42d8407942cfbc496eaeaf8bce7a84c1a8f6966c. One field objective: find the exact E70C-6M H4 product offline while withholding reviewed table wording when source applicability changes. Preserve the five published pairs, explicit unknown transfer mode, C10/DCEP/flat-horizontal/3/4in CTWD/35–50cfh context, source and page identity. No interpolation, averaging across rows, generated C25/pulse settings, automatic equipment settings or rotary/duty extension. All four current knowledge registers and saved-record schemas remain unchanged.
