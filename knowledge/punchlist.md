@@ -1,5 +1,18 @@
 # Trades Reference Assistant master punch list
 
+## December 21 · Flange-interface reference release review · P3-F-05 / P8-002b
+
+Existing [PR140](https://github.com/leroypresley66-droid/trades-reference/pull/140) is the reviewed reference-only candidate. Stable record `psi-16-air-01-r1-flange-hole-tally`, fabrication blob `478f83641e185fa0aee3d71282c5582e58e47603`, reviewed head `dbd5195f18d1854842de0b83d49d7a7d007489b1`; all20 current main fabrication/mechanical records and backlog remain unchanged. Original PSI16-AIR-01 revision1, job10-070, control15, sheet1/1 dated2010-05-11 and Coastal Class150 slip-on table page1 were reopened and rendered sheets inspected December21. Initial PSI verification page cleared on one ordinary retry. Autodesk contributor observation remains software-only, not hardware evidence.
+
+Five flange components conditionally yield68 component holes, not a stud order. The training method requires component-instance/port identities, matching physical face pairs and a complete ordinary two-face inventory; aliases, reused faces and conflicting observations retain evidence and hold the total. Actual mating equipment, drilling edition, bolting specifications and the earlier1.12/1.13in diameter conflict remain unresolved. No drilling dimension, hardware order, code compliance or qualification is authorized.
+
+Executed23/23 stored physical-face reference checks with exact expected/actual reproduction; independently checked drawing5-component tally and manufacturer12/12/16-hole pattern. Prior22 examples and precision review are retained without claiming every historical check was rerun. Old-head exact CI logs were read: Reference50808966127(74records/33mutations), Field50808966195(164desktop+164Android-emulation), aggregate browser-tests successful. These control updates require new final-head checks.
+
+Queue31 before review;140 is the oldest general handoff identified for this window. Include140 only.150measurement datums,145gauge elevations and other register handoffs answer different field questions; shared fabrication.json does not justify a batch.206is the separately submitted consumables index correction for03/22 review. No new PR, superseded closure or app/cache change; main remainsv2.185/cache2185. Next general candidate145, subject to fresh source/eligibility review. Final expected-head merge, push CI, public-byte proof and queue after belong in the December21 09 issue20 entry; this candidate text does not predeclare publication. Preserve all schedules, Codes, weekly audit, December10 reassessment and completed seven-day comparison.
+
+---
+
+
 ## December 21 · CORE-BRIGHT reference evidence release review · P2-S-04 / P8-002b
 
 Existing [PR #171](https://github.com/leroypresley66-droid/trades-reference/pull/171) is reconciled on main `bea6eb92fb796338eac1a4ac6e3d085875af641b` for one reference-only objective: distinguish the nine retained 3/32 in source points by electrical stickout and retain the conflicting tenth observation outside usable points. Reviewed research head `592054c8f5e15fa9c462977fe33c1c557b088673`, settings blob `46439ecefb7850d7b256e852d6aa0d243a5d8b6b`, stable ID `esab-corebright308l-332-ttw`. All 26 current main settings records and all backlog IDs remain; the target record and its existing conflict backlog alone change. Source conflicts, earlier evidence and user records are preserved.
