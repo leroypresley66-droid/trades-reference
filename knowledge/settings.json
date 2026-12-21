@@ -12946,8 +12946,8 @@
       ],
       "evidence": {
         "method": "Read manufacturer PDF text by page and cross-check columns in the separate French revision and manufacturer product listing. Visually checked page 2 in both original publisher PDFs on December 21, 2026. Confirmed the headings, CTWD, row alignments, position footnotes and the two different printed metric labels at 110 in/min. Links and independently organized factual examples only. No publisher graphics or forum text copied.",
-        "referenceCheck": "At 70 in/min, read the spool diameter first. The 1/16 in point lists 160 A and 17 V at 3/4 in CTWD. The 5/64 in point lists 220 A and 19 V at 1 in CTWD. Never combine the current or voltage of one with the other.",
-        "verification": "Nine source rows each checked for English size, French size, CTWD pair, cross-edition tuple, position group, feed conversion and both deposition labels. Two group and uniqueness checks plus 22 worked checks. Decimal nearest with ties up only for printed-label screening, exact fractions for independent conversion examples.",
+        "referenceCheck": "At 70 in/min, read the spool diameter first. The 1/16 in point lists 160 A and 17 V at 3/4 in CTWD. The 5/64 in point lists 220 A and 19 V at 1 in CTWD. Both display 1.8 m/min. Use that rounded label only within its original row. Back-converting it creates a different feed. Never combine the current or voltage of one with the other.",
+        "verification": "Nine source rows each checked for English size, French size, CTWD pair, cross-edition tuple, position group, feed conversion and both deposition labels. Two group and uniqueness checks plus 26 worked checks. Decimal nearest with ties up only for printed-label screening, exact fractions for independent conversion examples.",
         "testDefaults": "Worked lookups specify feed, size, CTWD and position. Other inputs inherit the product, classification, process, polarity and external gas above unless overridden. A hold means no reference match."
       },
       "limitations": "Research only. Published points retain their conditions. No equipment recommendation, WPS, position qualification, machine duty, reverse setup, interpolation, travel or rotary speed follows. Keep the .045 in evidence separate.",
@@ -13236,6 +13236,49 @@
           "expected": "overlap",
           "actual": "overlap",
           "unit": "nearest displayed precision",
+          "passed": true
+        },
+        {
+          "check": "metric label without a size",
+          "inputs": {
+            "publishedWireFeedMMin": 1.8
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference selection",
+          "passed": true
+        },
+        {
+          "check": "printed label is shared",
+          "inputs": {
+            "publishedWireFeedMMin": 1.8
+          },
+          "expected": "1/16 and 5/64",
+          "actual": "1/16 and 5/64",
+          "unit": "in",
+          "passed": true
+        },
+        {
+          "check": "rounded feed does not reverse to a source point",
+          "inputs": {
+            "wireFeedMMin": 1.8
+          },
+          "expected": "no exact imperial row",
+          "actual": "no exact imperial row",
+          "unit": "source identity",
+          "passed": true
+        },
+        {
+          "check": "disputed deposition excluded in both units",
+          "inputs": {
+            "diameterIn": "1/16",
+            "wireFeedInMin": 110,
+            "position": "horizontal",
+            "ctwdIn": "3/4"
+          },
+          "expected": "hold-both-units",
+          "actual": "hold-both-units",
+          "unit": "lb/h and kg/h",
           "passed": true
         }
       ]
