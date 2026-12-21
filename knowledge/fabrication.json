@@ -3265,6 +3265,698 @@
         },
         "readiness": "Research evidence only for Mechanical circuit head / Formulas & Reference; no new app consumer or offline/device tests. Integration must preserve the distinction between design-target paths and synthetic unthrottled equivalent-length illustration, reject undeclared assumptions and preserve existing inputs/saves. All prior record fields/reviews/conflicts and main records retained."
       }
+    },
+    {
+      "id": "P5-M-04-crest-fcb4000-output-flow-check-202511",
+      "roadmapId": "P5-M-04",
+      "type": "Boiler hot-water flow field check",
+      "publisher": "Lochinvar LLC",
+      "sourceUrl": "https://assets.lochinvar.com/damroot/Original/10017/100343224_2000600568_1000-6000_I%20AND%20O%20MANUAL_REV%20U%20%2869081%29.pdf#page=32",
+      "edition": "Crest Condensing Boiler Installation & Operation Manual, Series 100, Models 1000–6000, document 100343224_2000600568 Rev U, 11/25, 72 PDF pages.",
+      "section": "Manual p6 Crest AHRI Rating; p32 Table5A; p33 Table5B and maximum-flow caution; Figure5-2 is p34 (earlier p33 locator corrected).",
+      "accessedOn": "2026-12-20",
+      "verifiedOn": "2026-12-20",
+      "verificationStatus": "independently validated",
+      "fieldQuestion": "Why does the FCB4000 row show 350 US gpm in the 20°F column, and which boiler value belongs in an independent flow check?",
+      "applicability": "Product-specific field check for a Lochinvar Crest Series 100 FCB4000 boiler using water and the Rev U published flow table. Use the boiler model, published gross output and selected temperature rise together. This does not set system-side flow, approve a pump or replace the current installation manual and submittal.",
+      "units": "Gross output in MBH or Btu/h, water flow in US gpm, temperature rise in °F and boiler-only pressure drop in feet of the flowing liquid.",
+      "values": {
+        "model": "FCB4000(N,L)",
+        "maximumInputMbh": 3999,
+        "grossOutputMbh": 3843,
+        "tableFlows": [
+          {
+            "temperatureRiseF": 20,
+            "flowGpm": 350,
+            "boilerHeadFt": 10.9,
+            "note": "The manual footnote states this displayed 20°F-column flow is based on a 22°F temperature rise."
+          },
+          {
+            "temperatureRiseF": 40,
+            "flowGpm": 192,
+            "boilerHeadFt": 5.9
+          },
+          {
+            "temperatureRiseF": 60,
+            "flowGpm": 128,
+            "boilerHeadFt": 4.4
+          }
+        ],
+        "absoluteMinimumFlowGpm": 45,
+        "maximumAllowableFlowGpm": 350
+      },
+      "formula": {
+        "screening": "Original approximate water screening: flowUSgpm=grossOutputBtuH/(500*temperatureRiseF). The500factor comes from the Caleffi initial-estimate formula, not an explicit Lochinvar sizing equation.",
+        "basis": "Hydronic checks use heat delivered to water, not fuel input directly. The3843MBHgross rating is the declared original screening basis, not proof of the exact Table5A algorithm. Table5A explicitly labels FCB4000 as96%efficiency:3999*.96=3839.04MBH; both bases round to192/128gpm at40/60F. Preserve both source statements; do not infer a variable-efficiency curve or exact design minimumdelta.",
+        "bounds": "The result must still be checked against the exact model's published minimum, maximum, boiler-only head and piping configuration. A table column heading does not override its footnote."
+      },
+      "fieldChecklist": [
+        "Read the full model and fuel suffix from the rating plate. Confirm the manual revision and whether the job submittal supersedes it.",
+        "Record maximum input, gross output, target boiler temperature rise and the exact Table 5A row. Keep boiler-side and system-side flow separate when hydraulic separation is used.",
+        "Check the calculated screening flow against the table footnote, absolute minimum and maximum allowable flow. Use the table's boiler-only head at that listed operating point and add verified piping and component losses separately.",
+        "At startup record boiler inlet and outlet temperatures, measured or commissioned boiler flow, firing rate, pump status and any high-limit or flow faults. Resolve discrepancies with the manufacturer or engineer of record."
+      ],
+      "drawing": {
+        "publisher": "Lochinvar LLC",
+        "designation": "Figure 5-2, Single Boiler — Recommended — Primary / Secondary Piping with a Hot Water Generator",
+        "sheet": "Manual printed34 / PDF34, Figure5-2; printed identifier2000559501 02.",
+        "units": "The close-tee note uses pipe diameters and inches.",
+        "applicability": "Conceptual primary/secondary piping arrangement for the covered Crest models.",
+        "inspection": "Actual publisher sheet34 rendered and visually inspected December20. Identifier2000559501 02 observed; suffix02 is not independently established as a revision/date. Earlier p33 locator superseded; prior drawing metadata retained in flowCardReview20261220.",
+        "missingDimensions": "No pipe sizes, cut lengths, elevations or fitting material list are given. The only spacing callout limits the hydraulic-separation connections to no more than four pipe diameters or 12 inches apart.",
+        "reuse": "Redistribution permission was not identified. Retain the publisher link and original checklist instead of copying the figure."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.heatinghelp.com/discussion/comment/1531152",
+        "section": "Heating Help, New Lochinvar install. Primary Loop Delta T question, contributor Gordy, November 2018.",
+        "reported": "The contributor reported that reducing boiler-loop flow can widen temperature rise and may lead to high-limit cycling when flow is too low, and advised checking the manufacturer's minimum flow.",
+        "independentCheck": "Rev U Table 5B supplies the model-specific absolute minimum, while Table 5A and the 350 gpm maximum show that minimum flow alone is not a full-fire pump selection."
+      },
+      "corroboration": [
+        "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=21"
+      ],
+      "access": "The original Lochinvar Rev U PDF opened successfully and the rating table, Table 5A, Table 5B, Figure 5-2 labels and revision page were inspected. Direct screenshot extraction of pp. 32–33 returned an access error, so no manufacturer image is reproduced. The forum post was used only as a troubleshooting lead.",
+      "limitations": "The 500 factor is approximate and water-specific. Actual fluid density and specific heat, glycol derate, altitude, firing rate, sensor accuracy, fouling and control limits can change the operating result. The 10.9 ft value is boiler-only head at the published point. Do not calculate full-fire temperature rise at the absolute minimum flow as an approved operating condition. No code compliance, pump selection, combustion adjustment or commissioning acceptance is inferred.",
+      "readiness": "Corrected source-location and conditional boiler-flow identification handoff submitted for integration. No app publication or operating approval; exact-head CI/release and offline consumer tests remain integration-owned.",
+      "workedTests": [
+        {
+          "description": "Unconstrained approximate flow at 20°F using gross output",
+          "input": {
+            "grossOutputBtuH": 3843000,
+            "factor": 500,
+            "temperatureRiseF": 20
+          },
+          "expected": 384.3,
+          "actual": 384.3,
+          "passed": true,
+          "interpretation": "This exceeds the 350 gpm model maximum, so the row cannot operate at 20°F under the same approximate basis."
+        },
+        {
+          "description": "Temperature rise at the 350 gpm maximum using gross output",
+          "input": {
+            "grossOutputBtuH": 3843000,
+            "factor": 500,
+            "flowGpm": 350
+          },
+          "expected": 21.96,
+          "actual": 21.96,
+          "passed": true,
+          "interpretation": "Rounds to the manual's 22°F footnote."
+        },
+        {
+          "description": "Published 40°F row reproduced from gross output",
+          "input": {
+            "grossOutputBtuH": 3843000,
+            "factor": 500,
+            "temperatureRiseF": 40
+          },
+          "expected": 192.15,
+          "actual": 192.15,
+          "passed": true,
+          "publishedRoundedGpm": 192
+        },
+        {
+          "description": "Published 60°F row reproduced from gross output",
+          "input": {
+            "grossOutputBtuH": 3843000,
+            "factor": 500,
+            "temperatureRiseF": 60
+          },
+          "expected": 128.1,
+          "actual": 128.1,
+          "passed": true,
+          "publishedRoundedGpm": 128
+        },
+        {
+          "description": "Fuel input is rejected as the hydronic output basis",
+          "input": {
+            "maximumInputBtuH": 3999000,
+            "factor": 500,
+            "temperatureRiseF": 22
+          },
+          "expected": 363.55,
+          "actual": 363.55,
+          "passed": true,
+          "interpretation": "Using fuel input produces a value above the published 350 gpm maximum and does not reproduce Table 5A."
+        }
+      ],
+      "flowCardReview20261220": {
+        "roadmapId": "P5-M-04",
+        "verifiedOn": "2026-12-20",
+        "purpose": "breadth; boiler hot-water flow/source identification, different from morning chiller commissioning",
+        "fieldQuestion": "Can a rounded 350.0gpm screening result clear the FCB4000 maximum, and which exact drawing page supports the boiler/system-side separation?",
+        "priorMetadata": {
+          "drawing": {
+            "publisher": "Lochinvar LLC",
+            "designation": "Figure 5-2, Single Boiler — Recommended — Primary / Secondary Piping with a Hot Water Generator",
+            "sheet": "Manual p. 33",
+            "units": "The close-tee note uses pipe diameters and inches.",
+            "applicability": "Conceptual primary/secondary piping arrangement for the covered Crest models.",
+            "inspection": "The original publisher PDF page and extracted figure labels were inspected. No scale or material list is provided, and no separate drawing number was confirmed.",
+            "missingDimensions": "No pipe sizes, cut lengths, elevations or fitting material list are given. The only spacing callout limits the hydraulic-separation connections to no more than four pipe diameters or 12 inches apart.",
+            "reuse": "Redistribution permission was not identified. Retain the publisher link and original checklist instead of copying the figure."
+          },
+          "section": "Manual p. 6, Crest AHRI Rating; p. 32, Table 5A Sizing Information for Temperature Rise Applications; p. 33, Table 5B and Figure 5-2.",
+          "accessedOn": "2026-12-14",
+          "verifiedOn": "2026-12-14",
+          "readiness": "Ready for review as a product-specific boiler-flow identification card and worked check. App publication requires integration, exact-head CI and offline browser verification.",
+          "formula": {
+            "screening": "For the manual's approximate water basis, flow (US gpm) = gross output (Btu/h) / (500 × temperature rise °F).",
+            "basis": "Use gross output, not fuel input. The current register's independently validated hydronic heat record keeps 500 as an approximate cold-water factor.",
+            "bounds": "The result must still be checked against the exact model's published minimum, maximum, boiler-only head and piping configuration. A table column heading does not override its footnote."
+          }
+        },
+        "manufacturerSource": {
+          "url": "https://assets.lochinvar.com/damroot/Original/10017/100343224_2000600568_1000-6000_I%20AND%20O%20MANUAL_REV%20U%20%2869081%29.pdf",
+          "edition": "Crest Series100 Models1000-6000 Installation & Operation Manual,100343224_2000600568 RevU,11/25",
+          "http": 200,
+          "bytes": 23874086,
+          "pages": 72,
+          "sha256": "75a0c59e823158afba9eba7a1c23806520d5cba1c08b38987edeba79c6d03bb0",
+          "inspected": [
+            "p6 rating",
+            "p32 Table5A/22Ffootnote/boiler-only head note",
+            "p33 Table5B/350gpm maximum caution",
+            "p34 actual Figure5-2 and identifier",
+            "p72 revision/date"
+          ],
+          "limits": "Exact edition inspected, not a claim that this is the latest publication or job-governing document."
+        },
+        "formulaSource": {
+          "publisher": "Caleffi North America",
+          "url": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=21",
+          "edition": "idronics12, Hydronic Fundamentals; issue date not independently confirmed this occurrence",
+          "section": "printed21/PDF21, Formulas5-2 and5-3, actual page screenshot inspected",
+          "scope": "Q=8.01*rho*cp*gpm*deltaT uses published customary-unit constant;500 is rounded and cold-water based, for initial estimates. Actual mean-temperature density/cp required for final work; not a glycol/default exact factor."
+        },
+        "correctedDrawing": {
+          "publisher": "Lochinvar",
+          "title": "Figure 5-2, Single Boiler — Recommended — Primary / Secondary Piping with a Hot Water Generator",
+          "identifierAsPrinted": "2000559501 02",
+          "revisionDate": "Separate drawing revision/date unknown; manualRevU11/25",
+          "printedPage": 34,
+          "pdfPage": 34,
+          "units": "inch and pipe-diameter multiples",
+          "observation": "Figure5-2 is p34, not p33. It illustrates separate boiler, system and indirect loops; concept only. No scale, material list, cut lengths or complete dimensions. Boiler connection4in fromTable5A does not establish actual header/tee pipe diameter.",
+          "workedCheck": "For original training assumptions D1.5/2/3/4in, simultaneous4D and12in upper bounds give6/8/12/12in. No installed D, actual tee spacing or installation acceptance established.",
+          "reuse": "Source link only, original explanation. Reproduction/redistribution license unknown; no publisher drawing copied to repository."
+        },
+        "originalFieldCard": [
+          "Identify FCB4000 and exact manual; keep3843MBHgross output separate from3999MBHfuel input and3342MBHnetAHRI.",
+          "Use500 only as a disclosed approximate water screening basis, not final hot-water/glycol design. Keep boiler-side and system-side flows separate.",
+          "Compare unrounded numerical screening output with source limits.21.959F gives1098000/3137gpm, above350 under this basis, despite one-decimal350.0. This is not proof of an actual measured exceedance.",
+          "45gpm is an absolute source minimum, not a full-fire flow selection or pump approval. A within-envelope comparison cannot clear thermal, operating or configuration requirements.",
+          "OpenFigure5-2 onp34. Retain actual header diameter/spacing and manufacturer/jobreview evidence;4inboiler connection is not a header selection."
+        ],
+        "independentCheck": {
+          "command": "python3 /tmp/crest23-check.py; needs PyMuPDF and downloaded exact source at /tmp/crest23.pdf",
+          "script": "import copy,json,re\nfrom fractions import Fraction as F\nfrom decimal import Decimal as D,localcontext,ROUND_HALF_UP\nfrom pathlib import Path\n\nrows=[]\ndef check(name,inputs,expected,actual):\n    assert expected==actual,(name,expected,actual)\n    rows.append(dict(name=name,input=inputs,expected=expected,actual=actual,passed=True))\ndef number(x):\n    if isinstance(x,bool) or not isinstance(x,(str,int,float)):return None\n    text=str(x).strip()\n    if not re.fullmatch(r'(?:\\d+(?:\\.\\d*)?|\\.\\d+)',text):return None\n    n=F(text)\n    return n if n>0 else None\ncontext=dict(model='FCB4000',revision='U 11/25',fluid='water',heatBasis='gross-output',flowUnit='US gpm')\ndef screen(delta,unit='F',evidence=None):\n    evidence=evidence or {};holds=[k+'-unresolved' for k,v in context.items() if evidence.get(k)!=v]\n    value=number(delta)\n    if unit not in ['F','C']:value=None;holds.append('temperature-difference-unit-unresolved')\n    if value is None:return dict(flowExact=None,flowOneDecimal=None,relation='unknown',holds=holds+['target-rise-invalid','operating-approval-unresolved'],operatingApproved=False)\n    rise=value if unit=='F' else value*F(9,5)\n    flow=F(3843000)/(500*rise)\n    relation='above-maximum' if flow>350 else 'below-absolute-minimum' if flow<45 else 'within-absolute-envelope-only'\n    with localcontext() as c:\n        c.prec=70;display=str((D(flow.numerator)/D(flow.denominator)).quantize(D('.1'),rounding=ROUND_HALF_UP))\n    return dict(flowExact=str(flow),flowOneDecimal=display,relation=relation,holds=holds+['approximate-water-factor','operating-approval-unresolved']+([] if relation=='within-absolute-envelope-only' else [relation]),operatingApproved=False)\n\nfor delta,exact,relation in [('20','3843/10','above-maximum'),('40','3843/20','within-absolute-envelope-only'),('60','1281/10','within-absolute-envelope-only'),('21.96','350','within-absolute-envelope-only')]:\n    out=screen(delta,evidence=context)\n    check('gross-output-flow-'+delta,dict(deltaF=delta,outputBtuH=3843000,factor=500),exact,out['flowExact'])\n    check('unrounded-relation-'+delta,dict(deltaF=delta),relation,out['relation'])\nfor delta,relation in [('21.959','above-maximum'),('21.960','within-absolute-envelope-only'),('21.961','within-absolute-envelope-only')]:\n    out=screen(delta,evidence=context)\n    check('near-cap-relation-'+delta,dict(deltaF=delta),relation,out['relation'])\n    check('near-cap-display-'+delta,dict(deltaF=delta),'350.0',out['flowOneDecimal'])\ncheck('temperature-difference-C-to-F',dict(deltaC=20,equivalentDeltaF=36),screen('36',evidence=context)['flowExact'],screen('20','C',context)['flowExact'])\nfor key,bad in [('model','KHN110'),('revision','unknown'),('fluid','glycol'),('heatBasis','fuel-input'),('flowUnit','L/min')]:\n    e=copy.deepcopy(context);e[key]=bad;out=screen('40',evidence=e)\n    check('context-hold-'+key,e,True,key+'-unresolved' in out['holds'] and out['operatingApproved'] is False)\nfor value in [None,True,'',0,-1,'NaN','Infinity','1/2']:\n    check('invalid-rise-'+repr(value),dict(delta=value),None,screen(value,evidence=context)['flowExact'])\ncheck('unknown-temperature-unit',dict(delta=40,unit='K'),None,screen(40,'K',context)['flowExact'])\nfor delta in ['20','21.959','21.96','40']:\n    out=screen(delta,evidence=context)\n    with localcontext() as c:\n        c.prec=70\n        decimal=D(3843000)/(D(500)*D(delta));fraction=F(out['flowExact'])\n        error=abs(decimal-D(fraction.numerator)/D(fraction.denominator))\n    check('independent-Decimal-oracle-'+delta,dict(deltaF=delta),True,error<D('1e-60'))\ncheck('fuel-input-rejected-as-table-basis',dict(inputBtuH=3999000,deltaF=22),'363.55',str((D(3999000)/(D(500)*22)).quantize(D('.01'),rounding=ROUND_HALF_UP)))\n# Drawing's two simultaneous upper bounds; synthetic pipe diameters, not measured/header selections.\nfor diameter,limit in [('1.5','6'),('2','8'),('3','12'),('4','12')]:\n    check('figure5-2-training-spacing-'+diameter,dict(assumedPipeDiameterIn=diameter),limit,str(min(4*F(diameter),F(12))))\ncheck('source-rise-at-cap',dict(grossOutputBtuH=3843000,flowGpm=350),'549/25',str(F(3843000)/(500*350)))\ntable_output=F(3999000)*F(96,100)\ncheck('published-table-efficiency-basis',dict(inputBtuH=3999000,tableEfficiency='96%'),'3839040',str(table_output))\nfor delta,rounded in [(40,'192'),(60,'128')]:\n    q=table_output/(500*delta)\n    check('table-efficiency-rounded-row-'+str(delta),dict(deltaF=delta,outputBtuH=str(table_output)),rounded,str((D(q.numerator)/D(q.denominator)).quantize(D('1'),rounding=ROUND_HALF_UP)))\ncheck('rounded-table-does-not-uniquely-prove-gross-basis',dict(ratingGrossBtuH=3843000,tableEfficiencyOutputBtuH=str(table_output)),False,table_output==3843000)\nimport fitz\ndocument=fitz.open('/tmp/crest23.pdf')\ncheck('drawing-location-corrected',dict(figure='5-2',pdfPage=34),True,'Figure 5-2 Single Boiler' in document[33].get_text())\ncheck('drawing-identifier-read',dict(pdfPage=34),True,'2000559501 02' in document[33].get_text())\ncheck('old-page-not-drawing',dict(pdfPage=33),False,'Figure 5-2 Single Boiler' in document[32].get_text())\nPath('/tmp/crest23-results.json').write_text(json.dumps(dict(passed=len(rows),failed=0,checks=rows),indent=2)+'\\n')\nprint(str(len(rows))+'/'+str(len(rows))+' PASS')\nprint(json.dumps(screen('21.959',evidence=context),indent=2))\n",
+          "scriptSha256": "eba07d648720d3e1bde874d2e0c01b0ecb6677a33e759dd3c97e705ab4436f70",
+          "results": {
+            "passed": 46,
+            "failed": 0,
+            "checks": [
+              {
+                "name": "gross-output-flow-20",
+                "input": {
+                  "deltaF": "20",
+                  "outputBtuH": 3843000,
+                  "factor": 500
+                },
+                "expected": "3843/10",
+                "actual": "3843/10",
+                "passed": true
+              },
+              {
+                "name": "unrounded-relation-20",
+                "input": {
+                  "deltaF": "20"
+                },
+                "expected": "above-maximum",
+                "actual": "above-maximum",
+                "passed": true
+              },
+              {
+                "name": "gross-output-flow-40",
+                "input": {
+                  "deltaF": "40",
+                  "outputBtuH": 3843000,
+                  "factor": 500
+                },
+                "expected": "3843/20",
+                "actual": "3843/20",
+                "passed": true
+              },
+              {
+                "name": "unrounded-relation-40",
+                "input": {
+                  "deltaF": "40"
+                },
+                "expected": "within-absolute-envelope-only",
+                "actual": "within-absolute-envelope-only",
+                "passed": true
+              },
+              {
+                "name": "gross-output-flow-60",
+                "input": {
+                  "deltaF": "60",
+                  "outputBtuH": 3843000,
+                  "factor": 500
+                },
+                "expected": "1281/10",
+                "actual": "1281/10",
+                "passed": true
+              },
+              {
+                "name": "unrounded-relation-60",
+                "input": {
+                  "deltaF": "60"
+                },
+                "expected": "within-absolute-envelope-only",
+                "actual": "within-absolute-envelope-only",
+                "passed": true
+              },
+              {
+                "name": "gross-output-flow-21.96",
+                "input": {
+                  "deltaF": "21.96",
+                  "outputBtuH": 3843000,
+                  "factor": 500
+                },
+                "expected": "350",
+                "actual": "350",
+                "passed": true
+              },
+              {
+                "name": "unrounded-relation-21.96",
+                "input": {
+                  "deltaF": "21.96"
+                },
+                "expected": "within-absolute-envelope-only",
+                "actual": "within-absolute-envelope-only",
+                "passed": true
+              },
+              {
+                "name": "near-cap-relation-21.959",
+                "input": {
+                  "deltaF": "21.959"
+                },
+                "expected": "above-maximum",
+                "actual": "above-maximum",
+                "passed": true
+              },
+              {
+                "name": "near-cap-display-21.959",
+                "input": {
+                  "deltaF": "21.959"
+                },
+                "expected": "350.0",
+                "actual": "350.0",
+                "passed": true
+              },
+              {
+                "name": "near-cap-relation-21.960",
+                "input": {
+                  "deltaF": "21.960"
+                },
+                "expected": "within-absolute-envelope-only",
+                "actual": "within-absolute-envelope-only",
+                "passed": true
+              },
+              {
+                "name": "near-cap-display-21.960",
+                "input": {
+                  "deltaF": "21.960"
+                },
+                "expected": "350.0",
+                "actual": "350.0",
+                "passed": true
+              },
+              {
+                "name": "near-cap-relation-21.961",
+                "input": {
+                  "deltaF": "21.961"
+                },
+                "expected": "within-absolute-envelope-only",
+                "actual": "within-absolute-envelope-only",
+                "passed": true
+              },
+              {
+                "name": "near-cap-display-21.961",
+                "input": {
+                  "deltaF": "21.961"
+                },
+                "expected": "350.0",
+                "actual": "350.0",
+                "passed": true
+              },
+              {
+                "name": "temperature-difference-C-to-F",
+                "input": {
+                  "deltaC": 20,
+                  "equivalentDeltaF": 36
+                },
+                "expected": "427/2",
+                "actual": "427/2",
+                "passed": true
+              },
+              {
+                "name": "context-hold-model",
+                "input": {
+                  "model": "KHN110",
+                  "revision": "U 11/25",
+                  "fluid": "water",
+                  "heatBasis": "gross-output",
+                  "flowUnit": "US gpm"
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "context-hold-revision",
+                "input": {
+                  "model": "FCB4000",
+                  "revision": "unknown",
+                  "fluid": "water",
+                  "heatBasis": "gross-output",
+                  "flowUnit": "US gpm"
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "context-hold-fluid",
+                "input": {
+                  "model": "FCB4000",
+                  "revision": "U 11/25",
+                  "fluid": "glycol",
+                  "heatBasis": "gross-output",
+                  "flowUnit": "US gpm"
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "context-hold-heatBasis",
+                "input": {
+                  "model": "FCB4000",
+                  "revision": "U 11/25",
+                  "fluid": "water",
+                  "heatBasis": "fuel-input",
+                  "flowUnit": "US gpm"
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "context-hold-flowUnit",
+                "input": {
+                  "model": "FCB4000",
+                  "revision": "U 11/25",
+                  "fluid": "water",
+                  "heatBasis": "gross-output",
+                  "flowUnit": "L/min"
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "invalid-rise-None",
+                "input": {
+                  "delta": null
+                },
+                "expected": null,
+                "actual": null,
+                "passed": true
+              },
+              {
+                "name": "invalid-rise-True",
+                "input": {
+                  "delta": true
+                },
+                "expected": null,
+                "actual": null,
+                "passed": true
+              },
+              {
+                "name": "invalid-rise-''",
+                "input": {
+                  "delta": ""
+                },
+                "expected": null,
+                "actual": null,
+                "passed": true
+              },
+              {
+                "name": "invalid-rise-0",
+                "input": {
+                  "delta": 0
+                },
+                "expected": null,
+                "actual": null,
+                "passed": true
+              },
+              {
+                "name": "invalid-rise--1",
+                "input": {
+                  "delta": -1
+                },
+                "expected": null,
+                "actual": null,
+                "passed": true
+              },
+              {
+                "name": "invalid-rise-'NaN'",
+                "input": {
+                  "delta": "NaN"
+                },
+                "expected": null,
+                "actual": null,
+                "passed": true
+              },
+              {
+                "name": "invalid-rise-'Infinity'",
+                "input": {
+                  "delta": "Infinity"
+                },
+                "expected": null,
+                "actual": null,
+                "passed": true
+              },
+              {
+                "name": "invalid-rise-'1/2'",
+                "input": {
+                  "delta": "1/2"
+                },
+                "expected": null,
+                "actual": null,
+                "passed": true
+              },
+              {
+                "name": "unknown-temperature-unit",
+                "input": {
+                  "delta": 40,
+                  "unit": "K"
+                },
+                "expected": null,
+                "actual": null,
+                "passed": true
+              },
+              {
+                "name": "independent-Decimal-oracle-20",
+                "input": {
+                  "deltaF": "20"
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "independent-Decimal-oracle-21.959",
+                "input": {
+                  "deltaF": "21.959"
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "independent-Decimal-oracle-21.96",
+                "input": {
+                  "deltaF": "21.96"
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "independent-Decimal-oracle-40",
+                "input": {
+                  "deltaF": "40"
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "fuel-input-rejected-as-table-basis",
+                "input": {
+                  "inputBtuH": 3999000,
+                  "deltaF": 22
+                },
+                "expected": "363.55",
+                "actual": "363.55",
+                "passed": true
+              },
+              {
+                "name": "figure5-2-training-spacing-1.5",
+                "input": {
+                  "assumedPipeDiameterIn": "1.5"
+                },
+                "expected": "6",
+                "actual": "6",
+                "passed": true
+              },
+              {
+                "name": "figure5-2-training-spacing-2",
+                "input": {
+                  "assumedPipeDiameterIn": "2"
+                },
+                "expected": "8",
+                "actual": "8",
+                "passed": true
+              },
+              {
+                "name": "figure5-2-training-spacing-3",
+                "input": {
+                  "assumedPipeDiameterIn": "3"
+                },
+                "expected": "12",
+                "actual": "12",
+                "passed": true
+              },
+              {
+                "name": "figure5-2-training-spacing-4",
+                "input": {
+                  "assumedPipeDiameterIn": "4"
+                },
+                "expected": "12",
+                "actual": "12",
+                "passed": true
+              },
+              {
+                "name": "source-rise-at-cap",
+                "input": {
+                  "grossOutputBtuH": 3843000,
+                  "flowGpm": 350
+                },
+                "expected": "549/25",
+                "actual": "549/25",
+                "passed": true
+              },
+              {
+                "name": "published-table-efficiency-basis",
+                "input": {
+                  "inputBtuH": 3999000,
+                  "tableEfficiency": "96%"
+                },
+                "expected": "3839040",
+                "actual": "3839040",
+                "passed": true
+              },
+              {
+                "name": "table-efficiency-rounded-row-40",
+                "input": {
+                  "deltaF": 40,
+                  "outputBtuH": "3839040"
+                },
+                "expected": "192",
+                "actual": "192",
+                "passed": true
+              },
+              {
+                "name": "table-efficiency-rounded-row-60",
+                "input": {
+                  "deltaF": 60,
+                  "outputBtuH": "3839040"
+                },
+                "expected": "128",
+                "actual": "128",
+                "passed": true
+              },
+              {
+                "name": "rounded-table-does-not-uniquely-prove-gross-basis",
+                "input": {
+                  "ratingGrossBtuH": 3843000,
+                  "tableEfficiencyOutputBtuH": "3839040"
+                },
+                "expected": false,
+                "actual": false,
+                "passed": true
+              },
+              {
+                "name": "drawing-location-corrected",
+                "input": {
+                  "figure": "5-2",
+                  "pdfPage": 34
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "drawing-identifier-read",
+                "input": {
+                  "pdfPage": 34
+                },
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "old-page-not-drawing",
+                "input": {
+                  "pdfPage": 33
+                },
+                "expected": false,
+                "actual": false,
+                "passed": true
+              }
+            ]
+          },
+          "method": "Exact Fraction arithmetic, separate70-digit Decimal oracle, source-location assertions against actual PDF and original training spacing checks. No production app function or engineering acceptance decision.",
+          "assumptions": "Fixed3843000Btu/hgross source output;500approximate water factor; delta inputs are temperature differences. F/C differences use9/5 with no32offset. Context assertions do not authenticate field documents. All outputs operatingApprovedfalse.",
+          "workedExample": "20F=>384.3gpm,34.3above350;40F=>192.15;60F=>128.1;21.96F=>350exact.21.959F=>1098000/3137above350butdisplay350.0. Fuelinput22F=>363.55rounded is rejected as hydronic output basis.",
+          "limits": "Near-boundary comparison is exact only within the declared approximate model; no physical measurement tolerance or source accuracy inferred. No full-fire operating recommendation at minimum flow, pulse, pump selection or jurisdiction/code qualification."
+        },
+        "communityRecheck": {
+          "url": "https://forum.heatinghelp.com/discussion/comment/1531152",
+          "section": "Gordy, November2018 edited comment beginning Hmm cant seem to find a manual, followed by later minimum-flow discussion; andymercury opening post",
+          "reported": "Owner reports KHN110 primary/secondary variable boiler-pump control with20Ftarget; contributor reports lower pump speed can widen delta and low flow can cause high-limit cycling. Different boiler fromFCB4000; inferred35Flimit and gas/combustion advice are not adopted.",
+          "corroboration": "OriginalCrestmanual independently supports its own model-specific45minimum/350maximum and separated conceptual loops; it does not verify KHNsettings or forumweld/installation quality. No post/photo reproduced."
+        },
+        "sourceFailures": [
+          {
+            "url": "https://assets.lochinvar.com/damroot/Original/10017/100343224_2000600568_1000-6000_I%20AND%20O%20MANUAL_REV%20U%20%2869081%29.pdf",
+            "method": "webopen attempt1",
+            "error": "InternalError; URL is not accessible via this tool",
+            "recovery": "Direct TLS-verified browser-UA urllib first request200; actual pages inspected."
+          }
+        ],
+        "preservation": "All20currentmainfabrication/mechanicalrecords andbacklog preserved. Original176 values/fiveworkedtests unchanged; corrected source/drawing/date/readiness fields retain prior values here. Mainbea6eb92fb796338eac1a4ac6e3d085875af641b; original176head42f6d327a6f41da29f424a16508e1d08acb22112.",
+        "availability": "No currentCrest/FCB4000consumer found inindex. Research-only register handoff, not merged/live/offline-tested. Integration owns any Formulas&Reference card or Mechanical link, app/tests/controlfiles and release gates.",
+        "tableBasisQualification": {
+          "ratingPage6": "3999MBHmaximuminput,3843MBHgrossoutput,3342MBHnetAHRI",
+          "table5APage32": "FCB4000-5000 stated96%efficiency basis;350gpm cell in20Fcolumn has22Ffootnote",
+          "independentCheck": "3999000*.96=3839040Btu/h versus3843000grosslabel. Both computed40Fflows round192 and60Fflows round128. Rounded-row agreement alone cannot identify the exact manufacturer algorithm.",
+          "disposition": "Originalgross-output workedchecks retained as conditional initial estimates. Treat21.96F threshold as exact only within that approximate fixture, not a manufacturer minimumdelta, setpoint or approval. Source table/limits/footnotes retained independently."
+        }
+      }
     }
   ],
   "backlog": []
