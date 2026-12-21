@@ -1,5 +1,11 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 21 · Owner-directed scope change · P8-U-08
+
+At review, 31 PRs were open. Reconcile the search, clear, empty state, section descriptions and phone checks from #180 (`e851e6de657252a280870d05e0dfab2887ac77f9`) into v2.186. Replace the old Mechanical route and its GPM search case with coverage of the new welding and fabrication directory, including a GPM no-match. Check the release, deployed files and current head before closing any predecessor.
+
+P5-M is out of scope. Exclude #145, #154, #167, #176, #186 and #195 from integration. Older branch histories may include unrelated work. Check their current merge-base diffs before disposition. Apply only surviving trade changes from other older branches, especially #193, #206 and #207. Keep the current version, offline manifest, tool keys and retired scope when reconciling. #149 is the oldest remaining non-P5 candidate by number. Eligibility needs a fresh review. See issue #20 for final release evidence.
+
 ## December 21 · Flange-interface reference release review · P3-F-05 / P8-002b
 
 Existing [PR140](https://github.com/leroypresley66-droid/trades-reference/pull/140) is the reviewed reference-only candidate. Stable record `psi-16-air-01-r1-flange-hole-tally`, fabrication blob `478f83641e185fa0aee3d71282c5582e58e47603`, reviewed head `dbd5195f18d1854842de0b83d49d7a7d007489b1`; all20 current main fabrication/mechanical records and backlog remain unchanged. Original PSI16-AIR-01 revision1, job10-070, control15, sheet1/1 dated2010-05-11 and Coastal Class150 slip-on table page1 were reopened and rendered sheets inspected December21. Initial PSI verification page cleared on one ordinary retry. Autodesk contributor observation remains software-only, not hardware evidence.
