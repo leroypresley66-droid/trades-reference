@@ -3265,6 +3265,1447 @@
         },
         "readiness": "Research evidence only for Mechanical circuit head / Formulas & Reference; no new app consumer or offline/device tests. Integration must preserve the distinction between design-target paths and synthetic unthrottled equivalent-length illustration, reject undeclared assumptions and preserve existing inputs/saves. All prior record fields/reviews/conflicts and main records retained."
       }
+    },
+    {
+      "id": "psi-16-air-01-r1-flange-hole-tally",
+      "roadmapId": "P3-F-05",
+      "type": "drawing-based training check",
+      "sourceUrl": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+      "section": "Piping Service Inc., sheet 1 of 1. A105 flange items 5–7, expansion joints 15–17 and gaskets 18–20. Trace the callouts to the 12 in continuation at control 16.",
+      "edition": "Sample spool 16-AIR-01, job 10-070, control 15, revision 1. Drawn 2010-05-11 per title block.",
+      "accessedOn": "2026-12-21",
+      "verifiedOn": "2026-12-21",
+      "verificationStatus": "source-checked",
+      "units": "Drawing lengths in feet and inches. NPS in nominal inches. Bolt circle diameters in inches. Count holes per listed flange.",
+      "applicability": "Training comparison for the five A105 Class 150 raised-face slip-on flanges only, assuming the B16.5 pattern below. The sheet does not specify a B16.5 edition or dimension the drilling. Confirm the piping specification and mating equipment before applying a pattern.",
+      "fieldQuestion": "How many bolt holes do the five listed flanges have under this pattern, and is that enough information to order studs?",
+      "formula": "Sum flange quantity times holes per flange for each size. Items 5, 6 and 7 contribute 32 + 24 + 12 = 68 holes. The number of studs to order remains unknown.",
+      "fieldChecklist": [
+        "Mark the two item 5 flanges at joint 15, the two item 6 flanges at joint 16 and the single item 7 flange at joint 17. Follow the continuation before counting the far side.",
+        "Check size, class, facing, bolt circle and hole count against approved mating details. Keep the two gaskets of each size on a separate list. Using six gaskets as six listed flanges would add 12 unsupported holes.",
+        "Count each bolted interface once. Check the expansion-joint submittals, hardware supply split and approved bolting schedule for fastener type, grade, grip and length before ordering. Retain the marked sheet and mating detail revisions."
+      ],
+      "corroboration": "Texas Flange and Coastal Flange agree on all three hole counts and bolt circles. An independent callout count gives 16 + 16 + 12 + 12 + 12 = 68. No bolting line appears on the sample material list.",
+      "evidence": [
+        {
+          "sourceUrl": "https://texasflange.com/wp-content/uploads/2026/06/catalog-v5.1.pdf#page=3",
+          "edition": "Texas Flange Product Catalog, cover version 5.6 despite filename, date unconfirmed",
+          "section": "Page 3, ANSI B16.5 Class 150 Forged Flanges, NPS 12, 14 and 16, number of holes and bolt circle diameter."
+        },
+        {
+          "sourceUrl": "https://catalog.coastalflange.com/Asset/150-SO.pdf#page=1",
+          "edition": "Coastal Flange, undated sheet",
+          "section": "Page 1, ANSI B16.5 Class 150 Slip-On Flanges, NPS 12, 14 and 16, Number of Holes and Bolt Circle (C)."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://forums.autodesk.com/t5/autocad-plant-3d-forum/bolts-missing-on-isometric-drawings/td-p/11382379",
+        "section": "Autodesk AutoCAD Plant 3D forum, Bolts missing on Isometric drawings, message 1, 2022-08-25",
+        "reported": "vince_pascua reported a bolt present in the model and PCF but absent from the isometric annotation and BOM. This motivates checking for omitted hardware. The cause on the sample sheet is unknown."
+      },
+      "access": "Public publisher sheets reviewed 2026-12-12. Link only. Reproduction rights unconfirmed.",
+      "limitations": "Hole diameters for NPS 14 and 16 display as 1.12 in in Texas and 1.13 in in Coastal. Keep both readings out of drilling decisions. No template, orientation, mating hardware or stud quantity inferred.",
+      "readiness": "Conditional training evidence only; physical face identity, complete mating inventory and approved hardware remain required. See faceIdentityReview20261221; do not populate a purchase list from component holes or synthetic locations.",
+      "workedTests": [
+        {
+          "description": "Texas vs Coastal [holes, bolt circle in]",
+          "input": {
+            "item": 5,
+            "nps": 16,
+            "flanges": 2
+          },
+          "expected": [
+            16,
+            21.25
+          ],
+          "actual": [
+            16,
+            21.25
+          ],
+          "passed": true
+        },
+        {
+          "description": "Texas vs Coastal [holes, bolt circle in]",
+          "input": {
+            "item": 6,
+            "nps": 14,
+            "flanges": 2
+          },
+          "expected": [
+            12,
+            18.75
+          ],
+          "actual": [
+            12,
+            18.75
+          ],
+          "passed": true
+        },
+        {
+          "description": "Texas vs Coastal [holes, bolt circle in]",
+          "input": {
+            "item": 7,
+            "nps": 12,
+            "flanges": 1
+          },
+          "expected": [
+            12,
+            17
+          ],
+          "actual": [
+            12,
+            17
+          ],
+          "passed": true
+        },
+        {
+          "description": "Callout sum vs material list subtotal sum",
+          "input": {
+            "callouts": [
+              5,
+              5,
+              6,
+              6,
+              7
+            ]
+          },
+          "expected": 68,
+          "actual": 68,
+          "passed": true
+        },
+        {
+          "description": "Reject gasket substitution, excess holes",
+          "input": {
+            "gasketNps": [
+              16,
+              16,
+              14,
+              14,
+              12,
+              12
+            ]
+          },
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "description": "Conditional component subtotal; source patterns agree",
+          "input": {
+            "item": 5,
+            "nps": 16,
+            "qty": 2
+          },
+          "expected": [
+            16,
+            21.25,
+            32
+          ],
+          "actual": [
+            16,
+            21.25,
+            32
+          ],
+          "passed": true
+        },
+        {
+          "description": "Conditional component subtotal; source patterns agree",
+          "input": {
+            "item": 6,
+            "nps": 14,
+            "qty": 2
+          },
+          "expected": [
+            12,
+            18.75,
+            24
+          ],
+          "actual": [
+            12,
+            18.75,
+            24
+          ],
+          "passed": true
+        },
+        {
+          "description": "Conditional component subtotal; source patterns agree",
+          "input": {
+            "item": 7,
+            "nps": 12,
+            "qty": 1
+          },
+          "expected": [
+            12,
+            17,
+            12
+          ],
+          "actual": [
+            12,
+            17,
+            12
+          ],
+          "passed": true
+        },
+        {
+          "description": "Five visible flange callouts vs BOM component count",
+          "input": [
+            5,
+            5,
+            6,
+            6,
+            7
+          ],
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "description": "Material subtotals equal callout hole sum",
+          "input": [
+            32,
+            24,
+            12
+          ],
+          "expected": 68,
+          "actual": 68,
+          "passed": true
+        },
+        {
+          "description": "Six gaskets are not five flanges",
+          "input": [
+            16,
+            16,
+            14,
+            14,
+            12,
+            12
+          ],
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "description": "Training only: One generic matched interface, two12-hole faces",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            }
+          ],
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "description": "Training only: Two distinct matched interface IDs",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-B",
+              "a": 12,
+              "b": 12
+            }
+          ],
+          "expected": 24,
+          "actual": 24,
+          "passed": true
+        },
+        {
+          "description": "Training only: Three generic verified interfaces",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-B",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-C",
+              "a": 16,
+              "b": 16
+            }
+          ],
+          "expected": 40,
+          "actual": 40,
+          "passed": true
+        },
+        {
+          "description": "Training only: Same interface reported twice",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            }
+          ],
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "description": "Training only: Conflicting duplicate interface",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-A",
+              "a": 16,
+              "b": 16
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: Unknown mating face",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": null
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: Mismatched face hole counts",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 16
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: No interface ID",
+          "input": [
+            {
+              "id": null,
+              "a": 12,
+              "b": 12
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: No complete interface inventory",
+          "input": [],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: Invalid negative hole count",
+          "input": [
+            {
+              "id": "training-A",
+              "a": -12,
+              "b": -12
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Generic mating faces have24 holes but12 locations; not sample order",
+          "input": {
+            "faces": 2,
+            "holesPerFace": 12
+          },
+          "expected": [
+            24,
+            12
+          ],
+          "actual": [
+            24,
+            12
+          ],
+          "passed": true
+        }
+      ],
+      "review20261215": {
+        "objective": "P3-F-05: close the interface-count validation gap in existing PR #140; reconcile a reference-only handoff onto fresh main.",
+        "drawing": {
+          "publisher": "Piping Service Inc.",
+          "sourceUrl": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+          "drawingNumber": "16-AIR-01",
+          "job": "10-070",
+          "control": 15,
+          "revision": "1",
+          "drawnDate": "2010-05-11",
+          "sheet": "1 of 1",
+          "units": "feet and inches; nominal pipe inches; counts",
+          "accessedOn": "2026-12-15",
+          "method": "Original one-page PDF downloaded, rendered and visually inspected, including material list, callouts, continuation and title block.",
+          "observed": "Items 5/6/7 list 2/2/1 A105 Class150 RF slip-on flanges at NPS16/14/12. Items18/19/20 separately list two gaskets each. One side at the NPS12 expansion joint continues to control16. No bolting line or drilled-hole dimensions appear.",
+          "missing": "No approved mating expansion-joint drilling, fastener supply split, grade, grip or length. No B16.5 edition specified. Retain continuation and reference-drawing boundaries; sample is training only.",
+          "reuse": "Public reading verified; redistribution terms unconfirmed. Original sheet link only."
+        },
+        "sourcesRechecked": [
+          {
+            "url": "https://texasflange.com/wp-content/uploads/2026/06/catalog-v5.1.pdf#page=3",
+            "edition": "Texas Flange catalog cover VER5.6, despite filename v5.1; publication date unknown",
+            "section": "Printed/PDF p3 of80, Class150, NPS12/14/16",
+            "access": "Official PDF text and rendered page inspected December15; hole counts12/12/16, bolt circles17/18.75/21.25 in."
+          },
+          {
+            "url": "https://catalog.coastalflange.com/Asset/150-SO.pdf#page=1",
+            "edition": "Undated Coastal Flange 150-SO sheet",
+            "section": "p1/1, NPS12/14/16",
+            "access": "Original manufacturer PDF text and rendered page inspected December15; same counts and circles. Hole-diameter1.13 vs Texas1.12 conflict retained without selecting a drilling dimension."
+          }
+        ],
+        "validationGap": "Previous worked tests verified holes on listed flange components, not a per-interface fastener tally. Add an independently executed training counterexample to counting mating holes twice, explicit unknowns, duplicate interfaces and conflicting reports.",
+        "quantityDistinction": "Component hole tally is sum(quantity x holes per flange). A separately specified ordinary two-flange training interface with n aligned holes in each face has 2n component holes but n fastener locations, counted once by interface ID. This identity does not establish this sample's mating pattern or hardware type/quantity.",
+        "formula": "For an independently supplied complete and verified interface list, sum holesPerFace over unique interface IDs; duplicate identical observations contribute once and conflicting/missing observations require review. Actual sample procurement quantity remains unknown; neither68 nor34 is promoted as a stud order.",
+        "fieldChecklist": [
+          "Keep the five listed flange components, six listed gaskets, equipment mating faces and bolted interfaces as separate quantities.",
+          "Give each interface a location/ID and obtain both mating patterns and hardware/submittal scope before counting locations.",
+          "Record unknown supply responsibility, grade, length and hardware type; a pattern count alone cannot release an order.",
+          "Retain the continuation sheet and approved mating/submittal revisions; do not infer omitted bolts from a clean BOM."
+        ],
+        "community": "Autodesk thread message1 by vince_pascua, August25,2022 re-read. Contributor reported bolt present in model/PCF but absent from iso/BOM; later reported revised coordinates resolved their output. Reported software observation only; no cause attributed to this sample or numeric hardware allowance inferred.",
+        "handoff": "Integration may show original conditional training reference with separate component-hole and interface counts. Preserve unknown fastener order, conflicts and user records. Any UI requires source labels, mismatched/unknown-mate rejection and phone/offline/reopen tests. No app/browser/offline test executed here.",
+        "executedChecks": {
+          "originalChecksRerun": 5,
+          "newChecks": 17,
+          "passed": 22,
+          "method": "Python integer arithmetic, independently transcribed drawing/manufacturer counts and proposed interface-inventory oracle. Not app execution."
+        }
+      },
+      "precisionReview20261219": {
+        "roadmapId": "P3-F-05",
+        "objective": "Depth: investigate printed flange-hole precision with original spool/manufacturer evidence; keep drilling and procurement held.",
+        "accessedOn": "2026-12-19",
+        "drawing": {
+          "publisher": "Piping Service Inc.",
+          "sourceUrl": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+          "drawingNumber": "16-AIR-01",
+          "job": "10-070",
+          "control": 15,
+          "revision": "1",
+          "drawnDate": "2010-05-11",
+          "sheet": "1/1",
+          "units": "feet/inches,nominal sizes/counts",
+          "check": "Items5/6/7 quantities2/2/1 atNPS16/14/12 give32+24+12=68componentholes under conditional publisherpatterns. Gaskets are separate;no stud order inferred.",
+          "missing": "No drilling dimensions,B16.5edition,approvedmatingexpansionjointdetails,hardware supply/grade/grip/length;orderquantityunknown.",
+          "access": "OriginalTLS200/85047bytes/1page;SHA256f4e7e0eccd21c50d59fc9da08c81598551fb437b5e7ad9dcb614e385dceaf865;actualsheetvisuallyinspected.",
+          "reuse": "Original link only;redistribution permission unconfirmed;training example."
+        },
+        "sources": [
+          {
+            "url": "https://texasflange.com/wp-content/uploads/2026/06/catalog-v5.1.pdf",
+            "publisher": "Texas Flange",
+            "edition": "CoverVER5.6 despite filenamev5.1;publicationdateunknown",
+            "locator": "p3Class150NPS12/14/16/footnoteA;p14Class150NPS14/16",
+            "access": "OriginalTLS200/4974352bytes/80pages;SHA25666394eec663d2f22082aefdff269d0be6e27e3858b4d1223af6deb34ed664cf2;actualp3/p14visuallyinspected.",
+            "facts": "p3selectedNPS14/16holes1.12in;footnoteAadds1/8in tobolt diameter;p14both selectedrowslist1.00inbolt/studdiameter."
+          },
+          {
+            "url": "https://catalog.coastalflange.com/Asset/150-SO.pdf",
+            "publisher": "Coastal Flange",
+            "edition": "Undated150-SO",
+            "locator": "p1Class150Slip-On,NPS12/14/16",
+            "access": "OriginalTLS200/290338bytes/1page;SHA256c19de65e632164116a3b499eaf6a079d897c8d2843ae88f2c5125525fcf6c9a1;actualsheetvisuallyinspected.",
+            "facts": "NPS14/16holes1.13in;selectedholecounts/bolt circlesagreewithTexas."
+          }
+        ],
+        "originalExplanation": "Footnote-derivednominal1.00+1/8=1.125in,notanaverageofconflictingtables. Exact1.125formatsto1.12underhalf-evenand1.13underhalf-up;actualpublisherroundingconventionsunverified. Closednearesthundredthintervals[1.115,1.125]and[1.125,1.135]touchonlyat1.125withzerowidth. Possibleformattingexplanationdoesnotprovephysicalequivalenceorauthorizeadrillchoice. Preservebothrawvaluesandhold.",
+        "independentCheck": {
+          "method": "Seven source/countchecksplus8Fraction/independentDecimalformatting/interval/unitchecks. Publisherfactsindependentlytranscribedfrominspectedsheets.",
+          "workedTests": [
+            {
+              "description": "independent publisher pattern comparison NPS12",
+              "input": {
+                "nps": 12
+              },
+              "expected": [
+                12,
+                "17"
+              ],
+              "actual": [
+                12,
+                "17"
+              ],
+              "passed": true
+            },
+            {
+              "description": "independent publisher pattern comparison NPS14",
+              "input": {
+                "nps": 14
+              },
+              "expected": [
+                12,
+                "18.75"
+              ],
+              "actual": [
+                12,
+                "18.75"
+              ],
+              "passed": true
+            },
+            {
+              "description": "independent publisher pattern comparison NPS16",
+              "input": {
+                "nps": 16
+              },
+              "expected": [
+                16,
+                "21.25"
+              ],
+              "actual": [
+                16,
+                "21.25"
+              ],
+              "passed": true
+            },
+            {
+              "description": "original isometric flange component hole tally",
+              "input": {
+                "12": 1,
+                "14": 2,
+                "16": 2
+              },
+              "expected": 68,
+              "actual": 68,
+              "passed": true
+            },
+            {
+              "description": "gasket substitution excess holes",
+              "input": {
+                "gasketsEachSize": 2
+              },
+              "expected": 12,
+              "actual": 12,
+              "passed": true
+            },
+            {
+              "description": "Texas p14 Class150 bolt count and diameter",
+              "input": {
+                "nps": 14
+              },
+              "expected": [
+                12,
+                "1.00"
+              ],
+              "actual": [
+                12,
+                "1.00"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Texas p14 Class150 bolt count and diameter",
+              "input": {
+                "nps": 16
+              },
+              "expected": [
+                16,
+                "1.00"
+              ],
+              "actual": [
+                16,
+                "1.00"
+              ],
+              "passed": true
+            },
+            {
+              "description": "nominal hole derived from Texas footnote",
+              "input": {
+                "nps": 14,
+                "boltDiameterIn": "1.00",
+                "footnoteAddedIn": "1/8"
+              },
+              "expected": "9/8",
+              "actual": "9/8",
+              "passed": true
+            },
+            {
+              "description": "nominal hole derived from Texas footnote",
+              "input": {
+                "nps": 16,
+                "boltDiameterIn": "1.00",
+                "footnoteAddedIn": "1/8"
+              },
+              "expected": "9/8",
+              "actual": "9/8",
+              "passed": true
+            },
+            {
+              "description": "hypothetical half-even formatting",
+              "input": {
+                "originalValueIn": "1.125",
+                "digits": 2
+              },
+              "expected": "1.12",
+              "actual": "1.12",
+              "passed": true
+            },
+            {
+              "description": "hypothetical half-up formatting",
+              "input": {
+                "originalValueIn": "1.125",
+                "digits": 2
+              },
+              "expected": "1.13",
+              "actual": "1.13",
+              "passed": true
+            },
+            {
+              "description": "closed half-unit intervals touch only",
+              "input": {
+                "valuesIn": [
+                  "1.12",
+                  "1.13"
+                ],
+                "halfWidthIn": ".005"
+              },
+              "expected": [
+                "9/8",
+                "9/8",
+                "0"
+              ],
+              "actual": [
+                "9/8",
+                "9/8",
+                "0"
+              ],
+              "passed": true
+            },
+            {
+              "description": "injected two-hundredths difference has no overlap",
+              "input": {
+                "valuesIn": [
+                  "1.12",
+                  "1.14"
+                ],
+                "halfWidthIn": ".005"
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "description": "printed centre difference in mm",
+              "input": {
+                "differenceIn": ".01"
+              },
+              "expected": "127/500",
+              "actual": "127/500",
+              "passed": true
+            },
+            {
+              "description": "derived nominal point in mm",
+              "input": {
+                "derivedNominalIn": "9/8"
+              },
+              "expected": "1143/40",
+              "actual": "1143/40",
+              "passed": true
+            }
+          ],
+          "reproductionPython": "from fractions import Fraction as F\nfrom decimal import Decimal as D,ROUND_HALF_EVEN,ROUND_HALF_UP\nfrom pathlib import Path\nimport json\nout=[]\ndef check(name,inputs,expected,actual):\n out.append(dict(description=name,input=inputs,expected=expected,actual=actual,passed=expected==actual))\ntexas={12:[12,'17'],14:[12,'18.75'],16:[16,'21.25']};coastal={12:[12,'17'],14:[12,'18.75'],16:[16,'21.25']}\nfor n in [12,14,16]:check('independent publisher pattern comparison NPS'+str(n),dict(nps=n),texas[n],coastal[n])\nqty={16:2,14:2,12:1};total=sum(qty[n]*texas[n][0] for n in qty)\ncheck('original isometric flange component hole tally',qty,68,total)\ngaskets=sum(2*texas[n][0] for n in qty);check('gasket substitution excess holes',dict(gasketsEachSize=2),12,gaskets-total)\nbolt_table={14:[12,'1.00'],16:[16,'1.00']}\nfor n in [14,16]:check('Texas p14 Class150 bolt count and diameter',dict(nps=n),[texas[n][0],'1.00'],bolt_table[n])\nfor n in [14,16]:\n f=F(bolt_table[n][1])+F(1,8);d=D(bolt_table[n][1])+D('.125');assert F(str(d))==f\n check('nominal hole derived from Texas footnote',dict(nps=n,boltDiameterIn='1.00',footnoteAddedIn='1/8'),'9/8',str(f))\ncheck('hypothetical half-even formatting',dict(originalValueIn='1.125',digits=2),'1.12',str(D('1.125').quantize(D('.01'),rounding=ROUND_HALF_EVEN)))\ncheck('hypothetical half-up formatting',dict(originalValueIn='1.125',digits=2),'1.13',str(D('1.125').quantize(D('.01'),rounding=ROUND_HALF_UP)))\na,b,q=F('1.12'),F('1.13'),F('.005');lo=max(a-q,b-q);hi=min(a+q,b+q)\ncheck('closed half-unit intervals touch only',dict(valuesIn=['1.12','1.13'],halfWidthIn='.005'),['9/8','9/8','0'],[str(lo),str(hi),str(max(F(0),hi-lo))])\ncheck('injected two-hundredths difference has no overlap',dict(valuesIn=['1.12','1.14'],halfWidthIn='.005'),False,max(F('1.12')-q,F('1.14')-q)<=min(F('1.12')+q,F('1.14')+q))\ncheck('printed centre difference in mm',dict(differenceIn='.01'),'127/500',str(F('.01')*F('25.4')))\ncheck('derived nominal point in mm',dict(derivedNominalIn='9/8'),'1143/40',str(F(9,8)*F('25.4')))\nassert all(x['passed'] for x in out)\nPath('/tmp/f07-results.json').write_text(json.dumps(out,indent=2)+'\\n');print(len(out),'/',len(out),'PASS;68 component holes;hardware order unknown;1.125in derived nominal is not an approved drill size')\n",
+          "command": "python reproduction.py;writes/tmp/f07-results.json",
+          "actual": "15/15PASS",
+          "limits": "Originalprecisionhypothesis,notmanufactureruncertainty/tolerance/certifieddimension orcontrollingB16.5editionreview. Derivednominal28.575mmnotapprovedshopdrillingdimension."
+        },
+        "fieldChecklist": [
+          "Keepcatalogfacts,printedprecisionandactualapprovedmatingdimensionsseparate.",
+          "Retain1.12and1.13rawvalues;do notaverageorinferthepublisherroundingconventionasdrillinginstruction.",
+          "Keep68componentholesdistinctfromfastenerlocations/unknownorder;obtainapprovedmating/submittal/boltingscopebeforeprocurement."
+        ],
+        "communityRecheck": {
+          "url": "https://forums.autodesk.com/t5/autocad-plant-3d-forum/bolts-missing-on-isometric-drawings/td-p/11382379",
+          "accessedOn": "2026-12-19",
+          "locator": "vince_pascua,August25,2022,message1;August26,message3",
+          "reported": "Boltinthemodel/PCFbutabsentfromiso/BOM;contributorreportedrevisedcoordinatesworked.",
+          "disposition": "Actualthreadread;softwareobservationonly,nocause/quantity/hardwareallowanceinferredforthissample;noattachmentsreproduced."
+        },
+        "preservation": "Prior22workedcases/conflicts/source-limits retained,notallclaimedrerun;no actualboltorder/drilldimension added.",
+        "state": "Submittedresearchonly;noapp/control/cache/userrecordchangeoroffline/devicepass."
+      },
+      "faceIdentityReview20261221": {
+        "roadmapId": "P3-F-05",
+        "objective": "Require physical mating-face identity when counting distinct ordinary two-face flange interfaces; prevent alias interface IDs or reused faces from producing a false total.",
+        "mode": "depth",
+        "topicFamily": "material quantities / flange interfaces",
+        "fieldQuestion": "Can two uniquely named joints still double-count one flange face when preparing a bolting takeoff?",
+        "accessedOn": "2026-12-21",
+        "verifiedOn": "2026-12-21",
+        "previousMetadata": {
+          "accessedOn": "2026-12-12",
+          "verifiedOn": "2026-12-19",
+          "readiness": "Conditional training check for integration review only. Do not populate a purchase list from the hole tally."
+        },
+        "sources": [
+          {
+            "publisher": "Piping Service Inc.",
+            "url": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+            "document": "16-AIR-01",
+            "revision": "1",
+            "date": "2010-05-11",
+            "sheet": "1 of 1",
+            "job": "10-070",
+            "control": "15",
+            "units": "nominal inches; drawing lengths feet/inches; counts dimensionless",
+            "actualAccess": "Original one-page PDF opened and rendered sheet inspected on 2026-12-21.",
+            "section": "BOM items 5–7, 15–20; NPS12 continuation at control16.",
+            "facts": "Items5/6/7: two NPS16, two NPS14 and one NPS12 A105 Class150 raised-face slip-on flanges. Expansion joints and gasket entries are separate.",
+            "limits": "No bolting line, drilling dimensions or B16.5 edition. Continuation/mating equipment details do not establish a complete physical interface inventory.",
+            "reuse": "Redistribution permission unconfirmed; source link only, no sheet reproduction. Training sample, not an approved job drawing."
+          },
+          {
+            "publisher": "Coastal Flange",
+            "url": "https://catalog.coastalflange.com/Asset/150-SO.pdf#page=1",
+            "document": "Class150 slip-on flange dimensional table",
+            "edition": "undated manufacturer sheet",
+            "sheet": "1 of 1",
+            "units": "inches and dimensionless hole counts",
+            "actualAccess": "Original PDF opened and rendered table inspected on 2026-12-21.",
+            "section": "NPS12/14/16 rows; number of bolt holes and bolt-circle columns.",
+            "facts": {
+              "NPS12": {
+                "holes": 12,
+                "boltCircleIn": 17
+              },
+              "NPS14": {
+                "holes": 12,
+                "boltCircleIn": 18.75
+              },
+              "NPS16": {
+                "holes": 16,
+                "boltCircleIn": 21.25
+              }
+            },
+            "limits": "Conditional comparison pattern only; not proof of sample drilling or mating expansion-joint pattern. Prior Texas/Coastal 1.12/1.13in hole-diameter conflict remains unresolved; Texas was not reaccessed in this occurrence.",
+            "reuse": "Link only; no manufacturer table copied as an image."
+          }
+        ],
+        "communityLead": {
+          "url": "https://forums.autodesk.com/t5/autocad-plant-3d-forum/bolts-missing-on-isometric-drawings/td-p/11382379",
+          "contributor": "vince_pascua",
+          "posts": "message1 August25,2022; message3 August26,2022 (displayed dates)",
+          "actualAccess": "Public thread read on 2026-12-21.",
+          "reported": "Contributor reported bolts in the model/PCF absent from isometric annotation/BOM, then reported that revised coordinates produced the output.",
+          "independentDisposition": "Reported software observation only. It motivates reconciling drawing and interface inventories, but supplies no quantity, diagnosis or allowance for the PSI sample. Synthetic identity checks below independently test the counting method. No attachment reproduced."
+        },
+        "originalExplanation": "Unique joint labels do not by themselves prove distinct physical connections. For this training method, identify each mating face by a component instance and port/end, then form an unordered pair of the two faces. A BOM item number alone is insufficient when its quantity exceeds one. Identical reports of one interface may be deduplicated only if physical faces and counts agree. If different interface IDs name the same pair, or one face appears in two different ordinary interfaces, hold the total and retain both observations for review. Do not silently delete a conflict. Complex wafer, lugged or stacked assemblies require their own documented topology and are outside this ordinary two-face method.",
+        "originalFieldChecklist": [
+          "Mark component instance and port/end for both mating faces on the controlling isometric and connected equipment/continuation details; distinguish repeated instances of one BOM item.",
+          "Confirm that the inventory is complete and that each reviewed assembly fits the ordinary two-face model; otherwise hold it for its documented assembly method.",
+          "Reconcile interface IDs against the unordered physical face pairs. Retain and resolve aliases, reused faces and conflicting reports before totaling.",
+          "Verify mating pattern and approved hardware requirements independently. Equal hole counts alone do not prove compatible size, spacing, rating, bolt diameter, length, material or qualification.",
+          "Retain the marked face map, continuation/equipment references, source edition, unresolved reports and reconciliation decision. Component holes and training locations are not a purchase quantity."
+        ],
+        "independentCheck": {
+          "language": "Python3 standard library",
+          "command": "python3 flange-face-check-20261221.py",
+          "reproduction": "Save the exact script below under that filename and run it. It is an independent training reference method, not application code.",
+          "scriptSha256": "292e1739ba78f15b37302e7b73836f1f82bf39347e85cf369897813e88c75e7f",
+          "script": "\"\"\"Original training-only reference method; not application or procurement code.\"\"\"\nimport json\n\ndef locations(observations, complete=True):\n    # Preserve input. An ordinary joint has two identified, different physical faces.\n    seen, pair_owner, face_owner = {}, {}, {}\n    reasons = set()\n    for row in observations:\n        ident, a, b, ha, hb = row\n        if not ident or not a or not b:\n            reasons.add('missing identity'); continue\n        if a == b:\n            reasons.add('same face on both sides'); continue\n        if type(ha) is not int or type(hb) is not int or ha <= 0 or hb <= 0 or ha != hb:\n            reasons.add('unknown or incompatible hole pattern'); continue\n        canonical = tuple(sorted(((a, ha), (b, hb))))\n        if ident in seen:\n            if seen[ident] != canonical: reasons.add('conflicting observations for interface')\n            continue\n        seen[ident] = canonical\n        pair = tuple(sorted((a, b)))\n        if pair in pair_owner and pair_owner[pair] != ident:\n            reasons.add('same physical pair under different interface IDs')\n        pair_owner[pair] = ident\n        for face in (a, b):\n            if face in face_owner and face_owner[face] != ident:\n                reasons.add('physical face reused by another ordinary interface')\n            face_owner[face] = ident\n    if not complete or not observations: reasons.add('incomplete inventory')\n    return {'state':'hold' if reasons else 'training-only',\n            'locations':None if reasons else sum(pair[0][1] for pair in seen.values()),\n            'hardwareOrderCount':None, 'reasons':sorted(reasons)}\n\nA=('J1','item5-instance1/endA','mateX/port1',16,16)\nB=('J2','item5-instance2/endA','mateY/port1',16,16)\nC=('J3','item6-instance1/endA','mateZ/port1',12,12)\ncases=[\n ('one ordinary pair',[A],True,'training-only',16),\n ('two instances of same BOM item',[A,B],True,'training-only',32),\n ('different ordinary interfaces',[A,B,C],True,'training-only',44),\n ('identical repeated report',[A,A],True,'training-only',16),\n ('same interface reversed faces',[A,('J1',A[2],A[1],16,16)],True,'training-only',16),\n ('different IDs same pair',[A,('J2',A[1],A[2],16,16)],True,'hold',None),\n ('different IDs reversed same pair',[A,('J2',A[2],A[1],16,16)],True,'hold',None),\n ('one face reused with new mate',[A,('J2',A[1],'other/port1',16,16)],True,'hold',None),\n ('mate reused on opposite side',[A,('J2','other/port1',A[2],16,16)],True,'hold',None),\n ('same ID different physical pair',[A,('J1',B[1],B[2],16,16)],True,'hold',None),\n ('same ID changed pattern',[A,('J1',A[1],A[2],12,12)],True,'hold',None),\n ('missing face',[('J1',None,'mate/port1',12,12)],True,'hold',None),\n ('missing interface',[('',A[1],A[2],16,16)],True,'hold',None),\n ('same physical face both sides',[('J1','face1','face1',12,12)],True,'hold',None),\n ('missing hole count',[('J1','face1','face2',None,None)],True,'hold',None),\n ('mismatched counts',[('J1','face1','face2',12,16)],True,'hold',None),\n ('incomplete inventory',[A],False,'hold',None),\n ('empty inventory',[],True,'hold',None),\n ('negative count',[('J1','face1','face2',-12,-12)],True,'hold',None),\n ('noninteger count',[('J1','face1','face2',12.5,12.5)],True,'hold',None)\n]\nresults=[]\nfor name, rows, complete, state, count in cases:\n    before=json.dumps(rows)\n    actual=locations(rows,complete)\n    expected={'state':state,'locations':count,'hardwareOrderCount':None}\n    passed=all(actual[k]==v for k,v in expected.items()) and before==json.dumps(rows)\n    results.append({'name':name,'input':rows,'complete':complete,'expected':expected,'actual':actual,'inputPreserved':before==json.dumps(rows),'passed':passed})\n# Conditional source-pattern component tally is not an interface inventory.\nfor name,actual,expected in [('drawing flange quantities',2+2+1,5),('conditional component holes',2*16+2*12+1*12,68)]:\n    results.append({'name':name,'actual':actual,'expected':expected,'passed':actual==expected})\n# Synthetic reproduction of the earlier prose's unique-ID-only counting method.\nsynthetic=[('J1','A','B',12,12),('J2','A','C',12,12)]\nold_count=sum({r[0]:r[3] for r in synthetic}.values())\nnew=locations(synthetic)\nresults.append({'name':'unique-ID-only synthetic counterexample','input':synthetic,'expected':{'oldCount':24,'repairedState':'hold','repairedLocations':None},'actual':{'oldCount':old_count,'repairedState':new['state'],'repairedLocations':new['locations']},'passed':old_count==24 and new['state']=='hold' and new['locations'] is None})\nassert all(r['passed'] for r in results)\nprint(json.dumps({'checks':len(results),'passed':sum(r['passed'] for r in results),'results':results},indent=2))\n",
+          "checks": 23,
+          "passed": 23,
+          "results": [
+            {
+              "name": "one ordinary pair",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "two instances of same BOM item",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "item5-instance2/endA",
+                  "mateY/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 32,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 32,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "different ordinary interfaces",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "item5-instance2/endA",
+                  "mateY/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J3",
+                  "item6-instance1/endA",
+                  "mateZ/port1",
+                  12,
+                  12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 44,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 44,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "identical repeated report",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "same interface reversed faces",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J1",
+                  "mateX/port1",
+                  "item5-instance1/endA",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "different IDs same pair",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "physical face reused by another ordinary interface",
+                  "same physical pair under different interface IDs"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "different IDs reversed same pair",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "mateX/port1",
+                  "item5-instance1/endA",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "physical face reused by another ordinary interface",
+                  "same physical pair under different interface IDs"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "one face reused with new mate",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "item5-instance1/endA",
+                  "other/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "physical face reused by another ordinary interface"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "mate reused on opposite side",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "other/port1",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "physical face reused by another ordinary interface"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "same ID different physical pair",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J1",
+                  "item5-instance2/endA",
+                  "mateY/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "conflicting observations for interface"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "same ID changed pattern",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  12,
+                  12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "conflicting observations for interface"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "missing face",
+              "input": [
+                [
+                  "J1",
+                  null,
+                  "mate/port1",
+                  12,
+                  12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "missing identity"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "missing interface",
+              "input": [
+                [
+                  "",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "missing identity"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "same physical face both sides",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face1",
+                  12,
+                  12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "same face on both sides"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "missing hole count",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face2",
+                  null,
+                  null
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "unknown or incompatible hole pattern"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "mismatched counts",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face2",
+                  12,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "unknown or incompatible hole pattern"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "incomplete inventory",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": false,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "incomplete inventory"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "empty inventory",
+              "input": [],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "incomplete inventory"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "negative count",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face2",
+                  -12,
+                  -12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "unknown or incompatible hole pattern"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "noninteger count",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face2",
+                  12.5,
+                  12.5
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "unknown or incompatible hole pattern"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "drawing flange quantities",
+              "actual": 5,
+              "expected": 5,
+              "passed": true
+            },
+            {
+              "name": "conditional component holes",
+              "actual": 68,
+              "expected": 68,
+              "passed": true
+            },
+            {
+              "name": "unique-ID-only synthetic counterexample",
+              "input": [
+                [
+                  "J1",
+                  "A",
+                  "B",
+                  12,
+                  12
+                ],
+                [
+                  "J2",
+                  "A",
+                  "C",
+                  12,
+                  12
+                ]
+              ],
+              "expected": {
+                "oldCount": 24,
+                "repairedState": "hold",
+                "repairedLocations": null
+              },
+              "actual": {
+                "oldCount": 24,
+                "repairedState": "hold",
+                "repairedLocations": null
+              },
+              "passed": true
+            }
+          ],
+          "keyResult": "Synthetic J1:A/B and J2:A/C each12 holes gives24 under a unique-ID-only interpretation of the earlier prose. Repaired reference method holds with no total because faceA is reused. This is not an executed application defect. Conditional source component count remains5 flanges and68 component holes; actual stud order remains unknown."
+        },
+        "preservation": {
+          "priorTarget": "All earlier workedTests, review20261215 and precisionReview20261219 retained. Earlier tests not claimed rerun.",
+          "main": "All20 fresh-main fabrication/mechanical records and backlog retained unchanged. Only this pending record is appended/updated.",
+          "userRecords": "No application, storage, saved records, tests, cache or control files changed."
+        },
+        "readiness": "Submitted research repair for PR140 integration review only. No new application counter, hardware order, drilling dimension or qualification claim. Exact-head release gates remain required."
+      }
     }
   ],
   "backlog": []
