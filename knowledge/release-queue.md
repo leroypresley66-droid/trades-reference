@@ -1,5 +1,28 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 21 · Fleetweld search correction conflict reconciliation · P2-S-12 / P8-002b
+
+Regression reuses PR #206 for one release-blocker objective: reconcile the existing reviewed diameter matcher and browser regression onto fresh main `6ed0254a3c2842bd6efb7ff1f9ac0da449081460`. Old head `92d6a37b7c6b0a87fe2e053e8a06485fdc967022` was behind six commits; only fabrication evidence and control files changed on main. Preserve all main records and both dated control histories. Candidate remains v2.186/cache2186; no product values, averages, calculator settings or storage changes.
+
+Actual old-head CI logs inspected: Reference50818304412 (73 records/33 mutations); Field50818304127 (165 desktop +165 Android-emulation executions and successful aggregate). These are historical results, not final-head acceptance. Fresh source-extracted matcher checks32/32 and independent nominal-size/rational-average checks8/8 passed. The complete fresh-main tree validates74records/cache2186 with zero errors/gaps and33/33 mutation checks. Broader local browser and final exact-head CI results are recorded in issue20. Queue31 before; no new PR, merge or superseded closure in this regression objective. PR207 is a separate later calculator consumer, not inherited; reconcile it after206 ships. Oldest pending consumables research175 requires separate source/eligibility review. General oldest145 remains with general integration.
+
+The release handoff requires both successful final-head CI logs, expected-head merge in03/22, push CI, deployed-byte checks and affected offline workflow verification. Preserve all user records, independent Codes, schedules, weekly audit, December10 reassessment and seven-day review.
+
+---
+
+## December 21 · Fleetweld diameter lookup candidate · P2-S-12
+
+Candidate v2.186/cache v2186 makes the four existing Fleetweld 5P+ electrode cards searchable by fractional or decimal inches and source-listed nominal millimeters. The reusable size matcher reads diameter and polarity from the reviewed rows. Explicit units must agree; incompatible metric/inch entries, nearby unsupported sizes, AC and unsupported 3/16in DCEN remain unavailable. A bare numeric size may match a reviewed inch or nominal metric designation. The published ranges, publication counts, averages, source links and Welding Settings behavior remain unchanged.
+
+Consumed stable ID `lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310`, current settings blob `be309587bf2c4aff0014deee87fdb3c9ff1eaaf6`. Reopened original [Lincoln C1.10 catalog, 10/23, A-16 / PDF33](https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=33); actual sheet inspected December21. Nominal pairs are 3/32in–2.4mm, 1/8in–3.2mm, 5/32in–4.0mm and 3/16in–4.8mm; 3.2mm is a nominal designation, not the exact3.175mm conversion of1/8in. No new manufacturer values or product added; no figure reproduced.
+
+Independent matching checks32/32 and size/unit/endpoint checks8/8 passed. The focused offline phone-size scenario passed desktop and Android emulation, retaining notes and thickness selections. Broader local suite and final exact-head CI counts belong in the December21 08 issue20 entry. All knowledge registers and saved-record structures are unchanged. No automatic equipment setting, input transfer, migration or Codes change.
+
+Submitted development only, not merged/live. Open queue30 before; no existing open consumables application PR duplicates this lookup correction. Existing research handoff175 remains a separate source-review candidate for03/22; general app193/180 are outside this objective. Require both successful final-head CI logs and normal consumables release review, expected-head merge, push/public-byte verification and affected offline workflow before publication. Preserve all schedules, weekly audit, December10 reassessment and completed seven-day review.
+
+---
+
+
 ## December 21 · Flange-interface reference release review · P3-F-05 / P8-002b
 
 Existing [PR140](https://github.com/leroypresley66-droid/trades-reference/pull/140) is the reviewed reference-only candidate. Stable record `psi-16-air-01-r1-flange-hole-tally`, fabrication blob `478f83641e185fa0aee3d71282c5582e58e47603`, reviewed head `dbd5195f18d1854842de0b83d49d7a7d007489b1`; all20 current main fabrication/mechanical records and backlog remain unchanged. Original PSI16-AIR-01 revision1, job10-070, control15, sheet1/1 dated2010-05-11 and Coastal Class150 slip-on table page1 were reopened and rendered sheets inspected December21. Initial PSI verification page cleared on one ordinary retry. Autodesk contributor observation remains software-only, not hardware evidence.
