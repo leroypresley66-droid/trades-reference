@@ -6,43 +6,12 @@ function close(actual, expected) {
     Math.abs(actual - expected) <= 1e-10 * Math.max(1, Math.abs(expected));
 }
 
-function velocityCheck(t) {
-  if (!(t.idIn > 0) || !Number.isFinite(t.idIn) || !(t.gpm >= 0) || !Number.isFinite(t.gpm)) return false;
-  const area = Math.PI * (t.idIn * 0.0254 / 2) ** 2;
-  const fps = t.gpm * 0.003785411784 / (60 * area * 0.3048);
-  const flow = t.velocityFtS * 0.3048 * area * 60 / 0.003785411784;
-  return close(t.velocityFtS, fps) && close(t.independentFtS, fps) && close(t.inverseGpm, flow);
-}
-
 function offsetCheck(t) {
   if (!['mm', 'in'].includes(t.units) || !(t.rise >= 0 && t.roll >= 0 && t.angle > 0 && t.angle <= 90)) return false;
   const offset = Math.hypot(t.rise, t.roll);
   const angle = t.angle * Math.PI / 180;
   return offset > 0 && close(t.trueOffset, offset) && close(t.travel, offset / Math.sin(angle)) &&
     close(t.advance, offset / Math.tan(angle));
-}
-
-function heatCheck(t) {
-  if ('flow' in t || 'gpm' in t) {
-    const flow = t.flow ?? t.gpm;
-    if (![flow, t.deltaF, t.density, t.cp].every(Number.isFinite) ||
-        flow < 0 || t.deltaF < 0 || t.density <= 0 || t.cp <= 0) return false;
-    const factor = flow * t.deltaF * t.density * t.cp;
-    const exact = factor * 60 * 231 / 1728;
-    if ('flow' in t) return close(t.actual, exact) && close(t.expected, exact);
-    const rounded = factor * 8.01;
-    return close(t.actual, rounded) && close(t.independent, exact) &&
-      close(t.relativeDifference, exact ? Math.abs(exact - rounded) / exact : 0);
-  }
-  // The archived inverse and round-trip examples use the same 100,000 Btu/h load.
-  const values = {
-    'Taco TD10 formula 1 example': t.loadBtuH / (500 * t.deltaF),
-    'Taco TD10 water approximation, example 1': 100000 / (500 * 20),
-    'exact inverse vs mass balance': 100000 / (60 * 231 / 1728 * 62.4 * 20),
-    'inverse exact mass balance': 100000 / (60 * 231 / 1728 * 62.4 * 20),
-    'exact forward round trip': 100000
-  };
-  return close(t.actual, values[t.check]) && close(t.expected, values[t.check]);
 }
 
 function yCutbackCheck(t) {
@@ -57,8 +26,6 @@ function yCutbackCheck(t) {
 const checks = new Map([
   ['P4-001-navy-equal-od-y-cutback', yCutbackCheck],
   ['P3-rolling-offset-navy', offsetCheck],
-  ['P5-001-hydronic-sensible-heat-rate', heatCheck],
-  ['P5-M-05-actual-id-flow-velocity', velocityCheck]
 ]);
 
 function validWorkedExample(record, example) {

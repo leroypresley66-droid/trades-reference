@@ -1,5 +1,13 @@
 # Trades Reference Assistant master punch list
 
+## December 21 · Welding and fabrication focus · P8-U-08 / P8-U-01a
+
+The v2.186 candidate adapts the searchable directory from PR #180 to eight routes. Home groups welding, fabrication and reference shortcuts. Materials opens the original formula controls. Shop speed, torque and shaft power move to Pipefitting & Fabrication. Existing fillet favorites retain `pipe:8` and pipe weight now has its own key. A retired draft cannot reopen an unrelated tool. Shared job folders, welding records, spool entries, backups and independent Codes remain in place.
+
+The owner retired P5-001 and P5-M. Seven dedicated research rows are removed from fabrication blob `478f83641e185fa0aee3d71282c5582e58e47603` → `daa03814373394c37c101adc6d8777f3a3b102bc`. All 14 remaining records are unchanged. The validator permits only that exact transition from the pinned base. Older mechanical references below describe past work. The 11 and 23 Central hours now cover welding development and fabrication releases/development respectively.
+
+Acceptance includes all eight routes, 360/390/412 px layout, legacy favorites, backup round trips, editable plate-speed drafts and offline shared formula results. Verify the exact CI logs and public build in issue #20 before reporting release. Physical Android acceptance remains separate.
+
 ## December 21 · Flange-interface reference release review · P3-F-05 / P8-002b
 
 Existing [PR140](https://github.com/leroypresley66-droid/trades-reference/pull/140) is the reviewed reference-only candidate. Stable record `psi-16-air-01-r1-flange-hole-tally`, fabrication blob `478f83641e185fa0aee3d71282c5582e58e47603`, reviewed head `dbd5195f18d1854842de0b83d49d7a7d007489b1`; all20 current main fabrication/mechanical records and backlog remain unchanged. Original PSI16-AIR-01 revision1, job10-070, control15, sheet1/1 dated2010-05-11 and Coastal Class150 slip-on table page1 were reopened and rendered sheets inspected December21. Initial PSI verification page cleared on one ordinary retry. Autodesk contributor observation remains software-only, not hardware evidence.
@@ -197,7 +205,6 @@ Expanded desktop/phone360×800 offline coverage checks unspecified and mismatche
 | P3-002 | Fabrication research | pending | Fitting deductions, threaded/socket fittings, flange stud and wrench charts. |
 | P3-003 | Integration | tested | Rolling offset shared geometry, advance and invalid-input handling; 8 focused calculation checks, 28/28 Playwright tests in run 47569101343; merged d3558099. Physical device and live deployment verification pending. |
 | P4-001 | Fabrication research | pending | Advanced saddles, offsets, laterals, wyes, reducers, miters and developed lengths. |
-| P5-001 | Mechanical research | pending | Prioritize commercial HVAC, chillers, boilers, hot/chilled water, radiant heating, hydronic piping, installation and commissioning; retain relevant pump, density and thermal expansion calculations. |
 | P6-001 | Code research | pending | Verify lawful full-text access, edition, section and applicability. |
 | P7-001 | Integration | tested | Fixed regex escaping in 416f77fe; cache synchronized in 778c0a19; run 47309962491 passed all 24 tests in 10.4 seconds. |
 | P7-002 | Integration | pending | Physical Android, offline/cache, deployment, all formula and geometry tests; backup/restore compatibility. |
@@ -350,25 +357,6 @@ Owner: Settings research.
 - [ ] P2-S-10: Carbon steel, stainless, HSLA, aluminum, nickel and specialty alloys
 - [ ] P2-S-11: Preheat, interpass, post-weld thermal controls and technique/joint guidance
 
-### Commercial/industrial HVAC and hydronics — P5-001
-
-Owner: Mechanical research.
-
-- [x] P5-M-01: Original Caleffi and Taco pages plus NIST conversion table visually inspected; eight checks passed; exact conversion and 500 approximation independently validated; published 8.01 retained separately.
-- [x] P5-M-02: v2.94 merged 10099283; forward/inverse calculator implemented, 15 focused checks and 46/46 browser CI passed; live device/deployment unverified.
-- [ ] P5-M-03: Chiller capacity and chilled-water flow
-- [ ] P5-M-04: Boiler capacity and hot-water flow
-- [ ] P5-M-05: Actual-ID velocity and inverse flow delivered. Sizing criteria remain open.
-- [ ] P5-M-06: Straight-pipe Darcy head delivered. Component losses and total dynamic head remain open.
-- [ ] P5-M-07: Pump horsepower and efficiency
-- [ ] P5-M-08: Glycol and fluid property corrections
-- [ ] P5-M-09: Radiant heating circuits
-- [ ] P5-M-10: Thermal expansion and expansion tank estimates
-- [ ] P5-M-11: Steam and condensate
-- [ ] P5-M-12: Cooling towers
-- [ ] P5-M-13: Equipment installation, balancing and commissioning
-- [ ] P5-M-14: Reorganize mechanical UI around building systems; retain surface speed/torque/power as secondary
-
 ### Pipefitting — P3-001/P3-002
 
 Owner: Fabrication research.
@@ -441,7 +429,7 @@ Owner: Regression + integration.
 - [x] P7-T-02: v2.93 merged e7b92e2b; heat-input regression included in 38/38 tests.
 - [ ] P7-T-03: Welding settings, duty cycle and rotary regression tests
 - [ ] P7-T-04: Fitting deductions, flange tables and pipe weight tests
-- [ ] P7-T-05: Fabrication geometry and mechanical systems regression tests
+- [ ] P7-T-05: Fabrication geometry and shop calculation regression tests
 - [ ] P7-T-06: Fractions, metric and incompatible unit coverage
 - [ ] P7-T-07: Invalid inputs and extreme values
 - [ ] P7-T-08: Backup/restore and user-record compatibility
@@ -480,10 +468,10 @@ Owner: Integration + audit.
 - Dec 7–8: release readiness, metadata exception ratchet, deployment/device checks (access dependent), baseline evidence.
 - Dec 8–10: remaining metadata, hydronic and welding source corroboration, heat-input regression, Dec 10 throughput review.
 - Dec 10–17: independently validated core welding, hydronics, pipe schedule and fitting tools.
-- Dec 17–31: expanded mechanical, fabrication, material and procedure references.
+- Dec 17–31: expanded welding, fabrication, material and procedure references.
 - January: broader field usability and mature reference coverage. Dates are provisional, gated by evidence, not promises.
 
-On 01/13 regression: 01 independent math, 13 permanent regression handoff; 04/16 codes: existing metadata then new authorities; 05/17 settings: conflict/metadata then expansion; 06/18 procedures: corroboration then expansion; 07/19 fabrication: existing geometry/metadata then new dimensions; 09/21 integration: release gate and reliability first, then ready record; 11/23 mechanical: hydronic validation then building systems expansion. One bounded objective per occurrence; preserve original ownership and frequency. Audit tracks productive outputs and blockers against IDs. No schedule or investment changes.
+On 01/13 regression: 01 independent math, 13 permanent regression handoff; 04/16 codes: existing metadata then new authorities; 05/17 settings: conflict/metadata then expansion; 06/18 procedures: corroboration then expansion; 07/19 fabrication: existing geometry/metadata then new dimensions; 09/21 integration: release gate and reliability first, then ready record; 11 welding calculator and consumables development, 23 fabrication release recovery and development. One bounded objective per occurrence; preserve original ownership and frequency. Audit tracks productive outputs and blockers against IDs. No schedule or investment changes.
 
 ## December 7 audit corrective release candidate — v2.93
 
@@ -550,8 +538,7 @@ Approved expansion supplements existing roadmap; all new deliverables pending un
 | P2-W-09 | Integration | pending | Linked records, revisions, exports/print, portable IDs and backward-compatible backups; preserve draft provenance on transfer |
 | P4-F-10 | Fabrication | pending | User-supplied Navy chapter original diagrams first; resolve miter and Y discrepancies independently; printable scaled saddle/lateral/reducer/miter templates with kerf and test dimensions |
 | P3-F-09 | Fabrication | pending | Flange/layout/fit-up tool selection using Mathey Dearman, Flange Wizard and Contour; do not infer pressure rating or alignment tolerance from tool catalog |
-| P5-M-15 | Mechanical | pending | Continue velocity, head and pump work, then chiller/boiler/radiant/steam/condensate/tower commissioning; retain secondary machining utilities |
-| P8-U-08 | Integration | pending | Stable tool IDs and legacy favorites/history migration BEFORE eight-category reorganization; 360/390/412px, offline and restore regression |
+| P8-U-08 | Integration | v2.186 candidate | Stable tool keys, favorite migration and eight sections. See December 21 review and issue #20 for CI, deployment and device evidence. |
 | P8-U-09 | Integration | pending | Searchable materials/manufacturer/code library, cross-links and evidence status; keep measured, derived, generic, manufacturer, historical, and conflicted evidence distinct |
 | P8-U-10 | Integration | pending | Extract shared calculation modules and validated data incrementally; cache asset manifest, stable IDs and backward compatibility |
 | P8-U-11 | Integration | pending | Remove duplicate implementations only after parity tests; quarantine unsupported data, keep historical records, exclude unrelated uploads; no destructive migration |
