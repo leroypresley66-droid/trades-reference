@@ -493,10 +493,77 @@ const consumableIndex = (() => {
     }
   }
 
+  // Reviewed unpaired stick tables share one adapter; they never become setpoints.
+  const stickTableProfiles = new Map([
+    ['hobart-pipemaster-60-e6010-smaw-130809', {
+      manufacturer: 'Hobart Brothers', product: 'Pipemaster 60', classification: 'E6010',
+      process: 'SMAW', materialFamily: 'Mild steel',
+      sourceUrl: 'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Pipemaster60.pdf#page=2',
+      edition: 'Hobart Pipemaster 60 sheet 612-A, revision code 130809 (August 9, 2013), replaces 130607',
+      rows: [[.09375,2.4,'DCEP',40,50,70],[.125,3.2,'DCEP',65,100,130],
+        [.15625,4,'DCEP',90,140,175],[.1875,4.8,'DCEP',140,170,225]],
+      notes: {
+        outOfPosition: 'The page 2 footnote calls for a 15% reduction from the displayed amperage in out-of-position welding. It does not print separate position-specific endpoints.',
+        verticalDown: 'Page 1 also gives a qualitative higher-current instruction for vertical down without defining a comparison baseline. Preserve both notes and do not derive a vertical-down setting.'
+      }
+    }]
+  ]);
+  const stickTableReferences = new Map();
+  function reviewedStickTable(record, profile) {
+    if (!record || record.verificationStatus !== 'independently validated' ||
+        !['manufacturer','product','classification','process','materialFamily','sourceUrl','edition']
+          .every(key => record[key] === profile[key]) ||
+        record.publicationCount !== 1 || record.average !== null || record.gas !== null || record.flux !== null ||
+        JSON.stringify(record.polarities) !== JSON.stringify(['DCEP']) ||
+        !record.positionNotes || !Object.keys(profile.notes).every(key => record.positionNotes[key] === profile.notes[key]) ||
+        !Array.isArray(record.currentRanges) || record.currentRanges.length !== profile.rows.length) return null;
+    const fields = ['diameterIn','diameterMmNominal','polarity','minA','optimumA','maxA'];
+    if (!record.currentRanges.every((row,i) => row &&
+        fields.every((key,j) => row[key] === profile.rows[i][j]))) return null;
+    return record;
+  }
+  function showPublishedStickTable(wire, process, material) {
+    const profile = [...stickTableProfiles.values()].find(p => wire.endsWith(' · ' + p.product));
+    if (!profile) return false;
+    const out = $('recResult');
+    const record = stickTableReferences.get(profile.product);
+    if (!record) {
+      out.textContent = 'The reviewed ' + profile.product + ' historical record is unavailable. Reconnect and reload the settings register.';
+      return true;
+    }
+    const row = record.currentRanges.find(row => wire === profile.classification + ' ' + electrodeSize(row) + ' · ' + profile.product);
+    if (process !== profile.process || material !== 'Carbon steel' || !row ||
+        $('indGas').value !== 'None' || $('indPol').value !== row.polarity) {
+      out.textContent = 'Match the exact ' + profile.product + ' size, SMAW, carbon steel, None for gas and DCEP to view its historical table.';
+      return true;
+    }
+    if ($('indTableUse').value !== 'reference' || $('indPos').value !== 'Flat' || $('indCTWD').value !== '') {
+      out.replaceChildren(element('p', 'Select Published table reference, Flat and Automatic reference for CTWD to view the original table only. Position-specific settings and CTWD adjustments remain held.'),
+        element('p', profile.notes.outOfPosition), element('p', profile.notes.verticalDown), sourceLink(profile.sourceUrl));
+      return true;
+    }
+    const reference = element('section', '');
+    reference.dataset.publishedStick = 'true';
+    reference.append(element('strong', profile.product + ' · ' + electrodeSize(row) + ' · Historical published table reference'),
+      element('p', 'SMAW · DCEP · No shielding gas · One publication · Unpaired current values; no calculated average.'),
+      element('p', record.edition + ' · PDF page 2. Current availability and newer equivalent publications are unverified.'));
+    const table = document.createElement('table'); table.className = 'quick-settings';
+    const heading = table.createTHead().insertRow();
+    for (const label of ['Minimum current (A)', 'Published typical optimum (A)', 'Maximum current (A)']) heading.append(element('th',label));
+    const cells = table.createTBody().insertRow();
+    for (const value of [row.minA,row.optimumA,row.maxA]) cells.insertCell().textContent = value;
+    reference.append(table, element('p', record.positionNotes.outOfPosition), element('p', record.positionNotes.verticalDown),
+      element('p', 'Reference only: position-specific settings remain held. No 15% adjustment, thickness scaling, voltage/deposition pairing, equipment setting or procedure import. Follow the applicable WPS and manufacturer limits.'),
+      sourceLink(record.sourceUrl));
+    out.replaceChildren(reference);
+    return true;
+  }
+
   function showStickRange() {
     const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
+    if (showPublishedStickTable(wire, process, material)) return true;
     const profile = [...pairedProfiles.values()].find(p => p.filler === wire);
     if (profile) {
       const out = $('recResult');
@@ -583,6 +650,11 @@ const consumableIndex = (() => {
       return;
     }
     for (const record of records) {
+      if (stickTableProfiles.has(record.id)) {
+        const profile = stickTableProfiles.get(record.id);
+        const reviewed = reviewedStickTable(record, profile);
+        if (reviewed) stickTableReferences.set(profile.product, reviewed);
+      }
       if (record.id === comparisonId && record.verificationStatus.startsWith('source-checked')) addComparison(record);
       if (reviewedRods.has(record.id) && /^(source-checked|independently validated)/.test(record.verificationStatus)) {
         addRod(record);

@@ -1,5 +1,18 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 21 · Pipemaster historical table consumer candidate · P2-S-12
+
+Candidate v2.187/cache2187 connects the existing verified Pipemaster60 current rows to Welding Settings through a reusable reviewed-stick-table adapter. Exact product, source/edition, four tuples, DCEP, one publication, no average and both position notes are bound before display. Select the named product/diameter, SMAW/carbon steel/None gas/DCEP and Published table reference; Flat with no selected CTWD is the conservative initial display gate. This is not a manufacturer prohibition on other positions. Output is a historical general table, never an adjusted position-specific setting. Both notes remain visible; no15% endpoint calculation, voltage/deposition pairing, automatic equipment value or procedure import. No thickness calibration or current product-availability claim.
+
+Consumed stableID `hobart-pipemaster-60-e6010-smaw-130809`, settings blob `be309587bf2c4aff0014deee87fdb3c9ff1eaaf6`; all knowledge registers unchanged. Original [Hobart612-A rev130809](https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Pipemaster60.pdf#page=2), both actual sheets inspected December21, downloaded200/354769bytes/SHA256744323aa5b82ca7469bb3f4381e0efb730e3380122611be696449aa0b25c64b7. The source is historical2013; certificate/field observations are not extra current-range publications.14/14 independent source/nominal/ordering/publication checks passed.14/14 focused browser executions passed on desktop and Android emulation, including phone360x800 offline/source/row/polarity/notes/publication holds and retained preferences/notes/pass. The existing consumables regression suite also passed 36/36 executions (desktop and Android emulation); 50/50 targeted browser executions passed in total. Final exact-head CI results belong in issue20.
+
+Queue30 before development. No open app PR duplicates this consumer; #153 already published the evidence only. #206 is a distinct pending Fleetweld correction (v2.186), not a compatible product batch merely because it changes consumable-index.js. Release206 first when gates permit; reconcile this candidate after it while preserving its matcher/tests and maintaining the next app/cache version. Current branch is isolated from fresh main6ed0254; app changes require fresh final-head CI and normal03/22 publication gates. Other source handoffs175/179 and general work remain separate. No superseded closure or merge in this development occurrence.
+
+Submitted candidate only, not merged/live. Index chart count remains38; the same adapter/data can support later index work without introducing product-specific settings logic. Preserve all user records, independent Codes, all schedules, weekly audit, December10 reassessment and completed seven-day review. Final PR/head, queue after and acceptance/release state belong in the December21 12 issue20 entry.
+
+---
+
+
 ## December 21 · Flange-interface reference release review · P3-F-05 / P8-002b
 
 Existing [PR140](https://github.com/leroypresley66-droid/trades-reference/pull/140) is the reviewed reference-only candidate. Stable record `psi-16-air-01-r1-flange-hole-tally`, fabrication blob `478f83641e185fa0aee3d71282c5582e58e47603`, reviewed head `dbd5195f18d1854842de0b83d49d7a7d007489b1`; all20 current main fabrication/mechanical records and backlog remain unchanged. Original PSI16-AIR-01 revision1, job10-070, control15, sheet1/1 dated2010-05-11 and Coastal Class150 slip-on table page1 were reopened and rendered sheets inspected December21. Initial PSI verification page cleared on one ordinary retry. Autodesk contributor observation remains software-only, not hardware evidence.
