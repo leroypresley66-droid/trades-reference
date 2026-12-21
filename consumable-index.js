@@ -70,6 +70,7 @@ const consumableIndex = (() => {
     const context = chart.process + ' · ' + family + ' family comparison. Confirm the exact classification and setup on the product sheet.';
     const keywords = [chart.process, family, chart.gas, chart.process === 'GMAW' ? 'MIG' : ''].join(' ');
     const panel = addEntry(wireChartLabel(chart), context, keywords, headers, rows, chart.source);
+    entries.at(-1).chart = chart;
     if (rows.length < 2) continue;
 
     const input = document.createElement('input');
@@ -423,6 +424,8 @@ const consumableIndex = (() => {
       rows:'operatingPoints', fields:['wireFeedIpm','currentA','voltageV','depositionLbHr'],
       status:'independently validated', positions:['Flat','Horizontal'], flow:[35,50],
       classification:'AWS A5.18 E70C-6M H4', manufacturer:'Hobart Brothers LLC',
+      conditions:{transferMode:null},
+      rowConditions:{valueType:'published paired operating point',sourcePage:2},
       gasComposition:{argonPercent:90,carbonDioxidePercent:10}
     }]
   ]);
@@ -439,8 +442,12 @@ const consumableIndex = (() => {
         record.gas?.flowCfh?.max !== profile.flow[1] ||
         JSON.stringify(record.positions) !== JSON.stringify(profile.positions))) return;
     if (!profile.flow && record.shieldingGas !== profile.gas) return;
+    // A new or missing applicability value needs review before reusing this profile's wording.
+    if (Object.entries(profile.conditions || {}).some(([key,value]) => record[key] !== value)) return;
     const raw = record[profile.rows];
     if (!Array.isArray(raw) || raw.length !== profile.count) return;
+    if (raw.some(point => !point || typeof point !== 'object' || Array.isArray(point) ||
+        Object.entries(profile.rowConditions || {}).some(([key,value]) => point[key] !== value))) return;
     const points = raw.map(point => profile.fields.map(key => point[key]));
     if (points.some(row => row.some(v => typeof v !== 'number' || !Number.isFinite(v) || v <= 0))) return;
     if (new Set(points.map(row => row[0])).size !== points.length) return;
@@ -462,6 +469,28 @@ const consumableIndex = (() => {
       element('p', 'Published paired rows from one manufacturer publication. Select an exact row only; no interpolation, thickness adjustment, travel speed, duty cycle or automatic equipment setting is supplied.'),
       element('p', profile.note), source);
     pairedWireReferences.set(profile.filler, reference);
+    // Upgrade an existing chart only when every published tuple and source agree.
+    // The same adapter can serve later reviewed products without duplicate cards.
+    const entry = entries.find(({chart}) => chart && chart.source === record.sourceUrl &&
+      chart.process === record.process && chart.dia === record.diameterIn &&
+      chart.gas === 'c' + profile.gasComposition?.carbonDioxidePercent &&
+      JSON.stringify(chart.rows) === JSON.stringify(points.map(([w,a,v,d]) => [w,a,v,v,d])));
+    if (entry) {
+      const terms = new Set([record.product, ...record.product.split(' '), record.manufacturer,
+        ...record.manufacturer.split(' '), ...record.classification.split(' '), record.process,
+        record.polarity, ...record.positions, 'in', 'mm', 'c' + record.gas.carbonDioxidePercent,
+        record.gas.argonPercent + '/' + record.gas.carbonDioxidePercent].map(normalize));
+      entry.panel.replaceChildren(element('summary', profile.title), reference.cloneNode(true));
+      entry.matches = (raw, token, next) => {
+        const size = raw.match(/^(\d*\.\d+)(in|mm|\")?$/);
+        if (size) {
+          const unit = size[2] || next;
+          return (unit !== 'mm' && Number(size[1]) === record.diameterIn) ||
+            (!['in','"'].includes(unit) && Number(size[1]) === record.diameterMmNominal);
+        }
+        return terms.has(token);
+      };
+    }
   }
 
   function showStickRange() {

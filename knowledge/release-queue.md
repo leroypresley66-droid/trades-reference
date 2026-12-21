@@ -1,5 +1,33 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 20 · Consumables release review · P2-S-12 / P8-002b
+
+Existing #205 is the final FabCOR index/applicability candidate, v2.185/cache2185, reconciled on main42d8407942cfbc496eaeaf8bce7a84c1a8f6966c. One field objective: find the exact E70C-6M H4 product offline while withholding reviewed table wording when source applicability changes. Preserve the five published pairs, explicit unknown transfer mode, C10/DCEP/flat-horizontal/3/4in CTWD/35–50cfh context, source and page identity. No interpolation, averaging across rows, generated C25/pulse settings, automatic equipment settings or rotary/duty extension. All four current knowledge registers and saved-record schemas remain unchanged.
+
+Original Hobart Fabcor86R.pdf revision261015 (replaces250721), actual sheet2 and footer independently inspected December20. First browser-UA HTTPS download200,342000bytes,SHA2564d3929013fcf93ae4aae91ba1359c5a28563e98371d0dd223d04d11a3302a3ef. Five literal source tuples, ten unit conversions and three conditional arithmetic outputs independently recomputed:18/18PASS. The assumed two-minute350A/30V/570IPM/15.6lb/h example gives95ft wire,.52lb deposit,10.5kW steady arc proxy; no machine thermal allowance or wall-input demand inferred. Source record hobart-fabcor86r-045-c10-paired-20261015 and settingsblob3cc374cd4e4db0b7abdf29735e1307e165ad8039 retained.
+
+Queue32 before review; #205 included alone under corrective/verified-calculator priority. Older #171 remains held for unresolved178IPM/402cm-min conflict and missing conditions; #175/178/179/187/189/194/196/197 are separate products/evidence objectives, not compatible merely because they share settings.json. No newPR, superseded closure or branch deletion. Next consumables review returns to #171's verified subset/conflict hold, with other eligible products considered through their own source/head gates. Prior #185 merged/public reference evidence is confirmed in issue20comment7900549451; its candidate sections below are dated history. Both prior #205 candidate histories and all current main controls retained.
+
+Finish source, preservation, phone-offline/input/notes tests and controls before final fullCI. Require both actual exact-head logs, expected-SHA merge, main-push logs, public bytes and affected offline workflow before declaring live. The December20 22:00 issue20 entry supplies final SHAs/run IDs/counts and actual outcome; this candidate snapshot does not predeclare those results. Preserve independent Codes, weekly audit, December10 reassessment, completed seven-day review and all schedules.
+
+---
+
+## December 20 · FabCOR calculator applicability repair · P2-S-12
+
+Reused #205 for one coherent FabCOR index/settings handoff on fresh main053c44d178dfaf138faecdc70149c9e089fb8886. The shared adapter now binds its unknown-transfer wording to an explicit null transfer mode and requires published-point character/page metadata before displaying the reviewed rows. Changed/missing applicability, field-observation substitution and null rows remain unavailable rather than becoming published settings or aborting the register loop. Checks are reusable profile data; no new source values, interpolation, travel/duty inference or storage changes.
+
+Candidate v2.185/cache2185; not merged/live. Existing #205 full-classification lookup and exact-tuple/source guards retained. Current main release proof and every knowledge register retained. Original Hobart PDF261015 actual sheet2 inspected; cached web text exposes older250721 and is not counted as another comparable publication. Actual source attempts, independent checks, offline/browser results and final CI/head mapping are in issue20. Release requires both new exact-head logs and normal03/22 gates; do not reuse the former head's green checks. Queue33 before, no newPR or closure. Preserve independent Codes, all schedules and weekly/December10/20 reviews.
+
+---
+
+## December 20 · FabCOR full-classification index candidate · P2-S-12
+
+Candidate v2.185/cache v2185 makes the existing reviewed FabCOR 86R .045 C10 chart searchable by E70C-6M H4, MCAW, diameter, polarity, flat/horizontal and optional Hobart/FabCOR name. The shared adapter upgrades an existing chart only when source URL, process, diameter, gas and every paired tuple match the reviewed record. Chart count remains38; MC-6 remains a distinct comparison. The reviewed FabCOR card shows five source rows, exact context/unknown transfer mode and direct publication link; its family interpolation control is replaced by reference-only rows. Other chart interpolation remains intact. No equipment/input transfer, extra gas rows or register changes.
+
+Submitted development, not merged/live. Final CI/release evidence belongs to issue20. Exact source/tuple mismatches withhold this classification binding. Acceptance: phone offline search, correct five tuples, C25/C15/H4R/wrong-diameter/position/polarity rejection, unchanged selections/notes and existing MC-6/FabCOR calculator behavior. #204 already merged; this is its separate index follow-up. Integration at03/22 reviews and publishes through unchanged gates. Preserve the historical queue and all scheduled work.
+
+---
+
 ## December 20 · 21:00 stand-alone B31.8 reference review · P6-C-07
 
 One objective: publish paragraph-scoped edition/access evidence from existing #185 while retaining historical-reader and exact-edition access holds. Reviewed research head `d948042f829cf88f57349c6e952d31f8b60474a9`, Codes blob `4289805278332428e19c241bce65a0fab73db7e7`, stable ID `asme-b318-2016-reader-2018-ibr-edition-check`. Fresh main `053c44d178dfaf138faecdc70149c9e089fb8886`; forward comparison 3 ahead/0 behind, reverse 0 ahead/3 behind. Only the new record is added; all 17 existing Codes records/backlog retained. Current app/test files are unchanged.
