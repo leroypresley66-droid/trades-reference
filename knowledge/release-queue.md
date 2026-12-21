@@ -1,5 +1,19 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 20 · 21:00 stand-alone B31.8 reference review · P6-C-07
+
+One objective: publish paragraph-scoped edition/access evidence from existing #185 while retaining historical-reader and exact-edition access holds. Reviewed research head `d948042f829cf88f57349c6e952d31f8b60474a9`, Codes blob `4289805278332428e19c241bce65a0fab73db7e7`, stable ID `asme-b318-2016-reader-2018-ibr-edition-check`. Fresh main `053c44d178dfaf138faecdc70149c9e089fb8886`; forward comparison 3 ahead/0 behind, reverse 0 ahead/3 behind. Only the new record is added; all 17 existing Codes records/backlog retained. Current app/test files are unchanged.
+
+Primary review: official 2025 annual 49 CFR 192.7 PDF2/printed439 and current eCFR 192.7(c)(5)-(6), 192.112(b), 192.619(a)(1)(i), 192.911(l)-(m). Current pages display December17 currency/December15 title amendment date, not fully consolidated December20 legal status. B31.8 and B31.8S retain distinct 2018 incorporation entries; the conditional Appendix N route is not generalized into pressure-test permission. Replayed original 33/33 designation/year/page checks, including wrong supplement, missing or wrong-typed year, unreviewed paragraph and page bounds. Matching synthetic 2018 metadata still retains full-text and applicability holds.
+
+Pre-control exact-head logs: Reference 50712020212 passed (73 records, zero errors, 33/33 mutations); Field 50712020230 passed, 156 desktop plus 156 Android-emulation tests and successful browser-tests aggregate. These control edits require fresh final-head CI. App/cache v2.184/v2184 unchanged. Reference publication only: no new app card, PDF, offline reader, automatic settings or complete-library claim. Preserve the unresolved authorized2018 access, independent2016 publisher contents, amendment, legal/contract applicability and reuse gaps, and all dated historical evidence.
+
+Queue33 before; #185 included alone as the pending stand-alone B31 reader handoff reserved for21. #159 is older general Codes inventory evidence, #181 fire-watch closeout and #188 marine pressure basis; they serve distinct questions and are not combined on file overlap alone. They remain open, not rejected or superseded; #159 is next general Codes review subject to source/head checks. #205 remains a separate03/22 consumables release. No duplicatePR or closure. The December20 21:00 issue20 entry records final candidate SHA, full-tree validation, exact-head logs, expected-SHA merge, actual push/Pages runs, public-byte proof and queue after. It must distinguish merged/public reference evidence from app availability and offline testing. Preserve weekly audit, December10 reassessment, completed December20 seven-day comparison and all schedules.
+
+Confirmed prior #139 release: main `053c44d178dfaf138faecdc70149c9e089fb8886`, push Reference50642974822 and Field50642974886 succeeded; do not repeat. Earlier candidate sections below retain their historical context.
+
+---
+
 ## December 20 · Part195 crack-disposition reference release · P2-W-08 / P8-002b
 
 Existing #139 is reconciled on current main for a reference-only publication. StableID phmsa-195230-onshore-crack-disposition preserves the strict greater-than8percent removal trigger in its confirmed new-onshore Part195 subset, independent interval/rounding checks and separate disposition/qualification holds. Actual eCFR195.230/200/228/214/222/234/3 and official2025annual195.230 XML reopened;48Fraction/Decimal/unit checks passed. All8main procedure records/backlog retained, plus this original handoff. App/cache remainsv2.184/v2184; no new app consumer, welding approval, calculator or input/storage change. Exact API/ASME normative access and job-edition/disposition evidence stay unresolved; no edition substitution.
