@@ -15,52 +15,6 @@ async function offline(page,context){
   await page.reload();
 }
 async function folders(page){return page.evaluate(()=>JSON.parse(localStorage.getItem('jobFolders')));}
-async function component(page,item,head){
-  const row=page.locator('#headRows fieldset').first();
-  await page.locator('#headFlow').fill('20');
-  await row.locator('[name=item]').fill(item);
-  await row.locator('select').selectOption('ft');
-  await row.locator('[name=drop]').fill(head);
-  await row.locator('[name=rating]').fill('20');
-  await row.locator('[name=source]').fill('Component curve');
-}
-async function saveCircuit(page,name) {
-  const card=page.locator('#headCard');
-  await card.getByRole('button',{name:'Calculate total head'}).click();
-  await card.getByRole('button',{name:'Save to '+name,exact:true}).click();
-  await expect(card.getByRole('status')).toHaveText('Saved to '+name+'.');
-}
-test('Home keeps unfinished circuits and independent saved copies in the selected job offline',async({page,context})=>{
-  await offline(page,context);
-  await create(page,'Chiller');
-  await expect(page.locator('#homeResumeCircuit')).toBeDisabled();
-  await page.locator('#homeBlankCircuit').click();
-  await component(page,'Evaporator','8');
-  await saveCircuit(page,'Chiller');
-  const [original]=await folders(page);
-  await home(page);await page.locator('#homeBlankCircuit').click();
-  await expect(page.locator('#headFlow')).toHaveValue('');
-  await component(page,'Distribution coil','3');
-  await home(page);await create(page,'Boiler');
-  await expect(page.locator('#homeResumeCircuit')).toBeDisabled();
-  await page.locator('#homeBlankCircuit').click();
-  await component(page,'Boiler coil','5');
-  await saveCircuit(page,'Boiler');
-  await page.reload();
-  await expect(page.locator('#homeJob option:checked')).toHaveText('Boiler');
-  await page.locator('#homeJob').selectOption({label:'Chiller'});
-  await expect(page.locator('#homeCircuit option:checked')).toHaveText('Unfinished worksheet');
-  await page.locator('#homeResumeCircuit').click();
-  await expect(page.locator('#headRows [name=item]')).toHaveValue('Distribution coil');
-  await saveCircuit(page,'Chiller');
-  await home(page);await page.locator('#homeCircuit').selectOption({index:1});
-  await page.locator('#homeResumeCircuit').click();
-  await expect(page.locator('#headRows [name=item]')).toHaveValue('Evaporator');
-  const [chiller,boiler]=await folders(page);
-  expect(chiller.entries).toHaveLength(2);expect(chiller.entries[0]).toEqual(original.entries[0]);
-  expect(boiler.entries).toHaveLength(1);expect(boiler.entries[0].result).toContain('5 ft of head');
-});
-
 test('Home creates and continues the selected weld log in its own job offline',async({page,context})=>{
   await offline(page,context);await create(page,'Header');
   const form=page.locator('#rotaryLogForm');
@@ -90,17 +44,34 @@ test('Home creates and continues the selected weld log in its own job offline',a
   expect(header.entries.map(e=>e.passLog.weld)).toEqual(['J1','J2']);expect(pump.entries[0].passLog.passes).toHaveLength(1);
 });
 
-test('switching active job in another tab keeps an open worksheet bound to its original folder',async({page,context})=>{
+test('an older mixed folder keeps its weld log independent of retired worksheets offline',async({page,context})=>{
+  const task={card:'headCard',values:{headFlow:'20',headDensity:''},rows:[]};
+  const snapshot={title:'Hydronic circuit head worksheet',inputs:'20 GPM',result:'8 ft',date:'2026-12-14',task};
+  const prior=[{id:'j1',name:'Header',entries:[snapshot]}];
+  await page.addInitScript(({prior,task})=>{
+    if(localStorage.getItem('jobFolders'))return;
+    localStorage.setItem('jobFolders',JSON.stringify(prior));
+    localStorage.setItem('tradesLastTaskV1',JSON.stringify(task));
+    localStorage.setItem('tradesActiveJob','j1');
+  },{prior,task});
   await offline(page,context);
-  await create(page,'Shop');await create(page,'Site');
-  await page.locator('#homeJob').selectOption({label:'Shop'});
-  await page.locator('#homeBlankCircuit').click();
-  await component(page,'Shop coil','4');
-  const other=await context.newPage();
-  await other.goto('index.html');
-  await other.locator('#homeJob').selectOption({label:'Site'});
-  await expect(page.locator('#homeJob option:checked')).toHaveText('Site');
-  await saveCircuit(page,'Shop');
-  const [shop,site]=await folders(page);
-  expect(shop.entries).toHaveLength(1);expect(site.entries).toHaveLength(0);
+  await expect(page.locator('#homeResumeCircuit,#homeBlankCircuit,#homeCircuit,#headCard')).toHaveCount(0);
+  await expect(page.locator('#resumePanel')).toBeHidden();
+  await expect(page.locator('#homeJob option:checked')).toHaveText('Header');
+  await page.locator('#fieldNav [data-screen=notes]').click();
+  await page.locator('#jobFolders summary').click();
+  await expect(page.locator('#jobFolders button')).toHaveCount(0);
+  await home(page);
+  await page.locator('#homeNextPass').click();
+  await page.locator('#logWeld').fill('J1');
+  const form=page.locator('#rotaryLogForm');
+  await form.locator('[name=stage]').selectOption('Root');
+  await form.locator('[name=diameter]').fill('14');
+  await form.locator('[name=turns]').fill('1');
+  await form.locator('[name=passTime]').fill('3:00');
+  await page.locator('#logSave').click();
+  await expect(page.locator('#rotaryNextPass')).toHaveText('Pass 2');
+  const [header]=await folders(page);
+  expect(header.entries[0]).toEqual(snapshot);
+  expect(header.entries[1].passLog.weld).toBe('J1');
 });

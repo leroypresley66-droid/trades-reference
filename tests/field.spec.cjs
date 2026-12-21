@@ -12,7 +12,7 @@ async function tab(page,id,field){
 }
 async function formula(page,name){await tab(page,'formulas');const entry=page.locator('#formulas .formulaEntry').filter({has:page.getByText(name,{exact:true})});await entry.locator('xpath=..').locator(':scope > summary').click();await entry.locator(':scope > summary').click();return entry;}
 async function calculate(entry,values){const inputs=entry.locator('form input');for(let i=0;i<values.length;i++)await inputs.nth(i).fill(String(values[i]));await entry.getByRole('button',{name:'Calculate',exact:true}).click();return entry.locator('form .result');}
-test('startup, every tab and formula initialization',async({page})=>{const errors=await start(page);for(const id of ['welding','records','procedures','automation','pipe','mechanical','formulas','codes','notes','dashboard']){await tab(page,id);await expect(page.locator('#'+id)).toBeVisible();}await expect(page.locator('#formulas .formulaEntry form')).toHaveCount(34);expect(errors).toEqual([]);});
+test('startup, every tab and formula initialization',async({page})=>{const errors=await start(page);for(const id of ['welding','records','procedures','automation','pipe','materials','formulas','codes','notes','dashboard']){await tab(page,id);await expect(page.locator('#'+id)).toBeVisible();}await expect(page.locator('#formulas .formulaEntry form')).toHaveCount(34);expect(errors).toEqual([]);});
 test('circle area with mixed units and output conversion',async({page})=>{await start(page);const e=await formula(page,'Circle area');await e.locator('form select').nth(0).selectOption('mm');const r=await calculate(e,[50.8]);await expect(r).toContainText('3.14159265 in²');await e.locator('form select').nth(1).selectOption('cm²');await expect(r).toContainText('20.268');});
 test('fractional diagonal and invalid input',async({page})=>{await start(page);const e=await formula(page,'Square / rectangle diagonal');const r=await calculate(e,['3 3/4','5']);await expect(r).toContainText('6.25 in');await expect(r).toContainText('6 1/4');await calculate(e,['1/0','5']);await expect(r).toContainText('decimal or fraction');});
 test('material preset and pipe weight',async({page})=>{await start(page);const e=await formula(page,'Any metal pipe (lb/ft)');await e.locator('select').first().selectOption({label:'Aluminum 6061 — 0.0975 lb/in³'});const r=await calculate(e,[4,0.25]);const expected=12*Math.PI*.0975*.25*3.75;const actual=parseFloat(await r.innerText());expect(actual).toBeCloseTo(expected,6);await calculate(e,[4,2]);await expect(r).toContainText('Wall must be less');});
@@ -166,27 +166,8 @@ test('heat input independent examples and invalid inputs',async({page})=>{
  await run(25,200,10,'');await expect(out).toContainText('positive');
 });
 
-test('hydronic forward and inverse with explicit fluid models',async({page})=>{
- const errors=await start(page);await tab(page,'mechanical','#hydDelta');const out=page.locator('#hydResult');
- const fill=async(id,v)=>page.locator('#'+id).fill(String(v));
- await fill('hydDelta',20);await fill('hydLoad',100000);await page.getByRole('button',{name:'Calculate required flow',exact:true}).click();await expect(out).toContainText('10 US GPM');await expect(out).toContainText('approximate cold-water');
- await fill('hydFlow',100);await fill('hydDelta',10);await page.getByRole('button',{name:'Calculate heat transfer',exact:true}).click();await expect(out).toContainText('500000 Btu/h');
- await page.locator('#hydModel').selectOption('properties');await fill('hydDensity',62.4);await fill('hydCp',1);await page.getByRole('button',{name:'Calculate heat transfer',exact:true}).click();await expect(out).toContainText('500500 Btu/h');await expect(out).toContainText('supplied-property estimate');
- await fill('hydLoad',500500);await page.getByRole('button',{name:'Calculate required flow',exact:true}).click();await expect(out).toContainText('100 US GPM');expect(errors).toEqual([]);
-});
-test('hydronic rejects missing, negative and zero inverse inputs',async({page})=>{
- const errors=await start(page);await tab(page,'mechanical','#hydDelta');const out=page.locator('#hydResult');
- const fill=async(id,v)=>page.locator('#'+id).fill(String(v));
- const heat=()=>page.getByRole('button',{name:'Calculate heat transfer',exact:true}).click();
- const flow=()=>page.getByRole('button',{name:'Calculate required flow',exact:true}).click();
- await heat();await expect(out).toContainText('finite nonnegative');
- await fill('hydFlow',10);await fill('hydDelta',0);await heat();await expect(out).toContainText('0 Btu/h');
- await fill('hydLoad',100000);await flow();await expect(out).toContainText('greater than zero');
- await fill('hydDelta',-10);await heat();await expect(out).toContainText('finite nonnegative');
- await fill('hydDelta',10);await page.locator('#hydModel').selectOption('properties');await heat();await expect(out).toContainText('positive fluid density');
- await fill('hydDensity',62.4);await fill('hydCp',0);await heat();await expect(out).toContainText('positive fluid density');
- await fill('hydCp',1);await fill('hydFlow',-10);await heat();await expect(out).toContainText('finite nonnegative');expect(errors).toEqual([]);
-});
+
+
 test('existing fitting deductions use entered dimensions and reject impossible cuts',async({page})=>{
  await start(page);await tab(page,'pipe','#fitDistance');
  await page.evaluate(()=>{for(const [id,value] of Object.entries({fitDistance:30,fitTA:3,fitTB:4,fitGap:.25}))document.getElementById(id).value=value;pipeFitCalc();});
@@ -196,7 +177,7 @@ test('existing fitting deductions use entered dimensions and reject impossible c
 test('superseded calculator definitions removed without changing active behavior',async({page,request})=>{
  await start(page);const html=await(await request.get('/index.html')).text();
  for(const name of ['heat','circ','hp'])expect(html.split('function '+name+'(').length-1).toBe(1);
- await tab(page,'mechanical','#torque');await page.locator('#torque').fill('525.2');await page.locator('#rpm').fill('1000');await page.locator('button[onclick="hp()"]').click();await expect(page.locator('#hpResult')).toHaveText('100.000');
+ await tab(page,'pipe','#torque');await page.locator('#torque').fill('525.2');await page.locator('#rpm').fill('1000');await page.locator('button[onclick="hp()"]').click();await expect(page.locator('#hpResult')).toHaveText('100.000');
 });
 
 test('self-shielded FCAW withholds unverified numerical recommendations',async({page})=>{
@@ -430,38 +411,6 @@ test('finds text in the open PDF and clears results when switching volumes', asy
   await expect(status).toContainText('matching page');
 });
 
-test('hydronic velocity record reaches the Mechanical calculator in US and metric units', async ({page}) => {
-  await start(page);
-  await tab(page, 'mechanical','#hvMode');
-  const record = require('../knowledge/fabrication.json').records.find(r => r.id === 'P5-M-05-actual-id-flow-velocity');
-  const card = page.locator('[data-record-id="' + record.id + '"]');
-  const submit = card.getByRole('button', {name:'Calculate'});
-  const result = card.locator('output');
-  for (const row of record.workedTests) {
-    await card.locator('#hvMode').selectOption('velocity');
-    await card.locator('#hvId').fill(String(row.idIn));
-    await card.locator('#hvValue').fill(String(row.gpm));
-    await submit.click();
-    await expect(result).toHaveText(Number(row.velocityFtS.toPrecision(8)) + ' ft/s');
-    await card.locator('#hvMode').selectOption('flow');
-    await card.locator('#hvValue').fill(String(row.velocityFtS));
-    await submit.click();
-    await expect(result).toHaveText(row.gpm + ' US gpm');
-  }
-  await card.locator('#hvUnits').selectOption('metric');
-  await expect(result).toHaveText('');
-  await card.locator('#hvId').fill('100');
-  await card.locator('#hvValue').fill('1');
-  await submit.click();
-  await expect(result).toHaveText('7.8539816 L/s');
-  await card.locator('#hvMode').selectOption('velocity');
-  await card.locator('#hvValue').fill('7.853981633974483');
-  await submit.click();
-  await expect(result).toHaveText('1 m/s');
-  await card.locator('#hvId').fill('0');
-  await submit.click();
-  await expect(result).toContainText('positive inside diameter');
-});
 
 test('Y cutbacks use actual OD and adjacent sectors, retaining the printed discrepancy', async ({page}) => {
   await start(page);
@@ -799,62 +748,6 @@ test('UA-1 test settings survive offline save and reopen and stay out of custom 
   await expect(page.locator('#testDraftOutput')).not.toContainText('75–125');
 });
 
-test('Darcy friction head matches reference cases in US and metric units', async ({page, context}) => {
-  await start(page);
-  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
-  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-  await context.setOffline(true);
-  await page.reload();
-  await tab(page, 'formulas');
-  await page.locator('#formulaSearch').fill('Darcy');
-  await page.getByText('Darcy–Weisbach straight-pipe head loss',{exact:true}).click();
-  await page.getByRole('button', {name: 'Open friction calculator'}).click();
-  const card = page.locator('#mechanical [data-record-id="P5-M-06-darcy-straight-pipe-head"]');
-  await expect(card).toBeVisible();
-  const result = card.locator('output');
-  const submit = card.getByRole('button', {name: 'Calculate head loss'});
-  const length = card.locator('#darcyLength'), bore = card.locator('#darcyBore');
-  const speed = card.locator('#darcySpeed'), factor = card.locator('#darcyFactor');
-
-  await length.fill('100');
-  await bore.fill('1');
-  await factor.fill('0.025');
-  await speed.fill('2');
-  await submit.click();
-  await expect(result).toHaveText('1.86486 ft of fluid head');
-  await speed.fill('4');
-  await expect(result).toBeEmpty();
-  await submit.click();
-  await expect(result).toHaveText('7.459439 ft of fluid head');
-
-  await bore.fill('20');
-  await factor.fill('0.012');
-  await speed.fill('5.35');
-  await submit.click();
-  expect(parseFloat(await result.innerText())).toBeCloseTo(0.32, 2);
-
-  await card.locator('#darcyUnits').selectOption('metric');
-  await expect(result).toBeEmpty();
-  await expect(bore).toHaveValue('');
-  await expect(factor).toHaveValue('0.012');
-  await length.fill('30.48');
-  await bore.fill('25.4');
-  await speed.fill('0.6096');
-  await factor.fill('0.025');
-  await submit.click();
-  await expect(result).toContainText(' m of fluid head');
-  expect(parseFloat(await result.innerText())).toBeCloseTo(1.8648598247 * 0.3048, 6);
-  await speed.fill('0');
-  await submit.click();
-  await expect(result).toHaveText('0 m of fluid head');
-  await bore.fill('0');
-  await submit.click();
-  await expect(result).toContainText('positive inside diameter');
-  await bore.fill('25.4');
-  await factor.fill('');
-  await submit.click();
-  await expect(result).toContainText('Darcy factor');
-});
 
 test('forged elbow deductions use each end reference and actual fit-up', async ({page}) => {
   await start(page);
@@ -1067,7 +960,7 @@ test('bottom navigation, spool search and backup are reachable on narrow screens
 
 test('field calculator actions and results on phone widths', async ({page}) => {
   await start(page);
-  for (const [id,section] of [['fitCard','pipe'],['weldSettingsCard','welding'],['hydVelocityCard','mechanical']]) {
+  for (const [id,section] of [['fitCard','pipe'],['weldSettingsCard','welding']]) {
     await tab(page,section);
     await page.locator('#'+id+' > summary').click();
     const card = page.locator('#'+id);
@@ -1088,13 +981,6 @@ test('field calculator actions and results on phone widths', async ({page}) => {
       await expect(card.locator('#recResult + .warn')).toContainText('qualified procedure');
       await card.locator('#industrialThickness').selectOption('1/2 in');
       await expect(card.locator('#recResult')).toBeEmpty();
-    } else {
-      await card.locator('#hvMode').selectOption('flow');
-      await card.locator('#hvId').fill('1');
-      await card.locator('#hvValue').fill('2');
-      await card.getByRole('button',{name:'Calculate flow'}).click();
-      await expect(card.locator('#hvResultLabel')).toHaveText('Required flow');
-      await expect(card.locator('#hvResult')).toContainText('US gpm');
     }
   }
 });
@@ -1127,21 +1013,22 @@ test('job folders save offline and survive old and current backup round trips', 
   await restoreFile(old);
   await expect(page.locator('#allNotes')).toContainText('Existing weld');
   await expect(page.locator('#jobFolders')).toContainText('Boiler room (0)');
-  await tab(page,'mechanical','#hvMode');
-  const save = page.locator('#hydVelocityCard').getByRole('button',{name:'Save to job'});
-  await page.locator('#hvId').fill('.811');
-  await page.locator('#hvValue').fill('5');
-  await page.locator('#hvCalculate').click();
+  await tab(page,'automation','#scalePath');
+  const card = page.locator('#scaleSpeedCard');
+  const save = card.getByRole('button',{name:'Save to job'});
+  await page.locator('#scalePath').fill('6');
+  await page.locator('#scaleSpeed').fill('10');
+  await card.getByRole('button',{name:'Convert plate / weld speed'}).click();
   await save.click();
   await page.locator('#jobSubmit').click();
-  await expect(page.locator('#hydVelocityCard')).toContainText('Saved to Boiler room.');
-  await page.locator('#hvValue').fill('10');
+  await expect(card).toContainText('Saved to Boiler room.');
+  await page.locator('#scaleSpeed').fill('12');
   await expect(save).toBeHidden();
   await page.reload();
   await tab(page,'notes');
   await page.locator('#jobFolders summary').click();
-  await expect(page.locator('#jobFolders')).toContainText('3.1054025 ft/s');
-  await expect(page.locator('#jobFolders')).toContainText('Flow (US gpm): 5');
+  await expect(page.locator('#jobFolders')).toContainText('38.75 in/min');
+  await expect(page.locator('#jobFolders')).toContainText('10 in/min');
   const exported = await exportFile();
   expect(exported.welds).toEqual(old.welds);
   expect(exported.version).toBe(4);
@@ -1177,33 +1064,6 @@ test('save fitting and weld snapshots with both ends and qualification intact', 
   await expect(jobs).toContainText('Process: FCAW-G');
 });
 
-test('Home resumes an unfinished metric hydronic task offline and keeps its inputs editable', async ({page,context}) => {
-  await page.setViewportSize({width:360,height:800});
-  await start(page);
-  const resume = page.getByRole('button',{name:'Resume last task'});
-  await expect(resume).toBeHidden();
-  await tab(page,'mechanical','#hvMode');
-  await page.locator('#hvUnits').selectOption('metric');
-  await page.locator('#hvMode').selectOption('flow');
-  await page.locator('#hvId').fill('50');
-  await page.locator('#hvValue').fill('2');
-  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
-  await context.setOffline(true);
-  await page.reload();
-  await resume.click();
-  await expect(page.locator('#hvIdLabel')).toContainText('(mm)');
-  await expect(page.locator('#hvValueLabel')).toContainText('(m/s)');
-  await expect(page.locator('#hvId')).toHaveValue('50');
-  await expect(page.locator('#hvValue')).toHaveValue('2');
-  await expect(page.locator('#hvResult')).toBeEmpty();
-  await page.locator('#hvValue').fill('1');
-  await page.locator('#hvCalculate').click();
-  await expect(page.locator('#hvResult')).toHaveText('1.9634954 L/s');
-  await tab(page,'dashboard');
-  await page.getByRole('button',{name:'Clear draft'}).click();
-  await page.reload();
-  await expect(resume).toBeHidden();
-});
 
 test('resume restores two fitting ends in order and preserves manual takeoff edits', async ({page}) => {
   await start(page);
@@ -1237,8 +1097,8 @@ test('resume restores two fitting ends in order and preserves manual takeoff edi
 
 test('most recent weld task retains the preset and joint details and honors the welding opt-out', async ({page}) => {
   await start(page);
-  await tab(page,'mechanical','#hvMode');
-  await page.locator('#hvId').fill('1');
+  await tab(page,'pipe','#fitDistance');
+  await page.locator('#fitDistance').fill('24');
   await tab(page,'welding','#industrialMachine');
   await page.getByRole('button',{name:'Load 16 in rotary fill/cap'}).click();
   await page.locator('#weldSettingsCard summary').filter({hasText:'Optional joint'}).click();
@@ -1624,7 +1484,7 @@ test('collapsed tools keep work and open from a formula search',async({page})=>{
   await tab(page,'formulas');
   await expect(page.locator('#formulas details[open]')).toHaveCount(0);
   await page.locator('#formulaSearch').fill('circle area');
-  await page.getByText('Circle area',{exact:true}).click();
+  await page.locator('#formulas').getByText('Circle area',{exact:true}).click();
   const circle=page.locator('.formulaEntry').filter({has:page.getByText('Circle area',{exact:true})});
   await expect(await calculate(circle,[2])).toContainText('3.14159');
   await tab(page,'dashboard');

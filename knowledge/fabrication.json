@@ -408,221 +408,6 @@
       ]
     },
     {
-      "id": "P5-001-hydronic-sensible-heat-rate",
-      "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=21",
-      "edition": "Caleffi idronics No. 12, Hydronic Fundamentals",
-      "section": "PDF pp. 21–22, formulas 5-2 and 5-3",
-      "accessedOn": "2026-12-08",
-      "verifiedOn": "2026-12-08",
-      "verificationStatus": "independently validated",
-      "applicability": "Steady single-phase liquid heat transfer across hydronic heating or chilled-water equipment.",
-      "units": "US gpm, delta degrees F, lb/ft³, Btu/(lb·°F), Btu/h",
-      "formula": "Source Q=8.01*density*cp*gpm*abs(deltaF); exact dimensional coefficient=60*231/1728=8.0208333333; approximate cold water Q=500*gpm*abs(deltaF). Inverse flow requires nonzero deltaF.",
-      "corroboration": [
-        "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_24_NA_Fundamentals%20of%20heat%20metering%20in%20hydronic%20systems.pdf#page=7",
-        "https://www.tacocomfort.com/wp-content/uploads/2019/08/TD10_selecting_circulators_2015.pdf#page=1",
-        "https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf#page=18"
-      ],
-      "access": "Original Caleffi PDF printed p.21 (formula 5-2, 5-3, Fig 5-5) and Taco TD10 2015-08-03 PDF p.1 visually inspected on 2026-12-08. NIST HB44 2024 Appendix C p.C-18 visually checked for exact gallon and cubic-foot factors.",
-      "tests": [
-        {
-          "gpm": 100,
-          "deltaF": 10,
-          "density": 62.4,
-          "cp": 1,
-          "actual": 499823.99999999994,
-          "independent": 500500,
-          "relativeDifference": 0.001350649350649467,
-          "pass": true
-        },
-        {
-          "gpm": 5,
-          "deltaF": 13,
-          "density": 61.38,
-          "cp": 0.998,
-          "actual": 31893.582005999997,
-          "independent": 31936.7173125,
-          "relativeDifference": 0.0013506493506494739,
-          "pass": true
-        },
-        {
-          "gpm": 1.5,
-          "deltaF": 18,
-          "density": 61.96,
-          "cp": 1,
-          "actual": 13400.089199999999,
-          "independent": 13418.2125,
-          "relativeDifference": 0.0013506493506494333,
-          "pass": true
-        },
-        {
-          "check": "Taco TD10 formula 1 example",
-          "loadBtuH": 100000,
-          "deltaF": 20,
-          "actual": 10,
-          "expected": 10,
-          "pass": true
-        },
-        {
-          "check": "exact inverse vs mass balance",
-          "actual": 9.99000999000999,
-          "expected": 9.99000999000999,
-          "pass": true
-        },
-        {
-          "check": "exact forward round trip",
-          "actual": 100000,
-          "expected": 100000,
-          "pass": true
-        },
-        {
-          "check": "exact US volumetric coefficient vs metric-volume mass balance",
-          "flow": 100,
-          "deltaF": 10,
-          "density": 62.4,
-          "cp": 1,
-          "actual": 500500,
-          "expected": 500500,
-          "pass": true
-        },
-        {
-          "check": "exact US volumetric coefficient vs metric-volume mass balance",
-          "flow": 5,
-          "deltaF": 13,
-          "density": 61.38,
-          "cp": 0.998,
-          "actual": 31936.717312500004,
-          "expected": 31936.7173125,
-          "pass": true
-        },
-        {
-          "check": "exact US volumetric coefficient vs metric-volume mass balance",
-          "flow": 1.5,
-          "deltaF": 18,
-          "density": 61.96,
-          "cp": 1,
-          "actual": 13418.212500000001,
-          "expected": 13418.212499999998,
-          "pass": true
-        },
-        {
-          "check": "exact US volumetric coefficient vs metric-volume mass balance",
-          "flow": 10,
-          "deltaF": 20,
-          "density": 62.4,
-          "cp": 1,
-          "actual": 100100,
-          "expected": 100100,
-          "pass": true
-        },
-        {
-          "check": "exact US volumetric coefficient vs metric-volume mass balance",
-          "flow": 0,
-          "deltaF": 20,
-          "density": 62.4,
-          "cp": 1,
-          "actual": 0,
-          "expected": 0,
-          "pass": true
-        },
-        {
-          "check": "exact US volumetric coefficient vs metric-volume mass balance",
-          "flow": 10,
-          "deltaF": 0,
-          "density": 62.4,
-          "cp": 1,
-          "actual": 0,
-          "expected": 0,
-          "pass": true
-        },
-        {
-          "check": "inverse exact mass balance",
-          "actual": 9.99000999000999,
-          "expected": 9.99000999000999,
-          "pass": true
-        },
-        {
-          "check": "Taco TD10 water approximation, example 1",
-          "actual": 10,
-          "expected": 10,
-          "pass": true
-        }
-      ],
-      "conflicts": [
-        "Source coefficient 8.01 differs from exact US gallon conversion by 0.1351%; all three initial 0.1% tolerance checks failed. Retain both coefficients; subsequent 0.2% approximate-reference checks passed, not exact equivalence. Prefer exact dimensional coefficient for future calculation after review.",
-        "Original Caleffi printed p.21 confirms 8.01 and 500, but example prose interchanges formula numbers. Exact US-unit conversion is 60*231/1728 = 8.020833333333333; no assertion that the publisher intended a typo. Preserve published 8.01 as a distinct historical formula, do not use it in exact-conversion mode."
-      ],
-      "limitations": "500 factor is approximate for cold water, not universal for hot water or glycol. Use representative fluid properties; examples are assumed or source example values, not property lookups. No steam, latent heat, equipment selection or approved design.",
-      "readiness": "Independently validated only for exact dimensional sensible-heat calculation with user-supplied representative fluid properties and the separately labeled approximate cold-water factor 500. Integration eligible for these two modes, not publisher 8.01, property tables, pump selection or approved design.",
-      "nextAction": "Integrate forward and inverse calculation with explicit units, input validation, clear approximation labels, and regression tests. Track consumed record ID and register SHA.",
-      "independentReview": {
-        "date": "2026-12-08",
-        "roadmapId": "P5-M-01",
-        "sourceUrl": "https://www.tacocomfort.com/wp-content/uploads/2019/08/TD10_selecting_circulators_2015.pdf#page=1",
-        "edition": "Taco Technical Data TD10, Selecting Circulators, 2015 filename",
-        "section": "PDF page 1, Formula 1 and Example 1",
-        "access": "Original Taco and Caleffi page images and NIST conversion table visually inspected",
-        "evidence": "Exact US gallon is 231 cubic inches; cubic foot is 1728 cubic inches. Independent liter-based conversion uses 3.785411784 L/gal and 28.316846592 L/ft³. Eight checks passed; Taco 100000 Btu/h at 20°F gives 10 US gpm under approximate water model.",
-        "limitations": "Exact conversion factor does not make assumed fluid properties or equipment sizing exact. Published 8.01 difference retained; no automatic fluid properties."
-      }
-    },
-    {
-      "id": "P5-M-05-actual-id-flow-velocity",
-      "roadmapId": "P5-M-05/P5-M-15",
-      "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/Idronics_12_NA_Hydronic%20fundamentals%20.pdf#page=25",
-      "edition": "Caleffi idronics No. 12 Hydronic Fundamentals",
-      "section": "Printed/PDF p25, formula 5-5",
-      "accessedOn": "2026-12-09",
-      "verifiedOn": "2026-12-09",
-      "verificationStatus": "independently validated",
-      "applicability": "Average velocity of steady liquid flow in a full round hydronic pipe with known actual inside diameter; positive diameter, nonnegative flow magnitude.",
-      "units": {
-        "flow": "US gal/min",
-        "insideDiameter": "in",
-        "velocity": "ft/s"
-      },
-      "formula": "Exact v=K*Q/d², K=4*231/(720*pi); Q=v*d²/K; d=sqrt(K*Q/v) only for positive Q and v. Published rounded K=0.408; keep exact calculation separate.",
-      "coefficient": 0.40849768726919805,
-      "corroboration": "https://www.caleffi.com/en-us/blog/5-physical-operating-conditions-hydronic-systems",
-      "evidence": "Formula 5-5 original page visually inspected; publisher HTML agrees. Independent SI volumetric continuity check uses exact 0.003785411784 m³/US gal, 0.0254 m/in and 0.3048 m/ft. All four cases compare exact US and SI methods and forward/inverse round trip.",
-      "workedTests": [
-        {
-          "gpm": 5,
-          "idIn": 0.811,
-          "velocityFtS": 3.10540249793756,
-          "independentFtS": 3.1054024979375603,
-          "inverseGpm": 5,
-          "passed": true
-        },
-        {
-          "gpm": 20,
-          "idIn": 2.067,
-          "velocityFtS": 1.9122234709987453,
-          "independentFtS": 1.9122234709987458,
-          "inverseGpm": 20,
-          "passed": true
-        },
-        {
-          "gpm": 100,
-          "idIn": 4.026,
-          "velocityFtS": 2.5202409331224715,
-          "independentFtS": 2.5202409331224715,
-          "inverseGpm": 100,
-          "passed": true
-        },
-        {
-          "gpm": 0,
-          "idIn": 1,
-          "velocityFtS": 0,
-          "independentFtS": 0,
-          "inverseGpm": 0,
-          "passed": true
-        }
-      ],
-      "limitations": "Assumed diameters in examples are explicit inputs, not schedule lookup. 0.408 rounded, no friction/head, allowable flow or pump design inferred. Do not use NPS as ID. Zero flow yields zero velocity at positive ID; zero/negative diameter invalid; inverse diameter indeterminate at zero flow and velocity. Published velocity guidance is not a universal code or design limit.",
-      "readiness": "Eligible for integration review only for exact forward/inverse volumetric continuity with user-supplied actual ID; no pipe schedule or sizing recommendation."
-    },
-    {
       "id": "psi-16-air-01-r1-item8-elbow-takeoff",
       "roadmapId": "P3-F-02",
       "publisher": "Piping Service Inc.",
@@ -656,71 +441,6 @@
           "quantityBasis": "Bill of materials item 8: 14-inch 90-degree long-radius elbow, standard wall.",
           "expected": 3,
           "actual": 3,
-          "passed": true
-        }
-      ]
-    },
-    {
-      "id": "P5-M-06-darcy-straight-pipe-head",
-      "roadmapId": "P5-M-06",
-      "sourceUrl": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf",
-      "edition": "US Department of Energy, DOE-HDBK-1012/3-92, Volume 3, Rev. 0",
-      "section": "HT-03, Head Loss, pp. 32–33, Equation 3-14 and worked example.",
-      "verifiedOn": "2026-12-09",
-      "accessedOn": "2026-12-09",
-      "verificationStatus": "independently validated",
-      "readiness": "Straight-pipe calculation evidence ready for integration review.",
-      "applicability": "Distributed friction in a full, constant-ID, round hydronic pipe carrying steady, fully developed, single-phase incompressible flow. Use the Darcy friction factor for the actual operating point.",
-      "formula": "h_f = f_D (L / D) v² / (2 g)",
-      "units": "f_D dimensionless; actual pipe length L and bore D in matching units; mean speed v in ft/s or m/s; gravitational acceleration g in ft/s² or m/s² respectively; h_f in ft or m of flowing liquid.",
-      "limitations": "Supply the Darcy factor independently at each operating condition. The two training cases hold it fixed solely to isolate velocity dependence. Fanning factors require conversion to Darcy factors. Component, equipment, and elevation terms are outside this straight-pipe calculation. The published example supplies f=0.012; its Reynolds-number calculation is outside this validation.",
-      "communityLead": {
-        "url": "https://forum.heatinghelp.com/discussion/109819/100-feet-of-pipe-is-how-much-head",
-        "attribution": "Rocky_3, opening post, May 2007",
-        "report": "Asked how to estimate head for 100 feet of concealed piping including fittings. Only the length motivates the original examples. Bore, velocities and friction factor are assumed training inputs; no universal fittings allowance is adopted."
-      },
-      "corroboration": "US-unit head checked independently in SI via pressure drop = Darcy factor × length/bore × dynamic pressure, then divided by fluid specific weight. The separate handbook example checks the published rounded output.",
-      "tests": [
-        {
-          "input": {
-            "lengthFt": 100,
-            "insideDiameterIn": 1,
-            "velocityFtS": 2,
-            "darcyFactor": 0.025,
-            "gFtS2": 32.174,
-            "checkDensityKgM3": 998
-          },
-          "expected": 1.8648598247031767,
-          "actual": 1.8648598247031765,
-          "pressureDropPa": 5563.0340352,
-          "passed": true
-        },
-        {
-          "input": {
-            "lengthFt": 100,
-            "insideDiameterIn": 1,
-            "velocityFtS": 4,
-            "darcyFactor": 0.025,
-            "gFtS2": 32.174,
-            "checkDensityKgM3": 998
-          },
-          "expected": 7.459439298812707,
-          "actual": 7.459439298812706,
-          "pressureDropPa": 22252.1361408,
-          "passed": true
-        },
-        {
-          "input": {
-            "lengthFt": 100,
-            "insideDiameterIn": 20,
-            "velocityFtS": 5.35,
-            "darcyFactor": 0.012,
-            "gFtS2": 32.17
-          },
-          "basis": "DOE rounded head using its supplied velocity and factor; compare to two decimal places.",
-          "unroundedFt": 0.32030152315822186,
-          "expected": 0.32,
-          "actual": 0.32,
           "passed": true
         }
       ]
@@ -1213,87 +933,13 @@
       }
     },
     {
-      "id": "caleffi-142261a-setting-cv-component-head-2023",
-      "roadmapId": "P5-M-06",
-      "publisher": "Caleffi North America",
-      "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/01250_NA.pdf#page=5",
-      "edition": "Caleffi technical brochure 01250/23 NA, supersedes 01250/16 NA. Nine PDF pages.",
-      "section": "PDF p. 1, Dimensions and Performance; p. 2, operating principle and reference scale; p. 5, 142261A graph and table; p. 6, consolidated Cv table and flow formulas.",
-      "accessedOn": "2026-12-11",
-      "verifiedOn": "2026-12-11",
-      "verificationStatus": "independently validated",
-      "applicability": "Estimate a manual balancing valve pressure drop at the same flow used in a closed hydronic series circuit. This example is only for Caleffi 142261A, 1 in FNPT, at the two published knob positions and for water at the reference density. It is a design-flow training example.",
-      "units": "US gpm, US Cv, differential psi or kPa, fluid density in lb/ft³, head in feet of the flowing liquid. Drawing dimensions are in inches.",
-      "values": {
-        "model": "142261A",
-        "size": "1 in FNPT",
-        "positions": [
-          {
-            "knobPosition": 2,
-            "cv": 2.6
-          },
-          {
-            "knobPosition": 4,
-            "cv": 7.5
-          }
-        ],
-        "waterDensityLbFt3": 62.4
-      },
-      "formula": {
-        "pressure": "Differential pressure (psi) = (actual fluid density / 62.4) × (flow in US gpm / setting-specific Cv)²",
-        "head": "Head (ft) = differential pressure (psi) × 144 / actual fluid density (lb/ft³)"
-      },
-      "corroboration": [
-        "https://www.caleffi.com/sites/default/files/media/external-file/Idronics%2034%20NA.pdf#page=10",
-        "https://www.caleffi.com/sites/default/files/media/file/Idronics_i35_0125-compress_0.pdf#page=44"
-      ],
-      "drawing": {
-        "sourceUrl": "https://www.caleffi.com/sites/default/files/media/external-file/01250_NA.pdf#page=1",
-        "number": "01250/23 NA p. 1, Dimensions, part 142261A. No separate drawing number printed.",
-        "faceToFace": "B is 3 7/16 in between the valve body end faces.",
-        "limits": "The figure gives no final connected pipe cut length, actual NPT engagement or space required for attached test instrument probes.",
-        "inspection": "Downloaded and rendered manufacturer pp. 1, 2, 5 and 6. Detail and combined tables agree on both Cv values. Link only; no figure redistribution permission confirmed."
-      },
-      "fieldUse": "Read the part code and actual knob position. Use its corresponding Cv with the component's flow. For the existing Mechanical circuit head worksheet, enter the calculated pressure drop as a psi component row at that same flow and use the stated fluid density. Verify the installed valve with the manufacturer's instrument procedure when balancing. Avoid counting the valve again if its loss is already included in a measured combined loss.",
-      "fieldObservation": {
-        "sourceUrl": "https://forum.heatinghelp.com/discussion/196423/heating-device-id",
-        "author": "bburd",
-        "date": "2024-02",
-        "reported": "The contributor identified two capped tappings as differential-pressure test points for a balancing valve on a site photograph. The report supplies no verified valve model or setting. The Caleffi publication confirms the method for the specified model."
-      },
-      "limitations": "Examples use the manufacturer's reference-water basis and discrete knob positions. The 142 series sheet states ±15% accuracy; arithmetic precision is for reproducibility. Follow the manufacturer's fluid, viscosity and operating limits. This is neither a pump selection nor a commissioning acceptance criterion.",
-      "readiness": "Mechanical reference handoff for setting-specific valve pressure drop. The current worksheet accepts the pressure loss as a component input; the Cv calculation remains a manual step until an integration release.",
-      "tests": [
-        {
-          "input": "5 US gpm, 62.4 lb/ft³ water, knob 2, Cv 2.6",
-          "expected": 8.534,
-          "actual": 8.534,
-          "passed": true,
-          "independentCheck": "3.698224852 psi, equivalent to 25.498362771 kPa, both give 8.534 ft rounded in the current worksheet component-head helper."
-        },
-        {
-          "input": "5 US gpm, 62.4 lb/ft³ water, knob 4, Cv 7.5",
-          "expected": 1.026,
-          "actual": 1.026,
-          "passed": true,
-          "independentCheck": "0.444444444 psi gives 1.026 ft rounded in the current worksheet component-head helper."
-        },
-        {
-          "input": "142261A B = 3 7/16 in. Convert drawing dimension to mm.",
-          "expected": 87.3125,
-          "actual": 87.3125,
-          "passed": true
-        }
-      ]
-    },
-    {
       "id": "mi-b401-ps-036-b12-spool-bom-rev0",
       "roadmapId": "P3-F-07",
       "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
       "edition": "Drawing PS-036-B-12, revision 0, title-block date 11/05/07 (as printed), Job B401",
       "section": "PDF page 12 of 19, drawing sheet 1 of 1, ISO View, Plan View, Sections A–A and B–B, Bill of Material and title block",
-      "accessedOn": "2026-12-11",
-      "verifiedOn": "2026-12-11",
+      "accessedOn": "2026-12-17",
+      "verifiedOn": "2026-12-17",
       "verificationStatus": "source-checked; original tables visually checked",
       "topicFamily": "Spool material quantities and drawing takeoff",
       "applicability": "Training example for independently reconciling a dimensional offshore utility vessel bilge spool sheet with its material list. This example covers B-12, pipe class 2 on this drawing, only.",
@@ -1406,8 +1052,671 @@
           "expected": "119.75 in versus 119.77 in, 0.02 in difference",
           "actual": "119.75 in versus 119.77 in, 0.02 in difference",
           "passed": true
+        },
+        {
+          "input": "Item 03 fractional label, 9 ft 11 3/4 in, converted to inches",
+          "expected": 119.75,
+          "actual": 119.75,
+          "passed": true
+        },
+        {
+          "input": "Item 03 bracketed label 119.77 in minus the fractional-label total",
+          "expected": 0.02,
+          "actual": 0.02,
+          "passed": true
+        },
+        {
+          "input": "Training only: 119.75 in fixed fitting-face span and an independently specified 1/8 in gap at each end",
+          "expected": 119.5,
+          "actual": 119.5,
+          "passed": true
+        },
+        {
+          "input": "Training only: rebuild the 119.75 in fixed fitting-face span from the calculated cut and both stated gaps",
+          "expected": 119.75,
+          "actual": 119.75,
+          "passed": true
+        },
+        {
+          "input": "Training only: alternate representation 119.77 in with the same assumed fitting-face datums and gaps",
+          "expected": 119.52,
+          "actual": 119.52,
+          "passed": true
+        },
+        {
+          "input": "Training only: convert the 119.50 in calculated cut using 25.4 mm/in",
+          "expected": 3035.3,
+          "actual": 3035.3,
+          "passed": true
+        },
+        {
+          "input": "Actual sheet: controlling label, extension-plane convention and offsets unconfirmed",
+          "expected": "hold for drawing/fit-up clarification",
+          "actual": "hold for drawing/fit-up clarification",
+          "passed": true
+        },
+        {
+          "description": "unequal offsets",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"0.0625\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "119.5625",
+          "actual": "119.5625",
+          "passed": true
+        },
+        {
+          "description": "reversed numeric offsets only",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.0625\", \"endB\": \"0.125\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "119.5625",
+          "actual": "119.5625",
+          "passed": true
+        },
+        {
+          "description": "explicit zero A",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0\", \"endB\": \"0.0625\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "119.6875",
+          "actual": "119.6875",
+          "passed": true
+        },
+        {
+          "description": "explicit zero B",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"0\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "119.625",
+          "actual": "119.625",
+          "passed": true
+        },
+        {
+          "description": "both explicit zero",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0\", \"endB\": \"0\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "119.75",
+          "actual": "119.75",
+          "passed": true
+        },
+        {
+          "description": "unknown A",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": null, \"endB\": \"0.0625\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "hold: invalid/missing length",
+          "actual": "hold: invalid/missing length",
+          "passed": true
+        },
+        {
+          "description": "unknown B",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": null, \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "hold: invalid/missing length",
+          "actual": "hold: invalid/missing length",
+          "passed": true
+        },
+        {
+          "description": "negative offset",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"-0.0625\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "hold: invalid/missing length",
+          "actual": "hold: invalid/missing length",
+          "passed": true
+        },
+        {
+          "description": "nonfinite span",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"0.0625\", \"span\": \"NaN\", \"units\": \"in\"}",
+          "expected": "hold: invalid/missing length",
+          "actual": "hold: invalid/missing length",
+          "passed": true
+        },
+        {
+          "description": "missing span",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"0.0625\", \"span\": null, \"units\": \"in\"}",
+          "expected": "hold: invalid/missing length",
+          "actual": "hold: invalid/missing length",
+          "passed": true
+        },
+        {
+          "description": "zero finished length",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"0.0625\", \"span\": \"0.1875\", \"units\": \"in\"}",
+          "expected": "hold: nonpositive finished length",
+          "actual": "hold: nonpositive finished length",
+          "passed": true
+        },
+        {
+          "description": "negative finished length",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"0.0625\", \"span\": \"0.1\", \"units\": \"in\"}",
+          "expected": "hold: nonpositive finished length",
+          "actual": "hold: nonpositive finished length",
+          "passed": true
+        },
+        {
+          "description": "actual drawing remains unresolved",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": false, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"0.0625\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "hold: unresolved label or datum",
+          "actual": "hold: unresolved label or datum",
+          "passed": true
+        },
+        {
+          "description": "centerline datum unsupported",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"elbow-centerline\", \"endA\": \"0.125\", \"endB\": \"0.0625\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "hold: unresolved label or datum",
+          "actual": "hold: unresolved label or datum",
+          "passed": true
+        },
+        {
+          "description": "double deduction guard",
+          "input": "{\"additionalFittingDeductions\": 9, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"0.0625\", \"span\": \"119.75\", \"units\": \"in\"}",
+          "expected": "hold: possible duplicate fitting deduction",
+          "actual": "hold: possible duplicate fitting deduction",
+          "passed": true
+        },
+        {
+          "description": "unknown unit",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"0.125\", \"endB\": \"0.0625\", \"span\": \"119.75\", \"units\": null}",
+          "expected": "hold: unknown units",
+          "actual": "hold: unknown units",
+          "passed": true
+        },
+        {
+          "description": "equivalent mm inputs",
+          "input": "{\"additionalFittingDeductions\": 0, \"controllingSpanConfirmed\": true, \"datum\": \"fixed-facing-fitting-ends\", \"endA\": \"3.175\", \"endB\": \"1.5875\", \"span\": \"3041.65\", \"units\": \"mm\"}",
+          "expected": "3036.8875",
+          "actual": "3036.8875",
+          "passed": true
+        },
+        {
+          "description": "fractional drawing label",
+          "input": "{\"fraction\": \"3/4\", \"ft\": 9, \"in\": 11}",
+          "expected": 119.75,
+          "actual": 119.75,
+          "passed": true
+        },
+        {
+          "description": "conflicting decimal label",
+          "input": "{\"bracketLabelIn\": \"119.77\", \"fractionLabelIn\": \"119.75\"}",
+          "expected": 0.02,
+          "actual": 0.02,
+          "passed": true
+        },
+        {
+          "description": "exact metric conversion",
+          "input": "{\"cutIn\": \"119.5625\", \"mmPerIn\": \"25.4\"}",
+          "expected": 3036.8875,
+          "actual": 3036.8875,
+          "passed": true
+        },
+        {
+          "description": "mixed fraction representation",
+          "input": "{\"fractionIn\": \"9/16\", \"wholeIn\": 119}",
+          "expected": 119.5625,
+          "actual": 119.5625,
+          "passed": true
+        },
+        {
+          "description": "reassembly",
+          "input": "{\"A\": \"0.125\", \"B\": \"0.0625\", \"cut\": \"119.5625\"}",
+          "expected": 119.75,
+          "actual": 119.75,
+          "passed": true
+        },
+        {
+          "description": "drawing trace BOM tally",
+          "input": "[\"06\", \"01\", \"05\", \"02\", \"05\", \"03\", \"05\", \"04\", \"06\"]",
+          "expected": "4 pipe / 3 elbows / 2 flanges",
+          "actual": "4 pipe / 3 elbows / 2 flanges",
+          "passed": true
+        },
+        {
+          "description": "tape reading remains separate from exact alternate-label example",
+          "input": "{\"exactIn\": \"119.52\", \"incrementIn\": \"1/16\"}",
+          "expected": 119.5,
+          "actual": 119.5,
+          "passed": true
+        },
+        {
+          "description": "bound asymmetric ends",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "119.53125 in; training only",
+          "actual": "119.53125 in; training only",
+          "passed": true
+        },
+        {
+          "description": "other job",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B402\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: target identity mismatch",
+          "actual": "hold: target identity mismatch",
+          "passed": true
+        },
+        {
+          "description": "other spool",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-15\", \"units\": \"in\"}",
+          "expected": "hold: target identity mismatch",
+          "actual": "hold: target identity mismatch",
+          "passed": true
+        },
+        {
+          "description": "other piece",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-04\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: target identity mismatch",
+          "actual": "hold: target identity mismatch",
+          "passed": true
+        },
+        {
+          "description": "wrong A job",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B402\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: end evidence identity mismatch",
+          "actual": "hold: end evidence identity mismatch",
+          "passed": true
+        },
+        {
+          "description": "wrong B spool",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-15\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: end evidence identity mismatch",
+          "actual": "hold: end evidence identity mismatch",
+          "passed": true
+        },
+        {
+          "description": "wrong B piece",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-01\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: end evidence identity mismatch",
+          "actual": "hold: end evidence identity mismatch",
+          "passed": true
+        },
+        {
+          "description": "swapped physical A",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: physical end mismatch",
+          "actual": "hold: physical end mismatch",
+          "passed": true
+        },
+        {
+          "description": "swapped physical B",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: physical end mismatch",
+          "actual": "hold: physical end mismatch",
+          "passed": true
+        },
+        {
+          "description": "unknown physical end",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": null, \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: physical end mismatch",
+          "actual": "hold: physical end mismatch",
+          "passed": true
+        },
+        {
+          "description": "missing source",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: missing end offset source",
+          "actual": "hold: missing end offset source",
+          "passed": true
+        },
+        {
+          "description": "unknown A offset",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": null, \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: missing or invalid offset/span",
+          "actual": "hold: missing or invalid offset/span",
+          "passed": true
+        },
+        {
+          "description": "explicit zero A",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "119.71875 in; training only",
+          "actual": "119.71875 in; training only",
+          "passed": true
+        },
+        {
+          "description": "actual unresolved B12 labels",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": false, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: unresolved controlling span/datum",
+          "actual": "hold: unresolved controlling span/datum",
+          "passed": true
+        },
+        {
+          "description": "negative offset",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"-1\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: missing or invalid offset/span",
+          "actual": "hold: missing or invalid offset/span",
+          "passed": true
+        },
+        {
+          "description": "revision mismatch",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"1\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: end evidence identity mismatch",
+          "actual": "hold: end evidence identity mismatch",
+          "passed": true
+        },
+        {
+          "description": "unconverted mm not inches",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"mm\"}",
+          "expected": "hold: unsupported units for this reference model",
+          "actual": "hold: unsupported units for this reference model",
+          "passed": true
+        },
+        {
+          "description": "both evidence objects swapped",
+          "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+          "expected": "hold: physical end mismatch",
+          "actual": "hold: physical end mismatch",
+          "passed": true
+        },
+        {
+          "description": "numeric sum cannot detect end swap",
+          "input": "\"s-a-b equals s-b-a\"",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "metric exact conversion",
+          "input": "\"119.53125*25.4\"",
+          "expected": 3036.09375,
+          "actual": 3036.09375,
+          "passed": true
+        },
+        {
+          "description": "separate tape display half-up",
+          "input": "\"119.53125 at1/16in\"",
+          "expected": 119.5625,
+          "actual": 119.5625,
+          "passed": true
+        },
+        {
+          "description": "tape difference retained",
+          "input": "\"tape minus exact\"",
+          "expected": 0.03125,
+          "actual": 0.03125,
+          "passed": true
         }
-      ]
+      ],
+      "cutLengthCheck": {
+        "checkedOn": "2026-12-12",
+        "scope": "PS-036-B-12 Rev 0, title-block date 11/05/07 as printed, PDF page 12 of 19, sheet 1 of 1. Plan View item 03, piece B-12-03, 3 in nominal Schedule 80, between two item 05 butt-weld elbows. Training only.",
+        "fieldQuestion": "Where do the two extension lines land, and do they provide enough information to release a cut length for B-12-03?",
+        "drawingObservation": "Both extension lines meet the straight-run joint lines at the curved-to-straight transitions. The top extension line is at the joint below the turn to item 02. The lower extension line is at the joint above the turn to item 04. Neither extension runs to the virtual intersection of the two elbow centerlines.",
+        "measurementMethod": "Trace the item 03 centerline and mark the upper and lower joint lines from the plan view. Confirm with the shop drawing or detail what physical face each extension represents. Use the resolved axial distance between the two specified planes and locate each pipe-end face from its own plane.",
+        "formula": "For two reference planes that enclose the finished pipe, cut length in = resolved plane-to-plane span in − End A inward offset in − End B inward offset in. The offsets equal the specified root openings only if the two planes are confirmed as the fixed facing fitting-end faces. Set End A at the upper joint and End B at the lower joint for this example. Both offsets are positive into the span.",
+        "handling": "Hold B-12-03 as an unresolved cut. The mixed-fraction label is 119.75 in and the decimal label is 119.77 in. Confirm the controlling value and how each extension relates to the fitting and pipe end faces. Obtain the approved fit-up requirements for both ends. Applying elbow center-to-end deductions again to this depicted joint-to-joint dimension would double-count geometry already outside the dimension. Keep any cut or machining allowance separate from the finished pipe length.",
+        "exampleBoundary": "Using 119.75 in as a hypothetical fixed fitting-face span and 1/8 in as a hypothetical gap at each end gives 119.50 in. These inputs are training assumptions and do not come from this drawing or a WPS. No actual cut or job tolerance was verified.",
+        "conversionSource": {
+          "sourceUrl": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB_130_Full-Document-20251223.pdf#page=102",
+          "edition": "NIST Handbook 130, 2026",
+          "section": "UPLR Appendix A, SI/U.S. Customary Units, length conversion",
+          "scope": "1 in = 25.4 mm exactly."
+        },
+        "fieldLead": {
+          "sourceUrl": "https://www.reddit.com/r/pipefitter/comments/1vhh1zj/built_a_pipefitter_reference_calculator_app_every/",
+          "accessedOn": "2026-12-12",
+          "reported": "The contributor reported updating a cut diagram to display the root-gap selection, including explicit zero, after feedback about silent assumptions.",
+          "use": "Prompts explicit per-end inputs and an unknown state. Forum settings are not used for fit-up."
+        },
+        "handoff": "For the stand-alone fabrication training example, expose the two drawing labels, the end locations and the hold for clarification. Do not populate a cut sheet from the hypothetical result."
+      },
+      "review20261216": {
+        "objective": "P3-F-07 morning depth: repair existing PR #128 independent validation for unequal End A/End B offsets, explicit zero and unresolved drawing inputs.",
+        "sourceAccess": {
+          "publisher": "Fisheries and Marine Institute of Memorial University of Newfoundland",
+          "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+          "drawingNumber": "PS-036-B-12",
+          "revision": "0",
+          "dateAsPrinted": "11/05/07",
+          "sheet": "1 of 1",
+          "pdfPage": "12 of 19",
+          "units": "ft/in and bracketed decimal inch labels; 3-inch nominal Schedule80 pipe",
+          "actualInspection": "Original publisher PDF reopened, downloaded, page12 rendered and visually inspected 2026-12-16: ISO, plan, sections, BOM and title block. Source hash matches prior handoff.",
+          "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+          "applicability": "B401 bilge training spool only, blank approval field, N.T.S.; no job cut authorization.",
+          "reuse": "No redistribution license verified. Link only; no source sheet reproduced."
+        },
+        "drawingCheck": "Re-traced 06-01-05-02-05-03-05-04-06 against BOM: four pipe pieces, three elbows and two flanges. Rechecked conflicting item03 labels 9ft11-3/4in and [119.77]. Physical extension-plane convention, controlling label and actual per-end fit-up offsets remain unresolved for production. No dimensions inferred by scaling.",
+        "conversionSourceRecheck": {
+          "url": "https://www.nist.gov/system/files/documents/2025/12/23/2026_HB_130_Full-Document-20251223.pdf#page=102",
+          "edition": "NIST Handbook130-2026, December2025 publication",
+          "section": "PDFp102, printedp95, UPLR AppendixA length table; PDFp106, printedp98 AppendixB conversion example",
+          "finding": "1inch=2.54cm exactly, hence25.4mm/in. Used for dimensional arithmetic only, not job dimensional precedence or tolerance."
+        },
+        "formulaContract": {
+          "formula": "C=S-a-b for confirmed enclosing fixed facing fitting-end planes. S is resolved axial span, a/b independently specified nonnegative inward end offsets.",
+          "orientation": "For this training record EndA is the upper joint at item02 turn; EndB the lower joint at item04 turn. Swapping numeric offsets leaves total length equal but must not silently rename their physical ends.",
+          "unknowns": "Unknown controlling span, reference plane or offset stays held. Explicit0 is a known input and is distinct from missing. Positive finished length required.",
+          "noDoubleTakeoff": "Do not subtract elbow center-to-end takeoffs again from a confirmed fitting-face span. The model rejects additional fitting deductions in that datum mode; other datum modes require their own reviewed equations.",
+          "stockAndRounding": "Finished length excludes separately reviewed stock/kerf/machining allowances. Keep exact result and rounded tape reading distinct. No tape increment implies a permissible job tolerance."
+        },
+        "workedExample": "Training only: hypothetical fixed facing fitting-end span119.75in, upper EndA0.125in, lower EndB0.0625in =>119.5625in (119 9/16 in) =3036.8875mm. Reassembly119.5625+0.125+0.0625=119.75in. The source provides no approval for these assumed offsets. Actual B-12-03 remains held.",
+        "executedChecks": {
+          "count": 24,
+          "passed": 24,
+          "method": "Python Decimal subtraction and exact Fraction cross-check on valid cut cases; reassembly; exact inch/mm conversion; explicit expected outcomes for unknown/invalid inputs; Counter tally from drawing trace.",
+          "reproductionPython": "import json,copy\nfrom decimal import Decimal,InvalidOperation\nfrom fractions import Fraction\nfrom collections import Counter\nfrom pathlib import Path\n\ndef calculate(q):\n    if q.get('datum')!='fixed-facing-fitting-ends' or q.get('controllingSpanConfirmed') is not True:\n        return 'hold: unresolved label or datum'\n    if q.get('additionalFittingDeductions')!=0:\n        return 'hold: possible duplicate fitting deduction'\n    if q.get('units') not in ['in','mm']:\n        return 'hold: unknown units'\n    try:\n        values=[Decimal(str(q.get(k))) for k in ['span','endA','endB']]\n        if not all(x.is_finite() for x in values) or values[0]<=0 or min(values[1:])<0:\n            return 'hold: invalid/missing length'\n    except InvalidOperation:\n        return 'hold: invalid/missing length'\n    span,a,b=values\n    cut=span-a-b\n    if cut<=0: return 'hold: nonpositive finished length'\n    # Independently reconstruct the difference using rational arithmetic, then reassemble.\n    assert Fraction(str(cut))==Fraction(str(span))-Fraction(str(a))-Fraction(str(b))\n    assert cut+a+b==span\n    return str(cut.normalize())\n\nbaseline={'datum':'fixed-facing-fitting-ends','controllingSpanConfirmed':True,'additionalFittingDeductions':0,'units':'in','span':'119.75','endA':'0.125','endB':'0.0625'}\nspecs=[\n ('unequal offsets',{},'119.5625'),\n ('reversed numeric offsets only',{'endA':'0.0625','endB':'0.125'},'119.5625'),\n ('explicit zero A',{'endA':'0'},'119.6875'),\n ('explicit zero B',{'endB':'0'},'119.625'),\n ('both explicit zero',{'endA':'0','endB':'0'},'119.75'),\n ('unknown A',{'endA':None},'hold: invalid/missing length'),\n ('unknown B',{'endB':None},'hold: invalid/missing length'),\n ('negative offset',{'endB':'-0.0625'},'hold: invalid/missing length'),\n ('nonfinite span',{'span':'NaN'},'hold: invalid/missing length'),\n ('missing span',{'span':None},'hold: invalid/missing length'),\n ('zero finished length',{'span':'0.1875'},'hold: nonpositive finished length'),\n ('negative finished length',{'span':'0.1'},'hold: nonpositive finished length'),\n ('actual drawing remains unresolved',{'controllingSpanConfirmed':False},'hold: unresolved label or datum'),\n ('centerline datum unsupported',{'datum':'elbow-centerline'},'hold: unresolved label or datum'),\n ('double deduction guard',{'additionalFittingDeductions':9},'hold: possible duplicate fitting deduction'),\n ('unknown unit',{'units':None},'hold: unknown units'),\n ('equivalent mm inputs',{'units':'mm','span':'3041.65','endA':'3.175','endB':'1.5875'},'3036.8875'),\n]\nresults=[]\ndef add(name,inputs,expected,actual):\n    results.append(dict(description=name,input=json.dumps(inputs,sort_keys=True),expected=expected,actual=actual,passed=expected==actual))\nfor name,change,expected in specs:\n    q={**baseline,**change}; add(name,q,expected,calculate(q))\nadd('fractional drawing label',{'ft':9,'in':11,'fraction':'3/4'},119.75,float(Fraction(9*12+11)+Fraction(3,4)))\nadd('conflicting decimal label',{'fractionLabelIn':'119.75','bracketLabelIn':'119.77'},0.02,float(Decimal('119.77')-Decimal('119.75')))\nadd('exact metric conversion',{'cutIn':'119.5625','mmPerIn':'25.4'},3036.8875,float(Decimal('119.5625')*Decimal('25.4')))\nadd('mixed fraction representation',{'wholeIn':119,'fractionIn':'9/16'},119.5625,float(Fraction(119)+Fraction(9,16)))\nadd('reassembly',{'cut':'119.5625','A':'0.125','B':'0.0625'},119.75,float(Decimal('119.5625')+Decimal('0.125')+Decimal('0.0625')))\ntrace=['06','01','05','02','05','03','05','04','06']; tally=Counter(trace)\nadd('drawing trace BOM tally',trace,'4 pipe / 3 elbows / 2 flanges',f\"{sum(tally[x] for x in ['01','02','03','04'])} pipe / {tally['05']} elbows / {tally['06']} flanges\")\nadd('tape reading remains separate from exact alternate-label example',{'exactIn':'119.52','incrementIn':'1/16'},119.5,float(Fraction(round(Fraction('119.52')*16),16)))\nassert all(t['passed'] for t in results)\nPath('b12-end-offset-results.json').write_text(json.dumps(results,indent=2)+'\\n')\nprint(f'{len(results)}/{len(results)} independent cut-length, reassembly, unit, hold and BOM checks passed; actual B-12-03 cut unresolved.')\n",
+          "command": "Save reproductionPython as b12-end-offset-check.py; run python b12-end-offset-check.py. Python standard library only.",
+          "coverage": "17 numerical/hold scenarios plus fractional-label conversion, label discrepancy, metric conversion, mixed-fraction representation, reassembly, BOM tally and separate tape-rounding check.",
+          "priorExamples": "All13 prior examples retained; this run does not claim their complete suite was rerun. Some label arithmetic is intentionally rechecked within the24 current cases.",
+          "limits": "Independent research model only, no app/browser/phone/offline/physical-device tests or actual cut release."
+        },
+        "fieldLeadRecheck": {
+          "url": "https://www.reddit.com/r/pipefitter/comments/1vhh1zj/built_a_pipefitter_reference_calculator_app_every/",
+          "accessedOn": "2026-12-16",
+          "contributor": "u/Peabody66 response in public thread",
+          "reported": "Contributor reported displaying the selected root gap even when zero and discussed a future per-end toggle. Public rendering supplies relative timestamps; exact post date not independently resolved.",
+          "independentUse": "Motivates explicit zero/unknown/per-end tests. No suggested forum gap, product dimension, source-verification or app-quality claim adopted. All training gaps are labeled assumptions."
+        },
+        "originalFieldChecklist": [
+          "Match drawing, revision, spool and piece mark before measuring.",
+          "Mark the two reference planes and label upperA/lowerB; resolve both printed labels with the responsible drawing authority.",
+          "Record each end offset separately with its physical datum and fit-up source; preserve explicit0 and unknown states.",
+          "Reassemble C+a+b to the controlling span and retain exact/conversion/rounded display values separately.",
+          "Keep unresolved cuts out of production saw lists. Retain the original BOM, marked datum review and release decision."
+        ],
+        "preservation": "Existing main fabrication/mechanical records and backlog remain unchanged except this existing stable record, reconciled from #128. Preserve six main examples plus seven prior handoff examples, all source discrepancies and drawing rights limits. No app/control/cache or user-record edits.",
+        "intendedConsumer": "Original read-only fabrication reference/training card; integration may later publish reviewed per-end cut evidence to existing tools. Do not fill a production cut sheet from hypothetical results.",
+        "integrationAcceptance": "Review current head and drawing, retain conflict/hold, test unequal end values, explicit0 versus missing, unit conversion, end identity and offline reopening under intended job/spool/piece mark without changing saved records. Require both exact-head CI logs and normal expected-head merge/push/live gates.",
+        "state": "Submitted research repair, not merged/live/offline-tested. Existing #128 reused; one objective."
+      },
+      "review20261217": {
+        "objective": "P3-F-07 morning depth: repair existing PR128 evidence binding for physical EndA/EndB; equal cut totals cannot validate swapped end assignments.",
+        "topicFamily": "Fitting-to-fitting cut measurement, piece/end identity and provenance.",
+        "fieldQuestion": "Does an unchanged total length establish that unequal allowances belong to the correct ends of the intended piece?",
+        "sourceAccess": {
+          "publisher": "Fisheries and Marine Institute of Memorial University of Newfoundland",
+          "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+          "drawingNumber": "PS-036-B-12",
+          "revision": "0",
+          "dateAsPrinted": "11/05/07",
+          "sheet": "1 of 1",
+          "pdfPage": "12 of 19",
+          "units": "ft/in and bracketed decimal inch labels; 3-inch nominal Schedule80 pipe",
+          "actualInspection": "Original publisher PDF reopened/downloaded2026-12-17,19pages confirmed,SHA256 matches prior. Page12 rendered at2000pixels and actual ISO,plan,sections,BOM,title inspected. Plan upper turn connects item02 to03; lower turn connects03to04. EndA/EndB are original training labels, not printed labels.",
+          "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+          "applicability": "B401 bilge training spool only, blank approval field, N.T.S.; no job cut authorization.",
+          "reuse": "Link only, no redistribution permission verified; publisher training example, approval blank,N.T.S."
+        },
+        "drawingCheck": "PS-036-B-12 Rev0,11/05/07asprinted,sheet1/1,PDF12/19,B401,BILGE,B-12,NPS3SCH80. Drawing BOM4pipe/3elbows/2RFSOflanges. Item03 physical end adjacency confirmed across views.119.75fractional vs119.77bracketed labels remain unresolved; no actual gap/offset/cut/tolerance inferred.",
+        "sourceLimits": "No source sheet reproduction, shop approval or qualified WPS supplied. No scaled measurements. Source lacks finalcutlengths, actual fitting takeoffs/per-end fit-up/kerf. One original training example, not production instruction.",
+        "conversionSource": {
+          "url": "https://www.nist.gov/pml/owm/si-units-length",
+          "edition": "NIST SI Units–Length, updatedSeptember19,2025, accessedDecember17,2026",
+          "section": "FAQ: When did the metric redefinition of the inch occur?",
+          "finding": "Actual primary HTML says inch exactly25.4mm. No fabrication tolerance inferred."
+        },
+        "communityRecheck": {
+          "url": "https://www.reddit.com/r/pipefitter/comments/1vhh1zj/built_a_pipefitter_reference_calculator_app_every/",
+          "contributor": "u/Peabody66, response to chewster91 in public thread",
+          "reported": "Contributor reported displaying chosen root gap even at zero, distinguishing never-chosen from chosen-zero, and discussing per-end controls. Actual post reopenedDecember17; relative timestamps shown, exact publication date unverified.",
+          "independentUse": "Only traceability motivation. No forum recommended gap or verification/product-quality claim adopted. Swapped evidence arithmetic checked independently; all offsets synthetic."
+        },
+        "evidenceContract": {
+          "identity": "Require reviewed job,spool,piece,drawing,revision on target and both end evidence objects. EndA=upper item02-turn joint;EndB=lower item04-turn joint for item03 in this original training convention. A/B labels are not universal plant directions.",
+          "offsets": "Each offset retains physical end,source reference,units and known value. Explicitzero distinct from missing. For confirmed fixed-facing-fitting-end planes only C=S-a-b; no extra elbow deduction. Actualsource controlling label/datum/offset remains unresolved.",
+          "newGap": "Commutativity makes s-a-b=s-b-a. Equal final number cannot prove correct physical end attribution. Swapping end evidence objects must hold even while the scalar cut is equal.",
+          "limits": "Exact IDs in synthetic model demonstrate presence/matching only; no actual field identity, truth of claimed source,authorization or physical orientation verified. Merely swapping numbers under unchanged tags cannot be detected without reviewed underlying evidence. Original schema, not manufacturer/code requirement."
+        },
+        "workedExample": {
+          "inputs": "Training only: hypothetical resolved fixed-fitting-face span119.75in; upperA3/16in,lowerB1/32in.",
+          "expectedActual": "119.53125in=119 17/32in=3036.09375mm. Same total after numeric swap, but reversed physical-end evidence objects hold. Reassembly C+a+b=S exact.",
+          "tape": "At1/16in with explicitly chosen half-up display rounding,119.53125in→119.5625in(119 9/16in), difference+0.03125in. Rounded tape display is not exactcut or jobtolerance. No saw-list release."
+        },
+        "execution": {
+          "command": "Save reproductionPython as end-identity-check.py; python end-identity-check.py",
+          "actual": "22/22 synthetic checksPASS; Fraction subtraction/reassembly cross-checked with Decimal on valid cases. Prior37examples preserved unchanged, not counted as rerun.",
+          "limits": "Reference evidence model only, no app/phone/offline tests.",
+          "results": [
+            {
+              "description": "bound asymmetric ends",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "119.53125 in; training only",
+              "actual": "119.53125 in; training only",
+              "passed": true
+            },
+            {
+              "description": "other job",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B402\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: target identity mismatch",
+              "actual": "hold: target identity mismatch",
+              "passed": true
+            },
+            {
+              "description": "other spool",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-15\", \"units\": \"in\"}",
+              "expected": "hold: target identity mismatch",
+              "actual": "hold: target identity mismatch",
+              "passed": true
+            },
+            {
+              "description": "other piece",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-04\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: target identity mismatch",
+              "actual": "hold: target identity mismatch",
+              "passed": true
+            },
+            {
+              "description": "wrong A job",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B402\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: end evidence identity mismatch",
+              "actual": "hold: end evidence identity mismatch",
+              "passed": true
+            },
+            {
+              "description": "wrong B spool",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-15\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: end evidence identity mismatch",
+              "actual": "hold: end evidence identity mismatch",
+              "passed": true
+            },
+            {
+              "description": "wrong B piece",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-01\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: end evidence identity mismatch",
+              "actual": "hold: end evidence identity mismatch",
+              "passed": true
+            },
+            {
+              "description": "swapped physical A",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: physical end mismatch",
+              "actual": "hold: physical end mismatch",
+              "passed": true
+            },
+            {
+              "description": "swapped physical B",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: physical end mismatch",
+              "actual": "hold: physical end mismatch",
+              "passed": true
+            },
+            {
+              "description": "unknown physical end",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": null, \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: physical end mismatch",
+              "actual": "hold: physical end mismatch",
+              "passed": true
+            },
+            {
+              "description": "missing source",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: missing end offset source",
+              "actual": "hold: missing end offset source",
+              "passed": true
+            },
+            {
+              "description": "unknown A offset",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": null, \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: missing or invalid offset/span",
+              "actual": "hold: missing or invalid offset/span",
+              "passed": true
+            },
+            {
+              "description": "explicit zero A",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "119.71875 in; training only",
+              "actual": "119.71875 in; training only",
+              "passed": true
+            },
+            {
+              "description": "actual unresolved B12 labels",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": false, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: unresolved controlling span/datum",
+              "actual": "hold: unresolved controlling span/datum",
+              "passed": true
+            },
+            {
+              "description": "negative offset",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"-1\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: missing or invalid offset/span",
+              "actual": "hold: missing or invalid offset/span",
+              "passed": true
+            },
+            {
+              "description": "revision mismatch",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"1\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: end evidence identity mismatch",
+              "actual": "hold: end evidence identity mismatch",
+              "passed": true
+            },
+            {
+              "description": "unconverted mm not inches",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"mm\"}",
+              "expected": "hold: unsupported units for this reference model",
+              "actual": "hold: unsupported units for this reference model",
+              "passed": true
+            },
+            {
+              "description": "both evidence objects swapped",
+              "input": "{\"A\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.03125\", \"physicalEnd\": \"lower-item04-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved lower-end detail\", \"spool\": \"B-12\"}, \"B\": {\"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"offset\": \"0.1875\", \"physicalEnd\": \"upper-item02-turn\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"source\": \"TRAIN approved upper-end detail\", \"spool\": \"B-12\"}, \"controllingSpanConfirmed\": true, \"drawing\": \"PS-036-B-12\", \"job\": \"B401\", \"piece\": \"B-12-03\", \"revision\": \"0\", \"span\": \"119.75\", \"spool\": \"B-12\", \"units\": \"in\"}",
+              "expected": "hold: physical end mismatch",
+              "actual": "hold: physical end mismatch",
+              "passed": true
+            },
+            {
+              "description": "numeric sum cannot detect end swap",
+              "input": "\"s-a-b equals s-b-a\"",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "description": "metric exact conversion",
+              "input": "\"119.53125*25.4\"",
+              "expected": 3036.09375,
+              "actual": 3036.09375,
+              "passed": true
+            },
+            {
+              "description": "separate tape display half-up",
+              "input": "\"119.53125 at1/16in\"",
+              "expected": 119.5625,
+              "actual": 119.5625,
+              "passed": true
+            },
+            {
+              "description": "tape difference retained",
+              "input": "\"tape minus exact\"",
+              "expected": 0.03125,
+              "actual": 0.03125,
+              "passed": true
+            }
+          ],
+          "reproductionPython": "import copy,json\nfrom decimal import Decimal\nfrom fractions import Fraction as F\nfrom pathlib import Path\n\ntarget=dict(job='B401',spool='B-12',piece='B-12-03',drawing='PS-036-B-12',revision='0')\nends={'A':'upper-item02-turn','B':'lower-item04-turn'}\ndef screen(q):\n    if q.get('units')!='in': return 'hold: unsupported units for this reference model'\n    if any(q.get(k)!=v for k,v in target.items()): return 'hold: target identity mismatch'\n    for label,physical in ends.items():\n        e=q.get(label)\n        if not isinstance(e,dict) or any(e.get(k)!=v for k,v in target.items()):\n            return 'hold: end evidence identity mismatch'\n        if e.get('physicalEnd')!=physical: return 'hold: physical end mismatch'\n        if not isinstance(e.get('source'),str) or not e['source'].strip(): return 'hold: missing end offset source'\n    if q.get('controllingSpanConfirmed') is not True: return 'hold: unresolved controlling span/datum'\n    try:\n        s,a,b=[F(str(v)) for v in [q.get('span'),q['A'].get('offset'),q['B'].get('offset')]]\n    except (ValueError,ZeroDivisionError): return 'hold: missing or invalid offset/span'\n    if s<=0 or a<0 or b<0 or s-a-b<=0: return 'hold: missing or invalid offset/span'\n    c=s-a-b\n    assert c+a+b==s\n    assert F(str(Decimal(str(q['span']))-Decimal(str(q['A']['offset']))-Decimal(str(q['B']['offset']))))==c\n    return str(float(c))+' in; training only'\n\nB=dict(target,units='in',span='119.75',controllingSpanConfirmed=True,A=dict(target,physicalEnd=ends['A'],offset='0.1875',source='TRAIN approved upper-end detail'),B=dict(target,physicalEnd=ends['B'],offset='0.03125',source='TRAIN approved lower-end detail'))\nspecs=[('bound asymmetric ends',{},'119.53125 in; training only'),('other job',{'job':'B402'},'hold: target identity mismatch'),('other spool',{'spool':'B-15'},'hold: target identity mismatch'),('other piece',{'piece':'B-12-04'},'hold: target identity mismatch'),('wrong A job',{'A.job':'B402'},'hold: end evidence identity mismatch'),('wrong B spool',{'B.spool':'B-15'},'hold: end evidence identity mismatch'),('wrong B piece',{'B.piece':'B-12-01'},'hold: end evidence identity mismatch'),('swapped physical A',{'A.physicalEnd':ends['B']},'hold: physical end mismatch'),('swapped physical B',{'B.physicalEnd':ends['A']},'hold: physical end mismatch'),('unknown physical end',{'A.physicalEnd':None},'hold: physical end mismatch'),('missing source',{'B.source':''},'hold: missing end offset source'),('unknown A offset',{'A.offset':None},'hold: missing or invalid offset/span'),('explicit zero A',{'A.offset':'0'},'119.71875 in; training only'),('actual unresolved B12 labels',{'controllingSpanConfirmed':False},'hold: unresolved controlling span/datum'),('negative offset',{'B.offset':'-1'},'hold: missing or invalid offset/span')]\nspecs.extend([('revision mismatch',{'B.revision':'1'},'hold: end evidence identity mismatch'),('unconverted mm not inches',{'units':'mm'},'hold: unsupported units for this reference model')])\nresults=[]\ndef add(name,inputs,expected,actual): results.append(dict(description=name,input=json.dumps(inputs,sort_keys=True),expected=expected,actual=actual,passed=expected==actual))\nfor name,changes,expected in specs:\n    q=copy.deepcopy(B)\n    for k,v in changes.items():\n        parts=k.split('.')\n        if len(parts)==2:q[parts[0]][parts[1]]=v\n        else:q[k]=v\n    add(name,q,expected,screen(q))\nq=copy.deepcopy(B);q['A'],q['B']=q['B'],q['A']\nadd('both evidence objects swapped',q,'hold: physical end mismatch',screen(q))\nc=F('119.75')-F('0.1875')-F('0.03125')\nadd('numeric sum cannot detect end swap','s-a-b equals s-b-a',True,c==F('119.75')-F('0.03125')-F('0.1875'))\nadd('metric exact conversion','119.53125*25.4',3036.09375,float(c*F('25.4')))\n# Exact half-increment rounds upward by explicit display convention, not job tolerance.\nt=c*16;nearest=(t.numerator*2+t.denominator)//(2*t.denominator)\nadd('separate tape display half-up','119.53125 at1/16in',119.5625,float(F(nearest,16)))\nadd('tape difference retained','tape minus exact',0.03125,float(F(nearest,16)-c))\nassert all(r['passed'] for r in results)\nPath('/tmp/f07/results.json').write_text(json.dumps(results,indent=2))\nprint(json.dumps(dict(passed=len(results),total=len(results),cutIn=float(c),cutMm=float(c*F('25.4')))))\n"
+        },
+        "originalChecklist": [
+          "Match job/spool/piece/drawing/revision before reading cut arithmetic.",
+          "Mark physicalA/B ends on an original sketch or approved drawing and bind each source allowance separately.",
+          "Retain exact value,units,source and known/unknown state at each physical end; record explicitzero.",
+          "Reject mismatched end evidence before calculating, even if total length stays identical.",
+          "Retain exactcut,roundeddisplay and roundingrule separately; keep actualdrawing conflicts held for responsible review."
+        ],
+        "preservation": "Only existing stable record updated from PR128 on currentmain; preserve19mainrecords/emptybacklog,37earliercases/reviews, drawingBOM/labels/sourceaccess limits. No app/control/cache/user-record changes.",
+        "intendedConsumer": "Read-only fabrication training/reference and future per-end evidence review. Existing app has cut-end save tests, but this research does not claim implementation of record binding or test those flows. Integration must verify job/spool/piece/end/source mapping and exact-vs-tape values offline with saved-record preservation.",
+        "state": "Submitted research correction; not merged/live/offline-tested."
+      }
     },
     {
       "id": "bray-30-31-nps4-disc-fit-201903",
@@ -1519,140 +1828,1445 @@
       ]
     },
     {
-      "id": "P5-M-11-condensate-flash-mass-fraction",
-      "roadmapId": "P5-M-11",
-      "type": "Steam and condensate field calculation",
-      "sourceUrl": "https://www.tlv.com/steam-info/steam-theory/steam-basics/flash-steam",
-      "section": "TLV, What causes Flash Steam? and Calculating the % Flash Steam Generated. Spirax Sarco, Examples 14.6.1 and 14.6.3; Fundamentals of Steam Quick Start Guide, PDF p. 7.",
-      "edition": "Undated publisher web notes and Spirax quick-start guide steam-table extract, accessed 2026-12-10.",
-      "accessedOn": "2026-12-10",
-      "verifiedOn": "2026-12-10",
+      "id": "psi-16-air-01-r1-flange-hole-tally",
+      "roadmapId": "P3-F-05",
+      "type": "drawing-based training check",
+      "sourceUrl": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+      "section": "Piping Service Inc., sheet 1 of 1. A105 flange items 5–7, expansion joints 15–17 and gaskets 18–20. Trace the callouts to the 12 in continuation at control 16.",
+      "edition": "Sample spool 16-AIR-01, job 10-070, control 15, revision 1. Drawn 2010-05-11 per title block.",
+      "accessedOn": "2026-12-21",
+      "verifiedOn": "2026-12-21",
       "verificationStatus": "source-checked",
-      "units": {
-        "enthalpy": "kJ/kg consistently throughout",
-        "pressureInExample": "bar gauge, as labeled by publisher",
-        "massFlow": "kg/h or lb/h",
-        "fraction": "kg flash vapor per kg inlet liquid; multiply by 100 for % by mass"
-      },
-      "applicability": "Preliminary flash-vapor estimate for a liquid condensate stream throttled to a known lower pressure. Assumes negligible heat/work and kinetic/potential-energy change across the restriction and equilibrium at the outlet pressure. Obtain inlet liquid enthalpy from actual state; saturation at inlet pressure applies only when the liquid is saturated.",
-      "formula": {
-        "fraction": "x = (h_in - h_f,out) / h_fg,out",
-        "flashMassRate": "m_flash = x × m_in",
-        "remainingLiquidRate": "m_liquid = (1 - x) × m_in",
-        "variables": "h_in is inlet liquid specific enthalpy. h_f,out is saturated-liquid enthalpy and h_fg,out is latent enthalpy at the outlet pressure. m_in is the condensate mass rate.",
-        "bounds": "For h_in ≤ h_f,out, there is zero equilibrium flash vapor; reject invalid latent heat or negative mass flow. Use the mixture equation within the liquid–vapor region. A value above 1 calls for state/input review rather than a liquid-condensate estimate."
-      },
-      "fieldQuestion": "How much flash vapor can hot condensate produce at a receiver, and can a visible plume identify a leaking trap?",
+      "units": "Drawing lengths in feet and inches. NPS in nominal inches. Bolt circle diameters in inches. Count holes per listed flange.",
+      "applicability": "Training comparison for the five A105 Class 150 raised-face slip-on flanges only, assuming the B16.5 pattern below. The sheet does not specify a B16.5 edition or dimension the drilling. Confirm the piping specification and mating equipment before applying a pattern.",
+      "fieldQuestion": "How many bolt holes do the five listed flanges have under this pattern, and is that enough information to order studs?",
+      "formula": "Sum flange quantity times holes per flange for each size. Items 5, 6 and 7 contribute 32 + 24 + 12 = 68 holes. The number of studs to order remains unknown.",
       "fieldChecklist": [
-        "Record the inlet liquid temperature and pressure, the receiver or local discharge pressure, and the condensate mass flow. Keep gauge and absolute pressure references explicit when selecting steam-table properties.",
-        "If liquid reaches the trap below saturation temperature, use its actual enthalpy. At a known outlet pressure, compute the theoretical fraction and multiply by measured or estimated condensate mass rate.",
-        "Compare the estimate with operating load and use the facility's approved trap-testing method to check for live steam passing. A plume alone cannot identify its source."
+        "Mark the two item 5 flanges at joint 15, the two item 6 flanges at joint 16 and the single item 7 flange at joint 17. Follow the continuation before counting the far side.",
+        "Check size, class, facing, bolt circle and hole count against approved mating details. Keep the two gaskets of each size on a separate list. Using six gaskets as six listed flanges would add 12 unsupported holes.",
+        "Count each bolted interface once. Check the expansion-joint submittals, hardware supply split and approved bolting schedule for fastener type, grade, grip and length before ordering. Retain the marked sheet and mating detail revisions."
       ],
-      "corroboration": [
-        "https://www.spiraxsarco.com/learn-about-steam/condensate-recovery/flash-steam",
-        "https://content.spiraxsarco.com/-/media/spiraxsarco/opco/gb/promo/campaign-documents/fundamentals_of_steam_quick_start_guide.ashx?rev=8302c8c509c44636bb3062cc292e922e#page=7"
+      "corroboration": "Texas Flange and Coastal Flange agree on all three hole counts and bolt circles. An independent callout count gives 16 + 16 + 12 + 12 + 12 = 68. No bolting line appears on the sample material list.",
+      "evidence": [
+        {
+          "sourceUrl": "https://texasflange.com/wp-content/uploads/2026/06/catalog-v5.1.pdf#page=3",
+          "edition": "Texas Flange Product Catalog, cover version 5.6 despite filename, date unconfirmed",
+          "section": "Page 3, ANSI B16.5 Class 150 Forged Flanges, NPS 12, 14 and 16, number of holes and bolt circle diameter."
+        },
+        {
+          "sourceUrl": "https://catalog.coastalflange.com/Asset/150-SO.pdf#page=1",
+          "edition": "Coastal Flange, undated sheet",
+          "section": "Page 1, ANSI B16.5 Class 150 Slip-On Flanges, NPS 12, 14 and 16, Number of Holes and Bolt Circle (C)."
+        }
       ],
-      "evidence": "TLV states the throttling enthalpy balance and distinguishes a flash plume from a proven live-steam leak. Spirax example 14.6.1 provides 721, 419 and 2257 kJ/kg for the 7 barg to nominal atmosphere case. Example 14.6.3 provides 505 and 2201 kJ/kg outlet properties at 1 barg. Its quick-start steam table p. 7 gives 506 kJ/kg at 1 barg. Carry the two source inputs separately.",
       "communityLead": {
-        "sourceUrl": "https://forum.heatinghelp.com/discussion/199196/steam-coming-out-of-condensate-vent",
-        "section": "Opening post by joshua2002, December 2024",
-        "observation": "The contributor reported a visible discharge at the condensate vessel vent after a leak repair. This motivates a screening calculation; the post does not establish receiver pressure, condensate rate or a cause."
+        "sourceUrl": "https://forums.autodesk.com/t5/autocad-plant-3d-forum/bolts-missing-on-isometric-drawings/td-p/11382379",
+        "section": "Autodesk AutoCAD Plant 3D forum, Bolts missing on Isometric drawings, message 1, 2022-08-25",
+        "reported": "vince_pascua reported a bolt present in the model and PCF but absent from the isometric annotation and BOM. This motivates checking for omitted hardware. The cause on the sample sheet is unknown."
       },
-      "access": "TLV original article and Spirax original quick-start table inspected. Spirax example page was available as indexed publisher text; separate targeted Find reported inaccessible and direct shell fetch returned HTTP 403. Sources are linked, with original explanations and no copied illustrations.",
-      "limitations": "The condensate mass rate and flash-vapor mass rate are not vent, trap or pipe sizing. Outlet pressure is an input, not a recommendation to pressurize a receiver. Mixed steam/water at the inlet, live-steam bypass, air, heat loss and non-equilibrium effects require separate evaluation. The atmospheric example uses the publisher's nominal atmospheric conditions.",
-      "readiness": "Ready for review as a source-linked worked field reference. Application publication requires separate integration and browser verification.",
+      "access": "Public publisher sheets reviewed 2026-12-12. Link only. Reproduction rights unconfirmed.",
+      "limitations": "Hole diameters for NPS 14 and 16 display as 1.12 in in Texas and 1.13 in in Coastal. Keep both readings out of drilling decisions. No template, orientation, mating hardware or stud quantity inferred.",
+      "readiness": "Conditional training evidence only; physical face identity, complete mating inventory and approved hardware remain required. See faceIdentityReview20261221; do not populate a purchase list from component holes or synthetic locations.",
       "workedTests": [
         {
-          "description": "Flash % by mass and kg/h at nominal atmospheric outlet",
+          "description": "Texas vs Coastal [holes, bolt circle in]",
           "input": {
-            "inletEnthalpyKjKg": 721,
-            "condensateKgH": 250,
-            "hfOutKjKg": 419,
-            "hfgOutKjKg": 2257
+            "item": 5,
+            "nps": 16,
+            "flanges": 2
           },
           "expected": [
-            13.38,
-            33.45
+            16,
+            21.25
           ],
           "actual": [
-            13.38,
-            33.45
+            16,
+            21.25
           ],
           "passed": true
         },
         {
-          "description": "Flash % by mass and kg/h at 1 barg, using Spirax Example 14.6.3 properties",
+          "description": "Texas vs Coastal [holes, bolt circle in]",
           "input": {
-            "inletEnthalpyKjKg": 721,
-            "condensateKgH": 250,
-            "hfOutKjKg": 505,
-            "hfgOutKjKg": 2201
+            "item": 6,
+            "nps": 14,
+            "flanges": 2
           },
           "expected": [
-            9.81,
-            24.53
+            12,
+            18.75
           ],
           "actual": [
-            9.81,
-            24.53
+            12,
+            18.75
           ],
           "passed": true
         },
         {
-          "description": "Zero flash at or below outlet saturated liquid enthalpy",
+          "description": "Texas vs Coastal [holes, bolt circle in]",
           "input": {
-            "inletEnthalpyKjKg": [
-              419,
-              400
-            ],
-            "hfOutKjKg": 419,
-            "hfgOutKjKg": 2257,
-            "condensateKgH": 250
+            "item": 7,
+            "nps": 12,
+            "flanges": 1
           },
           "expected": [
-            0,
-            0
+            12,
+            17
           ],
           "actual": [
-            0,
-            0
+            12,
+            17
           ],
           "passed": true
         },
         {
-          "description": "Atmospheric case mass in kg/h, conversion of flash mass to lb/h, and outlet energy in kJ/h",
+          "description": "Callout sum vs material list subtotal sum",
           "input": {
-            "inletEnthalpyKjKg": 721,
-            "condensateKgH": 250,
-            "hfOutKjKg": 419,
-            "hfgOutKjKg": 2257,
-            "kgPerLb": 0.45359237
+            "callouts": [
+              5,
+              5,
+              6,
+              6,
+              7
+            ]
+          },
+          "expected": 68,
+          "actual": 68,
+          "passed": true
+        },
+        {
+          "description": "Reject gasket substitution, excess holes",
+          "input": {
+            "gasketNps": [
+              16,
+              16,
+              14,
+              14,
+              12,
+              12
+            ]
+          },
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "description": "Conditional component subtotal; source patterns agree",
+          "input": {
+            "item": 5,
+            "nps": 16,
+            "qty": 2
           },
           "expected": [
-            250,
-            73.75,
-            180250
+            16,
+            21.25,
+            32
           ],
           "actual": [
-            250,
-            73.75,
-            180250
+            16,
+            21.25,
+            32
           ],
           "passed": true
         },
         {
-          "description": "Alternate 1 barg outlet enthalpy from quick-start table produces different flash kg/h",
+          "description": "Conditional component subtotal; source patterns agree",
           "input": {
-            "inletEnthalpyKjKg": 721,
-            "condensateKgH": 250,
-            "hfOutKjKg": 506,
-            "hfgOutKjKg": 2201
+            "item": 6,
+            "nps": 14,
+            "qty": 2
           },
-          "expected": 24.42,
-          "actual": 24.42,
+          "expected": [
+            12,
+            18.75,
+            24
+          ],
+          "actual": [
+            12,
+            18.75,
+            24
+          ],
+          "passed": true
+        },
+        {
+          "description": "Conditional component subtotal; source patterns agree",
+          "input": {
+            "item": 7,
+            "nps": 12,
+            "qty": 1
+          },
+          "expected": [
+            12,
+            17,
+            12
+          ],
+          "actual": [
+            12,
+            17,
+            12
+          ],
+          "passed": true
+        },
+        {
+          "description": "Five visible flange callouts vs BOM component count",
+          "input": [
+            5,
+            5,
+            6,
+            6,
+            7
+          ],
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "description": "Material subtotals equal callout hole sum",
+          "input": [
+            32,
+            24,
+            12
+          ],
+          "expected": 68,
+          "actual": 68,
+          "passed": true
+        },
+        {
+          "description": "Six gaskets are not five flanges",
+          "input": [
+            16,
+            16,
+            14,
+            14,
+            12,
+            12
+          ],
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "description": "Training only: One generic matched interface, two12-hole faces",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            }
+          ],
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "description": "Training only: Two distinct matched interface IDs",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-B",
+              "a": 12,
+              "b": 12
+            }
+          ],
+          "expected": 24,
+          "actual": 24,
+          "passed": true
+        },
+        {
+          "description": "Training only: Three generic verified interfaces",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-B",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-C",
+              "a": 16,
+              "b": 16
+            }
+          ],
+          "expected": 40,
+          "actual": 40,
+          "passed": true
+        },
+        {
+          "description": "Training only: Same interface reported twice",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            }
+          ],
+          "expected": 12,
+          "actual": 12,
+          "passed": true
+        },
+        {
+          "description": "Training only: Conflicting duplicate interface",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 12
+            },
+            {
+              "id": "training-A",
+              "a": 16,
+              "b": 16
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: Unknown mating face",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": null
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: Mismatched face hole counts",
+          "input": [
+            {
+              "id": "training-A",
+              "a": 12,
+              "b": 16
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: No interface ID",
+          "input": [
+            {
+              "id": null,
+              "a": 12,
+              "b": 12
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: No complete interface inventory",
+          "input": [],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Training only: Invalid negative hole count",
+          "input": [
+            {
+              "id": "training-A",
+              "a": -12,
+              "b": -12
+            }
+          ],
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Generic mating faces have24 holes but12 locations; not sample order",
+          "input": {
+            "faces": 2,
+            "holesPerFace": 12
+          },
+          "expected": [
+            24,
+            12
+          ],
+          "actual": [
+            24,
+            12
+          ],
           "passed": true
         }
-      ]
+      ],
+      "review20261215": {
+        "objective": "P3-F-05: close the interface-count validation gap in existing PR #140; reconcile a reference-only handoff onto fresh main.",
+        "drawing": {
+          "publisher": "Piping Service Inc.",
+          "sourceUrl": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+          "drawingNumber": "16-AIR-01",
+          "job": "10-070",
+          "control": 15,
+          "revision": "1",
+          "drawnDate": "2010-05-11",
+          "sheet": "1 of 1",
+          "units": "feet and inches; nominal pipe inches; counts",
+          "accessedOn": "2026-12-15",
+          "method": "Original one-page PDF downloaded, rendered and visually inspected, including material list, callouts, continuation and title block.",
+          "observed": "Items 5/6/7 list 2/2/1 A105 Class150 RF slip-on flanges at NPS16/14/12. Items18/19/20 separately list two gaskets each. One side at the NPS12 expansion joint continues to control16. No bolting line or drilled-hole dimensions appear.",
+          "missing": "No approved mating expansion-joint drilling, fastener supply split, grade, grip or length. No B16.5 edition specified. Retain continuation and reference-drawing boundaries; sample is training only.",
+          "reuse": "Public reading verified; redistribution terms unconfirmed. Original sheet link only."
+        },
+        "sourcesRechecked": [
+          {
+            "url": "https://texasflange.com/wp-content/uploads/2026/06/catalog-v5.1.pdf#page=3",
+            "edition": "Texas Flange catalog cover VER5.6, despite filename v5.1; publication date unknown",
+            "section": "Printed/PDF p3 of80, Class150, NPS12/14/16",
+            "access": "Official PDF text and rendered page inspected December15; hole counts12/12/16, bolt circles17/18.75/21.25 in."
+          },
+          {
+            "url": "https://catalog.coastalflange.com/Asset/150-SO.pdf#page=1",
+            "edition": "Undated Coastal Flange 150-SO sheet",
+            "section": "p1/1, NPS12/14/16",
+            "access": "Original manufacturer PDF text and rendered page inspected December15; same counts and circles. Hole-diameter1.13 vs Texas1.12 conflict retained without selecting a drilling dimension."
+          }
+        ],
+        "validationGap": "Previous worked tests verified holes on listed flange components, not a per-interface fastener tally. Add an independently executed training counterexample to counting mating holes twice, explicit unknowns, duplicate interfaces and conflicting reports.",
+        "quantityDistinction": "Component hole tally is sum(quantity x holes per flange). A separately specified ordinary two-flange training interface with n aligned holes in each face has 2n component holes but n fastener locations, counted once by interface ID. This identity does not establish this sample's mating pattern or hardware type/quantity.",
+        "formula": "For an independently supplied complete and verified interface list, sum holesPerFace over unique interface IDs; duplicate identical observations contribute once and conflicting/missing observations require review. Actual sample procurement quantity remains unknown; neither68 nor34 is promoted as a stud order.",
+        "fieldChecklist": [
+          "Keep the five listed flange components, six listed gaskets, equipment mating faces and bolted interfaces as separate quantities.",
+          "Give each interface a location/ID and obtain both mating patterns and hardware/submittal scope before counting locations.",
+          "Record unknown supply responsibility, grade, length and hardware type; a pattern count alone cannot release an order.",
+          "Retain the continuation sheet and approved mating/submittal revisions; do not infer omitted bolts from a clean BOM."
+        ],
+        "community": "Autodesk thread message1 by vince_pascua, August25,2022 re-read. Contributor reported bolt present in model/PCF but absent from iso/BOM; later reported revised coordinates resolved their output. Reported software observation only; no cause attributed to this sample or numeric hardware allowance inferred.",
+        "handoff": "Integration may show original conditional training reference with separate component-hole and interface counts. Preserve unknown fastener order, conflicts and user records. Any UI requires source labels, mismatched/unknown-mate rejection and phone/offline/reopen tests. No app/browser/offline test executed here.",
+        "executedChecks": {
+          "originalChecksRerun": 5,
+          "newChecks": 17,
+          "passed": 22,
+          "method": "Python integer arithmetic, independently transcribed drawing/manufacturer counts and proposed interface-inventory oracle. Not app execution."
+        }
+      },
+      "precisionReview20261219": {
+        "roadmapId": "P3-F-05",
+        "objective": "Depth: investigate printed flange-hole precision with original spool/manufacturer evidence; keep drilling and procurement held.",
+        "accessedOn": "2026-12-19",
+        "drawing": {
+          "publisher": "Piping Service Inc.",
+          "sourceUrl": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+          "drawingNumber": "16-AIR-01",
+          "job": "10-070",
+          "control": 15,
+          "revision": "1",
+          "drawnDate": "2010-05-11",
+          "sheet": "1/1",
+          "units": "feet/inches,nominal sizes/counts",
+          "check": "Items5/6/7 quantities2/2/1 atNPS16/14/12 give32+24+12=68componentholes under conditional publisherpatterns. Gaskets are separate;no stud order inferred.",
+          "missing": "No drilling dimensions,B16.5edition,approvedmatingexpansionjointdetails,hardware supply/grade/grip/length;orderquantityunknown.",
+          "access": "OriginalTLS200/85047bytes/1page;SHA256f4e7e0eccd21c50d59fc9da08c81598551fb437b5e7ad9dcb614e385dceaf865;actualsheetvisuallyinspected.",
+          "reuse": "Original link only;redistribution permission unconfirmed;training example."
+        },
+        "sources": [
+          {
+            "url": "https://texasflange.com/wp-content/uploads/2026/06/catalog-v5.1.pdf",
+            "publisher": "Texas Flange",
+            "edition": "CoverVER5.6 despite filenamev5.1;publicationdateunknown",
+            "locator": "p3Class150NPS12/14/16/footnoteA;p14Class150NPS14/16",
+            "access": "OriginalTLS200/4974352bytes/80pages;SHA25666394eec663d2f22082aefdff269d0be6e27e3858b4d1223af6deb34ed664cf2;actualp3/p14visuallyinspected.",
+            "facts": "p3selectedNPS14/16holes1.12in;footnoteAadds1/8in tobolt diameter;p14both selectedrowslist1.00inbolt/studdiameter."
+          },
+          {
+            "url": "https://catalog.coastalflange.com/Asset/150-SO.pdf",
+            "publisher": "Coastal Flange",
+            "edition": "Undated150-SO",
+            "locator": "p1Class150Slip-On,NPS12/14/16",
+            "access": "OriginalTLS200/290338bytes/1page;SHA256c19de65e632164116a3b499eaf6a079d897c8d2843ae88f2c5125525fcf6c9a1;actualsheetvisuallyinspected.",
+            "facts": "NPS14/16holes1.13in;selectedholecounts/bolt circlesagreewithTexas."
+          }
+        ],
+        "originalExplanation": "Footnote-derivednominal1.00+1/8=1.125in,notanaverageofconflictingtables. Exact1.125formatsto1.12underhalf-evenand1.13underhalf-up;actualpublisherroundingconventionsunverified. Closednearesthundredthintervals[1.115,1.125]and[1.125,1.135]touchonlyat1.125withzerowidth. Possibleformattingexplanationdoesnotprovephysicalequivalenceorauthorizeadrillchoice. Preservebothrawvaluesandhold.",
+        "independentCheck": {
+          "method": "Seven source/countchecksplus8Fraction/independentDecimalformatting/interval/unitchecks. Publisherfactsindependentlytranscribedfrominspectedsheets.",
+          "workedTests": [
+            {
+              "description": "independent publisher pattern comparison NPS12",
+              "input": {
+                "nps": 12
+              },
+              "expected": [
+                12,
+                "17"
+              ],
+              "actual": [
+                12,
+                "17"
+              ],
+              "passed": true
+            },
+            {
+              "description": "independent publisher pattern comparison NPS14",
+              "input": {
+                "nps": 14
+              },
+              "expected": [
+                12,
+                "18.75"
+              ],
+              "actual": [
+                12,
+                "18.75"
+              ],
+              "passed": true
+            },
+            {
+              "description": "independent publisher pattern comparison NPS16",
+              "input": {
+                "nps": 16
+              },
+              "expected": [
+                16,
+                "21.25"
+              ],
+              "actual": [
+                16,
+                "21.25"
+              ],
+              "passed": true
+            },
+            {
+              "description": "original isometric flange component hole tally",
+              "input": {
+                "12": 1,
+                "14": 2,
+                "16": 2
+              },
+              "expected": 68,
+              "actual": 68,
+              "passed": true
+            },
+            {
+              "description": "gasket substitution excess holes",
+              "input": {
+                "gasketsEachSize": 2
+              },
+              "expected": 12,
+              "actual": 12,
+              "passed": true
+            },
+            {
+              "description": "Texas p14 Class150 bolt count and diameter",
+              "input": {
+                "nps": 14
+              },
+              "expected": [
+                12,
+                "1.00"
+              ],
+              "actual": [
+                12,
+                "1.00"
+              ],
+              "passed": true
+            },
+            {
+              "description": "Texas p14 Class150 bolt count and diameter",
+              "input": {
+                "nps": 16
+              },
+              "expected": [
+                16,
+                "1.00"
+              ],
+              "actual": [
+                16,
+                "1.00"
+              ],
+              "passed": true
+            },
+            {
+              "description": "nominal hole derived from Texas footnote",
+              "input": {
+                "nps": 14,
+                "boltDiameterIn": "1.00",
+                "footnoteAddedIn": "1/8"
+              },
+              "expected": "9/8",
+              "actual": "9/8",
+              "passed": true
+            },
+            {
+              "description": "nominal hole derived from Texas footnote",
+              "input": {
+                "nps": 16,
+                "boltDiameterIn": "1.00",
+                "footnoteAddedIn": "1/8"
+              },
+              "expected": "9/8",
+              "actual": "9/8",
+              "passed": true
+            },
+            {
+              "description": "hypothetical half-even formatting",
+              "input": {
+                "originalValueIn": "1.125",
+                "digits": 2
+              },
+              "expected": "1.12",
+              "actual": "1.12",
+              "passed": true
+            },
+            {
+              "description": "hypothetical half-up formatting",
+              "input": {
+                "originalValueIn": "1.125",
+                "digits": 2
+              },
+              "expected": "1.13",
+              "actual": "1.13",
+              "passed": true
+            },
+            {
+              "description": "closed half-unit intervals touch only",
+              "input": {
+                "valuesIn": [
+                  "1.12",
+                  "1.13"
+                ],
+                "halfWidthIn": ".005"
+              },
+              "expected": [
+                "9/8",
+                "9/8",
+                "0"
+              ],
+              "actual": [
+                "9/8",
+                "9/8",
+                "0"
+              ],
+              "passed": true
+            },
+            {
+              "description": "injected two-hundredths difference has no overlap",
+              "input": {
+                "valuesIn": [
+                  "1.12",
+                  "1.14"
+                ],
+                "halfWidthIn": ".005"
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "description": "printed centre difference in mm",
+              "input": {
+                "differenceIn": ".01"
+              },
+              "expected": "127/500",
+              "actual": "127/500",
+              "passed": true
+            },
+            {
+              "description": "derived nominal point in mm",
+              "input": {
+                "derivedNominalIn": "9/8"
+              },
+              "expected": "1143/40",
+              "actual": "1143/40",
+              "passed": true
+            }
+          ],
+          "reproductionPython": "from fractions import Fraction as F\nfrom decimal import Decimal as D,ROUND_HALF_EVEN,ROUND_HALF_UP\nfrom pathlib import Path\nimport json\nout=[]\ndef check(name,inputs,expected,actual):\n out.append(dict(description=name,input=inputs,expected=expected,actual=actual,passed=expected==actual))\ntexas={12:[12,'17'],14:[12,'18.75'],16:[16,'21.25']};coastal={12:[12,'17'],14:[12,'18.75'],16:[16,'21.25']}\nfor n in [12,14,16]:check('independent publisher pattern comparison NPS'+str(n),dict(nps=n),texas[n],coastal[n])\nqty={16:2,14:2,12:1};total=sum(qty[n]*texas[n][0] for n in qty)\ncheck('original isometric flange component hole tally',qty,68,total)\ngaskets=sum(2*texas[n][0] for n in qty);check('gasket substitution excess holes',dict(gasketsEachSize=2),12,gaskets-total)\nbolt_table={14:[12,'1.00'],16:[16,'1.00']}\nfor n in [14,16]:check('Texas p14 Class150 bolt count and diameter',dict(nps=n),[texas[n][0],'1.00'],bolt_table[n])\nfor n in [14,16]:\n f=F(bolt_table[n][1])+F(1,8);d=D(bolt_table[n][1])+D('.125');assert F(str(d))==f\n check('nominal hole derived from Texas footnote',dict(nps=n,boltDiameterIn='1.00',footnoteAddedIn='1/8'),'9/8',str(f))\ncheck('hypothetical half-even formatting',dict(originalValueIn='1.125',digits=2),'1.12',str(D('1.125').quantize(D('.01'),rounding=ROUND_HALF_EVEN)))\ncheck('hypothetical half-up formatting',dict(originalValueIn='1.125',digits=2),'1.13',str(D('1.125').quantize(D('.01'),rounding=ROUND_HALF_UP)))\na,b,q=F('1.12'),F('1.13'),F('.005');lo=max(a-q,b-q);hi=min(a+q,b+q)\ncheck('closed half-unit intervals touch only',dict(valuesIn=['1.12','1.13'],halfWidthIn='.005'),['9/8','9/8','0'],[str(lo),str(hi),str(max(F(0),hi-lo))])\ncheck('injected two-hundredths difference has no overlap',dict(valuesIn=['1.12','1.14'],halfWidthIn='.005'),False,max(F('1.12')-q,F('1.14')-q)<=min(F('1.12')+q,F('1.14')+q))\ncheck('printed centre difference in mm',dict(differenceIn='.01'),'127/500',str(F('.01')*F('25.4')))\ncheck('derived nominal point in mm',dict(derivedNominalIn='9/8'),'1143/40',str(F(9,8)*F('25.4')))\nassert all(x['passed'] for x in out)\nPath('/tmp/f07-results.json').write_text(json.dumps(out,indent=2)+'\\n');print(len(out),'/',len(out),'PASS;68 component holes;hardware order unknown;1.125in derived nominal is not an approved drill size')\n",
+          "command": "python reproduction.py;writes/tmp/f07-results.json",
+          "actual": "15/15PASS",
+          "limits": "Originalprecisionhypothesis,notmanufactureruncertainty/tolerance/certifieddimension orcontrollingB16.5editionreview. Derivednominal28.575mmnotapprovedshopdrillingdimension."
+        },
+        "fieldChecklist": [
+          "Keepcatalogfacts,printedprecisionandactualapprovedmatingdimensionsseparate.",
+          "Retain1.12and1.13rawvalues;do notaverageorinferthepublisherroundingconventionasdrillinginstruction.",
+          "Keep68componentholesdistinctfromfastenerlocations/unknownorder;obtainapprovedmating/submittal/boltingscopebeforeprocurement."
+        ],
+        "communityRecheck": {
+          "url": "https://forums.autodesk.com/t5/autocad-plant-3d-forum/bolts-missing-on-isometric-drawings/td-p/11382379",
+          "accessedOn": "2026-12-19",
+          "locator": "vince_pascua,August25,2022,message1;August26,message3",
+          "reported": "Boltinthemodel/PCFbutabsentfromiso/BOM;contributorreportedrevisedcoordinatesworked.",
+          "disposition": "Actualthreadread;softwareobservationonly,nocause/quantity/hardwareallowanceinferredforthissample;noattachmentsreproduced."
+        },
+        "preservation": "Prior22workedcases/conflicts/source-limits retained,notallclaimedrerun;no actualboltorder/drilldimension added.",
+        "state": "Submittedresearchonly;noapp/control/cache/userrecordchangeoroffline/devicepass."
+      },
+      "faceIdentityReview20261221": {
+        "roadmapId": "P3-F-05",
+        "objective": "Require physical mating-face identity when counting distinct ordinary two-face flange interfaces; prevent alias interface IDs or reused faces from producing a false total.",
+        "mode": "depth",
+        "topicFamily": "material quantities / flange interfaces",
+        "fieldQuestion": "Can two uniquely named joints still double-count one flange face when preparing a bolting takeoff?",
+        "accessedOn": "2026-12-21",
+        "verifiedOn": "2026-12-21",
+        "previousMetadata": {
+          "accessedOn": "2026-12-12",
+          "verifiedOn": "2026-12-19",
+          "readiness": "Conditional training check for integration review only. Do not populate a purchase list from the hole tally."
+        },
+        "sources": [
+          {
+            "publisher": "Piping Service Inc.",
+            "url": "https://www.pipingservice.com/pdf/ISOSample1.pdf",
+            "document": "16-AIR-01",
+            "revision": "1",
+            "date": "2010-05-11",
+            "sheet": "1 of 1",
+            "job": "10-070",
+            "control": "15",
+            "units": "nominal inches; drawing lengths feet/inches; counts dimensionless",
+            "actualAccess": "Original one-page PDF opened and rendered sheet inspected on 2026-12-21.",
+            "section": "BOM items 5–7, 15–20; NPS12 continuation at control16.",
+            "facts": "Items5/6/7: two NPS16, two NPS14 and one NPS12 A105 Class150 raised-face slip-on flanges. Expansion joints and gasket entries are separate.",
+            "limits": "No bolting line, drilling dimensions or B16.5 edition. Continuation/mating equipment details do not establish a complete physical interface inventory.",
+            "reuse": "Redistribution permission unconfirmed; source link only, no sheet reproduction. Training sample, not an approved job drawing."
+          },
+          {
+            "publisher": "Coastal Flange",
+            "url": "https://catalog.coastalflange.com/Asset/150-SO.pdf#page=1",
+            "document": "Class150 slip-on flange dimensional table",
+            "edition": "undated manufacturer sheet",
+            "sheet": "1 of 1",
+            "units": "inches and dimensionless hole counts",
+            "actualAccess": "Original PDF opened and rendered table inspected on 2026-12-21.",
+            "section": "NPS12/14/16 rows; number of bolt holes and bolt-circle columns.",
+            "facts": {
+              "NPS12": {
+                "holes": 12,
+                "boltCircleIn": 17
+              },
+              "NPS14": {
+                "holes": 12,
+                "boltCircleIn": 18.75
+              },
+              "NPS16": {
+                "holes": 16,
+                "boltCircleIn": 21.25
+              }
+            },
+            "limits": "Conditional comparison pattern only; not proof of sample drilling or mating expansion-joint pattern. Prior Texas/Coastal 1.12/1.13in hole-diameter conflict remains unresolved; Texas was not reaccessed in this occurrence.",
+            "reuse": "Link only; no manufacturer table copied as an image."
+          }
+        ],
+        "communityLead": {
+          "url": "https://forums.autodesk.com/t5/autocad-plant-3d-forum/bolts-missing-on-isometric-drawings/td-p/11382379",
+          "contributor": "vince_pascua",
+          "posts": "message1 August25,2022; message3 August26,2022 (displayed dates)",
+          "actualAccess": "Public thread read on 2026-12-21.",
+          "reported": "Contributor reported bolts in the model/PCF absent from isometric annotation/BOM, then reported that revised coordinates produced the output.",
+          "independentDisposition": "Reported software observation only. It motivates reconciling drawing and interface inventories, but supplies no quantity, diagnosis or allowance for the PSI sample. Synthetic identity checks below independently test the counting method. No attachment reproduced."
+        },
+        "originalExplanation": "Unique joint labels do not by themselves prove distinct physical connections. For this training method, identify each mating face by a component instance and port/end, then form an unordered pair of the two faces. A BOM item number alone is insufficient when its quantity exceeds one. Identical reports of one interface may be deduplicated only if physical faces and counts agree. If different interface IDs name the same pair, or one face appears in two different ordinary interfaces, hold the total and retain both observations for review. Do not silently delete a conflict. Complex wafer, lugged or stacked assemblies require their own documented topology and are outside this ordinary two-face method.",
+        "originalFieldChecklist": [
+          "Mark component instance and port/end for both mating faces on the controlling isometric and connected equipment/continuation details; distinguish repeated instances of one BOM item.",
+          "Confirm that the inventory is complete and that each reviewed assembly fits the ordinary two-face model; otherwise hold it for its documented assembly method.",
+          "Reconcile interface IDs against the unordered physical face pairs. Retain and resolve aliases, reused faces and conflicting reports before totaling.",
+          "Verify mating pattern and approved hardware requirements independently. Equal hole counts alone do not prove compatible size, spacing, rating, bolt diameter, length, material or qualification.",
+          "Retain the marked face map, continuation/equipment references, source edition, unresolved reports and reconciliation decision. Component holes and training locations are not a purchase quantity."
+        ],
+        "independentCheck": {
+          "language": "Python3 standard library",
+          "command": "python3 flange-face-check-20261221.py",
+          "reproduction": "Save the exact script below under that filename and run it. It is an independent training reference method, not application code.",
+          "scriptSha256": "292e1739ba78f15b37302e7b73836f1f82bf39347e85cf369897813e88c75e7f",
+          "script": "\"\"\"Original training-only reference method; not application or procurement code.\"\"\"\nimport json\n\ndef locations(observations, complete=True):\n    # Preserve input. An ordinary joint has two identified, different physical faces.\n    seen, pair_owner, face_owner = {}, {}, {}\n    reasons = set()\n    for row in observations:\n        ident, a, b, ha, hb = row\n        if not ident or not a or not b:\n            reasons.add('missing identity'); continue\n        if a == b:\n            reasons.add('same face on both sides'); continue\n        if type(ha) is not int or type(hb) is not int or ha <= 0 or hb <= 0 or ha != hb:\n            reasons.add('unknown or incompatible hole pattern'); continue\n        canonical = tuple(sorted(((a, ha), (b, hb))))\n        if ident in seen:\n            if seen[ident] != canonical: reasons.add('conflicting observations for interface')\n            continue\n        seen[ident] = canonical\n        pair = tuple(sorted((a, b)))\n        if pair in pair_owner and pair_owner[pair] != ident:\n            reasons.add('same physical pair under different interface IDs')\n        pair_owner[pair] = ident\n        for face in (a, b):\n            if face in face_owner and face_owner[face] != ident:\n                reasons.add('physical face reused by another ordinary interface')\n            face_owner[face] = ident\n    if not complete or not observations: reasons.add('incomplete inventory')\n    return {'state':'hold' if reasons else 'training-only',\n            'locations':None if reasons else sum(pair[0][1] for pair in seen.values()),\n            'hardwareOrderCount':None, 'reasons':sorted(reasons)}\n\nA=('J1','item5-instance1/endA','mateX/port1',16,16)\nB=('J2','item5-instance2/endA','mateY/port1',16,16)\nC=('J3','item6-instance1/endA','mateZ/port1',12,12)\ncases=[\n ('one ordinary pair',[A],True,'training-only',16),\n ('two instances of same BOM item',[A,B],True,'training-only',32),\n ('different ordinary interfaces',[A,B,C],True,'training-only',44),\n ('identical repeated report',[A,A],True,'training-only',16),\n ('same interface reversed faces',[A,('J1',A[2],A[1],16,16)],True,'training-only',16),\n ('different IDs same pair',[A,('J2',A[1],A[2],16,16)],True,'hold',None),\n ('different IDs reversed same pair',[A,('J2',A[2],A[1],16,16)],True,'hold',None),\n ('one face reused with new mate',[A,('J2',A[1],'other/port1',16,16)],True,'hold',None),\n ('mate reused on opposite side',[A,('J2','other/port1',A[2],16,16)],True,'hold',None),\n ('same ID different physical pair',[A,('J1',B[1],B[2],16,16)],True,'hold',None),\n ('same ID changed pattern',[A,('J1',A[1],A[2],12,12)],True,'hold',None),\n ('missing face',[('J1',None,'mate/port1',12,12)],True,'hold',None),\n ('missing interface',[('',A[1],A[2],16,16)],True,'hold',None),\n ('same physical face both sides',[('J1','face1','face1',12,12)],True,'hold',None),\n ('missing hole count',[('J1','face1','face2',None,None)],True,'hold',None),\n ('mismatched counts',[('J1','face1','face2',12,16)],True,'hold',None),\n ('incomplete inventory',[A],False,'hold',None),\n ('empty inventory',[],True,'hold',None),\n ('negative count',[('J1','face1','face2',-12,-12)],True,'hold',None),\n ('noninteger count',[('J1','face1','face2',12.5,12.5)],True,'hold',None)\n]\nresults=[]\nfor name, rows, complete, state, count in cases:\n    before=json.dumps(rows)\n    actual=locations(rows,complete)\n    expected={'state':state,'locations':count,'hardwareOrderCount':None}\n    passed=all(actual[k]==v for k,v in expected.items()) and before==json.dumps(rows)\n    results.append({'name':name,'input':rows,'complete':complete,'expected':expected,'actual':actual,'inputPreserved':before==json.dumps(rows),'passed':passed})\n# Conditional source-pattern component tally is not an interface inventory.\nfor name,actual,expected in [('drawing flange quantities',2+2+1,5),('conditional component holes',2*16+2*12+1*12,68)]:\n    results.append({'name':name,'actual':actual,'expected':expected,'passed':actual==expected})\n# Synthetic reproduction of the earlier prose's unique-ID-only counting method.\nsynthetic=[('J1','A','B',12,12),('J2','A','C',12,12)]\nold_count=sum({r[0]:r[3] for r in synthetic}.values())\nnew=locations(synthetic)\nresults.append({'name':'unique-ID-only synthetic counterexample','input':synthetic,'expected':{'oldCount':24,'repairedState':'hold','repairedLocations':None},'actual':{'oldCount':old_count,'repairedState':new['state'],'repairedLocations':new['locations']},'passed':old_count==24 and new['state']=='hold' and new['locations'] is None})\nassert all(r['passed'] for r in results)\nprint(json.dumps({'checks':len(results),'passed':sum(r['passed'] for r in results),'results':results},indent=2))\n",
+          "checks": 23,
+          "passed": 23,
+          "results": [
+            {
+              "name": "one ordinary pair",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "two instances of same BOM item",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "item5-instance2/endA",
+                  "mateY/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 32,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 32,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "different ordinary interfaces",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "item5-instance2/endA",
+                  "mateY/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J3",
+                  "item6-instance1/endA",
+                  "mateZ/port1",
+                  12,
+                  12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 44,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 44,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "identical repeated report",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "same interface reversed faces",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J1",
+                  "mateX/port1",
+                  "item5-instance1/endA",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "training-only",
+                "locations": 16,
+                "hardwareOrderCount": null,
+                "reasons": []
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "different IDs same pair",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "physical face reused by another ordinary interface",
+                  "same physical pair under different interface IDs"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "different IDs reversed same pair",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "mateX/port1",
+                  "item5-instance1/endA",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "physical face reused by another ordinary interface",
+                  "same physical pair under different interface IDs"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "one face reused with new mate",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "item5-instance1/endA",
+                  "other/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "physical face reused by another ordinary interface"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "mate reused on opposite side",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J2",
+                  "other/port1",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "physical face reused by another ordinary interface"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "same ID different physical pair",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J1",
+                  "item5-instance2/endA",
+                  "mateY/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "conflicting observations for interface"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "same ID changed pattern",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ],
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  12,
+                  12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "conflicting observations for interface"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "missing face",
+              "input": [
+                [
+                  "J1",
+                  null,
+                  "mate/port1",
+                  12,
+                  12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "missing identity"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "missing interface",
+              "input": [
+                [
+                  "",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "missing identity"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "same physical face both sides",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face1",
+                  12,
+                  12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "same face on both sides"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "missing hole count",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face2",
+                  null,
+                  null
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "unknown or incompatible hole pattern"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "mismatched counts",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face2",
+                  12,
+                  16
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "unknown or incompatible hole pattern"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "incomplete inventory",
+              "input": [
+                [
+                  "J1",
+                  "item5-instance1/endA",
+                  "mateX/port1",
+                  16,
+                  16
+                ]
+              ],
+              "complete": false,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "incomplete inventory"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "empty inventory",
+              "input": [],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "incomplete inventory"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "negative count",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face2",
+                  -12,
+                  -12
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "unknown or incompatible hole pattern"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "noninteger count",
+              "input": [
+                [
+                  "J1",
+                  "face1",
+                  "face2",
+                  12.5,
+                  12.5
+                ]
+              ],
+              "complete": true,
+              "expected": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null
+              },
+              "actual": {
+                "state": "hold",
+                "locations": null,
+                "hardwareOrderCount": null,
+                "reasons": [
+                  "unknown or incompatible hole pattern"
+                ]
+              },
+              "inputPreserved": true,
+              "passed": true
+            },
+            {
+              "name": "drawing flange quantities",
+              "actual": 5,
+              "expected": 5,
+              "passed": true
+            },
+            {
+              "name": "conditional component holes",
+              "actual": 68,
+              "expected": 68,
+              "passed": true
+            },
+            {
+              "name": "unique-ID-only synthetic counterexample",
+              "input": [
+                [
+                  "J1",
+                  "A",
+                  "B",
+                  12,
+                  12
+                ],
+                [
+                  "J2",
+                  "A",
+                  "C",
+                  12,
+                  12
+                ]
+              ],
+              "expected": {
+                "oldCount": 24,
+                "repairedState": "hold",
+                "repairedLocations": null
+              },
+              "actual": {
+                "oldCount": 24,
+                "repairedState": "hold",
+                "repairedLocations": null
+              },
+              "passed": true
+            }
+          ],
+          "keyResult": "Synthetic J1:A/B and J2:A/C each12 holes gives24 under a unique-ID-only interpretation of the earlier prose. Repaired reference method holds with no total because faceA is reused. This is not an executed application defect. Conditional source component count remains5 flanges and68 component holes; actual stud order remains unknown."
+        },
+        "preservation": {
+          "priorTarget": "All earlier workedTests, review20261215 and precisionReview20261219 retained. Earlier tests not claimed rerun.",
+          "main": "All20 fresh-main fabrication/mechanical records and backlog retained unchanged. Only this pending record is appended/updated.",
+          "userRecords": "No application, storage, saved records, tests, cache or control files changed."
+        },
+        "readiness": "Submitted research repair for PR140 integration review only. No new application counter, hardware order, drilling dimension or qualification claim. Exact-head release gates remain required."
+      }
     }
   ],
   "backlog": []

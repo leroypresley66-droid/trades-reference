@@ -58,12 +58,13 @@ function jobInputLabel(field) {
 }
 
 const formulaReopen = {
+  scaleSpeedCard:()=>$('scaleSpeedForm').requestSubmit(),
   pipeFillCard:()=>pipeFill.calculate(),
   rollingCard:()=>offset(),
   fitCard:()=>pipeFitCalc()
 };
 
-function useJobEntry(entry, cardId, folder, homeJob, reopen = false) {
+function useJobEntry(entry, cardId, folder, reopen = false) {
   const task = calculatorTasks.valid(entry.task) ? entry.task : null;
   const labels = new Map();
   const review = [];
@@ -97,7 +98,7 @@ function useJobEntry(entry, cardId, folder, homeJob, reopen = false) {
     review.push(label + ': ' + text);
     return '';
   }
-  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id, task?.rows, task?.takeoutBasis, homeJob);
+  const unavailable = calculatorTasks.restore(cardId, readValue, task?.jointOpen, folder.id, task?.takeoutBasis);
   review.push(...unavailable, ...labels.keys());
   calculatorTasks.remember(cardId);
   const note = $(cardId).querySelector('.jobCopyNote');
@@ -175,7 +176,7 @@ function renderJobFolders() {
           const reopen = document.createElement('button');
           reopen.type = 'button';
           reopen.textContent = 'Open saved calculation';
-          reopen.onclick = () => useJobEntry(entry,cardId,folder,undefined,true);
+          reopen.onclick = () => useJobEntry(entry,cardId,folder,true);
           item.append(reopen);
         }
         item.append(reuse);
@@ -206,7 +207,6 @@ const jobFolderPicker = (() => {
     select.add(new Option('New job folder…', ''));
     if (sourceFolder) select.value = Array.from(select.options).some(option => option.value === sourceFolder) ? sourceFolder : '';
     else if(entry && activeJob.currentId())select.value=activeJob.currentId();
-    else if (entry?.task?.card === 'headCard') select.value = '';
     $('jobSelectLabel').hidden = !entry;
     $('jobHeading').textContent = entry ? (sourceFolder ? 'Save new copy to job' : 'Save to job') : 'Create job folder';
     $('jobSubmit').textContent = entry ? 'Save' : 'Create';
@@ -249,7 +249,7 @@ const jobFolderPicker = (() => {
     }
   };
 
-  for (const [cardId, resultId] of [['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['pipeFillCard','fillResult'], ['hydVelocityCard','hvResult'], ['headCard','headResult'], ['weldSettingsCard','recResult']]) {
+  for (const [cardId, resultId] of [['scaleSpeedCard','scaleSpeedResult'], ['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['pipeFillCard','fillResult'], ['weldSettingsCard','recResult']]) {
     const card = $(cardId), result = $(resultId);
     const weld = cardId === 'weldSettingsCard';
     const save = document.createElement('button'), message = document.createElement('span');
@@ -261,23 +261,19 @@ const jobFolderPicker = (() => {
     save.textContent = 'Save to job';
     save.hidden = true;
     message.setAttribute('role','status');
-    const anchor = weld ? card.querySelector('#recResult + .warn') : card.querySelector('.hydReadout') || result;
+    const anchor = weld ? card.querySelector('#recResult + .warn') : result;
     anchor.after(save, message);
     function hasResult() {
+      if (cardId === 'scaleSpeedCard') return result.dataset.calculated === 'true';
       if(cardId==='fitCard'&&$('fitEndMode').value==='ends'&&result.textContent.trim())return true;
       if (cardId === 'rollingCard') return result.dataset.calculated === 'true' && !!result.textContent.trim();
       if (weld) return !!result.textContent.trim() && !!$('industrialMaterial').value && !!$('industrialThickness').value;
-      if (!weld && cardId !== 'hydVelocityCard') return !!result.querySelector('tbody tr');
-      return /^\d/.test(result.textContent);
+      return !!result.querySelector('tbody tr');
     }
     new MutationObserver(() => {
       save.hidden = !hasResult();
       save.textContent = cardId==='pipeFillCard' && pipeFill.worksheet() ? 'Save worksheet revision' :
         calculatorTasks.sourceFolder(cardId) ? 'Save as new copy' : 'Save to job';
-      if(cardId==='headCard' && calculatorTasks.homeCircuitJob()){
-        const folder=readJobFolders().find(f=>f.id===calculatorTasks.homeCircuitJob());
-        save.textContent=folder?'Save to '+folder.name:'Job folder unavailable';
-      }
       message.textContent = '';
     }).observe(result, {childList:true, subtree:true, characterData:true});
     save.onclick = async () => {
@@ -290,24 +286,20 @@ const jobFolderPicker = (() => {
         const value = field.selectedOptions?.[0]?.textContent || field.value;
         inputs.push(label + ': ' + value);
       }
-      const notes = weld ? anchor.textContent : card.querySelector('#hvResultLabel')?.textContent;
-      const resultText = weld ? [result.innerText, notes] : [notes, result.innerText];
+      const resultText = weld ? [result.innerText, anchor.textContent] : [result.innerText];
       resultText.push(...fittingComparison.sources(cardId));
       const entry={title:card.querySelector('h2').textContent, date:new Date().toISOString(),
         inputs:inputs.join('\n'), result:resultText.filter(Boolean).join('\n'),
         task:calculatorTasks.capture(cardId)};
       const worksheet=cardId==='pipeFillCard' && pipeFill.worksheet();
-      const destination=worksheet?.jobId || (cardId==='headCard' && calculatorTasks.homeCircuitJob());
+      const destination=worksheet?.jobId;
       if(!destination){open(entry,message,calculatorTasks.sourceFolder(cardId));return;}
       if(save.disabled)return;
       save.disabled=true;
       try{
-        const prepare=worksheet ? folder=>spoolWorksheet.prepareRevision(folder,entry,worksheet) : undefined;
-        const folder=await appendToJob(destination,entry,prepare);
-        if (cardId==='headCard') activeJob.finishCircuit(destination,entry.task);
+        const folder=await appendToJob(destination,entry,folder=>spoolWorksheet.prepareRevision(folder,entry,worksheet));
         renderJobFolders();
-        message.textContent=worksheet ? 'Saved revision '+entry.worksheetRevision+' to '+folder.name+'.' :
-          'Saved to '+folder.name+'.';
+        message.textContent='Saved revision '+entry.worksheetRevision+' to '+folder.name+'.';
       }catch(error){message.textContent=error.message;}
       finally{save.disabled=false;}
     };

@@ -1,6 +1,200 @@
 # Trades Reference Assistant master punch list
 
+## December 21 · Welding and fabrication focus · P8-U-08 / P8-U-01a
+
+[v2.186](https://github.com/leroypresley66-droid/trades-reference/pull/208) shipped on December 21 at `9dc67063f8a80425e90d8bd6baedb57baf1aa230`. It adapts the searchable directory from PR #180 to eight routes. Home groups welding, fabrication and reference shortcuts. Materials opens the original formula controls. Shop speed, torque and shaft power move to Pipefitting & Fabrication. Existing fillet favorites retain `pipe:8` and pipe weight now has its own key. A retired draft cannot reopen an unrelated tool. Shared job folders, welding records, spool entries, backups and independent Codes remain in place.
+
+The owner retired P5-001 and P5-M. Seven dedicated research rows are removed from fabrication blob `478f83641e185fa0aee3d71282c5582e58e47603` → `daa03814373394c37c101adc6d8777f3a3b102bc`. All 14 remaining records are unchanged. The validator permits only that exact transition from the pinned base. Older mechanical references below describe past work. The 11 and 23 Central hours now cover welding development and fabrication releases/development respectively.
+
+PR #208 passed both 159-test browser projects, including the offline directory, 360/390/412 px layout, prior favorites and editable plate-speed drafts. Pages run 50896872677 deployed the matching 84 files. The live directory showed eight sections and a torque search led to the three shop calculators. Physical Android remains unverified.
+
+Rechecking the original #180 terms against v2.186 found 48 of 53 still reached the intended section. The v2.187 reconciliation restores amps under Welding, passes under Automation, weight under Pipefitting & Fabrication, and material and volume under Formulas & Reference. All 53 matched locally. The offline regression also checks a multiword search and excludes GPM. See issue #20 for exact CI and publication evidence.
+
+## December 21 · Flange-interface reference release review · P3-F-05 / P8-002b
+
+Existing [PR140](https://github.com/leroypresley66-droid/trades-reference/pull/140) is the reviewed reference-only candidate. Stable record `psi-16-air-01-r1-flange-hole-tally`, fabrication blob `478f83641e185fa0aee3d71282c5582e58e47603`, reviewed head `dbd5195f18d1854842de0b83d49d7a7d007489b1`; all20 current main fabrication/mechanical records and backlog remain unchanged. Original PSI16-AIR-01 revision1, job10-070, control15, sheet1/1 dated2010-05-11 and Coastal Class150 slip-on table page1 were reopened and rendered sheets inspected December21. Initial PSI verification page cleared on one ordinary retry. Autodesk contributor observation remains software-only, not hardware evidence.
+
+Five flange components conditionally yield68 component holes, not a stud order. The training method requires component-instance/port identities, matching physical face pairs and a complete ordinary two-face inventory; aliases, reused faces and conflicting observations retain evidence and hold the total. Actual mating equipment, drilling edition, bolting specifications and the earlier1.12/1.13in diameter conflict remain unresolved. No drilling dimension, hardware order, code compliance or qualification is authorized.
+
+Executed23/23 stored physical-face reference checks with exact expected/actual reproduction; independently checked drawing5-component tally and manufacturer12/12/16-hole pattern. Prior22 examples and precision review are retained without claiming every historical check was rerun. Old-head exact CI logs were read: Reference50808966127(74records/33mutations), Field50808966195(164desktop+164Android-emulation), aggregate browser-tests successful. These control updates require new final-head checks.
+
+Queue31 before review;140 is the oldest general handoff identified for this window. Include140 only.150measurement datums,145gauge elevations and other register handoffs answer different field questions; shared fabrication.json does not justify a batch.206is the separately submitted consumables index correction for03/22 review. No new PR, superseded closure or app/cache change; main remainsv2.185/cache2185. Next general candidate145, subject to fresh source/eligibility review. Final expected-head merge, push CI, public-byte proof and queue after belong in the December21 09 issue20 entry; this candidate text does not predeclare publication. Preserve all schedules, Codes, weekly audit, December10 reassessment and completed seven-day comparison.
+
+---
+
+
+## December 21 · CORE-BRIGHT reference evidence release review · P2-S-04 / P8-002b
+
+Existing [PR #171](https://github.com/leroypresley66-droid/trades-reference/pull/171) is reconciled on main `bea6eb92fb796338eac1a4ac6e3d085875af641b` for one reference-only objective: distinguish the nine retained 3/32 in source points by electrical stickout and retain the conflicting tenth observation outside usable points. Reviewed research head `592054c8f5e15fa9c462977fe33c1c557b088673`, settings blob `46439ecefb7850d7b256e852d6aa0d243a5d8b6b`, stable ID `esab-corebright308l-332-ttw`. All 26 current main settings records and all backlog IDs remain; the target record and its existing conflict backlog alone change. Source conflicts, earlier evidence and user records are preserved.
+
+Original ESAB CORE-BRIGHT 308L product page and ESAB-authored COR-1149 09/2011, actual PDF sheet 2, reopened December 21. Nine source tuples corroborated. Executed 40 source/unit/measurement-matching checks and 13 Fraction/Decimal rounding-sensitivity checks: 53/53 PASS. 178 in/min converts to 452.12 cm/min, not the published 402 cm/min; no endpoint is corrected. Both raw values stay visible as conflicting evidence. The source labels electrical stickout; current web TTW labeling does not establish physical CTWD equivalence. Polarity remains unknown. No automatic equipment settings, interpolation, travel/duty or qualification claim is authorized.
+
+Queue 31 before review. Include #171 alone as an evidence-register release; its unresolved row and equipment applicability stay held, rather than blocking the independently verified reference subset. #175/178/179/187/189/194/196/197 are separate product objectives, not compatible merely because they share settings.json. Latest 02 research reverified #171 (issue 20 comment 7905595337); previous 14 repaired Fabshield #187's consumed-mass contract (7893702278), retained for a later separate review. No new PR or superseded closure. Next consumables candidate is #175, subject to fresh source and applicability review; #171 numerical equipment transfer still requires manufacturer clarification of WFS/polarity/measurement identity.
+
+This is the final candidate description, not a claim of merge or deployment. Require both new exact-head pull_request logs, expected-SHA merge, main push checks and public register bytes before publication. No app/tests/cache/storage changes; v2.185/cache2185 remains. Existing #205 is already merged/live with affected offline workflow proof in issue 20 comment 7901668927; its candidate sections below are dated history. Final #171 head, test counts, CI IDs and released/pending outcome belong to the December 21 03:00 issue 20 entry. Preserve independent Codes, all schedules, weekly audit, December 10 reassessment and completed seven-day review.
+
+---
+
+
+## December 20 · Consumables release review · P2-S-12 / P8-002b
+
+Existing #205 is the final FabCOR index/applicability candidate, v2.185/cache2185, reconciled on main42d8407942cfbc496eaeaf8bce7a84c1a8f6966c. One field objective: find the exact E70C-6M H4 product offline while withholding reviewed table wording when source applicability changes. Preserve the five published pairs, explicit unknown transfer mode, C10/DCEP/flat-horizontal/3/4in CTWD/35–50cfh context, source and page identity. No interpolation, averaging across rows, generated C25/pulse settings, automatic equipment settings or rotary/duty extension. All four current knowledge registers and saved-record schemas remain unchanged.
+
+Original Hobart Fabcor86R.pdf revision261015 (replaces250721), actual sheet2 and footer independently inspected December20. First browser-UA HTTPS download200,342000bytes,SHA2564d3929013fcf93ae4aae91ba1359c5a28563e98371d0dd223d04d11a3302a3ef. Five literal source tuples, ten unit conversions and three conditional arithmetic outputs independently recomputed:18/18PASS. The assumed two-minute350A/30V/570IPM/15.6lb/h example gives95ft wire,.52lb deposit,10.5kW steady arc proxy; no machine thermal allowance or wall-input demand inferred. Source record hobart-fabcor86r-045-c10-paired-20261015 and settingsblob3cc374cd4e4db0b7abdf29735e1307e165ad8039 retained.
+
+Queue32 before review; #205 included alone under corrective/verified-calculator priority. Older #171 remains held for unresolved178IPM/402cm-min conflict and missing conditions; #175/178/179/187/189/194/196/197 are separate products/evidence objectives, not compatible merely because they share settings.json. No newPR, superseded closure or branch deletion. Next consumables review returns to #171's verified subset/conflict hold, with other eligible products considered through their own source/head gates. Prior #185 merged/public reference evidence is confirmed in issue20comment7900549451; its candidate sections below are dated history. Both prior #205 candidate histories and all current main controls retained.
+
+Finish source, preservation, phone-offline/input/notes tests and controls before final fullCI. Require both actual exact-head logs, expected-SHA merge, main-push logs, public bytes and affected offline workflow before declaring live. The December20 22:00 issue20 entry supplies final SHAs/run IDs/counts and actual outcome; this candidate snapshot does not predeclare those results. Preserve independent Codes, weekly audit, December10 reassessment, completed seven-day review and all schedules.
+
+---
+
+## December 20 · FabCOR calculator applicability repair · P2-S-12
+
+Reused #205 for one coherent FabCOR index/settings handoff on fresh main053c44d178dfaf138faecdc70149c9e089fb8886. The shared adapter now binds its unknown-transfer wording to an explicit null transfer mode and requires published-point character/page metadata before displaying the reviewed rows. Changed/missing applicability, field-observation substitution and null rows remain unavailable rather than becoming published settings or aborting the register loop. Checks are reusable profile data; no new source values, interpolation, travel/duty inference or storage changes.
+
+Candidate v2.185/cache2185; not merged/live. Existing #205 full-classification lookup and exact-tuple/source guards retained. Current main release proof and every knowledge register retained. Original Hobart PDF261015 actual sheet2 inspected; cached web text exposes older250721 and is not counted as another comparable publication. Actual source attempts, independent checks, offline/browser results and final CI/head mapping are in issue20. Release requires both new exact-head logs and normal03/22 gates; do not reuse the former head's green checks. Queue33 before, no newPR or closure. Preserve independent Codes, all schedules and weekly/December10/20 reviews.
+
+---
+
+## December 20 · FabCOR full-classification index candidate · P2-S-12
+
+Candidate v2.185/cache v2185 makes the existing reviewed FabCOR 86R .045 C10 chart searchable by E70C-6M H4, MCAW, diameter, polarity, flat/horizontal and optional Hobart/FabCOR name. The shared adapter upgrades an existing chart only when source URL, process, diameter, gas and every paired tuple match the reviewed record. Chart count remains38; MC-6 remains a distinct comparison. The reviewed FabCOR card shows five source rows, exact context/unknown transfer mode and direct publication link; its family interpolation control is replaced by reference-only rows. Other chart interpolation remains intact. No equipment/input transfer, extra gas rows or register changes.
+
+Submitted development, not merged/live. Final CI/release evidence belongs to issue20. Exact source/tuple mismatches withhold this classification binding. Acceptance: phone offline search, correct five tuples, C25/C15/H4R/wrong-diameter/position/polarity rejection, unchanged selections/notes and existing MC-6/FabCOR calculator behavior. #204 already merged; this is its separate index follow-up. Integration at03/22 reviews and publishes through unchanged gates. Preserve the historical queue and all scheduled work.
+
+---
+
+## December 20 · B31.8 edition/access reference release · P6-C-07 / P8-002b
+
+Existing [#185](https://github.com/leroypresley66-droid/trades-reference/pull/185) is the reviewed reference-only candidate for the reserved 21:00 stand-alone Codes window. Stable ID `asme-b318-2016-reader-2018-ibr-edition-check`, Codes blob `4289805278332428e19c241bce65a0fab73db7e7`. Reopened 49 CFR 192.7(c)(5)-(6), 192.112(b), 192.619(a)(1)(i) with its conditional context, and 192.911(l)-(m); visually checked official 2025 annual CFR PDF page 2 / printed 439. The communication-plan reference selects B31.8; quality assurance selects B31.8S. Both listed editions are 2018. Current pages display December 17 currency, not proof of a fully consolidated December 20 legal snapshot. Original paragraph-selection and page-boundary checks replayed: 33/33 passed. All 17 main Codes records and backlog survive unchanged.
+
+The historical B31.8-2016 reader and separate B31.8S-2004 app entry remain historical. Authorized 2018 full text, independent 2016 publisher contents, amendments, job applicability and redistribution/offline rights remain unresolved. Links, original metadata and checklist only; no standard text copied, new Codes card/reader, calculator or complete-library milestone. App/cache remains v2.184/v2184; user storage unchanged. This reference publication does not establish offline PDF availability or physical-device acceptance.
+
+Queue 33 before review; included #185 only, the oldest pending stand-alone B31 reader handoff. Older general Codes #159 (shared-return inventory) and #181 (construction fire watch), and #188 (marine steam pressure basis), answer distinct field questions and remain open for their own reviews. A shared register does not justify a batch. #159 remains the next general Codes candidate, with source/current-head eligibility still requiring its own release review. #205 belongs to 03/22 consumables. No new PR, superseded closure or branch deletion. Final exact-head CI, expected-head merge, push logs and public-byte proof belong to the December 20 21:00 [issue #20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20); this candidate text does not predeclare them. Preserve every schedule, weekly audit, December 10 history and completed seven-day comparison.
+
+Confirmed prior release: #139 merged at `053c44d178dfaf138faecdc70149c9e089fb8886`; push Reference 50642974822 and Field 50642974886 succeeded. Its older candidate snapshot below is dated history, not an instruction to repeat the merge.
+
+---
+
+## December 20 · Part195 crack-disposition reference release · P2-W-08 / P8-002b
+
+Existing #139 is reconciled on current main for a reference-only publication. StableID phmsa-195230-onshore-crack-disposition preserves the strict greater-than8percent removal trigger in its confirmed new-onshore Part195 subset, independent interval/rounding checks and separate disposition/qualification holds. Actual eCFR195.230/200/228/214/222/234/3 and official2025annual195.230 XML reopened;48Fraction/Decimal/unit checks passed. All8main procedure records/backlog retained, plus this original handoff. App/cache remainsv2.184/v2184; no new app consumer, welding approval, calculator or input/storage change. Exact API/ASME normative access and job-edition/disposition evidence stay unresolved; no edition substitution.
+
+Queue34before review;139oldest general handoff included alone.149deposit evidence,140flange interfaces,145chiller gauges and other procedure records answer distinct questions, not a coherent same-objective batch. No superseded closures.205index development is pending separate consumables release;159Codes remains distinct. Both exact-head full CI logs, expected-head merge and post-push/public-file proof required; final publication state belongs to this occurrence issue20entry. Next general candidate140subject to source/holds/current-head review. Preserve historical statuses, weekly audit, December10reassessment, completed seven-day comparison and all schedules.
+
+---
+
+## Consumables reference review · December 20, 2026 · P2-S-12 / P8-002b
+
+Existing #160 retains the original SuperGlaze web-point hold and publishes only verified historical C8.100 issue01/16 row/arithmetic and access-gap evidence. Record lincoln-superglaze5356-364-argon-web-20261213 is explicitly blocked for web-point calculator guidance. The separate 208A guide example is not the approximate210A web point; no averaging, inherited gas/CTWD/travel or automatic equipment setting. All25main settings records/backlog retained. App/cache remains v2.184/v2184; no new product/index/formula card. Publication state and final exact-head/push/public-file proof are in the December20 03:00 issue20 ledger entry.
+
+Queue34 before review. Included #160 only, oldest pending consumables evidence with a verifiable historical reference subset. #171 unit/applicability conflict remains held; latest02 #189 and previous14 #160 reviewed without combining unrelated products. #175/178/179/187/194/196/197 remain distinct pending handoffs; no superseded closure. #204 calculator and #158 source evidence already merged/public per7880481903/7868417840; do not repeat. After this reference review, next consumables candidate is #171 subject to its conflict hold; proceed with verified subsets through unchanged gates.
+
+Seven-day queue comparison for December13 00:00 through December20 00:00 Chicago:20 starting open+59arrivals−36merged−9otherclosures=34open. GitHub event counts are not verified-live publication counts. Full ledger-qualified release/closure proof, oldest eligible wait and unknowns belong to this occurrence ledger. Preserve the weekly audit, December10 history and all schedules.
+
+---
+
+## Current consumables integration · December 19, 2026 · P2-S-12
+
+Existing #204 is the source-reviewed v2.184/cache v2184 release candidate connecting the verified FabCOR 86R .045 record to Welding Settings. The reusable adapter retains Lincoln 71. Exact MCAW/carbon steel/C10/DCEP/flat-horizontal/¾ in CTWD, explicit Published table reference and actual 35–50 cfh flow are required. All five source rows remain paired; no input setpoints, inferred transfer mode, interpolation, thickness scaling, travel or duty data. C15 certificate examples and H4 index search remain separate. All four knowledge registers and prior user storage remain unchanged. Both final-head CI logs and public/offline verification are required; actual release proof belongs to the [December 19 22:00 ledger entry](https://github.com/leroypresley66-droid/trades-reference/issues/20).
+
+Queue 35 at selection. Included #204 only, the verified calculator consumer priority. Older #160 remains held for original operating-table access; #171 retains the CORE-BRIGHT unit conflict and missing conditions. Other products are separate technical objectives, not a same-file batch. No research PR superseded or closed. Coordinate the remaining evidence queue with 03:00; preserve every schedule, weekly audit and December 10/20 reviews.
+
+**Completed previous gate:** #164 B31.5 reference evidence is merged/public at `861c3517`, with both push workflows, Pages and all changed public bytes verified in [comment 7879816310](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7879816310). No repeated merge. Older candidate snapshots below are history.
+
+---
+
+## Current integration review · December 19, 2026 · P6-C-07
+
+**B31.5 historical reader evidence: final release candidate in existing #164.** Stable ID `asme-b315-2022-official-preview-access-202301`, Codes blob `5883a25a503bd6d4803a80a5d377190598aa57d9`. Reconciled on main `fcc891c3`; all 16 previous Codes records and backlog retained. Independent original publisher contents and historical 2016 reader fingerprints verified; currently posted errata sheets explicitly identify 2019 and are held from automatic cross-edition application. No complete-edition, amendment-complete, governing-edition or embedding-rights claim. Links and original metadata/checklist only. This is register evidence, with no new Codes app card; v2.183/cache v2183 unchanged.
+
+Both pre-control head CI logs passed, including 154 desktop and 154 Android-emulation tests. These control updates require new exact-head checks. Actual final head, expected-SHA merge, push CI and public-byte proof belong to the [December 19 21:00 ledger entry](https://github.com/leroypresley66-droid/trades-reference/issues/20); this candidate wording does not predeclare those outcomes. No offline or physical-device validation claimed.
+
+Queue 36 at selection; included #164 only. Compatible reader #185 remains held for independent 2016 publisher contents and case/amendment evidence. #159 is the next distinct general Codes construction-rating review; #139 general procedures and #204 consumables app work remain separate. No superseded closures. Preserve the weekly audit, December 10 reassessment, December 20 comparison and all schedules.
+
+**Resolved prior gate:** #170 Oklahoma vessel reference evidence merged at `fcc891c3`; both push workflows and public files were verified in [manual comment 7876948633](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7876948633). Do not repeat that merge. Older candidate snapshots below are dated history.
+
+---
+
+## User-requested Oklahoma vessel publication repair · P6-C-02
+
+Existing #170 is the source-reviewed reference release candidate on main006b906. Original head e00371fb has both completed CI checks,154desktop+154Android passed. The user requested finishing this specific handoff; the corrected candidate retains all source evidence and explicitly separates the accessible ODOL enforcement compilation from unresolved official OAC access. Only a register publication is proposed; no new Codes app card or operating permission. App/cache remainsv2.183. Final exact-head CI, merge, push and public proof are in [the manual review ledger](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7876948633); no outcome is predeclared here.
+
+Queue37 at selection;170 only included, no superseded closures or newPR. #159 remains the oldest distinct Codes review; #139 remains general. #204 and the179extension gap remain separate consumables/app work. Preserve every scheduled stream, weekly audit and December10/20reviews.
+
 Baseline: December 3, 2026. Status values: pending, implemented, tested, independently validated, blocked. Do not promote without evidence. Integration owns this file; research streams own domain registers.
+
+## Current delivery evidence · December 19, 2026 · backlog recovery
+
+**P5-M-06 released as reference evidence.** [#133](https://github.com/leroypresley66-droid/trades-reference/pull/133) merged at `30bd5471ff506b98cc77d2a1caeb1444d8326154`. All 19 prior fabrication/mechanical records survived alongside `P5-M-06-parallel-branch-common-head`. Both PR logs passed (68 records, 33 validator checks and 308 browser tests). Pages 50504468088 succeeded. All three changed files, index.html and sw.js matched the published bytes. Push Reference 50504469157 passed. See the [manual release entry](https://github.com/leroypresley66-droid/trades-reference/issues/20) for the final push Field 50504469194 result. The app remains v2.183 without a new parallel-network solver.
+
+**P8-002b recovery.** The queue fell from 37 to 36 with #133 before preparing this tooling change. Previews on that merge tree accepted 29 individual register additions, including 18 formerly conflicting heads, and held five edits. Two app branches require separate review. No preview counts as a release. Use the [current queue](release-queue.md) and [accelerated review procedure](operations.md#accelerated-review-procedure--p8-002b). Review #139 next in general integration, #159 for Codes and the #160 source hold within consumables. Keep the December 20 comparison, weekly audit and December 10 reassessment.
+
+**P2-S-12 partial coverage.** The existing offline FabCOR 86R .045 chart matches all five #158 C10 points. Exact H4 product search and reviewed Welding Settings support remain open. Preserve the separate C15 certificate examples. See the queue for acceptance cases.
+
+**Confirmed completed releases:** #157 SWX120 and #158 FabCOR86R reference evidence are merged and public. #158 merge `c4286d1` retained all 25 settings records. All three public blobs matched. Push Reference 50496077082 passed with 67 records and 33 mutation checks. Field 50496077042 passed 308 tests. [FabCOR publication proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7868417840); the 09 review confirmed the Field result. Neither release changed the app. Do not repeat either merge.
+
+---
+
+## Prior delivery snapshots (dated history)
+
+## Current delivery evidence · December 19, 2026
+
+Consumables P2-S-12: #157 SWX120 reference evidence is merged/public as87effb9e; both post-push workflows passed (Reference50442681806, Field50442681817). No repeat merge is needed. #158 FabCOR86R is the current source-reviewed reference-release candidate, reconciled on87effb9e with all24 main settings records and the unchanged FabCOR record retained. Five published paired points/162 independent checks verified; no new app/index/calculator consumer, equipment default, travel or duty inference. Require both new exact-head CI logs before release; final merge/push/public proof belongs in the [December19 03 issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20). This candidate wording does not declare shipment.
+
+Queue38 at selection;158 included,0 newPR/superseded closure. SuperGlaze160 remains held for original source access;171/175/178/179/187/189/194/196/197 are distinct product objectives pending review. Next consumables review160, subject to its access hold; proceed with the oldest verified subset rather than bypassing that hold. General133 and Codes159 remain separate. App/cachev2.183 and all user records unchanged. Preserve weekly audit,December10 reassessment,December20 comparison and all slots.
+
+## Dated delivery evidence · December 18, 2026
+
+Consumables22review: existing #157 SWX120 reference-evidence candidate finalized on main69076fc. Exact named wire/flux/treatment and35independent checks verified;production mass/volume recipe and all missing equipment endpoints held. No app consumer/version change. [Actual final head/CI/merge/public status](https://github.com/leroypresley66-droid/trades-reference/issues/20) belongs in the22ledger entry; no unrun release outcome is predeclared. Prior Codes202post-pushField50439436656 must finish before a new release.
+
+**Read this section before dated candidate history.** [Reviewed handoff inventory](release-queue.md). Current review main `1dcfb96bd5c5090d8bf3ff916b46b6a5e5ace4a2`, app/cache v2.183. The21:00 Codes occurrence merged/published #148 reference evidence and now corrects its inherited2024 amendment-instruction locator within the same P6-C-04 objective. Its confirmed final head, merge/push/public status belongs in [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20). Candidate status does not predeclare those results. Full API text and job qualification remain held; no record-specific app consumer is added.
+
+| Work | Current delivery state | Evidence / remaining work |
+|---|---|---|
+| Plate scale ↔ weld-path speed | App release merged in#199 /v2.182 | Retains shared-RPM diameter ratio, original offline/save verification in issue20; historical candidate text below is superseded for delivery state. |
+| Lincoln71 explicit1inCTWD | App release merged/published#198 /v2.181 | Released source-specific rejection/acceptance; later appv2.182 retains it. [Release/offline proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7783043266). |
+| MC-6 exact offline index | App release merged#192 /v2.180 | Read-only reference; not an automatic Welding Settings/rotary/duty consumer. Distinguish index coverage from calculator coverage. |
+| Shop receiver protection · P6-C-01 | Merged/public knowledge evidence #137; no app card | [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7832976575). Both push checks are successful; later Field log confirmation in comment7835955604. Exact1968 exception clauses remain held. |
+| B31.9 hydrotest | Merged/public knowledge evidence#141 | No new hydrotest app card or full-code coverage claim. [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7797981443). |
+| Pipemaster60 | Merged/public knowledge evidence#153 | No new index/calculator consumer. [Release proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7808435673). |
+| Pipeline continuity | Merged/public knowledge evidence#127 | Both post-merge checks now successful; Field50133435663 actual308passed. No continuity app card, eligibility decision or qualification. [Publication proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7817478878). |
+| Fleetweld arithmetic display | App published #200 / v2.183; both post-merge checks successful | [Release/offline proof](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7850757107). Push Reference50367582819 and Field50367582785 actual logs confirmed; Field308passed. Historical candidate wording below is retained only as dated history. |
+| B-12 physical-end/drawing evidence · P3-F-07 | Register reference only; [confirmed delivery state](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7844154767) | #128 retains source counts and original training checks. No record-specific app consumer. Actual B-12-03 cut remains held for conflicting labels and unconfirmed job datums/allowances. |
+| API1104 edition/evidence screen · P6-C-04 | #148 merged/public; source-locator correction pending | Record `cfr1927-api1104-e21`;40 earlierchecks passed but did not cover this locator. Original GovInfo instruction3(a),not2,updates192.7. Four targeted locator checks and fresh CI required. Full-code/material/qualification holds retained; no app card. Actual correction/release proof in issue20. |
+| Mechanical head / SWX120 | #133 pending separately; #157 technically verified reference candidate | Named SWX120/SDX S2Si-EM12K evidence and original training math only. Production basis,settings and app consumer held. Confirm157final CI/merge/publication in issue20. |
+
+Status vocabulary: **submitted** means a PR exists; **technically reviewed** names exact sources/conditions and outstanding holds; **final candidate** names the validated head/tree and required checks; **merged evidence** means register content reached main; **app published** additionally requires a consumer and deployed-file proof; **offline tested** names the actual browser/device/workflow. Track each independently. No app consumer means no feature-delivered claim, even when a research PR is merged. Physical Android and browser emulation remain distinct.
+
+Integration must update this current summary and current queue in the same finalized candidate when required; retain dated history below. Record actual merge/push/public proof in issue20 without inventing passes. Preserve all current release gates, schedule ownership, independent Codes, weekly audit and December10/20reviews.
+
+---
+
+## Dated review history (not current delivery status)
+
+## December 18 · 21:00 Codes integration · P6-C-04 / P8-002b
+
+Same-occurrence source-locator correction: #148 merged1dcfb96 with both exact-head checks successful (Reference50435800428;Field50435800434,308passed),and all3public files matched. Post-merge Reference50437511379 passed;Field50437511391 was still running at correction selection. Reinspection located an inherited citation error:89FR2024-08624 instruction2 concerns192.3;instruction3(a) revises192.7(b)(9);instruction13 changes192.225(a). The original40checks did not detect this locator. Correct both target citations on fresh merged main and retain prior labels in a dated correction object. No edition,qualification,app or user-record change. New corrective PR is necessary because148 is already merged; do not repeat it. Final corrected-head CI/merge/push/public state is in the same21:00 ledger entry. Queue39 before corrective submission; other handoffs remain outside this objective.
+
+Existing #148 only: current-main reconciliation preserves all15 Codes records and both backlog entries, every original target field/example and later v2.183 app/test/control work. Reopened official192.7/192.225, 2024 incorporation rule,2025 deferred-edition rule,2026 A53 update/confirmation, API issuer letter and publisher announcement. The eCFR displayed December17 currency. The publisher preview failed twice; its prior cover labels remain historical/unreverified. API21/full amendments and job qualification/material coverage remain held. Replayed28 training cases and12 independently implemented document/date/role comparisons:40/40 passed. This is reference evidence only, with no app card or equipment/qualification decision. Version/cache unchanged.
+
+Queue40 at selection; included148 reviewed heade1117ee1. Other Codes159/164/170/181/185/188 remain separate field objectives; no shared-file-only batch and no superseded closure.159 is the next oldest Codes review after this gate;133 remains general integration. Both successful final-head logs, refreshed expected-head merge and push/public verification remain required. Actual state/runIDs/queue after operation belong in the unique21:00 issue20entry. Preserve independent Codes, user records, schedules, weeklyaudit and December10/20reviews.
+
+## December 16 · Manual user-requested plate / weld speed conversion · P2-A-06
+
+Candidate v2.182 / trades-v2182 adds Automation → Plate scale ↔ weld-path speed, beside the existing rotary positioner tools. User's editable23¼in plate example is separate from actual weld-path diameter. Both rotate at one RPM without slip: weld speed=plate speed×weld diameter/plate diameter; reverse finds required plate-scale speed. Timed plate distance, sharedRPM, revolution time, unit-preserving in/mm conversion and zero/stopped handling are included. No welding setting, root-fill geometry or procedure qualification is inferred.
+
+NASA Glenn, Angular Displacement, Velocity, Acceleration (updated2021-05-13), original https://www.grc.nasa.gov/www/k-12/airplane/angdva.html reopened: v=ωr at common angular speed. Original ratio derivation and text; no source artwork copied.21independent conversion/domain checks passed. New desktop/phone360×800 offline scenarios check both directions, user examples, timed distance, metric equivalence, invalid/missing/zero inputs, stale result removal, mixed-fraction23¼ entry, resumed draft and exact job-copy reopening with prior notes/folders preserved.
+
+Uses existing last-task and job-folder save/backup structures; adds no migration or equipment preset. Final exact-head CI, merge/push/publication and deployed offline evidence belong in issue#20. This is a manual request, separate from scheduled outcome counts; no schedule, stream owner, weekly audit or December10/20review changed.
+
+## December 16 · Welding Settings explicit CTWD correction · P2-S-12
+
+Candidate v2.181 / trades-v2181 requires an explicit `1 in` CTWD selection before displaying the nine reviewed Lincoln 71 .052 in C25/DCEP source rows. The prior consumer permitted an unspecified CTWD and appended a general 3/4–1 in note. A browser regression reproduced that blank-selection defect before the one-condition correction. The app does not fill an actual CTWD or change any user setting. This source-specific requirement is separate from solid-wire ER70S-6 root settings and other products.
+
+Original Lincoln C3.12.57 issue03/26, actual p2 operating table and notes5/6 reopened and visually inspected. Thirteen source/independent arithmetic checks passed; source record `lincoln-71-052-c25-fcawg-c31257-202603`, unchanged settings blob `74f65aa5e43098e8cbce19dfebc930971c1afcf5`. Preserve all published paired rows, nominal metric labels, unknown position/pass/joint/travel and prior source conflicts. No interpolation, current inference, rotary/duty extension or automatic equipment setting added. Existing MC-6 index and other consumables remain unchanged.
+
+Expanded desktop/phone360×800 offline coverage checks unspecified and mismatched CTWD rejection, explicit1in acceptance, clearing/reopening missing and matched selections, retained other setup inputs and a prior saved note. Local actual counts and exact-head CI are recorded in issue#20. This is an isolated submitted correction, not a merged/live claim. Integration must inspect both final-head CI logs, merge with expected SHA and verify push/public/cache and affected offline workflow. Other handoffs remain pending; all schedules, independent Codes, weekly audit, December10reassessment and December20review remain unchanged.
 
 | ID | Owner | Status | Evidence / next action |
 |---|---|---|---|
@@ -13,28 +207,81 @@ Baseline: December 3, 2026. Status values: pending, implemented, tested, indepen
 | P3-002 | Fabrication research | pending | Fitting deductions, threaded/socket fittings, flange stud and wrench charts. |
 | P3-003 | Integration | tested | Rolling offset shared geometry, advance and invalid-input handling; 8 focused calculation checks, 28/28 Playwright tests in run 47569101343; merged d3558099. Physical device and live deployment verification pending. |
 | P4-001 | Fabrication research | pending | Advanced saddles, offsets, laterals, wyes, reducers, miters and developed lengths. |
-| P5-001 | Mechanical research | pending | Prioritize commercial HVAC, chillers, boilers, hot/chilled water, radiant heating, hydronic piping, installation and commissioning; retain relevant pump, density and thermal expansion calculations. |
 | P6-001 | Code research | pending | Verify lawful full-text access, edition, section and applicability. |
 | P7-001 | Integration | tested | Fixed regex escaping in 416f77fe; cache synchronized in 778c0a19; run 47309962491 passed all 24 tests in 10.4 seconds. |
 | P7-002 | Integration | pending | Physical Android, offline/cache, deployment, all formula and geometry tests; backup/restore compatibility. |
 | P8-001 | Integration | implemented | This shared punch list. |
 | P8-002 | Integration / audit | pending | Track consumed register SHAs, handoff latency, successful runs and conflicts; keep forum leads separate until corroborated. |
 
-## Current integration queue · December 13, 2026
+## December 16 · 09:00 MC-6 release review · P2-S-12 / P8-002b
 
-The release-first review started with 31 open PRs. This is a dated baseline. Refresh the [live queue](https://github.com/leroypresley66-droid/trades-reference/pulls) and [execution ledger](https://github.com/leroypresley66-droid/trades-reference/issues/20) before each integration decision. Link current evidence here and retain the earlier snapshots below.
+Selected the pending, source-reviewed [PR #192](https://github.com/leroypresley66-droid/trades-reference/pull/192) release rather than another feature. Main remains `691ca26edba44a2d4abab9bf0189cb2ccba25980` at review; implementation head `90906ec6313e24fd6f1159a3f475b69116d4b358` is current with main and its tree `8243575f265beff06e79bfb28aca5c73519a1ce3` was reproduced locally. Actual exact-head Reference log reports61records/0errors/33mutations; Field app log reports304passed in14.9min. This control-file evidence update requires both checks on its own final head before merge; no previous-head result is substituted.
+
+Re-downloaded both original Lincoln PDFs and visually rechecked issue01/12 p2 and C1.10 issue10/23 PDFp91, with identical hashes to the08:00review. Re-executed14/14 independent endpoint mean, overlap, mass/feed conversion and conflict checks. Preserve source precision, unknown point position/mode/travel and excluded regional4.6lb/h. Settings source blob `74f65aa5e43098e8cbce19dfebc930971c1afcf5` is unchanged. The read-only index implementation and its360×800offline, exact/mismatch and saved-note tests remain unchanged.
+
+Actual merge SHA, final exact-head and post-merge pushCI, deployed files, phone-size offline result and queue before/after are recorded in [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20). This review entry does not predeclare any unrun release result. #192 only is included; no compatible second handoff serves this same already-reviewed field objective. Older #127/#128/#133 and other domains remain unreviewed for release eligibility in this occurrence; qualification/source access holds remain explicit. No superseded PR is closed. After this release review, assess the oldest remaining eligible handoff; keep21:00Codes priority and03/22consumables scope. Preserve weekly audit, December10reassessment, December20review and all schedules.
+
+## December 16 · 08:00 consumables index reconciliation · P2-S-12
+
+Reused [PR #192](https://github.com/leroypresley66-droid/trades-reference/pull/192), reviewed old head `160171d25bb8d002f4045a9c15aff0d77826ecab`, on fresh main `691ca26edba44a2d4abab9bf0189cb2ccba25980`. Candidate v2.180 adds a read-only Wire & Electrode Index entry for `lincoln-mc6-045-200ipm-meltoff-conflict`, consumed from unchanged settings blob `74f65aa5e43098e8cbce19dfebc930971c1afcf5`. Search by classification/process/diameter/C10/DCEP/200 IPM with optional product/brand. Keep unknown position/mode/travel out of matching settings, partial gas descriptions out of an exact composition match, and the separate 550 IPM pulsed example unchanged.
+
+Original Lincoln issue01/12 pp2–3 and C1.10 issue10/23 PDFpp91/658 reopened; both operating tables visually inspected. Voltage21–23V and CTWD0.75–1in are separate source ranges, two-publication endpoint means and common intervals displayed; approximate170A, melt-off5.6lb/h and deposition5.2lb/h retain source precision and meaning. Published metric rounding and historical excluded4.6lb/h conflict remain visible; no new interpolation, equipment preset, calculator handoff, WPS or qualification claim. Fourteen independent source/mean/overlap/conversion checks passed.
+
+Current-main Lincoln71 .052 app/test changes preserved. New MC-6 phone-size offline coverage checks sources, exact/rejected queries, unchanged input and saved-note reopening; existing index tests remain required. Final exact-head CI/log counts and release outcome belong in issue #20; this entry is a development candidate, not a merged/live claim. Integration review must require both passing workflows and normal expected-head merge/push/deployed-offline verification. Queue46→46, #192 only included/reused, other research/app handoffs remain pending; no superseded closure or new automation. Weekly audit, December10 reassessment and December20 review unchanged.
+
+## December 16 · 03:00 consumables verification and release · P2-S-14
+
+Reused [PR #138](https://github.com/leroypresley66-droid/trades-reference/pull/138), reviewed head `94ed30d7a66559094ec6cf59880b9ab1fca193dc`, on fresh main `bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56`; settings base blob `539840121660ba13e2cffaee8f0b673c6323e873`. Selected the oldest waiting consumables handoff, stable ID `ck-form116-202312-332-ac-tungsten-balance`, for a knowledge-only release. Preserve all21 existing settings records/backlog and historical CK evidence. Final exact-head CI, actual merge, push and public-file evidence belong in issue #20 after execution; no result is presumed here.
+
+Original CK Form116 December2023 current table p.8 and nominal-size p.6 rechecked; Form3010 February2026 cover, p.22 product identities, March27 metadata and Printed03/2024 back-cover conflict rechecked. Both source PDFs redownloaded and actual tables visually inspected. Four selected unpaired argon AC/#8-cup current ranges remain separate by family/waveform and each has one current publication. Forty-four new independent source, interval, conversion and proposed-reference checks passed. At200A only the selected ceriated70%-penetration interval includes the value; this is not an equipment setting. Exact3/32in=2.38125mm; preserve2.3mm/2.4mm source labels and reject automatic metric-only2.3mm matching. Product identification does not establish another current publication or qualification.
+
+No CK consumer is added to the index or Welding Settings; app/cache remains v2.179. Original match/rejection requirements remain a future app handoff, not executed app functionality. No averaging across incompatible families/waveforms, no bare-dial convention mapping and no rotary/duty inference. Original guides are linked only. Queue at selection47. #138 included; latest02 #178 SAW860/L61 and previous14 #196 stainless309LSi were cross-referenced but remain separate pending field objectives, along with #153/#157 and other unreviewed consumables. No superseded PR is closed. Next consumables review should examine the oldest remaining eligible handoff under unchanged gates. Weekly audit, December10 reassessment, December20 review and all schedules preserved.
+
+## December 15 · 22:00 consumables validation and release · P2-S-12
+
+Reused [PR #136](https://github.com/leroypresley66-droid/trades-reference/pull/136), reviewed head `190358f08d6984999e7c57ee8405e696473e92ba`, on fresh main `ece7c24b6e08acbd4069ee9ffc44ba2a77ba8eb5`; base settings blob `150b7ae696db19d999d9991921fa5688fa3f6b2c`. Selected the oldest consumables handoff for one knowledge-only release: `lincoln-blue-max-mig-308lsi-gmaw-202310`. Preserved all 20 main settings records, backlog, original evidence and the dated 03:00 handoff below. The final head's required CI and any actual merge/push/live evidence belong in issue #20; this pre-release entry does not presume those results.
+
+Reopened original Lincoln C6.10.11 issue 04/20 pp. 1–2 and C1.10 issue 10/23 PDF pp. 285–286 / F-30–F-31, issue date at p. 658. Visually checked both operating sheets and executed 13 independent checks: 27 numeric tuples against each PDF, ten equal-publication endpoint averages and overlap, 17 single-voltage points, mass/WFS rounding intervals, unit examples and gas/mode/rejection boundaries. NBS MP228 (1959) PDF p. 22 / printed p. 10 reconfirms exact inch 0.0254 m and pound 0.45359237 kg. Example: 2.8 lb/h converts to 1.270058636 kg/h, incompatible with printed 1.1 kg/h even allowing half each printed increment. Historical original checks are retained separately; no new forum observation or qualification claim is promoted.
+
+Both short-circuit profiles and all ten calculated voltage averages remain held because the 2020 general gas block says O2 while the operating tables say CO2. All nineteen conflicting deposition pairs remain excluded from calculations; eight other pairs are rounding-compatible evidence only. This publishes no Blue Max index or Welding Settings consumer, and supports no rotary/duty inference. App/cache remains v2.179. A future consumer needs explicit exact-condition matching, unknown/mismatch rejection, input/save preservation and phone offline verification; short-circuit guidance first needs manufacturer gas clarification.
+
+Queue at selection: 48 open PRs. #136 is included; #138/#153/#157/#158/#160/#171/#175/#177/#178/#179/#187 and later consumables candidates remain pending as different field objectives or unreviewed dependencies. No superseded PR is closed and no unrelated app/control changes are imported from old branch ancestry. Report actual queue after release in #20; next consumables integration should review the oldest remaining eligible handoff in scope. Weekly audit, December 10 reassessment, December 20 inflow/release review and all scheduled hours remain unchanged.
+
+## December 15 · 03:00 consumables integration · P2-S-12
+
+Reconciled [PR #136](https://github.com/leroypresley66-droid/trades-reference/pull/136), original head `f8e833611057a829ca5bd31ed4b65c226c2ba865`, on fresh main `e27659c92ccddab6040052114b05106c2d025ab9`; base settings blob `150b7ae696db19d999d9991921fa5688fa3f6b2c`. Selected record `lincoln-blue-max-mig-308lsi-gmaw-202310`. Both original publications were reopened: C6.10.11 issue 04/20 pp. 1–2 and C1.10 issue 10/23 PDF pp. 285–286 / F-30–F-31; catalog issue confirmed at p. 658. Visual inspection and independent transcription replay preserved 27 operating rows in five exact diameter/gas/mode/CTWD profiles. All 20 prior main records and the backlog remain unchanged.
+
+The 2020 sheet's general short-circuit gas block says He90/Ar7.5/O2 2.5, whereas its operating table and the later catalog say He90/Ar7.5/CO2 2.5. Preserve all provenance and hold both short-circuit profiles, including all ten calculated voltage averages, from automatic matching and guidance pending manufacturer clarification. Keep all 19 conflicting deposition pairs excluded; no column takes precedence. Thirteen newly executed independent checks passed: all row tuples, endpoint means and overlap, 17 single-voltage points, mass rounding intervals, WFS conversion compatibility, hypothetical 275 IPM = 6.985 m/min, and rejection/hold boundaries. The historical 201-entry claim is retained but is not a newly executed check. NBS MP 228 (1959), PDF p. 22 / printed p. 10, confirms the exact inch and pound conversions. Forum access failed; its historical report remains unverified and excluded from guidance.
+
+This is a knowledge-register candidate only. Blue Max 308LSi has no index or Welding Settings consumer in v2.175. App/cache stays v2.175; no rotary or duty extension is supported. New exact-head Reference and Field CI, merge, push and deployed-file checks must be recorded in issue #20 after execution. Queue at selection: 41 open PRs. #136 is the oldest selected consumables handoff. Latest 02:00 Fabshield 21B #187 and previous 14:00 860/L-61 #178 remain pending as separate field objectives, along with #138/#153/#157/#158/#160/#171/#175/#177/#179 and other unreviewed candidates. No superseded PR is closed. Next: clarify the short-circuit gas, then implement a separately reviewed exact-condition app consumer.
+
+## Current integration queue · December 15, 2026
+
+The release-first review started with 31 open PRs on December13. The December15 live review found50 before reconciliation. These are dated snapshots, not eligibility claims. Refresh the [live queue](https://github.com/leroypresley66-droid/trades-reference/pulls) and [execution ledger](https://github.com/leroypresley66-droid/trades-reference/issues/20) before each integration decision. Link current evidence here and retain the earlier snapshots below.
 
 | Priority and owner | Verified status | Next decision |
 |---|---|---|
 | P4-F-09 / P7-T-12 · Weight calculations | [#142](https://github.com/leroypresley66-droid/trades-reference/pull/142) fixed stale material weights after changing units. The [deployed eight-formula check](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7667928666) covered the 50 × 40 × 1/2 in plate. | Keep the regression. Do not close the wider formulas roadmap on this result alone. |
 | P8-U-04 · Offline and records | [#152](https://github.com/leroypresley66-droid/trades-reference/pull/152) merged as `c3f2aa5`. [266 browser tests](https://github.com/leroypresley66-droid/trades-reference/actions/runs/49147695117) passed on main. Offline recovery and incomplete cache checks passed again in the #156 review. | Preserve unreadable records and prior saves. Report any physical phone retest separately. |
-| P2-S-12 · Index and Welding Settings | [#156](https://github.com/leroypresley66-droid/trades-reference/pull/156) merged as [9334ec1](https://github.com/leroypresley66-droid/trades-reference/commit/9334ec175e363cf3349e66beec76d7d66e99d5b1). [Reference](https://github.com/leroypresley66-droid/trades-reference/actions/runs/49150172370) validated 52 records and [Field](https://github.com/leroypresley66-droid/trades-reference/actions/runs/49150172379) passed 276 browser tests on the PR head. All 38 public files checked against v2.170 matched. The offline 360 × 800 check reopened the 1/8 in Excalibur AC uphill selection. The v2.174 candidate adds the independently reviewed Viking ER70S-6 0.045 in record to offline search while keeping its unbound gas evidence out of automatic settings. | Require exact-head Reference and Field CI for v2.174 before release. Keep the product-wide gas list visibly separate from the two operating ranges. Compare #129, #130, #144, #151 and #155 against verified releases before retiring any overlap. |
-| P2-A-06 / P7-T-03 · Rotary and duty | [#143](https://github.com/leroypresley66-droid/trades-reference/pull/143) enforced chart bounds. [Draft #135](https://github.com/leroypresley66-droid/trades-reference/pull/135) proposed extrapolation beyond published wire-feed data and advisory voltage bands. The v2.173 reconciliation keeps wire speed, measured current and arc voltage together, uses measured current for equipment duty only, and retains chart bounds, duplicate field observations and setup applicability. | Require exact-head and push CI for the v2.173 reconciliation. Endpoint, just-outside, ambiguous field data, invalid measured current, offline handoff and prior estimate-only rejection are covered. Close #135 only after comparing it with the verified replacement and preserving every unique supported behavior. |
-| P6-C-02 · Stand-alone Codes | [#119](https://github.com/leroypresley66-droid/trades-reference/pull/119) reviewed on main `101f81a`. The v2.171 candidate adds the offline B31.3 weld checklist and scoped B31.4 external-load lookup under Codes → Piping → ASME B31. | Track exact-head CI, merge, push and live verification separately in [#20](https://github.com/leroypresley66-droid/trades-reference/issues/20). Keep historical PDFs distinct from the publisher, regulatory and contract editions. |
+| P2-S-12 · Index and Welding Settings | v2.174 Viking lookup and v2.178 Lincoln 71 .052 paired rows are released. [#177](https://github.com/leroypresley66-droid/trades-reference/pull/177) merged as eaf035e; both push workflows passed. [Release evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7746482528). | MC-6 v2.180 index implementation and source review are in [#192](https://github.com/leroypresley66-droid/trades-reference/pull/192). Check its confirmed merge/push/live outcome in [the release ledger](https://github.com/leroypresley66-droid/trades-reference/issues/20) before further consumables changes. Keep unbound conditions out of automatic settings. New research #194/#196/#197 is submitted, not live. |
+| P2-A-06 / P7-T-03 · Rotary and duty | [#168](https://github.com/leroypresley66-droid/trades-reference/pull/168) shipped v2.173 as ff497c6; #135 is closed, unmerged, superseded. [Verified release and closure evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7691582956). XMT supplied-cord correction #182 subsequently shipped v2.175. | Preserve measured-current handoff and no-extrapolation tests. Do not repeat the completed #135 closure or v2.173 release. |
+| P6-C-02 · Stand-alone Codes | #124/#137/#141 already released; #119 closed without merge. | Current Codes review #148 / P6-C-04; later #159/#164/#170/#181/#185/#188 are distinct pending objectives. Use current release-queue and confirmed issue20 proof, not dated candidate suggestions. |
 | P2-W-05 · WPS control | [#161](https://github.com/leroypresley66-droid/trades-reference/pull/161) submitted a revision and supporting-document check. [Evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7683095768) includes an offline draft check. | Reconcile the register with outstanding procedure records. Keep job approval and qualification decisions separate. |
-| P8-002b · Throughput | December 13 through 17:00 Chicago had 17 scheduler completions and 16 matched scheduled ledger keys. The 05:00 result is unknown. The 04:00 entry appeared during the 05:00 run. | Match scheduled timestamps to keys. Never backfill an unproven outcome. Review the first seven days under the [operating protocol](operations.md). |
+| P8-002b · Throughput | December15 review: 50 open PRs before #121 reconciliation, versus December13 baseline31. [Current dated head inventory and next actions](release-queue.md). December15 slots01–15 have14 scheduled ledger outcomes plus one manual09 implementation; scheduler completion is separate. | Refresh queue before every release; finish the oldest verified compatible subset. Do not count manual09 as an additional scheduled release or backfill an unperformed release. Seven-day inflow/release review remains due on/after December20. |
 
-**Consumables traceability.** Settings blob `0729d41568a22f131cfd3ebbe521ddb76b43be82` contains `lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310`, `lincoln-excalibur-7018mr-smaw-average-2014-2023`, `lincoln-71-052-c25-fcawg-c31257-202603` and `national-standard-viking-er70s6-045-gmaw-undated`. The offline index and Welding Settings use the two Lincoln stick records, covered by [consumables tests](../tests/consumable-index.spec.cjs). The v2.174 candidate adds Viking to exact offline lookup and comparison only; calculator use remains withheld because its product-wide gas list is not bound to the published ranges. Verify each additional product's calculator coverage independently before marking it delivered.
+**Consumables traceability.** Settings blob `0729d41568a22f131cfd3ebbe521ddb76b43be82` contains `lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310`, `lincoln-excalibur-7018mr-smaw-average-2014-2023`, `lincoln-71-052-c25-fcawg-c31257-202603` and `national-standard-viking-er70s6-045-gmaw-undated`. The offline index and Welding Settings use the two Lincoln stick records, covered by [consumables tests](../tests/consumable-index.spec.cjs). v2.174 adds Viking to exact offline lookup and comparison only; calculator use remains withheld because its product-wide gas list is not bound to the published ranges. Released v2.178 renders the nine exact Lincoln 71 0.052 in paired rows in Welding Settings only when carbon steel, C25, DCEP and 1 in CTWD match; it does not interpolate or infer travel/duty values. Verify each additional product's calculator coverage independently before marking it delivered.
+
+## December 14 XMT 350 supplied-cord correction · P2-S-07
+
+PR #182 shipped the source record and v2.175 correction as0d24a196. Both push workflows passed; see issue #20 comment7722562543. The following details describe that released correction. Miller OM-2247AH (2020-05), §4-8, printed p.15 / PDF p.19 gives 300 A / 32 V at 40% duty for single phase with the supplied 8 AWG cord. Both single-phase app keys use that point and the result shows exact manual/cord applicability. The 350 A / 34 V / 60% three-phase point is retained. The separate 6 AWG condition remains source evidence and is not selectable under the factory-cord policy.
+
+Consumed record `miller-xmt350-cccv-singlephase-cord-duty-202005`, settings blob `b32165974ca7db8686492e6a1eef9ea82e76d853`. Source-backed 600 × 0.40 = 240 seconds versus the former 360 seconds. Focused offline regression covers both single-phase choices, three-phase, unsupported loads/supply, input handoff and retained records. Final exact-head CI, merge, push and public offline results belong in issue #20. This accuracy correction takes priority over the waiting Codes handoffs. Queue at review was 41 open PRs. The oldest open PR was #121 cooling-tower research; full eligibility remains unreviewed. Codes #124/#137/#141 and later library records remain pending for a subsequent integration objective.
+
+## December 14 · 22:00 consumables validation · P2-S-06
+
+Reused [PR #125](https://github.com/leroypresley66-droid/trades-reference/pull/125), original head `efeffac9825c86171aa9f2b8d0bbfc55cac122c9`, on fresh v2.175 main `0d24a196082a5d85f2c35c491c0ecc03a1723be3`. Consumed record `lincoln-mc6-045-200ipm-meltoff-conflict`; base settings blob `b32165974ca7db8686492e6a1eef9ea82e76d853`. Preserved all current records and historical conflicting evidence. Lincoln issue 01/12 PDF p. 2 and C1.10 issue 10/23 PDF p. 91/printed C-4 agree on .045 in MC-6, DCEP, 90Ar/10CO2, 200 in/min, 21–23 V, approximately 170 A, CTWD 3/4–1 in, melt-off 5.6 lb/h and deposition 5.2 lb/h. Corrected the catalog locator from PDF p. 90 to 91 and verified issue date at PDF p. 658. NIST Appendix E PDF p. 19 supplies the exact pound conversion. Five independent Decimal checks passed, including rounding limits and a 30-second deposited-mass example.
+
+This is knowledge evidence only. MC-6 has no reviewed index or Welding Settings consumer in v2.175, and no rotary/duty inference is supported. Row position, transfer mode and travel remain unknown. Keep the historical regional-web 4.6 lb/h entry excluded; three current source attempts failed, with details and next step retained in the record. A future app consumer needs its own matching, rejection and offline tests. App/cache remains v2.175. Exact-head CI, merged settings blob, push CI and deployed-file results are recorded in issue #20 after execution; they are not presumed here. Queue at selection: 40 open PRs. #125 is the oldest eligible consumables handoff reviewed; #136/#138/#153/#157/#177 and later handoffs remain pending because they concern separate field objectives or require further reconciliation. No superseded PR is closed by this release.
 
 ## Historical integration snapshot · December 10
 
@@ -105,31 +352,12 @@ Owner: Settings research.
 - [ ] P2-S-03: Visually verify .052 and 1/16 tables, gas, diameter, polarity and TTW/CTWD definition
 - [ ] P2-S-04: Resolve CORE-BRIGHT 308L WFS unit discrepancy; verify polarity and TTW
 - [ ] P2-S-05: Resolve Lincoln NR-233 conflicting manufacturer references
-- [ ] P2-S-06: Resolve Lincoln MC-6 mass-unit discrepancy
+- [ ] P2-S-06: Resolve Lincoln MC-6 mass-unit discrepancy — original issue 01/12 and C1.10 issue 10/23 tables verified for PR #125; register evidence reconciled December 14. Historical web conflict retained; app/index consumer remains pending (see evidence below).
 - [ ] P2-S-07: Industrial 350 A+ machine-specific settings and duty-cycle validation
 - [ ] P2-S-08: Expand MIG/FCAW/MCAW/GTAW/SMAW/SAW process coverage
 - [ ] P2-S-09: Filler and shielding gas selection with grade/position/joint applicability
 - [ ] P2-S-10: Carbon steel, stainless, HSLA, aluminum, nickel and specialty alloys
 - [ ] P2-S-11: Preheat, interpass, post-weld thermal controls and technique/joint guidance
-
-### Commercial/industrial HVAC and hydronics — P5-001
-
-Owner: Mechanical research.
-
-- [x] P5-M-01: Original Caleffi and Taco pages plus NIST conversion table visually inspected; eight checks passed; exact conversion and 500 approximation independently validated; published 8.01 retained separately.
-- [x] P5-M-02: v2.94 merged 10099283; forward/inverse calculator implemented, 15 focused checks and 46/46 browser CI passed; live device/deployment unverified.
-- [ ] P5-M-03: Chiller capacity and chilled-water flow
-- [ ] P5-M-04: Boiler capacity and hot-water flow
-- [ ] P5-M-05: Actual-ID velocity and inverse flow delivered. Sizing criteria remain open.
-- [ ] P5-M-06: Straight-pipe Darcy head delivered. Component losses and total dynamic head remain open.
-- [ ] P5-M-07: Pump horsepower and efficiency
-- [ ] P5-M-08: Glycol and fluid property corrections
-- [ ] P5-M-09: Radiant heating circuits
-- [ ] P5-M-10: Thermal expansion and expansion tank estimates
-- [ ] P5-M-11: Steam and condensate
-- [ ] P5-M-12: Cooling towers
-- [ ] P5-M-13: Equipment installation, balancing and commissioning
-- [ ] P5-M-14: Reorganize mechanical UI around building systems; retain surface speed/torque/power as secondary
 
 ### Pipefitting — P3-001/P3-002
 
@@ -203,7 +431,7 @@ Owner: Regression + integration.
 - [x] P7-T-02: v2.93 merged e7b92e2b; heat-input regression included in 38/38 tests.
 - [ ] P7-T-03: Welding settings, duty cycle and rotary regression tests
 - [ ] P7-T-04: Fitting deductions, flange tables and pipe weight tests
-- [ ] P7-T-05: Fabrication geometry and mechanical systems regression tests
+- [ ] P7-T-05: Fabrication geometry and shop calculation regression tests
 - [ ] P7-T-06: Fractions, metric and incompatible unit coverage
 - [ ] P7-T-07: Invalid inputs and extreme values
 - [ ] P7-T-08: Backup/restore and user-record compatibility
@@ -242,10 +470,10 @@ Owner: Integration + audit.
 - Dec 7–8: release readiness, metadata exception ratchet, deployment/device checks (access dependent), baseline evidence.
 - Dec 8–10: remaining metadata, hydronic and welding source corroboration, heat-input regression, Dec 10 throughput review.
 - Dec 10–17: independently validated core welding, hydronics, pipe schedule and fitting tools.
-- Dec 17–31: expanded mechanical, fabrication, material and procedure references.
+- Dec 17–31: expanded welding, fabrication, material and procedure references.
 - January: broader field usability and mature reference coverage. Dates are provisional, gated by evidence, not promises.
 
-On 01/13 regression: 01 independent math, 13 permanent regression handoff; 04/16 codes: existing metadata then new authorities; 05/17 settings: conflict/metadata then expansion; 06/18 procedures: corroboration then expansion; 07/19 fabrication: existing geometry/metadata then new dimensions; 09/21 integration: release gate and reliability first, then ready record; 11/23 mechanical: hydronic validation then building systems expansion. One bounded objective per occurrence; preserve original ownership and frequency. Audit tracks productive outputs and blockers against IDs. No schedule or investment changes.
+On 01/13 regression: 01 independent math, 13 permanent regression handoff; 04/16 codes: existing metadata then new authorities; 05/17 settings: conflict/metadata then expansion; 06/18 procedures: corroboration then expansion; 07/19 fabrication: existing geometry/metadata then new dimensions; 09/21 integration: release gate and reliability first, then ready record; 11 welding calculator and consumables development, 23 fabrication release recovery and development. One bounded objective per occurrence; preserve original ownership and frequency. Audit tracks productive outputs and blockers against IDs. No schedule or investment changes.
 
 ## December 7 audit corrective release candidate — v2.93
 
@@ -312,8 +540,7 @@ Approved expansion supplements existing roadmap; all new deliverables pending un
 | P2-W-09 | Integration | pending | Linked records, revisions, exports/print, portable IDs and backward-compatible backups; preserve draft provenance on transfer |
 | P4-F-10 | Fabrication | pending | User-supplied Navy chapter original diagrams first; resolve miter and Y discrepancies independently; printable scaled saddle/lateral/reducer/miter templates with kerf and test dimensions |
 | P3-F-09 | Fabrication | pending | Flange/layout/fit-up tool selection using Mathey Dearman, Flange Wizard and Contour; do not infer pressure rating or alignment tolerance from tool catalog |
-| P5-M-15 | Mechanical | pending | Continue velocity, head and pump work, then chiller/boiler/radiant/steam/condensate/tower commissioning; retain secondary machining utilities |
-| P8-U-08 | Integration | pending | Stable tool IDs and legacy favorites/history migration BEFORE eight-category reorganization; 360/390/412px, offline and restore regression |
+| P8-U-08 | Integration | v2.186 live · #180 search follow-up | Stable tool keys, favorite migration and eight sections. See December 21 review and issue #20 for CI, deployment and device evidence. |
 | P8-U-09 | Integration | pending | Searchable materials/manufacturer/code library, cross-links and evidence status; keep measured, derived, generic, manufacturer, historical, and conflicted evidence distinct |
 | P8-U-10 | Integration | pending | Extract shared calculation modules and validated data incrementally; cache asset manifest, stable IDs and backward compatibility |
 | P8-U-11 | Integration | pending | Remove duplicate implementations only after parity tests; quarantine unsupported data, keep historical records, exclude unrelated uploads; no destructive migration |
@@ -343,6 +570,10 @@ User specifies fillet, single V, double V, single U and double U as primary mech
 ## December 8 secondary vessel groove configurations — v2.100 candidate
 
 User notes one-square-edge groove preparations are also used, especially vessels: single bevel, double bevel (K), single J and double J. Keep primary piping fillet/V/U group first; add these and distinguish both-square groove as separate. P2-A-07/P2-W-08: geometric one-sided straight bevel area = gap × full thickness + sum(depth² × tan(bevel angle from square)/2), independent side depths/angles for K; J uses measured full-width stations (not half of U). Square nominal opening = gap × thickness, zero allowed but zero pass transfer blocked. Ideal parallel equal-thickness butt joint only, no nozzle/T/shell intersection model, penetration, reinforcement or qualification claim. Terminology cross-check: https://oer.pressbooks.pub/welding1/chapter/wa15-2/ (groove welds). 23 focused arithmetic/domain checks passed, 2 new browser scenarios (66 expected); exact CI pending. WPS joint taxonomy and pass-specific evidence to be aligned subsequently, preserve current priorities and cadence. v2.99 PR #17 merged 03e06e2435462765e0a4f53b4655745f79fdf5e4; exact head 8582e86d reference 48188887230 (28/28; 20 records zero errors), browser 48188887265 (62/62); postmerge pending.
+
+## December 15 · Texas blowdown checklist integration · P6-C-02
+
+PR #124 now contains the v2.179 stand-alone Codes checklist under Boilers & pressure vessels / Boiler construction & operation. It consumes `texas-power-boiler-blowdown-outlet-2024`, preserving the 2024 adoption label, unresolved current amendments and explicit separation of outlet, design and test pressures. It provides no automatic compliance result or full ASME text. Search, offline availability and prior local records are covered by `tests/blowdown-guide.spec.cjs`. Exact-head CI, merge, push and public/offline release evidence must be confirmed in issue #20; this implementation note alone is not proof of publication. Other Codes handoffs remain pending independent review.
 
 ## December 9 code lookup — P6-C-01 / P8-002
 
@@ -394,6 +625,77 @@ P2-W-02 / P8-U-01 · v2.113 procedure generator builds preliminary drafts from 9
 
 P3-F-07 / P4-F-08 — v2.172 candidate implements separate fitting End A and End B points, connections, ports and gaps. Saves the named ends with the piece, retains old combined totals without inventing a split, and prevents the combined allowance from appearing as one joint gap in a procedure draft. Incomplete end reviews save as job drafts and cannot enter the saw list. See [implementation and remaining phases](pipefitting-implementation.md). Exact-head release and deployment evidence belongs in issue #20. Unequal-gap rolling layouts, tee geometry, angle fit-up, visual reference expansion and shop-sheet generation remain pending.
 
-## P8-U-01a — descriptive Tools directory candidate (December 14, 2026)
+## December 15 P2-S-12 Lincoln .052 reconciliation
 
-Owner video review led to a bounded menu improvement: seven existing trade/reference routes now use descriptive cards and local keyword search, with clear and empty-result states. Existing category IDs, formula groups, stand-alone Codes, storage keys, calculations and saves are retained. This is not the eight-category reorganization under P8-U-08. Candidate v2.175; exact-head CI, phone-size offline navigation and release review required before marking live.
+PR #177 is reconciled onto main e27659c with all current register evidence and supplied-cord duty corrections retained. The registered verification status includes a descriptive suffix. The former exact status gate rejected it, causing both prior CI failures. Match the reviewed full status explicitly for this allowlisted record. Two offline 360 by 800 tests now pass, including source rows, rejected gas/polarity/CTWD and saved selection. Released v2.178 via #177; exact-head and push CI passed. See issue #20 comment7746482528 for39/39 public-file matches and two offline checks; later push Field49622138546 also succeeded.
+
+## December 15 release backlog reconciliation · P8-002b
+
+Reused oldest open #121, original head2b437dd, on fresh maineaf035e; retained its unique cooling-tower record and all18 existing fabrication records. Four source-backed independent cases passed. This is a knowledge-register release candidate, not a published cooling-tower app tool. Release outcome and exact-head/push CI belong in issue #20. Current queue heads and explicit holds are in [release queue](release-queue.md); schedules, ownership, weekly audit and December10 reassessment are unchanged.
+
+
+## December 16 · B31.9 hydrotest evidence release review · P6-C-02
+
+Reused [PR #141](https://github.com/leroypresley66-droid/trades-reference/pull/141), stable record `asme-b31-9-2014-chilled-water-hydro-boundary`, proposed codes blob `0bdf0948750ebbe87e05b307cfdabeba2a102aa0`. Original source-checked head `0640dfe623cbf7e30b80b85aa621028be150c35c` had exact-head Reference run 49916974931 (62 records / 33 mutations) and Field run 49916975015 (308 tests) successful; actual logs inspected. Reopened the 2014 scan printed pp.44–45 / PDF56–57, EPA816-R-03-002 printed12–13 and publisher excerpt. Ten independent Fraction checks reproduce the 40-ft training head of17.333333psi, lower pressure137.333333psig and isolation differential117.333333psi. No test authorization or product rating inferred.
+
+This candidate reconciles only the hydrotest record and this release-review evidence on current main `8fe2df8a3526936d4defeac36918d75191ce05ce`; prior Codes records and all user/app data preserved. Documentation-only: app/cache remains v2.182. Both workflows must pass on the final head; original-head results above cannot substitute. Final commit, merge, push/deployment and changed-file verification belong in the existing issue #20 ledger entry.
+
+Knowledge evidence publication and an app guide are separate. The record is intended for the stand-alone Codes library; no new card, calculator or offline UI is supplied by this documentation release. Keep its 2014 historical label, unknown adoption/contract/errata, isolation/elevation/stress holds and original source links. App consumer and phone/offline tests remain pending.
+
+Queue at review45. Included141 only; older137 receiver record has a register conflict and a distinct pressure-vessel objective;164 B31.5 and185 B31.8 access handoffs remain separate pending reviews. No superseded closure. Next Codes review should examine the oldest remaining eligible handoff under the existing gates; shared-file overlap alone does not justify batching. Weekly audit, December10 reassessment and December20 inflow/release comparison retained.
+
+
+## December 16 · Pipemaster 60 consumables release review · P2-S-12
+
+Reused [PR #153](https://github.com/leroypresley66-droid/trades-reference/pull/153), original reviewed head `e65a7b584d0fa2fd98c2c788c75fcc22b3fe1daa`, stable record `hobart-pipemaster-60-e6010-smaw-130809`. Reopened manufacturer sheet612-A revision130809 (replaces130607), actual pp1–2, certificate test settings dated May9,2016/generated December1,2016, and original AWS thread. Four historical DCEP current ranges remain unpaired reference values; certificate points, deposition row, field observations and calculated15% reductions remain separate and excluded from endpoint averages. One endpoint publication means average=null. Both position notes retained; numerical position-specific automatic guidance held.
+
+Reconciled only this record onto fresh main `8fe2df8a3526936d4defeac36918d75191ce05ce`, base settings blob `74f65aa5e43098e8cbce19dfebc930971c1afcf5`. All22 current settings records and backlog preserved. Executed29/29 independent source/matching/arithmetic checks; calculated55.25/85/110.50A are arithmetic illustrations, not extra manufacturer endpoints or downhill presets. Complete-tree validation and final exact-head CI are release gates; actual final head, merge/push/public-file proof belong in issue20. Prior-head greenCI cannot substitute for final-head checks.
+
+This is a knowledge-evidence publication candidate. No Pipemaster index or Welding Settings consumer is added; app/cache staysv2.182. Product details with exact/mismatched/unknown-condition handling, both position notes, offline phone and saved-input tests remain a future app handoff. No unsupported rotary, reverse or duty extension. Queue at selection45;153 only included. Later157/158/160/171/175/178/179/187/189/194/196/197 remain separate product/process field objectives or unreviewed candidates; no superseded closure. Resume the oldest pending eligible consumables release within03/22 scope. Preserve independent Codes, all schedules, weekly audit, December10 reassessment and December20 inflow/release comparison.
+
+December 17 reconciliation: retained the complete existing Pipemaster review above and current main's B31.9 release evidence. Reverified original manufacturer sheet/certificate and 29 research checks on base `4ec247a3e7ac998dec8c8e5b59fbf1508e7bf66b`. Final exact-head CI, expected-head merge, push and public-file proof remain in issue #20. No new app consumer or automatic setting; app/cache v2.182 unchanged.
+
+
+## December 17 · Pipeline continuity evidence release review · P2-W-03 / P8-002b
+
+Reused [PR #127](https://github.com/leroypresley66-droid/trades-reference/pull/127), reviewed head `8ac1ba82a7ebb4f33213cf52fe22eb2fa67f31bc`, stable record `cfr192229-gas-pipeline-two-continuity-checks`, procedure blob `f9745030a0fc82f9a8c43a32dec3e5a421ff833b`. Reconciled this unchanged record onto main `06c26d72e7de19311ae35a214a4eebc5124989f0`, preserving the Pipemaster release and all current app/knowledge data. Only procedures.json and this review evidence differ; app/cache remains v2.182.
+
+Reopened official eCFR 192.227, 192.229 and 192.7, displayed through December 15, and 91 FR 22104–22107 (April 24, 2026 NPRM). The proposal does not prove an effective repeal. Preserve the unresolved later-rule status and require assignment-date effective-text review; retain full incorporated API acceptance access gaps, operator review, compressor-station and alternate-route holds. This is original reference evidence, not qualification, weld acceptance, stress calculation or work authorization.
+
+Executed 24/24 evidence-link/calendar checks and 23/23 scope checks from the stored reproduction scripts; prior 23 cases preserved without claiming rerun. All seven main procedure records, empty backlog and all current settings including Pipemaster retained. Complete-tree validation and both successful exact-head CI logs on the final reconciled head are required. Prior-head Reference 50047969474 (63 records/33 mutations) and Field 50047969480 (308 tests) were inspected but cannot substitute for final-head checks.
+
+Knowledge-only release candidate: no continuity app card or phone/offline workflow added. Final head, CI, merge/push/deployed-file evidence belongs in issue #20. Queue 43; #127 only included. Other qualification/WPS/forms handoffs serve distinct objectives and remain pending; shared procedure file alone is not a compatible batch. No superseded closure. Preserve independent Codes, schedules, weekly audit, December 10 reassessment and December 20 inflow/release review.
+
+## December 18 · B-12 register handoff release review · P3-F-07 / P8-002b
+
+Only existing #128 included. Its technical fabrication blob dde5c81dc18d664666b0e33f484e48ca361b60cc is unchanged from reviewed head5556514680ea32bfbb649a0a4f7234ec1bb78b55 and reconciled onto fresh mainfef604e1c38cf660519aa81d6b9a46af60413f21. Preserve all19main fabrication/mechanical records, backlog, original target fields, prior dated checks and all other registers/app files. This is a reference-only handoff; app/cache remainsv2.182.
+
+Original Marine Institute PS-036-B-12 Rev0, date11/05/07asprinted, PDF12/19,sheet1/1 downloaded and visually inspected December18. Source SHA25621b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3 unchanged. ISO/BOM4pipe/3elbows/2flanges checked. Actual119.75in fractional versus119.77in bracketed labels, controlling plane/allowance/kerf/tolerance and blank approval remain held; N.T.S. sheet is not cut authorization. No source graphic redistributed.
+
+Re-executed22/22 physical-end identity/offset/reassembly/unit/tape cases from the fetched record. Training119.75−3/16−1/32=119.53125in=3036.09375mm; numeric end swap cannot prove correct physical assignment. Explicit1/16inhalf-up display119.5625in remains separate, not job tolerance. Prior examples remain preserved without claiming all were rerun. Old-head Reference50058986779/Field50058986868 actual62records/33mutations/308browserpasses inspected; current finalized controls require both successful new exact-head logs.
+
+[Confirmed head, CI, submission/merge/publication and post-merge evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7844154767) is kept in the same ledger entry. No release claim is inferred merely from this branch or green structural checks. Required expected-head merge, push/public verification and actual pending runs belong there. Queue42 at selection; next general review #133 after this gate, Codes #148 retains21priority. No newPR, superseded closure, app/offline feature or schedule change. Preserve weekly audit andDecember10/20reviews.
+
+## December 17 · P2-S-12 endpoint-average explanation candidate
+
+The isolated v2.183 candidate exposes the endpoint lists, sums, publication count and division behind the existing Fleetweld 5P+ calculated current ranges in Wire & Electrode Index and Welding Settings. One reusable renderer uses the already eligible, deduplicated source rows. Source links, differing ranges, common overlap and exact-product rejection gates remain intact; no new product, setting, interpolation or automatic equipment value is added. Knowledge/settings.json is unchanged (blob e42a69055c99af84b3e2ec17c0cd571d06d07b21). Publication remains pending exact-head CI and release review; actual tests/head/CI belong in issue20.
+
+Reopened Fleetweld sources: C1.10 issue10/23 PDF33/A-16 (75–135A for1/8in DCEP), C2.410 November2014 PDF37 (65–130A), and European sheet2024-03-06 p1 (65–130A at matching nominal3.2mm). Original arithmetic: lows205/3=68.33A; highs395/3=131.67A; common interval75–130A. Equal numbers from distinct editions still count. Single-source DCEN remains a published range without an average calculation.
+
+Excalibur's new arithmetic display is excluded from this candidate: its C2.10.10 URL now serves a sheet whose footer says Issue Date10/26, while the retained source set describes May2014. Current endpoints agree, but this does not reverify that historical edition or authorize a third publication. Preserve existing historical records/counts; obtain an authorized historical copy or explicitly review the revised edition and averaging membership in the settings register before extending this display. MC-6 arithmetic display is also deferred rather than expanding this bounded calculator objective; its existing index consumer is unchanged. All prior records and working tools retained. Preserve independent Codes, weekly audit, December10 reassessment and December20 backlog comparison.
+
+## December 18 · Fleetweld index arithmetic candidate reconciliation · P2-S-12 / P8-002b
+
+Existing #200 head ed29d1532d30deb4d92c5e4d8fd2d92d10b7ec8d had successful Reference50121573761 and cancelled Field50121573693. Fresh-main comparison +1/−15 and actual git merge-file confirmed one punchlist conflict with the pipeline continuity review. All four app/test/version files merged cleanly; both history entries and all current registers are preserved on mainfef604e1c38cf660519aa81d6b9a46af60413f21. A necessary new head requires fresh exact-head CI; no label-only CI restart or duplicate PR.
+
+One objective: finish the existing offline Fleetweld endpoint-arithmetic display in the index, using the same reviewed renderer in Welding Settings. No other product added. Fleetweld source tables and record e42a69055c99af84b3e2ec17c0cd571d06d07b21 unchanged. Original three Lincoln sources reopened; four independent endpoint/overlap calculations and phone-size offline acceptance/rejection/save checks are recorded in issue20. Preserve the earlier Excalibur historical-edition hold; no new Excalibur or MC-6 arithmetic display.
+
+Candidate v2.183/cache trades-v2183 only; main publication remains v2.182 until release proof. Queue42; #200 only included, no newPR or superseded closure. Final source/context review, both successful exact-head logs, expected-head merge, push/public and affected offline verification remain required. Physical Android untested. Preserve user records, independent Codes, all stream schedules, weekly audit and December10/20reviews.
+
+## December 18 · Fleetweld calculator current-main reconciliation · P2-S-12 / P8-002b
+
+Existing #200 only. Fresh main8edc217 preserves B-12 merged/public proof and all current knowledge registers. Actual three punchlist and four release-queue conflict hunks were reproduced against fef604e. Preserve main controls and both complete Fleetweld candidate histories; do not restore obsolete #128 submitted labels. All four app/test/version blobs remain byte-identical to a8d7e325. Candidate v2.183/trades-v2183; main appv2.182 until release. Source membership, Excalibur historical-edition hold, MC-6 arithmetic deferral and user storage remain unchanged. Current queue41; no new PR/merge/closure. New exact-head CI and consumables release review remain required. Actual source/check/head/CI evidence is in issue20. Preserve standalone Codes, all schedules, weekly audit and December10/20reviews.
+
+## Prior #204 regression provenance · December 19
+
+Head d2dc7b5 failed both browser projects because Calculate lost calcAction. Corrected source head 82b00339 restored that class without changing existing assertions or paired data. The corrected head passed both prior CI checks. This integration rebases the same four app/test blobs on current main and finalizes current controls before new full CI.

@@ -6,6 +6,26 @@ const {validWorkedExample, duplicateEvidence, removedRecords} = require('./refer
 const root = path.resolve(__dirname, '..');
 // Legacy exceptions are narrowly scoped to known IDs and missing fields; no technical status is upgraded.
 const legacy = {};
+// One owner-directed scope change. Only the exact pre-retirement register may
+// transition, and only to its unchanged non-HVAC records, in the same order.
+const retired = new Set([
+  'P5-001-hydronic-sensible-heat-rate',
+  'P5-M-05-actual-id-flow-velocity',
+  'P5-M-06-darcy-straight-pipe-head',
+  'caleffi-142261a-setting-cv-component-head-2023',
+  'P5-M-11-condensate-flash-mass-fraction',
+  'P5-M-12-cooling-tower-range-approach',
+  'P5-M-06-parallel-branch-common-head',
+]);
+function migrationBase(previous, current, baseSha) {
+  if (baseSha !== '6ed0254a3c2842bd6efb7ff1f9ac0da449081460' ||
+      previous.domain !== 'fabrication') return previous;
+  const records = previous.records.filter(record => !retired.has(record.id));
+  const expected = {...previous, records};
+  if (records.length !== previous.records.length - retired.size ||
+      !require('node:util').isDeepStrictEqual(current, expected)) return previous;
+  return expected;
+}
 function validate(docs,html,sw,legacy,baseDocs={}){
  const errors=[],warnings=[],seen=new Set();let count=0;
  const nonblank=v=>typeof v==="string"&&v.trim().length>0;
@@ -14,6 +34,8 @@ function validate(docs,html,sw,legacy,baseDocs={}){
  for(const domain of ["settings","procedures","fabrication","codes"]){
  const doc=docs[domain];if(!doc||doc.schemaVersion!==1||doc.domain!==domain||!Array.isArray(doc.records)||!Array.isArray(doc.backlog)){errors.push(domain+": invalid register structure");continue;}
  errors.push(...duplicateEvidence(doc.records));
+ if(domain==='fabrication' && doc.records.some(r=>retired.has(r?.id) || /^P5-/.test(r?.id) || /P5-M-/.test(r?.roadmapId)))
+   errors.push('retired mechanical record in fabrication');
  if (baseDocs[domain]) errors.push(...removedRecords(baseDocs[domain], doc));
  for(const r of doc.records){count++;if(!r||typeof r!=="object"||Array.isArray(r)){errors.push(domain+": invalid record");continue;}
  const id=r.id, label=domain+"/"+id;
@@ -49,6 +71,8 @@ for (const domain of Object.keys(docs)) {
   const previous = execFileSync('git', ['show', base + ':knowledge/' + domain + '.json'], {cwd:root, encoding:'utf8'});
   baseDocs[domain] = JSON.parse(previous);
 }
+const baseSha = execFileSync('git',['rev-parse',base],{cwd:root,encoding:'utf8'}).trim();
+baseDocs.fabrication = migrationBase(baseDocs.fabrication,docs.fabrication,baseSha);
 const result=validate(docs,html,sw,legacy,baseDocs);
 for(const w of result.warnings) console.warn('LEGACY GAP: '+w);
 for(const e of result.errors) console.error('ERROR: '+e);
@@ -64,14 +88,16 @@ const mutations=[
 ['schema mismatch',d=>{d.codes.schemaVersion=2;},'invalid register structure'],
 ['invalid independent claim',d=>{d.settings.records[0].verificationStatus='independently validated';delete d.settings.records[0].readiness;delete d.settings.records[0].tests;delete d.settings.records[0].workedTests;},'independent validation requires'],
 ['empty units',d=>{d.settings.records[0].units={};},'invalid units']];
-const velocityId = 'P5-M-05-actual-id-flow-velocity';
-const velocity = data => data.fabrication.records.find(record => record.id === velocityId);
+const offsetId = 'P3-rolling-offset-navy';
+const offset = data => data.fabrication.records.find(record => record.id === offsetId);
 mutations.push(
-  ['copied evidence under new ID', d => d.fabrication.records.push({...velocity(d), id:'copied-evidence'}), 'duplicate evidence'],
-  ['blank example', d => { velocity(d).workedTests = [{}]; }, 'failed or incomplete worked example'],
-  ['failed example', d => { velocity(d).workedTests[0].passed = false; }, 'failed or incomplete worked example'],
-  ['tenfold velocity error', d => { velocity(d).workedTests[0].velocityFtS *= 10; }, 'failed or incomplete worked example'],
-  ['deleted record', d => { d.fabrication.records = d.fabrication.records.filter(r => r.id !== velocityId); }, 'removed record']
+  ['copied evidence under new ID', d => d.fabrication.records.push({...offset(d), id:'copied-evidence'}), 'duplicate evidence'],
+  ['blank example', d => { offset(d).tests = [{}]; }, 'failed or incomplete worked example'],
+  ['failed example', d => { offset(d).tests[0].passed = false; }, 'failed or incomplete worked example'],
+  ['tenfold travel error', d => { offset(d).tests[0].travel *= 10; }, 'failed or incomplete worked example'],
+  ['deleted record', d => { d.fabrication.records = d.fabrication.records.filter(r => r.id !== offsetId); }, 'removed record'],
+  ['retired data reintroduced', d => d.fabrication.records.push({...offset(d),id:'P5-M-99'}), 'retired mechanical record'],
+  ['retired scope on a renamed record', d => {offset(d).roadmapId='P5-M-06';}, 'retired mechanical record']
 );
 // Repaired fields must fail if removed again.
 for(const [id,field] of [["lanl-2015-fosc-8-a1-r0","accessedOn"],["lanl-2015-fosc-8-a1-r0","applicability"],["lanl-2015-fosc-8-a1-r0","units"],["cfr192225","accessedOn"],["cfr192225","applicability"],["cfr192225","units"],["cfr1927-api1104-e21","accessedOn"],["cfr192241-weld-inspection","accessedOn"],["esab-ds7100ultra-2016-045-gas-ranges","applicability"],["nr233-ca","accessedOn"],["nr233-ca","applicability"],["esab-ds7100ultra-ca-co2-deposition","applicability"],["esab-corebright308l-332-ttw","applicability"],["navy-offset","accessedOn"],["navy-offset","applicability"],["navy-miter","accessedOn"],["navy-miter","applicability"],["navy-miter","units"],["P3-rolling-offset-navy","accessedOn"],["P3-001-b36-nps2-40-80","accessedOn"]]) {
