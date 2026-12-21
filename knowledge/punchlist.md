@@ -1,5 +1,18 @@
 # Trades Reference Assistant master punch list
 
+## December 21 · Fleetweld diameter lookup candidate · P2-S-12
+
+Candidate v2.186/cache v2186 makes the four existing Fleetweld 5P+ electrode cards searchable by fractional or decimal inches and source-listed nominal millimeters. The reusable size matcher reads diameter and polarity from the reviewed rows. Explicit units must agree; incompatible metric/inch entries, nearby unsupported sizes, AC and unsupported 3/16in DCEN remain unavailable. A bare numeric size may match a reviewed inch or nominal metric designation. The published ranges, publication counts, averages, source links and Welding Settings behavior remain unchanged.
+
+Consumed stable ID `lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310`, current settings blob `be309587bf2c4aff0014deee87fdb3c9ff1eaaf6`. Reopened original [Lincoln C1.10 catalog, 10/23, A-16 / PDF33](https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=33); actual sheet inspected December21. Nominal pairs are 3/32in–2.4mm, 1/8in–3.2mm, 5/32in–4.0mm and 3/16in–4.8mm; 3.2mm is a nominal designation, not the exact3.175mm conversion of1/8in. No new manufacturer values or product added; no figure reproduced.
+
+Independent matching checks32/32 and size/unit/endpoint checks8/8 passed. The focused offline phone-size scenario passed desktop and Android emulation, retaining notes and thickness selections. Broader local suite and final exact-head CI counts belong in the December21 08 issue20 entry. All knowledge registers and saved-record structures are unchanged. No automatic equipment setting, input transfer, migration or Codes change.
+
+Submitted development only, not merged/live. Open queue30 before; no existing open consumables application PR duplicates this lookup correction. Existing research handoff175 remains a separate source-review candidate for03/22; general app193/180 are outside this objective. Require both successful final-head CI logs and normal consumables release review, expected-head merge, push/public-byte verification and affected offline workflow before publication. Preserve all schedules, weekly audit, December10 reassessment and completed seven-day review.
+
+---
+
+
 ## December 21 · CORE-BRIGHT reference evidence release review · P2-S-04 / P8-002b
 
 Existing [PR #171](https://github.com/leroypresley66-droid/trades-reference/pull/171) is reconciled on main `bea6eb92fb796338eac1a4ac6e3d085875af641b` for one reference-only objective: distinguish the nine retained 3/32 in source points by electrical stickout and retain the conflicting tenth observation outside usable points. Reviewed research head `592054c8f5e15fa9c462977fe33c1c557b088673`, settings blob `46439ecefb7850d7b256e852d6aa0d243a5d8b6b`, stable ID `esab-corebright308l-332-ttw`. All 26 current main settings records and all backlog IDs remain; the target record and its existing conflict backlog alone change. Source conflicts, earlier evidence and user records are preserved.
