@@ -11817,6 +11817,1428 @@
         "publicationMeaning": "Register publication is not a searchable product/card or a Formulas & Reference consumer. Integration must implement/test any future consumer separately.",
         "reuse": "Original explanation and factual checks; publisher documents/screenshots not redistributed."
       }
+    },
+    {
+      "id": "hobart-fabshield21b-045-fcaws-20260424",
+      "roadmapId": "P2-S-12",
+      "type": "Self-shielded flux-cored wire operating points",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabshield21B.pdf#page=2",
+      "edition": "Hobart Fabshield 21B datasheet, Revision Date 260424 (April 24, 2026), replaces 250811; two pages",
+      "section": "PDF p.1 identity/polarity/gas/storage; p.2 operating table, four 0.045 in rows, position footnote and revision footer",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "independently validated",
+      "applicability": {
+        "manufacturer": "Hobart Brothers",
+        "product": "Fabshield 21B",
+        "classification": "AWS A5.20 E71T-11 as published; specification edition not stated",
+        "process": "FCAW-S",
+        "diameterIn": 0.045,
+        "diameterMmNominalPublished": 1.2,
+        "polarity": "DCEN",
+        "shieldingGas": "None required; self-shielded",
+        "ctwdIn": 0.5,
+        "ctwdMmPublished": 13,
+        "positionsFromTableFootnote": [
+          "flat",
+          "horizontal",
+          "vertical-up",
+          "overhead"
+        ],
+        "positionLabelPublished": "All Position",
+        "transferMode": null,
+        "equipmentMode": null,
+        "joint": null,
+        "baseThickness": null,
+        "travelSpeed": null
+      },
+      "units": "Current A; voltage V; wire feed in/min with published m/min; deposition lb/h with published kg/h; CTWD in and mm. Metric diameter is a manufacturer nominal designation, not an exact conversion.",
+      "operatingPoints": [
+        {
+          "currentA": 115,
+          "voltageV": 15,
+          "wireFeedInMin": 105,
+          "wireFeedMMin": 2.7,
+          "depositionLbH": 1.4,
+          "depositionKgH": 0.6
+        },
+        {
+          "currentA": 130,
+          "voltageV": 16,
+          "wireFeedInMin": 125,
+          "wireFeedMMin": 3.2,
+          "depositionLbH": 1.8,
+          "depositionKgH": 0.8
+        },
+        {
+          "currentA": 160,
+          "voltageV": 17,
+          "wireFeedInMin": 170,
+          "wireFeedMMin": 4.3,
+          "depositionLbH": 2.8,
+          "depositionKgH": 1.3
+        },
+        {
+          "currentA": 200,
+          "voltageV": 18,
+          "wireFeedInMin": 195,
+          "wireFeedMMin": 5,
+          "depositionLbH": 3.5,
+          "depositionKgH": 1.6
+        }
+      ],
+      "dataStatus": {
+        "kind": "published paired operating points",
+        "publicationCount": 1,
+        "averagedRange": null,
+        "interpolation": "Not established; do not fabricate intermediate pairs or a continuous operating band from these four points.",
+        "measuredFieldValues": null,
+        "travelAndRotary": "No published travel speed, joint/pass area, weld-path diameter or rotation time in these rows.",
+        "duty": "No machine-specific duty/runtime evidence."
+      },
+      "corroboration": {
+        "sourceUrl": "https://www.hobartbrothers.com/product/product-details/fabshield-21b/",
+        "edition": "Undated current manufacturer product page, accessed December 15, 2026",
+        "section": "AWS identification; Products Sizes & Specifications, S222112-022/-029; Applications",
+        "scope": "Corroborates product, E71T-11, .045 in / nominal1.2 mm and no shielding gas. Not a second independent operating-table publication."
+      },
+      "conflicts": [
+        {
+          "field": "vertical-down applicability",
+          "sources": [
+            "Datasheet p.1 welding-position graphics and current product-page icon label include vertical down.",
+            "Datasheet p.2 All positions include footnote explicitly lists Flat, Horizontal, Vertical Up, Overhead."
+          ],
+          "disposition": "Preserve both. Do not infer vertical-down applicability for these four rows; require manufacturer clarification or a direction-specific publication before calculator matching. This is not a universal prohibition on the classification."
+        }
+      ],
+      "handlingEvidence": {
+        "section": "Datasheet p.1",
+        "summary": "Manufacturer calls for dry enclosed storage in original intact packaging and does not recommend re-drying. No procedure for restoring an exposed spool was verified."
+      },
+      "communityLead": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=6048",
+        "section": "Lawrence opening post dated 11-01-2004 17:58; follow-up 11-02-2004 15:38, dates as displayed",
+        "reported": "Contributor described .045 in Fabshield21B stored uncovered in humidity for over a year, poor bead/slag behavior, and improved behavior with a fresh spool. Contributor later said polarity had been correct.",
+        "check": "Current manufacturer sheet independently establishes DCEN and controlled storage; it does not establish the cause of this historical problem or certify an exposed spool. No quantitative forum settings or inspection result were supplied. Fresh-spool improvement remains a contributor report, not verified diagnosis.",
+        "rights": "Link only; no forum content or attachments reproduced."
+      },
+      "fieldQuestion": "Which exact .045 in Fabshield 21B paired points can a field reference show, and which gas, polarity, extension and vertical-direction assumptions must it reject or leave unresolved?",
+      "evidence": "Downloaded the original current two-page manufacturer PDF with TLS verification and visually inspected both sheets, including actual row alignment, CTWD heading, all-position footnote and revision footer. Four WFS and four deposition conversions agree at printed precision; half-inch CTWD rounds to13mm. A 30-second deposited-mass example uses a single published deposition row.",
+      "limitations": "Typical manufacturer values, not WPS qualification or guaranteed performance. Scope limited to the four .045 in rows and exact conditions above. Keep CTWD distinct from electrode stickout. Do not use gas-shielded, DCEP, different-size or vertical-down assumptions. Product-wide light-structural description under3/4in is not a row-specific joint/thickness recipe. Nominal .045 in/1.2 mm size labels and rounded unit columns retain source precision. No invented current/voltage pairs, averages, travel speed, machine duty or deposition efficiency.",
+      "readiness": "Ready for integration source review as one self-shielded consumables-index/Welding Settings handoff. No existing Fabshield21B product record or chart was found in the reviewed register/app/open queue. Future matching must retain paired rows, reject gas/DCEP/different CTWD/size and hold unresolved vertical-down applicability. With one publication of points, do not generate an averaged range. Rotary may use only an explicitly labeled manual deposited-mass calculation; travel/duty require separate evidence. App publication and offline/input/save tests remain integration-owned.",
+      "workedTests": [
+        {
+          "description": "WFS normalization at 105 IPM",
+          "input": {
+            "value": 105,
+            "factor": 0.0254
+          },
+          "expected": 2.7,
+          "actual": 2.7,
+          "passed": true
+        },
+        {
+          "description": "Deposition normalization at 105 IPM",
+          "input": {
+            "value": 1.4,
+            "factor": 0.45359237
+          },
+          "expected": 0.6,
+          "actual": 0.6,
+          "passed": true
+        },
+        {
+          "description": "WFS normalization at 125 IPM",
+          "input": {
+            "value": 125,
+            "factor": 0.0254
+          },
+          "expected": 3.2,
+          "actual": 3.2,
+          "passed": true
+        },
+        {
+          "description": "Deposition normalization at 125 IPM",
+          "input": {
+            "value": 1.8,
+            "factor": 0.45359237
+          },
+          "expected": 0.8,
+          "actual": 0.8,
+          "passed": true
+        },
+        {
+          "description": "WFS normalization at 170 IPM",
+          "input": {
+            "value": 170,
+            "factor": 0.0254
+          },
+          "expected": 4.3,
+          "actual": 4.3,
+          "passed": true
+        },
+        {
+          "description": "Deposition normalization at 170 IPM",
+          "input": {
+            "value": 2.8,
+            "factor": 0.45359237
+          },
+          "expected": 1.3,
+          "actual": 1.3,
+          "passed": true
+        },
+        {
+          "description": "WFS normalization at 195 IPM",
+          "input": {
+            "value": 195,
+            "factor": 0.0254
+          },
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "description": "Deposition normalization at 195 IPM",
+          "input": {
+            "value": 3.5,
+            "factor": 0.45359237
+          },
+          "expected": 1.6,
+          "actual": 1.6,
+          "passed": true
+        },
+        {
+          "description": "CTWD inch to nominal mm",
+          "input": {
+            "ctwdIn": 0.5
+          },
+          "expected": 13,
+          "actual": 13,
+          "passed": true
+        },
+        {
+          "description": "Original 30 sec deposited mass lb",
+          "input": {
+            "depositionLbH": 2.8,
+            "arcSeconds": 30
+          },
+          "expected": 0.023333333,
+          "actual": 0.023333333,
+          "passed": true
+        }
+      ],
+      "matchingReview20261218": {
+        "roadmapId": "P2-S-12",
+        "objective": "Repair existing187 handoff with exact paired-point/evidence matching and separate rounded publisher labels from literal quantities.",
+        "accessedOn": "2026-12-18",
+        "sources": [
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabshield21B.pdf#page=2",
+            "edition": "Hobart Fabshield 21B datasheet, Revision Date 260424 (April 24, 2026), replaces 250811; two pages",
+            "section": "Actual PDFp1 identity/polarity/gas/position graphics/handling; p2 four0.045in rows,CTWDheading,footnote,revisionfooter",
+            "actualAccess": "OriginalPDF reopened, TLS-verified download and both actual sheets locally rendered/visually inspected.",
+            "download": {
+              "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabshield21B.pdf",
+              "status": 200,
+              "attempt": 1,
+              "sizeBytes": 288284,
+              "pages": 2,
+              "sha256": "8ef1be2c307a260548ba1701d8ba750206a7c34c5e7d483ba5fd59d681e153ba"
+            }
+          },
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/product/product-details/fabshield-21b/",
+            "edition": "Undated product page accessed2026-12-18",
+            "section": "Identity,0.045in/1.2mm nominal package rows,vertical-down icon",
+            "finding": "Catalog corroborates product and nominal size but is not an independent endpoint publication; direction conflict remains."
+          },
+          {
+            "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=6048",
+            "edition": "Lawrence displayed11-01-2004 17:58 /11-02-2004 15:38",
+            "section": "Opening post/follow-up",
+            "finding": "Original post reopened. Contributor reports humidity exposure,poor behavior,fresh-spool improvement and correct polarity. These are reported observations,not verified diagnosis or restoration procedure. No quantitative forum setup promoted."
+          }
+        ],
+        "contract": {
+          "conditions": "Exact manufacturer/product/classification,FCAW-S,nominalsize designation,explicit noexternalgas,DCEN,actual table-supportedposition,explicitCTWDmeasurement identity and source distance,one pairedWFS/voltage row.",
+          "numericPolicy": "No interpolation/extrapolation or invented voltage tolerance; preserve all four typical source rows and current/deposition fields.",
+          "unknownPolicy": "Missing/unknown/mismatched gas,polarity,size,distancekind/CTWD,position or feedbasis stays held. Stickout is not silently substituted for CTWD.",
+          "positionHold": "All Position footnote lists flat,horizontal,vertical-up,overhead; p1/product icon includesvertical-down. Keep conflict visible and hold down/unknown progression for these rows pending direction-specific evidence.",
+          "unitPolicy": "0.045in is exactly1.143mm,while source nominal product label is1.2mm. 0.5in CTWD is exactly12.7mm,while printed rounded label is13mm. 105IPM is exactly2.667m/min,while printed rounded label is2.7m/min. Literalmetricquantities may not be rounded onto an exact imperialrow.",
+          "labelPolicy": "Explicit source-label lookup may identify the row using manufacturer nominal/rounded labels. Output must say publishedlabels,not exactphysicalequivalence or automatic equipment settings. No userinput normalization or overwrite.",
+          "averagingPolicy": "One publication of isolated paired points; no comparable range endpoints and average remainsnull. Productpage and PDFcopies do not add publication counts.",
+          "limits": "Original evidence-screen model for research handoff,not an implemented app matcher,WPS approval or physicalprocess guarantee. Tablevalues are typical; joint,thickness,travel,mode/equipment remain unknown. No rotary/reverse/duty or voltageband inferred."
+        },
+        "independentChecks": {
+          "command": "python /tmp/w02/check.py",
+          "passed": 46,
+          "failed": 0,
+          "coverage": "34 point/identity/position/quantity-label matching cases;12 conversion,deposited-mass and averaging checks. Some arithmetic rechecks earlier coverage,not46new unique research scenarios.",
+          "cases": [
+            {
+              "input": "Published row1 source reference match",
+              "expected": "1 exact source pair",
+              "actual": "1 exact source pair",
+              "passed": true
+            },
+            {
+              "input": "Published row2 source reference match",
+              "expected": "2 exact source pair",
+              "actual": "2 exact source pair",
+              "passed": true
+            },
+            {
+              "input": "Published row3 source reference match",
+              "expected": "3 exact source pair",
+              "actual": "3 exact source pair",
+              "passed": true
+            },
+            {
+              "input": "Published row4 source reference match",
+              "expected": "4 exact source pair",
+              "actual": "4 exact source pair",
+              "passed": true
+            },
+            {
+              "input": "Hold manufacturer=Other",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold product=Generic E71T-11",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold classification=E71T-1",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold process=FCAW-G",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold polarity=DCEP",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold gas=C25",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold gas=None",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold sizeLabel=0.035 in",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold sizeLabel=1.2 mm measured",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold position=vertical-down",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold position=None",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold position=all",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold distanceKind=stickout",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold ctwd=None",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold ctwd=.625",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold ctwdBasis=None",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold feed=106",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold feed=NaN",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold feed=0",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold volts=15.01",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold volts=14.99",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Hold feedUnit=m/s",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Explicit table position horizontal",
+              "expected": "1 exact source pair",
+              "actual": "1 exact source pair",
+              "passed": true
+            },
+            {
+              "input": "Explicit table position vertical-up",
+              "expected": "1 exact source pair",
+              "actual": "1 exact source pair",
+              "passed": true
+            },
+            {
+              "input": "Explicit table position overhead",
+              "expected": "1 exact source pair",
+              "actual": "1 exact source pair",
+              "passed": true
+            },
+            {
+              "input": "Literal2.7m/min is not105in/min",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Exact2.667m/min equals105in/min",
+              "expected": "1 exact source pair",
+              "actual": "1 exact source pair",
+              "passed": true
+            },
+            {
+              "input": "Literal13mm CTWD is not exactly0.5in",
+              "expected": "hold",
+              "actual": "hold",
+              "passed": true
+            },
+            {
+              "input": "Exact12.7mm CTWD equals0.5in",
+              "expected": "1 exact source pair",
+              "actual": "1 exact source pair",
+              "passed": true
+            },
+            {
+              "input": "Published metric labels identify row without claiming exact quantity",
+              "expected": "1 published labels only",
+              "actual": "1 published labels only",
+              "passed": true
+            },
+            {
+              "input": "105IPM source-rounded m/min",
+              "expected": "2.7",
+              "actual": "2.7",
+              "passed": true
+            },
+            {
+              "input": "1.4lb/h source-rounded kg/h",
+              "expected": "0.6",
+              "actual": "0.6",
+              "passed": true
+            },
+            {
+              "input": "125IPM source-rounded m/min",
+              "expected": "3.2",
+              "actual": "3.2",
+              "passed": true
+            },
+            {
+              "input": "1.8lb/h source-rounded kg/h",
+              "expected": "0.8",
+              "actual": "0.8",
+              "passed": true
+            },
+            {
+              "input": "170IPM source-rounded m/min",
+              "expected": "4.3",
+              "actual": "4.3",
+              "passed": true
+            },
+            {
+              "input": "2.8lb/h source-rounded kg/h",
+              "expected": "1.3",
+              "actual": "1.3",
+              "passed": true
+            },
+            {
+              "input": "195IPM source-rounded m/min",
+              "expected": "5.0",
+              "actual": "5.0",
+              "passed": true
+            },
+            {
+              "input": "3.5lb/h source-rounded kg/h",
+              "expected": "1.6",
+              "actual": "1.6",
+              "passed": true
+            },
+            {
+              "input": "0.5in exact conversion retained separately from13mm label",
+              "expected": "12.70",
+              "actual": "12.70",
+              "passed": true
+            },
+            {
+              "input": "0.045in exact conversion differs from nominal1.2mm",
+              "expected": "1.1430",
+              "actual": "1.1430",
+              "passed": true
+            },
+            {
+              "input": "Published deposited rate2.8lb/h for30s,round final only",
+              "expected": "0.023333333",
+              "actual": "0.023333333",
+              "passed": true
+            },
+            {
+              "input": "One paired-point publication does not create averaged endpoints",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            }
+          ],
+          "reproductionPython": "import json,copy\nfrom decimal import Decimal,InvalidOperation,ROUND_HALF_UP\nfrom fractions import Fraction\nfrom pathlib import Path\nt=json.loads(Path('/tmp/w02-target.json').read_text());rows=t['operatingPoints'];results=[]\ndef check(name,expected,actual):\n    results.append(dict(input=name,expected=expected,actual=actual,passed=expected==actual));assert expected==actual,results[-1]\ndef D(x):\n    if x is None or isinstance(x,bool):raise ValueError('unknown')\n    x=Decimal(str(x))\n    if not x.is_finite() or x<=0:raise ValueError('invalid')\n    return x\ndef select(q):\n    identity={'manufacturer':'Hobart Brothers','product':'Fabshield 21B','classification':'E71T-11','process':'FCAW-S','polarity':'DCEN','gas':'none'}\n    if any(q.get(k)!=v for k,v in identity.items()):return 'hold'\n    if q.get('sizeLabel') not in ['0.045 in','1.2 mm nominal']:return 'hold'\n    if q.get('position') not in t['applicability']['positionsFromTableFootnote']:return 'hold'\n    if q.get('distanceKind')!='CTWD':return 'hold'\n    try:\n        label=False\n        c=D(q.get('ctwd'));unit=q.get('ctwdUnit');basis=q.get('ctwdBasis')\n        if basis=='published label' and unit=='mm' and c==13:label=True\n        elif basis=='exact quantity' and unit in ['in','mm']:\n            if (c if unit=='in' else c/Decimal('25.4'))!=Decimal('.5'):return 'hold'\n        else:return 'hold'\n        f=D(q.get('feed'));unit=q.get('feedUnit');basis=q.get('feedBasis');v=D(q.get('volts'))\n        for i,r in enumerate(rows):\n            if basis=='published label' and unit=='m/min':\n                same=f==D(r['wireFeedMMin']);label_match=True\n            elif basis=='exact quantity' and unit in ['in/min','m/min']:\n                same=(f if unit=='in/min' else f/Decimal('.0254'))==D(r['wireFeedInMin']);label_match=False\n            else:return 'hold'\n            if same and v==D(r['voltageV']):return str(i+1)+(' published labels only' if label or label_match else ' exact source pair')\n        return 'hold'\n    except (ValueError,InvalidOperation):return 'hold'\nq={'manufacturer':'Hobart Brothers','product':'Fabshield 21B','classification':'E71T-11','process':'FCAW-S','polarity':'DCEN','gas':'none','sizeLabel':'0.045 in','position':'flat','distanceKind':'CTWD','ctwd':'.5','ctwdUnit':'in','ctwdBasis':'exact quantity','feed':'105','feedUnit':'in/min','feedBasis':'exact quantity','volts':'15'}\nfor i,r in enumerate(rows):\n    z=dict(q,feed=r['wireFeedInMin'],volts=r['voltageV']);check('Published row'+str(i+1)+' source reference match',str(i+1)+' exact source pair',select(z))\nfor field,value in [('manufacturer','Other'),('product','Generic E71T-11'),('classification','E71T-1'),('process','FCAW-G'),('polarity','DCEP'),('gas','C25'),('gas',None),('sizeLabel','0.035 in'),('sizeLabel','1.2 mm measured'),('position','vertical-down'),('position',None),('position','all'),('distanceKind','stickout'),('ctwd',None),('ctwd','.625'),('ctwdBasis',None),('feed','106'),('feed','NaN'),('feed','0'),('volts','15.01'),('volts','14.99'),('feedUnit','m/s')]:\n    check('Hold '+field+'='+str(value),'hold',select(dict(q,**{field:value})))\nfor p in ['horizontal','vertical-up','overhead']:check('Explicit table position '+p,'1 exact source pair',select(dict(q,position=p)))\ncheck('Literal2.7m/min is not105in/min','hold',select(dict(q,feed='2.7',feedUnit='m/min')))\ncheck('Exact2.667m/min equals105in/min','1 exact source pair',select(dict(q,feed='2.667',feedUnit='m/min')))\ncheck('Literal13mm CTWD is not exactly0.5in','hold',select(dict(q,ctwd='13',ctwdUnit='mm')))\ncheck('Exact12.7mm CTWD equals0.5in','1 exact source pair',select(dict(q,ctwd='12.7',ctwdUnit='mm')))\ncheck('Published metric labels identify row without claiming exact quantity','1 published labels only',select(dict(q,sizeLabel='1.2 mm nominal',ctwd='13',ctwdUnit='mm',ctwdBasis='published label',feed='2.7',feedUnit='m/min',feedBasis='published label')))\nfor r in rows:\n    feed=D(r['wireFeedInMin'])*Decimal('.0254');dep=D(r['depositionLbH'])*Decimal('.45359237')\n    check(str(r['wireFeedInMin'])+'IPM source-rounded m/min',str(D(r['wireFeedMMin']).quantize(Decimal('.1'))),str(feed.quantize(Decimal('.1'),rounding=ROUND_HALF_UP)))\n    check(str(r['depositionLbH'])+'lb/h source-rounded kg/h',str(D(r['depositionKgH']).quantize(Decimal('.1'))),str(dep.quantize(Decimal('.1'),rounding=ROUND_HALF_UP)))\ncheck('0.5in exact conversion retained separately from13mm label','12.70',str(Decimal('.5')*Decimal('25.4')))\ncheck('0.045in exact conversion differs from nominal1.2mm','1.1430',str(Decimal('.045')*Decimal('25.4')))\nmass=Decimal('2.8')*30/3600\ncheck('Published deposited rate2.8lb/h for30s,round final only','0.023333333',str(mass.quantize(Decimal('.000000001'))))\nassert Fraction('2.8')*30/3600==Fraction(7,300)\ncheck('One paired-point publication does not create averaged endpoints',None,t['dataStatus']['averagedRange'])\nPath('/tmp/w02/results.json').write_text(json.dumps(results,indent=2));print(json.dumps({'passed':len(results),'failed':0,'pairCount':len(rows)},indent=2))\n",
+          "workedExample": "105IPM/15V exact row with0.5inCTWD,DCEN,noexternalgas,known tableposition matches reference only. Literal2.7m/min rejects exact105IPM identification; exact2.667m/min matches. Literal13mmCTWD rejects exact0.5in equivalence; exact12.7mm matches. Explicitpublisherlabels remain separately identified.",
+          "assumptions": "Exact Decimal comparisons for these printed reference points,not physical equipment tolerances. WFS/deposition conversions round only finaldisplay to sourceprecision; deposited mass Fraction-cross-check7/300lb for2.8lb/h×30s. No second efficiency deduction or travel calculation."
+        },
+        "fieldChecklist": [
+          "Confirm exact labeled product,size,polarity,noexternalgas and actual position before using a reference row.",
+          "Measure/identify contact-tip-to-work distance; do not substitute electrode stickout. Record measurement units and provenance.",
+          "Keep exact quantities separate from rounded source labels. No tolerance or intermediate pair is inferred from printedprecision.",
+          "Retain the original pairedrow/source and vertical-direction conflict with any proposed display. Missing setup evidence stays held.",
+          "Investigate exposed-spool concerns through manufacturer handling guidance and applicable procedure review; a forum outcome does not diagnose a spool or authorize re-drying."
+        ],
+        "preservation": "All23mainsettingsrecords/backlog/top-level data and everyoriginal187targetfield preserved. Existing10workedexamples kept; datedreview appended. Freshmainfef604e1c38cf660519aa81d6b9a46af60413f21 includes releasedreceiverCodes/controlfiles unchanged.",
+        "intendedConsumer": "Future Wire & Electrode Index/Welding Settings exact Fabshieldreference. Integration owns rendering,matching/rejection,unchangedinputs,saves and phoneoffline tests. No current consumer demonstrated; no travel/duty/reverse evidence.",
+        "delivery": "Research submitted only,not merged/integrated/live/offline-tested. Both final-headCI and integration release review required.",
+        "rights": "Original explanation/metadata/tests and links only. No manufacturer sheet,forum text/image,tablegraphics or third-party drawing redistributed."
+      },
+      "consumedMassReview20261220": {
+        "roadmapId": "P2-S-12",
+        "reviewedOn": "2026-12-20",
+        "reviewBase": "053c44d178dfaf138faecdc70149c9e089fb8886",
+        "reviewedPRHead": "a09901bbe9c82e9f6f12292090fe915b692e17b1",
+        "fieldQuestion": "Can the published Fabshield21B wire-feed and deposited-mass columns establish consumed wire mass or deposition efficiency for a planning calculation?",
+        "scope": "Repair an existing self-shielded .045in handoff; distinct from the prior exact-pair/rounded-label review and the morning FRONTIARC elapsed-hour check. No new product, setting, source parameter range, live consumer or physical test.",
+        "sources": [
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabshield21B.pdf#page=2",
+            "publisher": "Hobart Brothers",
+            "edition": "Revision260424(April24,2026),replaces250811",
+            "section": "Actual physicalp2of2, four.045in operating rows,positionfootnote and revision; p1 wiretype/polarity/no-gas/handling text read",
+            "accessedOn": "2026-12-20",
+            "actualAccess": "WebPDFopen and directverifiedTLSbrowser-UA download bothfirstattemptsuccess; actualp2rendered/visuallyinspected",
+            "bytes": 288284,
+            "sha256": "8ef1be2c307a260548ba1701d8ba750206a7c34c5e7d483ba5fd59d681e153ba",
+            "finding": "Flux-cored FCAW-S product; four paired.045in rows retain their exact published current/voltage/WFS/deposition values,DCEN,noexternalgas,half-inchCTWD and statedpositions. No consumed mass per wire length,melt-off mass rate,core/shell geometry or deposition efficiency supplied."
+          },
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/resources/filler-metal-glossary/",
+            "publisher": "Hobart Brothers",
+            "edition": "Undated live glossary,accessedDecember20,2026",
+            "section": "Deposition efficiency,Deposition rate and melt-off distinction",
+            "finding": "Efficiency relates deposited mass to filler mass used. Deposited rate and consumed/melt-off rate describe different quantities; the former does not independently supply the denominator."
+          },
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/resources/technical-articles/understanding-and-controlling-filler-metal-consumption/",
+            "publisher": "Hobart Brothers",
+            "edition": "OriginallyNovember19,2015;updatedJuly14,2023",
+            "section": "Deposition-efficiency and filler-consumption discussion",
+            "finding": "Manufacturer distinguishes filler used from weld deposit and losses. No general process percentage is adopted as an exact Fabshield21B value."
+          },
+          {
+            "sourceUrl": "https://www.twi-global.com/technical-knowledge/job-knowledge/welding-costs-continued-097?vAction=swpTextOnly",
+            "publisher": "TWI,GeneMathers",
+            "edition": "Undated JobKnowledge97,accessedDecember20,2026",
+            "section": "Opening deposition-rate definition and plate-weighing paragraph",
+            "finding": "Deposition is given per continuously welding interval; source proposes controlled before/after plate weighing for an actual rate. It does not supply Fabshield21B consumed mass or efficiency. No genericprocessrange used."
+          }
+        ],
+        "communityObservation": {
+          "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=6048",
+          "edition": "Lawrence posts as displayed11-01-2004and11-02-2004",
+          "accessedOn": "2026-12-20",
+          "reported": "Original posts reopened: contributor reports an old exposed.045in Fabshield21B spool,poor bead/slag behavior and improvement with a new spool; says polarity was correct. No wire length/mass loss or deposited mass measurements provided.",
+          "independentDisposition": "Those factual reported inputs cannot identify lambda or validate an efficiency/consumption estimate. No humidity diagnosis,spool restoration,inspection outcome or qualification promoted. Link only; no attachments/post text reproduced."
+        },
+        "normalizedUnknowns": {
+          "massPerWireLength": null,
+          "meltOffMassRate": null,
+          "depositionEfficiencyPercent": null,
+          "coreFillFraction": null,
+          "shellDimensions": null,
+          "actualWireDensity": null,
+          "reason": "Not reported for these four rows. Nominal size and net package mass without a corresponding wire length do not establish these quantities."
+        },
+        "originalMethod": {
+          "definitions": "w=wire feed(in/min),lambda=consumed filler mass per wire length(lb/in),Rc=consumed filler rate(lb/h),Rd=deposited rate(lb/h),eta=dimensionless deposited/consumed mass ratio.",
+          "formula": "For steadyfeed with known matching lambda and no uncounted clippings/feed losses,Rc=60*w*lambda;eta=Rd/Rc. In a same-interval weighing experiment use eta=deposited mass/filler mass used and retain the actual measurement/mass basis.",
+          "identifiability": "w and Rd alone are two reported quantities but do not supply lambda. For a fixed w and Rd,each chosen positive lambda gives a different ratio. A gross circular volume computed from nominalOD is not consumed filler mass for a cored wire without its mass-distribution basis. No exact ratio or global bounds are inferred for the actual product.",
+          "witness": "Original mathematical examples only at the source170IPM/2.8lb/h point: ASSUMED lambda.00028lb/in gives Rc2.856lb/h,eta50/51=98.0392156863%; ASSUMED lambda.00035lb/in gives Rc3.57lb/h,eta40/51=78.4313725490%. Neither lambda nor efficiency is published,measured or proposed as a Fabshield value. Both algebraic examples reproduce the same reported Rd,so a unique efficiency cannot be recovered from the table.",
+          "nominalSensitivity": "As a geometric illustration only,the source nominal1.2mm label versus exact conversion of.045in to1.143mm changes gross circular area by(1.2/1.143)^2=160000/145161,about10.22244%larger. This is not an actual measured diameter tolerance,core fraction,density or wire-mass correction. Preserve source nominal labels and never silently use them as measured geometry.",
+          "limits": "The published Rd values are typical rounded manufacturer observations,not guaranteed field measurements. The witness treats the displayed2.8lb/h as an assigned mathematical value. No actual consumed mass,loss mechanism,cored-wire efficiency,current calibration,travel speed,rotary speed,duty cycle or complete WPS follows. Do not multiply an already-deposited rate by an assumed efficiency again. No settings interpolation or cross-process/cross-product efficiency transfer.",
+          "dataCharacter": "One publication of four paired points; zero eligible comparable range endpoints; no new calculated average. Synthetic lambda witnesses are not measured field data and must never enter source operating rows or averaged references."
+        },
+        "workedChecks": [
+          {
+            "description": "source tuple 105",
+            "input": {},
+            "expected": "(105, 115, 15, Fraction(7, 5))",
+            "actual": "(105, 115, 15, Fraction(7, 5))",
+            "passed": true
+          },
+          {
+            "description": "feed/deposition alone stays unknown 105",
+            "input": {},
+            "expected": "hold:consumed-mass-basis",
+            "actual": "hold:consumed-mass-basis",
+            "passed": true
+          },
+          {
+            "description": "source tuple 125",
+            "input": {},
+            "expected": "(125, 130, 16, Fraction(9, 5))",
+            "actual": "(125, 130, 16, Fraction(9, 5))",
+            "passed": true
+          },
+          {
+            "description": "feed/deposition alone stays unknown 125",
+            "input": {},
+            "expected": "hold:consumed-mass-basis",
+            "actual": "hold:consumed-mass-basis",
+            "passed": true
+          },
+          {
+            "description": "source tuple 170",
+            "input": {},
+            "expected": "(170, 160, 17, Fraction(14, 5))",
+            "actual": "(170, 160, 17, Fraction(14, 5))",
+            "passed": true
+          },
+          {
+            "description": "feed/deposition alone stays unknown 170",
+            "input": {},
+            "expected": "hold:consumed-mass-basis",
+            "actual": "hold:consumed-mass-basis",
+            "passed": true
+          },
+          {
+            "description": "source tuple 195",
+            "input": {},
+            "expected": "(195, 200, 18, Fraction(7, 2))",
+            "actual": "(195, 200, 18, Fraction(7, 2))",
+            "passed": true
+          },
+          {
+            "description": "feed/deposition alone stays unknown 195",
+            "input": {},
+            "expected": "hold:consumed-mass-basis",
+            "actual": "hold:consumed-mass-basis",
+            "passed": true
+          },
+          {
+            "description": "synthetic consumed mass rate 0.00028",
+            "input": {
+              "wireFeedIpm": 170,
+              "lambdaLbIn": "0.00028"
+            },
+            "expected": "357/125",
+            "actual": "357/125",
+            "passed": true
+          },
+          {
+            "description": "synthetic mass ratio 0.00028",
+            "input": {
+              "depositionLbH": "2.8",
+              "lambdaLbIn": "0.00028"
+            },
+            "expected": "50/51",
+            "actual": "50/51",
+            "passed": true
+          },
+          {
+            "description": "independent Decimal ratio 0.00028",
+            "input": {},
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "synthetic consumed mass rate 0.00035",
+            "input": {
+              "wireFeedIpm": 170,
+              "lambdaLbIn": "0.00035"
+            },
+            "expected": "357/100",
+            "actual": "357/100",
+            "passed": true
+          },
+          {
+            "description": "synthetic mass ratio 0.00035",
+            "input": {
+              "depositionLbH": "2.8",
+              "lambdaLbIn": "0.00035"
+            },
+            "expected": "40/51",
+            "actual": "40/51",
+            "passed": true
+          },
+          {
+            "description": "independent Decimal ratio 0.00035",
+            "input": {},
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "solid-density surrogate",
+            "input": {
+              "args": [
+                170,
+                "2.8",
+                ".00028",
+                "solid steel density",
+                true
+              ]
+            },
+            "expected": "hold:consumed-mass-basis",
+            "actual": "hold:consumed-mass-basis",
+            "passed": true
+          },
+          {
+            "description": "nominal OD surrogate",
+            "input": {
+              "args": [
+                170,
+                "2.8",
+                ".00028",
+                "nominal diameter only",
+                true
+              ]
+            },
+            "expected": "hold:consumed-mass-basis",
+            "actual": "hold:consumed-mass-basis",
+            "passed": true
+          },
+          {
+            "description": "different product",
+            "input": {
+              "args": [
+                170,
+                "2.8",
+                ".00028",
+                "mass per wire length",
+                false
+              ]
+            },
+            "expected": "hold:conditions",
+            "actual": "hold:conditions",
+            "passed": true
+          },
+          {
+            "description": "unknown context",
+            "input": {
+              "args": [
+                170,
+                "2.8",
+                ".00028",
+                "mass per wire length",
+                null
+              ]
+            },
+            "expected": "hold:conditions",
+            "actual": "hold:conditions",
+            "passed": true
+          },
+          {
+            "description": "zero lambda",
+            "input": {
+              "args": [
+                170,
+                "2.8",
+                "0"
+              ]
+            },
+            "expected": "hold:invalid",
+            "actual": "hold:invalid",
+            "passed": true
+          },
+          {
+            "description": "negative lambda",
+            "input": {
+              "args": [
+                170,
+                "2.8",
+                "-.00028"
+              ]
+            },
+            "expected": "hold:invalid",
+            "actual": "hold:invalid",
+            "passed": true
+          },
+          {
+            "description": "nonfinite lambda",
+            "input": {
+              "args": [
+                170,
+                "2.8",
+                "NaN"
+              ]
+            },
+            "expected": "hold:invalid",
+            "actual": "hold:invalid",
+            "passed": true
+          },
+          {
+            "description": "boolean lambda",
+            "input": {
+              "args": [
+                170,
+                "2.8",
+                true
+              ]
+            },
+            "expected": "hold:invalid",
+            "actual": "hold:invalid",
+            "passed": true
+          },
+          {
+            "description": "1.2mm nominal vs .045in exact gross area sensitivity",
+            "input": {},
+            "expected": "160000/145161",
+            "actual": "160000/145161",
+            "passed": true
+          },
+          {
+            "description": "nominal substitution percent increase",
+            "input": {},
+            "expected": "1483900/145161",
+            "actual": "1483900/145161",
+            "passed": true
+          }
+        ],
+        "passed": 24,
+        "failed": 0,
+        "independentMethod": "Separately entered expectedFractionratios compared with exactFractionarithmetic;65-digitDecimal independently verifies both witness ratios; exact rational nominal-area sensitivity. Four original source tuples reread/checked against the actual sheet. Field numbers remain unreported.",
+        "reproduction": {
+          "command": "python3 /tmp/fabshield14-check.py",
+          "scriptSha256": "8d27e6c7141c857b89b2b9c823d4cbc95685922d1658b191d6d9b010be12a07f",
+          "python": "import json\nfrom decimal import Decimal,localcontext\nfrom fractions import Fraction as F\nfrom pathlib import Path\n\nrows=[(105,115,15,'1.4'),(125,130,16,'1.8'),(170,160,17,'2.8'),(195,200,18,'3.5')]\nchecks=[]\ndef check(name,expected,actual,inputs=None):\n    checks.append(dict(description=name,input=inputs or {},expected=str(expected),actual=str(actual),passed=expected==actual))\n    assert expected==actual,checks[-1]\n\n# User-supplied/synthetic mass per wire length is required. It is not derived from OD.\ndef ratio(feed,deposit,mass_per_length=None,basis='mass per wire length',matched=True):\n    if matched is not True:return 'hold:conditions'\n    if basis!='mass per wire length' or mass_per_length is None:return 'hold:consumed-mass-basis'\n    try:\n        if any(isinstance(x,bool) for x in [feed,deposit,mass_per_length]):raise ValueError()\n        w,d,lam=map(F,[feed,deposit,mass_per_length])\n        if min(w,d,lam)<=0:return 'hold:invalid'\n        return d/(w*60*lam)\n    except (ValueError,TypeError,ZeroDivisionError):return 'hold:invalid'\n\ntarget=json.loads(Path('/tmp/fabshield14-target.json').read_text())\nfor p,(w,a,v,d) in zip(target['operatingPoints'],rows):\n    check('source tuple '+str(w),(w,a,v,F(d)),(p['wireFeedInMin'],p['currentA'],p['voltageV'],F(str(p['depositionLbH']))))\n    check('feed/deposition alone stays unknown '+str(w),'hold:consumed-mass-basis',ratio(w,d))\n\n# Same170IPM/2.8lb/h observation supports infinitely many lambda/ratio combinations.\nfor lam,consumed,expected in [('0.00028','2.856',F(50,51)),('0.00035','3.57',F(40,51))]:\n    check('synthetic consumed mass rate '+lam,F(consumed),F(170)*60*F(lam),{'wireFeedIpm':170,'lambdaLbIn':lam})\n    actual=ratio(170,'2.8',lam)\n    check('synthetic mass ratio '+lam,expected,actual,{'depositionLbH':'2.8','lambdaLbIn':lam})\n    with localcontext() as ctx:\n        ctx.prec=65\n        independent=Decimal('2.8')/(Decimal(170)*60*Decimal(lam))\n        check('independent Decimal ratio '+lam,True,abs(independent-(Decimal(expected.numerator)/Decimal(expected.denominator)))<Decimal('1e-60'))\n\nfor name,args,expected in [\n ('solid-density surrogate',[170,'2.8','.00028','solid steel density',True],'hold:consumed-mass-basis'),\n ('nominal OD surrogate',[170,'2.8','.00028','nominal diameter only',True],'hold:consumed-mass-basis'),\n ('different product',[170,'2.8','.00028','mass per wire length',False],'hold:conditions'),\n ('unknown context',[170,'2.8','.00028','mass per wire length',None],'hold:conditions'),\n ('zero lambda',[170,'2.8','0'],'hold:invalid'),\n ('negative lambda',[170,'2.8','-.00028'],'hold:invalid'),\n ('nonfinite lambda',[170,'2.8','NaN'],'hold:invalid'),\n ('boolean lambda',[170,'2.8',True],'hold:invalid')]:check(name,expected,ratio(*args),{'args':args})\n\n# Diameter-label substitution changes gross-circle area even before unknown core/fill mass.\narea_ratio=(F('1.2')/F('1.143'))**2\ncheck('1.2mm nominal vs .045in exact gross area sensitivity',F(160000,145161),area_ratio)\ncheck('nominal substitution percent increase',F(1483900,145161),100*(area_ratio-1))\n\nout=dict(passed=len(checks),failed=0,checks=checks,witness=[dict(lambdaLbIn='.00028',consumedLbH='2.856',ratio='50/51',percent=100*50/51),dict(lambdaLbIn='.00035',consumedLbH='3.57',ratio='40/51',percent=100*40/51)],nominalAreaRatio=str(area_ratio),nominalAreaIncreasePercent=float(100*(area_ratio-1)))\nPath('/tmp/fabshield14-results.json').write_text(json.dumps(out,indent=2)+'\\n');print(json.dumps(out,indent=2))\n"
+        },
+        "originalFieldChecklist": [
+          "Identify exact product,lot,diameter designation,polarity,no-external-gas context,position,actualCTWD and the specific manufacturer row. Retain the existing vertical-down conflict and missing-condition holds.",
+          "If consumed mass is needed,obtain an applicable manufacturer mass-per-length value or a controlled measured mass/length for the actual wire. Retain units,method,scale/tare,uncertainty and lot. A nonempty label alone does not authenticate a measurement.",
+          "For an experimental ratio,record filler mass used and cleaned deposited mass over the same defined interval; account for clippings,unfed waste,spatter,slag,base-metal loss and other mass changes. Do not turn gross spool weight or nominal package labels into consumed wire mass.",
+          "Keep original source deposited rates separate from measured consumption and any conditional ratio. Unknown consumption basis remains unknown; do not borrow an efficiency from a generic FCAW or another product.",
+          "Use manufacturer storage/handling instructions separately. The old forum spool report supplies no quantitative efficiency or proof of a restoration procedure."
+        ],
+        "intendedConsumer": "Future Fabshield21B index/WeldingSettings reference details should display the four paired source points but leave efficiency/consumed-mass/reverse guidance unavailable unless independently supported for matching conditions. Existing generic wire-volume or travel estimators must not silently assign solid-steel density to this cored wire. Formulas&Reference may show the conditional dimensional relation with explicit lambda input and provenance; no consumer is published by this research.",
+        "integrationAcceptance": [
+          "Keep the single-publication count and all four current/voltage/feed/deposition pairs intact.",
+          "Show efficiency and mass-per-length unknown;reject source-only,nominaldiameter-only,solid-density and other-product substitutions for consumed-mass input.",
+          "Synthetic witness percentages must remain identified as training calculations,never manufacturer settings or recommended ranges.",
+          "Preserve prior source-label/exact-quantity matching,vertical-direction conflict,gas/polarity/CTWD rejection and user records; integration owns browser/offline/save tests."
+        ],
+        "drawingAccess": "The inspected manufacturer sheet is tabular product data,not a dimensioned fabrication drawing. No wire-shell/core geometry,spool length,BOM or dimensioned assembly supplied; no drawing-derived cut/quantity claim. This objective needs actual wire mass/length evidence rather than an unrelated drawing.",
+        "preservation": "Every original187field,source conflict,worked test andDecember18review retained unchanged;all26current-mainsettingsrecords/backlog retained. Onlysettings.json changed;noapp/control/tests/cache/userrecords edits.",
+        "availability": "Source-backed research handoff only; no Fabshield/21B consumer found in reviewed index/wire-charts/currentHTML. No app/physical-weld/offline/device tests executed for this new evidence. Actual lambda/efficiency and any field estimates remain unknown.",
+        "reuse": "Link to original publisher pages and forum only; original explanations/checklists/mathematical examples. No source artwork,full third-party table,photo,post text or attachment reproduced.",
+        "nextAction": "03/22 integration reviews this repaired187head and both exact-headCI logs before any release. Keep consumable consumption/efficiency guidance held until actual source/mass-basis evidence;205apphandoff and otherproducts remain separate."
+      }
+    },
+    {
+      "id": "hobart-fabshield21b-fcaws-116-564-20260424",
+      "roadmapId": "P2-S-12",
+      "type": "Self-shielded flux-cored wire operating points",
+      "fieldQuestion": "Can the same 70 in/min wire feed identify one Fabshield 21B operating point across 1/16 and 5/64 in wire? Which positions and contact-tip distances go with the rows?",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabshield21B.pdf#page=2",
+      "edition": "Hobart Brothers Fabshield 21B, English revision 260424 (April 24, 2026), replaces 250811, two pages",
+      "section": "PDF p.1 product, AWS identification, gas and polarity. PDF p.2 operating data for 1/16 and 5/64 in, position footnote and revision footer.",
+      "accessedOn": "2026-12-21",
+      "verifiedOn": "2026-12-21",
+      "verificationStatus": "source-checked",
+      "applicability": {
+        "manufacturer": "Hobart Brothers",
+        "product": "Fabshield 21B",
+        "classification": "E71T-11",
+        "specification": "AWS A5.20 as labeled, edition unspecified",
+        "process": "FCAW-S",
+        "polarity": "DCEN",
+        "externalGas": "none",
+        "positionGroups": {
+          "all": [
+            "flat",
+            "horizontal",
+            "vertical-up",
+            "overhead"
+          ],
+          "fh": [
+            "flat",
+            "horizontal"
+          ]
+        },
+        "diameterSelection": "Match the named wire size and the individual row. Metric diameters are nominal product labels. CTWD is contact tip to work. Keep printed metric distances separate from exact conversions. Electrical stickout is unknown.",
+        "transferMode": null,
+        "electricalStickout": null,
+        "equipment": null,
+        "testJoint": null,
+        "testThickness": null,
+        "travelSpeed": null,
+        "dutyCycle": null,
+        "depositionEfficiency": null
+      },
+      "units": "Inch fractions for diameter and CTWD. Manufacturer metric labels in mm. Current A, voltage V, wire feed in/min and m/min, deposited mass lb/h and kg/h.",
+      "operatingPoints": [
+        {
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-1x16-70ipm",
+          "diameterIn": "1/16",
+          "nominalDiameterMm": 1.6,
+          "positionGroup": "all",
+          "ctwdIn": "3/4",
+          "ctwdMmPublished": 19,
+          "currentA": 160,
+          "voltageV": 17,
+          "wireFeedInMin": 70,
+          "wireFeedMMin": 1.8,
+          "depositionLbH": 2.1,
+          "depositionKgH": 1.0,
+          "priorFrenchDepositionKgH": 0.95,
+          "depositionStatus": "reference-only"
+        },
+        {
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-1x16-100ipm",
+          "diameterIn": "1/16",
+          "nominalDiameterMm": 1.6,
+          "positionGroup": "all",
+          "ctwdIn": "3/4",
+          "ctwdMmPublished": 19,
+          "currentA": 190,
+          "voltageV": 18,
+          "wireFeedInMin": 100,
+          "wireFeedMMin": 2.5,
+          "depositionLbH": 3.2,
+          "depositionKgH": 1.5,
+          "priorFrenchDepositionKgH": 1.45,
+          "depositionStatus": "reference-only"
+        },
+        {
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-1x16-110ipm",
+          "diameterIn": "1/16",
+          "nominalDiameterMm": 1.6,
+          "positionGroup": "fh",
+          "ctwdIn": "3/4",
+          "ctwdMmPublished": 19,
+          "currentA": 210,
+          "voltageV": 19,
+          "wireFeedInMin": 110,
+          "wireFeedMMin": 2.8,
+          "depositionLbH": 3.4,
+          "depositionKgH": 1.6,
+          "priorFrenchDepositionKgH": 1.54,
+          "depositionStatus": "hold-both-units"
+        },
+        {
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-1x16-145ipm",
+          "diameterIn": "1/16",
+          "nominalDiameterMm": 1.6,
+          "positionGroup": "fh",
+          "ctwdIn": "3/4",
+          "ctwdMmPublished": 19,
+          "currentA": 260,
+          "voltageV": 20,
+          "wireFeedInMin": 145,
+          "wireFeedMMin": 3.7,
+          "depositionLbH": 4.8,
+          "depositionKgH": 2.2,
+          "priorFrenchDepositionKgH": 2.18,
+          "depositionStatus": "reference-only"
+        },
+        {
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-5x64-55ipm",
+          "diameterIn": "5/64",
+          "nominalDiameterMm": 2.0,
+          "positionGroup": "all",
+          "ctwdIn": "1",
+          "ctwdMmPublished": 25,
+          "currentA": 185,
+          "voltageV": 16,
+          "wireFeedInMin": 55,
+          "wireFeedMMin": 1.4,
+          "depositionLbH": 2.6,
+          "depositionKgH": 1.2,
+          "priorFrenchDepositionKgH": 1.18,
+          "depositionStatus": "reference-only"
+        },
+        {
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-5x64-60ipm",
+          "diameterIn": "5/64",
+          "nominalDiameterMm": 2.0,
+          "positionGroup": "all",
+          "ctwdIn": "1",
+          "ctwdMmPublished": 25,
+          "currentA": 190,
+          "voltageV": 18,
+          "wireFeedInMin": 60,
+          "wireFeedMMin": 1.5,
+          "depositionLbH": 2.8,
+          "depositionKgH": 1.3,
+          "priorFrenchDepositionKgH": 1.27,
+          "depositionStatus": "reference-only"
+        },
+        {
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-5x64-70ipm",
+          "diameterIn": "5/64",
+          "nominalDiameterMm": 2.0,
+          "positionGroup": "all",
+          "ctwdIn": "1",
+          "ctwdMmPublished": 25,
+          "currentA": 220,
+          "voltageV": 19,
+          "wireFeedInMin": 70,
+          "wireFeedMMin": 1.8,
+          "depositionLbH": 3.5,
+          "depositionKgH": 1.6,
+          "priorFrenchDepositionKgH": 1.59,
+          "depositionStatus": "reference-only"
+        },
+        {
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-5x64-90ipm",
+          "diameterIn": "5/64",
+          "nominalDiameterMm": 2.0,
+          "positionGroup": "fh",
+          "ctwdIn": "1",
+          "ctwdMmPublished": 25,
+          "currentA": 265,
+          "voltageV": 21,
+          "wireFeedInMin": 90,
+          "wireFeedMMin": 2.3,
+          "depositionLbH": 4.7,
+          "depositionKgH": 2.1,
+          "priorFrenchDepositionKgH": 2.13,
+          "depositionStatus": "reference-only"
+        },
+        {
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-5x64-124ipm",
+          "diameterIn": "5/64",
+          "nominalDiameterMm": 2.0,
+          "positionGroup": "fh",
+          "ctwdIn": "1",
+          "ctwdMmPublished": 25,
+          "currentA": 315,
+          "voltageV": 22,
+          "wireFeedInMin": 124,
+          "wireFeedMMin": 3.1,
+          "depositionLbH": 7.1,
+          "depositionKgH": 3.2,
+          "priorFrenchDepositionKgH": 3.22,
+          "depositionStatus": "reference-only"
+        }
+      ],
+      "dataStatus": {
+        "kind": "published paired operating points",
+        "operatingPointCount": 9,
+        "sourceEditionsCompared": 2,
+        "publishedRangeCount": 0,
+        "averagedRange": null,
+        "interpolation": false,
+        "automaticSetup": false,
+        "fieldMeasurements": null,
+        "scope": "One set of row keys based on the English edition. Record the earlier French metric labels for comparison. Neither edition supplies a continuous range. No duplicate rows or endpoint averages."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabshield21B-French.pdf#page=2",
+          "edition": "Hobart Brothers Fabshield 21B, French revision 140624, replaces 131127. Two pages, historical. Revision code retained as printed.",
+          "section": "p.1 E71T-11, gas and CCEN. p.2 wire feed, deposition, CTWD and position note, 1/16 and 5/64 rows.",
+          "accessedOn": "2026-12-21",
+          "check": "All nine imperial deposition labels and electrical, feed and CTWD pairs match. priorFrenchDepositionKgH preserves each French kg/h label. The French extraction groups some position cells, so individual position assignments come only from the English edition."
+        },
+        {
+          "sourceUrl": "https://www.hobartbrothers.com/product/product-details/fabshield-21b/",
+          "edition": "Undated manufacturer product page",
+          "accessedOn": "2026-12-21",
+          "section": "AWS designation, welding position icons, Products Sizes & Specifications S222119-029, S222119-056 and S222125-029, Applications.",
+          "check": "Confirms size identities, gas and classification. Product-level icons and order codes cannot extend the operating rows. No independent range vote."
+        },
+        {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/hb/2026/NIST.HB.44-2026.pdf#page=536",
+          "edition": "NIST Handbook 44, 2026 edition",
+          "accessedOn": "2026-12-21",
+          "section": "Appendix C, general conversion tables, inch and avoirdupois pound entries",
+          "check": "Multiply IPM by 0.0254 for m/min, inches by 25.4 for mm and lb/h by 0.45359237 for kg/h. Round only for a printed-label comparison."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=15520",
+        "section": "AWS forum, Coreshield 8, Weldrwomn reply 04-06-2008 22:26 as displayed",
+        "accessedOn": "2026-12-21",
+        "reported": "Contributor distinguished Fabshield 21B from T-8 wire.",
+        "check": "Hobart identifies 21B as E71T-11 in both sheets. Reject a T-8 request here. No forum setting, alternate product, qualification or technique was adopted."
+      },
+      "conflicts": [
+        {
+          "field": "deposition",
+          "rowId": "hobart-fabshield21b-fcaws-116-564-20260424-1x16-110ipm",
+          "finding": "Both editions give 3.4 lb/h. English prints 1.6 kg/h and French prints 1.54 kg/h. Conversion gives 1.542214058 kg/h, or 1.5 at tenths and 1.54 at hundredths.",
+          "disposition": "Hold deposition in both units and all derived outputs for this point pending manufacturer clarification. Preserve all three labels. The metric rounding intervals are disjoint. The English imperial and metric intervals can overlap if both were rounded from other measurements, so no typo or underlying true rate is assumed."
+        },
+        {
+          "field": "vertical-down",
+          "finding": "The product page includes a vertical-down icon. The English operating table footnote names vertical up and omits vertical down. Four rows expressly narrow positions to flat and horizontal.",
+          "disposition": "Apply only the listed row group. Hold vertical-down and unspecified progression. Never use the general icon to expand positions."
+        }
+      ],
+      "evidence": {
+        "method": "Read manufacturer PDF text by page and cross-check columns in the separate French revision and manufacturer product listing. Sheet artwork was unavailable for visual review. Links and independently organized factual examples only. No publisher graphics or forum text copied.",
+        "referenceCheck": "At 70 in/min, read the spool diameter first. The 1/16 in point lists 160 A and 17 V at 3/4 in CTWD. The 5/64 in point lists 220 A and 19 V at 1 in CTWD. Never combine the current or voltage of one with the other.",
+        "verification": "Nine source rows each checked for English size, French size, CTWD pair, cross-edition tuple, position group, feed conversion and both deposition labels. Two group and uniqueness checks plus 22 worked checks. Decimal nearest with ties up only for printed-label screening, exact fractions for independent conversion examples.",
+        "testDefaults": "Worked lookups specify feed, size, CTWD and position. Other inputs inherit the product, classification, process, polarity and external gas above unless overridden. A hold means no reference match."
+      },
+      "limitations": "Research only. Published points retain their conditions. No equipment recommendation, WPS, position qualification, machine duty, reverse setup, interpolation, travel or rotary speed follows. Keep the .045 in evidence separate.",
+      "readiness": "For integration review in the consumables index and Welding Settings reference view. Confirm PDF layout and independently check source rows before any future release. Test 70 in/min size selection, exact CTWD, mismatched process, class, gas, polarity, position, blank inputs and the deposition hold offline. Keep operator entries intact.",
+      "workedTests": [
+        {
+          "check": "same feed small",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "1/16",
+            "ctwdIn": "3/4",
+            "position": "vertical-up"
+          },
+          "expected": "160 A / 17 V",
+          "actual": "160 A / 17 V",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "same feed large",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "5/64",
+            "ctwdIn": "1",
+            "position": "vertical-up"
+          },
+          "expected": "220 A / 19 V",
+          "actual": "220 A / 19 V",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "no size",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": null,
+            "ctwdIn": "1",
+            "position": "vertical-up"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "wrong CTWD",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "1/16",
+            "ctwdIn": "1",
+            "position": "flat"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "unknown position",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "5/64",
+            "ctwdIn": "1",
+            "position": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "vertical direction unspecified",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "5/64",
+            "ctwdIn": "1",
+            "position": "vertical"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "vertical down",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "5/64",
+            "ctwdIn": "1",
+            "position": "vertical-down"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "restricted group small",
+          "inputs": {
+            "wireFeedInMin": 110,
+            "diameterIn": "1/16",
+            "ctwdIn": "3/4",
+            "position": "overhead"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "restricted group large",
+          "inputs": {
+            "wireFeedInMin": 90,
+            "diameterIn": "5/64",
+            "ctwdIn": "1",
+            "position": "vertical-up"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "horizontal large",
+          "inputs": {
+            "wireFeedInMin": 124,
+            "diameterIn": "5/64",
+            "ctwdIn": "1",
+            "position": "horizontal"
+          },
+          "expected": "315 A / 22 V",
+          "actual": "315 A / 22 V",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "no interpolation",
+          "inputs": {
+            "wireFeedInMin": 105,
+            "diameterIn": "1/16",
+            "ctwdIn": "3/4",
+            "position": "flat"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "incorrect polarity",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "1/16",
+            "ctwdIn": "3/4",
+            "position": "flat",
+            "polarity": "DCEP"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "external gas",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "1/16",
+            "ctwdIn": "3/4",
+            "position": "flat",
+            "polarity": "DCEN",
+            "externalGas": "C25"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "different classification",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "1/16",
+            "ctwdIn": "3/4",
+            "position": "flat",
+            "polarity": "DCEN",
+            "externalGas": "none",
+            "classification": "E71T-8"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "different process",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "1/16",
+            "ctwdIn": "3/4",
+            "position": "flat",
+            "polarity": "DCEN",
+            "externalGas": "none",
+            "classification": "E71T-11",
+            "process": "FCAW-G"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "different product",
+          "inputs": {
+            "wireFeedInMin": 70,
+            "diameterIn": "1/16",
+            "ctwdIn": "3/4",
+            "position": "flat",
+            "polarity": "DCEN",
+            "externalGas": "none",
+            "classification": "E71T-11",
+            "process": "FCAW-S",
+            "product": "Coreshield 8"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "unit": "reference row",
+          "passed": true
+        },
+        {
+          "check": "exact feed conversion",
+          "inputs": {
+            "wireFeedInMin": 70
+          },
+          "expected": 1.778,
+          "actual": 1.778,
+          "unit": "m/min",
+          "passed": true
+        },
+        {
+          "check": "small CTWD",
+          "inputs": {
+            "ctwdIn": "3/4"
+          },
+          "expected": 19.05,
+          "actual": 19.05,
+          "unit": "mm",
+          "passed": true
+        },
+        {
+          "check": "large CTWD",
+          "inputs": {
+            "ctwdIn": "1"
+          },
+          "expected": 25.4,
+          "actual": 25.4,
+          "unit": "mm",
+          "passed": true
+        },
+        {
+          "check": "mass conversion for comparison only",
+          "inputs": {
+            "lbPerHour": 3.4
+          },
+          "expected": 1.542214058,
+          "actual": 1.542214058,
+          "unit": "kg/h",
+          "passed": true
+        },
+        {
+          "check": "metric rounding intervals",
+          "inputs": {
+            "EN": 1.6,
+            "FR": 1.54
+          },
+          "expected": "disjoint",
+          "actual": "disjoint",
+          "unit": "nearest displayed precision",
+          "passed": true
+        },
+        {
+          "check": "imperial and 2026 metric rounding intervals",
+          "inputs": {
+            "lbPerHour": 3.4,
+            "kgPerHour": 1.6
+          },
+          "expected": "overlap",
+          "actual": "overlap",
+          "unit": "nearest displayed precision",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
