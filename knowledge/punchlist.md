@@ -1,5 +1,17 @@
 # Trades Reference Assistant master punch list
 
+## December 20 · B31.8 edition/access reference release · P6-C-07 / P8-002b
+
+Existing [#185](https://github.com/leroypresley66-droid/trades-reference/pull/185) is the reviewed reference-only candidate for the reserved 21:00 stand-alone Codes window. Stable ID `asme-b318-2016-reader-2018-ibr-edition-check`, Codes blob `4289805278332428e19c241bce65a0fab73db7e7`. Reopened 49 CFR 192.7(c)(5)-(6), 192.112(b), 192.619(a)(1)(i) with its conditional context, and 192.911(l)-(m); visually checked official 2025 annual CFR PDF page 2 / printed 439. The communication-plan reference selects B31.8; quality assurance selects B31.8S. Both listed editions are 2018. Current pages display December 17 currency, not proof of a fully consolidated December 20 legal snapshot. Original paragraph-selection and page-boundary checks replayed: 33/33 passed. All 17 main Codes records and backlog survive unchanged.
+
+The historical B31.8-2016 reader and separate B31.8S-2004 app entry remain historical. Authorized 2018 full text, independent 2016 publisher contents, amendments, job applicability and redistribution/offline rights remain unresolved. Links, original metadata and checklist only; no standard text copied, new Codes card/reader, calculator or complete-library milestone. App/cache remains v2.184/v2184; user storage unchanged. This reference publication does not establish offline PDF availability or physical-device acceptance.
+
+Queue 33 before review; included #185 only, the oldest pending stand-alone B31 reader handoff. Older general Codes #159 (shared-return inventory) and #181 (construction fire watch), and #188 (marine steam pressure basis), answer distinct field questions and remain open for their own reviews. A shared register does not justify a batch. #159 remains the next general Codes candidate, with source/current-head eligibility still requiring its own release review. #205 belongs to 03/22 consumables. No new PR, superseded closure or branch deletion. Final exact-head CI, expected-head merge, push logs and public-byte proof belong to the December 20 21:00 [issue #20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20); this candidate text does not predeclare them. Preserve every schedule, weekly audit, December 10 history and completed seven-day comparison.
+
+Confirmed prior release: #139 merged at `053c44d178dfaf138faecdc70149c9e089fb8886`; push Reference 50642974822 and Field 50642974886 succeeded. Its older candidate snapshot below is dated history, not an instruction to repeat the merge.
+
+---
+
 ## December 20 · Part195 crack-disposition reference release · P2-W-08 / P8-002b
 
 Existing #139 is reconciled on current main for a reference-only publication. StableID phmsa-195230-onshore-crack-disposition preserves the strict greater-than8percent removal trigger in its confirmed new-onshore Part195 subset, independent interval/rounding checks and separate disposition/qualification holds. Actual eCFR195.230/200/228/214/222/234/3 and official2025annual195.230 XML reopened;48Fraction/Decimal/unit checks passed. All8main procedure records/backlog retained, plus this original handoff. App/cache remainsv2.184/v2184; no new app consumer, welding approval, calculator or input/storage change. Exact API/ASME normative access and job-edition/disposition evidence stay unresolved; no edition substitution.

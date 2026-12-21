@@ -4756,6 +4756,1007 @@
         "reproduction": "For f in [0,20,40,60,80,100,120,140], calculate exact Fraction(f*5,9) and round to nearest whole degree: [0,11,22,33,44,56,67,78]. Compare each source sheet title with 2016 and 2022 requests; retain mismatches as holds. PDF counts and source text edition strings checked with PyMuPDF.",
         "scriptSha256": "b00a3f086fa63195131d69cbea643ca53514de3d36815145c3feb5a3c95a1b58"
       }
+    },
+    {
+      "id": "asme-b318-2016-reader-2018-ibr-edition-check",
+      "roadmapId": "P6-C-07",
+      "sourceUrl": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+      "section": "49 CFR 192.7(c)(5)-(6), corroborated by 2025 annual edition printed p.439 / PDF p.2; historical B31.8-2016 PDF pp.1-8,20,198-210",
+      "edition": "eCFR Title 49 displayed current through 2026-12-11; annual CFR revised October 1, 2025; ASME historical reader B31.8-2016; publisher catalog B31.8-2025",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "applicability": "Stand-alone Codes library edition/access selection for gas transmission and distribution reference work. Federal incorporation statement is limited to the cited Part 192 provisions. Contract edition, applicable jurisdiction, exceptions, amendments and governing date remain separate inputs. This record supplies no operating, welding, test or acceptance limit.",
+      "units": "Edition years; scan-page and printed-page integers; bytes; no engineering limit calculated.",
+      "publisherEvidence": {
+        "publisher": "ASME",
+        "url": "https://www.asme.org/codes-standards/find-codes-standards/b31-8-gas-transmission-distribution-piping-systems/2025",
+        "observedEdition": "2025",
+        "status": "Catalog designation verified; complete 2025 normative text not accessed. Do not treat catalog as rule text."
+      },
+      "incorporationEvidence": {
+        "edition": "ASME B31.8-2018",
+        "issued": "2018-11-20",
+        "section": "192.7(c)(5)",
+        "approvedReferences": [
+          "192.112(b)",
+          "192.619(a)",
+          "192.911(m)"
+        ],
+        "annualSource": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol3/pdf/CFR-2025-title49-vol3-sec192-7.pdf#page=2",
+        "scopeNote": "This list does not make every B31.8 clause a universal Part 192 requirement. B31.8S-2018 is a separate designation listed in 192.7(c)(6). Title currency is not an amendment or effective date for this paragraph.",
+        "crossReferenceChecks": [
+          {
+            "url": "https://www.ecfr.gov/current/title-49/section-192.112",
+            "section": "192.112(b)",
+            "purpose": "Fracture-control reference in the additional requirements for alternative MAOP. Numeric design limits not extracted."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/section-192.619",
+            "section": "192.619(a)(1)(i)",
+            "purpose": "References Appendix N section N5 in its conditional MAOP route. No yield-test permission or MAOP computed."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/section-192.911",
+            "section": "192.911(m)",
+            "purpose": "References B31.8 paragraph 850.9 for a communication plan. Adjacent B31.8S references must retain their own designation."
+          }
+        ]
+      },
+      "readerEvidence": {
+        "publisher": "ASME",
+        "host": "Public.Resource.Org public archive",
+        "designation": "ASME B31.8",
+        "edition": "2016",
+        "title": "Gas Transmission and Distribution Piping Systems",
+        "volumePart": "ASME Code for Pressure Piping, B31; single scanned volume",
+        "url": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.08.2016.pdf",
+        "issuanceDate": "2016-10-19",
+        "pageCount": 214,
+        "bytes": 246120002,
+        "sha256": "4afa1bb7ca41ce315bda0b7dc888a40fd427a617d00b2ccca82b5c48f8ada6f2",
+        "access": "Web open failed, then direct curl download succeeded. All 214 pages rendered at low resolution. Actual page images inspected for cover/title, issuance, contents, scope, Appendix Q scope diagrams, Appendix R, index and back matter. OCR assisted navigation only; inspected images control.",
+        "textSearch": "Extracted text at sampled pages contained only the archive watermark. The underlying rules are scanned images. A successful text extraction call does not demonstrate searchable rule text.",
+        "bookmarks": [
+          {
+            "label": "Cover",
+            "scanPage": 1
+          },
+          {
+            "label": "Title",
+            "scanPage": 2
+          },
+          {
+            "label": "Issuance and rights",
+            "scanPage": 3
+          },
+          {
+            "label": "Contents",
+            "scanPage": 4
+          },
+          {
+            "label": "Scope, 802.1",
+            "scanPage": 20,
+            "printedPage": 1
+          },
+          {
+            "label": "Appendix Q scope diagrams",
+            "scanPage": 198,
+            "printedPage": 179
+          },
+          {
+            "label": "Appendix R",
+            "scanPage": 201,
+            "printedPage": 182
+          },
+          {
+            "label": "Index",
+            "scanPage": 202,
+            "printedPage": 183
+          }
+        ],
+        "contentsCheck": "Internal contents printed iii-vii checked against observed scope p.1, Appendix Q p.179, Appendix R p.182 and index start p.183. Index seen through p.191, followed by intentionally blank and publisher back matter. An independent publisher-hosted 2016 contents file was not obtained; ANSI's preview link resolved to its homepage. No edition-complete or amendment-complete status assigned.",
+        "amendments": "Errata/cases/addenda completeness not verified. The issuance page points to ASME committee resources; no amendment inferred absent from the scan.",
+        "reuse": "Existing public link only. No code text, scanned drawing or PDF copied into repository. ASME copyright notice prohibits reproduction without permission; archive availability does not establish an app redistribution license.",
+        "existingAppMetadata": "code-editions.js already labels this 2016 PDF with 214 pages. This record verifies observed access and navigation while preserving that historical label. It cannot fulfill a request for 2018 or 2025 text."
+      },
+      "originalFieldChecklist": [
+        "Read the complete designation and year before using a search result. Keep B31.8 and B31.8S as separate entries.",
+        "Choose whether the question concerns scope, construction, operation or integrity management. Start with the matching chapter or scope diagram in the selected edition.",
+        "Compare reader year, publisher year, governing regulation and contract year separately. An accessible older scan can support historical reference while an edition mismatch remains open.",
+        "For a Part 192 question, open the exact regulatory paragraph and its 192.7 incorporation entry. Retain the listed standard year and any conditions in the referring paragraph.",
+        "Open an actual rule page, the relevant referenced appendix and the end of the document. Check missing pages and amendment status before assigning complete coverage.",
+        "If the needed edition is unavailable, show the gap and an authorized reading route. Do not silently substitute the historical scan. This checklist remains useful without a job folder."
+      ],
+      "evidenceToRetain": [
+        "Exact designation/year and original URL",
+        "Actual page or clause locator and access date",
+        "Regulation and effective-date check when applicable",
+        "Contract/jurisdiction edition if known, otherwise unknown",
+        "Amendment and missing-page status",
+        "Source hash and reader-page mapping"
+      ],
+      "workedTests": [
+        {
+          "check": "Observed scan count vs existing metadata",
+          "expected": 214,
+          "actual": 214,
+          "passed": true
+        },
+        {
+          "check": "Printed 1 maps to scan 20",
+          "expected": 20,
+          "actual": 20,
+          "passed": true
+        },
+        {
+          "check": "Printed Appendix Q 179 maps to scan 198",
+          "expected": 198,
+          "actual": 198,
+          "passed": true
+        },
+        {
+          "check": "Printed index 183 maps to scan 202",
+          "expected": 202,
+          "actual": 202,
+          "passed": true
+        },
+        {
+          "check": "Reader 2016 vs incorporated 2018",
+          "expected": "mismatch",
+          "actual": "mismatch",
+          "passed": true
+        },
+        {
+          "check": "Publisher 2025 vs incorporated 2018",
+          "expected": "mismatch",
+          "actual": "mismatch",
+          "passed": true
+        },
+        {
+          "check": "B31.8 vs B31.8S",
+          "expected": "different designation",
+          "actual": "different designation",
+          "passed": true
+        }
+      ],
+      "independentCheck": "Executed seven Python page-count/offset and edition/designation comparisons, all passed. Additionally rendered all 214/214 PDF pages successfully. Offset 19 applies to these inspected body-page anchors, not a general mapping for other editions or front matter.",
+      "limitations": "Reader access and edition-selection evidence, not a compliance decision. Independent publisher contents cross-check, all-rule-page legibility, errata completeness, lawful redistribution rights, 2018/2025 full-text access and offline reader performance remain unverified. Existing historical public link retained. No qualified procedure, pressure, temperature, weld acceptance or numeric test requirement inferred.",
+      "readiness": "Verified access/edition handoff for integration to the stand-alone Codes library, with explicit gaps. No app or reader changes in this branch. Research output is submitted only.",
+      "sourceFailures": [
+        {
+          "url": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.08.2016.pdf",
+          "error": "Web open returned Internal Error / URL is not accessible via this tool.",
+          "recovery": "Direct curl succeeded with TLS certificate validation. PDF parsed and rendered."
+        },
+        {
+          "url": "https://webstore.ansi.org/standards/asme/asmeb312016-1641303",
+          "error": "PREVIEW link returned ANSI homepage instead of document.",
+          "nextStep": "Obtain publisher-hosted 2016 contents/errata reference before assigning edition-complete coverage."
+        }
+      ],
+      "forumDiscovery": "Targeted public forum searches for B31.8 edition questions produced no suitable original technical post for this objective. No forum assertions promoted.",
+      "publisherAccessReview20261218": {
+        "objective": "P6-C-07: attempt independent B31.8-2016 publisher contents recovery; record actual live publisher page count and unresolved link failures, with executed navigation/edition checks.",
+        "publisherObservation": {
+          "publisher": "ASME",
+          "designation": "ASME B31.8",
+          "edition": 2016,
+          "pageCount": 214,
+          "sourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/b31-8-gas-transmission-distribution-piping-systems/2016/pdf",
+          "accessedOn": "2026-12-18",
+          "method": "Live browser product page: heading B31.8-2016, Publish Date2016, Pages214 observed. This rendered selection differs from static web retrieval showing2025.",
+          "scope": "Publisher catalog metadata only. Independent contents/body inspection still unavailable; page-count agreement alone does not establish completeness, clause coverage, amendments, fulltext or legal applicability."
+        },
+        "contentsRecoveryAttempts": [
+          {
+            "url": "https://www.asme.org/codes-standards/find-codes-standards/b31-8-gas-transmission-distribution-piping-systems/2016",
+            "method": "web open",
+            "attempt": 1,
+            "result": "Static response displayed B31.8-2025 instead of requested2016; insufficient for2016 contents. Public HTML urllib read222427characters, no2016 contents PDF link found; only unrelated media-planner PDF."
+          },
+          {
+            "url": "https://webstore.ansi.org/standards/asme/asmeb312016-1641303",
+            "method": "Open original2016 listing and click PREVIEW",
+            "attempt": 1,
+            "result": "Listing accessible but preview navigated to https://webstore.ansi.org/ homepage, not a document."
+          },
+          {
+            "url": "https://www.asme.org/codes-standards/find-codes-standards/b31-8-gas-transmission-distribution-piping-systems/2016/pdf",
+            "method": "Live publisher browser contents link",
+            "attempt": 1,
+            "result": "2016 selected and Pages214 verified. Table of Contents tooltip said B31.8 2012 ToC; click opened a duplicate2016 product page, no contents PDF. Browsing issue recorded e8fbe780-d4a1-41d7-bd5f-a1cde5ab0c7f. No bot/access-denied claim or transport failure inferred."
+          }
+        ],
+        "nextAction": "Obtain corrected publisher-hosted English2016 contents or authorized2016 preview, and authoritative errata/cases inventory. Keep this access gap open; do not substitute2022/2025 or Spanish pagination. ANSI listing's no-amendments statement alone does not verify ASME amendment completeness.",
+        "readerStatus": {
+          "historicalUrl": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.08.2016.pdf",
+          "historicalFingerprint": "4afa1bb7ca41ce315bda0b7dc888a40fd427a617d00b2ccca82b5c48f8ada6f2",
+          "historicalPageCount": 214,
+          "publisherCountMatches": true,
+          "independentPublisherContentsVerified": false,
+          "editionComplete": null,
+          "amendmentsComplete": null,
+          "bodyPagesFreshlyInspectedThisRun": 0,
+          "note": "December14 scan/render/page observations preserved as dated evidence; no fresh download/all-page scan inspection claimed here. Current independent publisher count corroborates214 only."
+        },
+        "independentCheck": {
+          "command": "python /tmp/b318-b20-check.py",
+          "results": {
+            "count": 22,
+            "passed": true,
+            "cases": [
+              {
+                "name": "existing bookmark within publisher count Cover",
+                "input": 1,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "existing bookmark within publisher count Title",
+                "input": 2,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "existing bookmark within publisher count Issuance",
+                "input": 3,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "existing bookmark within publisher count Contents",
+                "input": 4,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "existing bookmark within publisher count Scope",
+                "input": 20,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "existing bookmark within publisher count AppendixQ",
+                "input": 198,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "existing bookmark within publisher count AppendixR",
+                "input": 201,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "existing bookmark within publisher count Index",
+                "input": 202,
+                "expected": true,
+                "actual": true,
+                "passed": true
+              },
+              {
+                "name": "historical body mapping scope",
+                "input": {
+                  "printed": 1,
+                  "offset": 19
+                },
+                "expected": 20,
+                "actual": 20,
+                "passed": true
+              },
+              {
+                "name": "historical body mapping Q",
+                "input": {
+                  "printed": 179,
+                  "offset": 19
+                },
+                "expected": 198,
+                "actual": 198,
+                "passed": true
+              },
+              {
+                "name": "historical body mapping R",
+                "input": {
+                  "printed": 182,
+                  "offset": 19
+                },
+                "expected": 201,
+                "actual": 201,
+                "passed": true
+              },
+              {
+                "name": "historical body mapping index",
+                "input": {
+                  "printed": 183,
+                  "offset": 19
+                },
+                "expected": 202,
+                "actual": 202,
+                "passed": true
+              },
+              {
+                "name": "last observed index leaf mapping",
+                "input": {
+                  "printed": 191,
+                  "offset": 19
+                },
+                "expected": 210,
+                "actual": 210,
+                "passed": true
+              },
+              {
+                "name": "leaves after last observed index",
+                "input": {
+                  "total": 214,
+                  "lastIndexLeaf": 210
+                },
+                "expected": 4,
+                "actual": 4,
+                "passed": true
+              },
+              {
+                "name": "publisher count vs historical reader count",
+                "input": {
+                  "publisher": 214,
+                  "reader": 214
+                },
+                "expected": 0,
+                "actual": 0,
+                "passed": true
+              },
+              {
+                "name": "matching historical navigation",
+                "input": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016,
+                  "pdfPage": 198
+                },
+                "expected": "historical navigation only",
+                "actual": "historical navigation only",
+                "passed": true
+              },
+              {
+                "name": "needed incorporated2018 differs",
+                "input": {
+                  "designation": "ASME B31.8",
+                  "edition": 2018,
+                  "pdfPage": 198
+                },
+                "expected": "hold",
+                "actual": "hold",
+                "passed": true
+              },
+              {
+                "name": "needed publisher2025 differs",
+                "input": {
+                  "designation": "ASME B31.8",
+                  "edition": 2025,
+                  "pdfPage": 198
+                },
+                "expected": "hold",
+                "actual": "hold",
+                "passed": true
+              },
+              {
+                "name": "B31.8S not B31.8",
+                "input": {
+                  "designation": "ASME B31.8S",
+                  "edition": 2016,
+                  "pdfPage": 198
+                },
+                "expected": "hold",
+                "actual": "hold",
+                "passed": true
+              },
+              {
+                "name": "leaf above actual count",
+                "input": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016,
+                  "pdfPage": 215
+                },
+                "expected": "hold",
+                "actual": "hold",
+                "passed": true
+              },
+              {
+                "name": "leaf zero",
+                "input": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016,
+                  "pdfPage": 0
+                },
+                "expected": "hold",
+                "actual": "hold",
+                "passed": true
+              },
+              {
+                "name": "missing leaf",
+                "input": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016,
+                  "pdfPage": null
+                },
+                "expected": "hold",
+                "actual": "hold",
+                "passed": true
+              }
+            ]
+          },
+          "reproductionPython": "import json\nout=[]\ndef check(n,inputs,e,a):\n ok=e==a;out.append(dict(name=n,input=inputs,expected=e,actual=a,passed=ok));assert ok,(n,e,a)\npublisher_pages=214\nbookmarks=[('Cover',1),('Title',2),('Issuance',3),('Contents',4),('Scope',20),('AppendixQ',198),('AppendixR',201),('Index',202)]\nfor label,page in bookmarks:check('existing bookmark within publisher count '+label,page,True,1<=page<=publisher_pages)\nfor label,p,f in [('scope',1,20),('Q',179,198),('R',182,201),('index',183,202)]:\n check('historical body mapping '+label,dict(printed=p,offset=19),f,p+19)\ncheck('last observed index leaf mapping',dict(printed=191,offset=19),210,191+19)\ncheck('leaves after last observed index',dict(total=214,lastIndexLeaf=210),4,214-210)\ncheck('publisher count vs historical reader count',dict(publisher=214,reader=214),0,publisher_pages-214)\ndef reference(standard,edition,page):\n if standard!='ASME B31.8' or edition!=2016 or not isinstance(page,int) or isinstance(page,bool) or not 1<=page<=publisher_pages:return 'hold'\n return 'historical navigation only'\nfor label,d,y,p,e in [\n('matching historical navigation','ASME B31.8',2016,198,'historical navigation only'),\n('needed incorporated2018 differs','ASME B31.8',2018,198,'hold'),\n('needed publisher2025 differs','ASME B31.8',2025,198,'hold'),\n('B31.8S not B31.8','ASME B31.8S',2016,198,'hold'),\n('leaf above actual count','ASME B31.8',2016,215,'hold'),\n('leaf zero','ASME B31.8',2016,0,'hold'),\n('missing leaf','ASME B31.8',2016,None,'hold')]:\n check(label,dict(designation=d,edition=y,pdfPage=p),e,reference(d,y,p))\nprint(json.dumps(dict(count=len(out),passed=True,cases=out),indent=2))\n",
+          "scope": "22 executed page-bound/index arithmetic and designation/edition reference checks. Historical sample bookmarks supplied from prior record; no new normative page reading, engineering calculation, browser PDF/offline test or compliance decision.",
+          "limits": "The audit function is an original reference-selection oracle, not app code. Previously recorded2018 incorporation comparison is not reverified as current law this run. Current legal and contract editions require their separate primary-source review."
+        },
+        "fieldChecklist": [
+          "Read the visible designation, year and page count; a URL containing2016 can still yield a static2025 page.",
+          "Open the contents destination and verify it is a document for the selected edition, not another product page or homepage.",
+          "The known historical scan has214pages; its previously checked Arabic body mapping is printedpage+19, for those anchors only. Confirm heading after opening; do not apply to front matter or another edition.",
+          "Record unavailable contents, amendments, legal/contract editions and offline access as unknown. Page-count agreement is not completeness.",
+          "Keep B31.8 separate from B31.8S. A historical reader cannot silently satisfy a different governing year."
+        ],
+        "reuse": "Only original metadata/checklist and publisher/archive links. No standard text, scan, diagram or table redistributed; no embedding/offline redistribution license inferred.",
+        "state": "Research access-gap/page-count handoff submitted. Independent2016 publisher contents remains unresolved; not merged, published or offline tested. No library-completion milestone claimed.",
+        "preservation": "All prior record fields, seven historical worked tests, source failures, bookmarks and edition/rights limitations retained. Reconcile only codes.json on freshmain; preserve all currentmain records/backlog."
+      },
+      "incorporationAccessReview20261220": {
+        "roadmapId": "P6-C-07",
+        "verifiedOn": "2026-12-20",
+        "objective": "One stand-alone B31 library output: paragraph-scoped edition/access card and original reference-selection checks for existing185. No app or calculation/planning dependency.",
+        "fieldQuestion": "Does an integrity-management reference always mean B31.8S, and can the available2016B31.8 reader satisfy a referenced2018edition?",
+        "officialAnnualSource": {
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol3/pdf/CFR-2025-title49-vol3-sec192-7.pdf",
+          "http": 200,
+          "bytes": 208600,
+          "pages": 5,
+          "sha256": "4eec4a9ff31522c300602e5e8c8779c0d28a6734acf4377cae11252a7468aaef",
+          "inspectedPage": 2,
+          "printedPage": 439,
+          "edition": "49CFRTitle49vol3,revisedOctober1,2025",
+          "locator": "192.7(c)(5)-(6),actualPDF2/printed439",
+          "inspection": "DownloadedHTTP200, actualpage2 rendered and visually inspected; B31.8-2018 issuedNovember20 and B31.8S-2018 issuedNovember28 distinct entries."
+        },
+        "currentSources": [
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-A/section-192.7",
+            "section": "192.7(c)(5)-(6)",
+            "observed": "B31.8-2018 linked only to192.112(b),192.619(a),192.911(m); B31.8S-2018 separately incorporated. Annual/current c5 agrees; not claiming entirec6list unchanged."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-C/section-192.112",
+            "section": "192.112(b)",
+            "observed": "Fracture-control B31.8 reference within additional alternative-MAOP design requirements; no numerical toughness criterion reviewed/promoted."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-L/section-192.619",
+            "section": "192.619(a)(1)(i) with(a)(1)context",
+            "observed": "AppendixN/N5 reference sits in a conditional converted/uprated steel-pipe route with unknown design variable; not a generic pressure-test or MAOP permission."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192/subpart-O/section-192.911",
+            "section": "192.911(l)-(m)",
+            "observed": "Qualityassurance(l) references B31.8Ssection12; communicationplan(m) references B31.8paragraph850.9. Topicfamily alone cannot select the designation."
+          }
+        ],
+        "sourceCurrency": {
+          "accessedOn": "2026-12-20",
+          "allFourDisplayedTitleAsOf": "2026-12-17",
+          "allFourDisplayedTitleLastAmended": "2026-12-15",
+          "limits": "These are displayedTitlecurrencydates, not paragraph amendment/effective dates or proof of a fully consolidatedDecember20snapshot.192.7pageflags future modifying documents. Exact later amendments/effective dates, jurisdiction,contract/workdate and application remain unresolved. Search found a2025rule but its effective/application history was not adopted as a new finding."
+        },
+        "readerAccessStatus": {
+          "historicalDesignation": "ASME B31.8",
+          "historicalEdition": 2016,
+          "historicalUrl": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.08.2016.pdf",
+          "historicalPages": 214,
+          "historicalVolumePart": "Single scanned B31volume as previously recorded",
+          "freshHistoricalBodyPagesInspected": 0,
+          "neededB318Edition": 2018,
+          "neededB318Sedition": 2018,
+          "fullNeededEditionsVerified": false,
+          "editionComplete": null,
+          "amendmentsComplete": null,
+          "publisherEdition": "Prior2025catalogobservation retained; not freshly reverified here.",
+          "contractEdition": null,
+          "reuse": "Existing publicarchive link retained as historical. Availability does not establish redistribution/embedding/offline rights. No codePDF or scannedpage copied into repository.",
+          "accessRoute": "192.7(a) identifies PHMSA/NARA inspection and publisher access. Those are inspection routes, not proof of free fulltext readable inside this app. Obtain verified authorized2018source before claiming that coverage."
+        },
+        "originalFieldCard": [
+          "Read the exact paragraph:192.911(m)communication usesB31.8;192.911(l)qualityassurance usesB31.8S. A shared topic does not merge the documents.",
+          "Keep designation,incorporatedyear,publisheryear,contractyear and readerdisplayyear separate. Unknownyear remains unknown; never default to newest or availableolderyear.",
+          "The2016B31.8link is for historicalreference. It cannot silently stand in for the2018incorporatedtext. The separateB31.8S2004appentry likewise does not establish2018coverage.",
+          "A correctdesignation/year match alone does not prove accessiblefulltext, amendments, clausecoverage or jobapplicability. Keep those flags and requirededitionaccessgap visible.",
+          "This card can be used without a jobfolder for identification. Before a jobdecision, retain governingparagraph/workdate,jurisdiction/contractedition disposition,source/clauselocator,amendmentinventory and responsible review. No engineering limit or approval is supplied."
+        ],
+        "independentCheck": {
+          "command": "python3 /tmp/b31library20-check.py",
+          "passed": 33,
+          "failed": 0,
+          "method": "Executed original paragraph-to-designation/year comparison and historicalpageboundary fixture. Selected primary-source mappings manually checked; wrongsupplement, wrong/missing/year-type, unreviewedparagraph and pagebounds hold. Synthetic matching2018metadata still keeps fulltext/applicability holds. AlloutcomescomplianceApprovedfalse; not productionappcode or engineering calculation.",
+          "routes": {
+            "192.112(b)": [
+              "ASME B31.8",
+              2018,
+              "alternative-MAOP fracture-control reference"
+            ],
+            "192.619(a)(1)(i)": [
+              "ASME B31.8",
+              2018,
+              "conditional AppendixN/N5 reference"
+            ],
+            "192.911(m)": [
+              "ASME B31.8",
+              2018,
+              "communication-plan paragraph850.9"
+            ],
+            "192.911(l)": [
+              "ASME B31.8S",
+              2018,
+              "quality-assurance section12"
+            ]
+          },
+          "checks": [
+            {
+              "name": "source-route-192.112(b)",
+              "input": "192.112(b)",
+              "expected": {
+                "designation": "ASME B31.8",
+                "edition": 2018,
+                "locator": "alternative-MAOP fracture-control reference"
+              },
+              "actual": {
+                "designation": "ASME B31.8",
+                "edition": 2018,
+                "locator": "alternative-MAOP fracture-control reference"
+              },
+              "passed": true
+            },
+            {
+              "name": "historical-reader-mismatch-192.112(b)",
+              "input": {
+                "citation": "192.112(b)",
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                }
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "historical-reader-designation-192.112(b)",
+              "input": {
+                "citation": "192.112(b)",
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                }
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "matching-year-still-no-verified-reader-192.112(b)",
+              "input": {
+                "citation": "192.112(b)",
+                "syntheticMetadataOnly": {
+                  "designation": "ASME B31.8",
+                  "edition": 2018
+                }
+              },
+              "expected": [
+                "needed-fulltext-not-verified",
+                "job-applicability-unresolved"
+              ],
+              "actual": [
+                "needed-fulltext-not-verified",
+                "job-applicability-unresolved"
+              ],
+              "passed": true
+            },
+            {
+              "name": "source-route-192.619(a)(1)(i)",
+              "input": "192.619(a)(1)(i)",
+              "expected": {
+                "designation": "ASME B31.8",
+                "edition": 2018,
+                "locator": "conditional AppendixN/N5 reference"
+              },
+              "actual": {
+                "designation": "ASME B31.8",
+                "edition": 2018,
+                "locator": "conditional AppendixN/N5 reference"
+              },
+              "passed": true
+            },
+            {
+              "name": "historical-reader-mismatch-192.619(a)(1)(i)",
+              "input": {
+                "citation": "192.619(a)(1)(i)",
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                }
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "historical-reader-designation-192.619(a)(1)(i)",
+              "input": {
+                "citation": "192.619(a)(1)(i)",
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                }
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "matching-year-still-no-verified-reader-192.619(a)(1)(i)",
+              "input": {
+                "citation": "192.619(a)(1)(i)",
+                "syntheticMetadataOnly": {
+                  "designation": "ASME B31.8",
+                  "edition": 2018
+                }
+              },
+              "expected": [
+                "needed-fulltext-not-verified",
+                "job-applicability-unresolved"
+              ],
+              "actual": [
+                "needed-fulltext-not-verified",
+                "job-applicability-unresolved"
+              ],
+              "passed": true
+            },
+            {
+              "name": "source-route-192.911(m)",
+              "input": "192.911(m)",
+              "expected": {
+                "designation": "ASME B31.8",
+                "edition": 2018,
+                "locator": "communication-plan paragraph850.9"
+              },
+              "actual": {
+                "designation": "ASME B31.8",
+                "edition": 2018,
+                "locator": "communication-plan paragraph850.9"
+              },
+              "passed": true
+            },
+            {
+              "name": "historical-reader-mismatch-192.911(m)",
+              "input": {
+                "citation": "192.911(m)",
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                }
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "historical-reader-designation-192.911(m)",
+              "input": {
+                "citation": "192.911(m)",
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                }
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "matching-year-still-no-verified-reader-192.911(m)",
+              "input": {
+                "citation": "192.911(m)",
+                "syntheticMetadataOnly": {
+                  "designation": "ASME B31.8",
+                  "edition": 2018
+                }
+              },
+              "expected": [
+                "needed-fulltext-not-verified",
+                "job-applicability-unresolved"
+              ],
+              "actual": [
+                "needed-fulltext-not-verified",
+                "job-applicability-unresolved"
+              ],
+              "passed": true
+            },
+            {
+              "name": "source-route-192.911(l)",
+              "input": "192.911(l)",
+              "expected": {
+                "designation": "ASME B31.8S",
+                "edition": 2018,
+                "locator": "quality-assurance section12"
+              },
+              "actual": {
+                "designation": "ASME B31.8S",
+                "edition": 2018,
+                "locator": "quality-assurance section12"
+              },
+              "passed": true
+            },
+            {
+              "name": "historical-reader-mismatch-192.911(l)",
+              "input": {
+                "citation": "192.911(l)",
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                }
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "historical-reader-designation-192.911(l)",
+              "input": {
+                "citation": "192.911(l)",
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                }
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "matching-year-still-no-verified-reader-192.911(l)",
+              "input": {
+                "citation": "192.911(l)",
+                "syntheticMetadataOnly": {
+                  "designation": "ASME B31.8S",
+                  "edition": 2018
+                }
+              },
+              "expected": [
+                "needed-fulltext-not-verified",
+                "job-applicability-unresolved"
+              ],
+              "actual": [
+                "needed-fulltext-not-verified",
+                "job-applicability-unresolved"
+              ],
+              "passed": true
+            },
+            {
+              "name": "wrong-supplement-at-m",
+              "input": {
+                "citation": "192.911(m)",
+                "reader": {
+                  "designation": "ASME B31.8S",
+                  "edition": 2018
+                }
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "wrong-code-at-l",
+              "input": {
+                "citation": "192.911(l)",
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2018
+                }
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "no-year-fallback-None",
+              "input": {
+                "designation": "ASME B31.8",
+                "edition": null
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "no-year-fallback-2025",
+              "input": {
+                "designation": "ASME B31.8",
+                "edition": 2025
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "no-year-fallback-2018",
+              "input": {
+                "designation": "ASME B31.8",
+                "edition": "2018"
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "no-year-fallback-True",
+              "input": {
+                "designation": "ASME B31.8",
+                "edition": true
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "unreviewed-paragraph",
+              "input": "192.911(k)",
+              "expected": [
+                "unreviewed-citation"
+              ],
+              "actual": [
+                "unreviewed-citation"
+              ],
+              "passed": true
+            },
+            {
+              "name": "historical-page-1",
+              "input": {
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                },
+                "page": 1
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "historical-page-214",
+              "input": {
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                },
+                "page": 214
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "historical-page-215",
+              "input": {
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                },
+                "page": 215
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "historical-page-0",
+              "input": {
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                },
+                "page": 0
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "historical-page--1",
+              "input": {
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                },
+                "page": -1
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "historical-page-None",
+              "input": {
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                },
+                "page": null
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "historical-page-True",
+              "input": {
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                },
+                "page": true
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "historical-page-198",
+              "input": {
+                "reader": {
+                  "designation": "ASME B31.8",
+                  "edition": 2016
+                },
+                "page": "198"
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "supplement-not-historical-code",
+              "input": {
+                "designation": "ASME B31.8S",
+                "edition": 2016
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "source-cross-reference-count",
+              "input": "192.7(c)(5)",
+              "expected": 3,
+              "actual": 3,
+              "passed": true
+            }
+          ],
+          "script": "import json,copy\nfrom pathlib import Path\nroutes={\n '192.112(b)':('ASME B31.8',2018,'alternative-MAOP fracture-control reference'),\n '192.619(a)(1)(i)':('ASME B31.8',2018,'conditional AppendixN/N5 reference'),\n '192.911(m)':('ASME B31.8',2018,'communication-plan paragraph850.9'),\n '192.911(l)':('ASME B31.8S',2018,'quality-assurance section12')}\ndef compare(citation,reader):\n route=routes.get(citation)\n if route is None:return dict(required=None,designationMatch=None,editionMatch=None,holds=['unreviewed-citation'],complianceApproved=False)\n required=dict(designation=route[0],edition=route[1],locator=route[2]);holds=[]\n designation=reader.get('designation')==route[0]\n edition=type(reader.get('edition')) is int and reader['edition']==route[1]\n if not designation:holds.append('different-designation')\n if not edition:holds.append('different-or-unknown-edition')\n # No verified full2018 normative reader or current job applicability established.\n holds.extend(['needed-fulltext-not-verified','job-applicability-unresolved'])\n return dict(required=required,designationMatch=designation,editionMatch=edition,holds=holds,complianceApproved=False)\ndef historical(reader,page):\n return reader=={'designation':'ASME B31.8','edition':2016} and type(page) is int and 1<=page<=214\nresults=[]\ndef check(name,inputs,want,actual):\n assert want==actual,(name,want,actual)\n results.append(dict(name=name,input=inputs,expected=want,actual=actual,passed=True))\nold={'designation':'ASME B31.8','edition':2016}\nfor citation,(designation,edition,locator) in routes.items():\n actual=compare(citation,old)\n check('source-route-'+citation,citation,{'designation':designation,'edition':edition,'locator':locator},actual['required'])\n check('historical-reader-mismatch-'+citation,{'citation':citation,'reader':old},False,actual['editionMatch'])\n check('historical-reader-designation-'+citation,{'citation':citation,'reader':old},designation=='ASME B31.8',actual['designationMatch'])\n q={'designation':designation,'edition':2018}\n check('matching-year-still-no-verified-reader-'+citation,{'citation':citation,'syntheticMetadataOnly':q},['needed-fulltext-not-verified','job-applicability-unresolved'],compare(citation,q)['holds'])\ncheck('wrong-supplement-at-m',{'citation':'192.911(m)','reader':{'designation':'ASME B31.8S','edition':2018}},False,compare('192.911(m)',{'designation':'ASME B31.8S','edition':2018})['designationMatch'])\ncheck('wrong-code-at-l',{'citation':'192.911(l)','reader':{'designation':'ASME B31.8','edition':2018}},False,compare('192.911(l)',{'designation':'ASME B31.8','edition':2018})['designationMatch'])\nfor edition in [None,2025,'2018',True]:\n q={'designation':'ASME B31.8','edition':edition}\n check('no-year-fallback-'+str(edition),q,False,compare('192.911(m)',q)['editionMatch'])\ncheck('unreviewed-paragraph','192.911(k)',['unreviewed-citation'],compare('192.911(k)',old)['holds'])\nfor page,want in [(1,True),(214,True),(215,False),(0,False),(-1,False),(None,False),(True,False),('198',False)]:check('historical-page-'+str(page),{'reader':old,'page':page},want,historical(old,page))\ncheck('supplement-not-historical-code',{'designation':'ASME B31.8S','edition':2016},False,historical({'designation':'ASME B31.8S','edition':2016},198))\ncheck('source-cross-reference-count','192.7(c)(5)',3,len([x for x in routes if x!='192.911(l)']))\nPath('/tmp/b31library20-results.json').write_text(json.dumps({'routes':routes,'checks':results,'passed':len(results),'failed':0},indent=2)+'\\n')\nprint(str(len(results))+'/'+str(len(results))+' PASS')\n",
+          "scriptSha256": "c31b57b0020030f1faf067b3f1bd4d69b5619a8ac865e79d1683bfbde87ba8f9"
+        },
+        "communityDiscovery": "Targeted publicforum search for B31.8/B31.8S difference returned no suitable original technicalpost; only unrelated/secondary/publisher results. No forumassertion promoted. Primary federaltext controls this edition/reference observation.",
+        "appAudit": "Current code-editions.js separately labels B31.8-2016with214pages and B31.8S-2004. No newreader or paragraph-specificcard added. Existingcode-search consumes metadata; neither historicalentry establishes referenced2018coverage. No calculator/planning linkage or offlinePDF test claimed.",
+        "preservation": {
+          "main": "053c44d178dfaf138faecdc70149c9e089fb8886",
+          "priorHead": "4f42fc51c47446a88e5148dbbd8587c8d81c290c",
+          "mainCodesBlob": "5883a25a503bd6d4803a80a5d377190598aa57d9",
+          "scope": "All17main Codesrecords/backlog unchanged; alloriginal185fields, historical214pagerender/hash/navigation evidence,7oldtests,22December18checks and sourcefailure/rights/completenessholds preserved. This run does not reassert those historical access tests as newly executed."
+        },
+        "state": "Submitted verified source/edition-access record only; no merge/live/offlinetest, full-librarymilestone or fullnormativecoverage claim.",
+        "nextAction": "21integration refreshes sourcecurrency/base/head/comparisons and both exactheadCIlogs before publishing the referencecard. Obtain authorized2018B31.8/B31.8Sfulltext and amendment inventory, correctedpublisher2016contents and readeroffline checks before upgrading coverage. Keep sharedtask/otherschedules unchanged pending any user schedulingdecision.",
+        "reuse": "Original paraphrases, checklists and metadata fixtures; officialsource links only. No ASMEfulltext/table/drawing reproduced."
+      }
     }
   ],
   "backlog": [
