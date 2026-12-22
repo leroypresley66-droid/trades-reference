@@ -15065,6 +15065,531 @@
         "publicationState": "Reviewed release candidate only; final exact-headCI,expected-headmerge,push andpublic evidence belong to issue20. App/offline consumer held.",
         "nextAction": "After both finalCIlogs,refreshrefsandmerge with expectedSHA;verifypush/publicfiles. Futureindex requirespublication/AW-SRselection,visibleunknowns,strictrejection andphoneoffline/save tests. WeldingSettings,rotary,duty,reverse remainheld for missingoperatingdata."
       }
+    },
+    {
+      "id": "esab-atomarc7018-125-smaw-20161026-web",
+      "roadmapId": "P2-S-12",
+      "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+      "edition": "ESAB US product page, undated snapshot accessed 2026-12-15",
+      "section": "Specifications / Welding Current; Deposition Data, 3.2 x 356 mm (1/8 x 14.0 in.) row",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "independently validated",
+      "manufacturer": "ESAB",
+      "product": "Atom Arc 7018",
+      "classification": "E7018 H4R",
+      "process": "SMAW",
+      "applicability": "Exact product and 1/8 in nominal diameter only. Manufacturer lists AC and DC+. No inference to other 7018 variants or qualification.",
+      "units": "A, V, nominal in/mm, kg/h and lb/h. Inch-to-mm exact factor 25.4; lb-to-kg 0.45359237.",
+      "publishedRange": {
+        "diameterIn": 0.125,
+        "nominalDiameterMm": 3.2,
+        "lengthIn": 14,
+        "nominalLengthMm": 356,
+        "currentMinA": 90,
+        "currentMaxA": 160,
+        "listedPolarities": [
+          "AC",
+          "DCEP"
+        ],
+        "gas": null,
+        "flux": "integral electrode coating",
+        "positionSpecificRange": null,
+        "verticalProgression": null
+      },
+      "webTestData": {
+        "voltageV": 23.9,
+        "depositionEfficiencyPercent": 72.23,
+        "burnOffSeconds": 70,
+        "depositionKgH": 1.36,
+        "depositionLbH": 3,
+        "depositionCurrentBasis": "90% I max in table heading",
+        "depositionCurrentDerivedA": 144,
+        "testPolarity": null,
+        "voltageCurrentBinding": null
+      },
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+          "publisher": "ESAB, distributor-hosted original fact sheet",
+          "edition": "Atom Arc 7018 11-en_US-FactSheet_Main-01.pdf, footer 10/26/16",
+          "section": "PDF p. 1, Deposition Data, two 3.2 mm (1/8 in.) rows",
+          "access": "Downloaded with TLS curl, pdftotext extraction and actual rendered page inspected. Nonfatal Invalid Font Weight warning. Footer date visually verified.",
+          "rows": [
+            {
+              "diameterIn": 0.125,
+              "currentMinA": 90,
+              "currentMaxA": 160,
+              "optimalCurrentA": 120,
+              "depositionKgH": 1.2,
+              "depositionLbH": 2.6,
+              "efficiencyPercent": 71.6
+            },
+            {
+              "diameterIn": 0.125,
+              "currentMinA": 90,
+              "currentMaxA": 160,
+              "optimalCurrentA": 140,
+              "depositionKgH": 1.2,
+              "depositionLbH": 2.7,
+              "efficiencyPercent": 70.9
+            }
+          ],
+          "testPolarity": null,
+          "testPosition": null,
+          "electrodeLength": null
+        }
+      ],
+      "comparisonDisposition": "Current endpoints agree. Repeated rows of the 2016 sheet count as one publication. Hold cross-publication averaging until polarity, position, length and comparable test conditions are verified. Published range is displayable with provenance. Do not transfer the newer page metadata into the older sheet. Distinct rate/test rows remain separate.",
+      "communityLead": {
+        "sourceUrl": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+        "section": "G-ManBart, post #2, August 30, 2016",
+        "reported": "Contributor tried 1/8 Atom Arc 7018 at a machine setting of 100 A and said they would increase it next time. Polarity and measured current unknown.",
+        "check": "100 lies within 90–160 arithmetically. This does not validate the weld, dial accuracy or a production recommendation.",
+        "reuse": "Link only, no photo reproduced."
+      },
+      "originalGuidance": "Identify exact product and diameter first. Treat the general current interval, each published test point and a machine dial report as different evidence. Confirm polarity and position against the applicable WPS before selecting settings.",
+      "limitations": "No progression-specific current range, qualified WPS, travel speed, setup allowance, or claimed production deposition. Voltage is not a paired endpoint or equipment preset. Do not derive rotary travel, heat input or duty from these rows. No reproduction license established; link to the original publications and retain factual extraction only.",
+      "readiness": "Research handoff for offline index and Welding Settings review. No app changes. Keep deposition tests and averaging hold explicit; manual current reference requires applicability review. No automatic settings.",
+      "workedTests": [
+        {
+          "description": "1/8 inch exact conversion, mm",
+          "expected": "3.175",
+          "actual": "3.175",
+          "passed": true
+        },
+        {
+          "description": "nominal manufacturer metric size at one decimal",
+          "expected": "3.2",
+          "actual": "3.2",
+          "passed": true
+        },
+        {
+          "description": "100 A field report lies inside published range only",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "description": "90 percent of maximum current, A",
+          "expected": "144",
+          "actual": "144",
+          "passed": true
+        },
+        {
+          "description": "3.0 lb/h converted and rounded kg/h",
+          "expected": "1.36",
+          "actual": "1.36",
+          "passed": true
+        },
+        {
+          "description": "2.6 lb/h converts to one decimal kg/h",
+          "expected": "1.2",
+          "actual": "1.2",
+          "passed": true
+        },
+        {
+          "description": "2.7 lb/h converts to one decimal kg/h",
+          "expected": "1.2",
+          "actual": "1.2",
+          "passed": true
+        },
+        {
+          "description": "two repeated ranges in one publication count once",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "description": "two 90-160 intervals intersection",
+          "expected": "(Decimal('90'), Decimal('160'))",
+          "actual": "(Decimal('90'), Decimal('160'))",
+          "passed": true
+        },
+        {
+          "description": "2016 PDF contains both distinct 1/8 test rows",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        }
+      ],
+      "review20261218": {
+        "objective": "P2-S-12: repair pending #194 test-basis validation; distinguish reported ranges, derived test-current arithmetic and conditional mass from actual production settings.",
+        "accessedOn": "2026-12-18",
+        "verifiedOn": "2026-12-18",
+        "sources": [
+          {
+            "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+            "edition": "Undated US web publication, snapshot accessed December 18, 2026",
+            "section": "Specifications / Welding Current and Deposition Data, 3.2 x 356 mm (1/8 x 14.0 in.) row and exact table headings",
+            "access": "Web open/find successful first attempt; actual product identity, current/polarity and row/heading text read. No edition date inferred.",
+            "verifiedValues": "AC, DC+; 90–160 A; 23.9 V; 72.23%; 70 sec; 1.36 kg/h (3.0 lb/h). Heading 'Deposition Rate @ 90% I max' belongs to rate column. Do not extend binding to adjacent columns without evidence."
+          },
+          {
+            "sourceUrl": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+            "publisher": "ESAB, original publication hosted by distributor",
+            "edition": "11-en_US-FactSheet_Main-01.pdf, footer 10/26/16",
+            "section": "PDF page 1/1, Deposition Data, two 3.2 mm rows",
+            "access": "Web PDF open and actual page screenshot visually inspected December 18; first attempts succeeded.",
+            "verifiedValues": "Separate 120 A/1.2 kg/h (2.6 lb/h)/71.6% and 140 A/1.2 kg/h (2.7 lb/h)/70.9% tests. Both list 90–160 A. The two rows are not two distinct publications."
+          },
+          {
+            "sourceUrl": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+            "edition": "August 30, 2016",
+            "section": "G-ManBart post #2",
+            "access": "Actual post opened and read December 18",
+            "reported": "Contributor reports 1/8 in ESAB Atom Arc 7018 with machine set to 100 A and would increase next time.",
+            "independentCheck": "Only 90 <= 100 <= 160 verified. No measured current, polarity, accepted weld or transferable setting inferred."
+          }
+        ],
+        "classification": "Original conservative evidence contract; not executed app code, WPS, qualification, duty or production guidance.",
+        "testBasis": {
+          "derivedCurrentA": 144,
+          "derivation": "0.90 × 160 A, calculated from rate heading; not a separately published operating point, observed current, optimum recommendation or voltage pairing.",
+          "publishedBurnOffTimeSeconds": 70,
+          "actualPerElectrodeDepositedMass": null,
+          "holdReasons": [
+            "Rate-versus-burn-off test-condition binding not explicit",
+            "Test polarity and position unknown",
+            "Consumed length/stub loss basis unreported",
+            "Nominal 14 in / 356 mm is not an exact conversion or consumed length"
+          ],
+          "doNotInfer": [
+            "23.9 V paired with derived 144 A",
+            "14 in consumed wire length or WFS",
+            "Production per-electrode mass from adjacent columns",
+            "Duty/thermal allowance or rotary travel from burn-off time"
+          ],
+          "conditionalMethodExample": "If an independently established 3.0 lb/h deposited rate applied for a separately established 70 s arc-on duration, mass = rate × 70/3600 = 7/120 lb = 26.460 g rounded to 0.001 g. This does NOT establish ESAB's actual electrode mass. Starting instead with rounded 1.36 kg/h gives 26.444 g; preserve published unit rounding.",
+          "efficiencySeparation": "Do not multiply an already-deposited mass by 72.23% again: this would understate it by 27.77%. No coating/waste/slag quantity inferred.",
+          "averaging": "Cross-publication averaging remains held for missing comparable conditions. Repeated 2016 rows count once. Current ranges and each deposition test remain separate; no new calculated manufacturer range."
+        },
+        "workedTests": [
+          {
+            "description": "90 percent of 160 A is derived, not measured",
+            "expected": "144",
+            "actual": "144.0",
+            "passed": true
+          },
+          {
+            "description": "144 A is inside the published interval",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "reported 100 A dial setting is inside interval only",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "exact nominal inch conversion",
+            "expected": "3.175",
+            "actual": "3.1750",
+            "passed": true
+          },
+          {
+            "description": "14 inch and 356 mm are nominal counterparts, not exact equality",
+            "expected": "355.6",
+            "actual": "355.6",
+            "passed": true
+          },
+          {
+            "description": "3 lb/h to kg/h rounded",
+            "expected": "1.36",
+            "actual": "1.36",
+            "passed": true
+          },
+          {
+            "description": "hypothetical 70 seconds at 3 lb/h, lb",
+            "expected": "7/120",
+            "actual": "7/120",
+            "passed": true
+          },
+          {
+            "description": "same hypothetical quantity, grams rounded",
+            "expected": "26.460",
+            "actual": "26.460",
+            "passed": true
+          },
+          {
+            "description": "metric rounded rate gives a separately rounded conditional mass g",
+            "expected": "26.444",
+            "actual": "26.444",
+            "passed": true
+          },
+          {
+            "description": "wrongly reapplying deposition efficiency reduces deposited mass",
+            "expected": "0.7223",
+            "actual": "0.7223",
+            "passed": true
+          },
+          {
+            "description": "relative understatement from reapplying efficiency percent",
+            "expected": "27.77",
+            "actual": "27.77",
+            "passed": true
+          },
+          {
+            "description": "current source row remains held for actual per-electrode output",
+            "expected": "5",
+            "actual": "5",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: testPolarity",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: testPosition",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: electrodeLengthBasis",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: stubLossBasis",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: rateTimeBinding",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding None",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding ''",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding 'unknown'",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding 'unreported'",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding True",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding 144",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "synthetic complete metadata method case",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "description": "two fact-sheet rows remain two distinct tests",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "two rows of same dated publication count once",
+            "expected": "1",
+            "actual": "1",
+            "passed": true
+          }
+        ],
+        "reproductionPython": "from decimal import Decimal as D, ROUND_HALF_UP\nfrom fractions import Fraction as F\nimport json\nresults=[]\ndef check(name, actual, expected):\n    results.append(dict(description=name,expected=str(expected),actual=str(actual),passed=actual==expected))\n    assert actual==expected,name\ncheck(\"90 percent of 160 A is derived, not measured\",D(\"160\")*D(\".9\"),D(\"144\"))\ncheck(\"144 A is inside the published interval\",90<=144<=160,True)\ncheck(\"reported 100 A dial setting is inside interval only\",90<=100<=160,True)\ncheck(\"exact nominal inch conversion\",D(\".125\")*D(\"25.4\"),D(\"3.175\"))\ncheck(\"14 inch and 356 mm are nominal counterparts, not exact equality\",D(14)*D(\"25.4\"),D(\"355.6\"))\ncheck(\"3 lb/h to kg/h rounded\", (D(3)*D(\".45359237\")).quantize(D(\".01\"),rounding=ROUND_HALF_UP),D(\"1.36\"))\n# Original conditional arithmetic, NOT an asserted ESAB per-electrode mass:\n# The table does not explicitly bind burn-off time to deposition-rate test conditions.\ncheck(\"hypothetical 70 seconds at 3 lb/h, lb\",F(3)*F(70,3600),F(7,120))\ncheck(\"same hypothetical quantity, grams rounded\",(D(3)*D(\".45359237\")*D(70)/D(3600)*D(1000)).quantize(D(\".001\"),rounding=ROUND_HALF_UP),D(\"26.460\"))\ncheck(\"metric rounded rate gives a separately rounded conditional mass g\",(D(\"1.36\")*D(70)/D(3600)*D(1000)).quantize(D(\".001\"),rounding=ROUND_HALF_UP),D(\"26.444\"))\ncheck(\"wrongly reapplying deposition efficiency reduces deposited mass\",D(\"72.23\")/D(100),D(\".7223\"))\ncheck(\"relative understatement from reapplying efficiency percent\",D(100)-D(\"72.23\"),D(\"27.77\"))\n# Reference consumer guard model: no physical production output is authorized by partial metadata.\ndef held(m):\n    required=(\"testPolarity\",\"testPosition\",\"electrodeLengthBasis\",\"stubLossBasis\",\"rateTimeBinding\")\n    return [x for x in required if not isinstance(m.get(x),str) or not m[x].strip() or m[x].strip().lower() in (\"unknown\",\"unreported\")]\nbase={k:None for k in (\"testPolarity\",\"testPosition\",\"electrodeLengthBasis\",\"stubLossBasis\",\"rateTimeBinding\")}\ncheck(\"current source row remains held for actual per-electrode output\",len(held(base)),5)\nfor k in base:\n    x=dict(base);x[k]=\"confirmed\"\n    check(\"one field cannot remove other holds: \"+k,len(held(x)),4)\nfor value in (None,\"\",\"unknown\",\"unreported\",True,144):\n    x={k:\"documented\" for k in base};x[\"rateTimeBinding\"]=value\n    check(\"invalid time-rate binding \"+repr(value),held(x),[\"rateTimeBinding\"])\n# This positive method-only test validates completeness, not the unseen documents or weld.\ncheck(\"synthetic complete metadata method case\",held({k:\"documented\" for k in base}),[])\ncheck(\"two fact-sheet rows remain two distinct tests\",len({(120,\"2.6\",\"71.6\"),(140,\"2.7\",\"70.9\")}),2)\ncheck(\"two rows of same dated publication count once\",len({\"ESAB-11-en_US-FactSheet_Main-01-20161026\" for _ in range(2)}),1)\nprint(json.dumps(dict(passed=sum(x[\"passed\"] for x in results),total=len(results),checks=results),indent=2))\n",
+        "preservation": "Original target fields and ten prior worked checks retained; all 23 main settings records and backlog unchanged. Reuse existing #194, no new product PR.",
+        "intendedConsumer": "Offline consumables index / Welding Settings factual reference with source and unknowns visible. No automatic values or deposition/rotary/duty use. Integration must test exact product/diameter/conditions, mismatches, original inputs/save preservation and phone offline behavior before consumer release.",
+        "readiness": "Source-backed research repair submitted only; not integrated, merged, live, app-tested or physical-device-tested. No source images/full document copied. Drawing is not applicable to this test-condition evidence question."
+      },
+      "roundingReview20261222": {
+        "roadmapId": "P2-S-12",
+        "objective": "Repair pending PR194 handoff: preserve distinct Atom Arc 7018 deposition tests despite equal rounded metric display; reconcile current main without replacing newer evidence.",
+        "accessedOn": "2026-12-22",
+        "verifiedOn": "2026-12-22",
+        "sources": [
+          {
+            "sourceUrl": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+            "publisher": "ESAB original fact sheet, distributor-hosted",
+            "edition": "11-en_US-FactSheet_Main-01.pdf, 10/26/16",
+            "section": "Actual PDF sheet 1 of 1, Deposition Data, two 3.2 mm (1/8 in.) rows",
+            "access": "Web text and actual sheet screenshot inspected December22. Two current/rate/efficiency tuples corroborated. No test polarity, position or length established."
+          },
+          {
+            "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+            "publisher": "ESAB US",
+            "edition": "Undated web publication, accessed December22,2026",
+            "section": "Deposition Data, 3.2x356mm row and rate-column heading",
+            "access": "Web open and find read 90–160A,23.9V,72.23%,70sec,1.36kg/h(3lb/h), rate at90%Imax. Adjacent-column binding remains unverified."
+          },
+          {
+            "sourceUrl": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+            "section": "G-ManBart post2, August30,2016",
+            "reported": "Contributor reports 1/8in Atom Arc7018 at100A machine dial, would increase next time. Actual post reopened. Only range inclusion checked; no observed-current, polarity, accepted-weld or deposition validation."
+          }
+        ],
+        "interpretation": "2.6 and2.7lb/h convert exactly to1.179340162 and1.224699399kg/h. Each rounds to1.2 at nearest tenth. This demonstrates numeric compatibility, not the publisher rounding rule, measurement uncertainty, equal underlying rates or a new manufacturer setting. Never regenerate source imperial values from rounded metric display. Keep120A/71.6% and140A/70.9% rows distinct under one publication. Cross-publication averaging stays held for missing comparable conditions.",
+        "originalWorkedExample": "Conditional arithmetic only: if each published deposited rate applied to10 separately established arc-minutes, outputs would be13/30lb and9/20lb, a7.559873g difference. Neither interval is a measured ESAB test duration or field production estimate. Do not apply efficiency again or infer consumed-electrode mass, travel, WFS, heat input or duty.",
+        "consumerContract": {
+          "rowIdentity": [
+            "publication",
+            "product",
+            "nominalDiameter",
+            "optimalCurrentA",
+            "depositionLbH",
+            "efficiencyPercent"
+          ],
+          "deduplicateByRoundedMetric": false,
+          "regenerateSourceImperialFromRoundedMetric": false,
+          "averagingReady": false,
+          "equipmentPresetAllowed": false,
+          "testPolarity": null,
+          "testPosition": null,
+          "testLength": null
+        },
+        "checks": {
+          "passed": 18,
+          "total": 18,
+          "checks": [
+            {
+              "description": "source tuple 0",
+              "expected": "(120, '2.6', '71.6')",
+              "actual": "(120, '2.6', '71.6')",
+              "passed": true
+            },
+            {
+              "description": "exact kg/h conversion 0",
+              "expected": "1.179340162",
+              "actual": "1.179340162",
+              "passed": true
+            },
+            {
+              "description": "nearest tenth kg/h illustration 0",
+              "expected": "1.2",
+              "actual": "1.2",
+              "passed": true
+            },
+            {
+              "description": "conditional ten arc-minute deposited lb 0",
+              "expected": "13/30",
+              "actual": "13/30",
+              "passed": true
+            },
+            {
+              "description": "source tuple 1",
+              "expected": "(140, '2.7', '70.9')",
+              "actual": "(140, '2.7', '70.9')",
+              "passed": true
+            },
+            {
+              "description": "exact kg/h conversion 1",
+              "expected": "1.224699399",
+              "actual": "1.224699399",
+              "passed": true
+            },
+            {
+              "description": "nearest tenth kg/h illustration 1",
+              "expected": "1.2",
+              "actual": "1.2",
+              "passed": true
+            },
+            {
+              "description": "conditional ten arc-minute deposited lb 1",
+              "expected": "9/20",
+              "actual": "9/20",
+              "passed": true
+            },
+            {
+              "description": "imperial rates remain distinct",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "description": "optimal currents remain distinct",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "description": "identical displayed metric values do not identify tests",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "description": "single publication, not two averaging votes",
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "description": "conditional deposit difference grams at ten arc-minutes",
+              "expected": "7.559873",
+              "actual": "7.559873",
+              "passed": true
+            },
+            {
+              "description": "reverse rounded metric loses second imperial value",
+              "expected": "False",
+              "actual": "False",
+              "passed": true
+            },
+            {
+              "description": "contributor dial lies in general interval only",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "description": "test polarity remains unknown",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "description": "test position remains unknown",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "description": "test length remains unknown",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            }
+          ]
+        },
+        "reproductionPython": "from decimal import Decimal as D, ROUND_HALF_UP\nfrom fractions import Fraction as F\nimport json, hashlib\nfrom pathlib import Path\nr=json.load(open('/tmp/atomarc10-prior.json'))\nchecks=[]\ndef check(name,a,e):\n    checks.append(dict(description=name,expected=str(e),actual=str(a),passed=a==e))\n    assert a==e,(name,a,e)\nrows=r['supplementalSources'][0]['rows']\nfor i,(amps,lb,eff,exact,mass) in enumerate([(120,'2.6','71.6','1.179340162',F(13,30)),(140,'2.7','70.9','1.224699399',F(9,20))]):\n    row=rows[i]\n    check('source tuple '+str(i),(row['optimalCurrentA'],str(row['depositionLbH']),str(row['efficiencyPercent'])),(amps,lb,eff))\n    kg=D(lb)*D('.45359237')\n    check('exact kg/h conversion '+str(i),kg,D(exact))\n    check('nearest tenth kg/h illustration '+str(i),kg.quantize(D('.1'),rounding=ROUND_HALF_UP),D('1.2'))\n    check('conditional ten arc-minute deposited lb '+str(i),F(lb)*F(10,60),mass)\ncheck('imperial rates remain distinct',rows[0]['depositionLbH']!=rows[1]['depositionLbH'],True)\ncheck('optimal currents remain distinct',rows[0]['optimalCurrentA']!=rows[1]['optimalCurrentA'],True)\ncheck('identical displayed metric values do not identify tests',rows[0]['depositionKgH']==rows[1]['depositionKgH'],True)\ncheck('single publication, not two averaging votes',len({r['supplementalSources'][0]['edition'] for x in rows}),1)\ndelta=(D('2.7')-D('2.6'))*D(10)/D(60)*D('453.59237')\ncheck('conditional deposit difference grams at ten arc-minutes',delta.quantize(D('.000001'),rounding=ROUND_HALF_UP),D('7.559873'))\ncheck('reverse rounded metric loses second imperial value',(D('1.2')/D('.45359237')).quantize(D('.1'),rounding=ROUND_HALF_UP)==D('2.7'),False)\ncheck('contributor dial lies in general interval only',D(90)<=D(100)<=D(160),True)\ncheck('test polarity remains unknown',r['supplementalSources'][0]['testPolarity'],None)\ncheck('test position remains unknown',r['supplementalSources'][0]['testPosition'],None)\ncheck('test length remains unknown',r['supplementalSources'][0]['electrodeLength'],None)\n\nprint(json.dumps(dict(passed=sum(c[\"passed\"] for c in checks),total=len(checks),checks=checks),indent=2))\n",
+        "checkScriptScope": "Reproduce new18checks with prior target JSON at /tmp/atomarc10-prior.json; script prefix stops before legacy replay/register writing. Existing26checks also replayed separately this occurrence.",
+        "readiness": "Submitted research only. Existing offline index/Welding Settings consumer remains integration-owned; no app or saved-record change. Before release retain exact rows/unknowns, test mismatches and phone offline save behavior. No source images/forms reproduced; link-only. Dimensioned drawing not applicable to rate-rounding objective."
+      }
     }
   ],
   "backlog": [
