@@ -6,6 +6,8 @@ Reused [PR #175](https://github.com/leroypresley66-droid/trades-reference/pull/1
 
 Reference-register subset only. CatalogREV12/25 p66 could not be freshly accessed; retain earlier two-publication means/certificate provenance with explicit hold before app consumption. Direct datasheet download timed out twice; fresh source text succeeded, prior binary hash/visual checks remain history. No source reproduction, automatic setting, AC deposition, position-scaled rate, elapsed-productivity conversion, qualification, app consumer or offline acceptance is delivered. All26 main settings records and backlog remain unchanged, plus this reviewed handoff; current app/cache v2.186/v2186 and retired scope stay intact.
 
+Release-blocker repair: first reconciled head b8e4d7a failed Reference run50968228986 because PR175 still reported base b4ae34b8 from before the owner-directed retirement, although the actual current merge base is fa9aeded. The five reported deletions were already retired on main. Explicitly refreshed the existing PR base to current main, confirmed the new base SHA, and retained every validator/workflow assertion and retired-scope guard. This evidence update requires fresh pull_request checks; the failed run is not a pass.
+
 Queue31before review. Include175only.178/179/187/189/194/196/197 are different products;206diameter matching and207Pipemaster consumption require their own current-app reconciliation. No newPR or superseded closure. Final exact-head logs, expected-head merge, push and public-file proof are in this occurrence issue20entry; this review does not predeclare publication. Next oldest consumables candidate178, eligibility unverified. Preserve independent Codes, weekly audit, December10/20reviews and all schedules.
 
 ---
