@@ -649,3 +649,40 @@ for (const mutation of ['pulse','missing-mode','field-value','missing-page','nul
     await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
   });
 }
+
+test('Fleetweld diameter aliases stay exact offline and preserve saved settings', async ({page,context}) => {
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('/index.html');
+  const notes=[{text:'Prior electrode field note'}];
+  await page.evaluate(value=>localStorage.setItem('notes',JSON.stringify(value)),notes);
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true); await page.reload();
+  await page.locator('#fieldNav [data-screen="toolDirectory"]').click();
+  await page.locator('#tabs [data-tab="welding"]').click();
+  await page.locator('#weldSettingsCard > summary').click();
+  await page.locator('#industrialThickness').selectOption('3/8 in');
+  await page.locator('#browseConsumables').click();
+  const query=page.locator('#consumableQuery');
+  const cards=page.locator('#consumableResults details:visible');
+  for(const size of ['1/8','.125','0.125in','1/8in','1/8 in','3.2 mm','3.2mm']) {
+    await query.fill('6010 5P+ '+size+' DCEP SMAW'); await expect(cards).toHaveCount(1);
+    await expect(cards.locator('summary')).toContainText('1/8 in');
+  }
+  await cards.locator('summary').click();
+  await expect(cards).toContainText('Calculated average 68.33–131.67 A');
+  await expect(cards).toContainText('3 publications');
+  await expect(cards.locator('section').first().locator('a')).toHaveCount(3);
+  for(const [size,title] of [['2.4mm','3/32'],['4mm','5/32'],['4.8mm','3/16']]) {
+    await query.fill('5P+ '+size+' DCEP');await expect(cards).toHaveCount(1);
+    await expect(cards.locator('summary')).toContainText(title);
+  }
+  for(const bad of ['.125mm','3.2in','1/8mm','2.5mm','5.0mm','0.126in','9/64','1/8 AC','3/16 DCEN',
+    '1/8in mm','3.2mm in','.125in mm','6010mm','6010 mm']) {
+    await query.fill('5P+ '+bad);await expect(cards).toHaveCount(0);
+  }
+  await query.fill('5P+ 3.2mm DCEN'); await expect(cards).toHaveCount(1);
+  await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
+  await page.reload();
+  await expect(page.locator('#industrialThickness')).toHaveValue('3/8 in');
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('notes')))).toEqual(notes);
+});
