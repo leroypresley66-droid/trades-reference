@@ -1,5 +1,18 @@
 # Trades Reference Assistant master punch list
 
+## December 21 · Hobart 7018 XLM reference release review · P2-S-12 / P8-002b
+
+Reused [PR #175](https://github.com/leroypresley66-droid/trades-reference/pull/175), oldest pending consumables handoff, on fresh main `fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244`. Stable ID `hobart-7018xlm-e7018-1-h4r-smaw-20250915`. Original revision250915 PDF2 table/footnote, Hobart glossary and Hohn GarageJournal79 reopened through web text. Four DCEP optimum tuples retain separate deposition rates and efficiencies. Executed38/38 independent checks: a conditional120s at2.6lb/h gives13/150lb; applying73.1% again gives9503/150000lb,26.9%low. Two-inch stub allowance is already source context; no extra inferred multiplier. Reported5lb rods burned is not measured weld deposit.
+
+Reference-register subset only. CatalogREV12/25 p66 could not be freshly accessed; retain earlier two-publication means/certificate provenance with explicit hold before app consumption. Direct datasheet download timed out twice; fresh source text succeeded, prior binary hash/visual checks remain history. No source reproduction, automatic setting, AC deposition, position-scaled rate, elapsed-productivity conversion, qualification, app consumer or offline acceptance is delivered. All26 main settings records and backlog remain unchanged, plus this reviewed handoff; current app/cache v2.186/v2186 and retired scope stay intact.
+
+Release-blocker repair: first reconciled head b8e4d7a failed Reference run50968228986 because PR175 still reported base b4ae34b8 from before the owner-directed retirement, although the actual current merge base is fa9aeded. The five reported deletions were already retired on main. Explicitly refreshed the existing PR base to current main, confirmed the new base SHA, and retained every validator/workflow assertion and retired-scope guard. This evidence update requires fresh pull_request checks; the failed run is not a pass.
+
+Queue31before review. Include175only.178/179/187/189/194/196/197 are different products;206diameter matching and207Pipemaster consumption require their own current-app reconciliation. No newPR or superseded closure. Final exact-head logs, expected-head merge, push and public-file proof are in this occurrence issue20entry; this review does not predeclare publication. Next oldest consumables candidate178, eligibility unverified. Preserve independent Codes, weekly audit, December10/20reviews and all schedules.
+
+---
+
+
 ## December 21 · P-4A pressure-unit correction release review · P6-C-02 / P8-002b
 
 Reused [PR #209](https://github.com/leroypresley66-droid/trades-reference/pull/209) on fresh main `9dc67063f8a80425e90d8bd6baedb57baf1aa230`. Include only the existing `asme-section-i-p4a-boundary-evidence-2023` record, Codes blob `c7948bae63244155a494d831530ede0fa1130679`. The original ASME 07/23 P-4A PDF, both pages, supplies no printed psig default at the field assembly inspection test entry. Current guidance requires explicit units and pressure basis from executed evidence; earlier wording remains in dated correction history. The original field orientation card retains unknown adopted/contract editions and unresolved boundary rules. ASME forms index, B31.1 catalog scope and National Board registration page reopened December 21. Five document-locator/unit checks replayed successfully. All 18 Codes IDs, 17 other records and backlog preserved.
