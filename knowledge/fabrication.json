@@ -3267,6 +3267,599 @@
         },
         "readiness": "Submitted research repair for PR140 integration review only. No new application counter, hardware order, drilling dimension or qualification claim. Exact-head release gates remain required."
       }
+    },
+    {
+      "id": "mi-b401-ps-036-b15-slip-on-cut-datum-rev1",
+      "roadmapId": "P3-F-07",
+      "type": "Original spool drawing and independent slip-on datum check",
+      "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=15",
+      "section": "PDF p. 15 of 19, sheet 1 of 1. Title block, plan view, ISO view and bill of material items 01–02.",
+      "edition": "PS-036-B-15 Rev 1, title block dated July 22, 2008. Job B401.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-20",
+      "verificationStatus": "independently validated",
+      "applicability": "Marine Institute vessel bilge spool B-15, pipe class 2, reviewed as a training example. Scope is drawing reconciliation and axial length arithmetic for straight pipe B-15-01 with one slip-on flange.",
+      "units": "Inches and feet on the drawing, equivalent millimetres using 25.4 mm/in, integer part counts.",
+      "drawing": {
+        "publisher": "Marine Institute of Memorial University of Newfoundland",
+        "number": "PS-036-B-15",
+        "revision": "1",
+        "date": "2008-07-22",
+        "sheet": "1 of 1 (PDF p. 15)",
+        "scale": "N.T.S.",
+        "reuse": "Public publisher link. No reproduction permission established. No sheet images reused."
+      },
+      "billOfMaterial": [
+        {
+          "part": "01",
+          "quantity": 1,
+          "pieceMark": "B-15-01",
+          "description": "NPS 3 Schedule 80 pipe"
+        },
+        {
+          "part": "02",
+          "quantity": 1,
+          "pieceMark": null,
+          "description": "NPS 3 raised-face slip-on flange, 150# as printed"
+        }
+      ],
+      "printed": {
+        "spanFeet": 3,
+        "spanRemainingIn": 8,
+        "decimalSpanIn": 44,
+        "pipeInsertionNoteIn": 0.5,
+        "pieceMark": "B-15-01"
+      },
+      "summary": "The drawing calls out one pipe and one flange, and its two imperial span labels agree at 44.00 in. The right extension aligns with the open pipe end. The left extension falls inside the flange profile and the sheet gives a separate half-inch insertion note. The intended physical datum and the datum from which insertion is measured are not explicitly named. Keep the actual cut length unresolved until both are confirmed.",
+      "method": "Use axial positions. Set the flange gasket face at zero, with positive distance toward the open pipe end. If H is the face-to-hub-back distance and I is the pipe entry measured from that hub back toward the gasket face, the pipe start is H minus I. For a face-to-open-end span D, nominal straight-pipe length is D minus H plus I. If D was taken from the hub back, the length is D plus I. If D is explicitly pipe-end to pipe-end, it already describes the straight-pipe length. These equations assume coaxial fit-up and no separate fabrication allowance.",
+      "fieldChecklist": [
+        "Mark the pipe as B-15-01 and verify the flange per the drawing's BOM. Confirm the 44 in span's left datum with the drawing owner and match it to the feature on the actual flange.",
+        "Identify the insertion starting plane and measure the axial distance from the gasket face to the hub back if needed. Record the job-approved fit-up and check the reassembled span from the same reference planes.",
+        "Keep any separate trim, kerf or weld allowances documented by the job. Do not scale this sheet or assign a fitting dimension from an unrelated part."
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=8362",
+        "date": "2006-01-10",
+        "reported": "Contributor medicinehawk described using a half-inch recess measured from the raised mating face. B-15 labels a half-inch insertion. The reported setback illustrates why the datum name matters. It does not resolve the drawing or provide a general fitting rule."
+      },
+      "limitations": "No exact hub-back dimension, uniquely dimensioned flange-side reference, separately dimensioned pipe blank, fit-up tolerance or matching supplier part/drawing number established. Training values are explicitly hypothetical. The sheet does not authorize production fabrication or generalize installation for other flanges.",
+      "readiness": "Source-backed drawing/BOM and verified arithmetic for review. Keep the B-15-01 production cut blank pending controlled datum and component evidence.",
+      "workedTests": [
+        {
+          "input": "Convert 3 ft 8 in and compare with bracketed decimal label",
+          "expected": 44,
+          "actual": 44,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Convert drawing span to millimetres",
+          "expected": 1117.6,
+          "actual": 1117.6,
+          "units": "mm",
+          "passed": true
+        },
+        {
+          "input": "Count material by matching BOM quantities to ISO balloon counts 01 and 02",
+          "expected": "01:1 / 02:1",
+          "actual": "01:1 / 02:1",
+          "units": "parts",
+          "passed": true
+        },
+        {
+          "input": "Training only: 44 in from gasket face, 1.25 in hypothetical face-to-hub-back, 0.5 in entry from hub back",
+          "expected": 43.25,
+          "actual": 43.25,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Reverse the training assembly back to gasket face",
+          "expected": 44,
+          "actual": 44,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Training only: same printed span measured from hub back, with 0.5 in entry from hub back",
+          "expected": 44.5,
+          "actual": 44.5,
+          "units": "in",
+          "passed": true
+        }
+      ],
+      "datumReview20261220": {
+        "roadmapId": "P3-F-07",
+        "slotPurpose": "depth",
+        "topicFamily": "Fitting-to-fitting cut length and slip-on flange measurement datums",
+        "objective": "Deepen existing PR150 evidence by comparing hub-back entry with gasket-face recess using physical axial coordinates; keep actual B-15-01 cut held.",
+        "fieldQuestion": "Does a half-inch pipe entry from a flange hub back mean the same physical pipe-end position as a half-inch recess from the gasket face?",
+        "sourceAccess": {
+          "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=15",
+          "publisher": "Marine Institute of Memorial University of Newfoundland",
+          "drawingNumber": "PS-036-B-15",
+          "revision": "1",
+          "revisionDate": "2008-07-22",
+          "drawnCheckedDate": "11/05/07 as printed; date order not inferred",
+          "sheet": "1 of 1, PDF15 of19",
+          "units": "feet/inches and bracketed decimal inches; N.T.S.",
+          "accessedOn": "2026-12-20",
+          "method": "Original publisher PDF opened, downloaded over verified TLS, actual full sheet rendered and visually inspected including BOM, title, dimensions, insertion note and dimension extensions.",
+          "pageCount": 19,
+          "bytes": 1112966,
+          "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+          "reuse": "No redistribution permission established. Link only; no sheet image reproduced."
+        },
+        "drawingCheck": {
+          "inputs": "3ft8in and bracketed44.00; BOM01 one NPS3SCH80 B-15-01 pipe,02 one NPS3 RFSO flange150#as printed; ISO one01 and one02 callout.",
+          "expected": "44in=1117.6mm;1pipe+1flange=2pieces",
+          "actual": "44in=1117.6mm;1pipe+1flange=2pieces",
+          "passed": true,
+          "missing": "No measured face-to-hub-back H, named insertion starting plane, unambiguous named left dimension datum, separately dimensioned pipe blank or fit-up allowance/tolerance. N.T.S. image cannot supply H by scaling. Existing ambiguity is retained, not newly resolved."
+        },
+        "communityRecheck": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=8362",
+          "accessedOn": "2026-12-20",
+          "contributor": "medicinehawk",
+          "postDate": "2006-01-10",
+          "locator": "09:22 reply, timezone unknown",
+          "reported": "Contributor describes a half-inch recess to stay away from the raised mating surface; opening pipe1105 post describes a different smaller recess. These are contributor reports, not manufacturer or code limits.",
+          "use": "Reopened for the reference-plane scenario. No numeric installation rule, weld process/filler choice, qualification or reply code claim promoted. A stated recess cannot establish B-15 insertion direction or starting plane."
+        },
+        "originalModel": {
+          "coordinates": "Choose arbitrary origin o at the gasket face and positive axis toward the open pipe end. H=face-to-hub-back distance, I=entry from hub back toward face, R=pipe-end recess from gasket face. Then x_hub=o+H, x_pipe_start=o+H-I=o+R; thus R=H-I. For face-to-open-end span D, cut L=D-H+I=D-R. For hub-back-to-open-end span D, L=D+I. A pipe-end-to-pipe-end D is already L.",
+          "variablesUnits": "D,H,I,R,L and o use the same linear unit. Millimetres use25.4mm/in. H/I values and origins below are invented, not extracted fitting dimensions.",
+          "assumptions": "Coaxial straight axial geometry, the stated directed measurement planes, no separate fabrication allowance or deformation. No implicit fit-up/WPS allowance, kerf, flange thickness standard or production tolerance. Positive two-end differences only illustrate the listed cases.",
+          "workedExample": {
+            "inputs": "Hypothetical D44in from gasket face,H1.25in. I=.5in from hub back versus R=.5in from gasket face.",
+            "expected": "entry cut43.25in;recess cut43.5in;difference.25in=6.35mm",
+            "actual": "entry cut43.25in;recess cut43.5in;difference.25in=6.35mm",
+            "passed": true
+          },
+          "physicalEquivalence": "For the first example I=.5 and H1.25 imply R=.75, not R=.5. Converting between reference planes preserves the same start position and cut. If H happens to equal1in, both .5 conventions produce the same result by coincidence; numerical agreement alone does not establish the datum."
+        },
+        "fieldChecklist": [
+          "Record which plane the tape starts from: gasket face, hub back or actual pipe end; record the other endpoint on B-15-01. Keep EndA and EndB linked to their physical features.",
+          "Record insertion or recess as a directed measurement from a named plane. Obtain the actual fitting dimension and job-approved fit-up; do not copy the forum value or derive a part dimension from this N.T.S. sketch.",
+          "If converting entry I to face recess R, retain measured H and source and use R=H-I. Show the original measurement and converted position together; a blank datum remains unknown.",
+          "Keep the actual cut blank until the drawing owner resolves the44in extension and half-inch note. Retain separate trim, kerf, tolerance and weld-allowance evidence without silently adding a butt gap at a slip-on interface."
+        ],
+        "checks": {
+          "command": "python /tmp/fab07-check.py",
+          "passed": 37,
+          "failed": 0,
+          "sourceChecks": 6,
+          "coordinateChecks": 24,
+          "relations": 7,
+          "results": [
+            {
+              "name": "source imperial span",
+              "input": "3ft8in",
+              "expected": "44",
+              "actual": "44",
+              "passed": true
+            },
+            {
+              "name": "source decimal span",
+              "input": "printed44.00in",
+              "expected": "44",
+              "actual": "44",
+              "passed": true
+            },
+            {
+              "name": "drawing span millimetres",
+              "input": "44in*25.4",
+              "expected": "5588/5",
+              "actual": "5588/5",
+              "passed": true
+            },
+            {
+              "name": "source pipe and flange counts",
+              "input": "BOM item01/02 quantities",
+              "expected": "(1, 1)",
+              "actual": "(1, 1)",
+              "passed": true
+            },
+            {
+              "name": "source BOM total",
+              "input": "one pipe plus one flange",
+              "expected": "2",
+              "actual": "2",
+              "passed": true
+            },
+            {
+              "name": "published insertion magnitude",
+              "input": "printed1/2in",
+              "expected": "1/2",
+              "actual": "1/2",
+              "passed": true
+            },
+            {
+              "name": "face span, hub entry in origin0",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "0",
+                "unit": "in"
+              },
+              "expected": "173/4",
+              "actual": "173/4",
+              "passed": true
+            },
+            {
+              "name": "face span, face recess in origin0",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "0",
+                "unit": "in"
+              },
+              "expected": "87/2",
+              "actual": "87/2",
+              "passed": true
+            },
+            {
+              "name": "hub-back span, hub entry in origin0",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "0",
+                "unit": "in"
+              },
+              "expected": "89/2",
+              "actual": "89/2",
+              "passed": true
+            },
+            {
+              "name": "pipe-end span in origin0",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "0",
+                "unit": "in"
+              },
+              "expected": "44",
+              "actual": "44",
+              "passed": true
+            },
+            {
+              "name": "face span, hub entry in origin-10",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "-10",
+                "unit": "in"
+              },
+              "expected": "173/4",
+              "actual": "173/4",
+              "passed": true
+            },
+            {
+              "name": "face span, face recess in origin-10",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "-10",
+                "unit": "in"
+              },
+              "expected": "87/2",
+              "actual": "87/2",
+              "passed": true
+            },
+            {
+              "name": "hub-back span, hub entry in origin-10",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "-10",
+                "unit": "in"
+              },
+              "expected": "89/2",
+              "actual": "89/2",
+              "passed": true
+            },
+            {
+              "name": "pipe-end span in origin-10",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "-10",
+                "unit": "in"
+              },
+              "expected": "44",
+              "actual": "44",
+              "passed": true
+            },
+            {
+              "name": "face span, hub entry in origin500",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "500",
+                "unit": "in"
+              },
+              "expected": "173/4",
+              "actual": "173/4",
+              "passed": true
+            },
+            {
+              "name": "face span, face recess in origin500",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "500",
+                "unit": "in"
+              },
+              "expected": "87/2",
+              "actual": "87/2",
+              "passed": true
+            },
+            {
+              "name": "hub-back span, hub entry in origin500",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "500",
+                "unit": "in"
+              },
+              "expected": "89/2",
+              "actual": "89/2",
+              "passed": true
+            },
+            {
+              "name": "pipe-end span in origin500",
+              "input": {
+                "D": "44",
+                "H": "5/4",
+                "magnitude": "1/2",
+                "origin": "500",
+                "unit": "in"
+              },
+              "expected": "44",
+              "actual": "44",
+              "passed": true
+            },
+            {
+              "name": "face span, hub entry mm origin0",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "0",
+                "unit": "mm"
+              },
+              "expected": "21971/20",
+              "actual": "21971/20",
+              "passed": true
+            },
+            {
+              "name": "face span, face recess mm origin0",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "0",
+                "unit": "mm"
+              },
+              "expected": "11049/10",
+              "actual": "11049/10",
+              "passed": true
+            },
+            {
+              "name": "hub-back span, hub entry mm origin0",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "0",
+                "unit": "mm"
+              },
+              "expected": "11303/10",
+              "actual": "11303/10",
+              "passed": true
+            },
+            {
+              "name": "pipe-end span mm origin0",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "0",
+                "unit": "mm"
+              },
+              "expected": "5588/5",
+              "actual": "5588/5",
+              "passed": true
+            },
+            {
+              "name": "face span, hub entry mm origin-10",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "-10",
+                "unit": "mm"
+              },
+              "expected": "21971/20",
+              "actual": "21971/20",
+              "passed": true
+            },
+            {
+              "name": "face span, face recess mm origin-10",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "-10",
+                "unit": "mm"
+              },
+              "expected": "11049/10",
+              "actual": "11049/10",
+              "passed": true
+            },
+            {
+              "name": "hub-back span, hub entry mm origin-10",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "-10",
+                "unit": "mm"
+              },
+              "expected": "11303/10",
+              "actual": "11303/10",
+              "passed": true
+            },
+            {
+              "name": "pipe-end span mm origin-10",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "-10",
+                "unit": "mm"
+              },
+              "expected": "5588/5",
+              "actual": "5588/5",
+              "passed": true
+            },
+            {
+              "name": "face span, hub entry mm origin500",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "500",
+                "unit": "mm"
+              },
+              "expected": "21971/20",
+              "actual": "21971/20",
+              "passed": true
+            },
+            {
+              "name": "face span, face recess mm origin500",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "500",
+                "unit": "mm"
+              },
+              "expected": "11049/10",
+              "actual": "11049/10",
+              "passed": true
+            },
+            {
+              "name": "hub-back span, hub entry mm origin500",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "500",
+                "unit": "mm"
+              },
+              "expected": "11303/10",
+              "actual": "11303/10",
+              "passed": true
+            },
+            {
+              "name": "pipe-end span mm origin500",
+              "input": {
+                "D": "5588/5",
+                "H": "127/4",
+                "magnitude": "127/10",
+                "origin": "500",
+                "unit": "mm"
+              },
+              "expected": "5588/5",
+              "actual": "5588/5",
+              "passed": true
+            },
+            {
+              "name": "hub entry and face recess complement",
+              "input": "I=.5,H=1.25;R=.75",
+              "expected": "5/4",
+              "actual": "5/4",
+              "passed": true
+            },
+            {
+              "name": "equivalent face-referenced models",
+              "input": "same physical start: R=H-I",
+              "expected": "173/4",
+              "actual": "173/4",
+              "passed": true
+            },
+            {
+              "name": "inverse assembly face span",
+              "input": "cut43.25 + H1.25 - I.5",
+              "expected": "44",
+              "actual": "44",
+              "passed": true
+            },
+            {
+              "name": "same number different reference error inches",
+              "input": "face recess.5 vs hub entry.5",
+              "expected": "1/4",
+              "actual": "1/4",
+              "passed": true
+            },
+            {
+              "name": "same number different reference error mm",
+              "input": ".25in*25.4",
+              "expected": "127/20",
+              "actual": "127/20",
+              "passed": true
+            },
+            {
+              "name": "hub-span versus face-span difference",
+              "input": "same44 label, different start plane",
+              "expected": "5/4",
+              "actual": "5/4",
+              "passed": true
+            },
+            {
+              "name": "accidental agreement not datum proof",
+              "input": "hypothetical H1,I.5",
+              "expected": "0",
+              "actual": "0",
+              "passed": true
+            }
+          ],
+          "script": "from fractions import Fraction as F\nfrom pathlib import Path\nimport json\nr=json.loads(Path('/tmp/fab07-target.json').read_text());out=[]\ndef check(name,inputs,want,actual):\n ok=want==actual;out.append(dict(name=name,input=inputs,expected=str(want),actual=str(actual),passed=ok));assert ok,(name,want,actual)\np=r['printed'];D=F(p['spanFeet'])*12+F(p['spanRemainingIn']);H=F('1.25');I=F('0.5');R=H-I\ncheck('source imperial span','3ft8in',F(44),D)\ncheck('source decimal span','printed44.00in',F(str(p['decimalSpanIn'])),D)\ncheck('drawing span millimetres','44in*25.4',F('1117.6'),D*F('25.4'))\ncheck('source pipe and flange counts','BOM item01/02 quantities',(1,1),tuple(x['quantity'] for x in r['billOfMaterial']))\ncheck('source BOM total','one pipe plus one flange',2,sum(x['quantity'] for x in r['billOfMaterial']))\ncheck('published insertion magnitude','printed1/2in',F('0.5'),F(str(p['pipeInsertionNoteIn'])))\n# All following component dimensions/reference assignments are invented training inputs.\nscenarios=[('face span, hub entry',D-H+I,lambda o,s:(o+D*s)-(o+(H-I)*s)),\n ('face span, face recess',D-I,lambda o,s:(o+D*s)-(o+I*s)),\n ('hub-back span, hub entry',D+I,lambda o,s:(o+(H+D)*s)-(o+(H-I)*s)),\n ('pipe-end span',D,lambda o,s:(o+(H-I+D)*s)-(o+(H-I)*s))]\nfor unit,s in [('in',F(1)),('mm',F('25.4'))]:\n for origin in [F(0),F(-10),F(500)]:\n  for name,want,coordinate in scenarios:\n   check(name+' '+unit+' origin'+str(origin),dict(D=str(D*s),H=str(H*s),magnitude=str(I*s),origin=str(origin),unit=unit),want*s,coordinate(origin,s))\ncheck('hub entry and face recess complement','I=.5,H=1.25;R=.75',H,I+R)\ncheck('equivalent face-referenced models','same physical start: R=H-I',D-H+I,D-R)\ncheck('inverse assembly face span','cut43.25 + H1.25 - I.5',D,(D-H+I)+H-I)\ncheck('same number different reference error inches','face recess.5 vs hub entry.5',F('.25'),(D-I)-(D-H+I))\ncheck('same number different reference error mm','.25in*25.4',F('6.35'),((D-I)-(D-H+I))*F('25.4'))\ncheck('hub-span versus face-span difference','same44 label, different start plane',H,(D+I)-(D-H+I))\ncheck('accidental agreement not datum proof','hypothetical H1,I.5',F(0),(D-F(1)+I)-(D-I))\nPath('/tmp/fab07-results.json').write_text(json.dumps(dict(passed=len(out),failed=0,results=out),indent=2)+'\\n')\nprint(json.dumps(dict(passed=len(out),failed=0,sourceChecks=6,coordinateChecks=24,relations=7)))\n",
+          "sha256": "f8d5c2144cd0854c9d9bb88f736ce1f868b86a0302640fa89e704596b15b3e3d",
+          "reproduction": "Write this stable record to /tmp/fab07-target.json and run the script. It compares Fraction-based formulas with independent endpoint subtraction at origins0,-10,500 in each coordinate unit and both inches/mm. Script uses Python standard library only.",
+          "limits": "Source/BOM/magnitude checks6, four explicit datum scenarios times3origins times2units24, and7inverse/complement/difference checks. This is not an app, offline, saw cut, dimensional survey or qualification test. Six earlier workedTests preserved as historical evidence, not all claimed as an unchanged old-script rerun."
+        },
+        "priorVerifiedOn": "2026-12-13",
+        "preservation": "All original candidate fields/tests/source cautions retained; only verifiedOn advances. Current main20fabrication/mechanical records and backlog preserved exactly. No unrelated waiting record or control/app/cache/test change.",
+        "availability": "Research evidence submitted in reused150; no new app consumer, production cut, merge or live feature. Existing named-end app source inspected only; this datum conversion is not claimed implemented.",
+        "nextAction": "Integration reviews actual current head, source applicability, preserved register and both full CI logs; any app consumer must retain named planes, original measurements, simultaneous unknown holds and saved-record/offline phone tests. Do not release B-15-01 production cut until controlled datum/component evidence arrives."
+      },
+      "integrationReview20261221": {
+        "roadmapId": "P3-F-07",
+        "source": "Marine Institute original19-page spool booklet,actualPDF15 PS-036-B-15Rev1 datedJuly22,2008,sheet1of1,jobB401;plan/ISO/BOM/title and insertion note visually inspected in browser December21. AWS medicinehawk09:22reply,January10,2006 reread as reported reference-plane scenario only.",
+        "applicability": "Training drawing/BOM and original coaxial axial-coordinate arithmetic. No actual production cut or universal flange fitting rule.",
+        "check": "37/37 stored Fraction checks replayed:6source/count/magnitude checks,24coordinate differences across4datums/3origins/2units,and7inverse/complement/difference relations.44in=1117.6mm;1pipe+1flange=2pieces. Invented D44,H1.25,I.5 yields43.25in; invented face recessR.5 yields43.5in,6.35mm difference. Expected equals actual.",
+        "holds": [
+          "Actual44in left datum,insertion starting plane,measured flange face-to-hub-back H and approved fit-up remain unestablished.",
+          "No blank cut inferred from an N.T.S. sheet,forum value or hypothetical component dimension.",
+          "App consumer,phone offline/save behavior and physical cut not implemented or tested in this reference-only release."
+        ],
+        "dependencies": "Only original150target is imported. Preserve all14 currentmain fabrication rows/backlog and retired mechanical scope.173valve dimensions,163supports,184stock and191miter reference are separate field objectives.",
+        "reuse": "Original prose/arithmetic and source links only. No sheet,forum image or photo redistributed; reproduction permission unestablished.",
+        "state": "Reviewed reference-register candidate; final expected-head merge/push/public outcome in issue20."
+      }
     }
   ],
   "backlog": []
