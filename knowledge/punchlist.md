@@ -1,5 +1,18 @@
 # Trades Reference Assistant master punch list
 
+## December 21 · B-15 flange datum reference release review · P3-F-07 / P8-002b
+
+Reused [PR #150](https://github.com/leroypresley66-droid/trades-reference/pull/150), oldest pending fabrication handoff, on fresh main `7e9c9a249b8ad15dbfdb2af8e2ed72726a498cf8`. Stable ID `mi-b401-ps-036-b15-slip-on-cut-datum-rev1`. Original Marine Institute PS-036-B-15Rev1,July22,2008,jobB401,PDF15of19,sheet1of1 visually inspected December21. The44in span,one NPS3SCH80 pipe and one RFSO flange match the source;the half-inch insertion note does not name its starting plane. AWS medicinehawk2006reply remains a contributor-reported recess scenario,not installation guidance.
+
+Replayed37/37 Fraction checks. Original axial model uses named gasket-face,hub-back and pipe-end planes. R=H-I converts hub-back entry to face recess. Invented face-span44in,H1.25in,I.5in gives43.25in; using a different physical face recessR.5in gives43.5in,a6.35mm difference. These component dimensions and planes are hypothetical training inputs. Actual B-15-01 cut stays blank pending controlled datums,measured component H and approved fit-up. No source drawing reproduction,production tolerance,qualification or WPS claim.
+
+Reference-register release only;no app consumer,offline phone/save test or physical cut delivered. All14 currentmain fabrication records/backlog preserved,plus this original handoff;allother registers,currentv2.186/cache2186,user records and retired mechanical scope unchanged. Old150CI logs were read but new current-head full checks are required. Refresh existing PRbase metadata to currentmain before final synchronization;do not weaken validator removal/retirement guards. Final merge,push/public proof belongs to this23:00issue20entry.
+
+Queue30before review. Include150only.163supports,173valve dimensions,184stock inventories and191miter baselines answer different field questions; a shared register is insufficient for batching. P5-M handoffs remain excluded. Next oldest fabrication candidate163,eligibility unverified. No newPR,superseded closure,branch deletion or schedule change. Preserve independent Codes,weekly audit,December10/20reviews and historical evidence.
+
+---
+
+
 ## December 21 · Hobart 7018 XLM reference release review · P2-S-12 / P8-002b
 
 Reused [PR #175](https://github.com/leroypresley66-droid/trades-reference/pull/175), oldest pending consumables handoff, on fresh main `fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244`. Stable ID `hobart-7018xlm-e7018-1-h4r-smaw-20250915`. Original revision250915 PDF2 table/footnote, Hobart glossary and Hohn GarageJournal79 reopened through web text. Four DCEP optimum tuples retain separate deposition rates and efficiencies. Executed38/38 independent checks: a conditional120s at2.6lb/h gives13/150lb; applying73.1% again gives9503/150000lb,26.9%low. Two-inch stub allowance is already source context; no extra inferred multiplier. Reported5lb rods burned is not measured weld deposit.
