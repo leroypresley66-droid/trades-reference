@@ -1,5 +1,13 @@
 # Trades Reference Assistant master punch list
 
+## December 22 · SAW860/L-61 reference release review · P2-S-12 / P8-002b
+
+Reused [PR #178](https://github.com/leroypresley66-droid/trades-reference/pull/178), oldest pending consumables handoff, on fresh main `3a0ca0a011297834d667ded1454a63a38b97ac1a`. Stable ID `lincoln-860-l61-saw-pair-20250604`; reviewed research head `f7333d0a226f253644c91e633fedb914c775f0a9`, settings blob `e26cf05a516e2483339fbdee8929a964f1c0056e`. Latest02 and previous14 handoffs are the same publication evidence, not extra averaging publications. Original Lincoln860-EN-04/06/25 PDF1 and C1.10 issue10/23 PDF214/E-5/footnote3 rechecked. Four publication/condition tuples remain separate; EU SR heat context unknown. Executed66/66 research checks, including malformed inputs.621C converts to1149.8F with published1150F retained separately;1hour=3600s is only US test context.
+
+Reference evidence release candidate only. No860/L61 index/settings consumer, operating settings, rotary/duty/reverse guidance or offline-app delivery. Typical mechanical properties do not establish production acceptance or qualification. All27main records/backlog and prior target/history preserved; v2.186/cache2186 unchanged. Final exact-head CI, expected-head merge, push checks and public-file evidence are recorded in this occurrence issue20entry, not inferred from this candidate text.
+
+Queue29before; include178only.179UltraCore position contract,187Fabshield mass basis,189FRONTIARC,194AtomArc,196BlueMax,197MX-A100,206diameter matching and207Pipemaster consumer are different field objectives. No shared-file batch, duplicatePR or superseded closure. Next oldest consumables candidate179, eligibility requires its own original-source/current-app review. Keep missing operating data held. Preserve independent Codes, retiredP5-Mscope, weeklyaudit, December10reassessment, December20review andall schedules.
+
 ## December 21 · B-15 flange datum reference release review · P3-F-07 / P8-002b
 
 Reused [PR #150](https://github.com/leroypresley66-droid/trades-reference/pull/150), oldest pending fabrication handoff, on fresh main `7e9c9a249b8ad15dbfdb2af8e2ed72726a498cf8`. Stable ID `mi-b401-ps-036-b15-slip-on-cut-datum-rev1`. Original Marine Institute PS-036-B-15Rev1,July22,2008,jobB401,PDF15of19,sheet1of1 visually inspected December21. The44in span,one NPS3SCH80 pipe and one RFSO flange match the source;the half-inch insertion note does not name its starting plane. AWS medicinehawk2006reply remains a contributor-reported recess scenario,not installation guidance.
