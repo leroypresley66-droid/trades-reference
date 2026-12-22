@@ -1,5 +1,16 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 21 · P-4A pressure-unit correction release review · P6-C-02 / P8-002b
+
+Reused [PR #209](https://github.com/leroypresley66-droid/trades-reference/pull/209) on fresh main `9dc67063f8a80425e90d8bd6baedb57baf1aa230`. Include only the existing `asme-section-i-p4a-boundary-evidence-2023` record, Codes blob `c7948bae63244155a494d831530ede0fa1130679`. The original ASME 07/23 P-4A PDF, both pages, supplies no printed psig default at the field assembly inspection test entry. Current guidance requires explicit units and pressure basis from executed evidence; earlier wording remains in dated correction history. The original field orientation card retains unknown adopted/contract editions and unresolved boundary rules. ASME forms index, B31.1 catalog scope and National Board registration page reopened December 21. Five document-locator/unit checks replayed successfully. All 18 Codes IDs, 17 other records and backlog preserved.
+
+Release scope is the corrected public evidence register and original card content only. No app consumer, offline field-card rendering, full normative access or boundary approval is delivered here. Exact applicable PG-58/PG-59 figures, B31.1 clauses and actual job adoption remain held. App/cache stays v2.186/v2186; no user storage or retired mechanical scope changes. Historical 20:00 submission state stays dated history; final merge, push CI and public-byte evidence belong to the 21:00 issue #20 entry. Both new final-head checks are required after these control updates.
+
+Queue 32 before review. #209 takes accuracy-correction priority in the reserved Codes window. Older general Codes #159 (shared-return inventory), #181 (fire watch) and #188 (marine steam pressure) answer different field questions and remain held for their own source/head review; a common register does not justify batching. #185 already released. #159 is the oldest general Codes candidate by PR number, eligibility still unverified. No new PR or superseded closure. Preserve the weekly audit, December 10/20 reviews and all schedules.
+
+---
+
+
 ## December 21 · Owner-directed scope change · P8-U-08
 
 At review, 31 PRs were open. Reconcile the search, clear, empty state, section descriptions and phone checks from #180 (`e851e6de657252a280870d05e0dfab2887ac77f9`) into v2.186. Replace the old Mechanical route and its GPM search case with coverage of the new welding and fabrication directory, including a GPM no-match. Check the release, deployed files and current head before closing any predecessor.

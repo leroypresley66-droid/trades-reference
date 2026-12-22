@@ -1602,10 +1602,10 @@
       "sourceUrl": "https://www.asme.org/getmedia/4dab6e11-9045-4708-92a1-e6340376e1b6/bpvc_i_p-4a-2023-1.pdf",
       "edition": "ASME BPVC Section I Form P-4A, revision 07/23; two-page public form.",
       "section": "Page 1, items 1-9 and shop certificates; page 2, items 10-11 and field fabrication, assembly and inspection certificates.",
-      "accessedOn": "2026-12-10",
-      "verifiedOn": "2026-12-10",
+      "accessedOn": "2026-12-21",
+      "verifiedOn": "2026-12-21",
       "verificationStatus": "source-checked",
-      "units": "Page 2 specifies psig in the field assembly inspection certificate. Items 5, 8 and 11 do not preprint units. Preserve the stated units on the executed report and resolve any missing units before comparing values.",
+      "units": "The current official revision 07/23 PDF does not preprint pressure units in items 5, 8, 11 or the field assembly inspection test entry. Record the unit and pressure basis from the executed report and referenced test package. Missing units remain unknown; do not assume psig from the form title or customary practice.",
       "applicability": "Document screening for fabricated piping reported under ASME BPVC Section I. Confirm that the job, boiler and piping are within the governing Section I scope and that the form revision is accepted for the construction edition and jurisdiction.",
       "summary": "Use the executed P-4A as controlled evidence of which fabricated piping was reported under Section I. It identifies the installation, piping service, boiler and piping registration numbers, design conditions, Section I year/addenda/code cases, described piping, shop and field fabrication, hydrostatic tests, certificate holders and Authorized Inspector certifications. Reconcile those identifiers to the approved isometric, P&ID, master boiler data report and physical tags before locating the boundary.",
       "publisherEdition": "The ASME data-report index accessed December 10, 2026 lists P-4A under BPVC Section I and links this 07/23 form. The index labels revised or new 2025 forms with an asterisk; P-4A is not marked revised. This observation does not establish jurisdictional acceptance of the form for a particular job.",
@@ -1616,7 +1616,7 @@
         "Confirm that item 6 states the Section I year, any addenda and code cases. Reconcile that edition with the jurisdictional and contract editions before using the report as boundary evidence.",
         "Match the item 7 piping description and material identifications, item 10 field-fabrication description and report identifiers to the current approved isometric, P&ID, line list, weld map, physical tags and master boiler data report. Mark the exact first and last reported components and joints on the drawing.",
         "Verify that applicable shop, field-fabrication and field-assembly certificates identify the certificate holder and designator, and that the applicable Authorized Inspector certificates and commission information are complete.",
-        "Retain the shop and field hydrostatic-test entries with the test package. Check the field assembly inspection pressure in psig against the applicable test record, including its units. A pressure entry alone does not establish the physical boundary or prove that every drawing revision was included.",
+        "Retain shop and field hydrostatic-test entries with the referenced test package and its pressure units and basis. Resolve missing or inconsistent units before comparing values. A pressure entry alone does not locate the physical boundary or establish which drawing revision was included.",
         "If the report description, drawing revision, registration number, service, terminal component or certificate chain is missing or inconsistent, classify the boundary as unresolved and obtain a disposition from the responsible certificate holder, Authorized Inspector or authority having jurisdiction."
       ],
       "corroboration": [
@@ -1640,7 +1640,112 @@
         }
       ],
       "limitations": "Form P-4A records fabricated piping; it is not a substitute for PG-58/PG-59 boundary rules, the governing B31.1 edition, jurisdictional amendments, approved design drawings or responsible-party acceptance. The public form contains no universal terminal joint, valve arrangement, material acceptance limit, NDE extent, qualification range or test pressure. No reproduction of proprietary code text is included.",
-      "readiness": "Research handoff for job-document screening. Integration may present it as a checklist only after preserving the unresolved-boundary warning."
+      "readiness": "Research handoff for job-document screening. Integration may present it as a checklist only after preserving the unresolved-boundary warning.",
+      "standaloneLibraryReview20261221": {
+        "roadmapId": "P6-C-02",
+        "fieldQuestion": "At a power boiler, what can I trace and record now, and what evidence is still needed to confirm the Section I / B31.1 boundary?",
+        "objective": "Repair the existing P-4A evidence checklist and supply an original stand-alone boundary orientation card.",
+        "correctionHistory": {
+          "previousUnitsStatement": "Page 2 specifies psig in the field assembly inspection certificate. Items 5, 8 and 11 do not preprint units. Preserve the stated units on the executed report and resolve any missing units before comparing values.",
+          "previousTestChecklistItem": "Retain the shop and field hydrostatic-test entries with the test package. Check the field assembly inspection pressure in psig against the applicable test record, including its units. A pressure entry alone does not establish the physical boundary or prove that every drawing revision was included.",
+          "disposition": "Preserved as earlier wording, superseded for current guidance. The official PDF inspected on December 21 has no printed psig label at that entry. No earlier downloaded file hash is available, so historical source bytes cannot be compared."
+        },
+        "card": {
+          "title": "At the boiler: trace the line before deciding the boundary",
+          "use": "Orientation and evidence collection for pipefitters and welders. Readable without a job folder; actual boundary confirmation stays open until controlled evidence is available.",
+          "steps": [
+            "From a safe observation point, identify the boiler and the service line in question. Make an original line sketch from the observed connection outward. Record visible equipment, line and valve tags, flow arrows, connection types and accessible joint identifiers. Mark unreadable, concealed or untraced parts unknown. Do not operate equipment to complete the sketch.",
+            "Mark valves and joints by observed sequence, using temporary sketch labels when tags are absent. A visible valve, first weld or flange is a candidate location to investigate; its position alone does not establish a Code boundary.",
+            "Keep three labels separate on the sketch: boiler pressure part, boiler-external piping and other piping. Leave classification open wherever the governing edition and approved boundary detail have not been checked. B31.1 scope includes boiler-external piping, so Section I reporting and B31.1 construction references can both be relevant.",
+            "When records are available, match the observed service and tags to the executed P-4A identifiers and piping descriptions, the current approved isometric/P&ID and the boiler report. Ask the responsible certificate holder and Authorized Inspector to resolve missing or conflicting endpoints under the applicable edition and jurisdiction.",
+            "Retain a dated sketch and observation notes, approved drawing revision, report IDs, applicable certificates, test record with explicit units, and the responsible boundary disposition. Carry unresolved components and edition differences into turnover rather than filling them from memory."
+          ],
+          "withoutDocuments": "The sketch and unknowns list are a useful field output by themselves. They do not authorize cutting, welding, selecting a WPS, examination acceptance, pressure testing or changing a boundary.",
+          "editionLabels": {
+            "publisher": "ASME B31.1 catalog currently displays 2026; P-4A form footer is 07/23. These are different document revisions.",
+            "legallyAdopted": "Unknown for a specific installation. Retain jurisdiction, effective date, incorporated edition, amendments and exceptions.",
+            "contract": "Unknown until the specification and controlled design are checked.",
+            "normativeAccess": "Exact applicable PG-58/PG-59 figures and B31.1 boundary clauses were not accessed in this review. The catalog is scope evidence only; this card makes no universal terminal-joint or valve-count claim."
+          }
+        },
+        "sourceChecks": [
+          {
+            "url": "https://www.asme.org/getmedia/4dab6e11-9045-4708-92a1-e6340376e1b6/bpvc_i_p-4a-2023-1.pdf",
+            "publisher": "ASME",
+            "edition": "Form P-4A revision 07/23",
+            "location": "Both PDF sheets, page 1 items 4-8 and page 2 items 10-11 and certificates",
+            "access": "Web PDF text plus direct browser visual inspection of both sheets, December 21, 2026",
+            "pageCount": 2,
+            "limits": "A public blank reporting form, not full Section I or B31.1 text. No source drawing or form reproduction is included."
+          },
+          {
+            "url": "https://www.asme.org/codes-standards/publications-information/asme-data-report-forms",
+            "publisher": "ASME",
+            "edition": "Live index accessed December 21, 2026",
+            "location": "BPV Section I, P-4A link",
+            "finding": "The index link resolves to this same two-page 07/23 form. It does not establish acceptance for a specific job."
+          },
+          {
+            "url": "https://www.asme.org/codes-standards/find-codes-standards/b31-1-power-piping",
+            "publisher": "ASME",
+            "edition": "Live catalog displays B31.1-2026, accessed December 21, 2026",
+            "location": "Description, boiler-external piping scope",
+            "finding": "Scope corroboration only. No clause, numeric limit or jurisdictional adoption decision is inferred."
+          },
+          {
+            "url": "https://www.nationalboard.org/PrintPage.aspx?pageID=9&title=Data%20Reports",
+            "publisher": "National Board",
+            "edition": "Live page retrieved December 21, 2026; page print date December 18, 2026",
+            "location": "Data Report Forms Revisions",
+            "finding": "Current-form requirements for registration must be checked separately. A publicly linked blank form does not establish acceptance of an executed report."
+          }
+        ],
+        "independentDocumentChecks": {
+          "method": "Compare retrieved original-publisher PDF text with explicit layout expectations, then visually inspect both sheets and the field inspection test entry. These checks establish source locators and the missing unit label, not boundary approval.",
+          "checks": [
+            {
+              "description": "Public form page count",
+              "expected": "2 pages",
+              "actual": "2 pages",
+              "passed": true
+            },
+            {
+              "description": "Both sheet revision marks",
+              "expected": "07/23 on both sheets",
+              "actual": "07/23 on both sheets",
+              "passed": true
+            },
+            {
+              "description": "Page 1 identifies boiler and piping registrations",
+              "expected": "Separate boiler and piping identifiers",
+              "actual": "Separate boiler and piping identifiers",
+              "passed": true
+            },
+            {
+              "description": "Page 2 locates fabrication and test fields",
+              "expected": "Items 10 and 11 on sheet 2",
+              "actual": "Items 10 and 11 on sheet 2",
+              "passed": true
+            },
+            {
+              "description": "Current form supplies no psig default",
+              "expected": "No printed psig in retrieved text; visually confirmed on sheet 2",
+              "actual": "No printed psig in retrieved text; visually confirmed on sheet 2",
+              "passed": true
+            }
+          ],
+          "count": 5,
+          "result": "5/5 PASS"
+        },
+        "handoff": {
+          "consumer": "Stand-alone Codes library, B31.1 boiler boundary orientation card. Integration owns app rendering and publication.",
+          "allowed": "Original card and corrected unit warning, source links, edition labels and unresolved evidence list.",
+          "held": "Normative boundary decisions, qualification, material acceptance, NDE extent, test pressure and full-document coverage claims.",
+          "integrationChecks": "Render without a job or calculator context; show unknown adopted/contract editions and missing-unit warning; retain existing code records; check phone-size offline reading before claiming availability.",
+          "state": "Source-verified research candidate; no app change, merge, live publication or offline app test in this occurrence."
+        },
+        "reuse": "Original explanatory prose and sketch method. Link to ASME and National Board sources. No publisher form, normative text, third-party drawing or photograph is redistributed; redistribution permission remains unestablished."
+      }
     },
     {
       "id": "uscg-boiler-feedwater-pressure-boundary-2025",
