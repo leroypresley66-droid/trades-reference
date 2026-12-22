@@ -167,6 +167,29 @@ const consumableIndex = (() => {
     return section;
   }
 
+  // Use reviewed nominal designations, not rounded unit conversions or substrings.
+  function electrodeSizeMatcher(size, polarities, terms, classifications = []) {
+    const measurement = /^(\d+\/\d+|\d*\.?\d+)(in|mm|")?$/;
+    return (raw, token, next, previous) => {
+      if (!['in', 'mm', '"'].includes(next) &&
+          classifications.some(value => token === normalize(value).replace(/^e/, ''))) return true;
+      const match = raw.match(measurement);
+      if (match) {
+        const parts = match[1].split('/').map(Number);
+        const value = parts.length === 2 ? parts[0] / parts[1] : parts[0];
+        const unit = match[2] || next;
+        if (match[2] && ['in', 'mm', '"'].includes(next) && match[2] !== next) return false;
+        if (!Number.isFinite(value) || value <= 0) return false;
+        if (unit === 'mm') return value === size.nominalDiameterMm;
+        if (unit === 'in' || unit === '"') return value === size.diameterIn;
+        return value === size.diameterIn || value === size.nominalDiameterMm;
+      }
+      if (raw === 'in' || raw === 'mm') return measurement.test(previous || '');
+      if (['ac', 'dcep', 'dcen'].includes(raw)) return polarities.includes(raw.toUpperCase());
+      return terms.includes(token);
+    };
+  }
+
   function addComparison(record) {
     const catalog = record.sourceTables.find(t => t.key === 'catalog');
     for (const size of catalog.currentRanges) {
@@ -185,7 +208,8 @@ const consumableIndex = (() => {
       panel.append(note);
       const label = 'E6010 ' + electrodeSize(size) + ' · Fleetweld 5P+';
       comparisons.set(label, {title, options, note});
-      entries.push({panel, terms: normalize([title, 'SMAW stick all positions mild steel carbon steel', ...options.keys()].join(' '))});
+      const terms = normalize([title, 'SMAW stick all positions mild steel carbon steel', ...options.keys()].join(' '));
+      entries.push({panel, matches: electrodeSizeMatcher(size, [...options.keys()], terms, record.classification)});
       results.append(panel);
     }
   }
