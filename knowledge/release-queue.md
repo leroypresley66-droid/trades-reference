@@ -1,5 +1,13 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 22 · Tools search release review · P8-U-01a / P8-002b
+
+Reused PR #180 for the unfinished search follow-up to the owner-directed welding/fabrication restructuring. Fresh main is `55ebe47be06ac1886c987265a1e4d82aa1365c03`; prior reviewed head is `36facc58b8da8f4983316c0f3d875477f41146ea`. The five missing associations are restored across Welding, Procedures, Automation, Pipefitting/Fabrication and Formulas. All eight routes, independent Codes, clear/empty states, current registers and saved records remain in place.
+
+The isolated candidate is v2.187/cache2187. Independent checks passed53 keyword associations plus3 combined/clear/retired-term cases,56/56 total. Complete-tree validation passed70records with zero errors/gaps and35mutation checks. Prior exact-head CI was read as history only, including160 desktop and160Android tests. Fresh final-head CI and actual release/publication state are tracked in [this review's issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7955772821); this dated preparation entry does not predeclare merge or deployment.
+
+Queue28 at selection. Include180only as the existing general integration release follow-up.149 remains the oldest general research handoff by number, with eligibility requiring its own review. Six P5-M handoffs remain retired/excluded.206Fleetweld and207Pipemaster stay with consumables review and must preserve this directory and use the next sequential app/cache version if180 ships first. No numerical guidance, source record, storage migration, superseded closure or schedule change is included.
+
 ## December 22 · SAW860/L-61 reference release review · P2-S-12 / P8-002b
 
 Reused [PR #178](https://github.com/leroypresley66-droid/trades-reference/pull/178), oldest pending consumables handoff, on fresh main `3a0ca0a011297834d667ded1454a63a38b97ac1a`. Stable ID `lincoln-860-l61-saw-pair-20250604`; reviewed research head `f7333d0a226f253644c91e633fedb914c775f0a9`, settings blob `e26cf05a516e2483339fbdee8929a964f1c0056e`. Latest02 and previous14 handoffs are the same publication evidence, not extra averaging publications. Original Lincoln860-EN-04/06/25 PDF1 and C1.10 issue10/23 PDF214/E-5/footnote3 rechecked. Four publication/condition tuples remain separate; EU SR heat context unknown. Executed66/66 research checks, including malformed inputs.621C converts to1149.8F with published1150F retained separately;1hour=3600s is only US test context.
@@ -47,7 +55,7 @@ Queue 32 before review. #209 takes accuracy-correction priority in the reserved 
 
 ## December 21 · Owner-directed scope change · P8-U-08
 
-At review, 31 PRs were open. Reconcile the search, clear, empty state, section descriptions and phone checks from #180 (`e851e6de657252a280870d05e0dfab2887ac77f9`) into v2.186. Replace the old Mechanical route and its GPM search case with coverage of the new welding and fabrication directory, including a GPM no-match. Check the release, deployed files and current head before closing any predecessor.
+PR #208 shipped the eight-section directory in v2.186. The live site and Pages package matched the new scope. The queue returned to 31. Reuse #180 for its remaining search terms. Its original head `e851e6de657252a280870d05e0dfab2887ac77f9` diverged by 1 vs 141 commits. Retain the current menu, clear action, empty state, screen size tests, note protection and GPM rejection from #208. The five missing search associations now have offline coverage alongside all other applicable original terms. Use the new version and cache together and verify both CI workflows on the reconciled head, push and deployment before counting publication. See issue #20 for results.
 
 P5-M is out of scope. Exclude #145, #154, #167, #176, #186 and #195 from integration. Older branch histories may include unrelated work. Check their current merge-base diffs before disposition. Apply only surviving trade changes from other older branches, especially #193, #206 and #207. Keep the current version, offline manifest, tool keys and retired scope when reconciling. #149 is the oldest remaining non-P5 candidate by number. Eligibility needs a fresh review. See issue #20 for final release evidence.
 

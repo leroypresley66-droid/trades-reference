@@ -1,5 +1,13 @@
 # Trades Reference Assistant master punch list
 
+## December 22 · Tools search release review · P8-U-01a / P8-002b
+
+Reused PR #180 for the unfinished search follow-up to the owner-directed welding/fabrication restructuring. Fresh main is `55ebe47be06ac1886c987265a1e4d82aa1365c03`; prior reviewed head is `36facc58b8da8f4983316c0f3d875477f41146ea`. The five missing associations are restored across Welding, Procedures, Automation, Pipefitting/Fabrication and Formulas. All eight routes, independent Codes, clear/empty states, current registers and saved records remain in place.
+
+The isolated candidate is v2.187/cache2187. Independent checks passed53 keyword associations plus3 combined/clear/retired-term cases,56/56 total. Complete-tree validation passed70records with zero errors/gaps and35mutation checks. Prior exact-head CI was read as history only, including160 desktop and160Android tests. Fresh final-head CI and actual release/publication state are tracked in [this review's issue20 entry](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7955772821); this dated preparation entry does not predeclare merge or deployment.
+
+Queue28 at selection. Include180only as the existing general integration release follow-up.149 remains the oldest general research handoff by number, with eligibility requiring its own review. Six P5-M handoffs remain retired/excluded.206Fleetweld and207Pipemaster stay with consumables review and must preserve this directory and use the next sequential app/cache version if180 ships first. No numerical guidance, source record, storage migration, superseded closure or schedule change is included.
+
 ## December 22 · SAW860/L-61 reference release review · P2-S-12 / P8-002b
 
 Reused [PR #178](https://github.com/leroypresley66-droid/trades-reference/pull/178), oldest pending consumables handoff, on fresh main `3a0ca0a011297834d667ded1454a63a38b97ac1a`. Stable ID `lincoln-860-l61-saw-pair-20250604`; reviewed research head `f7333d0a226f253644c91e633fedb914c775f0a9`, settings blob `e26cf05a516e2483339fbdee8929a964f1c0056e`. Latest02 and previous14 handoffs are the same publication evidence, not extra averaging publications. Original Lincoln860-EN-04/06/25 PDF1 and C1.10 issue10/23 PDF214/E-5/footnote3 rechecked. Four publication/condition tuples remain separate; EU SR heat context unknown. Executed66/66 research checks, including malformed inputs.621C converts to1149.8F with published1150F retained separately;1hour=3600s is only US test context.
@@ -47,11 +55,13 @@ Queue 32 before review. #209 takes accuracy-correction priority in the reserved 
 
 ## December 21 · Welding and fabrication focus · P8-U-08 / P8-U-01a
 
-The v2.186 candidate adapts the searchable directory from PR #180 to eight routes. Home groups welding, fabrication and reference shortcuts. Materials opens the original formula controls. Shop speed, torque and shaft power move to Pipefitting & Fabrication. Existing fillet favorites retain `pipe:8` and pipe weight now has its own key. A retired draft cannot reopen an unrelated tool. Shared job folders, welding records, spool entries, backups and independent Codes remain in place.
+[v2.186](https://github.com/leroypresley66-droid/trades-reference/pull/208) shipped on December 21 at `9dc67063f8a80425e90d8bd6baedb57baf1aa230`. It adapts the searchable directory from PR #180 to eight routes. Home groups welding, fabrication and reference shortcuts. Materials opens the original formula controls. Shop speed, torque and shaft power move to Pipefitting & Fabrication. Existing fillet favorites retain `pipe:8` and pipe weight now has its own key. A retired draft cannot reopen an unrelated tool. Shared job folders, welding records, spool entries, backups and independent Codes remain in place.
 
 The owner retired P5-001 and P5-M. Seven dedicated research rows are removed from fabrication blob `478f83641e185fa0aee3d71282c5582e58e47603` → `daa03814373394c37c101adc6d8777f3a3b102bc`. All 14 remaining records are unchanged. The validator permits only that exact transition from the pinned base. Older mechanical references below describe past work. The 11 and 23 Central hours now cover welding development and fabrication releases/development respectively.
 
-Acceptance includes all eight routes, 360/390/412 px layout, legacy favorites, backup round trips, editable plate-speed drafts and offline shared formula results. Verify the exact CI logs and public build in issue #20 before reporting release. Physical Android acceptance remains separate.
+PR #208 passed both 159-test browser projects, including the offline directory, 360/390/412 px layout, prior favorites and editable plate-speed drafts. Pages run 50896872677 deployed the matching 84 files. The live directory showed eight sections and a torque search led to the three shop calculators. Physical Android remains unverified.
+
+Rechecking the original #180 terms against v2.186 found 48 of 53 still reached the intended section. The v2.187 reconciliation restores amps under Welding, passes under Automation, weight under Pipefitting & Fabrication, and material and volume under Formulas & Reference. All 53 matched locally. The offline regression also checks a multiword search and excludes GPM. See issue #20 for exact CI and publication evidence.
 
 ## December 21 · Flange-interface reference release review · P3-F-05 / P8-002b
 
@@ -583,7 +593,7 @@ Approved expansion supplements existing roadmap; all new deliverables pending un
 | P2-W-09 | Integration | pending | Linked records, revisions, exports/print, portable IDs and backward-compatible backups; preserve draft provenance on transfer |
 | P4-F-10 | Fabrication | pending | User-supplied Navy chapter original diagrams first; resolve miter and Y discrepancies independently; printable scaled saddle/lateral/reducer/miter templates with kerf and test dimensions |
 | P3-F-09 | Fabrication | pending | Flange/layout/fit-up tool selection using Mathey Dearman, Flange Wizard and Contour; do not infer pressure rating or alignment tolerance from tool catalog |
-| P8-U-08 | Integration | v2.186 candidate | Stable tool keys, favorite migration and eight sections. See December 21 review and issue #20 for CI, deployment and device evidence. |
+| P8-U-08 | Integration | v2.186 live · #180 search follow-up | Stable tool keys, favorite migration and eight sections. See December 21 review and issue #20 for CI, deployment and device evidence. |
 | P8-U-09 | Integration | pending | Searchable materials/manufacturer/code library, cross-links and evidence status; keep measured, derived, generic, manufacturer, historical, and conflicted evidence distinct |
 | P8-U-10 | Integration | pending | Extract shared calculation modules and validated data incrementally; cache asset manifest, stable IDs and backward compatibility |
 | P8-U-11 | Integration | pending | Remove duplicate implementations only after parity tests; quarantine unsupported data, keep historical records, exclude unrelated uploads; no destructive migration |

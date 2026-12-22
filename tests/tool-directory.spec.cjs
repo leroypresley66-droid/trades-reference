@@ -55,6 +55,32 @@ async function offline(page,context){
   await context.setOffline(true);
   await page.reload();
 }
+test('shop search terms still reach their sections offline after regrouping',async({page,context})=>{
+  await offline(page,context);
+  await page.locator('#fieldNav [data-screen=toolDirectory]').click();
+  const search=page.getByRole('searchbox',{name:'Find tools'});
+  const terms={
+    welding:'wire electrode consumables filler settings amps voltage gas',
+    procedures:'wps pqr draft procedure joint passes',
+    automation:'rotary rpm rotation travel speed arc time passes',
+    pipe:'spool cut length fitting takeoff offset layout flange threaded valve weight',
+    formulas:'formula reference capacity filled weight water volume material geometry conversions',
+    codes:'code standard asme aws api b31 library source edition boiler'
+  };
+  for(const [route,keywords] of Object.entries(terms)){
+    const card=page.locator('#tabs [data-tab="'+route+'"]');
+    for(const term of keywords.split(' ')){
+      await search.fill(term);
+      await expect(card,term+' should include '+route).toBeVisible();
+    }
+  }
+  await search.fill('  AMPS  wire ');
+  await expect(page.locator('#tabs button:visible')).toHaveCount(1);
+  await expect(page.locator('#tabs [data-tab=welding]')).toBeVisible();
+  await search.fill('GPM');
+  await expect(page.locator('#toolDirectoryEmpty')).toBeVisible();
+});
+
 test('material shortcuts share the original offline formula inputs and favorites',async({page,context})=>{
   await offline(page,context);
   const home=()=>page.locator('#fieldNav [data-screen=dashboard]').click();
