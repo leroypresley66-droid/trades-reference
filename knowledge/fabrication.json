@@ -1723,12 +1723,13 @@
       "roadmapId": "P3-F-06",
       "type": "Manufacturer drawing and field fit check",
       "sourceUrl": "https://www.bray.com/docs/default-source/specifications/weights-dimensions/series-30-31-weights-dimensions.pdf#page=1",
-      "section": "PDF p. 1 (printed p. 6), NPS 4 / DN 100 rows and Series 30 Wafer and Series 31 Lug views, dimensions B and K.",
+      "section": "PDF p. 1 (printed p. 6), NPS 2–12 / DN 50–300 rows and Series 30 Wafer and Series 31 Lug views, dimensions B and K.",
       "edition": "Bray International SR Drawing #30/31-2/12-in, issue mark 03_2019.",
-      "verifiedOn": "2026-12-10",
-      "accessedOn": "2026-12-10",
-      "verificationStatus": "source-checked",
-      "applicability": "Standard Bray Series 30 wafer and Series 31 lug resilient-seated butterfly valves, NPS 4 (DN 100), from the identified reference drawing. Confirm exact ordered series, seat, facing and certified dimension drawing before spool fabrication or replacement.",
+      "verifiedOn": "2026-12-17",
+      "accessedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "sourceFileSha256": "33d31999f1c182ae99549c46c71f3c2da8a8348d8a9a481f21da560e25a45c9c",
+      "applicability": "Standard Bray Series 30 wafer and Series 31 lug resilient-seated butterfly valves, NPS 2–12 (DN 50–300), from the identified reference drawing. Confirm the exact ordered series, size, seat, facing and certified dimension drawing before spool fabrication or replacement.",
       "units": {
         "valveSize": "NPS in / DN mm (nominal designations)",
         "faceToFace": "in / mm",
@@ -1741,14 +1742,100 @@
         "faceToFaceBIn": 2,
         "faceToFaceBMm": 50.8,
         "discChordKIn": 3.57,
-        "discChordKMm": 91
+        "discChordKMm": 91,
+        "note": "Retained NPS 4 object for compatibility with the original record; use dimensionRows for the complete published range."
       },
-      "evidence": "On both plan views B spans the face-to-face thickness in the flow direction. K is identified by the sheet as the disc chord at the valve face. Use the nominal dimensions as two separate checks. Bray's installation manual, §§3–4, compares the fully open disc chord with the adjacent flange ID and calls for checking full rotation with the valve centered.",
-      "corroboration": [
-        "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5",
-        "https://www.bray.com/valves-actuators-controls/butterfly-valves/resilient-seated/series-30-31-resilient-seated-butterfly-valve"
+      "dimensionRows": [
+        {
+          "nps": "2",
+          "dn": 50,
+          "faceToFaceBIn": 1.62,
+          "faceToFaceBMm": 41.2,
+          "discChordKIn": 1.32,
+          "discChordKMm": 34
+        },
+        {
+          "nps": "2-1/2",
+          "dn": 65,
+          "faceToFaceBIn": 1.75,
+          "faceToFaceBMm": 44.5,
+          "discChordKIn": 1.91,
+          "discChordKMm": 49
+        },
+        {
+          "nps": "3",
+          "dn": 80,
+          "faceToFaceBIn": 1.75,
+          "faceToFaceBMm": 44.5,
+          "discChordKIn": 2.55,
+          "discChordKMm": 65
+        },
+        {
+          "nps": "4",
+          "dn": 100,
+          "faceToFaceBIn": 2,
+          "faceToFaceBMm": 50.8,
+          "discChordKIn": 3.57,
+          "discChordKMm": 91
+        },
+        {
+          "nps": "5",
+          "dn": 125,
+          "faceToFaceBIn": 2.12,
+          "faceToFaceBMm": 54,
+          "discChordKIn": 4.63,
+          "discChordKMm": 118
+        },
+        {
+          "nps": "6",
+          "dn": 150,
+          "faceToFaceBIn": 2.12,
+          "faceToFaceBMm": 54,
+          "discChordKIn": 5.45,
+          "discChordKMm": 138
+        },
+        {
+          "nps": "8",
+          "dn": 200,
+          "faceToFaceBIn": 2.5,
+          "faceToFaceBMm": 63.5,
+          "discChordKIn": 7.45,
+          "discChordKMm": 189
+        },
+        {
+          "nps": "10",
+          "dn": 250,
+          "faceToFaceBIn": 2.5,
+          "faceToFaceBMm": 63.5,
+          "discChordKIn": 9.53,
+          "discChordKMm": 242
+        },
+        {
+          "nps": "12",
+          "dn": 300,
+          "faceToFaceBIn": 3,
+          "faceToFaceBMm": 76.2,
+          "discChordKIn": 11.47,
+          "discChordKMm": 291
+        }
       ],
-      "fieldQuestion": "How much axial space does this specific 4 in butterfly valve occupy, and can the disc clear both adjoining bores?",
+      "evidence": "On both drawing views B spans the face-to-face thickness in the flow direction. The sheet identifies K as the disc chord at the valve face. Use B and K as separate checks. Bray's installation manual, §§3–4, requires the full-open critical disc chord to be less than the adjacent pipe-flange inside diameter and calls for a full close-to-open rotation check with the valve centered.",
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5",
+          "edition": "Bray Resilient Seated Butterfly Valves Installation, Operation and Maintenance Manual, copyright 2025; no revision identifier printed; 36 pages; downloaded 2026-12-14",
+          "section": "PDF p. 5, §§3.0–3.1.2; PDF pp. 10–11, §4.1 and Figures 1–4",
+          "finding": "The critical full-open disc chord must be less than the adjacent pipe-flange ID. Installation includes centering the valve and repeating full close-to-open travel to verify clearance.",
+          "sourceFileSha256": "22894baf1414180505e3534ce54d0bf087a5378faba0db8237dd116c263020b9"
+        },
+        {
+          "sourceUrl": "https://www.bray.com/valves-actuators-controls/butterfly-valves/resilient-seated/series-30-31-resilient-seated-butterfly-valve",
+          "edition": "Current manufacturer product page accessed 2026-12-14",
+          "section": "Series 30/31 product identification",
+          "finding": "Identifies Series 30 as wafer and Series 31 as lug resilient-seated butterfly valves."
+        }
+      ],
+      "fieldQuestion": "For a Bray Series 30/31 valve from NPS 2 through 12, how much axial space does the valve occupy and will its full-open disc chord clear the smallest adjoining bore?",
       "fieldChecklist": [
         "Identify the actual valve by series and size. Reserve nominal dimension B between the mating faces for the valve body. Confirm the required installed spacing, flange details and any sealing allowances from the approved drawing and applicable instructions.",
         "Measure the smallest opening that the disc sees on each side, including restrictions at lining, flange throat or adjoining piping. Compare the smaller measured opening with dimension K in the same units. A zero or negative diametral difference fails the preliminary screen.",
@@ -1759,29 +1846,23 @@
         "section": "Post #4, 2024-01-15",
         "observation": "Contributor mk3223 highlighted potential disc interference at an adjoining flange or gasket. This motivated the check. Bray's instructions control the listed models and any sealing decision."
       },
-      "access": "Public two-sheet manufacturer PDF. Rendered and inspected PDF page 1 at readable resolution. The sheet marks the drawings as reference only and directs users to Bray ES drawings. No redistribution permission established; link to the original.",
-      "limitations": "No sheet tolerances, minimum installation margin, full disc sweep envelope, or order-specific bolt lengths established by this record. Worked bore values are original example inputs. Positive difference is a nominal diametral screen, with actual clearance dependent on alignment, tolerances and a full disc-travel check. Keep publisher-rounded millimetres at their stated precision.",
-      "readiness": "Source-linked identification and measurement card for review. No universal butterfly valve takeoff or swap approval.",
+      "access": "The public two-sheet manufacturer drawing and 36-page manufacturer manual were downloaded; drawing p. 1 and manual pp. 5 and 10–11 were rendered and inspected at readable resolution. The drawing says it is for reference and directs users to Bray ES drawings. No reproduction permission established; retain links rather than copying publisher figures.",
+      "limitations": "No drawing tolerances, minimum acceptable clearance margin, full disc sweep envelope, or order-specific installed dimension are established by this record. Worked bore values are original example inputs. A positive bore-minus-K result is only a nominal diametral screen; actual clearance still depends on exact ordered construction, alignment, tolerances and the required full travel check. Keep publisher-rounded millimetres at their stated precision. Values do not transfer to another valve series or manufacturer.",
+      "readiness": "Submitted research handoff for source-linked Series30/31 identification and preliminary fit checks. Interval method needs externally evidenced bounds; no universal takeoff, interchangeability or installation approval. App publication requires integration review and exact-head release gates.",
       "workedTests": [
         {
-          "description": "Convert B and K to the precision printed in the manufacturer metric table",
+          "description": "NPS 4 independent conversion of B and K using exactly 25.4 mm/in, compared with the separately printed metric row",
           "input": {
             "faceToFaceIn": 2,
             "chordIn": 3.57,
             "mmPerIn": 25.4
           },
-          "expected": [
-            50.8,
-            91
-          ],
-          "actual": [
-            50.8,
-            91
-          ],
+          "expected": "50.8 mm exact B; 90.678 mm calculated K; sheet prints 50.8 mm and 91 mm",
+          "actual": "50.8 mm exact B; 90.678 mm calculated K; sheet prints 50.8 mm and 91 mm",
           "passed": true
         },
         {
-          "description": "Smallest adjacent bore minus K; only a strictly positive value clears the nominal screen",
+          "description": "NPS 4 bore-minus-K boundary cases; only a strictly positive value clears the nominal screen",
           "input": {
             "leftAndRightBoreIn": [
               [
@@ -1799,33 +1880,2020 @@
             ],
             "discChordIn": 3.57
           },
-          "expected": {
-            "differenceIn": [
-              0.03,
-              0,
-              -0.07
-            ],
-            "passes": [
-              true,
-              false,
-              false
-            ]
-          },
-          "actual": {
-            "differenceIn": [
-              0.03,
-              0,
-              -0.07
-            ],
-            "passes": [
-              true,
-              false,
-              false
-            ]
-          },
+          "expected": "0.03 in passes; 0.00 in fails; -0.07 in fails",
+          "actual": "0.03 in passes; 0.00 in fails; -0.07 in fails",
+          "passed": true
+        },
+        {
+          "description": "Check all nine B and K inch values against the separately printed metric rows; report the maximum absolute rounding difference",
+          "expected": "B maximum 0.152 mm; K maximum 0.486 mm",
+          "actual": "B maximum 0.152 mm; K maximum 0.486 mm",
+          "passed": true
+        },
+        {
+          "description": "NPS 6 field-screen examples using K = 5.45 in and the smaller of two measured adjoining bores",
+          "input": "5.50/5.60 in, 5.45/5.60 in and 5.40/5.60 in bore pairs",
+          "expected": "0.05 in passes; 0.00 in fails; -0.05 in fails",
+          "actual": "0.05 in passes; 0.00 in fails; -0.05 in fails",
           "passed": true
         }
-      ]
+      ],
+      "corroboration": [
+        "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5",
+        "https://www.bray.com/valves-actuators-controls/butterfly-valves/resilient-seated/series-30-31-resilient-seated-butterfly-valve"
+      ],
+      "review20261217": {
+        "objective": "P3-F-06 breadth: repair existing #173 with missing-bound and strict-zero checks for a conservative preliminary disc/bore comparison.",
+        "drawing": {
+          "publisher": "Bray International",
+          "url": "https://www.bray.com/docs/default-source/specifications/weights-dimensions/series-30-31-weights-dimensions.pdf#page=1",
+          "drawingNumber": "SR Drawing #30/31-2/12-in",
+          "issue": "03_2019",
+          "sheet": "PDF1/2, printed6",
+          "units": "Inches and separately printed millimetres; NPS/DN nominal labels",
+          "accessedOn": "2026-12-17",
+          "inspection": "Actual sheet rendered and visually inspected: B is axial face-to-face; K is chordal disc dimension at the valve face. NPS4 B2in/K3.57in checked; exact conversions50.8mm/90.678mm versus printed50.8mm/91mm.",
+          "missing": "No order-specific tolerances, minimum installation margin, complete disc sweep envelope, actual adjoining bores or spool material list established.",
+          "reuse": "Reference-only drawing directs reader to Bray ES drawings. Reproduction permission unknown; original links and explanations only, no publisher drawing copied."
+        },
+        "manufacturerProcedure": {
+          "url": "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5",
+          "edition": "IOM copyright2025,36pages; no separate revision established",
+          "accessedOn": "2026-12-17",
+          "locator": "Actual p5/section3 and p10–11/section4.1",
+          "inspection": "Disc chord must be less than the adjoining opening; centering and full-travel checks remain separate from the numerical screen. Original p5 screenshot inspected and actual p10–11 text read."
+        },
+        "method": {
+          "formula": "mLower=min(leftLower,rightLower)-KUpper; mUpper=min(leftUpper,rightUpper)-KLower",
+          "basis": "Original conservative interval comparison, not a manufacturer uncertainty or clearance-tolerance method. Every actual interval requires independent documented bounds and exact valve/order applicability. The reference nominal K and rounded units do not supply tolerances.",
+          "decisions": "Lower>0: positive preliminary interval only. Upper<=0: nonpositive throughout. Otherwise: hold for dimensional review, including lower=0/upper>0. Missing/invalid dimensions, unknown units, mismatched valve or undocumented bounds hold.",
+          "limits": "No interval result approves installation, fit through the complete sweep, hardware selection, sealing or interchangeability. Do not derive radial running clearance from this scalar screen. Actual order drawing, measurement/alignment and prescribed full travel remain required."
+        },
+        "trainingExample": "All bore/K intervals are invented TRAIN inputs. Left3.58–3.62in, right3.64–3.66in, K3.56–3.58in gives0–0.06in: hold, even though center values have a positive nominal difference. Positive bounded illustration3.59–3.61in left gives0.01–0.05in, still preliminary only. No supplied bound is represented as a Bray tolerance or actual installation reading.",
+        "checks": {
+          "count": 20,
+          "result": "20/20 PASS",
+          "command": "python inline (embedded)",
+          "script": "from fractions import Fraction as F\nimport json\ndef bounds(v):\n if not isinstance(v,(list,tuple)) or len(v)!=2 or any(isinstance(x,bool) for x in v): return None\n try: a,b=map(lambda x:F(str(x)),v)\n except (ValueError,ZeroDivisionError): return None\n return (a,b) if 0<a<=b else None\ndef screen(left,right,k,unit=\"in\",matched=True,evidence=True):\n if unit not in [\"in\",\"mm\"]: return [\"hold units\"]\n if matched is not True: return [\"hold exact valve identity\"]\n if evidence is not True: return [\"hold bound evidence\"]\n l,r,c=map(bounds,(left,right,k))\n if not all([l,r,c]): return [\"hold dimensions\"]\n lo=min(l[0],r[0])-c[1];hi=min(l[1],r[1])-c[0]\n status=\"positive preliminary interval only\" if lo>0 else \"nonpositive throughout\" if hi<=0 else \"hold crossing or touching zero\"\n return [status,str(lo),str(hi)]\ncases=[\n(\"positive exact\",[\"3.60\",\"3.60\"],[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{},[\"positive preliminary interval only\",\"3/100\",\"3/100\"]),\n(\"zero exact\",[\"3.57\",\"3.57\"],[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{},[\"nonpositive throughout\",\"0\",\"0\"]),\n(\"negative exact\",[\"3.50\",\"3.50\"],[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{},[\"nonpositive throughout\",\"-7/100\",\"-7/100\"]),\n(\"crossing\",[\"3.57\",\"3.63\"],[\"3.64\",\"3.66\"],[\"3.56\",\"3.58\"],{},[\"hold crossing or touching zero\",\"-1/100\",\"7/100\"]),\n(\"touching zero\",[\"3.58\",\"3.62\"],[\"3.64\",\"3.66\"],[\"3.56\",\"3.58\"],{},[\"hold crossing or touching zero\",\"0\",\"3/50\"]),\n(\"positive bounds\",[\"3.59\",\"3.61\"],[\"3.64\",\"3.66\"],[\"3.56\",\"3.58\"],{},[\"positive preliminary interval only\",\"1/100\",\"1/20\"]),\n(\"negative bounds\",[\"3.50\",\"3.55\"],[\"3.64\",\"3.66\"],[\"3.56\",\"3.58\"],{},[\"nonpositive throughout\",\"-2/25\",\"-1/100\"]),\n(\"side swap\",[\"3.64\",\"3.66\"],[\"3.59\",\"3.61\"],[\"3.56\",\"3.58\"],{},[\"positive preliminary interval only\",\"1/100\",\"1/20\"]),\n(\"left absent\",None,[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{},[\"hold dimensions\"]),\n(\"right absent\",[\"3.60\",\"3.60\"],None,[\"3.57\",\"3.57\"],{},[\"hold dimensions\"]),\n(\"K absent\",[\"3.60\",\"3.60\"],[\"3.65\",\"3.65\"],None,{},[\"hold dimensions\"]),\n(\"reversed\",[\"3.61\",\"3.59\"],[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{},[\"hold dimensions\"]),\n(\"zero dimension\",[\"0\",\"0\"],[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{},[\"hold dimensions\"]),\n(\"NaN\",[\"NaN\",\"3.60\"],[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{},[\"hold dimensions\"]),\n(\"unknown unit\",[\"3.60\",\"3.60\"],[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{\"unit\":\"unknown\"},[\"hold units\"]),\n(\"wrong valve\",[\"3.60\",\"3.60\"],[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{\"matched\":False},[\"hold exact valve identity\"]),\n(\"undocumented bounds\",[\"3.59\",\"3.61\"],[\"3.64\",\"3.66\"],[\"3.56\",\"3.58\"],{\"evidence\":False},[\"hold bound evidence\"]),\n(\"metric equivalent\",[\"91.44\",\"91.44\"],[\"92.71\",\"92.71\"],[\"90.678\",\"90.678\"],{\"unit\":\"mm\"},[\"positive preliminary interval only\",\"381/500\",\"381/500\"]),\n(\"reference nominal not bound\",[\"3.60\",\"3.60\"],[\"3.65\",\"3.65\"],[\"3.57\",\"3.57\"],{\"evidence\":False},[\"hold bound evidence\"])]\nout=[]\nfor name,l,r,k,opts,want in cases:\n actual=screen(l,r,k,**opts)\n out.append(dict(case=name,expected=want,actual=actual,passed=actual==want))\nactual=[str(F(2)*F(\"25.4\")),str(F(\"3.57\")*F(\"25.4\"))]\nout.append(dict(case=\"drawing B K converted mm\",expected=[\"254/5\",\"45339/500\"],actual=actual,passed=actual==[\"254/5\",\"45339/500\"]))\nprint(json.dumps(dict(total=len(out),passed=sum(x[\"passed\"] for x in out),results=out)))\nassert len(out)==20 and all(x[\"passed\"] for x in out)\n"
+        },
+        "priorMainWorkedTests": [
+          {
+            "description": "Convert B and K to the precision printed in the manufacturer metric table",
+            "input": {
+              "faceToFaceIn": 2,
+              "chordIn": 3.57,
+              "mmPerIn": 25.4
+            },
+            "expected": [
+              50.8,
+              91
+            ],
+            "actual": [
+              50.8,
+              91
+            ],
+            "passed": true
+          },
+          {
+            "description": "Smallest adjacent bore minus K; only a strictly positive value clears the nominal screen",
+            "input": {
+              "leftAndRightBoreIn": [
+                [
+                  3.6,
+                  3.65
+                ],
+                [
+                  3.57,
+                  3.65
+                ],
+                [
+                  3.5,
+                  3.65
+                ]
+              ],
+              "discChordIn": 3.57
+            },
+            "expected": {
+              "differenceIn": [
+                0.03,
+                0,
+                -0.07
+              ],
+              "passes": [
+                true,
+                false,
+                false
+              ]
+            },
+            "actual": {
+              "differenceIn": [
+                0.03,
+                0,
+                -0.07
+              ],
+              "passes": [
+                true,
+                false,
+                false
+              ]
+            },
+            "passed": true
+          }
+        ],
+        "priorMainLimitations": "No sheet tolerances, minimum installation margin, full disc sweep envelope, or order-specific bolt lengths established by this record. Worked bore values are original example inputs. Positive difference is a nominal diametral screen, with actual clearance dependent on alignment, tolerances and a full disc-travel check. Keep publisher-rounded millimetres at their stated precision.",
+        "community": {
+          "url": "https://www.eng-tips.com/threads/gasket-dimensions-for-wafer-type-check-valve-and-butterfly-valve.515489/",
+          "accessedOn": "2026-12-17",
+          "locator": "mk3223, post4, January15,2024",
+          "reported": "Original contributor cautioned about interference at connecting gasket/flange joints. Reopened actual post. No exact valve/measurement/tolerance or sealing approval established by the report. Manufacturer-specific documents govern this handoff."
+        },
+        "preservation": "Nine existing source rows and four prior PR examples retained, original main corroboration links restored, two original main examples/limitations archived. Only NPS4 source values and the new interval cases rechecked today; prior all-nine conversion history not claimed rerun.",
+        "handoff": "Integration should expose missing-bound and uncertain-zero holds, distinguish B from K and nominal screening from installation approval, preserve user input and saved end identities, and test any future app consumer offline on phone-sized layout. Research changes no app or control files."
+      },
+      "mixedUnitReview20261220": {
+        "roadmapId": "P3-F-06",
+        "verifiedOn": "2026-12-20",
+        "objective": "Breadth valve family: explicit per-bound units and publication precision in the existing173disc/bore reference. Distinct from morning flange-end datum work.",
+        "question": "How should left/right bore evidence in different units be compared with the selected disc-chord source without silently replacing a published rounded dimension?",
+        "sourceAccess": [
+          {
+            "key": "drawing",
+            "url": "https://www.bray.com/docs/default-source/specifications/weights-dimensions/series-30-31-weights-dimensions.pdf",
+            "http": 200,
+            "bytes": 312894,
+            "pages": 2,
+            "sha256": "33d31999f1c182ae99549c46c71f3c2da8a8348d8a9a481f21da560e25a45c9c",
+            "textPages": [
+              1
+            ]
+          },
+          {
+            "key": "manual",
+            "url": "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf",
+            "http": 200,
+            "bytes": 3094380,
+            "pages": 36,
+            "sha256": "22894baf1414180505e3534ce54d0bf087a5378faba0db8237dd116c263020b9",
+            "textPages": [
+              5,
+              10,
+              11
+            ]
+          },
+          {
+            "key": "spool",
+            "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf",
+            "http": 200,
+            "bytes": 1112966,
+            "pages": 19,
+            "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+            "textPages": [
+              12
+            ]
+          }
+        ],
+        "drawing": {
+          "publisher": "BrayInternational",
+          "number": "SR Drawing #30/31-2/12-in",
+          "issue": "03_2019",
+          "sheet": "PDF1of2/printed6",
+          "units": "Separately printed inches andmm; NPS/DN nominal labels",
+          "inspection": "Actual sheet rendered and visually inspected. B axial face-to-face and K discchord atvalveface, all9B/Krows rechecked. Reference-only drawing requires order-specific ES drawing before fabrication.",
+          "missing": "Actual adjoining bores, order-specific tolerances, minimum acceptable installation margin and full disc sweep envelope not supplied; no billofmaterials for an actual assembly.",
+          "reuse": "Link only; no publisher drawing/table image redistributed, reproduction permission unknown."
+        },
+        "manufacturerInstruction": "BrayIOMcopyright2025,36pages,no separate revisionidentifier verified; actualp5/section3 visually inspected,p10-11/4.1read. Numerical chord/opening comparison remains separate from alignment and full-travel requirements. No generic gasket or hardware rule promoted from forum.",
+        "unitSource": {
+          "url": "https://www.nist.gov/pml/owm/si-units-length",
+          "edition": "PageupdatedSeptember19,2025;accessedDecember20",
+          "section": "FAQ metric redefinition ofinch",
+          "factor": "25.4mm/in exactly"
+        },
+        "originalContract": {
+          "kind": "Original research-only bounded comparison, not installation approval or production parser",
+          "inputs": "Left,right,K each carry positive ordered bounds,their own in/mm unit,documented-bound flag and actualvalveidentity. All workedbounds are TRAIN-V1synthetic values, not Bray tolerances or field measurements.",
+          "formula": "Normalize each interval to mm using25.4exactly. Lower=min(leftLower,rightLower)-KUpper;upper=min(leftUpper,rightUpper)-KLower. Compare strictly before rounding; lower>0 positive preliminary only,upper<=0 nonpositive throughout,otherwise hold touching/crossing.",
+          "evidence": "Unknownunits/dimensions prevent calculation. Undocumentedbounds and wrongvalveidentity remain holds alongside any known numeric margin. A documentaryflag/ID cannot authenticate the actual evidence. Zero positiveclearance is never assumed.",
+          "sourcePrecision": "3.57in calculates90.678mm; independentprinted91mm remains a separate source value, difference0.322mm. For invented91.44mmbore: converted-inchK margin0.762mm; usingpublished91mm gives0.44mm. Do not silently replace one source tuple, average them or use their difference as a manufacturing tolerance.",
+          "approval": false,
+          "limits": "Scalar nominal/interval arithmetic cannot establish radial running clearance, complete sweep, sealing, hardware, code rating or installation permission. B and K remain different datums; retain source unit/edition/dimension label. Exact order drawing and prescribed full travel stay required."
+        },
+        "spoolDrawingCrossCheck": {
+          "publisher": "FisheriesandMarineInstitute,MemorialUniversityofNewfoundland",
+          "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+          "drawing": "PS-036-B-12",
+          "job": "B401",
+          "revision": "0",
+          "dateAsPrinted": "11/05/07",
+          "sheet": "1of1/PDF12of19",
+          "units": "ft/in and bracketed decimalin; N.T.S.",
+          "inspection": "Image-only actualpage12 rendered and visually inspected: independentISOtrace/BOM gives4pipepieces,3elbows,2sliponflanges,0valves. This is not a Brayinstallationdrawing and supplies no adjacent valvebore. Cannot use its NPS3designation to fill NPS4bore evidence.",
+          "missing": "Controlling119.75/119.77span conflict and actualcut/end allowance evidence remain unresolved in existingB12record; no cutrelease or newdimensionapproved.",
+          "reuse": "Public original link only, no reproduction license verified; trainingexample, not jobapproval."
+        },
+        "community": {
+          "url": "https://www.eng-tips.com/threads/gasket-dimensions-for-wafer-type-check-valve-and-butterfly-valve.515489/",
+          "accessedOn": "2026-12-20",
+          "post": "mk3223,post4,January15,2024",
+          "reported": "Contributor cautions about disc interference at adjoining flange/gasket; exactBrayorder/bore/tolerance unknown.",
+          "check": "ManufacturerIOM corroborates chord/opening and fulltravel need; synthetic numeric/nonpositive and unit-rejection controls executed. Forumgasket/face recommendation not adopted. Attachments not reproduced."
+        },
+        "independentCheck": {
+          "command": "python3 /tmp/fabrication19-check.py",
+          "passed": 38,
+          "failed": 0,
+          "method": "ExactFraction per-input unit/interval comparison and independently evaluated Decimal example;9literalB/Ksource tuples visually rechecked; conversion/sourceprecision and drawingBOMscope checks. Trainingfixtures only.",
+          "checks": [
+            {
+              "name": "inches-positive",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "explicit-mixed-units",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "92.71",
+                    "92.71"
+                  ],
+                  "unit": "mm",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "all-mm-equivalent",
+              "input": {
+                "left": {
+                  "values": [
+                    "91.44",
+                    "91.44"
+                  ],
+                  "unit": "mm",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "92.71",
+                    "92.71"
+                  ],
+                  "unit": "mm",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "90.678",
+                    "90.678"
+                  ],
+                  "unit": "mm",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "zero-equality",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "nonpositive-throughout",
+                "marginMm": [
+                  "0",
+                  "0"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "nonpositive-throughout",
+                "marginMm": [
+                  "0",
+                  "0"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "negative-margin",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.50",
+                    "3.50"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "nonpositive-throughout",
+                "marginMm": [
+                  "-889/500",
+                  "-889/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "nonpositive-throughout",
+                "marginMm": [
+                  "-889/500",
+                  "-889/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "touching-zero",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.58",
+                    "3.62"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.56",
+                    "3.58"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "touching-or-crossing-hold",
+                "marginMm": [
+                  "0",
+                  "381/250"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "touching-or-crossing-hold",
+                "marginMm": [
+                  "0",
+                  "381/250"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "positive-bounds",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.59",
+                    "3.61"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.56",
+                    "3.58"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "127/500",
+                  "127/100"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "127/500",
+                  "127/100"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "swapped-sides",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-unit-left",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "unknown",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:unit"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:unit"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "undocumented-left",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": false,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "left:bound-evidence"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "left:bound-evidence"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "wrong-valve-left",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "OTHER"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "left:valve-identity"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "left:valve-identity"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-unit-right",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "unknown",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "right:unit"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "right:unit"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "undocumented-right",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": false,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "right:bound-evidence"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "right:bound-evidence"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "wrong-valve-right",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "OTHER"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "right:valve-identity"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "right:valve-identity"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-unit-K",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "unknown",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "K:unit"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "K:unit"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "undocumented-K",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": false,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "K:bound-evidence"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "K:bound-evidence"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "wrong-valve-K",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.60",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "OTHER"
+                }
+              },
+              "expected": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "K:valve-identity"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "positive-preliminary",
+                "marginMm": [
+                  "381/500",
+                  "381/500"
+                ],
+                "holds": [
+                  "K:valve-identity"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "known-shortfall-plus-evidence-hold",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.50",
+                    "3.50"
+                  ],
+                  "unit": "in",
+                  "documented": false,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "nonpositive-throughout",
+                "marginMm": [
+                  "-889/500",
+                  "-889/500"
+                ],
+                "holds": [
+                  "left:bound-evidence"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "nonpositive-throughout",
+                "marginMm": [
+                  "-889/500",
+                  "-889/500"
+                ],
+                "holds": [
+                  "left:bound-evidence"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-[None, '3.60']",
+              "input": {
+                "left": {
+                  "values": [
+                    null,
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-['NaN', '3.60']",
+              "input": {
+                "left": {
+                  "values": [
+                    "NaN",
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-['3.61', '3.59']",
+              "input": {
+                "left": {
+                  "values": [
+                    "3.61",
+                    "3.59"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-['0', '0']",
+              "input": {
+                "left": {
+                  "values": [
+                    "0",
+                    "0"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-[True, '3.60']",
+              "input": {
+                "left": {
+                  "values": [
+                    true,
+                    "3.60"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "right": {
+                  "values": [
+                    "3.65",
+                    "3.65"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                },
+                "K": {
+                  "values": [
+                    "3.57",
+                    "3.57"
+                  ],
+                  "unit": "in",
+                  "documented": true,
+                  "valve": "TRAIN-V1"
+                }
+              },
+              "expected": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "marginMm": [
+                  "None",
+                  "None"
+                ],
+                "holds": [
+                  "left:dimensions"
+                ],
+                "installationApproved": false
+              },
+              "passed": true
+            },
+            {
+              "name": "drawing-source-row-2",
+              "input": {
+                "source": "BrayPDF1/printed6",
+                "units": "in and mm, independently printed"
+              },
+              "expected": [
+                "2",
+                "1.62",
+                "41.2",
+                "1.32",
+                "34"
+              ],
+              "actual": [
+                "2",
+                "1.62",
+                "41.2",
+                "1.32",
+                "34"
+              ],
+              "passed": true
+            },
+            {
+              "name": "drawing-source-row-2-1/2",
+              "input": {
+                "source": "BrayPDF1/printed6",
+                "units": "in and mm, independently printed"
+              },
+              "expected": [
+                "2-1/2",
+                "1.75",
+                "44.5",
+                "1.91",
+                "49"
+              ],
+              "actual": [
+                "2-1/2",
+                "1.75",
+                "44.5",
+                "1.91",
+                "49"
+              ],
+              "passed": true
+            },
+            {
+              "name": "drawing-source-row-3",
+              "input": {
+                "source": "BrayPDF1/printed6",
+                "units": "in and mm, independently printed"
+              },
+              "expected": [
+                "3",
+                "1.75",
+                "44.5",
+                "2.55",
+                "65"
+              ],
+              "actual": [
+                "3",
+                "1.75",
+                "44.5",
+                "2.55",
+                "65"
+              ],
+              "passed": true
+            },
+            {
+              "name": "drawing-source-row-4",
+              "input": {
+                "source": "BrayPDF1/printed6",
+                "units": "in and mm, independently printed"
+              },
+              "expected": [
+                "4",
+                "2",
+                "50.8",
+                "3.57",
+                "91"
+              ],
+              "actual": [
+                "4",
+                "2",
+                "50.8",
+                "3.57",
+                "91"
+              ],
+              "passed": true
+            },
+            {
+              "name": "drawing-source-row-5",
+              "input": {
+                "source": "BrayPDF1/printed6",
+                "units": "in and mm, independently printed"
+              },
+              "expected": [
+                "5",
+                "2.12",
+                "54",
+                "4.63",
+                "118"
+              ],
+              "actual": [
+                "5",
+                "2.12",
+                "54",
+                "4.63",
+                "118"
+              ],
+              "passed": true
+            },
+            {
+              "name": "drawing-source-row-6",
+              "input": {
+                "source": "BrayPDF1/printed6",
+                "units": "in and mm, independently printed"
+              },
+              "expected": [
+                "6",
+                "2.12",
+                "54",
+                "5.45",
+                "138"
+              ],
+              "actual": [
+                "6",
+                "2.12",
+                "54",
+                "5.45",
+                "138"
+              ],
+              "passed": true
+            },
+            {
+              "name": "drawing-source-row-8",
+              "input": {
+                "source": "BrayPDF1/printed6",
+                "units": "in and mm, independently printed"
+              },
+              "expected": [
+                "8",
+                "2.5",
+                "63.5",
+                "7.45",
+                "189"
+              ],
+              "actual": [
+                "8",
+                "2.5",
+                "63.5",
+                "7.45",
+                "189"
+              ],
+              "passed": true
+            },
+            {
+              "name": "drawing-source-row-10",
+              "input": {
+                "source": "BrayPDF1/printed6",
+                "units": "in and mm, independently printed"
+              },
+              "expected": [
+                "10",
+                "2.5",
+                "63.5",
+                "9.53",
+                "242"
+              ],
+              "actual": [
+                "10",
+                "2.5",
+                "63.5",
+                "9.53",
+                "242"
+              ],
+              "passed": true
+            },
+            {
+              "name": "drawing-source-row-12",
+              "input": {
+                "source": "BrayPDF1/printed6",
+                "units": "in and mm, independently printed"
+              },
+              "expected": [
+                "12",
+                "3",
+                "76.2",
+                "11.47",
+                "291"
+              ],
+              "actual": [
+                "12",
+                "3",
+                "76.2",
+                "11.47",
+                "291"
+              ],
+              "passed": true
+            },
+            {
+              "name": "B-4in-exact-mm",
+              "input": {
+                "BIn": "2"
+              },
+              "expected": "50.8",
+              "actual": "50.8",
+              "passed": true
+            },
+            {
+              "name": "K-4in-exact-mm",
+              "input": {
+                "KIn": "3.57"
+              },
+              "expected": "90.678",
+              "actual": "90.678",
+              "passed": true
+            },
+            {
+              "name": "published-metric-K-not-exact-conversion",
+              "input": {
+                "publishedKmm": 91,
+                "convertedKmm": "90.678"
+              },
+              "expected": "0.322",
+              "actual": "0.322",
+              "passed": true
+            },
+            {
+              "name": "metric-label-margin-stays-distinct",
+              "input": {
+                "boreMm": "91.44",
+                "publishedKmm": "91"
+              },
+              "expected": "0.44",
+              "actual": "0.44",
+              "passed": true
+            },
+            {
+              "name": "independent-Decimal-inch-margin",
+              "input": {
+                "boreIn": "3.60",
+                "KIn": "3.57"
+              },
+              "expected": "0.762",
+              "actual": "0.762",
+              "passed": true
+            },
+            {
+              "name": "B12-material-list-not-valve-data",
+              "input": {
+                "independentISOTrace": [
+                  "06",
+                  "01",
+                  "05",
+                  "02",
+                  "05",
+                  "03",
+                  "05",
+                  "04",
+                  "06"
+                ]
+              },
+              "expected": [
+                4,
+                3,
+                2,
+                0
+              ],
+              "actual": [
+                4,
+                3,
+                2,
+                0
+              ],
+              "passed": true
+            }
+          ],
+          "script": "from fractions import Fraction as F\nfrom decimal import Decimal as D\nfrom pathlib import Path\nimport json,copy\nprior=json.loads(Path('/tmp/fabrication19-prior.json').read_text())\ndef bound(q,label,holds):\n if not isinstance(q,dict):holds.append(label+':missing');return None\n if q.get('unit') not in ['in','mm']:holds.append(label+':unit');return None\n if q.get('documented') is not True:holds.append(label+':bound-evidence')\n if q.get('valve')!='TRAIN-V1':holds.append(label+':valve-identity')\n try:\n  v=q['values']\n  if not isinstance(v,list) or len(v)!=2 or any(isinstance(x,bool) for x in v):raise ValueError()\n  a,b=map(F,v)\n  if not 0<a<=b:raise ValueError()\n except (ValueError,TypeError,KeyError,ZeroDivisionError):holds.append(label+':dimensions');return None\n factor=F('25.4') if q['unit']=='in' else F(1)\n return a*factor,b*factor\ndef screen(q):\n holds=[];a,b,k=[bound(q.get(key),key,holds) for key in ['left','right','K']]\n lo=hi=None;numeric='unknown'\n if a and b and k:\n  lo=min(a[0],b[0])-k[1];hi=min(a[1],b[1])-k[0]\n  numeric='positive-preliminary' if lo>0 else 'nonpositive-throughout' if hi<=0 else 'touching-or-crossing-hold'\n return dict(numeric=numeric,marginMm=[str(lo),str(hi)],holds=holds,installationApproved=False)\ndef B(a,b=None,unit='in'):return dict(values=[a,a if b is None else b],unit=unit,documented=True,valve='TRAIN-V1')\nbase=dict(left=B('3.60'),right=B('3.65'),K=B('3.57'))\nout=[]\ndef check(name,inputs,expected,actual):\n assert expected==actual,(name,expected,actual)\n out.append(dict(name=name,input=inputs,expected=expected,actual=actual,passed=True))\ndef case(name,q,numeric,margins,holds=[]):\n actual=screen(q);check(name,q,dict(numeric=numeric,marginMm=margins,holds=holds,installationApproved=False),actual)\ncase('inches-positive',base,'positive-preliminary',['381/500','381/500'])\nq=copy.deepcopy(base);q['right']=B('92.71',unit='mm');case('explicit-mixed-units',q,'positive-preliminary',['381/500','381/500'])\nq=copy.deepcopy(q);q['left']=B('91.44',unit='mm');q['K']=B('90.678',unit='mm');case('all-mm-equivalent',q,'positive-preliminary',['381/500','381/500'])\ncase('zero-equality',dict(base,left=B('3.57')),'nonpositive-throughout',['0','0'])\ncase('negative-margin',dict(base,left=B('3.50')),'nonpositive-throughout',['-889/500','-889/500'])\ncase('touching-zero',dict(base,left=B('3.58','3.62'),K=B('3.56','3.58')),'touching-or-crossing-hold',['0','381/250'])\ncase('positive-bounds',dict(base,left=B('3.59','3.61'),K=B('3.56','3.58')),'positive-preliminary',['127/500','127/100'])\ncase('swapped-sides',dict(base,right=base['left'],left=base['right']),'positive-preliminary',['381/500','381/500'])\nfor key in ['left','right','K']:\n q=copy.deepcopy(base);q[key]['unit']='unknown';case('missing-unit-'+key,q,'unknown',['None','None'],[key+':unit'])\n q=copy.deepcopy(base);q[key]['documented']=False;case('undocumented-'+key,q,'positive-preliminary',['381/500','381/500'],[key+':bound-evidence'])\n q=copy.deepcopy(base);q[key]['valve']='OTHER';case('wrong-valve-'+key,q,'positive-preliminary',['381/500','381/500'],[key+':valve-identity'])\nq=copy.deepcopy(base);q['left']['documented']=False;q['left']['values']=['3.50','3.50'];case('known-shortfall-plus-evidence-hold',q,'nonpositive-throughout',['-889/500','-889/500'],['left:bound-evidence'])\nfor vals in [[None,'3.60'],['NaN','3.60'],['3.61','3.59'],['0','0'],[True,'3.60']]:\n q=copy.deepcopy(base);q['left']['values']=vals;case('invalid-'+str(vals),q,'unknown',['None','None'],['left:dimensions'])\n# Literal source table tuples rechecked against actual Bray drawing1.\nliteral=[['2','1.62','41.2','1.32','34'],['2-1/2','1.75','44.5','1.91','49'],['3','1.75','44.5','2.55','65'],['4','2','50.8','3.57','91'],['5','2.12','54','4.63','118'],['6','2.12','54','5.45','138'],['8','2.5','63.5','7.45','189'],['10','2.5','63.5','9.53','242'],['12','3','76.2','11.47','291']]\nfor row,expected in zip(prior['dimensionRows'],literal):\n actual=[row['nps']]+[str(row[k]) for k in ['faceToFaceBIn','faceToFaceBMm','discChordKIn','discChordKMm']]\n check('drawing-source-row-'+row['nps'],{'source':'BrayPDF1/printed6','units':'in and mm, independently printed'},expected,actual)\ncheck('B-4in-exact-mm',{'BIn':'2'},'50.8',str(D('2')*D('25.4')))\ncheck('K-4in-exact-mm',{'KIn':'3.57'},'90.678',str(D('3.57')*D('25.4')))\ncheck('published-metric-K-not-exact-conversion',{'publishedKmm':91,'convertedKmm':'90.678'},'0.322',str(D(91)-D('90.678')))\ncheck('metric-label-margin-stays-distinct',{'boreMm':'91.44','publishedKmm':'91'},'0.44',str(D('91.44')-D('91')))\ncheck('independent-Decimal-inch-margin',{'boreIn':'3.60','KIn':'3.57'},'0.762',str((D('3.60')-D('3.57'))*D('25.4')))\ntrace=['06','01','05','02','05','03','05','04','06']\ncheck('B12-material-list-not-valve-data',{'independentISOTrace':trace},[4,3,2,0],[sum(x in ['01','02','03','04'] for x in trace),trace.count('05'),trace.count('06'),trace.count('valve')])\nPath('/tmp/fabrication19-results.json').write_text(json.dumps(out,indent=2)+'\\n')\nprint(str(len(out))+'/'+str(len(out))+' PASS')\n",
+          "reproduction": "Save full original target record without this added review as /tmp/fabrication19-prior.json, then run embeddedscript.",
+          "scriptSha256": "3c2cff37d2d3b591b87fc3e7b7361921a954e3f65588aa95811e1c1062039b59"
+        },
+        "coverage": "Seven-day roadmap/ledger/app review: valves173lastDecember17,stock184December18,support163December19,flange150thismorning. Prioritize least-recent pending valvevalidationgap; retain otherfamilies. Actualmainindex contains noBrayrecord-specific disc/boreconsumer. No Formulascard/appofflinefunctionality claimed.",
+        "preservation": {
+          "main": "053c44d178dfaf138faecdc70149c9e089fb8886",
+          "priorHead": "ce0ac6531aa6078083bb1d961e611ea759d1ef72",
+          "baseBlob": "a06392333c2377abd258f5b21d71cdf11638528f",
+          "currentMainRecordSnapshot": {
+            "id": "bray-30-31-nps4-disc-fit-201903",
+            "roadmapId": "P3-F-06",
+            "type": "Manufacturer drawing and field fit check",
+            "sourceUrl": "https://www.bray.com/docs/default-source/specifications/weights-dimensions/series-30-31-weights-dimensions.pdf#page=1",
+            "section": "PDF p. 1 (printed p. 6), NPS 4 / DN 100 rows and Series 30 Wafer and Series 31 Lug views, dimensions B and K.",
+            "edition": "Bray International SR Drawing #30/31-2/12-in, issue mark 03_2019.",
+            "verifiedOn": "2026-12-10",
+            "accessedOn": "2026-12-10",
+            "verificationStatus": "source-checked",
+            "applicability": "Standard Bray Series 30 wafer and Series 31 lug resilient-seated butterfly valves, NPS 4 (DN 100), from the identified reference drawing. Confirm exact ordered series, seat, facing and certified dimension drawing before spool fabrication or replacement.",
+            "units": {
+              "valveSize": "NPS in / DN mm (nominal designations)",
+              "faceToFace": "in / mm",
+              "discChord": "in / mm",
+              "boreAndMargin": "in in the worked example"
+            },
+            "dimensions": {
+              "nps": 4,
+              "dn": 100,
+              "faceToFaceBIn": 2,
+              "faceToFaceBMm": 50.8,
+              "discChordKIn": 3.57,
+              "discChordKMm": 91
+            },
+            "evidence": "On both plan views B spans the face-to-face thickness in the flow direction. K is identified by the sheet as the disc chord at the valve face. Use the nominal dimensions as two separate checks. Bray's installation manual, §§3–4, compares the fully open disc chord with the adjacent flange ID and calls for checking full rotation with the valve centered.",
+            "corroboration": [
+              "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5",
+              "https://www.bray.com/valves-actuators-controls/butterfly-valves/resilient-seated/series-30-31-resilient-seated-butterfly-valve"
+            ],
+            "fieldQuestion": "How much axial space does this specific 4 in butterfly valve occupy, and can the disc clear both adjoining bores?",
+            "fieldChecklist": [
+              "Identify the actual valve by series and size. Reserve nominal dimension B between the mating faces for the valve body. Confirm the required installed spacing, flange details and any sealing allowances from the approved drawing and applicable instructions.",
+              "Measure the smallest opening that the disc sees on each side, including restrictions at lining, flange throat or adjoining piping. Compare the smaller measured opening with dimension K in the same units. A zero or negative diametral difference fails the preliminary screen.",
+              "Check alignment and full disc travel with the valve centered under the applicable installation instructions. Also confirm flange compatibility, hardware and access for service. Equal nominal body length alone cannot approve a wafer-to-lug swap."
+            ],
+            "communityLead": {
+              "sourceUrl": "https://www.eng-tips.com/threads/gasket-dimensions-for-wafer-type-check-valve-and-butterfly-valve.515489/",
+              "section": "Post #4, 2024-01-15",
+              "observation": "Contributor mk3223 highlighted potential disc interference at an adjoining flange or gasket. This motivated the check. Bray's instructions control the listed models and any sealing decision."
+            },
+            "access": "Public two-sheet manufacturer PDF. Rendered and inspected PDF page 1 at readable resolution. The sheet marks the drawings as reference only and directs users to Bray ES drawings. No redistribution permission established; link to the original.",
+            "limitations": "No sheet tolerances, minimum installation margin, full disc sweep envelope, or order-specific bolt lengths established by this record. Worked bore values are original example inputs. Positive difference is a nominal diametral screen, with actual clearance dependent on alignment, tolerances and a full disc-travel check. Keep publisher-rounded millimetres at their stated precision.",
+            "readiness": "Source-linked identification and measurement card for review. No universal butterfly valve takeoff or swap approval.",
+            "workedTests": [
+              {
+                "description": "Convert B and K to the precision printed in the manufacturer metric table",
+                "input": {
+                  "faceToFaceIn": 2,
+                  "chordIn": 3.57,
+                  "mmPerIn": 25.4
+                },
+                "expected": [
+                  50.8,
+                  91
+                ],
+                "actual": [
+                  50.8,
+                  91
+                ],
+                "passed": true
+              },
+              {
+                "description": "Smallest adjacent bore minus K; only a strictly positive value clears the nominal screen",
+                "input": {
+                  "leftAndRightBoreIn": [
+                    [
+                      3.6,
+                      3.65
+                    ],
+                    [
+                      3.57,
+                      3.65
+                    ],
+                    [
+                      3.5,
+                      3.65
+                    ]
+                  ],
+                  "discChordIn": 3.57
+                },
+                "expected": {
+                  "differenceIn": [
+                    0.03,
+                    0,
+                    -0.07
+                  ],
+                  "passes": [
+                    true,
+                    false,
+                    false
+                  ]
+                },
+                "actual": {
+                  "differenceIn": [
+                    0.03,
+                    0,
+                    -0.07
+                  ],
+                  "passes": [
+                    true,
+                    false,
+                    false
+                  ]
+                },
+                "passed": true
+              }
+            ]
+          },
+          "scope": "All original173targetfields retained unchanged. All19unrelatedcurrentmain fabrication/mechanical records and backlog untouched. CurrentmainBray snapshot retained here to preserve every prior value; stalePRB12changes are not copied over currentreleasedB12evidence."
+        },
+        "originalChecklist": [
+          "Bind actualvalveidentity,sourceedition anddimensionlabel to each datum.",
+          "Record each measurement unit and source/bound evidence independently; normalize only after explicitunits.",
+          "Retain separately printed sourcevalues and calculatedconversions; compare before displayrounding.",
+          "Keep known shortfalls and evidenceholds visible; fulltravel/order-specific installation checks remain separate."
+        ],
+        "state": "Submitted research only; no merge/live/offline test. No app/control/cache/userrecord changes.",
+        "nextAction": "Integration reviews exactheadCI/currentmain/sourceapplicability before publication. Futureconsumer needs per-valueunits,sourceprecision,unknown/mismatchrejection,EndA/Bidentity and phoneoffline/save tests. Preserve allnominal/order/fulltravelholds."
+      },
+      "axialStackReview20261222": {
+        "roadmapId": "P3-F-06",
+        "verifiedOn": "2026-12-22",
+        "topicFamily": "Valve axial takeoff and end interfaces",
+        "fieldQuestion": "Which valve dimension occupies the axial span and may unknown sealing allowances be treated as zero?",
+        "selection": "Morning22 covered support spans. Seven-day coverage includes stocks, flange datums and valve bore rounding. Existing173 has no independent axial stack example. Repair this waiting valve handoff instead of adding a separate PR.",
+        "drawing": {
+          "publisher": "Bray International",
+          "sourceUrl": "https://www.bray.com/docs/default-source/specifications/weights-dimensions/series-30-31-weights-dimensions.pdf#page=1",
+          "designation": "SR Drawing #30/31-2/12-in",
+          "edition": "03_2019",
+          "sheet": "PDF1of2, printed6",
+          "units": "inches and separately published mm",
+          "inspected": "Actual reference drawing sheet inspected; dimensionB end points and NPS4 row compared.",
+          "applicability": "Standard Series30 wafer and31lug, NPS4/DN100 example. B=2.00in/50.8mm is the nominal axial dimension. K=3.57in is the disc chord, not an axial takeoff.",
+          "limits": "Reference drawing requires order-specific ES drawing confirmation. Installed seal compression, tolerances and actual adjoining flanges not established. No spool isometric or material list is part of this valve sheet.",
+          "reuse": "Link only; permission to redistribute original figures unverified."
+        },
+        "instructions": {
+          "sourceUrl": "https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf",
+          "edition": "Copyright2025,36pages,no revision identifier found",
+          "section": "PDF4 section2.2; PDF12 section4.2",
+          "inspected": "Actual selected sheets inspected.",
+          "finding": "Molded seat seals normally perform the gasket function. Section4.2 identifies conditional PTFE-seat/plastic-flange and sealing circumstances where a gasket may be needed. Exact seat/flange/approved installation controls the decision. No generic gasket thickness inferred."
+        },
+        "community": {
+          "sourceUrl": "https://www.eng-tips.com/threads/gasket-dimensions-for-wafer-type-check-valve-and-butterfly-valve.515489/",
+          "edition": "coolniks37, January15–18,2024, posts1,3,9",
+          "reported": "Asked about a12in wafer valve with unlike adjoining flange/expansion-joint faces and later reported supplier advice on gaskets.",
+          "disposition": "Reported interface uncertainty motivates preserving each end separately. It does not establish the Bray ordered construction or a universal gasket rule. No attachment reproduced."
+        },
+        "originalMethod": "For collinear terminal datums measured along one axis, remaining straight length=S-B-aA-aB. SpanS, nominal valveB and externally reviewed EndA/EndB allowances must use compatible datums and units. Unknown allowance is not zero. A gasket outside the span must not be subtracted again. The result is combined available straight length, not two individual cut marks.",
+        "example": {
+          "kind": "Original synthetic training assembly",
+          "spanIn": 36,
+          "valveBIn": 2,
+          "explicitlyReviewedEndAIn": 0,
+          "explicitlyReviewedEndBIn": 0,
+          "remainingStraightIn": 34,
+          "metricSpan": 914.4,
+          "metricB": 50.8,
+          "metricRemaining": 863.6
+        },
+        "assumptions": "Explicit zero allowances in the example are synthetic reviewed inputs, not inferred from the manual. No elbows, hubs or weld gaps assumed. Real cut marks need their locations and fitting takeoffs.",
+        "fieldChecklist": [
+          "Identify ordered series,size,seat and flange faces. Obtain the current certified drawing and applicable instructions.",
+          "Mark the two terminal datums and valve faces on a local sketch; keep axial B separate from chord K.",
+          "Record each end allowance with its source, unit and whether already included in the measured span. Keep unknowns unresolved.",
+          "Retain disc/bore and full-travel checks separately. Positive axial residual does not prove sealing, service rating or interchangeability."
+        ],
+        "workedTests": [
+          {
+            "input": "36in terminal span,2in valve,reviewed0 end allowances",
+            "expected": "34",
+            "actual": "34",
+            "passed": true
+          },
+          {
+            "input": "NPS4 B exact mm",
+            "expected": "254/5",
+            "actual": "254/5",
+            "passed": true
+          },
+          {
+            "input": "36in in mm",
+            "expected": "4572/5",
+            "actual": "4572/5",
+            "passed": true
+          },
+          {
+            "input": "metric residual independently",
+            "expected": "4318/5",
+            "actual": "4318/5",
+            "passed": true
+          },
+          {
+            "input": "34in residual to mm",
+            "expected": "4318/5",
+            "actual": "4318/5",
+            "passed": true
+          },
+          {
+            "input": "synthetic1/16in each independently reviewed allowance",
+            "expected": "271/8",
+            "actual": "271/8",
+            "passed": true
+          },
+          {
+            "input": "hypothetical additional allowances total",
+            "expected": "1/8",
+            "actual": "1/8",
+            "passed": true
+          },
+          {
+            "input": "End A allowance unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "End B allowance unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "both end allowances unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "body unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "zero cut length withheld",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "negative remaining length withheld",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "negative allowance rejected",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "arbitrary End A and B remain separate",
+            "expected": "541/16",
+            "actual": "541/16",
+            "passed": true
+          },
+          {
+            "input": "inverse reconstruction",
+            "expected": "36",
+            "actual": "36",
+            "passed": true
+          }
+        ],
+        "executablePython": "from fractions import Fraction as F\nfrom pathlib import Path\nimport json\ncases=[]\ndef check(name,want,actual):\n assert want==actual,(name,want,actual)\n cases.append(dict(input=name,expected=str(want),actual=str(actual),passed=True))\ndef remaining(span,body,a,b):\n if any(x is None for x in [span,body,a,b]):return None\n if any(x<0 for x in [span,body,a,b]) or body==0:return None\n v=span-body-a-b\n return v if v>0 else None\ncheck('36in terminal span,2in valve,reviewed0 end allowances',F(34),remaining(F(36),F(2),F(0),F(0)))\ncheck('NPS4 B exact mm',F('50.8'),F(2)*F('25.4'))\ncheck('36in in mm',F('914.4'),F(36)*F('25.4'))\ncheck('metric residual independently',F('863.6'),remaining(F('914.4'),F('50.8'),F(0),F(0)))\ncheck('34in residual to mm',F('863.6'),F(34)*F('25.4'))\ncheck('synthetic1/16in each independently reviewed allowance',F('33.875'),remaining(F(36),F(2),F(1,16),F(1,16)))\ncheck('hypothetical additional allowances total',F('.125'),F(1,16)+F(1,16))\ncheck('End A allowance unknown',None,remaining(F(36),F(2),None,F(0)))\ncheck('End B allowance unknown',None,remaining(F(36),F(2),F(0),None))\ncheck('both end allowances unknown',None,remaining(F(36),F(2),None,None))\ncheck('body unknown',None,remaining(F(36),None,F(0),F(0)))\ncheck('zero cut length withheld',None,remaining(F(2),F(2),F(0),F(0)))\ncheck('negative remaining length withheld',None,remaining(F(1),F(2),F(0),F(0)))\ncheck('negative allowance rejected',None,remaining(F(36),F(2),F(-1),F(0)))\ncheck('arbitrary End A and B remain separate',F('33.8125'),remaining(F(36),F(2),F(1,16),F(1,8)))\ncheck('inverse reconstruction',F(36),F('33.8125')+F(2)+F(1,16)+F(1,8))\nPath('review19/results.json').write_text(json.dumps(cases,indent=2))\nprint(len(cases),'PASS')\n",
+        "availability": "Research only. Main has a generic valve-length reference but no Bray-specific end-allowance consumer found. Integration owns any original sketch, linked calculator change and offline saved-mark tests.",
+        "openItems": "Certified ordered dimensions, actual span/datums, allowance evidence, sealing approval, tolerance and field fit remain unknown. Prior disc-clearance and unit-bound holds preserved."
+      }
     },
     {
       "id": "psi-16-air-01-r1-flange-hole-tally",
