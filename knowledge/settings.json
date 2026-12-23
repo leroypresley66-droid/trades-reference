@@ -15065,6 +15065,3630 @@
         "publicationState": "Reviewed release candidate only; final exact-headCI,expected-headmerge,push andpublic evidence belong to issue20. App/offline consumer held.",
         "nextAction": "After both finalCIlogs,refreshrefsandmerge with expectedSHA;verifypush/publicfiles. Futureindex requirespublication/AW-SRselection,visibleunknowns,strictrejection andphoneoffline/save tests. WeldingSettings,rotary,duty,reverse remainheld for missingoperatingdata."
       }
+    },
+    {
+      "id": "lincoln-ultracore71a85-045-allposition-c3126-202408",
+      "roadmapId": "P2-S-12",
+      "type": "Manufacturer FCAW-G paired operating points",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+      "edition": "C3.12.6 Issue 08/24",
+      "section": "PDF p. 1 product/gas; p. 2 .045 in All Positions block and note 5",
+      "accessedOn": "2026-12-21",
+      "verifiedOn": "2026-12-21",
+      "verificationStatus": "independently validated",
+      "applicability": "Lincoln Electric UltraCore 71A85 .045 in (1.1 mm nominal), mild steel FCAW-G, DCEP (DC+), 75–85% argon with balance CO2, 1 in (25 mm nominal) CTWD; six rows explicitly under All Positions. No joint, thickness, pass or vertical progression identified by the operating block.",
+      "units": "WFS in/min and m/min; voltage V; approximate current A; melt-off and deposited mass lb/h and kg/h; CTWD in and nominal mm; gas volume percent and CFH.",
+      "fieldQuestion": "Which .045 in UltraCore 71A85 rows are actually published for all positions, and does a forum's 1 in stickout mean the manufacturer's 1 in CTWD?",
+      "consumable": {
+        "manufacturer": "Lincoln Electric",
+        "product": "UltraCore 71A85",
+        "process": "FCAW-G",
+        "classification": [
+          "AWS A5.20/A5.20M:2005 E71T-1M-H8",
+          "E71T-9M-H8"
+        ],
+        "diameterIn": 0.045,
+        "diameterMmNominal": 1.1,
+        "polarity": "DCEP",
+        "shieldingGas": {
+          "argonPercent": {
+            "low": 75,
+            "high": 85
+          },
+          "balance": "CO2",
+          "publishedFlowCfh": {
+            "low": 40,
+            "high": 50
+          }
+        },
+        "position": "All Positions (source label)",
+        "progression": null,
+        "ctwdIn": 1,
+        "ctwdMmNominal": 25,
+        "transferMode": null
+      },
+      "publications": [
+        {
+          "key": "c110-202310",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=138",
+          "edition": "C1.10 Issue 10/23 (edition on PDF p. 658)",
+          "section": "PDF pp. 137–138 / printed D-32–D-33; .045 in All Positions block",
+          "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557"
+        },
+        {
+          "key": "c3126-202408",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+          "edition": "C3.12.6 Issue 08/24",
+          "section": "PDF p. 1 product/gas; p. 2 .045 in All Positions block and note 5",
+          "sha256": "b76fdfc267b471f50128f517b28f1b03f3b0d9311ea70452f7bf5274d27fefe4"
+        }
+      ],
+      "operatingPoints": [
+        {
+          "id": "uc71a85-045-all-175",
+          "wireFeedInMin": 175,
+          "wireFeedMMin": 4.4,
+          "voltageV": {
+            "low": 21,
+            "high": 26
+          },
+          "approximateCurrentA": 125,
+          "meltOffLbH": 4,
+          "meltOffKgH": 1.8,
+          "depositionLbH": 3.5,
+          "depositionKgH": 1.6,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 42,
+            "highSum": 52,
+            "low": 21,
+            "high": 26,
+            "commonOverlap": {
+              "low": 21,
+              "high": 26
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 21,
+                "high": 26
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 21,
+                "high": 26
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-250",
+          "wireFeedInMin": 250,
+          "wireFeedMMin": 6.4,
+          "voltageV": {
+            "low": 22,
+            "high": 27
+          },
+          "approximateCurrentA": 150,
+          "meltOffLbH": 5.7,
+          "meltOffKgH": 2.6,
+          "depositionLbH": 5,
+          "depositionKgH": 2.3,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 44,
+            "highSum": 54,
+            "low": 22,
+            "high": 27,
+            "commonOverlap": {
+              "low": 22,
+              "high": 27
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 22,
+                "high": 27
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 22,
+                "high": 27
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-300",
+          "wireFeedInMin": 300,
+          "wireFeedMMin": 7.6,
+          "voltageV": {
+            "low": 23,
+            "high": 28
+          },
+          "approximateCurrentA": 165,
+          "meltOffLbH": 6.8,
+          "meltOffKgH": 3.1,
+          "depositionLbH": 6,
+          "depositionKgH": 2.7,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 46,
+            "highSum": 56,
+            "low": 23,
+            "high": 28,
+            "commonOverlap": {
+              "low": 23,
+              "high": 28
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 23,
+                "high": 28
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 23,
+                "high": 28
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-350",
+          "wireFeedInMin": 350,
+          "wireFeedMMin": 8.9,
+          "voltageV": {
+            "low": 23,
+            "high": 29
+          },
+          "approximateCurrentA": 190,
+          "meltOffLbH": 8,
+          "meltOffKgH": 3.6,
+          "depositionLbH": 7,
+          "depositionKgH": 3.2,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 46,
+            "highSum": 58,
+            "low": 23,
+            "high": 29,
+            "commonOverlap": {
+              "low": 23,
+              "high": 29
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 23,
+                "high": 29
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 23,
+                "high": 29
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-400",
+          "wireFeedInMin": 400,
+          "wireFeedMMin": 10.2,
+          "voltageV": {
+            "low": 25,
+            "high": 30
+          },
+          "approximateCurrentA": 205,
+          "meltOffLbH": 9.1,
+          "meltOffKgH": 4.1,
+          "depositionLbH": 8,
+          "depositionKgH": 3.6,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 50,
+            "highSum": 60,
+            "low": 25,
+            "high": 30,
+            "commonOverlap": {
+              "low": 25,
+              "high": 30
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 25,
+                "high": 30
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 25,
+                "high": 30
+              }
+            }
+          ]
+        },
+        {
+          "id": "uc71a85-045-all-450",
+          "wireFeedInMin": 450,
+          "wireFeedMMin": 11.4,
+          "voltageV": {
+            "low": 26,
+            "high": 31
+          },
+          "approximateCurrentA": 225,
+          "meltOffLbH": 10.3,
+          "meltOffKgH": 4.7,
+          "depositionLbH": 9,
+          "depositionKgH": 4.1,
+          "publishedEfficiencyPercent": {
+            "low": 86,
+            "high": 88
+          },
+          "publicationKeys": [
+            "c110-202310",
+            "c3126-202408"
+          ],
+          "calculatedVoltageAverage": {
+            "label": "Calculated average",
+            "unit": "V",
+            "count": 2,
+            "lowSum": 52,
+            "highSum": 62,
+            "low": 26,
+            "high": 31,
+            "commonOverlap": {
+              "low": 26,
+              "high": 31
+            }
+          },
+          "sourceRanges": [
+            {
+              "publicationKey": "c110-202310",
+              "voltageV": {
+                "low": 26,
+                "high": 31
+              }
+            },
+            {
+              "publicationKey": "c3126-202408",
+              "voltageV": {
+                "low": 26,
+                "high": 31
+              }
+            }
+          ]
+        }
+      ],
+      "unreported": {
+        "joint": null,
+        "thickness": null,
+        "pass": null,
+        "travelSpeed": null,
+        "dutyCycle": null,
+        "rotaryDiameter": null,
+        "verticalProgression": null
+      },
+      "evidence": "Both dated original publisher tables were visually inspected. Six rows and each paired voltage interval, approximate current, melt-off and deposition value match. Count each of these two distinct publications once; preserve equal repeated ranges across editions. Voltage endpoint means are calculated separately per exact WFS row. Single approximate currents and isolated mass/feed values are not averaged into new ranges; no global low/high envelope, interpolation, pair synthesis or equipment setpoint.",
+      "extensionCheck": {
+        "sourceNote": "Note 5 estimates ESO by subtracting 1/4 in (6.0 mm) from CTWD.",
+        "ctwdIn": 1,
+        "estimatedEsoIn": 0.75,
+        "metricPrintedCalculationMm": 19,
+        "exactImperialConversionMm": 19.05,
+        "limitation": "The source uses rounded nominal 25/6 mm counterparts. ESO is an estimate and not a synonym for CTWD."
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=7923",
+        "edition": "castweldsolutions, August 5, 2015, 3:46 pm as displayed",
+        "section": "Second post, three UltraCore 71A85 examples",
+        "reported": "Contributor listed .045 UltraCore 71A85, C25 and 1 in stickout with 175 IPM/21–26 V, 250/22–27 and 300/23–28. Their separate starting example 20 V/200 IPM is a field observation, not a published row.",
+        "independentResult": "All three quoted voltage/WFS pairs match the two manufacturer publications. The contributor's extension wording is ambiguous. Do not adopt it as 1 in ESO: source CTWD is 1 in, estimated ESO 3/4 in. No forum values qualify settings or establish progression."
+      },
+      "conflicts": [
+        {
+          "description": "Both dated publications' mechanical/composition note 4 says As-Welded with 100% CO2, while product and operating blocks explicitly say 75–85% Ar/balance CO2.",
+          "handling": "Preserve the source discrepancy. No mechanical qualification or 100% CO2 operating guidance is extracted; the selected operating blocks do not refer to note 4."
+        },
+        {
+          "description": "An undated two-page batch extract, printed pp. 346–347, https://ch-delivery.lincolnelectric.com/api/public/content/25379af603ca4a01a646456274f138f2?v=2d4b3cc8 , prints C-class headers but M-class conformance tables, omits the all-position/F&H split and gives different .045 currents at 500/550/600 IPM (245/265/280 A vs dated 215/230/245 A).",
+          "handling": "Discovery source only, excluded from averages and usable settings; edition unknown. Six selected lower rows agree numerically but the extract does not establish comparable positional conditions. Do not count this copy as a third publication."
+        }
+      ],
+      "limitations": "Typical manufacturer operating data are reference values, not a qualified WPS or evidence of welder qualification. Approximate current is not measured current. No inference to generic E71T-1, other products, diameter, DCEN, pure CO2/argon, different CTWD or unspecified progression. 500–600 IPM is outside the selected all-position group. Maintain the WPS limit and user-entered values. No travel, duty, heat-input or rotary recommendation without additional inputs. Printed rounded unit pairs can yield slightly different ratios; retain both.",
+      "readiness": "December21 position-group source/consumer repair submitted in reused179; supplementaryF&H rows remain separate from six all-position rows/averages. Missing or mismatched position/CTWD and475IPM published-row inference stay held; not merged/live/app/offline tested.",
+      "workedTests": [
+        {
+          "description": "175 IPM to published 0.1 m/min precision",
+          "input": {
+            "inMin": 175
+          },
+          "expected": 4.4,
+          "actual": 4.4,
+          "passed": true
+        },
+        {
+          "description": "400 IPM to published 0.1 m/min precision",
+          "input": {
+            "inMin": 400
+          },
+          "expected": 10.2,
+          "actual": 10.2,
+          "passed": true
+        },
+        {
+          "description": "400 IPM row deposited mass conversion, printed kg/h",
+          "input": {
+            "lbH": 8
+          },
+          "expected": 3.6,
+          "actual": 3.6,
+          "passed": true
+        },
+        {
+          "description": "CTWD to estimated ESO using source imperial note",
+          "input": {
+            "ctwdIn": 1,
+            "deductionIn": 0.25
+          },
+          "expected": 0.75,
+          "actual": 0.75,
+          "passed": true
+        },
+        {
+          "description": "Repeated voltage lows across distinct 2023 and 2024 publications retain equal weights at 400 IPM",
+          "input": {
+            "lows": [
+              25,
+              25
+            ],
+            "count": 2
+          },
+          "expected": 25,
+          "actual": 25,
+          "passed": true
+        },
+        {
+          "description": "Repeated voltage highs at 400 IPM",
+          "input": {
+            "highs": [
+              30,
+              30
+            ],
+            "count": 2
+          },
+          "expected": 30,
+          "actual": 30,
+          "passed": true
+        },
+        {
+          "description": "Forum first three published pairs independently matched",
+          "input": {
+            "reported": [
+              [
+                175,
+                21,
+                26
+              ],
+              [
+                250,
+                22,
+                27
+              ],
+              [
+                300,
+                23,
+                28
+              ]
+            ]
+          },
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        {
+          "description": "500 IPM has zero matching rows in the selected all-position group; reject lookup",
+          "input": {
+            "requestedInMin": 500,
+            "selectedRowsInMin": [
+              175,
+              250,
+              300,
+              350,
+              400,
+              450
+            ]
+          },
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        }
+      ],
+      "review20261217": {
+        "objective": "P2-S-12 breadth: repair existing UltraCore 71A85 handoff #179 with an explicit mass-basis contract to prevent applying deposition efficiency twice.",
+        "source": {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+          "edition": "C3.12.6 Issue 08/24",
+          "accessedOn": "2026-12-17",
+          "locator": "Actual PDF p2 selected mass-column headings and six .045-inch All Positions rows; p1 applicability and p2 note5/footer",
+          "method": "Original publisher PDF opened and actual p2 screenshot inspected. Prior 2023 catalog evidence preserved, not claimed newly reverified."
+        },
+        "massBasis": {
+          "meltOff": "Published electrode melt-off mass rate; keep its source column separate from deposited mass.",
+          "deposition": "Published deposited-mass rate; use directly in conditional deposited-mass arithmetic. Do not multiply it by deposition efficiency a second time.",
+          "efficiency": "Retain the publisher's 86–88 percent interval independently. Ratios of rounded source columns are calculated illustrations, not replacement published efficiency values or additional averaging members.",
+          "rounding": "Original compatibility hypothesis: each one-decimal mass value represents a nearest-rounding interval of plus/minus0.05 in its own mass-rate unit. Ratio extrema use low deposit/high melt and high deposit/low melt. Check overlap with the published efficiency interval. This is not manufacturer process uncertainty or an acceptance tolerance."
+        },
+        "trainingExample": {
+          "inputs": "Original synthetic one-minute arc-on at the exact 300IPM row; source melt-off6.8lb/h and deposition6.0lb/h. No machine duty allowance inferred.",
+          "expectedActual": "25ft wire, 0.1lb deposited and17/150lb melt-off. Erroneously multiplying already-deposited0.1lb by hypothetical0.87 efficiency yields0.087lb, a13percent undercount.",
+          "limits": "Use actual arc-on time, not elapsed setup/cleaning time. No density, solid-wire mass, slag/spatter allocation, weld volume, speed, current estimate, qualification or production yield inferred."
+        },
+        "independentChecks": {
+          "count": 23,
+          "result": "23/23 PASS",
+          "command": "python inline (embedded reproduction)",
+          "script": "from fractions import Fraction as F\nimport json\nrows=[[175,4,3.5,1.8,1.6],[250,5.7,5,2.6,2.3],[300,6.8,6,3.1,2.7],[350,8,7,3.6,3.2],[400,9.1,8,4.1,3.6],[450,10.3,9,4.7,4.1]]\nexpected=[[175,4,3.5,1.8,1.6],[250,5.7,5,2.6,2.3],[300,6.8,6,3.1,2.7],[350,8,7,3.6,3.2],[400,9.1,8,4.1,3.6],[450,10.3,9,4.7,4.1]]\nout=[]\nfor actual,want in zip(rows,expected):\n out.append(dict(case=\"source mass tuple \"+str(actual[0]),expected=want,actual=actual,passed=actual==want))\n for label,m,d in [(\"imperial\",actual[1],actual[2]),(\"metric\",actual[3],actual[4])]:\n  m,d=F(str(m)),F(str(d));q=F(\"0.05\")\n  low=(d-q)/(m+q)*100;high=(d+q)/(m-q)*100\n  overlap=max(low,F(86))<min(high,F(88))\n  out.append(dict(case=str(actual[0])+\" \"+label+\" rounding compatibility\",centerPercent=float(d/m*100),ratioLow=float(low),ratioHigh=float(high),expected=True,actual=overlap,passed=overlap))\ntraining=[(\"wire ft\",F(300)/12,F(25)),(\"deposit lb\",F(6)/60,F(1,10)),(\"melt-off lb\",F(\"6.8\")/60,F(17,150)),(\"wrong double-efficiency lb\",F(6)/60*F(\"0.87\"),F(87,1000)),(\"relative undercount\",1-F(\"0.087\")/F(\"0.1\"),F(13,100))]\nfor name,actual,want in training:\n out.append(dict(case=name,expected=str(want),actual=str(actual),passed=actual==want))\nprint(json.dumps(dict(passed=sum(x[\"passed\"] for x in out),total=len(out),results=out)))\nassert len(out)==23 and all(x[\"passed\"] for x in out)\n"
+        },
+        "community": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=7923",
+          "accessedOn": "2026-12-17",
+          "locator": "castweldsolutions, August5,2015,3:46pm",
+          "result": "Original post reopened. Its three quoted WFS/voltage pairs remain manufacturer-comparable, but stickout wording and progression remain unresolved. No contributor mass, efficiency or duty evidence was reported; none added to calculations."
+        },
+        "integrationHandoff": "Future offline index or conditional mass/planning consumers must label electrode melt-off versus deposited mass, preserve inputs and original columns, reject double efficiency, and require exact applicability and actual arc-on time. No app consumer implemented or tested here. Keep all prior source conflicts, averaged voltage provenance and progression/extension holds."
+      },
+      "readiness20261217": "Integration handoff for exact offline index and Welding Settings comparison with gas/diameter/polarity/CTWD/position checks; require progression review for vertical use. Six voltage averages with count/source ranges/overlap visible. Keep source conflicts visible. Rotary/deposition estimates require explicit operator inputs and independent checks; no duty or automatic speed/current inference.",
+      "extensionReview20261219": {
+        "roadmapId": "P2-S-12",
+        "slotPurpose": "breadth",
+        "topicFamily": "Manual FCAW-G gun extension measurement and applicability",
+        "fieldQuestion": "Does reported 1-inch stickout identify the published 1-inch CTWD setup, and what must a lookup hold when the datum or extension is unknown?",
+        "selection": "Morning05 served stainless CORE-BRIGHT rounding171. Recent settings breadth covered stainless GMAW196 and metal-core158; this existing mild-steel FCAW179 handoff was last reviewed December17 for mass basis. The new objective closes its extension-measurement validation gap, not a repeat of mass calculations or a new product.",
+        "sourceAccess": [
+          {
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+            "edition": "C3.12.6 Issue08/24",
+            "section": "PDF1 applicability; actual PDF2 .045-inch All Positions CTWD column, note5 and issue footer",
+            "accessedOn": "2026-12-19",
+            "pageCount": 2,
+            "sha256": "b76fdfc267b471f50128f517b28f1b03f3b0d9311ea70452f7bf5274d27fefe4",
+            "method": "Original publisher web PDF plus direct download; actual page2 rendered and visually inspected. Byte hash matches retained2024 sheet. Existing2023 catalog remains historical evidence, not newly re-opened or counted as another publication."
+          },
+          {
+            "url": "https://www.millerwelds.com/en-us/resources/knowledge-hub/welding-basics/what-are-stickout-electrode-extension-and-contact-tip-to-work-distance",
+            "publisher": "Miller Electric",
+            "edition": "Posted November8,2024",
+            "section": "Defining key terms; linked chart1 illustration",
+            "accessedOn": "2026-12-19",
+            "result": "Manufacturer explanation distinguishes contact-tip electrode extension, nozzle-referenced stickout and CTWD. Used for terminology only, not UltraCore settings or verification of the exact AWS edition."
+          }
+        ],
+        "sourceDiagram": {
+          "publisher": "Miller Electric",
+          "url": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/a64a8a-chart1.jpg",
+          "parentArticleDate": "2024-11-08",
+          "drawingNumber": null,
+          "revision": null,
+          "sheet": null,
+          "units": "Unscaled explanatory illustration; no numeric dimensions supplied",
+          "accessedOn": "2026-12-19",
+          "actualImageInspected": true,
+          "applicability": "Terminology/endpoint illustration; not an equipment installation or dimensioned manufacturing drawing. Independent numeric check uses original hypothetical coordinates below.",
+          "reuse": "Link only; image redistribution terms not established. No publisher image reproduced in register."
+        },
+        "measurementContract": {
+          "ctwd": "Contact-tip end to work surface; identify both endpoints. A nozzle-to-work distance is a different measurement when the tip is recessed or protruding.",
+          "electrodeExtension": "Contact-tip end to where wire melts off; distinct from CTWD during an arc.",
+          "visibleStickout": "Miller article uses nozzle end to where wire melts off. Preserve a contributor's actual wording; do not silently map ambiguous stickout to either CTWD or electrode extension.",
+          "manufacturerEstimate": "The UltraCore sheet estimates ESO = CTWD minus1/4inch (nominal6.0mm). This is an estimate, not a measured universal arc length. Do not invert it to claim a verified CTWD setup from an ESO-only report.",
+          "nominalUnits": "Source CTWD1inch/25mm and deduction1/4inch/6mm are printed nominal pairs. Imperial estimate0.75inch converts exactly to19.05mm; source nominal subtraction25−6=19mm. Difference0.05mm is not a manufacturer tolerance.",
+          "lookupGate": "Require explicit applicable CTWD evidence and original conditions. Ambiguous stickout, nozzle distance, ESO-only or inferred CTWD stays held. Passing the extension screen alone supplies no operating approval, vertical progression or qualification.",
+          "originalFieldChecklist": [
+            "Record product/diameter/gas/polarity, position/progression and applicable WPS.",
+            "State the measurement name, units and both physical endpoints; distinguish contact tip from nozzle.",
+            "Retain actual CTWD evidence separately from any estimated ESO and nominal unit display.",
+            "Keep unknown or conflicting measurement evidence visible; do not auto-fill equipment settings from a forum example."
+          ]
+        },
+        "originalGeometryExample": {
+          "axis": "Straight, collinear training geometry normal to a flat work surface at coordinate0; coordinates in inches, not to scale and not a welding instruction.",
+          "inputs": "Contact-tip coordinate1, nozzle0.875 (tip recessed1/8inch behind nozzle), wire/arc endpoint0.25.",
+          "expectedActual": "CTWD1; electrode extension0.75; nozzle-referenced visible extension0.625. With a flush tip, visible extension equals electrode extension0.75, while CTWD remains1.",
+          "limits": "No live measurement, gun angle, equipment setup, universal arc length, current prediction or weld qualification inferred."
+        },
+        "independentChecks": {
+          "passed": 25,
+          "failed": 0,
+          "checks": [
+            {
+              "name": "recessed tip CTWD",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "0.875",
+                "arc": "0.25"
+              },
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "name": "recessed tip electrode extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "0.875",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "recessed tip nozzle-referenced visible extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "0.875",
+                "arc": "0.25"
+              },
+              "expected": "5/8",
+              "actual": "5/8",
+              "passed": true
+            },
+            {
+              "name": "flush tip CTWD",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "name": "flush tip electrode extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "flush tip nozzle-referenced visible extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "protruding tip CTWD",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1.125",
+                "arc": "0.25"
+              },
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "name": "protruding tip electrode extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1.125",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "protruding tip nozzle-referenced visible extension",
+              "inputs": {
+                "tip": "1",
+                "nozzle": "1.125",
+                "arc": "0.25"
+              },
+              "expected": "7/8",
+              "actual": "7/8",
+              "passed": true
+            },
+            {
+              "name": "one-inch nozzle-to-work with recessed tip CTWD",
+              "inputs": {
+                "tip": "1.125",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "9/8",
+              "actual": "9/8",
+              "passed": true
+            },
+            {
+              "name": "one-inch nozzle-to-work with recessed tip electrode extension",
+              "inputs": {
+                "tip": "1.125",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "7/8",
+              "actual": "7/8",
+              "passed": true
+            },
+            {
+              "name": "one-inch nozzle-to-work with recessed tip nozzle-referenced visible extension",
+              "inputs": {
+                "tip": "1.125",
+                "nozzle": "1",
+                "arc": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "one-inch electrode extension plus assumed arc",
+              "inputs": {
+                "electrodeExtensionIn": "1",
+                "assumedArcIn": "0.25"
+              },
+              "expected": "5/4",
+              "actual": "5/4",
+              "passed": true
+            },
+            {
+              "name": "one-inch visible extension with recessed tip and assumed arc",
+              "inputs": {
+                "visibleIn": "1",
+                "recessIn": "0.125",
+                "assumedArcIn": "0.25"
+              },
+              "expected": "11/8",
+              "actual": "11/8",
+              "passed": true
+            },
+            {
+              "name": "source note imperial estimate",
+              "inputs": {
+                "ctwdIn": 1,
+                "deductionIn": "0.25"
+              },
+              "expected": "3/4",
+              "actual": "3/4",
+              "passed": true
+            },
+            {
+              "name": "exact imperial estimate to mm",
+              "inputs": {
+                "esoIn": "0.75",
+                "mmPerIn": "25.4"
+              },
+              "expected": "381/20",
+              "actual": "381/20",
+              "passed": true
+            },
+            {
+              "name": "source nominal metric calculation",
+              "inputs": {
+                "ctwdNominalMm": 25,
+                "deductionNominalMm": 6
+              },
+              "expected": "19",
+              "actual": "19",
+              "passed": true
+            },
+            {
+              "name": "nominal difference is not tolerance",
+              "inputs": {
+                "exactMm": "19.05",
+                "nominalMm": 19
+              },
+              "expected": "1/20",
+              "actual": "1/20",
+              "passed": true
+            },
+            {
+              "name": "explicit CTWD",
+              "inputs": {
+                "kind": "CTWD",
+                "value": "1",
+                "provenance": "contact-tip-to-work measurement"
+              },
+              "expected": "extension screen only",
+              "actual": "extension screen only",
+              "passed": true
+            },
+            {
+              "name": "ambiguous forum stickout",
+              "inputs": {
+                "kind": "stickout",
+                "value": "1",
+                "provenance": "reported"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "explicit ESO",
+              "inputs": {
+                "kind": "electrode extension",
+                "value": "1",
+                "provenance": "measured"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "nozzle distance",
+              "inputs": {
+                "kind": "nozzle-to-work",
+                "value": "1",
+                "provenance": "measured"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "unknown datum",
+              "inputs": {
+                "kind": null,
+                "value": "1",
+                "provenance": "measured"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "note-derived CTWD",
+              "inputs": {
+                "kind": "CTWD",
+                "value": "1",
+                "provenance": "inverted estimate"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            },
+            {
+              "name": "missing CTWD",
+              "inputs": {
+                "kind": "CTWD",
+                "value": null,
+                "provenance": "contact-tip-to-work measurement"
+              },
+              "expected": "hold extension evidence",
+              "actual": "hold extension evidence",
+              "passed": true
+            }
+          ],
+          "command": "python /tmp/uc17-check.py",
+          "script": "from fractions import Fraction as F\nimport json\nout=[]\ndef check(name,expected,actual,inputs):\n    good=expected==actual\n    out.append(dict(name=name,inputs=inputs,expected=str(expected),actual=str(actual),passed=good))\n    assert good,(name,expected,actual)\n# Coordinate axis normal to a flat training work surface, work=0; dimensions in inches.\nfor name,tip,nozzle,arc,want in [\n ('recessed tip','1','0.875','0.25',['1','0.75','0.625']),\n ('flush tip','1','1','0.25',['1','0.75','0.75']),\n ('protruding tip','1','1.125','0.25',['1','0.75','0.875']),\n ('one-inch nozzle-to-work with recessed tip','1.125','1','0.25',['1.125','0.875','0.75'])]:\n    for label,expected,actual in zip(['CTWD','electrode extension','nozzle-referenced visible extension'],want,[F(tip),F(tip)-F(arc),F(nozzle)-F(arc)]):\n        check(name+' '+label,F(expected),actual,dict(tip=tip,nozzle=nozzle,arc=arc))\ncheck('one-inch electrode extension plus assumed arc',F('1.25'),F(1)+F('0.25'),{'electrodeExtensionIn':'1','assumedArcIn':'0.25'})\ncheck('one-inch visible extension with recessed tip and assumed arc',F('1.375'),F(1)+F('0.125')+F('0.25'),{'visibleIn':'1','recessIn':'0.125','assumedArcIn':'0.25'})\ncheck('source note imperial estimate',F('0.75'),F(1)-F('0.25'),{'ctwdIn':1,'deductionIn':'0.25'})\ncheck('exact imperial estimate to mm',F('19.05'),F('0.75')*F('25.4'),{'esoIn':'0.75','mmPerIn':'25.4'})\ncheck('source nominal metric calculation',F(19),F(25)-F(6),{'ctwdNominalMm':25,'deductionNominalMm':6})\ncheck('nominal difference is not tolerance',F('0.05'),F('19.05')-F(19),{'exactMm':'19.05','nominalMm':19})\ndef gate(kind,value,provenance):\n    return 'extension screen only' if kind=='CTWD' and str(value)=='1' and provenance=='contact-tip-to-work measurement' else 'hold extension evidence'\nfor label,k,v,p,e in [\n ('explicit CTWD','CTWD','1','contact-tip-to-work measurement','extension screen only'),\n ('ambiguous forum stickout','stickout','1','reported','hold extension evidence'),\n ('explicit ESO','electrode extension','1','measured','hold extension evidence'),\n ('nozzle distance','nozzle-to-work','1','measured','hold extension evidence'),\n ('unknown datum',None,'1','measured','hold extension evidence'),\n ('note-derived CTWD','CTWD','1','inverted estimate','hold extension evidence'),\n ('missing CTWD','CTWD',None,'contact-tip-to-work measurement','hold extension evidence')]:\n    check(label,e,gate(k,v,p),dict(kind=k,value=v,provenance=p))\njson.dump(dict(passed=len(out),failed=0,checks=out),open('/tmp/uc17-results.json','w'),indent=2)\nprint(json.dumps(dict(passed=len(out),failed=0)))\n",
+          "method": "Separately entered exact Fraction expectations for12 coordinate differences,6 additional geometry/unit checks and7 measurement-evidence controls. No intermediate rounding.",
+          "scope": "Original research geometry and reference-screen checks; no app implementation or browser test."
+        },
+        "communityAccess": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=7923",
+          "accessedOn": "2026-12-19",
+          "contributor": "castweldsolutions",
+          "date": "2015-08-05 15:46 as displayed",
+          "section": "Second post",
+          "reported": "Contributor reports .045UltraCore71A85/C25 with1-inch stickout and three WFS/voltage pairs. No contact-tip/nozzle datum or measured arc length is supplied.",
+          "check": "Source estimate with1-inch CTWD produces0.75-inch ESO. Treating the forum number as1-inch ESO instead would give1.25-inch CTWD under the estimate, not the same setup. The report remains ambiguous; no forum qualification, progression or setting promoted."
+        },
+        "existingConsumerAudit": {
+          "method": "Actual main helper isolated in Node vm; no DOM/browser execution",
+          "confirmedExtensionGaps": 3,
+          "cases": [
+            {
+              "name": "missing CTWD",
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "volts": 25,
+                "wfs": 300
+              },
+              "intendedHoldResult": null,
+              "observedDepositionLbH": 6,
+              "gap": true
+            },
+            {
+              "name": "explicit 0.75 inch CTWD",
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "volts": 25,
+                "wfs": 300,
+                "ctwdIn": 0.75
+              },
+              "intendedHoldResult": null,
+              "observedDepositionLbH": 6,
+              "gap": true
+            },
+            {
+              "name": "one inch ESO only",
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "volts": 25,
+                "wfs": 300,
+                "extensionKind": "ESO",
+                "extensionIn": 1
+              },
+              "intendedHoldResult": null,
+              "observedDepositionLbH": 6,
+              "gap": true
+            }
+          ],
+          "baseMain": "006b90692b99f8fc20607d3ce7aee2bf3ac99bc7",
+          "location": "index.html ultraCoreDeposition and observedTravel; wire-charts.js UltraCore entry",
+          "command": "node /tmp/uc17-app-audit.cjs",
+          "script": "const fs=require('fs'),vm=require('vm');\nconst text=fs.readFileSync('index.html','utf8');\nconst start=text.indexOf('const ultraCoreRates ='),end=text.indexOf('const nonFeedProcesses',start);\nconst ctx={}; vm.createContext(ctx);vm.runInContext(text.slice(start,end)+'\\nthis.lookup=ultraCoreDeposition;',ctx);\nconst base={product:'UltraCore71A85',wire:'E71T-1M',wireDia:.045,gas:'c25',polarity:'DCEP',process:'FCAW-G',modelArea:.1,volts:25,wfs:300};\nconst cases=[['missing CTWD',base],['explicit 0.75 inch CTWD',{...base,ctwdIn:.75}],['one inch ESO only',{...base,extensionKind:'ESO',extensionIn:1}]];\nconst result=cases.map(([name,input])=>({name,input,intendedHoldResult:null,observedDepositionLbH:ctx.lookup(input),gap:ctx.lookup(input)!==null}));\nif(!result.every(x=>x.observedDepositionLbH===6))throw Error('Unexpected app behavior; re-review');\nfs.writeFileSync('/tmp/uc17-app-results.json',JSON.stringify({method:'Actual main helper isolated in Node vm; no DOM/browser execution',confirmedExtensionGaps:result.length,cases:result},null,2));\nconsole.log(JSON.stringify(result.map(x=>({name:x.name,intended:x.intendedHoldResult,actual:x.observedDepositionLbH,gap:x.gap}))));\n",
+          "interpretation": "The current estimator explicitly says it assumes1-inch CTWD. Its helper does not read extension evidence; injected missing/0.75inch-CTWD/1inch-ESO inputs all return6lb/h at300IPM/25V. These are3confirmed gaps against the proposed explicit-evidence gate, not3passing rejection tests or a browser/UI defect reproduction.",
+          "nextAction": "Integration review should add explicit CTWD evidence handling or keep the result visibly conditional and unavailable as an exact-match recommendation when extension is unknown/mismatched. Preserve all inputs/saves; test positive/missing/mismatched/nozzle/ESO cases offline on phone. Research does not edit app/control files."
+        },
+        "preservation": {
+          "main": "006b90692b99f8fc20607d3ce7aee2bf3ac99bc7",
+          "priorPRHead": "2f64999481e82b8fad10121685757e65361bd493",
+          "scope": "All25main settings records and4backlog entries retained; every prior179field except verifiedOn/readiness unchanged, prior readiness retained. Both publications, all6points/averages, conflicts, user observations and December17mass checks preserved."
+        },
+        "readiness": "Submitted source-backed repair only; no new average membership, product settings, app functionality, release or offline/physical-device claim. Existing consumer assumptions and measurement gaps remain explicitly open.",
+        "nextAction": "03/22 consumables integration reviews the existing179head and source, reads both exact-head CI logs and addresses the extension assumption in its owned app workflow. Preserve earlier160source hold and older eligible handoffs; do not duplicate PR179.",
+        "reuse": "Original geometry, checklist and checks; direct links to manufacturer sources/diagram and community post. No third-party table, image or drawing copied."
+      },
+      "positionBoundaryReview20261221": {
+        "roadmapId": "P2-S-12",
+        "slotPurpose": "depth",
+        "topicFamily": "FCAW-G position-specific source applicability",
+        "fieldQuestion": "Can an all-position product label make the500–600IPM flat/horizontal rows usable for vertical/overhead, or make475IPM a published row?",
+        "source": {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+          "edition": "C3.12.6 Issue08/24",
+          "section": "ActualPDF2 .045in block: AllPositions175–450IPM, separate Flat&Horizontal500–600IPM, CTWDcolumn/note5 and issue footer; PDF1 identity/gas",
+          "accessedOn": "2026-12-21",
+          "method": "Original publisher PDF opened/read; actual sheet2 rendered and visually inspected. Earlier2023catalog publication and its voltage-average evidence retained, not newly reverified or used to give the supplementaryF&H rows two-source membership."
+        },
+        "fixedApplicability": "Exact UltraCore71A85 .045in, DCEP,75–85percentAr/balanceCO2,1in sourceCTWD. These conditions do not establish joint/thickness/pass/WPS/progression/qualification. AllPositions is a source-group label, not automatic equipment eligibility.",
+        "supplementaryFlatHorizontalRows": [
+          {
+            "wireFeedInMin": 500,
+            "wireFeedMMin": 12.7,
+            "voltageV": {
+              "low": 27,
+              "high": 32
+            },
+            "approximateCurrentA": 215,
+            "meltOffLbH": 11.4,
+            "meltOffKgH": 5.2,
+            "depositionLbH": 10,
+            "depositionKgH": 4.5
+          },
+          {
+            "wireFeedInMin": 550,
+            "wireFeedMMin": 14,
+            "voltageV": {
+              "low": 28,
+              "high": 33
+            },
+            "approximateCurrentA": 230,
+            "meltOffLbH": 12.5,
+            "meltOffKgH": 5.7,
+            "depositionLbH": 10.9,
+            "depositionKgH": 5
+          },
+          {
+            "wireFeedInMin": 600,
+            "wireFeedMMin": 15.2,
+            "voltageV": {
+              "low": 28,
+              "high": 34
+            },
+            "approximateCurrentA": 245,
+            "meltOffLbH": 13.7,
+            "meltOffKgH": 6.2,
+            "depositionLbH": 11.9,
+            "depositionKgH": 5.4
+          }
+        ],
+        "supplementaryDataCharacter": "Three exact source rows from the2024publication only, reference-only and restricted to source Flat&Horizontal group. Not added to the existing six-row all-position table or its two-publication means. Each voltage interval remains paired with its own WFS/current/mass row. No new average membership, numerical setpoint or cross-group interpolation permitted by this handoff.",
+        "originalExplanation": "Product position capability and each operating-table group are different facts. The six selected all-position rows stop at450IPM. The next listed point500IPM belongs to a different position group.475IPM is not a published operating point, even though a linear calculation yields9.5lb/h. That number is a conditional model value and cannot be presented as a published or vertical/overhead-supported row.",
+        "originalFieldChecklist": [
+          "Match exact product,sourceedition,diameter,polarity,gas,CTWD and the specific position-group heading.",
+          "Retain a row key and its complete WFS/voltage interval; keep published points, unpaired intervals, conditional interpolation and unknown progression separate.",
+          "For vertical/overhead references, do not promote500–600IPM flat/horizontal rows or a450-to500bridge. Missing position is a hold, not AllPositions.",
+          "Preserve all entered values and source holds. A future consumer must either require/validate position evidence or keep the current model visibly conditional and unavailable as an exact published recommendation."
+        ],
+        "community": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=7923",
+          "contributor": "castweldsolutions",
+          "date": "2015-08-05 15:46 as displayed",
+          "section": "Second post",
+          "accessedOn": "2026-12-21",
+          "reported": "Contributor discusses uphill .045E71T-1M experience and lists175/250/300IPM with voltage intervals forUltraCore71A85/C25/1in stickout. Separate20V/200IPM starting point is reported field practice, not a published row.",
+          "independentCheck": "Three quoted WFS/voltage intervals match the selected all-position source rows (3/3). The post does not establish the500–600IPM group for uphill, measurement datum or WPS qualification; no contributor settings/diagnosis promoted."
+        },
+        "independentCheck": {
+          "passed": 60,
+          "failed": 0,
+          "coverage": "36exact-row/position membership cases,4unpublished475IPM cases,8outside-row/unknown-position cases,9unit/rounding checks,3midpoint/time/forum arithmetic checks. Reference-membership model only; every positive result retains equipmentEligible=false.",
+          "checks": [
+            {
+              "name": "175 Flat",
+              "input": {
+                "wfs": 175,
+                "volts": 21,
+                "position": "Flat"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 3.5,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 3.5,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "175 Horizontal",
+              "input": {
+                "wfs": 175,
+                "volts": 21,
+                "position": "Horizontal"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 3.5,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 3.5,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "175 Vertical",
+              "input": {
+                "wfs": 175,
+                "volts": 21,
+                "position": "Vertical"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 3.5,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 3.5,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "175 Overhead",
+              "input": {
+                "wfs": 175,
+                "volts": 21,
+                "position": "Overhead"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 3.5,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 3.5,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "250 Flat",
+              "input": {
+                "wfs": 250,
+                "volts": 22,
+                "position": "Flat"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 5,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 5,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "250 Horizontal",
+              "input": {
+                "wfs": 250,
+                "volts": 22,
+                "position": "Horizontal"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 5,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 5,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "250 Vertical",
+              "input": {
+                "wfs": 250,
+                "volts": 22,
+                "position": "Vertical"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 5,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 5,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "250 Overhead",
+              "input": {
+                "wfs": 250,
+                "volts": 22,
+                "position": "Overhead"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 5,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 5,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "300 Flat",
+              "input": {
+                "wfs": 300,
+                "volts": 23,
+                "position": "Flat"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 6,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 6,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "300 Horizontal",
+              "input": {
+                "wfs": 300,
+                "volts": 23,
+                "position": "Horizontal"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 6,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 6,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "300 Vertical",
+              "input": {
+                "wfs": 300,
+                "volts": 23,
+                "position": "Vertical"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 6,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 6,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "300 Overhead",
+              "input": {
+                "wfs": 300,
+                "volts": 23,
+                "position": "Overhead"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 6,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 6,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "350 Flat",
+              "input": {
+                "wfs": 350,
+                "volts": 23,
+                "position": "Flat"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 7,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 7,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "350 Horizontal",
+              "input": {
+                "wfs": 350,
+                "volts": 23,
+                "position": "Horizontal"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 7,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 7,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "350 Vertical",
+              "input": {
+                "wfs": 350,
+                "volts": 23,
+                "position": "Vertical"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 7,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 7,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "350 Overhead",
+              "input": {
+                "wfs": 350,
+                "volts": 23,
+                "position": "Overhead"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 7,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 7,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "400 Flat",
+              "input": {
+                "wfs": 400,
+                "volts": 25,
+                "position": "Flat"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 8,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 8,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "400 Horizontal",
+              "input": {
+                "wfs": 400,
+                "volts": 25,
+                "position": "Horizontal"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 8,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 8,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "400 Vertical",
+              "input": {
+                "wfs": 400,
+                "volts": 25,
+                "position": "Vertical"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 8,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 8,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "400 Overhead",
+              "input": {
+                "wfs": 400,
+                "volts": 25,
+                "position": "Overhead"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 8,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 8,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "450 Flat",
+              "input": {
+                "wfs": 450,
+                "volts": 26,
+                "position": "Flat"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 9,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 9,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "450 Horizontal",
+              "input": {
+                "wfs": 450,
+                "volts": 26,
+                "position": "Horizontal"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 9,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 9,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "450 Vertical",
+              "input": {
+                "wfs": 450,
+                "volts": 26,
+                "position": "Vertical"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 9,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 9,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "450 Overhead",
+              "input": {
+                "wfs": 450,
+                "volts": 26,
+                "position": "Overhead"
+              },
+              "expected": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 9,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "all-position",
+                "depositionLbH": 9,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "500 Flat",
+              "input": {
+                "wfs": 500,
+                "volts": 27,
+                "position": "Flat"
+              },
+              "expected": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 10,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 10,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "500 Horizontal",
+              "input": {
+                "wfs": 500,
+                "volts": 27,
+                "position": "Horizontal"
+              },
+              "expected": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 10,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 10,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "500 Vertical",
+              "input": {
+                "wfs": 500,
+                "volts": 27,
+                "position": "Vertical"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "500 Overhead",
+              "input": {
+                "wfs": 500,
+                "volts": 27,
+                "position": "Overhead"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "550 Flat",
+              "input": {
+                "wfs": 550,
+                "volts": 28,
+                "position": "Flat"
+              },
+              "expected": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 10.9,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 10.9,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "550 Horizontal",
+              "input": {
+                "wfs": 550,
+                "volts": 28,
+                "position": "Horizontal"
+              },
+              "expected": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 10.9,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 10.9,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "550 Vertical",
+              "input": {
+                "wfs": 550,
+                "volts": 28,
+                "position": "Vertical"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "550 Overhead",
+              "input": {
+                "wfs": 550,
+                "volts": 28,
+                "position": "Overhead"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "600 Flat",
+              "input": {
+                "wfs": 600,
+                "volts": 28,
+                "position": "Flat"
+              },
+              "expected": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 11.9,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 11.9,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "600 Horizontal",
+              "input": {
+                "wfs": 600,
+                "volts": 28,
+                "position": "Horizontal"
+              },
+              "expected": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 11.9,
+                "equipmentEligible": false
+              },
+              "actual": {
+                "sourceGroup": "flat-horizontal",
+                "depositionLbH": 11.9,
+                "equipmentEligible": false
+              },
+              "passed": true
+            },
+            {
+              "name": "600 Vertical",
+              "input": {
+                "wfs": 600,
+                "volts": 28,
+                "position": "Vertical"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "600 Overhead",
+              "input": {
+                "wfs": 600,
+                "volts": 28,
+                "position": "Overhead"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "475 is not an exact published row Flat",
+              "input": {
+                "wfs": 475,
+                "volts": 28,
+                "position": "Flat"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "475 is not an exact published row Horizontal",
+              "input": {
+                "wfs": 475,
+                "volts": 28,
+                "position": "Horizontal"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "475 is not an exact published row Vertical",
+              "input": {
+                "wfs": 475,
+                "volts": 28,
+                "position": "Vertical"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "475 is not an exact published row Overhead",
+              "input": {
+                "wfs": 475,
+                "volts": 28,
+                "position": "Overhead"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unbound or outside row (174, 25, 'Flat')",
+              "input": {
+                "wfs": 174,
+                "volts": 25,
+                "position": "Flat"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unbound or outside row (601, 30, 'Flat')",
+              "input": {
+                "wfs": 601,
+                "volts": 30,
+                "position": "Flat"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unbound or outside row (175, 20, 'Flat')",
+              "input": {
+                "wfs": 175,
+                "volts": 20,
+                "position": "Flat"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unbound or outside row (450, 32, 'Vertical')",
+              "input": {
+                "wfs": 450,
+                "volts": 32,
+                "position": "Vertical"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unbound or outside row (500, 26, 'Horizontal')",
+              "input": {
+                "wfs": 500,
+                "volts": 26,
+                "position": "Horizontal"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unbound or outside row (500, 33, 'Horizontal')",
+              "input": {
+                "wfs": 500,
+                "volts": 33,
+                "position": "Horizontal"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unbound or outside row (500, 28, None)",
+              "input": {
+                "wfs": 500,
+                "volts": 28,
+                "position": null
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unbound or outside row (500, 28, 'Vertical-down')",
+              "input": {
+                "wfs": 500,
+                "volts": 28,
+                "position": "Vertical-down"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "WFS nominal conversion 500",
+              "input": {
+                "inMin": 500
+              },
+              "expected": "12.7",
+              "actual": "12.7",
+              "passed": true
+            },
+            {
+              "name": "calculated deposition center 500",
+              "input": {
+                "publishedLbH": 10,
+                "publishedKgH": 4.5
+              },
+              "expected": "4.53592370",
+              "actual": "4.53592370",
+              "passed": true
+            },
+            {
+              "name": "both printed mass labels rounding compatibility 500",
+              "input": {
+                "publishedLbH": 10,
+                "publishedKgH": 4.5,
+                "originalAssumedHalfWidth": "0.05 in each unit"
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "WFS nominal conversion 550",
+              "input": {
+                "inMin": 550
+              },
+              "expected": "14.0",
+              "actual": "14.0",
+              "passed": true
+            },
+            {
+              "name": "calculated deposition center 550",
+              "input": {
+                "publishedLbH": 10.9,
+                "publishedKgH": 5
+              },
+              "expected": "4.944156833",
+              "actual": "4.944156833",
+              "passed": true
+            },
+            {
+              "name": "both printed mass labels rounding compatibility 550",
+              "input": {
+                "publishedLbH": 10.9,
+                "publishedKgH": 5,
+                "originalAssumedHalfWidth": "0.05 in each unit"
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "WFS nominal conversion 600",
+              "input": {
+                "inMin": 600
+              },
+              "expected": "15.2",
+              "actual": "15.2",
+              "passed": true
+            },
+            {
+              "name": "calculated deposition center 600",
+              "input": {
+                "publishedLbH": 11.9,
+                "publishedKgH": 5.4
+              },
+              "expected": "5.397749203",
+              "actual": "5.397749203",
+              "passed": true
+            },
+            {
+              "name": "both printed mass labels rounding compatibility 600",
+              "input": {
+                "publishedLbH": 11.9,
+                "publishedKgH": 5.4,
+                "originalAssumedHalfWidth": "0.05 in each unit"
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "cross-group numeric midpoint is calculated, not a source row",
+              "input": {
+                "lowWfs": 450,
+                "highWfs": 500
+              },
+              "expected": "19/2",
+              "actual": "19/2",
+              "passed": true
+            },
+            {
+              "name": "one-minute deposit is conditional not duty allowance",
+              "input": {
+                "rateLbH": 10,
+                "seconds": 60
+              },
+              "expected": "1/6",
+              "actual": "1/6",
+              "passed": true
+            },
+            {
+              "name": "forum first three reference pairs",
+              "input": {
+                "pairs": [
+                  [
+                    175,
+                    21,
+                    26
+                  ],
+                  [
+                    250,
+                    22,
+                    27
+                  ],
+                  [
+                    300,
+                    23,
+                    28
+                  ]
+                ]
+              },
+              "expected": 3,
+              "actual": 3,
+              "passed": true
+            }
+          ],
+          "script": "from pathlib import Path\nfrom fractions import Fraction as F\nfrom decimal import Decimal as D,ROUND_HALF_UP\nimport json\nr=next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records'] if x['id']=='lincoln-ultracore71a85-045-allposition-c3126-202408')\nallrows=[(p['wireFeedInMin'],p['voltageV']['low'],p['voltageV']['high'],p['depositionLbH']) for p in r['operatingPoints']]\nfh=[dict(wireFeedInMin=500,wireFeedMMin=12.7,voltageV=dict(low=27,high=32),approximateCurrentA=215,meltOffLbH=11.4,meltOffKgH=5.2,depositionLbH=10,depositionKgH=4.5),dict(wireFeedInMin=550,wireFeedMMin=14.0,voltageV=dict(low=28,high=33),approximateCurrentA=230,meltOffLbH=12.5,meltOffKgH=5.7,depositionLbH=10.9,depositionKgH=5.0),dict(wireFeedInMin=600,wireFeedMMin=15.2,voltageV=dict(low=28,high=34),approximateCurrentA=245,meltOffLbH=13.7,meltOffKgH=6.2,depositionLbH=11.9,depositionKgH=5.4)]\nrows=[(*p,'all-position') for p in allrows]+[(p['wireFeedInMin'],p['voltageV']['low'],p['voltageV']['high'],p['depositionLbH'],'flat-horizontal') for p in fh]\ndef lookup(wfs,volts,position):\n    # Source-group membership only under separately matched fixed product conditions.\n    if position not in ['Flat','Horizontal','Vertical','Overhead']:return None\n    for w,lo,hi,rate,group in rows:\n        if wfs==w and lo<=volts<=hi and (group=='all-position' or position in ['Flat','Horizontal']):\n            return dict(sourceGroup=group,depositionLbH=rate,equipmentEligible=False)\n    return None\ncases=[]\ndef check(name,inputs,expected,actual):\n    assert actual==expected,(name,expected,actual)\n    cases.append(dict(name=name,input=inputs,expected=expected,actual=actual,passed=True))\nassert allrows==[(175,21,26,3.5),(250,22,27,5),(300,23,28,6),(350,23,29,7),(400,25,30,8),(450,26,31,9)]\nfor w,lo,hi,rate,g in rows:\n    for pos in ['Flat','Horizontal','Vertical','Overhead']:\n        want=dict(sourceGroup=g,depositionLbH=rate,equipmentEligible=False) if g=='all-position' or pos in ['Flat','Horizontal'] else None\n        check(str(w)+' '+pos,dict(wfs=w,volts=lo,position=pos),want,lookup(w,lo,pos))\nfor pos in ['Flat','Horizontal','Vertical','Overhead']:\n    check('475 is not an exact published row '+pos,dict(wfs=475,volts=28,position=pos),None,lookup(475,28,pos))\nfor w,v,pos in [(174,25,'Flat'),(601,30,'Flat'),(175,20,'Flat'),(450,32,'Vertical'),(500,26,'Horizontal'),(500,33,'Horizontal'),(500,28,None),(500,28,'Vertical-down')]:\n    check('unbound or outside row '+str((w,v,pos)),dict(wfs=w,volts=v,position=pos),None,lookup(w,v,pos))\nfor p in fh:\n    w=p['wireFeedInMin']\n    check('WFS nominal conversion '+str(w),dict(inMin=w),str(D(str(p['wireFeedMMin'])).quantize(D('.1'))),str((D(w)*D('.0254')).quantize(D('.1'),rounding=ROUND_HALF_UP)))\n    expectedCenters={500:'4.53592370',550:'4.944156833',600:'5.397749203'}\n    converted=D(str(p['depositionLbH']))*D('.45359237')\n    check('calculated deposition center '+str(w),dict(publishedLbH=p['depositionLbH'],publishedKgH=p['depositionKgH']),expectedCenters[w],str(converted))\n    q=F(1,20);lb=F(str(p['depositionLbH']));kg=F(str(p['depositionKgH']));f=F('.45359237')\n    overlap=max((lb-q)*f,kg-q)<=min((lb+q)*f,kg+q)\n    check('both printed mass labels rounding compatibility '+str(w),dict(publishedLbH=p['depositionLbH'],publishedKgH=p['depositionKgH'],originalAssumedHalfWidth='0.05 in each unit'),True,overlap)\ncheck('cross-group numeric midpoint is calculated, not a source row',dict(lowWfs=450,highWfs=500),str(F(19,2)),str(F(9)+(F(10)-F(9))*(F(475)-F(450))/(F(500)-F(450))))\ncheck('one-minute deposit is conditional not duty allowance',dict(rateLbH=10,seconds=60),str(F(1,6)),str(F(10)*F(60,3600)))\ncheck('forum first three reference pairs',dict(pairs=[[175,21,26],[250,22,27],[300,23,28]]),3,sum(any((w,l,h)==(x[0],x[1],x[2]) for w,l,h,d in allrows) for x in [[175,21,26],[250,22,27],[300,23,28]]))\nout=dict(passed=len(cases),failed=0,checks=cases,flatHorizontalRows=fh,limits='Original source-membership and arithmetic checks; not equipment eligibility, app implementation, qualification or physical welding verification.')\nPath('/tmp/u05-results.json').write_text(json.dumps(out,indent=2)+'\\n')\nprint(json.dumps(dict(passed=len(cases),failed=0)))\n\n",
+          "command": "python /tmp/u05-check.py",
+          "scriptSha256": "308255f9518161fec4099eae043e286c281064f09577b77cdc8db06d16245381",
+          "resultsSha256": "ad002c4b3947935b97cc353a863bae407f9b0e5fd25941e2074501b75c7afc9a"
+        },
+        "unitPrecisionObservation": "Initial direct center-value conversion check failed to reproduce printed5.0kg/h from10.9lb/h. Exact center conversion4.944156833kg/h rounds4.9. Both printed source columns are rounded independently: under an original±0.05hypothesis in each unit, converted10.85..10.95lb/h overlaps4.95..5.05kg/h. Thus no source correction or conflict resolution is claimed; both raw labels retained, calculated centers separate. This is rounding sensitivity, not manufacturer uncertainty/tolerance or process efficiency.",
+        "currentConsumerAudit": {
+          "baseMain": "90de1cc71a9d1d151fd208c4b2228ee94d8aff8b",
+          "location": "index.html ultraCoreRates/ultraCoreDeposition; observedTravel disclosure",
+          "method": "Actual main helper isolated in Node vm; injected position is not an app UI reproduction. No browser or offline test.",
+          "script": "const fs=require('fs'),vm=require('vm');\nconst text=fs.readFileSync('index.html','utf8');\nconst start=text.indexOf('const ultraCoreRates ='),end=text.indexOf('const nonFeedProcesses',start);\nif(start<0||end<0)throw Error('helper boundaries changed');\nconst ctx={};vm.createContext(ctx);vm.runInContext(text.slice(start,end)+'\\nthis.lookup=ultraCoreDeposition;',ctx);\nconst base={product:'UltraCore71A85',wire:'E71T-1M',wireDia:.045,gas:'c25',polarity:'DCEP',process:'FCAW-G',modelArea:.1,ctwdIn:1};\nconst rates=[[450,9],[475,9.5],[500,10],[550,10.9],[600,11.9]];\nconst cases=[];\nfor(const [wfs,expectedActual] of rates)for(const position of ['Flat','Horizontal','Vertical','Overhead']){\n const input={...base,wfs,volts:28,position};const actual=ctx.lookup(input);\n if(actual!==expectedActual)throw Error('Changed consumer: '+JSON.stringify({input,actual,expectedActual}));\n const exactGroup=wfs<=450?'all-position':wfs>=500?'flat-horizontal':'no published row';\n cases.push({input,expectedObserved:expectedActual,actual,observedMatch:true,sourceMembership:exactGroup,sourceSupportsPosition:exactGroup==='all-position'||(exactGroup==='flat-horizontal'&&['Flat','Horizontal'].includes(position)),equipmentEligibilityEstablished:false});\n}\nfs.writeFileSync('/tmp/u05-app-results.json',JSON.stringify({main:'90de1cc71a9d1d151fd208c4b2228ee94d8aff8b',scope:'Actual main helper isolated in Node vm; injected position is not an app UI reproduction. No browser or offline test.',helperIgnoresInjectedPosition:true,cases},null,2)+'\\n');\nconsole.log(JSON.stringify({observedCalls:cases.length,allExpectedObserved:true}));\n\n",
+          "command": "node /tmp/u05-app.cjs",
+          "scriptSha256": "f4648c8346f4d319ed9ce081cbf149bb54bb5fbb907081321766d027772fabaa",
+          "resultsSha256": "d79927ef7d3a71547cd08c48d16651c060370eadb9915239dd87808bbbcbfb8f",
+          "observedCalls": 20,
+          "cases": [
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 450,
+                "volts": 28,
+                "position": "Flat"
+              },
+              "expectedObserved": 9,
+              "actual": 9,
+              "observedMatch": true,
+              "sourceMembership": "all-position",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 450,
+                "volts": 28,
+                "position": "Horizontal"
+              },
+              "expectedObserved": 9,
+              "actual": 9,
+              "observedMatch": true,
+              "sourceMembership": "all-position",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 450,
+                "volts": 28,
+                "position": "Vertical"
+              },
+              "expectedObserved": 9,
+              "actual": 9,
+              "observedMatch": true,
+              "sourceMembership": "all-position",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 450,
+                "volts": 28,
+                "position": "Overhead"
+              },
+              "expectedObserved": 9,
+              "actual": 9,
+              "observedMatch": true,
+              "sourceMembership": "all-position",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 475,
+                "volts": 28,
+                "position": "Flat"
+              },
+              "expectedObserved": 9.5,
+              "actual": 9.5,
+              "observedMatch": true,
+              "sourceMembership": "no published row",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 475,
+                "volts": 28,
+                "position": "Horizontal"
+              },
+              "expectedObserved": 9.5,
+              "actual": 9.5,
+              "observedMatch": true,
+              "sourceMembership": "no published row",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 475,
+                "volts": 28,
+                "position": "Vertical"
+              },
+              "expectedObserved": 9.5,
+              "actual": 9.5,
+              "observedMatch": true,
+              "sourceMembership": "no published row",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 475,
+                "volts": 28,
+                "position": "Overhead"
+              },
+              "expectedObserved": 9.5,
+              "actual": 9.5,
+              "observedMatch": true,
+              "sourceMembership": "no published row",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 500,
+                "volts": 28,
+                "position": "Flat"
+              },
+              "expectedObserved": 10,
+              "actual": 10,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 500,
+                "volts": 28,
+                "position": "Horizontal"
+              },
+              "expectedObserved": 10,
+              "actual": 10,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 500,
+                "volts": 28,
+                "position": "Vertical"
+              },
+              "expectedObserved": 10,
+              "actual": 10,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 500,
+                "volts": 28,
+                "position": "Overhead"
+              },
+              "expectedObserved": 10,
+              "actual": 10,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 550,
+                "volts": 28,
+                "position": "Flat"
+              },
+              "expectedObserved": 10.9,
+              "actual": 10.9,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 550,
+                "volts": 28,
+                "position": "Horizontal"
+              },
+              "expectedObserved": 10.9,
+              "actual": 10.9,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 550,
+                "volts": 28,
+                "position": "Vertical"
+              },
+              "expectedObserved": 10.9,
+              "actual": 10.9,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 550,
+                "volts": 28,
+                "position": "Overhead"
+              },
+              "expectedObserved": 10.9,
+              "actual": 10.9,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 600,
+                "volts": 28,
+                "position": "Flat"
+              },
+              "expectedObserved": 11.9,
+              "actual": 11.9,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 600,
+                "volts": 28,
+                "position": "Horizontal"
+              },
+              "expectedObserved": 11.9,
+              "actual": 11.9,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": true,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 600,
+                "volts": 28,
+                "position": "Vertical"
+              },
+              "expectedObserved": 11.9,
+              "actual": 11.9,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            },
+            {
+              "input": {
+                "product": "UltraCore71A85",
+                "wire": "E71T-1M",
+                "wireDia": 0.045,
+                "gas": "c25",
+                "polarity": "DCEP",
+                "process": "FCAW-G",
+                "modelArea": 0.1,
+                "ctwdIn": 1,
+                "wfs": 600,
+                "volts": 28,
+                "position": "Overhead"
+              },
+              "expectedObserved": 11.9,
+              "actual": 11.9,
+              "observedMatch": true,
+              "sourceMembership": "flat-horizontal",
+              "sourceSupportsPosition": false,
+              "equipmentEligibilityEstablished": false
+            }
+          ],
+          "interpretation": "Actual helper puts all9rows in one array and ignores injected position.450/475/500/550/600IPM at28V return9/9.5/10/10.9/11.9lb/h forFlat/Horizontal/Vertical/Overhead. Injected position is not an app UI behavior reproduction. Existing observedTravel explicitly discloses assumed1inCTWD and interpolation but not source-group position boundary. These are documented consumer contract gaps, not passing rejection/browser tests or automatic equipment approval."
+        },
+        "previousMetadata": {
+          "accessedOn": "2026-12-14",
+          "verifiedOn": "2026-12-19",
+          "readiness": "Research repair submitted in existing PR179, not merged or live. Six source rows/averages and earlier mass-basis evidence preserved. Extension evidence requires explicit measurement endpoints; reported stickout or an inverted estimate cannot establish CTWD. Existing main deposition helper assumes 1-inch CTWD; three isolated calls expose missing extension validation. Integration owns correction and browser/offline verification."
+        },
+        "preservation": "All prior179fields/sixpoints/two-publication voltage averages/conflicts/extension and mass checks retained. All26current-main settings records and allbacklog unchanged; only this research register changes.",
+        "limits": "No app/control/test/cache/storage change. No new operating recommendation, setting, travel/duty/rotary, vertical progression, material/WPS/qualification claim, actual arc current or physical weld validation. No browser/offline/physical-device test here. No unreported1.1mmexact conversion or density inference.",
+        "nextAction": "03/22integration reviews source/head and both exact-headCIlogs, then addresses position-group binding/conditional labeling with owned app changes. Positive450IPM andF&H500IPM references, vertical/overhead500IPM rejection,475published-row rejection,unknownposition,CTWD and saved-record/offline cases must remain distinct.",
+        "reuse": "Original explanation/checklist/tests; original publisher and forum links. Source sheet inspected, no manufacturer image/table/photo/illustration reproduced. Operating table has no dimensioned spool/BOM; unrelated drawings do not resolve this position-group question."
+      },
+      "publicationAverageReview20261222": {
+        "roadmapId": "P2-S-12",
+        "verifiedOn": "2026-12-22",
+        "slotPurpose": "depth",
+        "topicFamily": "FCAW-G comparable publication averaging",
+        "fieldQuestion": "Do both original dated publications support the six stored all-position voltage means, including repeated endpoint values across distinct editions?",
+        "sources": [
+          {
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=138",
+            "edition": "C1.10 Issue10/23",
+            "section": "PhysicalPDF137/printedD-32 identity/gas; physicalPDF138/printedD-33 .045in AllPositions block,DC+ andCTWD/note5; physicalPDF658 catalog edition",
+            "accessedOn": "2026-12-22",
+            "method": "Original publisher PDF text and all three actual sheets inspected."
+          },
+          {
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/bccbb0275c274b939093bd89ddb193f5?v=9665266d#page=2",
+            "edition": "C3.12.6 Issue08/24",
+            "section": "PDF1 identity/gas text; actualPDF2 .045in AllPositions block,DC+,CTWD/note5 and issuefooter",
+            "accessedOn": "2026-12-22",
+            "method": "Original publisher PDF text and actual sheet2 inspected."
+          }
+        ],
+        "comparableConditions": {
+          "manufacturer": "LincolnElectric",
+          "product": "UltraCore71A85",
+          "classification": "E71T-1M-H8 / E71T-9M-H8 source product identity",
+          "process": "FCAW-G",
+          "nominalDiameterIn": "0.045",
+          "polarity": "DC+ / DCEP",
+          "shieldingGas": "75–85 percent argon, balance CO2",
+          "sourcePositionGroup": "AllPositions",
+          "sourceCTWD": "1in, printed nominal25mm",
+          "wireFeedRowsIPM": [
+            175,
+            250,
+            300,
+            350,
+            400,
+            450
+          ],
+          "unestablished": "Joint/thickness/pass,actual arc current,vertical progression,controlledWPS and qualification remain unknown. Printed nominal1.1mm is not exact0.045in conversion."
+        },
+        "originalExplanation": "Two dated publications show matching lower and upper voltage endpoints for each selected row. Count both editions once even when values repeat. Average lows and highs separately. Reopening a file or using a duplicate copy adds no publication. Each voltage interval remains paired to its own row. These calculated references do not set equipment or override the WPS or manufacturer limits.",
+        "averagingResult": [
+          {
+            "wfsIPM": 175,
+            "calculatedAverageV": {
+              "label": "Calculated average",
+              "unit": "V",
+              "count": 2,
+              "lowSum": 42,
+              "highSum": 52,
+              "low": 21,
+              "high": 26,
+              "commonOverlap": {
+                "low": 21,
+                "high": 26
+              }
+            },
+            "sourceRanges": [
+              {
+                "publicationKey": "c110-202310",
+                "voltageV": {
+                  "low": 21,
+                  "high": 26
+                }
+              },
+              {
+                "publicationKey": "c3126-202408",
+                "voltageV": {
+                  "low": 21,
+                  "high": 26
+                }
+              }
+            ]
+          },
+          {
+            "wfsIPM": 250,
+            "calculatedAverageV": {
+              "label": "Calculated average",
+              "unit": "V",
+              "count": 2,
+              "lowSum": 44,
+              "highSum": 54,
+              "low": 22,
+              "high": 27,
+              "commonOverlap": {
+                "low": 22,
+                "high": 27
+              }
+            },
+            "sourceRanges": [
+              {
+                "publicationKey": "c110-202310",
+                "voltageV": {
+                  "low": 22,
+                  "high": 27
+                }
+              },
+              {
+                "publicationKey": "c3126-202408",
+                "voltageV": {
+                  "low": 22,
+                  "high": 27
+                }
+              }
+            ]
+          },
+          {
+            "wfsIPM": 300,
+            "calculatedAverageV": {
+              "label": "Calculated average",
+              "unit": "V",
+              "count": 2,
+              "lowSum": 46,
+              "highSum": 56,
+              "low": 23,
+              "high": 28,
+              "commonOverlap": {
+                "low": 23,
+                "high": 28
+              }
+            },
+            "sourceRanges": [
+              {
+                "publicationKey": "c110-202310",
+                "voltageV": {
+                  "low": 23,
+                  "high": 28
+                }
+              },
+              {
+                "publicationKey": "c3126-202408",
+                "voltageV": {
+                  "low": 23,
+                  "high": 28
+                }
+              }
+            ]
+          },
+          {
+            "wfsIPM": 350,
+            "calculatedAverageV": {
+              "label": "Calculated average",
+              "unit": "V",
+              "count": 2,
+              "lowSum": 46,
+              "highSum": 58,
+              "low": 23,
+              "high": 29,
+              "commonOverlap": {
+                "low": 23,
+                "high": 29
+              }
+            },
+            "sourceRanges": [
+              {
+                "publicationKey": "c110-202310",
+                "voltageV": {
+                  "low": 23,
+                  "high": 29
+                }
+              },
+              {
+                "publicationKey": "c3126-202408",
+                "voltageV": {
+                  "low": 23,
+                  "high": 29
+                }
+              }
+            ]
+          },
+          {
+            "wfsIPM": 400,
+            "calculatedAverageV": {
+              "label": "Calculated average",
+              "unit": "V",
+              "count": 2,
+              "lowSum": 50,
+              "highSum": 60,
+              "low": 25,
+              "high": 30,
+              "commonOverlap": {
+                "low": 25,
+                "high": 30
+              }
+            },
+            "sourceRanges": [
+              {
+                "publicationKey": "c110-202310",
+                "voltageV": {
+                  "low": 25,
+                  "high": 30
+                }
+              },
+              {
+                "publicationKey": "c3126-202408",
+                "voltageV": {
+                  "low": 25,
+                  "high": 30
+                }
+              }
+            ]
+          },
+          {
+            "wfsIPM": 450,
+            "calculatedAverageV": {
+              "label": "Calculated average",
+              "unit": "V",
+              "count": 2,
+              "lowSum": 52,
+              "highSum": 62,
+              "low": 26,
+              "high": 31,
+              "commonOverlap": {
+                "low": 26,
+                "high": 31
+              }
+            },
+            "sourceRanges": [
+              {
+                "publicationKey": "c110-202310",
+                "voltageV": {
+                  "low": 26,
+                  "high": 31
+                }
+              },
+              {
+                "publicationKey": "c3126-202408",
+                "voltageV": {
+                  "low": 26,
+                  "high": 31
+                }
+              }
+            ]
+          }
+        ],
+        "reportedFieldScenario": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=7923",
+          "post": "castweldsolutions August5,2015 15:46,secondpost",
+          "accessedOn": "2026-12-22",
+          "reported": "Contributor reports uphill FCAW work and three UltraCore voltage intervals; original post reopened. Those three intervals match both publications,3/3. Contributor stickout,progression,qualification and separate20V/200IPM field starting point remain unverified and excluded from means. A forum quote adds no manufacturer publication."
+        },
+        "independentCheck": {
+          "counts": {
+            "rowChecks": 48,
+            "publicationChecks": 3,
+            "forumIntervalChecks": 3,
+            "total": 54,
+            "passed": 54
+          },
+          "source23": [
+            [
+              175,
+              21,
+              26
+            ],
+            [
+              250,
+              22,
+              27
+            ],
+            [
+              300,
+              23,
+              28
+            ],
+            [
+              350,
+              23,
+              29
+            ],
+            [
+              400,
+              25,
+              30
+            ],
+            [
+              450,
+              26,
+              31
+            ]
+          ],
+          "source24": [
+            [
+              175,
+              21,
+              26
+            ],
+            [
+              250,
+              22,
+              27
+            ],
+            [
+              300,
+              23,
+              28
+            ],
+            [
+              350,
+              23,
+              29
+            ],
+            [
+              400,
+              25,
+              30
+            ],
+            [
+              450,
+              26,
+              31
+            ]
+          ],
+          "checks": [
+            {
+              "name": "175 2023 transcription",
+              "input": {
+                "publication": "c110-202310"
+              },
+              "expected": [
+                21,
+                26
+              ],
+              "actual": [
+                21,
+                26
+              ],
+              "passed": true
+            },
+            {
+              "name": "175 2024 transcription",
+              "input": {
+                "publication": "c3126-202408"
+              },
+              "expected": [
+                21,
+                26
+              ],
+              "actual": [
+                21,
+                26
+              ],
+              "passed": true
+            },
+            {
+              "name": "175 low mean",
+              "input": {
+                "publishedLowsV": [
+                  21,
+                  21
+                ]
+              },
+              "expected": 21.0,
+              "actual": 21,
+              "passed": true
+            },
+            {
+              "name": "175 high mean",
+              "input": {
+                "publishedHighsV": [
+                  26,
+                  26
+                ]
+              },
+              "expected": 26.0,
+              "actual": 26,
+              "passed": true
+            },
+            {
+              "name": "175 low/high sums",
+              "input": {
+                "lows": [
+                  21,
+                  21
+                ],
+                "highs": [
+                  26,
+                  26
+                ]
+              },
+              "expected": [
+                42,
+                52
+              ],
+              "actual": [
+                42,
+                52
+              ],
+              "passed": true
+            },
+            {
+              "name": "175 common overlap",
+              "input": {
+                "ranges": [
+                  [
+                    21,
+                    26
+                  ],
+                  [
+                    21,
+                    26
+                  ]
+                ]
+              },
+              "expected": [
+                21,
+                26
+              ],
+              "actual": [
+                21,
+                26
+              ],
+              "passed": true
+            },
+            {
+              "name": "175 publication count",
+              "input": {
+                "distinctEditions": [
+                  "c110-202310",
+                  "c3126-202408"
+                ]
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "175 independent arithmetic",
+              "input": {
+                "lows": [
+                  21,
+                  21
+                ],
+                "highs": [
+                  26,
+                  26
+                ]
+              },
+              "expected": [
+                21,
+                26
+              ],
+              "actual": [
+                21.0,
+                26.0
+              ],
+              "passed": true
+            },
+            {
+              "name": "250 2023 transcription",
+              "input": {
+                "publication": "c110-202310"
+              },
+              "expected": [
+                22,
+                27
+              ],
+              "actual": [
+                22,
+                27
+              ],
+              "passed": true
+            },
+            {
+              "name": "250 2024 transcription",
+              "input": {
+                "publication": "c3126-202408"
+              },
+              "expected": [
+                22,
+                27
+              ],
+              "actual": [
+                22,
+                27
+              ],
+              "passed": true
+            },
+            {
+              "name": "250 low mean",
+              "input": {
+                "publishedLowsV": [
+                  22,
+                  22
+                ]
+              },
+              "expected": 22.0,
+              "actual": 22,
+              "passed": true
+            },
+            {
+              "name": "250 high mean",
+              "input": {
+                "publishedHighsV": [
+                  27,
+                  27
+                ]
+              },
+              "expected": 27.0,
+              "actual": 27,
+              "passed": true
+            },
+            {
+              "name": "250 low/high sums",
+              "input": {
+                "lows": [
+                  22,
+                  22
+                ],
+                "highs": [
+                  27,
+                  27
+                ]
+              },
+              "expected": [
+                44,
+                54
+              ],
+              "actual": [
+                44,
+                54
+              ],
+              "passed": true
+            },
+            {
+              "name": "250 common overlap",
+              "input": {
+                "ranges": [
+                  [
+                    22,
+                    27
+                  ],
+                  [
+                    22,
+                    27
+                  ]
+                ]
+              },
+              "expected": [
+                22,
+                27
+              ],
+              "actual": [
+                22,
+                27
+              ],
+              "passed": true
+            },
+            {
+              "name": "250 publication count",
+              "input": {
+                "distinctEditions": [
+                  "c110-202310",
+                  "c3126-202408"
+                ]
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "250 independent arithmetic",
+              "input": {
+                "lows": [
+                  22,
+                  22
+                ],
+                "highs": [
+                  27,
+                  27
+                ]
+              },
+              "expected": [
+                22,
+                27
+              ],
+              "actual": [
+                22.0,
+                27.0
+              ],
+              "passed": true
+            },
+            {
+              "name": "300 2023 transcription",
+              "input": {
+                "publication": "c110-202310"
+              },
+              "expected": [
+                23,
+                28
+              ],
+              "actual": [
+                23,
+                28
+              ],
+              "passed": true
+            },
+            {
+              "name": "300 2024 transcription",
+              "input": {
+                "publication": "c3126-202408"
+              },
+              "expected": [
+                23,
+                28
+              ],
+              "actual": [
+                23,
+                28
+              ],
+              "passed": true
+            },
+            {
+              "name": "300 low mean",
+              "input": {
+                "publishedLowsV": [
+                  23,
+                  23
+                ]
+              },
+              "expected": 23.0,
+              "actual": 23,
+              "passed": true
+            },
+            {
+              "name": "300 high mean",
+              "input": {
+                "publishedHighsV": [
+                  28,
+                  28
+                ]
+              },
+              "expected": 28.0,
+              "actual": 28,
+              "passed": true
+            },
+            {
+              "name": "300 low/high sums",
+              "input": {
+                "lows": [
+                  23,
+                  23
+                ],
+                "highs": [
+                  28,
+                  28
+                ]
+              },
+              "expected": [
+                46,
+                56
+              ],
+              "actual": [
+                46,
+                56
+              ],
+              "passed": true
+            },
+            {
+              "name": "300 common overlap",
+              "input": {
+                "ranges": [
+                  [
+                    23,
+                    28
+                  ],
+                  [
+                    23,
+                    28
+                  ]
+                ]
+              },
+              "expected": [
+                23,
+                28
+              ],
+              "actual": [
+                23,
+                28
+              ],
+              "passed": true
+            },
+            {
+              "name": "300 publication count",
+              "input": {
+                "distinctEditions": [
+                  "c110-202310",
+                  "c3126-202408"
+                ]
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "300 independent arithmetic",
+              "input": {
+                "lows": [
+                  23,
+                  23
+                ],
+                "highs": [
+                  28,
+                  28
+                ]
+              },
+              "expected": [
+                23,
+                28
+              ],
+              "actual": [
+                23.0,
+                28.0
+              ],
+              "passed": true
+            },
+            {
+              "name": "350 2023 transcription",
+              "input": {
+                "publication": "c110-202310"
+              },
+              "expected": [
+                23,
+                29
+              ],
+              "actual": [
+                23,
+                29
+              ],
+              "passed": true
+            },
+            {
+              "name": "350 2024 transcription",
+              "input": {
+                "publication": "c3126-202408"
+              },
+              "expected": [
+                23,
+                29
+              ],
+              "actual": [
+                23,
+                29
+              ],
+              "passed": true
+            },
+            {
+              "name": "350 low mean",
+              "input": {
+                "publishedLowsV": [
+                  23,
+                  23
+                ]
+              },
+              "expected": 23.0,
+              "actual": 23,
+              "passed": true
+            },
+            {
+              "name": "350 high mean",
+              "input": {
+                "publishedHighsV": [
+                  29,
+                  29
+                ]
+              },
+              "expected": 29.0,
+              "actual": 29,
+              "passed": true
+            },
+            {
+              "name": "350 low/high sums",
+              "input": {
+                "lows": [
+                  23,
+                  23
+                ],
+                "highs": [
+                  29,
+                  29
+                ]
+              },
+              "expected": [
+                46,
+                58
+              ],
+              "actual": [
+                46,
+                58
+              ],
+              "passed": true
+            },
+            {
+              "name": "350 common overlap",
+              "input": {
+                "ranges": [
+                  [
+                    23,
+                    29
+                  ],
+                  [
+                    23,
+                    29
+                  ]
+                ]
+              },
+              "expected": [
+                23,
+                29
+              ],
+              "actual": [
+                23,
+                29
+              ],
+              "passed": true
+            },
+            {
+              "name": "350 publication count",
+              "input": {
+                "distinctEditions": [
+                  "c110-202310",
+                  "c3126-202408"
+                ]
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "350 independent arithmetic",
+              "input": {
+                "lows": [
+                  23,
+                  23
+                ],
+                "highs": [
+                  29,
+                  29
+                ]
+              },
+              "expected": [
+                23,
+                29
+              ],
+              "actual": [
+                23.0,
+                29.0
+              ],
+              "passed": true
+            },
+            {
+              "name": "400 2023 transcription",
+              "input": {
+                "publication": "c110-202310"
+              },
+              "expected": [
+                25,
+                30
+              ],
+              "actual": [
+                25,
+                30
+              ],
+              "passed": true
+            },
+            {
+              "name": "400 2024 transcription",
+              "input": {
+                "publication": "c3126-202408"
+              },
+              "expected": [
+                25,
+                30
+              ],
+              "actual": [
+                25,
+                30
+              ],
+              "passed": true
+            },
+            {
+              "name": "400 low mean",
+              "input": {
+                "publishedLowsV": [
+                  25,
+                  25
+                ]
+              },
+              "expected": 25.0,
+              "actual": 25,
+              "passed": true
+            },
+            {
+              "name": "400 high mean",
+              "input": {
+                "publishedHighsV": [
+                  30,
+                  30
+                ]
+              },
+              "expected": 30.0,
+              "actual": 30,
+              "passed": true
+            },
+            {
+              "name": "400 low/high sums",
+              "input": {
+                "lows": [
+                  25,
+                  25
+                ],
+                "highs": [
+                  30,
+                  30
+                ]
+              },
+              "expected": [
+                50,
+                60
+              ],
+              "actual": [
+                50,
+                60
+              ],
+              "passed": true
+            },
+            {
+              "name": "400 common overlap",
+              "input": {
+                "ranges": [
+                  [
+                    25,
+                    30
+                  ],
+                  [
+                    25,
+                    30
+                  ]
+                ]
+              },
+              "expected": [
+                25,
+                30
+              ],
+              "actual": [
+                25,
+                30
+              ],
+              "passed": true
+            },
+            {
+              "name": "400 publication count",
+              "input": {
+                "distinctEditions": [
+                  "c110-202310",
+                  "c3126-202408"
+                ]
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "400 independent arithmetic",
+              "input": {
+                "lows": [
+                  25,
+                  25
+                ],
+                "highs": [
+                  30,
+                  30
+                ]
+              },
+              "expected": [
+                25,
+                30
+              ],
+              "actual": [
+                25.0,
+                30.0
+              ],
+              "passed": true
+            },
+            {
+              "name": "450 2023 transcription",
+              "input": {
+                "publication": "c110-202310"
+              },
+              "expected": [
+                26,
+                31
+              ],
+              "actual": [
+                26,
+                31
+              ],
+              "passed": true
+            },
+            {
+              "name": "450 2024 transcription",
+              "input": {
+                "publication": "c3126-202408"
+              },
+              "expected": [
+                26,
+                31
+              ],
+              "actual": [
+                26,
+                31
+              ],
+              "passed": true
+            },
+            {
+              "name": "450 low mean",
+              "input": {
+                "publishedLowsV": [
+                  26,
+                  26
+                ]
+              },
+              "expected": 26.0,
+              "actual": 26,
+              "passed": true
+            },
+            {
+              "name": "450 high mean",
+              "input": {
+                "publishedHighsV": [
+                  31,
+                  31
+                ]
+              },
+              "expected": 31.0,
+              "actual": 31,
+              "passed": true
+            },
+            {
+              "name": "450 low/high sums",
+              "input": {
+                "lows": [
+                  26,
+                  26
+                ],
+                "highs": [
+                  31,
+                  31
+                ]
+              },
+              "expected": [
+                52,
+                62
+              ],
+              "actual": [
+                52,
+                62
+              ],
+              "passed": true
+            },
+            {
+              "name": "450 common overlap",
+              "input": {
+                "ranges": [
+                  [
+                    26,
+                    31
+                  ],
+                  [
+                    26,
+                    31
+                  ]
+                ]
+              },
+              "expected": [
+                26,
+                31
+              ],
+              "actual": [
+                26,
+                31
+              ],
+              "passed": true
+            },
+            {
+              "name": "450 publication count",
+              "input": {
+                "distinctEditions": [
+                  "c110-202310",
+                  "c3126-202408"
+                ]
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "450 independent arithmetic",
+              "input": {
+                "lows": [
+                  26,
+                  26
+                ],
+                "highs": [
+                  31,
+                  31
+                ]
+              },
+              "expected": [
+                26,
+                31
+              ],
+              "actual": [
+                26.0,
+                31.0
+              ],
+              "passed": true
+            },
+            {
+              "name": "identical-copy deduplication",
+              "input": {
+                "copies": [
+                  [
+                    "c110-202310",
+                    21,
+                    26
+                  ],
+                  [
+                    "c3126-202408",
+                    21,
+                    26
+                  ],
+                  [
+                    "c3126-202408",
+                    21,
+                    26
+                  ]
+                ]
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "repeated values in distinct editions retained",
+              "input": {
+                "distinct": [
+                  [
+                    "c110-202310",
+                    21,
+                    26
+                  ],
+                  [
+                    "c3126-202408",
+                    21,
+                    26
+                  ]
+                ]
+              },
+              "expected": [
+                42,
+                52
+              ],
+              "actual": [
+                42,
+                52
+              ],
+              "passed": true
+            },
+            {
+              "name": "no F&H publication membership added",
+              "input": {
+                "WFS": 500
+              },
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "forum reported interval corroboration 175",
+              "input": {
+                "reported": [
+                  175,
+                  21,
+                  26
+                ]
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "forum reported interval corroboration 250",
+              "input": {
+                "reported": [
+                  250,
+                  22,
+                  27
+                ]
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "forum reported interval corroboration 300",
+              "input": {
+                "reported": [
+                  300,
+                  23,
+                  28
+                ]
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ],
+          "reproductionPython": "from pathlib import Path\nfrom fractions import Fraction as F\nfrom statistics import fmean\nimport json\nr=next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records'] if x['id']=='lincoln-ultracore71a85-045-allposition-c3126-202408')\n# Independent transcription from each original sheet, not values loaded from the register.\nsource23=[(175,21,26),(250,22,27),(300,23,28),(350,23,29),(400,25,30),(450,26,31)]\nsource24=[(175,21,26),(250,22,27),(300,23,28),(350,23,29),(400,25,30),(450,26,31)]\nchecks=[]\ndef check(name,inputs,expected,actual):\n assert actual==expected,(name,expected,actual)\n checks.append(dict(name=name,input=inputs,expected=expected,actual=actual,passed=True))\nfor a,b,p in zip(source23,source24,r['operatingPoints'],strict=True):\n w=a[0]; ranges={x['publicationKey']:x['voltageV'] for x in p['sourceRanges']}; avg=p['calculatedVoltageAverage']\n check(str(w)+' 2023 transcription',{'publication':'c110-202310'},[a[1],a[2]],[ranges['c110-202310']['low'],ranges['c110-202310']['high']])\n check(str(w)+' 2024 transcription',{'publication':'c3126-202408'},[b[1],b[2]],[ranges['c3126-202408']['low'],ranges['c3126-202408']['high']])\n lows=[a[1],b[1]];highs=[a[2],b[2]]\n check(str(w)+' low mean',{'publishedLowsV':lows},float(sum(map(F,lows))/2),avg['low'])\n check(str(w)+' high mean',{'publishedHighsV':highs},float(sum(map(F,highs))/2),avg['high'])\n check(str(w)+' low/high sums',{'lows':lows,'highs':highs},[sum(lows),sum(highs)],[avg['lowSum'],avg['highSum']])\n check(str(w)+' common overlap',{'ranges':[a[1:],b[1:]]},[max(lows),min(highs)],[avg['commonOverlap']['low'],avg['commonOverlap']['high']])\n check(str(w)+' publication count',{'distinctEditions':['c110-202310','c3126-202408']},2,avg['count'])\n # Separate arithmetic oracle uses statistics fmean.\n check(str(w)+' independent arithmetic',{'lows':lows,'highs':highs},[avg['low'],avg['high']],[fmean(lows),fmean(highs)])\n# Only an identical copy within the same publication is deduplicated.\npublications=[('c110-202310',21,26),('c3126-202408',21,26),('c3126-202408',21,26)]\nunique=list(dict.fromkeys(publications))\ncheck('identical-copy deduplication',{'copies':publications},2,len(unique))\ncheck('repeated values in distinct editions retained',{'distinct':unique},[42,52],[sum(x[1] for x in unique),sum(x[2] for x in unique)])\ncheck('no F&H publication membership added',{'WFS':500},False,any(p['wireFeedInMin']==500 for p in r['operatingPoints']))\nfor w,lo,hi in [(175,21,26),(250,22,27),(300,23,28)]:\n check('forum reported interval corroboration '+str(w),{'reported':[w,lo,hi]},True,(w,lo,hi) in source23 and (w,lo,hi) in source24)\nout={'trainingOnly':True,'counts':{'rowChecks':48,'publicationChecks':3,'forumIntervalChecks':3,'total':len(checks),'passed':sum(x['passed'] for x in checks)},'checks':checks,'source23':source23,'source24':source24,'limits':'Original source transcription and arithmetic verification only. No equipment, qualification, CTWD-equivalence or extra publication inferred.'}\nPath('/tmp/u05-averages-20261222-results.json').write_text(json.dumps(out,indent=2)+'\\n')\nprint(json.dumps(out['counts']))\n",
+          "scriptSha256": "b3f12afacf3873c255d6384591ee3d700ae78edff924e73eca5cf3445efccd1c",
+          "resultsSha256": "ad6266e173003cef09bd57a1fb5faa85c6f0728531d6b5376465762279e726d1"
+        },
+        "limits": "Only six AllPositions rows reviewed for two-publication averaging. Supplementary500–600IPM Flat/Horizontal rows retain their separate single-publication status from the earlier handoff. Undated extract remains excluded. Mechanical-propertyCO2 footnote conflict and all mass/extension/source-group holds preserved. No new setting,current estimate,interpolation,WPS or equipment eligibility established.",
+        "handoff": "ReusedPR179 source verification and fresh-main reconciliation for integration. Original sourceRanges/counts/means verified unchanged. Integration must apply prior positionBoundaryReview20261221 and extension holds together before a consumer or release. No app/browser/offline/physical-device test claimed.",
+        "reuseTerms": "Original analysis, source facts and calculated examples. Publisher/forum links retained; no third-party sheet image or prose reproduced."
+      }
     }
   ],
   "backlog": [
