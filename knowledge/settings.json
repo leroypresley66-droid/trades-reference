@@ -4590,7 +4590,136 @@
           "actual": 104,
           "passed": true
         }
-      ]
+      ],
+      "arcControlReview20261223": {
+        "roadmapId": "P2-S-07",
+        "topicFamily": "Equipment controls / mode-specific arc response",
+        "coverage": "Evening breadth; different from morning FRONTIARC stick-out and recent consumable-range, SAW-condition and storage work.",
+        "fieldQuestion": "Does an XMT Arc Control label identify inductance, Dig or pulse adjustment without matching the power source, feeder and selected mode?",
+        "accessedOn": "2026-12-23",
+        "verifiedOn": "2026-12-23",
+        "verificationStatus": "source-checked manual, original control diagram visually inspected; arithmetic independently executed",
+        "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/owners-manual/e0a371-o2247ah_mil.pdf",
+        "edition": "Miller OM-2247AH, 212857, 2020-05; XMT 350 CC/CV Auto-Line; 52 PDF pages",
+        "section": "6-1 Front Panel Controls, printed23-24/PDF27-28; 6-2 mode table, printed24/PDF28; 8-2 MIG, printed30/PDF34; 8-6 V-Sense, printed34/PDF38",
+        "applicability": "Only equipment and controls matching this exact manual; not a manual for every XMT, MPa, feeder or digital SOFT/STIFF scale. User equipment serial, feeder model and exact manual remain unverified. No welding setting, penetration or qualification recommendation.",
+        "units": {
+          "arcControl": "manufacturer 0-100 scale; not calibrated henries, amperes or volts",
+          "wireFeed": "in/min and mm/min",
+          "relativeChange": "percent"
+        },
+        "sourceFacts": [
+          "In MIG and V-Sense Feeder modes the power-source control adjusts inductance: lower settings stiffen the arc and reduce fluidity; higher settings soften it and increase fluidity.",
+          "In Stick or CC modes it adjusts Dig. Higher Dig increases short-circuit current at low arc voltage; this is not the MIG inductance function.",
+          "The power-source Arc Control is inactive in Pulsed MIG and TIG modes in this manual. Pulsed MIG requires an external pulsing device.",
+          "The self-shielded-wire FCAW marking instruction is not a published default for gas-shielded E71T-1 with C25.",
+          "A wire-feeder voltage control, if present, overrides the power-source preset-voltage adjustment in MIG. V-Sense output terminals are energized continuously in that mode."
+        ],
+        "modeIdentification": [
+          {
+            "position": "MIG",
+            "function": "inductance",
+            "source": "6-1 and 8-2"
+          },
+          {
+            "position": "V-Sense Feeder",
+            "function": "inductance",
+            "source": "6-1 and 8-6"
+          },
+          {
+            "position": "Stick",
+            "function": "Dig",
+            "source": "6-1"
+          },
+          {
+            "position": "CC",
+            "function": "Dig",
+            "source": "6-1"
+          },
+          {
+            "position": "Pulsed MIG",
+            "function": "power-source Arc Control inactive",
+            "source": "6-1; external device dependency 6-2"
+          },
+          {
+            "position": "TIG / Lift-Arc TIG / Scratch Start TIG",
+            "function": "power-source Arc Control inactive",
+            "source": "6-1"
+          }
+        ],
+        "originalFieldCard": [
+          "Identify power source and feeder separately from their labels/serials. Match each manual and note which physical control is being discussed.",
+          "Record selected process/mode, control scale and control owner. A bare Arc Control or STIFF5 label is insufficient.",
+          "For this manual, keep MIG inductance, CC/Stick Dig and external pulse/feeder controls separate. Do not translate another model's scale numerically.",
+          "Retain volts, WFS, gas, wire, CTWD, joint geometry and observations separately. A control change is not measured current or verified penetration.",
+          "For an authorized comparison, hold the other variables fixed and retain the observed result. Do not label a simultaneous WFS/control change as an isolated inductance test."
+        ],
+        "forumLead": {
+          "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=38151",
+          "title": "Arc control setting",
+          "post": "Savanvickle, December5-6,2018; TimGary and Lawrence replies December5-7,2018",
+          "reported": "Contributor described an XMT304/S74 system and clarified that the question concerned the power-source knob in plain MIG. Replies disagreed about pulse and feeder functions and later requested serial-specific manuals.",
+          "treatment": "Reported troubleshooting context, not an operating setting or proof about XMT350. Independently checked the selected350manual: its mode-specific control functions demonstrate why the label alone is insufficient. Does not resolve the contributor's actual304 configuration. No forum pulse-frequency or heat-input claim promoted.",
+          "reuse": "Link and original paraphrase; attached third-party images not reproduced."
+        },
+        "diagram": {
+          "publisher": "Miller Electric Mfg. LLC",
+          "drawingReferences": "Ref.803692-C / Ref.239083-A in section6-1;239083-A in8-2",
+          "revisionDate": "Manual2020-05; drawing letter suffixes shown, separate drawing dates unknown",
+          "sheet": "PDF27 Front Panel Controls and PDF34 MIG diagram; PDF28 mode table",
+          "units": "0-100 control scale; no dimensional units for fabrication",
+          "access": "HTTP200,4596723bytes. PyMuPDF text read and actual PDF27,28,34 rendered/visually inspected. PDF38 text read. Cover confirms edition.",
+          "sha256": "66c865e836f17a022aa1dd50562bd86ecdb9edc8d1bb61f673e597e0ea3bfe42",
+          "workedCheck": "Diagram shows eight selector positions; independent count of the eight 6-2 table rows agrees. MIG arrows/section8-2 and the separate0-100 Arc Control dial identify different controls.",
+          "missing": "No dimensioned spool/BOM, physical inductance values or mapping to a digital STIFF5 setting. Not a fabrication drawing.",
+          "reuse": "No redistribution license identified; original link only. PDF and rendered images not committed."
+        },
+        "independentChecks": [
+          {
+            "input": "WFS increase ipm",
+            "expected": "25",
+            "actual": "25",
+            "passed": true
+          },
+          {
+            "input": "WFS increase percent",
+            "expected": "25/2",
+            "actual": "25/2",
+            "passed": true
+          },
+          {
+            "input": "200 ipm to mm/min",
+            "expected": "5080",
+            "actual": "5080",
+            "passed": true
+          },
+          {
+            "input": "225 ipm to mm/min",
+            "expected": "5715",
+            "actual": "5715",
+            "passed": true
+          }
+        ],
+        "checkMethod": "Python fractions.Fraction exact arithmetic. Synthetic comparison 200 to225ipm, exact1in=25.4mm. Four checks pass at zero tolerance. 25/2percent=12.5percent. These are original training inputs, not published paired manufacturer points or a recommendation at18V.",
+        "documentChecks": {
+          "expected": "8 selector positions and8 mode-table rows; separate voltage and Arc Control knobs",
+          "actual": "8 selector positions and8 rows visually counted; distinct knobs confirmed in actual PDF27/34",
+          "passed": true,
+          "kind": "manual visual document comparison, not executable app test"
+        },
+        "unresolved": [
+          "No mapping from STIFF5 to this manual's0-100 scale.",
+          "No prediction that225ipm at18V increases root penetration or gives a certain amperage.",
+          "No fixed inductance correction for C25 versusCO2 or gas-shielded versus self-shielded wire.",
+          "No changes to prior supplied-cord duty evidence, limitations or user field records."
+        ],
+        "handoff": {
+          "state": "Submitted research only, not live, merged or offline-tested.",
+          "consumer": "Proposed Welding Settings machine-control identification/help card; existing machine/duty selector remains. No Arc Control/inductance text found in current index.html,wire-charts.js or consumable-index.js.",
+          "integrationAcceptance": "Publish the bounded manual-specific explanation only; verify unknown-model and feeder-control cases stay unresolved, distinguish inactive power-source pulse control from external pulse-device controls, and check phone/offline readability without changing saved inputs or equipment setpoints.",
+          "nextAction": "Integration reviews isolated settings-only PR and exact-head CI; retain manual/model gates and unsupported digital-scale/penetration holds."
+        }
+      }
     },
     {
       "id": "lincoln-mc6-045-200ipm-meltoff-conflict",
