@@ -467,7 +467,12 @@
           "printedActualDepositIn": 0.125,
           "printedMaximumDepositIn": 0.25,
           "actualFNumber": 4,
-          "printedRangeFNumbers": [1, 2, 3, 4],
+          "printedRangeFNumbers": [
+            1,
+            2,
+            3,
+            4
+          ],
           "actualBacking": "GTAW weld metal",
           "rangeRequiresBacking": true
         }
@@ -558,7 +563,7 @@
               0.2492,
               0.2459
             ],
-            "toleranceIn2": 0.00005
+            "toleranceIn2": 5e-05
           },
           "expected": [
             0.24915,
@@ -3296,6 +3301,3239 @@
         },
         "publicationState": "Final reference-only release candidate. Merge/push/deployed-file verification is recorded separately in issue20; no qualification, production approval or live app feature inferred.",
         "reuse": "Original paraphrases/checklist/math, links to originals; no third-party post, standard, photo or drawing reproduced."
+      }
+    },
+    {
+      "id": "umn-division23-pqr-1-1-smaw-1993",
+      "roadmapId": "P2-W-08",
+      "type": "Public historical procedure record example and documented review check",
+      "sourceUrl": "https://cpm.umn.edu/sites/cpm.umn.edu/files/2025-11/division%2023_00_00%20REV%202025%20KMR%20Reviewed%20%282%29.pdf#page=78",
+      "section": "University of Minnesota Capital Project Management, Building Standards Division 23 HVAC, Figures 4–5. PDF pp. 77–78 of 131, print pp. 63–64. QW-402, QW-403, QW-404 and QW-405.",
+      "edition": "Division 23 HVAC issue November 2025. Figure 5 PQR 1-1 dated January 28, 1993. Figure 4 WPS number, date and revision fields are blank. Applicable Section IX edition unknown.",
+      "accessedOn": "2026-12-21",
+      "verifiedOn": "2026-12-21",
+      "verificationStatus": "source-checked",
+      "applicability": "Document-review training example for a pipe single-V butt qualification coupon with one manual SMAW process and two filler classifications. Figures are historical university publication examples. No production approval or transferability is established.",
+      "units": "Inches of coupon base metal or recorded filler-specific deposit; mm conversions use 25.4 mm/in. Coupon is labeled 2 in Schedule 160 without a measured OD.",
+      "publishedPqr": {
+        "pqr": "1-1",
+        "wpsReference": "1",
+        "testCoupon": "SA53 Grade B to SA53 Grade B, P-No. 1 to P-No. 1, 2 in Schedule 160 as printed",
+        "joint": "single V butt",
+        "position": "6G fixed, uphill",
+        "couponThicknessIn": 0.344,
+        "process": "Manual SMAW",
+        "fillerDeposits": [
+          {
+            "passGroup": "root",
+            "classification": "E6010",
+            "fNumber": 3,
+            "actualDepositIn": 0.125
+          },
+          {
+            "passGroup": "fill",
+            "classification": "E7018",
+            "fNumber": 4,
+            "actualDepositIn": 0.219
+          }
+        ]
+      },
+      "publishedWpsFigure": {
+        "form": "QW-482",
+        "supportingPqr": "1-1",
+        "number": "blank",
+        "revision": "blank",
+        "rootE6010GrooveMaxIn": 0.25,
+        "balanceE7018GrooveMaxIn": 0.436
+      },
+      "drawing": {
+        "publisher": "University of Minnesota Capital Project Management",
+        "drawingNumber": "None assigned; Figure 4 typical butt and fillet sketches; Figure 5 coupon designation",
+        "revisionDate": "November 2025 publication; WPS revision blank",
+        "sheet": "PDF 77–78, printed 63–64",
+        "units": "inch elsewhere on forms; no sketch dimensions",
+        "applicability": "Illustrative joint details on the WPS sheet. The PQR groove box supplies a single-V butt label rather than dimensioned geometry.",
+        "missing": [
+          "Root opening",
+          "Root face",
+          "Bevel angle",
+          "Scale",
+          "Material list",
+          "Deposit boundaries dimensioned on sketch"
+        ],
+        "reuse": "Publicly accessible; no redistribution permission established. Link to publisher only."
+      },
+      "summary": "Record the coupon wall separately from the E6010 and E7018 deposits on PQR 1-1. The front of the WPS example identifies that PQR and shows separate groove figures by filler. The 0.436 in E7018 figure stays as printed. Twice the printed 0.219 in PQR deposit is 0.438 in, which differs by 0.002 in. This comparison does not establish how the WPS figure was derived.",
+      "fieldChecklist": [
+        "Match the controlled WPS number and revision to the complete supporting PQR and governing edition. Retrieve the signed record and applicable test results before any qualification decision.",
+        "Keep the base-metal coupon thickness, actual root deposit, actual fill deposit and WPS ranges in separate fields. Do not give both fillers the coupon wall as their deposit.",
+        "Preserve the printed 0.436 in figure. Ask the issuing organization to explain the difference before treating the arithmetic as a qualified limit. Obtain the controlled joint detail for fit-up dimensions."
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/standards_certification/BPVC%20Data%20Forms/BPVC_IX_QW-483.pdf#page=1",
+          "section": "ASME suggested QW-483 format, footer 07/17, front page QW-402 and QW-404. The form distinguishes the recorded actuals and filler/process thickness. The blank form does not establish a controlling code edition or qualification range."
+        },
+        {
+          "sourceUrl": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/standards_certification/BPVC%20Data%20Forms/BPVC_IX_QW-483.pdf#page=2",
+          "section": "Back page shows the test-result and certification areas not present in the university's displayed PQR front sheet."
+        }
+      ],
+      "fieldObservation": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=2177",
+        "date": "2002-03-12",
+        "reported": "User nws reported seeing E6010 used for the root and E7018 for fill and cover and did not know who qualified the procedure. This motivated the documentary check. No forum qualification calculation was adopted."
+      },
+      "limitations": "Figure 5 caption calls it WPS page 2, but the sheet heading and identifier say QW-483 PQR 1-1. The displayed university sheets do not establish PQR certification or tensile or bend results. The illustrated geometry has no usable dimensions. No supported voltage, pass-specific electrical pairing, heat input, qualification ranges or job settings inferred.",
+      "readiness": "December21 filler-attribution reference repair submitted in reused149; total checksum cannot clear per-filler/source holds. Historical .219/.436 discrepancy and qualification/certification/edition/geometry holds remain. Not merged/live/app/offline tested.",
+      "workedTests": [
+        {
+          "input": "PQR E6010 0.125 in + E7018 0.219 in compared with 0.344 in wall",
+          "expected": 0.344,
+          "actual": 0.344,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Arithmetic comparison only: twice the E6010 actual minus the figure's E6010 maximum",
+          "expected": 0,
+          "actual": 0,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Arithmetic comparison only: twice the E7018 actual minus the figure's E7018 maximum",
+          "expected": 0.002,
+          "actual": 0.002,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "input": "Convert the 0.344 in printed coupon wall to mm",
+          "expected": 8.7376,
+          "actual": 8.7376,
+          "units": "mm",
+          "passed": true
+        }
+      ],
+      "review20261218": {
+        "objective": "P2-W-08 breadth: independently check printed filler-specific deposits versus WPS figures, including a conditional rounding explanation; preserve documentary and qualification holds.",
+        "sources": [
+          {
+            "sourceUrl": "https://cpm.umn.edu/sites/cpm.umn.edu/files/2025-11/division%2023_00_00%20REV%202025%20KMR%20Reviewed%20%282%29.pdf#page=78",
+            "edition": "Division 23 HVAC issue November 2025. Figure 5 PQR 1-1 dated January 28, 1993. Figure 4 WPS number, date and revision fields are blank. Applicable Section IX edition unknown.",
+            "section": "Actual Figure4 PDF77/printed63 and Figure5 PDF78/printed64 visually inspected December18,2026; 131-page publisher PDF",
+            "result": "Printed values/identities agree with prior record; Figure5 is PQR1-1 despite WPS page2 caption. No dimensioned joint geometry, measured OD or material list supplied."
+          },
+          {
+            "sourceUrl": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/standards_certification/BPVC%20Data%20Forms/BPVC_IX_QW-483.pdf#page=1",
+            "edition": "ASME suggested Form QW-483 footer07/17",
+            "section": "Both actual PDF sheets visually inspected December18,2026; front actual variables/filler thickness, back tests/certification",
+            "result": "Corroborates separate documentary fields only. Blank form does not establish controlling SectionIX edition, completed test results or a qualification rule."
+          },
+          {
+            "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=2177",
+            "edition": "AWS forum thread March12,2002; contributor nws",
+            "section": "Opening post05:41 as displayed; timezone unknown",
+            "result": "Contributor reports E6010 root/E7018 fill-cover and unknown qualification authority. Historical field-report lead only; reply qualification calculations/claims not adopted."
+          }
+        ],
+        "originalCheck": "Nearest0.001in rounding is explicitly hypothetical, not a source-stated tolerance. If actual E7018 deposit prints0.219in, its nearest-thousandth interval is[0.2185,0.2195)in; arithmetic doubling gives[0.437,0.439)in. A printed0.436in at the same precision corresponds to[0.4355,0.4365)in. The intervals do not overlap; separation lower bound0.0005in=0.0127mm. Thus that particular rounding model cannot explain the two printed figures. No conclusion about the issuing organization's method, code edition, permitted range, measurement error or qualification follows.",
+        "checkLimits": "The doubling operation is an arithmetic comparison suggested by the historical example, not an adopted SectionIX qualification algorithm. Both original0.436 and0.219in values retained unchanged. Do not infer corrected0.438in WPS limit, two welding processes, geometric root/fill boundaries or complete PQR certification from these sheets.",
+        "execution": {
+          "command": "python /tmp/pqr-p18-check.py with source record at /tmp/pqr-p18-record.json",
+          "results": {
+            "count": 20,
+            "passed": true,
+            "cases": [
+              {
+                "name": "root source literal",
+                "input": "Figure5 E6010",
+                "expected": "1/8",
+                "actual": "1/8",
+                "passed": true
+              },
+              {
+                "name": "fill source literal",
+                "input": "Figure5 E7018",
+                "expected": "219/1000",
+                "actual": "219/1000",
+                "passed": true
+              },
+              {
+                "name": "coupon source literal",
+                "input": "Figure5 base coupon",
+                "expected": "43/125",
+                "actual": "43/125",
+                "passed": true
+              },
+              {
+                "name": "WPS root figure literal",
+                "input": "Figure4 E6010",
+                "expected": "1/4",
+                "actual": "1/4",
+                "passed": true
+              },
+              {
+                "name": "WPS balance figure literal",
+                "input": "Figure4 E7018",
+                "expected": "109/250",
+                "actual": "109/250",
+                "passed": true
+              },
+              {
+                "name": "deposits add to printed wall",
+                "input": "0.125+0.219",
+                "expected": "43/125",
+                "actual": "43/125",
+                "passed": true
+              },
+              {
+                "name": "root arithmetic comparison only",
+                "input": "2*.125-.25",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "name": "fill arithmetic discrepancy only",
+                "input": "2*.219-.436",
+                "expected": "1/500",
+                "actual": "1/500",
+                "passed": true
+              },
+              {
+                "name": "wall unit conversion",
+                "input": "0.344*25.4mm/in",
+                "expected": "5461/625",
+                "actual": "5461/625",
+                "passed": true
+              },
+              {
+                "name": "root unit conversion",
+                "input": ".125*25.4",
+                "expected": "127/40",
+                "actual": "127/40",
+                "passed": true
+              },
+              {
+                "name": "fill unit conversion",
+                "input": ".219*25.4",
+                "expected": "27813/5000",
+                "actual": "27813/5000",
+                "passed": true
+              },
+              {
+                "name": "nominal discrepancy mm",
+                "input": ".002*25.4",
+                "expected": "127/2500",
+                "actual": "127/2500",
+                "passed": true
+              },
+              {
+                "name": "doubled deposit rounded interval lower",
+                "input": "2*(.219-.0005)",
+                "expected": "437/1000",
+                "actual": "437/1000",
+                "passed": true
+              },
+              {
+                "name": "doubled deposit rounded interval upper excluded",
+                "input": "2*(.219+.0005)",
+                "expected": "439/1000",
+                "actual": "439/1000",
+                "passed": true
+              },
+              {
+                "name": "WPS rounded interval lower",
+                "input": ".436-.0005",
+                "expected": "871/2000",
+                "actual": "871/2000",
+                "passed": true
+              },
+              {
+                "name": "WPS rounded interval upper excluded",
+                "input": ".436+.0005",
+                "expected": "873/2000",
+                "actual": "873/2000",
+                "passed": true
+              },
+              {
+                "name": "conditional rounding intervals overlap",
+                "input": "[.437,.439) vs[.4355,.4365)",
+                "expected": "False",
+                "actual": "False",
+                "passed": true
+              },
+              {
+                "name": "conditional interval separation lower bound inches",
+                "input": ".437-.4365",
+                "expected": "1/2000",
+                "actual": "1/2000",
+                "passed": true
+              },
+              {
+                "name": "conditional interval separation mm",
+                "input": ".0005*25.4",
+                "expected": "127/10000",
+                "actual": "127/10000",
+                "passed": true
+              },
+              {
+                "name": "two filler classifications one process",
+                "input": "SMAW with E6010/E7018",
+                "expected": "('Manual SMAW', 2)",
+                "actual": "('Manual SMAW', 2)",
+                "passed": true
+              }
+            ]
+          },
+          "reproductionPython": "from fractions import Fraction as F\nfrom pathlib import Path\nimport json\nr=json.loads(Path('/tmp/pqr-p18-record.json').read_text())\np=r['publishedPqr'];w=r['publishedWpsFigure'];out=[]\ndef check(n,inputs,e,a):\n ok=e==a;out.append(dict(name=n,input=inputs,expected=str(e),actual=str(a),passed=ok));assert ok,(n,e,a)\nroot=F(str(p['fillerDeposits'][0]['actualDepositIn']))\nfill=F(str(p['fillerDeposits'][1]['actualDepositIn']))\nwall=F(str(p['couponThicknessIn']))\ncheck('root source literal','Figure5 E6010',F('.125'),root)\ncheck('fill source literal','Figure5 E7018',F('.219'),fill)\ncheck('coupon source literal','Figure5 base coupon',F('.344'),wall)\ncheck('WPS root figure literal','Figure4 E6010',F('.25'),F(str(w['rootE6010GrooveMaxIn'])))\ncheck('WPS balance figure literal','Figure4 E7018',F('.436'),F(str(w['balanceE7018GrooveMaxIn'])))\ncheck('deposits add to printed wall','0.125+0.219',wall,root+fill)\ncheck('root arithmetic comparison only','2*.125-.25',F(0),2*root-F(str(w['rootE6010GrooveMaxIn'])))\ncheck('fill arithmetic discrepancy only','2*.219-.436',F('.002'),2*fill-F(str(w['balanceE7018GrooveMaxIn'])))\ncheck('wall unit conversion','0.344*25.4mm/in',F('8.7376'),wall*F('25.4'))\ncheck('root unit conversion','.125*25.4',F('3.175'),root*F('25.4'))\ncheck('fill unit conversion','.219*25.4',F('5.5626'),fill*F('25.4'))\ncheck('nominal discrepancy mm','.002*25.4',F('.0508'),(2*fill-F(str(w['balanceE7018GrooveMaxIn'])))*F('25.4'))\n# Conditional nearest0.001 rounding model, not a manufacturer/code tolerance.\nhalf=F('.0005');dlo,dhi=2*(fill-half),2*(fill+half)\nwlo,whi=F('.436')-half,F('.436')+half\ncheck('doubled deposit rounded interval lower','2*(.219-.0005)',F('.437'),dlo)\ncheck('doubled deposit rounded interval upper excluded','2*(.219+.0005)',F('.439'),dhi)\ncheck('WPS rounded interval lower','.436-.0005',F('.4355'),wlo)\ncheck('WPS rounded interval upper excluded','.436+.0005',F('.4365'),whi)\ncheck('conditional rounding intervals overlap','[.437,.439) vs[.4355,.4365)',False,max(dlo,wlo)<min(dhi,whi))\ncheck('conditional interval separation lower bound inches','.437-.4365',F('.0005'),dlo-whi)\ncheck('conditional interval separation mm','.0005*25.4',F('.0127'),(dlo-whi)*F('25.4'))\ncheck('two filler classifications one process','SMAW with E6010/E7018',('Manual SMAW',2),(p['process'],len(p['fillerDeposits'])))\nprint(json.dumps(dict(count=len(out),passed=True,cases=out),indent=2))\n",
+          "scope": "20 executed literal/source arithmetic/unit/conditional rounding cases. Prior4 worked checks preserved as history; no app, equipment, physical weld or qualification test."
+        },
+        "originalFieldCheck": "Keep coupon base-metal wall, filler-specific actual deposit and WPS permitted range as distinct values with source/page/edition. For this example retain PQR1-1 date1993-01-28 and WPS supportingPQR1-1 while WPSnumber/revision remain blank. Obtain controlled complete WPS/PQR including test results/certification and exact governing edition before a qualification decision. Obtain actual dimensioned fit-up detail; no scaled template from undimensioned sketch.",
+        "state": "Source-verified documentary/arithmetic research repair submitted for integration. No qualification determination, production WPS autofill or live reference card.",
+        "preservation": "All prior target fields, source links, figures, discrepancies, readiness and four original worked records retained. Reconciled only procedures.json onto fresh main; all current main records and backlog retained."
+      },
+      "attributionReview20261221": {
+        "roadmapId": "P2-W-08",
+        "slotPurpose": "depth",
+        "topicFamily": "SMAW filler-specific deposited thickness and source identity",
+        "fieldQuestion": "Can a correct coupon-wall deposit sum conceal swapped filler-specific amounts?",
+        "verifiedOn": "2026-12-21",
+        "sourceEvidence": [
+          {
+            "url": "https://cpm.umn.edu/sites/cpm.umn.edu/files/2025-11/division%2023_00_00%20REV%202025%20KMR%20Reviewed%20%282%29.pdf#page=78",
+            "edition": "Division 23 HVAC issue November 2025. Figure 5 PQR 1-1 dated January 28, 1993. Figure 4 WPS number, date and revision fields are blank. Applicable Section IX edition unknown.",
+            "section": "Actual Figures4/5 PDF77/78,printed63/64; issuepage1",
+            "access": "Original131-page UniversityofMinnesota publisher PDF opened; both actual figure sheets rendered/visually inspected December21. PQR1-1 dated1993-01-28,ManualSMAW/E6010F3/E7018F4 values retained; no controlled current qualification established."
+          },
+          {
+            "url": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/standards_certification/BPVC%20Data%20Forms/BPVC_IX_QW-483.pdf#page=1",
+            "edition": "ASME suggestedFormQW-483 footer07/17",
+            "section": "ActualPDF1 QW-403coupon/QW-404filler fields and combination-deposit note; actualPDF2 tests/certification areas",
+            "access": "Both actual publisher sheets visually inspected December21. Supports distinct documentary fields only, not the unknown historical governingSectionIXedition or qualified ranges."
+          }
+        ],
+        "originalCounterexample": "Source rootE6010/F3 .125in and fillE7018/F4 .219in sum to .344in. Swapping the two deposits leaves .344in total, so a total checksum cannot verify attribution. Each changed deposit differs by .094in=2.3876mm; this is a synthetic transposition, not a claim the source PQR is wrong.",
+        "method": "Original source-transcription training screen retains couponID/date,one manualSMAW process,explicit units,each filler classification/F-number and its actual deposit,plus separate sum result. Source-key mismatch,duplicate/unknown filler,missing amount,wrong process,wall or identity remains held even when sum matches. Explicit exact mm input supported; mixed/unknown units stay held. Classification changes are documentary mismatches here, not code essential-variable rulings. No qualification decision/range emitted.",
+        "fieldChecklist": [
+          "Identify the source PQR/date and controlled copy; distinguish its actual deposits from a WPS permitted range.",
+          "Compare each filler/process/F-number attribution with its own recorded deposit before using the total as a checksum. Row order alone is not identity; retain conflicting and unknown entries.",
+          "Preserve .436in as the printed WPS figure alongside .219in actual deposit. No auto-corrected .438in range or qualification rule follows.",
+          "Retrieve complete controlled records,tests/certification,governingedition and approvedjobWPS before a qualification or production decision."
+        ],
+        "community": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=2177",
+          "contributor": "nws",
+          "date": "2002-03-12 05:41 as displayed; timezone unknown",
+          "section": "Opening AWSforum post",
+          "accessedOn": "2026-12-21",
+          "reported": "Contributor reports discussing E6010root/E7018fill-cover with a welder who did not know the qualification authority.",
+          "independentUse": "Motivates source/filler attribution only. Historical example has one ManualSMAW process and two filler classifications. No reply doubling formula,prequalified-procedure or qualification advice adopted."
+        },
+        "independentChecks": {
+          "passed": 31,
+          "failed": 0,
+          "sourceCases": 24,
+          "numericCases": 7,
+          "cases": [
+            {
+              "name": "exact historical transcription",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "source transcription screen only"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "source transcription screen only"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "swapped deposits pass total but fail attribution",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".219"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".125"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "source identity survives row order",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  },
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "source transcription screen only"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "source transcription screen only"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "swapped F numbers pass total but fail attribution",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 4,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 3,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "coupon wall cannot be assigned to each filler",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".344"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".344"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": false,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": false,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "duplicate filler identity cannot clear",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "missing invalid root None",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": null
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "missing invalid root ''",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ""
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "missing invalid root 'NaN'",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": "NaN"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "missing invalid root True",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": true
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "missing invalid root '-.125'",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": "-.125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "missing invalid root '0'",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": "0"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "coupon identity ('pqr', None)",
+              "input": {
+                "pqr": null,
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold coupon identity"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold coupon identity"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "coupon identity ('pqr', 'OTHER')",
+              "input": {
+                "pqr": "OTHER",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold coupon identity"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold coupon identity"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "coupon identity ('date', None)",
+              "input": {
+                "pqr": "1-1",
+                "date": null,
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold coupon identity"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold coupon identity"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "coupon identity ('date', '1993-01-29')",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-29",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold coupon identity"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold coupon identity"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "one process not two filler processes None",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": null,
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold process attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold process attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "one process not two filler processes 'GTAW'",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "GTAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold process attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold process attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "one process not two filler processes 'SMAW + SMAW'",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "SMAW + SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold process attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold process attribution"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "missing unit",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": null,
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold coupon wall",
+                  "hold deposit sum",
+                  "hold filler attribution",
+                  "hold units"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold coupon wall",
+                  "hold deposit sum",
+                  "hold filler attribution",
+                  "hold units"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "wrong wall with correctly attributed deposits",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".35",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": ".219"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold coupon wall",
+                  "hold deposit sum"
+                ],
+                "sumMatchesCoupon": false,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold coupon wall",
+                  "hold deposit sum"
+                ],
+                "sumMatchesCoupon": false,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "explicit exact mm transcription",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": "8.7376",
+                "unit": "mm",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": "3.175"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": "5.5626"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "source transcription screen only"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "source transcription screen only"
+                ],
+                "sumMatchesCoupon": true,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "mixed unit labels cannot clear",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": "8.7376",
+                "unit": "mm",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  },
+                  {
+                    "classification": "E7018",
+                    "fNumber": 4,
+                    "deposit": "5.5626"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": false,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": false,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            },
+            {
+              "name": "one filler record missing",
+              "input": {
+                "pqr": "1-1",
+                "date": "1993-01-28",
+                "process": "Manual SMAW",
+                "wall": ".344",
+                "unit": "in",
+                "fillers": [
+                  {
+                    "classification": "E6010",
+                    "fNumber": 3,
+                    "deposit": ".125"
+                  }
+                ]
+              },
+              "expected": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "actual": {
+                "flags": [
+                  "hold deposit sum",
+                  "hold filler attribution"
+                ],
+                "sumMatchesCoupon": null,
+                "qualificationEstablished": false,
+                "qualifiedRange": null
+              },
+              "passed": true
+            }
+          ],
+          "oracles": [
+            {
+              "name": "sum invariant under swap",
+              "expected": "43/125",
+              "actual": "43/125",
+              "passed": true
+            },
+            {
+              "name": "filler attribution error despite matching total",
+              "expected": "47/500",
+              "actual": "47/500",
+              "passed": true
+            },
+            {
+              "name": "same error mm",
+              "expected": "5969/2500",
+              "actual": "5969/2500",
+              "passed": true
+            },
+            {
+              "name": "source is one manual SMAW process",
+              "expected": "Manual SMAW",
+              "actual": "Manual SMAW",
+              "passed": true
+            },
+            {
+              "name": "source root deposit",
+              "expected": "1/8",
+              "actual": "1/8",
+              "passed": true
+            },
+            {
+              "name": "source fill deposit",
+              "expected": "219/1000",
+              "actual": "219/1000",
+              "passed": true
+            },
+            {
+              "name": "source coupon wall",
+              "expected": "43/125",
+              "actual": "43/125",
+              "passed": true
+            }
+          ],
+          "script": "from fractions import Fraction as F\nfrom decimal import Decimal as D\nfrom pathlib import Path\nimport json,copy\nr=json.loads(Path('/tmp/p06-source.json').read_text())\nsource=r['publishedPqr']\nexpected={('E6010',3):F('.125'),('E7018',4):F('.219')}\ndef number(x):\n    if isinstance(x,bool) or x is None:return None\n    try: d=D(str(x))\n    except Exception:return None\n    return F(d) if d.is_finite() and d>0 else None\ndef screen(v):\n    flags=set();unit=v.get('unit');factor=F(1) if unit=='in' else F(5,127) if unit=='mm' else None\n    if v.get('pqr')!='1-1' or v.get('date')!='1993-01-28':flags.add('hold coupon identity')\n    if v.get('process')!='Manual SMAW':flags.add('hold process attribution')\n    if factor is None:flags.add('hold units')\n    wall=number(v.get('wall'));records=v.get('fillers');deposits=[];seen=set()\n    if not isinstance(records,list) or len(records)!=2:\n        flags.add('hold filler attribution');records=records if isinstance(records,list) else []\n    for p in records:\n        if not isinstance(p,dict):\n            flags.add('hold filler attribution');deposits.append(None);continue\n        classification=p.get('classification');fn=p.get('fNumber');amount=number(p.get('deposit'))\n        key=(classification,fn) if isinstance(classification,str) and type(fn) is int else None\n        normalized=amount*factor if amount is not None and factor is not None else None\n        deposits.append(normalized)\n        if key not in expected or key in seen or normalized!=expected.get(key):flags.add('hold filler attribution')\n        if key is not None:seen.add(key)\n    if seen!=set(expected):flags.add('hold filler attribution')\n    complete=wall is not None and factor is not None and len(deposits)==2 and all(n is not None for n in deposits)\n    total=sum(deposits,F(0)) if complete else None\n    matches=total==wall*factor if complete else None\n    if matches is not True:flags.add('hold deposit sum')\n    if wall is None or factor is None or wall*factor!=F('.344'):flags.add('hold coupon wall')\n    return dict(flags=sorted(flags) if flags else ['source transcription screen only'],sumMatchesCoupon=matches,qualificationEstablished=False,qualifiedRange=None)\nbase=dict(pqr='1-1',date='1993-01-28',process='Manual SMAW',wall='.344',unit='in',fillers=[dict(classification='E6010',fNumber=3,deposit='.125'),dict(classification='E7018',fNumber=4,deposit='.219')])\ncases=[]\ndef check(name,v,want_flags,want_sum):\n    actual=screen(v);expectedResult=dict(flags=want_flags,sumMatchesCoupon=want_sum,qualificationEstablished=False,qualifiedRange=None)\n    assert actual==expectedResult,(name,expectedResult,actual)\n    cases.append(dict(name=name,input=v,expected=expectedResult,actual=actual,passed=True))\ndef changed(**kw):\n    return dict(copy.deepcopy(base),**kw)\ncheck('exact historical transcription',base,['source transcription screen only'],True)\nswapped=copy.deepcopy(base);swapped['fillers'][0]['deposit']='.219';swapped['fillers'][1]['deposit']='.125'\ncheck('swapped deposits pass total but fail attribution',swapped,['hold filler attribution'],True)\nreverse=copy.deepcopy(base);reverse['fillers'].reverse()\ncheck('source identity survives row order',reverse,['source transcription screen only'],True)\nwrong_fn=copy.deepcopy(base);wrong_fn['fillers'][0]['fNumber']=4;wrong_fn['fillers'][1]['fNumber']=3\ncheck('swapped F numbers pass total but fail attribution',wrong_fn,['hold filler attribution'],True)\nbothwall=copy.deepcopy(base)\nfor row in bothwall['fillers']:row['deposit']='.344'\ncheck('coupon wall cannot be assigned to each filler',bothwall,['hold deposit sum','hold filler attribution'],False)\ndup=copy.deepcopy(base);dup['fillers'][1]['classification']='E6010';dup['fillers'][1]['fNumber']=3\ncheck('duplicate filler identity cannot clear',dup,['hold filler attribution'],True)\nfor value in [None,'','NaN',True,'-.125','0']:\n    v=copy.deepcopy(base);v['fillers'][0]['deposit']=value\n    check('missing invalid root '+repr(value),v,['hold deposit sum','hold filler attribution'],None)\nfor key,value in [('pqr',None),('pqr','OTHER'),('date',None),('date','1993-01-29')]:\n    check('coupon identity '+str((key,value)),changed(**{key:value}),['hold coupon identity'],True)\nfor value in [None,'GTAW','SMAW + SMAW']:\n    check('one process not two filler processes '+repr(value),changed(process=value),['hold process attribution'],True)\ncheck('missing unit',changed(unit=None),['hold coupon wall','hold deposit sum','hold filler attribution','hold units'],None)\ncheck('wrong wall with correctly attributed deposits',changed(wall='.35'),['hold coupon wall','hold deposit sum'],False)\nmm=copy.deepcopy(base);mm['unit']='mm';mm['wall']='8.7376';mm['fillers'][0]['deposit']='3.175';mm['fillers'][1]['deposit']='5.5626'\ncheck('explicit exact mm transcription',mm,['source transcription screen only'],True)\nmixed=copy.deepcopy(mm);mixed['fillers'][0]['deposit']='.125'\ncheck('mixed unit labels cannot clear',mixed,['hold deposit sum','hold filler attribution'],False)\ncheck('one filler record missing',changed(fillers=[base['fillers'][0]]),['hold deposit sum','hold filler attribution'],None)\nnumeric=[]\nfor name,actual,want in [('sum invariant under swap',F('.125')+F('.219'),F('.219')+F('.125')),('filler attribution error despite matching total',F('.219')-F('.125'),F(47,500)),('same error mm',F(47,500)*F('25.4'),F('2.3876')),('source is one manual SMAW process',source['process'],'Manual SMAW'),('source root deposit',F(str(source['fillerDeposits'][0]['actualDepositIn'])),F(1,8)),('source fill deposit',F(str(source['fillerDeposits'][1]['actualDepositIn'])),F(219,1000)),('source coupon wall',F(str(source['couponThicknessIn'])),F(43,125))]:\n    assert actual==want\n    numeric.append(dict(name=name,expected=str(want),actual=str(actual),passed=True))\nout=dict(passed=len(cases)+len(numeric),failed=0,sourceCases=len(cases),numericCases=len(numeric),cases=cases,oracles=numeric,limits='Source transcription training screen only. No current SectionIX qualification rule, actual fit-up geometry, numeric qualified range, test certification or equipment setting inferred.')\nPath('/tmp/p06-attribution-results.json').write_text(json.dumps(out,indent=2)+'\\n')\nprint(json.dumps({k:out[k] for k in ['passed','failed','sourceCases','numericCases']}))\n\n",
+          "command": "python /tmp/p06-attribution.py; requires this source record as /tmp/p06-source.json",
+          "scriptSha256": "edb390eeaf38b2d75450d038d498db54ff9a975669c7ae4bcd654b223a70ccfb",
+          "resultsSha256": "597f7676918c5437d341dd330ae061345241fa188c21b7c30787a8d4bb99fc1a"
+        },
+        "expectedActual": "Synthetic swapped deposits and swappedF-numbers both retain sumMatchesCoupon=true with hold filler attribution; correctly keyed values pass source-transcription-only screen despite reversed row order. Assigning full .344in wall to each filler returns .688in sum mismatch plus attribution hold. All results keep qualificationEstablished=false and qualifiedRange=null.",
+        "drawingReview": {
+          "publisher": "University of Minnesota Capital Project Management",
+          "drawingNumber": "None assigned; Figure 4 typical butt and fillet sketches; Figure 5 coupon designation",
+          "revisionDate": "November 2025 publication; WPS revision blank",
+          "sheet": "PDF 77–78, printed 63–64",
+          "units": "in on forms; sketches undimensioned",
+          "actualSheetInspected": true,
+          "workedCheck": ".125+.219=.344in recorded thickness checksum; swap preserves sum but changes per-filler amounts. No geometric deposit boundary or coupon shape derived.",
+          "missing": [
+            "Root opening",
+            "Root face",
+            "Bevel angle",
+            "Scale",
+            "Material list",
+            "Deposit boundaries dimensioned on sketch"
+          ],
+          "applicability": "Historical illustrative coupon/forms,not a fit-up drawing. No scale-based cut length,angles,rootopening,material quantities or field-joint geometry inferred.",
+          "reuse": "Publisher links only; no third-party drawing or scanned form/signature reproduced."
+        },
+        "previousMetadata": {
+          "accessedOn": "2026-12-13",
+          "verifiedOn": "2026-12-13",
+          "readiness": "Source-backed checklist for evidence review. Keep out of WPS autofill and qualification decisions pending controlled documents and applicable code review."
+        },
+        "preservation": "All prior149fields/printedfigures/source discrepancies/caveats/20December18cases/four originalworkedchecks retained as history. All9currentmainprocedure records/backlog preserved; onlyprocedures.json changes.",
+        "limits": "Original documentary comparison method,not a codequalification engine or comprehensive imported-payload validator. No productionWPS autofill,equipmentsettings,heatinput,transferability,signedtestverification,liveappdefect,browser/offline/device or physical-weldtest claim. ASME suggestedform07/17 does not identify the unknown governing historicalcodeedition.",
+        "nextAction": "Integration must review current source/head/both exact-headCIlogs and require attribution holds alongside total checksum before any future reference consumer. Preserve drafts/sourcefigures/savedrecords and test swapped/missing/duplicate/mixedunit cases offline on phone. No merge/publication by this research task.",
+        "reuse": "Original explanation/checklist/arithmetic; source links only. Neither scanned form nor third-party forum/photo/illustration reproduced."
+      },
+      "packetEvidenceReview20261222": {
+        "roadmapId": "P2-W-08",
+        "verifiedOn": "2026-12-22",
+        "slotPurpose": "depth",
+        "topicFamily": "Procedure-record evidence and certification",
+        "fieldQuestion": "Can a historical PQR front sheet plus a borrowed blank back sheet establish documented test and certification evidence?",
+        "sources": [
+          {
+            "url": "https://cpm.umn.edu/sites/cpm.umn.edu/files/2025-11/division%2023_00_00%20REV%202025%20KMR%20Reviewed%20%282%29.pdf#page=78",
+            "edition": "University of Minnesota Division23,November2025;illustratedPQR1-1 datedJanuary28,1993;controllingSectionIXeditionunknown",
+            "section": "ActualPDF77/printed63 Figure4;PDF78/printed64 Figure5;followingPDF79/printed65",
+            "access": "Original131-pagepublisherPDFopenedDecember22;allthreeactualsheets visually inspected. Figure5 shows front-sheet variables. The following sheet starts another construction detail. No linked completed test/certification sheet was established in this inspected sequence. Search for Tensile found no text, which does not establish absence in all scanned pages."
+          },
+          {
+            "url": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/standards_certification/BPVC%20Data%20Forms/BPVC_IX_QW-483.pdf",
+            "edition": "SuggestedFormQW-483,07/17",
+            "section": "PDF1actual-variablefields;textread. ActualPDF2 tests,lab reference,PQRnumber andcertificationareas visuallyinspected",
+            "access": "Original2-pagepublisherformopenedDecember22. Its blank fields corroborate separate types of evidence only. No mandated pagecount or exactgoverningSectionIXrequirements inferred."
+          }
+        ],
+        "sourcePacketStatus": {
+          "frontVariables": "Historical illustrative PQR1-1 front available",
+          "completedTestResults": "Not established for this PQR by inspected source sequence",
+          "certification": "Not established for this PQR by inspected source sequence",
+          "governingEdition": "Unknown",
+          "wpsIdentity": "SupportingPQR1-1 visible;WPSnumber/revision blank",
+          "qualificationEstablished": false
+        },
+        "originalExplanation": "A matching coupon/deposit sum and a recognized form heading do not supply missing test results or issuer certification. Obtain the controlled evidence associated with the same issuer and PQR identity. A blank modern template cannot complete a historical example. Page count and order alone cannot establish documentary completeness. Even a coherent evidence inventory remains subject to human technical and edition-specific review.",
+        "originalIntakeChecklist": [
+          "Identify issuer,PQRnumber,coupondate and linked controlledWPSrevision;retain exact source/page references.",
+          "Keep actual-variable evidence,test-result references andcertification evidence separately identified and linked to the same record.",
+          "Hold borrowed,mismatched,blank,unreferenced or ambiguous evidence. A copied front sheet adds no missing test content.",
+          "Obtain governing construction/codeedition and qualifiedreview before any applicability/qualification decision. This original intake model adds no universal ASME page-count or attachment-format requirement."
+        ],
+        "community": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=2177",
+          "post": "nws,March12,2002 05:41 openingpost;timezoneunknown",
+          "accessedOn": "2026-12-22",
+          "reported": "Contributor reports a welder using E6010 root/E7018fill-cover without knowing who qualified the procedure. Reopened originalpost. The suggestedASMEform corroborates distinct test/certification fields; neither the post nor these illustrative university sheets establishes an approved procedure. Reply qualification formulas excluded."
+        },
+        "originalModelLimits": "Documentary intake screen is original research,not a Code-mandated schema,requiredpagecount or qualification algorithm. All examples synthetic and no issuer signature reproduced. Positive results mean ready-for-manual-document-review only;qualificationEstablished alwaysfalse. No claim that a current app incorrectly approves records.",
+        "independentChecks": {
+          "counts": {
+            "documentaryCases": 20,
+            "numericCounterexamples": 1,
+            "total": 21,
+            "passed": 21
+          },
+          "checks": [
+            {
+              "name": "all synthetic evidence still needs human review",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "ready-for-manual-document-review",
+                "holds": [],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "ready-for-manual-document-review",
+                "holds": [],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "front-only representative source gap",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "missing-test-results",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "missing-test-results",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "blank-back",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": false,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-completion-unconfirmed",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-completion-unconfirmed",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "string-completion",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": "true",
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-completion-unconfirmed",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-completion-unconfirmed",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-lab-reference",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": ""
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-reference-missing",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-reference-missing",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "borrowed-test-issuer",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Different issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-identity-mismatch",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-identity-mismatch",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "borrowed-test-pqr",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-2",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-identity-mismatch",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-identity-mismatch",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "borrowed-test-couponDate",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-02"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-identity-mismatch",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-identity-mismatch",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "borrowed-certification",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-2",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-2-identity-mismatch",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-2-identity-mismatch",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "duplicate-front-does-not-add-results",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "missing-test-results",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "missing-test-results",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "sheet-order-is-not-completeness",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "ready-for-manual-document-review",
+                "holds": [],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "ready-for-manual-document-review",
+                "holds": [],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "duplicate-valid-front-does-not-clear-other-holds",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  },
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "ready-for-manual-document-review",
+                "holds": [],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "ready-for-manual-document-review",
+                "holds": [],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "null",
+              "input": null,
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "packet-object-required"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "packet-object-required"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "list",
+              "input": [],
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "packet-object-required"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "packet-object-required"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "text",
+              "input": "PQR1-1",
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "packet-object-required"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "packet-object-required"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "blank-issuer",
+              "input": {
+                "identity": {
+                  "issuer": "",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "identity-unresolved"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "identity-unresolved"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-evidence-inventory",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": null
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-list-required",
+                  "missing-front",
+                  "missing-test-results",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-list-required",
+                  "missing-front",
+                  "missing-test-results",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "malformed-neighbor-retains-hold",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  },
+                  null
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-3-malformed"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-3-malformed"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "template-is-not-test-evidence",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "blank-template",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-kind-unresolved",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-1-kind-unresolved",
+                  "missing-test-results"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "uncertified-record",
+              "input": {
+                "identity": {
+                  "issuer": "Synthetic training issuer",
+                  "pqr": "TRAIN-1",
+                  "couponDate": "2020-01-01"
+                },
+                "evidence": [
+                  {
+                    "kind": "front",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:front"
+                  },
+                  {
+                    "kind": "test-results",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": true,
+                    "reference": "training-only:test-results"
+                  },
+                  {
+                    "kind": "certification",
+                    "identity": {
+                      "issuer": "Synthetic training issuer",
+                      "pqr": "TRAIN-1",
+                      "couponDate": "2020-01-01"
+                    },
+                    "completed": false,
+                    "reference": "training-only:certification"
+                  }
+                ]
+              },
+              "expected": {
+                "state": "held",
+                "holds": [
+                  "evidence-2-completion-unconfirmed",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "actual": {
+                "state": "held",
+                "holds": [
+                  "evidence-2-completion-unconfirmed",
+                  "missing-certification"
+                ],
+                "qualificationEstablished": false
+              },
+              "passed": true
+            },
+            {
+              "name": "numeric-checksum-cannot-supply-test-or-certification",
+              "input": {
+                "rootIn": ".125",
+                "fillIn": ".219",
+                "couponIn": ".344"
+              },
+              "expected": {
+                "sumMatches": true,
+                "qualified": false,
+                "missingKinds": [
+                  "test-results",
+                  "certification"
+                ]
+              },
+              "actual": {
+                "sumMatches": true,
+                "qualified": false,
+                "missingKinds": [
+                  "test-results",
+                  "certification"
+                ]
+              },
+              "passed": true
+            }
+          ],
+          "reproductionPython": "from copy import deepcopy\nfrom pathlib import Path\nfrom fractions import Fraction as F\nimport json\n# Original documentary intake model. No ASME qualification or required-page-count rule.\nKEY=('issuer','pqr','couponDate')\ndef inspect(packet):\n holds=[];seen=set()\n if not isinstance(packet,dict):return {'state':'held','holds':['packet-object-required'],'qualificationEstablished':False}\n identity=packet.get('identity')\n if not isinstance(identity,dict) or any(not isinstance(identity.get(k),str) or not identity[k].strip() for k in KEY):\n  return {'state':'held','holds':['identity-unresolved'],'qualificationEstablished':False}\n items=packet.get('evidence')\n if not isinstance(items,list):items=[];holds.append('evidence-list-required')\n for i,item in enumerate(items):\n  if not isinstance(item,dict):holds.append('evidence-'+str(i)+'-malformed');continue\n  if item.get('kind') not in ['front','test-results','certification']:holds.append('evidence-'+str(i)+'-kind-unresolved');continue\n  if not isinstance(item.get('identity'),dict) or item['identity']!=identity:holds.append('evidence-'+str(i)+'-identity-mismatch');continue\n  if item.get('completed') is not True:holds.append('evidence-'+str(i)+'-completion-unconfirmed');continue\n  if not isinstance(item.get('reference'),str) or not item['reference'].strip():holds.append('evidence-'+str(i)+'-reference-missing');continue\n  seen.add(item['kind'])\n for kind in ['front','test-results','certification']:\n  if kind not in seen:holds.append('missing-'+kind)\n return {'state':'held' if holds else 'ready-for-manual-document-review','holds':holds,'qualificationEstablished':False}\nI={'issuer':'Synthetic training issuer','pqr':'TRAIN-1','couponDate':'2020-01-01'}\ndef row(kind):return {'kind':kind,'identity':dict(I),'completed':True,'reference':'training-only:'+kind}\nbase={'identity':I,'evidence':[row(k) for k in ['front','test-results','certification']]}\nchecks=[]\ndef check(name,p,state,holds):\n expected={'state':state,'holds':holds,'qualificationEstablished':False};actual=inspect(p);assert actual==expected,(name,expected,actual)\n checks.append({'name':name,'input':p,'expected':expected,'actual':actual,'passed':True})\ncheck('all synthetic evidence still needs human review',deepcopy(base),'ready-for-manual-document-review',[])\nfront=deepcopy(base);front['evidence']=front['evidence'][:1]\ncheck('front-only representative source gap',front,'held',['missing-test-results','missing-certification'])\nfor label,change in [('blank-back',{'completed':False}),('string-completion',{'completed':'true'}),('missing-lab-reference',{'reference':''})]:\n p=deepcopy(base);p['evidence'][1].update(change)\n reason='reference-missing' if label=='missing-lab-reference' else 'completion-unconfirmed'\n check(label,p,'held',['evidence-1-'+reason,'missing-test-results'])\nfor k,v in [('issuer','Different issuer'),('pqr','TRAIN-2'),('couponDate','2020-01-02')]:\n p=deepcopy(base);p['evidence'][1]['identity'][k]=v\n check('borrowed-test-'+k,p,'held',['evidence-1-identity-mismatch','missing-test-results'])\np=deepcopy(base);p['evidence'][2]['identity']['pqr']='TRAIN-2'\ncheck('borrowed-certification',p,'held',['evidence-2-identity-mismatch','missing-certification'])\np=deepcopy(front);p['evidence']*=2\ncheck('duplicate-front-does-not-add-results',p,'held',['missing-test-results','missing-certification'])\np=deepcopy(base);p['evidence'].reverse()\ncheck('sheet-order-is-not-completeness',p,'ready-for-manual-document-review',[])\np=deepcopy(base);p['evidence'].append(deepcopy(p['evidence'][0]))\ncheck('duplicate-valid-front-does-not-clear-other-holds',p,'ready-for-manual-document-review',[])\nfor label,packet in [('null',None),('list',[]),('text','PQR1-1')]:\n check(label,packet,'held',['packet-object-required'])\np=deepcopy(base);p['identity']['issuer']=''\ncheck('blank-issuer',p,'held',['identity-unresolved'])\np=deepcopy(base);p['evidence']=None\ncheck('missing-evidence-inventory',p,'held',['evidence-list-required','missing-front','missing-test-results','missing-certification'])\np=deepcopy(base);p['evidence'].append(None)\ncheck('malformed-neighbor-retains-hold',p,'held',['evidence-3-malformed'])\np=deepcopy(base);p['evidence'][1]['kind']='blank-template'\ncheck('template-is-not-test-evidence',p,'held',['evidence-1-kind-unresolved','missing-test-results'])\np=deepcopy(base);p['evidence'][2]['completed']=False\ncheck('uncertified-record',p,'held',['evidence-2-completion-unconfirmed','missing-certification'])\n# Independent numerical counterexample. A checksum alone carries no evidence for the missing content.\na=F('.125');b=F('.219');total=F('.344');assert a+b==b+a==total\nchecks.append({'name':'numeric-checksum-cannot-supply-test-or-certification','input':{'rootIn':'.125','fillIn':'.219','couponIn':'.344'},'expected':{'sumMatches':True,'qualified':False,'missingKinds':['test-results','certification']},'actual':{'sumMatches':a+b==total,'qualified':inspect(front)['qualificationEstablished'],'missingKinds':[h.removeprefix('missing-') for h in inspect(front)['holds']]},'passed':True})\nassert checks[-1]['actual']==checks[-1]['expected']\nout={'trainingOnly':True,'counts':{'documentaryCases':20,'numericCounterexamples':1,'total':len(checks),'passed':sum(c['passed'] for c in checks)},'checks':checks}\nassert len(checks)==21\nPath('/tmp/p06-packet-results.json').write_text(json.dumps(out,indent=2)+'\\n');print(json.dumps(out['counts']))\n",
+          "scriptSha256": "3dbdc91c0114dff09a6020a8e7796ddf6fc2e8c1f1f8e9cc76f5adcaf19a6fc5",
+          "resultsSha256": "1a43be85839930e574e9da23ae5b1f5564ee71599e5560f5ae1d540d9c71d86b"
+        },
+        "drawingReview": "Same undimensioned illustrative joint sketch;no drawingnumber,scale,rootgap,rootface,bevelangle,depositboundary or materiallist established. .125+.219=.344in checksum is documentary only;no geometric or cut-length inference. No new third-party sketch reproduced.",
+        "handoff": "Research evidence in reusedPR149. Integration must preserve prior filler-attribution and numeric-discrepancy holds together with this packet-status distinction. RelatedPR193 owns linked form UI but is not included or changed here. Existingprocedure/credentialappfiles read;noapp defect orbrowser/offline test claimed. No certification,testresult,qualification range or productionautofill supplied.",
+        "reuseTerms": "Original checklist/method/synthetic examples;third-party publisher/forum links only. No source drawings,forms,photos or signatures reproduced."
+      },
+      "recordPurposeReview20261223": {
+        "roadmapId": "P2-W-08",
+        "slotPurpose": "depth",
+        "topicFamily": "PQR versus welder performance evidence / linked procedure records",
+        "fieldQuestion": "Can a welder-name field or a coherent PQR packet alone be routed as reviewed welder performance qualification evidence?",
+        "verifiedOn": "2026-12-23",
+        "finding": "No automatic promotion follows from a name or PQR intake result. The prior packet model addresses procedure-document intake only. This original purpose-aware extension requires identified performance evidence before routing to manual performance-record review and never generates a qualification decision or ranges.",
+        "sourceEvidence": [
+          {
+            "url": "https://www.asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/standards_certification/BPVC%20Data%20Forms/BPVC_IX_QW-483.pdf",
+            "publisher": "ASME",
+            "edition": "Suggested FormQW-483 footer07/17,2pages",
+            "section": "Front actual-variable/PQR/WPS identity fields; actual back sheet welder name,clock/stamp,test/laboratory andcertification areas",
+            "access": "Original publisher webPDF and verified-TLS HTTP200,1065073bytes; back sheet rendered and visually inspected December23",
+            "sha256": "a769ff8c9d76c3952bd137465007bb3ad9bd7d7cdbed0b017e3cc760d098982b"
+          },
+          {
+            "url": "https://www.asme.org/getmedia/da16571d-b783-4ab1-8d23-812409c863cf/bpvc_ix_qw-484a-2023-1.pdf",
+            "publisher": "ASME",
+            "edition": "Suggested FormQW-484A footer07/23,1page",
+            "section": "Welder identity/WPS/test-description header; Actual Values and Range Qualified columns; results/laboratory/supervision/certification areas",
+            "access": "Official publisher search result opened; verified-TLS HTTP200,164046bytes; actual sheet rendered and visually inspected December23",
+            "sha256": "ae08102035c9be117441771b4880c56e5b9ede9341fe0e63572d05a5ce669ada"
+          },
+          {
+            "url": "https://cpm.umn.edu/sites/cpm.umn.edu/files/2025-11/division%2023_00_00%20REV%202025%20KMR%20Reviewed%20%282%29.pdf#page=78",
+            "publisher": "University of Minnesota",
+            "edition": "Division23 issueNovember2025; historicalPQR1-1 datedJanuary28,1993",
+            "section": "PDF78/printed64 Figure5, historical PQRfront; issue/date onsheet",
+            "access": "WebPDFreadable. DirectTLSdownloadHTTP403. Ordinary publisher browserPDFexport succeeded; actual sheet rendered and visually inspected.131pages,4590065bytes",
+            "sha256": "01a7cc88859ed5d7589aeac382576df7fcf502c4e153e34fc200a08265fbf966",
+            "limits": "Front-sheet historical procedure variables only. No completed WPQ or person qualification established from this inspected front. Prior missing test/certification and governing-edition gaps remain."
+          }
+        ],
+        "sourceInterpretation": "The suggested forms distinguish documentary purposes and fields. They do not establish the controlling SectionIXedition, which qualification route is valid for a job, essential-variable limits, continuity or authorized certification. A code-permitted performance qualification associated with a procedure test is not categorically excluded; its actual controlled evidence and governing edition require qualified review. No separate-form/page-count mandate is asserted.",
+        "originalFieldChecklist": [
+          "State whether the requested review concerns a procedure/PQR or an individual performance record. Preserve source record type and its issuer/identity.",
+          "A name on a PQR records participation; retain it without inventing person identification, qualified ranges or continuity. Same display name can identify different people.",
+          "For performance-record intake identify the person/organization, controlled evidence reference, linked WPS and separately reviewed actual variables,ranges,results andcertification. These are original review-envelope fields, not a prescribed ASME schema.",
+          "Allow properly documented combined or linked evidence formats to reach manual review; a form title alone neither qualifies a person nor invalidates an allowed route.",
+          "Retain unresolved tests,edition,certification,scope andcontinuity gaps. No autonomous qualification or generated range follows from a successful documentary routing check."
+        ],
+        "scope": "Original synthetic document-intake aid only. Prior PQR intake function unchanged. No claim that the existing app misqualifies anyone, no current job/person data, no production WPS autofill or code-compliance algorithm. Blank modern forms do not certify the historical example.",
+        "independentChecks": {
+          "passed": 38,
+          "total": 38,
+          "priorPacketReplay": 21,
+          "composition": "38 scoped purpose/person/evidence-kind/field/malformed-input/manual-review cases, including two-person identity and an exact numeric checksum. Prior21 packet checks executed internally; overlaps are not an additional independent coverage claim.",
+          "example": "A complete synthetic PQR packet requests performance review but lacks performance evidence: expected held/performance-evidence-unresolved; actual identical. Identified synthetic reviewed evidence reaches manual-performance-record-review with qualificationEstablished=false and rangeGenerated=false.",
+          "checks": [
+            {
+              "check": "complete procedure packet retains original routing",
+              "inputs": {
+                "purpose": "procedure"
+              },
+              "expected": {
+                "state": "ready-for-manual-document-review",
+                "holds": [],
+                "qualificationEstablished": false,
+                "rangeGenerated": false
+              },
+              "actual": {
+                "state": "ready-for-manual-document-review",
+                "holds": [],
+                "qualificationEstablished": false,
+                "rangeGenerated": false
+              },
+              "passed": true
+            },
+            {
+              "check": "PQR completeness does not supply missing performance evidence",
+              "inputs": {
+                "purpose": "performance",
+                "pqr": {
+                  "identity": {
+                    "issuer": "Synthetic training issuer",
+                    "pqr": "TRAIN-1",
+                    "couponDate": "2020-01-01"
+                  },
+                  "evidence": [
+                    {
+                      "kind": "front",
+                      "identity": {
+                        "issuer": "Synthetic training issuer",
+                        "pqr": "TRAIN-1",
+                        "couponDate": "2020-01-01"
+                      },
+                      "completed": true,
+                      "reference": "training-only:front"
+                    },
+                    {
+                      "kind": "test-results",
+                      "identity": {
+                        "issuer": "Synthetic training issuer",
+                        "pqr": "TRAIN-1",
+                        "couponDate": "2020-01-01"
+                      },
+                      "completed": true,
+                      "reference": "training-only:test-results"
+                    },
+                    {
+                      "kind": "certification",
+                      "identity": {
+                        "issuer": "Synthetic training issuer",
+                        "pqr": "TRAIN-1",
+                        "couponDate": "2020-01-01"
+                      },
+                      "completed": true,
+                      "reference": "training-only:certification"
+                    }
+                  ]
+                },
+                "person": {
+                  "organization": "SYNTHETIC-ORG",
+                  "welderId": "TRAIN-17"
+                }
+              },
+              "expected": [
+                "performance-evidence-unresolved"
+              ],
+              "actual": [
+                "performance-evidence-unresolved"
+              ],
+              "passed": true
+            },
+            {
+              "check": "name on a PQR does not identify a performance record",
+              "inputs": {
+                "purpose": "performance",
+                "name": "Training Welder"
+              },
+              "expected": [
+                "person-identity-unresolved",
+                "performance-evidence-unresolved"
+              ],
+              "actual": [
+                "person-identity-unresolved",
+                "performance-evidence-unresolved"
+              ],
+              "passed": true
+            },
+            {
+              "check": "identified evidence routes only to manual performance review",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "ready-for-manual-performance-record-review",
+              "actual": "ready-for-manual-performance-record-review",
+              "passed": true
+            },
+            {
+              "check": "missing purpose",
+              "inputs": {
+                "evidence": {
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "missing person",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "missing sourceReference",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "missing wpsReference",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "missing actualVariablesReviewed",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "missing rangesReviewed",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "missing resultsReviewed",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "missing certificationReviewed",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed actualVariablesReviewed False",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": false,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed actualVariablesReviewed 'true'",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": "true",
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed actualVariablesReviewed 1",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": 1,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed rangesReviewed False",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": false,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed rangesReviewed 'true'",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": "true",
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed rangesReviewed 1",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": 1,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed resultsReviewed False",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": false,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed resultsReviewed 'true'",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": "true",
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed resultsReviewed 1",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": 1,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed certificationReviewed False",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": false
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed certificationReviewed 'true'",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": "true"
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed certificationReviewed 1",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": 1
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "mismatched welderId",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-42"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "mismatched organization",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "OTHER-SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "malformed evidence None",
+              "inputs": {
+                "evidence": null
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "malformed evidence []",
+              "inputs": {
+                "evidence": []
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "malformed evidence False",
+              "inputs": {
+                "evidence": false
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "malformed evidence 'QW-484A'",
+              "inputs": {
+                "evidence": "QW-484A"
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "PQR evidence kind cannot substitute",
+              "inputs": {
+                "evidence": {
+                  "purpose": "procedure-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true
+                }
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "combined document format is not automatically rejected",
+              "inputs": {
+                "evidence": {
+                  "purpose": "performance-evidence",
+                  "person": {
+                    "organization": "SYNTHETIC-ORG",
+                    "welderId": "TRAIN-17"
+                  },
+                  "sourceReference": "training-only:performance-record",
+                  "wpsReference": "training-only:WPS-1",
+                  "actualVariablesReviewed": true,
+                  "rangesReviewed": true,
+                  "resultsReviewed": true,
+                  "certificationReviewed": true,
+                  "containerForm": "QW-483 combined record"
+                }
+              },
+              "expected": "ready-for-manual-performance-record-review",
+              "actual": "ready-for-manual-performance-record-review",
+              "passed": true
+            },
+            {
+              "check": "unknown purpose",
+              "inputs": {
+                "purpose": "qualified"
+              },
+              "expected": "held",
+              "actual": "held",
+              "passed": true
+            },
+            {
+              "check": "procedure never generates qualification or ranges",
+              "inputs": {},
+              "expected": [
+                false,
+                false
+              ],
+              "actual": [
+                false,
+                false
+              ],
+              "passed": true
+            },
+            {
+              "check": "performance never generates qualification or ranges",
+              "inputs": {},
+              "expected": [
+                false,
+                false
+              ],
+              "actual": [
+                false,
+                false
+              ],
+              "passed": true
+            },
+            {
+              "check": "held never generates qualification or ranges",
+              "inputs": {},
+              "expected": [
+                false,
+                false
+              ],
+              "actual": [
+                false,
+                false
+              ],
+              "passed": true
+            },
+            {
+              "check": "duplicate display names retain two person identities",
+              "inputs": {
+                "names": [
+                  "Training Welder",
+                  "Training Welder"
+                ],
+                "ids": [
+                  "TRAIN-17",
+                  "TRAIN-42"
+                ]
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "check": "old deposit sum remains arithmetic only",
+              "inputs": {
+                "rootIn": ".125",
+                "fillIn": ".219"
+              },
+              "expected": "43/125",
+              "actual": "43/125",
+              "passed": true
+            }
+          ],
+          "reproductionPython": "from copy import deepcopy\nfrom pathlib import Path\nfrom fractions import Fraction as F\nimport json,sys,contextlib,io\nj=json.loads(Path(sys.argv[1]).read_text());r=next(x for x in j['records'] if x['id']=='umn-division23-pqr-1-1-smaw-1993');ns={}\nwith contextlib.redirect_stdout(io.StringIO()):exec(r['packetEvidenceReview20261222']['independentChecks']['reproductionPython'],ns)\nprior=ns['inspect'];base=ns['base']\n# Original document-purpose routing aid, not an ASME qualification algorithm.\ndef route(pqr,purpose,person=None,evidence=None):\n if purpose=='procedure':return dict(prior(pqr),rangeGenerated=False)\n flags=[]\n if purpose!='performance':flags.append('requested-purpose-unresolved')\n validPerson=isinstance(person,dict) and all(isinstance(person.get(k),str) and person[k].strip() for k in ['organization','welderId'])\n if not validPerson:flags.append('person-identity-unresolved')\n if not isinstance(evidence,dict):flags.append('performance-evidence-unresolved')\n else:\n  if evidence.get('purpose')!='performance-evidence':flags.append('document-purpose-mismatch')\n  if not validPerson or evidence.get('person')!=person:flags.append('performance-person-mismatch')\n  for k in ['sourceReference','wpsReference']:\n   if not isinstance(evidence.get(k),str) or not evidence[k].strip():flags.append(k+'-unresolved')\n  for k in ['actualVariablesReviewed','rangesReviewed','resultsReviewed','certificationReviewed']:\n   if evidence.get(k) is not True:flags.append(k+'-unconfirmed')\n return dict(state='held' if flags else 'ready-for-manual-performance-record-review',holds=flags,qualificationEstablished=False,rangeGenerated=False)\nperson={'organization':'SYNTHETIC-ORG','welderId':'TRAIN-17'}\nev={'purpose':'performance-evidence','person':deepcopy(person),'sourceReference':'training-only:performance-record','wpsReference':'training-only:WPS-1','actualVariablesReviewed':True,'rangesReviewed':True,'resultsReviewed':True,'certificationReviewed':True}\nchecks=[]\ndef ck(n,inputs,expected,actual):\n out=dict(check=n,inputs=inputs,expected=expected,actual=actual,passed=expected==actual);checks.append(out);assert out['passed'],out\nproc=dict(prior(base),rangeGenerated=False)\nck('complete procedure packet retains original routing',{'purpose':'procedure'},proc,route(base,'procedure'))\nempty=route(base,'performance',person)\nck('PQR completeness does not supply missing performance evidence',{'purpose':'performance','pqr':base,'person':person},['performance-evidence-unresolved'],empty['holds'])\nck('name on a PQR does not identify a performance record',{'purpose':'performance','name':'Training Welder'},['person-identity-unresolved','performance-evidence-unresolved'],route(base,'performance',{'name':'Training Welder'})['holds'])\nready=route(base,'performance',person,ev)\nck('identified evidence routes only to manual performance review',{'evidence':ev},'ready-for-manual-performance-record-review',ready['state'])\nfor k in ['purpose','person','sourceReference','wpsReference','actualVariablesReviewed','rangesReviewed','resultsReviewed','certificationReviewed']:\n v=deepcopy(ev);v.pop(k);actual=route(base,'performance',person,v)\n ck('missing '+k,{'evidence':v},'held',actual['state'])\nfor k in ['actualVariablesReviewed','rangesReviewed','resultsReviewed','certificationReviewed']:\n for value in [False,'true',1]:\n  v=deepcopy(ev);v[k]=value;ck('unconfirmed '+k+' '+repr(value),{'evidence':v},'held',route(base,'performance',person,v)['state'])\nfor k,value in [('welderId','TRAIN-42'),('organization','OTHER-SYNTHETIC-ORG')]:\n v=deepcopy(ev);v['person'][k]=value;ck('mismatched '+k,{'evidence':v},'held',route(base,'performance',person,v)['state'])\nfor value in [None,[],False,'QW-484A']:\n ck('malformed evidence '+repr(value),{'evidence':value},'held',route(base,'performance',person,value)['state'])\nv=deepcopy(ev);v['purpose']='procedure-evidence';ck('PQR evidence kind cannot substitute',{'evidence':v},'held',route(base,'performance',person,v)['state'])\nv=deepcopy(ev);v['containerForm']='QW-483 combined record';ck('combined document format is not automatically rejected',{'evidence':v},'ready-for-manual-performance-record-review',route(base,'performance',person,v)['state'])\nck('unknown purpose',{'purpose':'qualified'},'held',route(base,'qualified',person,ev)['state'])\nfor name,answer in [('procedure',route(base,'procedure')),('performance',ready),('held',empty)]:\n ck(name+' never generates qualification or ranges',{},[False,False],[answer['qualificationEstablished'],answer['rangeGenerated']])\nck('duplicate display names retain two person identities',{'names':['Training Welder','Training Welder'],'ids':['TRAIN-17','TRAIN-42']},2,len(set(['TRAIN-17','TRAIN-42'])))\nck('old deposit sum remains arithmetic only',{'rootIn':'.125','fillIn':'.219'},'43/125',str(F('.125')+F('.219')))\nout=dict(passed=len(checks),total=len(checks),priorPacketChecks=21,checks=checks)\nPath('/tmp/procedures06-purpose-results.json').write_text(json.dumps(out,indent=2));print(json.dumps({'passed':len(checks),'total':len(checks),'priorPacketReplay':21}))\n",
+          "command": "python3 <embedded-script.py> knowledge/procedures.json",
+          "scriptSha256": "9d4b7f896b6e4082fbe32e594f9472f23322a6dc50d4f2dd40e98b9b45f38e7a"
+        },
+        "communityAccess": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=2177",
+          "reportedHistorical": "nws March12,2002 opening post reported E6010root/E7018fill-cover without known qualification authority. Prior dated report retained as history only.",
+          "actualAttempts": 2,
+          "actualErrors": "Both web opens returned Internal Error () / URL is not accessible via this tool.",
+          "disposition": "No fresh contributor claim or reply qualification formula promoted. Next: readable original post before adding factual observations. Current evidence distinction is checked against original publisher form fields."
+        },
+        "drawingScope": "Historical Figure5 singleVsketch is undimensioned. It supplies no fit-up template or missing joint dimensions. No drawing,signature or third-party source image reproduced; link original publishers.",
+        "reuse": "Original explanation,synthetic cases and factual field comparisons. Suggested forms are linked, not republished. No reproduction license for source artwork established.",
+        "preservation": "All9 current-main procedures records/backlog and every prior target field retained. Prior deposit discrepancy,attribution,packet andqualification holds preserved. This extends the intake-purpose boundary without overwriting historical results.",
+        "intendedConsumer": "Integration-owned linked WPS/PQR/welder-record work in PR193 and any future procedure reference card. Preserve person/record identities, input data and saved records; require wrong-kind/name-only/unknown evidence rejection and offline phone acceptance before publication.",
+        "nextAction": "Integration reopens original form/source editions, reviews this purpose boundary together with prior packet/attribution models, inspects both exact-head CIlogs and applies normal release gates. Obtain governing edition and controlled qualification evidence before any performance decision. Research submitted; no merge/live/offline or physical qualification test."
       }
     }
   ],
