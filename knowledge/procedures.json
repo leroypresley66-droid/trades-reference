@@ -192,7 +192,7 @@
       "section": "SSTD pp.8–12, WPS 8.1 and PQR 8.2",
       "edition": "SSTD-8070-0137-WELD Rev B effective 2024-10-07; PQR AWS D1.1:2010, dated 2014-02-03",
       "accessedOn": "2026-12-09",
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-15",
       "verificationStatus": "source-checked",
       "type": "historical linked WPS/PQR reference",
       "applicability": "NASA SSC structural carbon steel; semi-automatic FCAW; flat position only, with the joint and thermal controls in the published WPS. Not process piping or automatic rotary qualification.",
@@ -294,7 +294,266 @@
       "evidence": "Official PDF pages 8–12 visually inspected; WPS identifies supporting PQR, which includes coupon variables and test summary. Arithmetic independently recalculated tensile stress from reported loads/areas. No signatures or personal identifiers reproduced.",
       "corroboration": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0137-WELD",
       "limitations": "Public NASA catalog currently displays Rev A 2019; linked PDF displays Rev B 2024; verify applicable revision with issuing office. PQR ranges are aggregate, not paired pass points; pass attachment not retrieved. No heat input without actual current; no transfer to .045 rotary, pressure piping, unbacked root or another contractor. Not independently established qualification.",
-      "readiness": "Historical evidence only; do not use for automatic setpoints or qualification."
+      "readiness": "Historical linked WPS/PQR research evidence only. Display source-specific preheat/interpass, Note E maintenance and PWHT fields separately after integration review. Preserve WPS500F versus PQR actual442F; resolve controlled revision and thermal timing before any job use. No generic default, setpoint autofill, qualified range or automatic start authorization.",
+      "thermalReview20261215": {
+        "objective": "P2-W-01/P2-W-08 depth: complete historical NASA thermal provenance and prevent WPS/PQR field collapse",
+        "sourceFileSha256": "c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd",
+        "sourcePages": "NASA SSTD-8070-0137-WELD Rev.B, effective October7,2024; PDF/printed p8 WPS thermal rows, p9 Note E and PWHT block, p11 original PQR PREHEAT/PWHT fields. Local images of all three sheets inspected December15.",
+        "originalVerifiedOn": "2026-12-09",
+        "numericFinding": "The original320F minimum is correct, not an OCR extra zero. WPS p8 specifies320F minimum preheat/interpass and500F maximum interpass. PQR p11 records320F preheat minimum,320F interpass minimum and442F interpass maximum.",
+        "maintenanceInstruction": {
+          "source": "WPS p9 Note E",
+          "temperatureF": 320,
+          "durationHours": 2.5,
+          "paraphrase": "Note E directs maintaining320F for2.5 hours, recording applicable continuous or special heating, and slow cooling to ambient immediately after the final pass.",
+          "openTiming": "The note does not explicitly identify a timer start, measurement location or recording interval. Do not invent a post-weld hold sequence, combine unspecified hot time, or assert that elapsed time alone fulfills it. Obtain the controlled thermal plan/issuing authority interpretation.",
+          "pwhtSeparation": "The WPS p9 PWHT temperature/time fields say None; PQR p11 PWHT fields say N/A. Preserve these separately from Note E; do not relabel maintenance as a prescribed PWHT cycle or delete Note E because PWHT is None."
+        },
+        "pqrThermalAsRecorded": {
+          "minimumPreheatF": 320,
+          "minimumInterpassF": 320,
+          "maximumInterpassF": 442,
+          "postweldHeatTreatment": "N/A"
+        },
+        "envelopeDecision": "The different WPS500F and PQR recorded442F maxima are source facts, not proof of an invalid WPS or an instruction to change its limit. A PQR reports a test coupon; determining permitted WPS qualification range requires the applicable controlled code edition and responsible organization review. Keep the original forms and explanation visible; neither silently replace500 with442 nor treat500 as a measured PQR temperature.",
+        "fieldChecklist": [
+          "Identify the approved WPS number/revision, supporting PQR and construction/code basis before using any thermal value. This is a structural SSC reference, not a pressure-piping or Section IX authorization.",
+          "Record preheat minimum, minimum/maximum interpass, maintenance instructions and PWHT in separate fields, with exact source page and units. Preserve None, N/A and unknown distinctly.",
+          "Obtain the approved maintenance timing and measurement plan before treating2.5h as an executable thermal cycle. Retain actual measurement location/method, instrument identification, timestamps and temperature history; resolve excursions with the responsible welding authority.",
+          "Keep WPS specified bounds separate from PQR actual test values. Reconcile differences through controlled evidence; a unit or numeric range check cannot certify qualification."
+        ],
+        "currentSourceConflict": "NASA public index still displays Rev.A dated July1,2019 while its linked released13-page PDF displays Rev.B with effective date October7,2024. Retrieval does not resolve controlled applicability. Keep issuer confirmation open.",
+        "drawingEvidence": {
+          "publisher": "NASA John C. Stennis Space Center; original laboratory PQR embedded in official released SSTD",
+          "document": "NASA-A36-FCAW(A), revision0 dated February3,2014",
+          "sheet": "PDF/printed p11 of13; PQR joint sketch, no separate drawing number visible",
+          "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=11",
+          "units": "in; angle degrees",
+          "shownDimensions": "Single-V backed coupon:1/4in root opening,1/8in face,45-degree groove angle;1.250in coupon thickness in base-metal fields.",
+          "applicability": "Historical tested coupon geometry only; not an approved new job drawing or thermal sampling-location sketch.",
+          "missingDimensions": "No general fit-up tolerance, bevel-length dimension, sensor position, thermal footprint or hold-start definition on this sheet.",
+          "reuse": "Original publisher link only. No images, signatures or personal identifiers reproduced."
+        },
+        "deduplication": "PR183 is the separate generic ISO13916/TWI thermal-measurement evidence checklist; this repair stays on the existing NASA linked WPS/PQR record and adds the missing Note E/PQR facts and worked comparisons. No duplicate record or generic temperature rule.",
+        "communitySearch": "Targeted public forum preheat/interpass/hold search returned no usable matching discussion. No contributor report or setting was invented or promoted."
+      },
+      "independentThermalChecks20261215": [
+        {
+          "input": "WPS minimum320F converted to C",
+          "expected": 160,
+          "actual": 160.0,
+          "passed": true
+        },
+        {
+          "input": "WPS maximum interpass500F converted to C",
+          "expected": 260,
+          "actual": 260.0,
+          "passed": true
+        },
+        {
+          "input": "PQR recorded maximum interpass442F converted to C, rounded once to2 decimals",
+          "expected": 227.78,
+          "actual": 227.78,
+          "passed": true
+        },
+        {
+          "input": "Note E duration2.5h converted independently to minutes and seconds",
+          "expected": "150 min; 9000 s",
+          "actual": "150 min; 9000 s",
+          "passed": true
+        },
+        {
+          "input": "WPS numeric field-only interval check at319,320,500,501F; no authorization implied",
+          "expected": "[false, true, true, false]",
+          "actual": "[false, true, true, false]",
+          "passed": true
+        },
+        {
+          "input": "460F synthetic reading: within WPS numeric interval but above PQR recorded maximum; no qualification inference",
+          "expected": "WPS field true; PQR recorded envelope false",
+          "actual": "WPS field true; PQR recorded envelope false",
+          "passed": true
+        },
+        {
+          "input": "Temperature difference WPS500F minus PQR442F; difference uses5/9 without subtracting32",
+          "expected": "58 F difference; 32.22 C difference",
+          "actual": "58 F difference; 32.22 C difference",
+          "passed": true
+        },
+        {
+          "input": "150min elapsed but no controlled start definition or continuous thermal history",
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        },
+        {
+          "input": "149min with supplied start/history remains shorter than2.5h; synthetic arithmetic only",
+          "expected": "duration short",
+          "actual": "duration short",
+          "passed": true
+        },
+        {
+          "input": "Actual PQR p11 drawing root gap1/4in and face1/8in converted independently; no fit-up tolerance inferred",
+          "expected": "6.350 mm gap; 3.175 mm face",
+          "actual": "6.350 mm gap; 3.175 mm face",
+          "passed": true
+        }
+      ],
+      "jointGeometryReview20261222": {
+        "roadmapId": "P2-W-08",
+        "verifiedOn": "2026-12-22",
+        "topicFamily": "Joint preparation and original drawing checks",
+        "question": "Which dimensions on the backed PQR detail support nominal groove area, and which missing inputs prevent actual volume or filler use?",
+        "selection": "Morning22 checked UMN PQR evidence. Previous seven days repeated document identity and thermal reviews. NASA190 was last researched December15; its existing joint detail has no independent area check. Repair existing190 while preserving every thermal hold.",
+        "drawing": {
+          "publisher": "NASA John C. Stennis Space Center",
+          "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=11",
+          "designation": "SSTD-8070-0137-WELD, attachment8.2 PQR NASA-A36-FCAW(A)",
+          "drawingNumber": null,
+          "revision": "SSTD RevB effective2024-10-07; embedded PQR Rev0 dated2014-02-03, AWS D1.1:2010",
+          "sheet": "PDF/printed11 of13, JOINT DESIGN USED and bottom coupon sketch",
+          "units": "in and degrees",
+          "applicability": "Historical structural ASTM A36 backed single V coupon,1G,semi-automatic FCAW. Current job applicability and issuing revision need confirmation.",
+          "inspected": "Actual full sheet rendered and visually inspected; numeric fields compared with sketch.",
+          "factualInputs": {
+            "thicknessIn": 1.25,
+            "rootOpeningIn": 0.25,
+            "rootFaceIn": 0.125,
+            "includedAngleDeg": 45,
+            "backing": "A36",
+            "misalignment": "source states none"
+          },
+          "missing": "Actual weld length, backing dimensions, reinforcement, penetration profile and pass-specific section areas.",
+          "access": "13page original PDF downloaded200,1781622bytes,SHA256 c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd.",
+          "reuse": "Link to original sheet. Redistribution terms unverified. Original arithmetic and description only; no drawing or signature copied."
+        },
+        "originalMethod": {
+          "formula": "For ideal symmetric straight sides: h=t-f; A=g*t+h*h*tan(theta/2); top width=g+2*h*tan(theta/2). A in2, thickness t, root face f, opening g in inches; theta included angle in degrees.",
+          "assumptions": "Parallel equal-thickness plates, symmetric bevels, rectangular root slot and zero reinforcement/penetration beyond the ideal joint envelope. Backing excluded. Nominal void area only.",
+          "independent": "Closed form tan22.5=sqrt(2)-1 versus trapezoidal integration of linear widths at land and four height stations. Metric check repeats geometry directly in mm.",
+          "results": {
+            "depthIn": 1.125,
+            "topWidthIn": 1.181980515339464,
+            "areaIn2": 0.8367390398784486,
+            "areaMm2": 539.8305589679799
+          },
+          "example": "A separately assumed12in straight length gives10.040868478541382in3 nominal void. This length is synthetic, absent from drawing. Actual volume stays unknown.",
+          "limits": "Included45degrees is not45degrees on each plate. No filler mass, recovery, deposited area per pass, heat input or qualification follows."
+        },
+        "community": {
+          "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=4987",
+          "edition": "calebgee, April24,2014 08:55 opening post",
+          "reported": "Reported a3/8in plate test with60degree included angle,1/4in backing and1/8in opening; asked about acceptance.",
+          "check": "Different geometry and position. A forum test description cannot establish the NASA dimensions or current code acceptance. Numerical input roles were independently checked against the original NASA sketch. No forum tolerance or qualification advice adopted."
+        },
+        "originalChecklist": [
+          "Record the exact drawing/PQR revision and whether the angle is included or per side.",
+          "Identify thickness, root face, opening and backing separately. Mark absent dimensions unknown.",
+          "Keep nominal void geometry separate from measured deposited cross section and actual weld length.",
+          "Retain source sheet link, assumptions and checks with a procedure draft. Governing edition and responsible qualification review remain required."
+        ],
+        "workedTests": [
+          {
+            "input": "depth in",
+            "expected": 1.125,
+            "actual": 1.125,
+            "passed": true
+          },
+          {
+            "input": "included angle 45 means half-angle22.5",
+            "expected": 22.5,
+            "actual": 22.5,
+            "passed": true
+          },
+          {
+            "input": "closed-form groove area in2",
+            "expected": 0.8367390398784486,
+            "actual": 0.8367390398784486,
+            "passed": true
+          },
+          {
+            "input": "top opening in",
+            "expected": 1.181980515339464,
+            "actual": 1.181980515339464,
+            "passed": true
+          },
+          {
+            "input": "independent linear trapezoids vs closed form",
+            "expected": 0.8367390398784486,
+            "actual": 0.8367390398784483,
+            "passed": true
+          },
+          {
+            "input": "metric area mm2",
+            "expected": 539.8305589679799,
+            "actual": 539.8305589679799,
+            "passed": true
+          },
+          {
+            "input": "metric depth mm",
+            "expected": 28.575,
+            "actual": 28.575,
+            "passed": true
+          },
+          {
+            "input": "root face mm",
+            "expected": 3.175,
+            "actual": 3.175,
+            "passed": true
+          },
+          {
+            "input": "root opening mm",
+            "expected": 6.35,
+            "actual": 6.35,
+            "passed": true
+          },
+          {
+            "input": "treating included angle as each bevel changes area",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "wrong-angle area in2",
+            "expected": 1.578125,
+            "actual": 1.5781249999999998,
+            "passed": true
+          },
+          {
+            "input": "hypothetical12in length nominal volume in3",
+            "expected": 10.040868478541382,
+            "actual": 10.040868478541382,
+            "passed": true
+          },
+          {
+            "input": "unknown actual length withheld",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "zero length withheld",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "negative length withheld",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "positive hypothetical volume",
+            "expected": 10.040868478541382,
+            "actual": 10.040868478541382,
+            "passed": true
+          }
+        ],
+        "executablePython": "from fractions import Fraction as F\nimport math,json\nfrom pathlib import Path\ncases=[]\ndef check(name,expected,actual,tol=1e-12):\n ok=abs(actual-expected)<=tol if isinstance(expected,(float,int)) and not isinstance(expected,bool) else actual==expected\n assert ok,(name,expected,actual)\n cases.append(dict(input=name,expected=expected,actual=actual,passed=True))\n# Independent closed form tan(pi/8) = sqrt(2)-1 and trapezoidal integration.\nt,g,f=map(float,[F(5,4),F(1,4),F(1,8)])\nh=t-f\nk=math.sqrt(2)-1\narea=g*t+h*h*k\nwidth=g+2*h*k\ncheck('depth in',1.125,h)\ncheck('included angle 45 means half-angle22.5',22.5,45/2)\ncheck('closed-form groove area in2',0.8367390398784485,area)\ncheck('top opening in',1.181980515339464, width)\n# Exact integration of the linear sidewalls above the land by four trapezoids.\nys=[0,f,f+h/4,f+h/2,f+3*h/4,t]\nws=[g if y<=f else g+2*(y-f)*math.tan(math.radians(22.5)) for y in ys]\ntraps=sum((b-a)*(wa+wb)/2 for a,b,wa,wb in zip(ys,ys[1:],ws,ws[1:]))\ncheck('independent linear trapezoids vs closed form',area,traps)\ncheck('metric area mm2',6.35*31.75+28.575**2*(math.sqrt(2)-1),area*25.4**2,tol=1e-9)\ncheck('metric depth mm',28.575,h*25.4)\ncheck('root face mm',3.175,f*25.4)\ncheck('root opening mm',6.35,g*25.4)\nwrong=g*t+h*h*math.tan(math.radians(45))\ncheck('treating included angle as each bevel changes area',True,wrong>area)\ncheck('wrong-angle area in2',1.578125,wrong)\ncheck('hypothetical12in length nominal volume in3',10.040868478541382,area*12)\n# Coupon drawing has no measured weld length or reinforcement dimensions.\ndef volume(length):\n return None if length is None or length<=0 else area*length\ncheck('unknown actual length withheld',None,volume(None))\ncheck('zero length withheld',None,volume(0))\ncheck('negative length withheld',None,volume(-1))\ncheck('positive hypothetical volume',area*12,volume(12))\nPath('review18/results.json').write_text(json.dumps(cases,indent=2))\nprint(len(cases),'checks passed',area,width,traps)\n",
+        "availability": "Research only. Main contains generic joint geometry, but no source-specific NASA drawing card found. Integration owns any original measurement sketch, linked calculator example and offline save tests.",
+        "remaining": "Controlled revision, WPS/PQR applicability, actual pass records and all prior thermal/qualification holds retained. No complete-code claim or construction decision."
+      }
     },
     {
       "id": "ua-86-member-test-gtaw-fcaw-202408",
