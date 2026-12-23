@@ -1940,6 +1940,161 @@
         "priorCrosswalkLocator": "Documentation crosswalk, pp. 8–9, examination, leak-test records and record retention.",
         "disposition": "Preserve the earlier locators for comparison only. The linked UFGS checked on December 13 uses October 2026 references and ends at 3.4. The LANL general test-record example is on printed p. 4. Printed pp. 8–9 include different high-pressure K-series material.",
         "priorCrosswalkUrl": "https://engstandards.lanl.gov/esm/pressure_safety/VAR-10281/AttB-ADMIN-1-B31.3.pdf#page=8"
+      },
+      "standaloneRepairReview20261222": {
+        "roadmapId": "P6-C-02",
+        "verifiedOn": "2026-12-22",
+        "objective": "Stand-alone B31.3 butt-weld field guide: evidence identity after repair",
+        "fieldQuestion": "Does the examination or repair report actually refer to this weld and drawing revision?",
+        "sources": [
+          {
+            "sourceUrl": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2040%2005%2013.96.pdf",
+            "publisher": "USACE/NAVFAC/AFCEC",
+            "edition": "May2010 section, references aligned with October2026UMRL,19pages",
+            "section": "1.5.1 printed7;3.4 printed18–19;3.3 note printed16",
+            "access": "Public text read and actual final sheet inspected December22.",
+            "finding": "Editable guide requires individually identified procedures tied to drawings and includes examination around repair. Its acceptance-template note identifies a B31.1 basis. Project adoption and editing determine application; no template criterion is promoted to B31.3."
+          },
+          {
+            "sourceUrl": "https://www.asme.org/codes-standards/find-codes-standards/b31-3-process-piping",
+            "publisher": "ASME",
+            "edition": "B31.3-2024 publisher listing accessed December22",
+            "section": "Title and description",
+            "finding": "Edition/scope listing only; full normative text and page access unverified."
+          }
+        ],
+        "fieldCard": {
+          "title": "B31.3 butt weld: check the record before closing the repair",
+          "introduction": "Use this as a pocket reminder without a job folder. When using it on a real weld, fill unknown identifiers from controlled project records before disposition.",
+          "steps": [
+            "Find the weld. Keep line identity, weld mark and drawing revision together. W-017 on a different line may be another joint.",
+            "Link the procedure and person. Record the controlled WPS revision and applicable qualification/continuity evidence. Material records remain separate.",
+            "Read the report header. Match the joint and applicable drawing revision. Keep any renamed joint or changed revision unresolved until its cross-reference is reviewed.",
+            "Follow the repair trail. Retain original finding, repair identity, disposition and the applicable examination reports. Check that the final report links to the intended repair and joint.",
+            "Check turnover context. Retain applicable acceptance basis, test-package boundary and responsible review. A matching report header alone does not accept the weld."
+          ],
+          "retain": "Original and revised weld map references,procedure/material/personnel evidence,report and repair links,test-package reference and responsible disposition.",
+          "jobReferences": "Optional for learning. Required job evidence for any real acceptance comes from the applicable controlled documents. This card grants no clearance."
+        },
+        "publisherEdition": "2024 listing verified; no full2024code access asserted.",
+        "adoptedEdition": "No new legally adopted edition verified. Existing DOE2014example retained with its original scope.",
+        "contractEdition": "Unknown until actual contract,service,amendments and jurisdiction are established.",
+        "originalMethod": "Original identity audit compares line,weld and drawing revision,then repair-to-examination report linkage. Any mismatch is a review flag,not proof the weld is defective. Identical fields only establish internal consistency.",
+        "training": "L-12/W-017/RevC,RT-44,R1 are synthetic. A report for W-071 or RevB stays flagged; R1 pointing to RT-43 does not match RT-44.",
+        "community": {
+          "sourceUrl": "https://www.eng-tips.com/threads/weld-amp-material-traceability.320605/",
+          "edition": "Duwe6,Apr23,2012,post5",
+          "reported": "Described owner-inspector use of marked-up isometrics to track welding work.",
+          "check": "Reported workflow only. UFGS references drawing-linked procedure identity. No forum claim about universal B31.3 documentation duties or code stamps adopted."
+        },
+        "workedTests": [
+          {
+            "input": "matching report identity",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "input": "line wrong",
+            "expected": "[\"line mismatch\"]",
+            "actual": "[\"line mismatch\"]",
+            "passed": true
+          },
+          {
+            "input": "weld wrong",
+            "expected": "[\"weld mismatch\"]",
+            "actual": "[\"weld mismatch\"]",
+            "passed": true
+          },
+          {
+            "input": "drawingRevision wrong",
+            "expected": "[\"drawingRevision mismatch\"]",
+            "actual": "[\"drawingRevision mismatch\"]",
+            "passed": true
+          },
+          {
+            "input": "missing report ID",
+            "expected": "[\"report ID missing\"]",
+            "actual": "[\"report ID missing\"]",
+            "passed": true
+          },
+          {
+            "input": "line unknown",
+            "expected": "[\"line unknown\"]",
+            "actual": "[\"line unknown\"]",
+            "passed": true
+          },
+          {
+            "input": "weld unknown",
+            "expected": "[\"weld unknown\"]",
+            "actual": "[\"weld unknown\"]",
+            "passed": true
+          },
+          {
+            "input": "drawingRevision unknown",
+            "expected": "[\"drawingRevision unknown\"]",
+            "actual": "[\"drawingRevision unknown\"]",
+            "passed": true
+          },
+          {
+            "input": "matching repair links",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "input": "repair line wrong",
+            "expected": "[\"repair line mismatch\"]",
+            "actual": "[\"repair line mismatch\"]",
+            "passed": true
+          },
+          {
+            "input": "repair weld wrong",
+            "expected": "[\"repair weld mismatch\"]",
+            "actual": "[\"repair weld mismatch\"]",
+            "passed": true
+          },
+          {
+            "input": "repair drawingRevision wrong",
+            "expected": "[\"repair drawingRevision mismatch\"]",
+            "actual": "[\"repair drawingRevision mismatch\"]",
+            "passed": true
+          },
+          {
+            "input": "repair still references earlier report",
+            "expected": "[\"repair examination link mismatch\"]",
+            "actual": "[\"repair examination link mismatch\"]",
+            "passed": true
+          },
+          {
+            "input": "repair identity absent",
+            "expected": "[\"repair identity missing\"]",
+            "actual": "[\"repair identity missing\"]",
+            "passed": true
+          },
+          {
+            "input": "same weld label on other line",
+            "expected": "[\"line mismatch\"]",
+            "actual": "[\"line mismatch\"]",
+            "passed": true
+          },
+          {
+            "input": "drawing revision change needs review",
+            "expected": "[\"drawingRevision mismatch\"]",
+            "actual": "[\"drawingRevision mismatch\"]",
+            "passed": true
+          }
+        ],
+        "executablePython": "from copy import deepcopy\nfrom pathlib import Path\nimport json\ncases=[]\ndef assess(target,report,repair=None):\n holds=[]\n for k in ['line','weld','drawingRevision']:\n  if not target.get(k):holds.append(k+' unknown')\n  elif report.get(k)!=target[k]:holds.append(k+' mismatch')\n if not report.get('id'):holds.append('report ID missing')\n if repair is not None:\n  if not isinstance(repair,dict) or not repair.get('id'):holds.append('repair identity missing')\n  else:\n   for k in ['line','weld','drawingRevision']:\n    if repair.get(k)!=target.get(k):holds.append('repair '+k+' mismatch')\n   if repair.get('examReport')!=report.get('id'):holds.append('repair examination link mismatch')\n return holds\ntarget={'line':'L-12','weld':'W-017','drawingRevision':'C'}\nreport=dict(target,id='RT-44')\ndef check(name,want,actual):\n assert want==actual,(name,want,actual)\n cases.append(dict(input=name,expected=json.dumps(want),actual=json.dumps(actual),passed=True))\ncheck('matching report identity',[],assess(target,report))\nfor field,bad in [('line','L-21'),('weld','W-071'),('drawingRevision','B')]:\n r=dict(report,**{field:bad});check(field+' wrong',[field+' mismatch'],assess(target,r))\ncheck('missing report ID',['report ID missing'],assess(target,dict(report,id='')))\nfor field in ['line','weld','drawingRevision']:\n t=dict(target,**{field:''});check(field+' unknown',[field+' unknown'],assess(t,report))\nrepair=dict(target,id='R1',examReport='RT-44')\ncheck('matching repair links',[],assess(target,report,repair))\nfor field,bad in [('line','L-21'),('weld','W-071'),('drawingRevision','B')]:\n check('repair '+field+' wrong',['repair '+field+' mismatch'],assess(target,report,dict(repair,**{field:bad})))\ncheck('repair still references earlier report',['repair examination link mismatch'],assess(target,report,dict(repair,examReport='RT-43')))\ncheck('repair identity absent',['repair identity missing'],assess(target,report,{}))\ncheck('same weld label on other line',['line mismatch'],assess(target,dict(report,line='L-21')))\ncheck('drawing revision change needs review',['drawingRevision mismatch'],assess(dict(target,drawingRevision='D'),report))\nPath('review20/results.json').write_text(json.dumps(cases,indent=2))\nprint(len(cases),'identity/linkage checks passed')\n",
+        "accessGap": {
+          "sourceUrl": "https://engstandards.lanl.gov/esm/pressure_safety/VAR-10281/AttB-ADMIN-1-B31.3.pdf",
+          "attempts": 2,
+          "error": "Both web opens returned Internal Error, URL not accessible.",
+          "nextAction": "Reopen authorized LANL copy before relying on historical crosswalk. Existing provenance retained; new guidance uses retrieved UFGS only."
+        },
+        "coverage": "Existing stand-alone B31.3 guide searchable on main. New pocket-card content is prepared in the register only, awaiting integration. No job-folder or calculator dependency proposed.",
+        "limits": "No NDE extent,acceptance limits,qualification decision,leak-test pressure,repair authorization or full-text coverage claim. Edition-specific governing requirements remain open. No third-party drawing/photo copied.",
+        "nextAction": "Integration reviews the new fieldCard and exact-head CI, then publishes it through the existing Codes release process with phone-offline/no-folder tests. Starter-library milestone not reassessed here."
       }
     },
     {
