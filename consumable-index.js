@@ -218,6 +218,60 @@ const consumableIndex = (() => {
   const publishedStickIds = new Set(['lincoln-excalibur-7018mr-smaw-average-2014-2023']);
   const reviewedProductIds = new Set(['national-standard-viking-er70s6-045-gmaw-undated']);
   const publishedStickReferences = new Map();
+  // Review manifests bind comparable publications to one exact product. The adapter
+  // below verifies the register's arithmetic before the shared range renderer runs.
+  const averagedStickProfiles = new Map([
+    ['hobart-7018xlm-e7018-1-h4r-smaw-20250915', {
+      manufacturer: 'Hobart Brothers LLC', product: 'Hobart 7018 XLM', classification: 'E7018-1 H4R',
+      process: 'SMAW', materialFamily: 'Mild steel and joining mild steel to low-alloy steels', mode: 'Covered electrode',
+      polarities: ['DCEP','AC'], positions: ['Flat','Horizontal','Vertical-up','Overhead'], excludedPositions: ['Vertical-down'],
+      rows: [[.09375,2.4,70,110],[.125,3.2,90,160],[.15625,4,110,230],[.1875,4.8,190,300]],
+      sources: [
+        {sourceId: 'hobart-7018xlm-datasheet-250915', publicationKey: 'hobart:7018xlm:datasheet:250915',
+          sourceUrl: 'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/7018XLM.pdf?v=1719107517#page=2',
+          edition: 'Hobart 7018 XLM datasheet revision 250915, replacing 250911', pageSection: 'PDF p. 2, diameter/current table'},
+        {sourceId: 'hobart-filler-metals-catalog-2025-p66', publicationKey: 'hobart:filler-metals-catalog:CAT-FM:REV12/25',
+          sourceUrl: 'https://www.hobartbrothers.com/wp-content/uploads/2026/01/24-07559_-_ITW101_-_Hobart_Filler_Metals_Catalog_2025_-_FINAL_Web_Use_2.pdf#page=66',
+          edition: 'Hobart Filler Metals Catalog; INDEX CAT-FM REV 12/25 on printed/PDF p3; 2025 in original filename',
+          pageSection: 'PDF p. 66, printed p. 66, Hobart 7018XLM available diameters, recommended operating ranges and current type'}
+      ],
+      conditions: 'DCEP or AC; exact listed nominal diameter; covered electrode with no external shielding gas or external flux. Catalog says all positions; retain datasheet\'s more specific allowed flat/horizontal/vertical-up/overhead and vertical-down exclusion. These are general published current intervals, not position-specific adjusted intervals; do not scale endpoints by15%. Extension/equipment-specific or other unreported-condition requests remain unsupported.',
+      note: 'General current ranges only, not position-specific settings. The datasheet reduces optimum amperage by 15% out of position; that note does not change these range endpoints. DCEP-only optimum voltage and deposition data remain separate. No thickness scaling, CTWD adjustment, equipment setting, qualification claim or procedure import.'
+    }]
+  ]);
+  function reviewedAveragedStick(record, profile) {
+    const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+    if (!record || record.verificationStatus !== 'independently validated' ||
+        !['manufacturer','product','classification','process','materialFamily','mode'].every(k => record[k] === profile[k]) ||
+        !['polarities','positions','excludedPositions'].every(k => same(record[k],profile[k])) ||
+        record.gas !== null || record.flux !== null || record.units?.current !== 'A' ||
+        record.sourceUrl !== profile.sources[0].sourceUrl || record.edition !== profile.sources[0].edition ||
+        !Array.isArray(record.publishedRangeSets) || record.publishedRangeSets.length !== profile.sources.length) return null;
+    const sets = record.publishedRangeSets;
+    if (!sets.every((set,i) => set && Object.keys(profile.sources[i]).every(k => set[k] === profile.sources[i][k]) &&
+        Array.isArray(set.ranges) && set.ranges.length === profile.rows.length && set.ranges.every((r,j) => r &&
+          same(r.polarities,profile.polarities) && ['diameterIn','diameterMmNominal','minA','maxA'].every((k,n) => r[k] === profile.rows[j][n])))) return null;
+    const ref = record.calculatedReference;
+    if (!ref || ref.parameter !== 'current' || ref.unit !== 'A' || ref.conditions !== profile.conditions ||
+        !Array.isArray(ref.ranges) || ref.ranges.length !== profile.rows.length) return null;
+    const currentRanges = [];
+    for (const [i,size] of profile.rows.entries()) {
+      const checked = ref.ranges[i], rows = sets.map(s => s.ranges[i]);
+      const count = rows.length, lowSum = rows.reduce((n,r) => n+r.minA,0), highSum = rows.reduce((n,r) => n+r.maxA,0);
+      const minA = lowSum/count, maxA = highSum/count;
+      const start = Math.max(...rows.map(r => r.minA)), end = Math.min(...rows.map(r => r.maxA));
+      const conflict = rows.some(r => r.minA !== start || r.maxA !== end);
+      if (!checked || checked.diameterIn !== size[0] || checked.diameterMmNominal !== size[1] ||
+          !same(checked.polarities,profile.polarities) || !same(checked.sourceIds,sets.map(s => s.sourceId)) ||
+          checked.sourceCount !== count || checked.lowSumA !== lowSum || checked.highSumA !== highSum ||
+          checked.meanMinA !== minA || checked.meanMaxA !== maxA || checked.sharedMinA !== start || checked.sharedMaxA !== end ||
+          checked.conflict !== conflict || checked.commonOverlapStatus !== (start > end ? 'No common range' : 'Common range')) return null;
+      for (const polarity of profile.polarities) currentRanges.push({diameterIn:size[0],diameterMmNominal:size[1],polarity,
+        minA,maxA,sourceCount:count,commonOverlap:{minA:start,maxA:end}});
+    }
+    return {...record, currentRanges, referenceOnly:true, settingsOnly:true, referenceConditions:profile.note,
+      publishedRangeSets:sets.map(set => ({...set,ranges:set.ranges.flatMap(row => row.polarities.map(polarity => ({...row,polarity})))}))};
+  }
   function addPublishedStickRanges(record) {
     for (const match of record.currentRanges) {
       const publications = new Map();
@@ -245,12 +299,17 @@ const consumableIndex = (() => {
         electrodeSize(match) + ' · ' + match.polarity;
       const panel = element('details', '');
       const reference = element('section', '');
+      if (record.referenceOnly) reference.dataset.publishedStick = 'true';
       reference.append(
-        element('p', record.manufacturer + ' · SMAW · No shielding gas · ' + record.positions),
+        element('p', record.manufacturer + ' · SMAW · No shielding gas · ' + (Array.isArray(record.positions) ? record.positions.join(', ') : record.positions)),
         element('p', 'Calculated average ' + low + '–' + high + ' A · ' + sources.length + ' publications'),
         element('p', (Math.min(...lows) !== start || Math.max(...highs) !== end ?
           'Published ranges differ. ' : 'Published ranges agree. ') +
           (start > end ? 'No common range.' : 'Common overlap ' + start + '–' + end + ' A')));
+      if (record.referenceOnly) {
+        appendAverageCalculation(reference,lows,highs,'A');
+        reference.append(element('p', record.referenceConditions));
+      }
       for (const {source, row} of sources) {
         const line = element('div', 'Published ' + row.minA + '–' + row.maxA + ' A · ');
         const link = sourceLink(source.sourceUrl);
@@ -274,8 +333,10 @@ const consumableIndex = (() => {
         if (raw === 'ac' || raw === 'dcep' || raw === 'dcen') return raw === match.polarity.toLowerCase();
         return terms.includes(token);
       };
-      entries.push({panel, matches});
-      results.append(panel);
+      if (!record.settingsOnly) {
+        entries.push({panel, matches});
+        results.append(panel);
+      }
     }
   }
 
@@ -587,6 +648,21 @@ const consumableIndex = (() => {
     const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
+    const averaged = [...averagedStickProfiles.values()].find(p => wire.endsWith(' · ' + p.product));
+    if (averaged) {
+      const out = $('recResult');
+      if (process !== averaged.process || material !== 'Carbon steel' || $('indGas').value !== 'None' ||
+          !averaged.polarities.includes($('indPol').value) ||
+          !['Flat','Horizontal','Vertical uphill','Overhead'].includes($('indPos').value) ||
+          $('indCTWD').value !== '' || $('indTableUse').value !== 'reference' || $('indTableFlow').value !== '') {
+        out.textContent = 'Match the exact ' + averaged.product + ' size, SMAW, carbon steel, None for gas, DCEP or AC, and Flat, Horizontal, Vertical uphill or Overhead. Select Published table reference with no CTWD or gas-flow override. Vertical down and unknown progression are unsupported. ' + averaged.note;
+        return true;
+      }
+      const entry = publishedStickReferences.get(wire)?.get($('indPol').value);
+      if (entry) out.replaceChildren(element('strong',entry.title),entry.reference.cloneNode(true));
+      else out.textContent = 'The reviewed ' + averaged.product + ' publications or exact size are unavailable. Reconnect and reload the settings register.';
+      return true;
+    }
     if (showPublishedStickTable(wire, process, material)) return true;
     const profile = [...pairedProfiles.values()].find(p => p.filler === wire);
     if (profile) {
@@ -674,6 +750,10 @@ const consumableIndex = (() => {
       return;
     }
     for (const record of records) {
+      if (averagedStickProfiles.has(record.id)) {
+        const reviewed = reviewedAveragedStick(record,averagedStickProfiles.get(record.id));
+        if (reviewed) addPublishedStickRanges(reviewed);
+      }
       if (stickTableProfiles.has(record.id)) {
         const profile = stickTableProfiles.get(record.id);
         const reviewed = reviewedStickTable(record, profile);
