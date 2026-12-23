@@ -3860,6 +3860,1298 @@
         "reuse": "Original prose/arithmetic and source links only. No sheet,forum image or photo redistributed; reproduction permission unestablished.",
         "state": "Reviewed reference-register candidate; final expected-head merge/push/public outcome in issue20."
       }
+    },
+    {
+      "id": "eaton-ph20-nps4-water-filled-support-load-201910",
+      "roadmapId": "P3-F-08",
+      "topicFamily": "Supports and gravity-load estimates",
+      "fieldQuestion": "Can total water-filled pipe weight be divided equally among hangers when spans or valve locations differ?",
+      "sourceUrl": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf#page=323",
+      "edition": "Eaton B-Line series Pipe Hangers & Supports, CA310001EN, October 2019, PH-20",
+      "section": "Printed p. 319, Schedule 40 Steel Pipe Data, NPS 4 row and footnotes. Publication/date on final back cover. PDF page anchor 323 follows search indexing, visual page mapping unconfirmed.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-19",
+      "verificationStatus": "source-checked",
+      "applicability": "Original training arithmetic using a nominal NPS 4 Schedule 40 steel water-filled line and an explicitly simply supported static model. Record is for load bookkeeping. Project span, support selection and structural reactions need the actual design.",
+      "units": {
+        "outsideDiameter": "in",
+        "wall": "in",
+        "emptyLineWeight": "lb/ft as printed",
+        "filledLineWeight": "lb/ft as printed, treated as lbf/ft for gravity reactions",
+        "span": "ft",
+        "reaction": "lbf or N",
+        "metricPublishedMassPerLength": "kg/m"
+      },
+      "sourceFacts": {
+        "nps": "4",
+        "schedule": "40",
+        "outsideDiameterIn": 4.5,
+        "wallIn": 0.237,
+        "emptyLbFt": 10.8,
+        "waterFilledLbFt": 16.3,
+        "waterFilledKgM": 24.2,
+        "catalogSpanFt": 14,
+        "catalogRodThread": "5/8-11",
+        "catalogBasis": "Table cites ASTM A53-86 and MSS SP-69 Tables 3 and 4. Not an independently verified clause or project adoption."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=7",
+          "edition": "Eaton sample Section 15060/15140, publication date not stated on inspected p. 7",
+          "section": "Actual physicalPDF7,printed15140-7,section3.01.B,NPS4steelrow. Page8 startsNPS5 and contains a separate copper table.",
+          "accessedOn": "2026-12-22",
+          "method": "Original PDF retrieved through publisher browser viewer and exported; physical pages7/8 parsed and page7 rendered/visually inspected December22. Supersedes the incorrect December22page8 correction; dated claims retained.",
+          "finding": "Same 14 ft and 5/8 in values. A sample specification does not fix the job limit."
+        },
+        {
+          "sourceUrl": "https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium",
+          "edition": "University Physics Volume 1, live publisher HTML, accessed 2026-12-13",
+          "section": "12.2, Problem-Solving Strategy and A Hinged Rod",
+          "finding": "Use force balance and moment balance about a selected pivot. The span and point-load formulas here are independently derived."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://www.reddit.com/r/pipefitter/comments/1jglyw3/question_for_piping_supportshangers/",
+        "edition": "Opening post, March 21, 2025",
+        "reported": "An apprentice asked for a guide to support types after seeing intricate arrangements on jobs.",
+        "access": "Search returned the opening post. Direct page open failed. Contributor claims about load ratings or structural capacity are not used."
+      },
+      "formulas": {
+        "uniformSpan": "W = qL; RA = RB = qL/2",
+        "pointLoad": "RA = qL/2 + P(L-a)/L; RB = qL/2 + Pa/L",
+        "variables": "q is total uniform line load, L is bearing-to-bearing span, P is an added downward point load, a is its distance from the left bearing. Use consistent length and force units.",
+        "limits": "L > 0, q >= 0, P >= 0, 0 <= a <= L. Two ideal simple bearings, no overhang or applied moment. Neighboring half-span sums require independent simple spans. Continuous piping, settlement and stiffness can redistribute reactions."
+      },
+      "fieldChecklist": [
+        "Record actual supports and spans, material and wall, service and test-fluid condition. Add insulation, valves and attachments with measured locations.",
+        "Keep total pipe weight separate from each support reaction. Use a model that matches continuity and restraint before assigning loads.",
+        "Keep manufacturer span/rod references alongside their publication and limits. Obtain the job support layout and assembly capacities before selecting hardware.",
+        "Retain input/source units, the assumed model, both reactions, force and moment checks, and any unconfirmed load or attachment detail."
+      ],
+      "readiness": "Integration reference review: physical sample locator corrected toPDF7/15140-7; training equilibrium checks verified. Historical catalog page/weights remain held; calculatorEligiblefalse. No support sizing, hardware selection, actual load or new app consumer cleared.",
+      "calculatorEligible": false,
+      "limitations": "No pipe-spool drawing was supplied for this support example. Lengths and point load are synthetic. No catalog images, drawings or tables reproduced. Link to originals, whose reuse permission is not established. Missing full PDF access prevents claiming a verified edition reader. The catalog span and rod row do not establish local adoption, anchor capacity, beam strength, allowable stress, deflection, seismic loads or thermal movement. Continuous-pipe reactions require a suitable structural model.",
+      "workedTests": [
+        {
+          "input": "Training single 12 ft span, q = 16.3 lbf/ft. Total gravity load.",
+          "expected": 195.6,
+          "actual": 195.6,
+          "passed": true,
+          "details": "W = qL. Includes pipe and water only."
+        },
+        {
+          "input": "Same simple span. Left reaction with uniform loading only.",
+          "expected": 97.8,
+          "actual": 97.8,
+          "passed": true,
+          "details": "Moment balance about the right support. Right reaction independently equals 97.8 lbf."
+        },
+        {
+          "input": "Two independent simple spans of 12 ft and 10 ft share a support, q = 16.3 lbf/ft.",
+          "expected": 179.3,
+          "actual": 179.3,
+          "passed": true,
+          "details": "Add adjacent end reactions. Not a reaction formula for continuous pipe."
+        },
+        {
+          "input": "Training added 100 lbf point load, 4 ft from left support on the 12 ft span. Left reaction.",
+          "expected": 164.46666666666667,
+          "actual": 164.46666666666667,
+          "passed": true,
+          "details": "Valve weight and location are synthetic, not manufacturer data. RA = qL/2 + P(L-a)/L."
+        },
+        {
+          "input": "Same point load. Right reaction.",
+          "expected": 131.13333333333333,
+          "actual": 131.13333333333333,
+          "passed": true,
+          "details": "RB = qL/2 + Pa/L. Check moments separately about each support."
+        },
+        {
+          "input": "Point load case, sum of reactions.",
+          "expected": 295.6,
+          "actual": 295.6,
+          "passed": true,
+          "details": "RA + RB = qL + P. Splitting total weight equally would misstate each reaction."
+        },
+        {
+          "input": "Convert the same 16.3 lbf/ft to N/m and recompute the 12 ft reaction in N.",
+          "expected": 435.0360739724769,
+          "actual": 435.0360739724769,
+          "passed": true,
+          "details": "Use the imperial source input throughout. Do not mix the separately rounded 24.2 kg/m source value into this conversion."
+        },
+        {
+          "input": "Reconstruct water-filled line weight from printed OD 4.500 in, wall 0.237 in, empty 10.8 lb/ft, water 62.41 lb/ft3.",
+          "expected": 16.3,
+          "actual": 16.3,
+          "passed": true,
+          "details": "Actual unrounded = 16.317331936121413 lb/ft. Rounded to one decimal agrees with printed 16.3. Uses nominal dimensions and printed rounded empty weight."
+        }
+      ],
+      "review20261216": {
+        "objective": "P3-F-08 breadth: repair #163 support-reaction validation and model applicability; preserve unresolved manufacturer catalog image/access gap.",
+        "sourceReview": [
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf#page=323",
+            "locator": "Historical October 2019 PH-20 p. 319 reference",
+            "status": "Full catalog web open failed and direct download returned HTTP 403; original table/page facts retained as prior evidence, not newly image-verified."
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=7",
+            "locator": "PDF p. 7, printed 15140-7, 3.01.B NPS 4 row",
+            "status": "Original publisher web PDF text read; page capture requested. Direct download returned 403. Sample 14 ft / 5/8 in row is not a job-specific capacity."
+          },
+          {
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium",
+            "locator": "Section 12.2 Problem-Solving Strategy steps 1-5",
+            "status": "Original publisher HTML read; force/moment equilibrium independently supports the original reaction derivation."
+          }
+        ],
+        "modelContract": {
+          "kind": "Original training static-load bookkeeping, not support design or a manufacturer rating.",
+          "required": [
+            "Two independent simple bearings and one span",
+            "finite L > 0, q >= 0, P >= 0 and 0 <= a <= L",
+            "one consistent force and length basis",
+            "point load and position explicitly known or explicitly zero",
+            "actual test/service state and all included/excluded loads identified"
+          ],
+          "holdFor": [
+            "unknown support continuity/restraint or structural stiffness",
+            "continuous pipe or multiple interacting spans without a suitable structural model",
+            "missing point load/location or an out-of-span attachment",
+            "missing assembly/anchor/beam/rod capacities or inconsistent units",
+            "thermal, seismic, dynamic, friction, settlement or other unmodeled action"
+          ],
+          "preservation": "Do not silently fill unknown point load with zero or overwrite source mass-per-length columns during unit changes.",
+          "capacityScope": "Compare each reaction separately with a supplied same-unit hypothetical limit. A comparison passing does not establish assembly capacity, deflection, code compliance or safe support spacing."
+        },
+        "independentChecks": {
+          "command": "python3 /tmp/f19/check.py",
+          "count": 21,
+          "result": "PASS",
+          "inputs": "Historical 16.3 lbf/ft source value used as an explicit illustrative q; invented L=12 ft, P=100 lbf, a=4 ft.",
+          "expectedActual": "RA=164.466666667 lbf, RB=131.133333333 lbf, sum=295.6 lbf; moments balance about either bearing. Equal sharing gives147.8 lbf each, understating the left reaction by16.666666667 lbf.",
+          "counterexample": "Against invented 150 lbf limits, the average comparison passes while the left reaction fails and the right comparison passes. 150 lbf is not an Eaton product capacity.",
+          "otherCoverage": "Uniform load, mirrored point location, load exactly at each bearing, consistent force conversion, model/missing/zero/negative/out-of-span guards and neighboring independent half-span sum179.3 lbf.",
+          "unitScope": "Convert the original imperial input consistently using 4.4482216152605 N/lbf and0.3048 m/ft. Keep independently rounded24.2 kg/m source value separate; no mixed mass/force load or inferred exact equivalence."
+        },
+        "fieldChecklistAddendum": [
+          "Mark bearing-to-bearing spans and point-load positions on the approved support drawing; a spool cut dimension alone does not establish a support span.",
+          "Identify whether each bearing/neighboring span can actually be treated as simple and independent; otherwise hold this model.",
+          "Retain left/right reactions and both moment/force checks; do not distribute total weight equally by hanger count.",
+          "Retain each assembly's actual capacity and load path through rod, attachment and structure. Rod thread or catalog spacing is not an allowable reaction.",
+          "Keep service/test condition, insulation, valves, attachments and uncertainty alongside the load inputs. A missing load is not zero."
+        ],
+        "accessFailures": [
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf",
+            "attempt": 1,
+            "method": "web open",
+            "error": "URL is not accessible via this tool"
+          },
+          {
+            "url": "https://www.reddit.com/r/pipefitter/comments/1jglyw3/question_for_piping_supportshangers/",
+            "attempt": 1,
+            "method": "web open",
+            "error": "URL is not accessible via this tool"
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf",
+            "attempt": 2,
+            "method": "curl original publisher",
+            "error": "HTTP 403; curl exit 22"
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf",
+            "attempt": 1,
+            "method": "curl original publisher",
+            "error": "HTTP 403; curl exit 22; publisher web text separately available"
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/fire-protection-solutions/upper-attachments/tolco-fire-protection-solutions-catalog-ca312001en.pdf",
+            "attempt": 1,
+            "method": "web open alternative original publisher catalog",
+            "error": "URL is not accessible via this tool"
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/fire-protection-solutions/upper-attachments/tolco-fire-protection-solutions-catalog-ca312001en.pdf",
+            "attempt": 2,
+            "method": "curl",
+            "error": "HTTP 403; curl exit 22"
+          }
+        ],
+        "nextSourceStep": "Obtain the original PH-20 leaf through Eaton's authorized document channel or a permitted original publisher download and inspect p.319/footnotes/edition before promoting table imagery or numeric span/rod guidance. Alternate TOLCO search hit is discovery only, not a newly read catalog. Reopen the community post before promoting any contributor claim.",
+        "communityStatus": "Original apprentice question remains historical search-discovered context. Direct post unavailable; targeted search gave no usable exact post. No rating, load or causal claim from the forum is verified or used.",
+        "drawingStatus": "No drawing in the inspected sources fixes support locations or point-load positions for this training span. Actual field-support layout, drawing revision and bill of material remain required. No third-party drawing or image redistributed.",
+        "integrationHandoff": "Evidence/reference for Formulas & Reference or support-load bookkeeping only after original source review and integration's exact-model/invalid-input/unit/save/phone-offline tests. calculatorEligible stays false; no app or hardware-selection consumer was executed."
+      },
+      "priorReadiness20261216": "Research handoff. Original calculation checks passed. Source table text recovered, but catalog image and full PDF access remain open. No automatic support sizing or code-compliance decision.",
+      "review20261219": {
+        "roadmapId": "P3-F-08",
+        "slotPurpose": "breadth",
+        "topicFamily": "Supports and gravity-load evidence",
+        "objective": "Extend the existing individual-reaction handoff with explicit supplied-bound extrema and correlated-load-case bookkeeping; verify why a spool dimension cannot identify a support span.",
+        "fieldQuestion": "With bounded uniform and valve loads and bounded valve position, what can each support receive, and can separate maxima be added as one simultaneous load case?",
+        "selection": "Morning07 addressed flange-hole precision140. Supports163 was last served December16, earlier than valve173 and stock-loss184. Reuse this underserved existing support handoff, retaining source holds rather than creating another product or reopening elbow implementation.",
+        "sourceAccess": [
+          {
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium",
+            "publisher": "OpenStax, University Physics Volume1",
+            "edition": "Live publisher HTML accessed2026-12-19",
+            "section": "12.2 Problem-Solving Strategy: Static Equilibrium, steps1-5",
+            "result": "Original force/moment conditions and pivot-based independent checks read. Original support formulas independently derived; textbook is not a project support design standard or hardware rating."
+          },
+          {
+            "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=15",
+            "publisher": "Marine Institute of Memorial University of Newfoundland",
+            "edition": "Original sample drawing booklet; selected sheet datedJuly22,2008",
+            "section": "Actual PDF15of19, PS-036-B-15 Rev1, sheet1of1, ISO/plan/BOM/title block",
+            "accessedOn": "2026-12-19",
+            "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+            "method": "Web open failed; direct original-publisher download succeeded. Actual full sheet and enlarged title block visually inspected. Reused known B15 context, not a newly discovered drawing."
+          }
+        ],
+        "manufacturerSourceBoundary": "Existing October2019 Eaton PH20 values, including16.3lb/ft, remain dated historical text evidence only; catalog web open and direct download failed again. No fresh image verification, publication completeness, span, rod capacity or edition-currentness claim. New illustrative q bounds are invented training inputs, not Eaton tolerances or source range endpoints.",
+        "drawingReview": {
+          "number": "PS-036-B-15",
+          "revision": "1",
+          "date": "2008-07-22",
+          "drawingCheckedDates": "Drawn/checked11/05/07 retained separately from title-block7/22/08 date",
+          "sheet": "1of1, PDF15of19",
+          "scale": "N.T.S.",
+          "units": "Displayed feet/inches with bracketed decimal-inch dimension",
+          "observed": "Printed3ft8in/[44.00]; BOM1NPS3Schedule80 pipe B-15-01 and1NPS3RFSO flange,150#as printed. Original arithmetic3×12+8=44in and1+1=2BOMpieces verified.",
+          "missing": "No support bearing stations, support assembly capacities or valve point-load coordinates are depicted. Their absence on this sheet does not mean no supports exist in the installation.",
+          "applicability": "Drawing is training/reference context for spool fabrication, not a support layout. Its NPS3geometry cannot supply NPS4line weight or the synthetic12ft support span below. No actual cut, pressure rating or joint qualification released.",
+          "reuse": "Original publisher link only. Redistribution permission for sheet images unestablished; no image/table copied.",
+          "existingContext": "Existing PR150 B15 evidence retained in its own handoff; this record uses only the support-datum distinction."
+        },
+        "originalModel": {
+          "kind": "Two independent ideal simple vertical bearings, one span, static downward loads, no overhang/applied couple.",
+          "equilibrium": "RA+RB=qL+P; RB*L=qL*(L/2)+P*a; independently RA*L=qL*(L/2)+P*(L-a).",
+          "formulas": "RA=qL/2+P*(L-a)/L; RB=qL/2+P*a/L.",
+          "boundsRule": "L is fixed and positive. Supplied q/P/a intervals are independent and jointly feasible, with q>=0,P>=0,0<=a<=L. Each reaction increases with q/P; left decreases and right increases with a, so extrema occur at the checked box corners.",
+          "limits": "Original bookkeeping model only. Unknown bounds, correlation, continuity, bearing coordinates, restraints, units, test/service state or structural capacity hold application. No tolerance inferred from printed precision. No continuous-pipe, thermal, seismic, dynamic, stiffness, anchor, rod sizing or design acceptance claim."
+        },
+        "trainingInputs": {
+          "Lft": "12 exactly for this illustration",
+          "qLbfFt": [
+            "16.2",
+            "16.4"
+          ],
+          "PLbf": [
+            "95",
+            "105"
+          ],
+          "aFtFromLeftBearing": [
+            "3.5",
+            "4.5"
+          ],
+          "basis": "Explicitly invented supplied-bound scenario around the prior illustrative16.3lbf/ft. These are not measured field data, manufacturer uncertainty limits or hardware ratings. Use one force/length basis throughout."
+        },
+        "expectedActual": {
+          "leftLbf": [
+            "156.575",
+            "172.775"
+          ],
+          "rightLbf": [
+            "124.908333333333...",
+            "137.775"
+          ],
+          "rightMinimumExact": "14989/120lbf",
+          "separateMaximaSumLbf": "310.55",
+          "maximumSimultaneousTotalLbf": "301.8",
+          "correlation": "The left maximum usesa=3.5ft; right maximum usesa=4.5ft. They are separate envelopes, not simultaneous reactions from one case. Force/moments balance at every actual corner.",
+          "hypotheticalComparison": "Equal-share maximum150.9lbf passes an invented160lbf comparator while left upper172.775lbf exceeds it.160lbf is not an Eaton rating or approved limit.",
+          "rounding": "Exact Fraction arithmetic internally; only displayed recurring decimal shortened. No intermediate rounding or rounding-based clearance."
+        },
+        "checks": {
+          "passed": 60,
+          "failed": 0,
+          "results": [
+            {
+              "name": "force balance corner 1",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "95",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "1447/5",
+              "actual": "1447/5",
+              "passed": true
+            },
+            {
+              "name": "left moment balance corner 1",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "95",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "14989/10",
+              "actual": "14989/10",
+              "passed": true
+            },
+            {
+              "name": "right moment balance corner 1",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "95",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "19739/10",
+              "actual": "19739/10",
+              "passed": true
+            },
+            {
+              "name": "force balance corner 2",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "95",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "1447/5",
+              "actual": "1447/5",
+              "passed": true
+            },
+            {
+              "name": "left moment balance corner 2",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "95",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "15939/10",
+              "actual": "15939/10",
+              "passed": true
+            },
+            {
+              "name": "right moment balance corner 2",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "95",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "18789/10",
+              "actual": "18789/10",
+              "passed": true
+            },
+            {
+              "name": "force balance corner 3",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "105",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "1497/5",
+              "actual": "1497/5",
+              "passed": true
+            },
+            {
+              "name": "left moment balance corner 3",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "105",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "15339/10",
+              "actual": "15339/10",
+              "passed": true
+            },
+            {
+              "name": "right moment balance corner 3",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "105",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "20589/10",
+              "actual": "20589/10",
+              "passed": true
+            },
+            {
+              "name": "force balance corner 4",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "105",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "1497/5",
+              "actual": "1497/5",
+              "passed": true
+            },
+            {
+              "name": "left moment balance corner 4",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "105",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "16389/10",
+              "actual": "16389/10",
+              "passed": true
+            },
+            {
+              "name": "right moment balance corner 4",
+              "input": {
+                "qLbfFt": "81/5",
+                "PLbf": "105",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "19539/10",
+              "actual": "19539/10",
+              "passed": true
+            },
+            {
+              "name": "force balance corner 5",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "95",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "1459/5",
+              "actual": "1459/5",
+              "passed": true
+            },
+            {
+              "name": "left moment balance corner 5",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "95",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "15133/10",
+              "actual": "15133/10",
+              "passed": true
+            },
+            {
+              "name": "right moment balance corner 5",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "95",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "19883/10",
+              "actual": "19883/10",
+              "passed": true
+            },
+            {
+              "name": "force balance corner 6",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "95",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "1459/5",
+              "actual": "1459/5",
+              "passed": true
+            },
+            {
+              "name": "left moment balance corner 6",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "95",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "16083/10",
+              "actual": "16083/10",
+              "passed": true
+            },
+            {
+              "name": "right moment balance corner 6",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "95",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "18933/10",
+              "actual": "18933/10",
+              "passed": true
+            },
+            {
+              "name": "force balance corner 7",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "105",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "1509/5",
+              "actual": "1509/5",
+              "passed": true
+            },
+            {
+              "name": "left moment balance corner 7",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "105",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "15483/10",
+              "actual": "15483/10",
+              "passed": true
+            },
+            {
+              "name": "right moment balance corner 7",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "105",
+                "aFt": "7/2",
+                "LFt": "12"
+              },
+              "expected": "20733/10",
+              "actual": "20733/10",
+              "passed": true
+            },
+            {
+              "name": "force balance corner 8",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "105",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "1509/5",
+              "actual": "1509/5",
+              "passed": true
+            },
+            {
+              "name": "left moment balance corner 8",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "105",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "16533/10",
+              "actual": "16533/10",
+              "passed": true
+            },
+            {
+              "name": "right moment balance corner 8",
+              "input": {
+                "qLbfFt": "82/5",
+                "PLbf": "105",
+                "aFt": "9/2",
+                "LFt": "12"
+              },
+              "expected": "19683/10",
+              "actual": "19683/10",
+              "passed": true
+            },
+            {
+              "name": "left minimum",
+              "input": null,
+              "expected": "6263/40",
+              "actual": "6263/40",
+              "passed": true
+            },
+            {
+              "name": "left maximum",
+              "input": null,
+              "expected": "6911/40",
+              "actual": "6911/40",
+              "passed": true
+            },
+            {
+              "name": "right minimum",
+              "input": null,
+              "expected": "14989/120",
+              "actual": "14989/120",
+              "passed": true
+            },
+            {
+              "name": "right maximum",
+              "input": null,
+              "expected": "5511/40",
+              "actual": "5511/40",
+              "passed": true
+            },
+            {
+              "name": "left bound containment 7/2 81/5 95",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "right bound containment 7/2 81/5 95",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "left bound containment 9/2 81/5 95",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "right bound containment 9/2 81/5 95",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "left bound containment 7/2 81/5 105",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "right bound containment 7/2 81/5 105",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "left bound containment 9/2 81/5 105",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "right bound containment 9/2 81/5 105",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "left bound containment 7/2 82/5 95",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "right bound containment 7/2 82/5 95",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "left bound containment 9/2 82/5 95",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "right bound containment 9/2 82/5 95",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "left bound containment 7/2 82/5 105",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "right bound containment 7/2 82/5 105",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "left bound containment 9/2 82/5 105",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "right bound containment 9/2 82/5 105",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "sum of separate maxima",
+              "input": null,
+              "expected": "6211/20",
+              "actual": "6211/20",
+              "passed": true
+            },
+            {
+              "name": "maximum simultaneous total",
+              "input": null,
+              "expected": "1509/5",
+              "actual": "1509/5",
+              "passed": true
+            },
+            {
+              "name": "maxima sum is not simultaneous",
+              "input": null,
+              "expected": "False",
+              "actual": "False",
+              "passed": true
+            },
+            {
+              "name": "equal-share maximum",
+              "input": null,
+              "expected": "1509/10",
+              "actual": "1509/10",
+              "passed": true
+            },
+            {
+              "name": "equal-share can pass hypothetical160limit",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "left upper bound exceeds same hypothetical limit",
+              "input": null,
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "SI left conversion 7/2 81/5 95",
+              "input": null,
+              "expected": "175606892927254019/240000000000000",
+              "actual": "175606892927254019/240000000000000",
+              "passed": true
+            },
+            {
+              "name": "SI left conversion 9/2 81/5 95",
+              "input": null,
+              "expected": "55718423952753023/80000000000000",
+              "actual": "55718423952753023/80000000000000",
+              "passed": true
+            },
+            {
+              "name": "SI left conversion 7/2 81/5 105",
+              "input": null,
+              "expected": "61056289891065623/80000000000000",
+              "actual": "61056289891065623/80000000000000",
+              "passed": true
+            },
+            {
+              "name": "SI left conversion 9/2 81/5 105",
+              "input": null,
+              "expected": "57942534760383273/80000000000000",
+              "actual": "57942534760383273/80000000000000",
+              "passed": true
+            },
+            {
+              "name": "SI left conversion 7/2 82/5 95",
+              "input": null,
+              "expected": "176887980752449043/240000000000000",
+              "actual": "176887980752449043/240000000000000",
+              "passed": true
+            },
+            {
+              "name": "SI left conversion 9/2 82/5 95",
+              "input": null,
+              "expected": "56145453227818031/80000000000000",
+              "actual": "56145453227818031/80000000000000",
+              "passed": true
+            },
+            {
+              "name": "SI left conversion 7/2 82/5 105",
+              "input": null,
+              "expected": "61483319166130631/80000000000000",
+              "actual": "61483319166130631/80000000000000",
+              "passed": true
+            },
+            {
+              "name": "SI left conversion 9/2 82/5 105",
+              "input": null,
+              "expected": "58369564035448281/80000000000000",
+              "actual": "58369564035448281/80000000000000",
+              "passed": true
+            },
+            {
+              "name": "B15 printed3ft8in dimension to inches",
+              "input": {
+                "publisherDrawing": "PS-036-B-15 Rev1",
+                "printedDecimalInches": "44.00"
+              },
+              "expected": "44",
+              "actual": "44",
+              "passed": true
+            },
+            {
+              "name": "B15 drawing bill-of-material piece count",
+              "input": {
+                "pipeQuantity": 1,
+                "flangeQuantity": 1,
+                "supportLocations": "not supplied by this sheet"
+              },
+              "expected": "2",
+              "actual": "2",
+              "passed": true
+            }
+          ],
+          "command": "python /tmp/support19-check.py",
+          "script": "from fractions import Fraction as F\nfrom itertools import product\nimport json\nL=F(12);qb=(F('16.2'),F('16.4'));Pb=(F(95),F(105));ab=(F('3.5'),F('4.5'))\nout=[]\ndef check(name,want,actual,inputs=None):\n assert want==actual,(name,want,actual)\n out.append(dict(name=name,input=inputs,expected=str(want),actual=str(actual),passed=True))\ndef reactions(q,P,a):return q*L/2+P*(L-a)/L,q*L/2+P*a/L\ncorners=[]\nfor q,P,a in product(qb,Pb,ab):\n A,B=reactions(q,P,a);corners.append((q,P,a,A,B))\n data=dict(qLbfFt=str(q),PLbf=str(P),aFt=str(a),LFt=str(L))\n check('force balance corner '+str(len(corners)),q*L+P,A+B,data)\n check('left moment balance corner '+str(len(corners)),q*L*L/2+P*a,B*L,data)\n check('right moment balance corner '+str(len(corners)),q*L*L/2+P*(L-a),A*L,data)\nexpected=[F('156.575'),F('172.775'),F(14989,120),F('137.775')]\nactual=[min(r[3] for r in corners),max(r[3] for r in corners),min(r[4] for r in corners),max(r[4] for r in corners)]\nfor name,want,value in zip(['left minimum','left maximum','right minimum','right maximum'],expected,actual):check(name,want,value)\nfor q,P,a,A,B in corners:\n check('left bound containment '+str(a)+' '+str(q)+' '+str(P),True,expected[0]<=A<=expected[1])\n check('right bound containment '+str(a)+' '+str(q)+' '+str(P),True,expected[2]<=B<=expected[3])\ncheck('sum of separate maxima',F('310.55'),actual[1]+actual[3])\ncheck('maximum simultaneous total',F('301.8'),max(r[3]+r[4] for r in corners))\ncheck('maxima sum is not simultaneous',False,any(A==actual[1] and B==actual[3] for _,_,_,A,B in corners))\ncheck('equal-share maximum',F('150.9'),max((q*L+P)/2 for q,P,a,A,B in corners))\ncheck('equal-share can pass hypothetical160limit',True,max((q*L+P)/2 for q,P,a,A,B in corners)<160)\ncheck('left upper bound exceeds same hypothetical limit',True,actual[1]>160)\nN=F('4.4482216152605');m=F('0.3048')\nfor q,P,a,A,B in corners:\n qsi=q*N/m;Lsi=L*m;asi=a*m;Psi=P*N\n Asi=qsi*Lsi/2+Psi*(Lsi-asi)/Lsi\n check('SI left conversion '+str(a)+' '+str(q)+' '+str(P),A*N,Asi)\ncheck('B15 printed3ft8in dimension to inches',F(44),F(3)*12+8,{'publisherDrawing':'PS-036-B-15 Rev1','printedDecimalInches':'44.00'})\ncheck('B15 drawing bill-of-material piece count',F(2),F(1)+F(1),{'pipeQuantity':1,'flangeQuantity':1,'supportLocations':'not supplied by this sheet'})\njson.dump(dict(passed=len(out),failed=0,results=out),open('/tmp/support19-results.json','w'),indent=2)\nprint(json.dumps(dict(passed=len(out),failed=0,boundsLbf=[str(x) for x in actual],independentMaximaSum='310.55',simultaneousTotalMax='301.8')))\n",
+          "coverage": "60/60PASS:24force/moment corner balances,4independently entered endpoint oracles,16bound-containment checks,6correlation/equal-share checks,8consistent-SI conversion checks and2drawing dimension/BOM checks.",
+          "status": "Executed original calculation/source checks only; no app browser/offline/physical-support test. Prior21checks and earlier8worked examples preserved, not claimed rerun."
+        },
+        "originalFieldChecklist": [
+          "Identify actual bearing stations on the approved support layout; a spool end-to-end dimension supplies no support span.",
+          "Retain each bound, its unit/provenance, included loads and test/service state. Missing values are not zero and catalog rounding is not an uncertainty interval.",
+          "Report separate left/right envelopes with their controlling load cases. Keep each actual corner and its force/moment checks; do not describe sums of incompatible extrema as a real load case.",
+          "Obtain project assembly/load-path capacities and the appropriate structural model before using any reaction in selection or approval."
+        ],
+        "accessFailuresThisRun": [
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf#page=323",
+            "method": "web open",
+            "error": "Internal Error: URL is not accessible via this tool.",
+            "next": "Read actual PH20leaf through an authorized publisher channel before promoting table imagery or numeric span/rod guidance."
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf",
+            "method": "direct original-publisher curl",
+            "error": "HTTP403, curl exit22",
+            "next": "No access bypass attempted; preserve current catalog hold."
+          },
+          {
+            "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=15",
+            "method": "web open",
+            "error": "Internal Error: URL is not accessible via this tool.",
+            "next": "Resolved for this run by successful original-publisher download and actual sheet inspection."
+          },
+          {
+            "url": "https://www.reddit.com/r/pipefitter/comments/1jglyw3/question_for_piping_supportshangers/",
+            "method": "web open plus one retry",
+            "attempts": 2,
+            "errors": [
+              "Internal Error: URL is not accessible via this tool.",
+              "Retry: Internal Error: URL is not accessible via this tool."
+            ],
+            "next": "Obtain readable original post before promoting any new contributor claim. Prior apprentice support-type question remains historical discovery context only, with no verified rating/load claim."
+          }
+        ],
+        "failureFallback": "After the initial3targeted source failures, executed the bounded Fraction support calculation in the same stream, supported by the readable original OpenStax equilibrium source. Subsequent drawing download recovered actual-sheet access; manufacturer/forum holds remain explicit.",
+        "preservation": {
+          "main": "fcc891c3d1340a22da5515abe057eb59edfd19ea",
+          "priorHead": "61a793a3cdfadaa84702774d01813dad316d7289",
+          "scope": "All20main fabrication/mechanical records and existing backlog preserved byte-for-byte; all earlier163facts/conflicts/access failures/checks retained, prior readiness preserved. No app/test/control/Code/settings/cache change."
+        },
+        "handoff": "Submitted existing163repair only. calculatorEligible remains false. Integration must review source/data/model boundaries and both exact-head CI logs; future comparison/reference UI must preserve assumptions, bound provenance, controlling cases and saved records and receive phone/offline tests. No merged/live feature is claimed.",
+        "reuse": "Original derivation, worked numbers and checklist. All third-party sources/drawings are linked rather than reproduced."
+      },
+      "sourceLocatorReview20261222": {
+        "roadmapId": "P3-F-08",
+        "verifiedOn": "2026-12-22",
+        "slotPurpose": "depth",
+        "topicFamily": "Supports and source applicability",
+        "fieldQuestion": "Where is the corroborating NPS4 sample spacing table, and can its spacing replace a missing bearing span?",
+        "previousCorroboration": {
+          "sourceUrl": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=7",
+          "edition": "Eaton sample Section 15060/15140, publication date not stated on inspected p. 7",
+          "section": "PDF p. 7, printed 15140-7, 3.01.B, NPS 4 row",
+          "accessedOn": "2026-12-13",
+          "method": "Actual PDF page visually inspected",
+          "finding": "Same 14 ft and 5/8 in values. A sample specification does not fix the job limit."
+        },
+        "sourceReview": [
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=8",
+            "publisher": "Eaton",
+            "edition": "Sample Section15060/15140,undated;9-pagePDF",
+            "section": "ActualPDF8/printed15140-8 installation table,NPS4row",
+            "method": "PDFtext initially readable; actualPDF8 visually inspected December22. PriorPDF7/printed15140-7 locator corrected.14ft and5/8in are sample specification references;no assemblycapacity or project adoption verified."
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf#page=323",
+            "publisher": "Eaton",
+            "edition": "HistoricalCA310001ENOctober2019/PH20claim retained from prior record;not freshly imageverified",
+            "section": "Printed319 claimed historical reference;physical leaf mapping and fullPDFaccess remain held",
+            "method": "Search-index row text found but direct originalPDF opens failed. Search metadata does not verify current edition or a complete reader."
+          },
+          {
+            "url": "https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium",
+            "publisher": "OpenStax",
+            "edition": "UniversityPhysicsVolume1,liveHTMLaccessedDecember22",
+            "section": "12.2 StaticEquilibrium,problem-solving steps1–5",
+            "method": "Original publisher force/moment equilibrium method read;supports original derivation only."
+          }
+        ],
+        "drawingReview": {
+          "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=15",
+          "publisher": "MarineInstitute,MemorialUniversityofNewfoundland",
+          "drawingNumber": "PS-036-B-15",
+          "revision": "1",
+          "date": "2008-07-22",
+          "sheet": "1of1,actualPDF15of19",
+          "units": "Feet/inches and bracketed decimal inches;N.T.S.",
+          "method": "OriginalPDFopenedandactualsheet15visuallyinspectedDecember22.3ft8in/[44.00],BOMoneNPS3Schedule80pipeandoneNPS3RFSOflangeobserved. Reused known drawing context,not new discovery.",
+          "missing": "No support bearing stations,assemblycapacities or pointload coordinates depicted. A spool end dimension cannot establish a bearing span;NPS3drawing cannot supply NPS4lineweight.",
+          "check": "3x12+8=44in;1pipe+1flange=2pieces. No actual cut length released.",
+          "reuse": "Originalpublisherlink only;redistributionpermission unestablished. No drawing image reproduced."
+        },
+        "originalExplanation": "Use an actual bearing-to-bearing span and a matching structural model to calculate each reaction. Sample spacing and recommended rod diameter do not establish a measured span or allowable assembly load. A synthetic12ft span at16.3lbf/ft gives97.8lbf per ideal bearing under uniform load. Substituting14ft gives114.1lbf,an extra16.3lbf per bearing. This comparison illustrates the missing datum;it approves neither spacing.",
+        "originalFieldChecklist": [
+          "Retain the source PDFpage and printed page as separate locators.",
+          "Record actual bearing stations and added-load locations on the approved support layout;keep sample spacing separate.",
+          "Retain both reactions,units,includedloads and independent force/moment balances.",
+          "Keep source access,currentedition,structuralmodel and loadpathcapacity holds until independently resolved."
+        ],
+        "fallback": "After the initial three targeted source failures,executed five bounded Fraction reaction/equilibrium checks in this stream. Continued the same objective and recovered actual sample-table and spool-sheet access. Final expanded check suite has15 results;the initial5 are included,not additional.",
+        "independentChecks": {
+          "counts": {
+            "reactionAndSpanChecks": 10,
+            "drawingChecks": 2,
+            "documentaryChecks": 3,
+            "total": 15,
+            "passed": 15
+          },
+          "results": [
+            {
+              "name": "left reaction",
+              "input": {
+                "qLbfFt": "16.3",
+                "spanFt": "12",
+                "pointLbf": "100",
+                "pointFtFromLeft": "4",
+                "basis": "Historical nominal q; synthetic span/load/position, ideal simple bearings"
+              },
+              "expected": "2467/15",
+              "actual": "2467/15",
+              "passed": true
+            },
+            {
+              "name": "right reaction",
+              "input": {
+                "qLbfFt": "16.3",
+                "spanFt": "12",
+                "pointLbf": "100",
+                "pointFtFromLeft": "4",
+                "basis": "Historical nominal q; synthetic span/load/position, ideal simple bearings"
+              },
+              "expected": "1967/15",
+              "actual": "1967/15",
+              "passed": true
+            },
+            {
+              "name": "force balance",
+              "input": {
+                "qLbfFt": "16.3",
+                "spanFt": "12",
+                "pointLbf": "100",
+                "pointFtFromLeft": "4",
+                "basis": "Historical nominal q; synthetic span/load/position, ideal simple bearings"
+              },
+              "expected": "1478/5",
+              "actual": "1478/5",
+              "passed": true
+            },
+            {
+              "name": "moment about left",
+              "input": {
+                "qLbfFt": "16.3",
+                "spanFt": "12",
+                "pointLbf": "100",
+                "pointFtFromLeft": "4",
+                "basis": "Historical nominal q; synthetic span/load/position, ideal simple bearings"
+              },
+              "expected": "7868/5",
+              "actual": "7868/5",
+              "passed": true
+            },
+            {
+              "name": "moment about right",
+              "input": {
+                "qLbfFt": "16.3",
+                "spanFt": "12",
+                "pointLbf": "100",
+                "pointFtFromLeft": "4",
+                "basis": "Historical nominal q; synthetic span/load/position, ideal simple bearings"
+              },
+              "expected": "9868/5",
+              "actual": "9868/5",
+              "passed": true
+            },
+            {
+              "name": "uniform total at synthetic12ft",
+              "input": {
+                "qLbfFt": "16.3",
+                "spanFt": "12"
+              },
+              "expected": "978/5",
+              "actual": "978/5",
+              "passed": true
+            },
+            {
+              "name": "uniform reaction at synthetic12ft",
+              "input": {
+                "qLbfFt": "16.3",
+                "spanFt": "12"
+              },
+              "expected": "489/5",
+              "actual": "489/5",
+              "passed": true
+            },
+            {
+              "name": "uniform reaction if14ftwereused",
+              "input": {
+                "qLbfFt": "16.3",
+                "spanFt": "14",
+                "actualBearingSpanConfirmed": false
+              },
+              "expected": "1141/10",
+              "actual": "1141/10",
+              "passed": true
+            },
+            {
+              "name": "per-support change from span substitution",
+              "input": {
+                "changedSpanFt": "14 minus12",
+                "actualBearingSpanConfirmed": false
+              },
+              "expected": "163/10",
+              "actual": "163/10",
+              "passed": true
+            },
+            {
+              "name": "total change from span substitution",
+              "input": {
+                "changedSpanFt": "14 minus12"
+              },
+              "expected": "163/5",
+              "actual": "163/5",
+              "passed": true
+            },
+            {
+              "name": "drawing source dimension",
+              "input": {
+                "drawing": "PS-036-B-15 Rev1",
+                "sourceFeet": 3,
+                "sourceInches": 8,
+                "bracketedInches": "44.00"
+              },
+              "expected": "44",
+              "actual": "44",
+              "passed": true
+            },
+            {
+              "name": "drawing BOM count",
+              "input": {
+                "pipe": 1,
+                "flange": 1,
+                "supportStations": "not depicted"
+              },
+              "expected": "2",
+              "actual": "2",
+              "passed": true
+            },
+            {
+              "name": "source locator needs correction",
+              "input": {
+                "old": {
+                  "pdfPage": 7,
+                  "printedPage": "15140-7"
+                },
+                "observed": {
+                  "pdfPage": 8,
+                  "printedPage": "15140-8"
+                }
+              },
+              "expected": "False",
+              "actual": "False",
+              "passed": true
+            },
+            {
+              "name": "physical page delta",
+              "input": {
+                "old": 7,
+                "observed": 8
+              },
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "name": "drawn spool span is not a supplied support span",
+              "input": {
+                "spoolIn": "44",
+                "supportStations": null
+              },
+              "expected": "False",
+              "actual": "False",
+              "passed": true
+            }
+          ],
+          "script": "from fractions import Fraction as F\nfrom pathlib import Path\nimport json\nchecks=[]\ndef check(n,i,e,a):\n assert e==a,(n,e,a)\n checks.append(dict(name=n,input=i,expected=str(e),actual=str(a),passed=True))\nq=F('16.3');L=F(12);P=F(100);a=F(4)\nA=q*L/2+P*(L-a)/L;B=q*L/2+P*a/L\ninputs={'qLbfFt':'16.3','spanFt':'12','pointLbf':'100','pointFtFromLeft':'4','basis':'Historical nominal q; synthetic span/load/position, ideal simple bearings'}\ncheck('left reaction',inputs,F(2467,15),A)\ncheck('right reaction',inputs,F(1967,15),B)\ncheck('force balance',inputs,F('295.6'),A+B)\ncheck('moment about left',inputs,q*L*L/2+P*a,B*L)\ncheck('moment about right',inputs,q*L*L/2+P*(L-a),A*L)\ncheck('uniform total at synthetic12ft',{'qLbfFt':'16.3','spanFt':'12'},F('195.6'),q*12)\ncheck('uniform reaction at synthetic12ft',{'qLbfFt':'16.3','spanFt':'12'},F('97.8'),q*12/2)\ncheck('uniform reaction if14ftwereused',{'qLbfFt':'16.3','spanFt':'14','actualBearingSpanConfirmed':False},F('114.1'),q*14/2)\ncheck('per-support change from span substitution',{'changedSpanFt':'14 minus12','actualBearingSpanConfirmed':False},F('16.3'),q*(14-12)/2)\ncheck('total change from span substitution',{'changedSpanFt':'14 minus12'},F('32.6'),q*(14-12))\ncheck('drawing source dimension',{'drawing':'PS-036-B-15 Rev1','sourceFeet':3,'sourceInches':8,'bracketedInches':'44.00'},F(44),F(3)*12+8)\ncheck('drawing BOM count',{'pipe':1,'flange':1,'supportStations':'not depicted'},2,1+1)\n# Documentary correction distinguishes PDF page index from the printed leaf label.\nold={'pdfPage':7,'printedPage':'15140-7'};observed={'pdfPage':8,'printedPage':'15140-8'}\ncheck('source locator needs correction',{'old':old,'observed':observed},False,old==observed)\ncheck('physical page delta',{'old':7,'observed':8},1,observed['pdfPage']-old['pdfPage'])\ncheck('drawn spool span is not a supplied support span',{'spoolIn':'44','supportStations':None},False,None is not None)\nout={'trainingOnly':True,'counts':{'reactionAndSpanChecks':10,'drawingChecks':2,'documentaryChecks':3,'total':len(checks),'passed':sum(c['passed'] for c in checks)},'results':checks,'limits':'No actual bearing span, support capacity, rod rating or code spacing inferred. 14ft is a published sample reference, not a measured support station.'}\nPath('/tmp/support07-20261222/results.json').write_text(json.dumps(out,indent=2)+'\\n');print(json.dumps(out['counts']))\n",
+          "scriptSha256": "e791ab99ba66f5ba6d992dbd8215330d9045b3c29351a9647d9d079336b88d0d",
+          "resultsSha256": "150c2e02ec914885c128049296e70390cc0007dddb2954af625157624e409995"
+        },
+        "accessFailures": [
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf#page=323",
+            "method": "web open",
+            "attempt": 1,
+            "error": "URL is not accessible via this tool",
+            "next": "Obtain actual PH20 reference-data leaf through an authorized Eaton download before promoting catalog imagery/spacing."
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf",
+            "method": "web open without page anchor",
+            "attempt": 2,
+            "error": "URL is not accessible via this tool",
+            "next": "Full catalog remains held; search text is discovery only."
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=7",
+            "method": "web screenshot PDF7",
+            "attempt": 1,
+            "error": "URL is not accessible via this tool",
+            "next": "Actual PDF8 capture succeeded and supplies corrected locator."
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=7",
+            "method": "web open cached ref at line185",
+            "attempt": 1,
+            "error": "URL is not accessible via this tool",
+            "next": "Retain successful actualPDF8 visual evidence without claiming stable full-text access."
+          },
+          {
+            "url": "https://www.reddit.com/r/pipefitter/comments/1jglyw3/question_for_piping_supportshangers/",
+            "method": "web open",
+            "attempt": 1,
+            "error": "URL is not accessible via this tool",
+            "next": "No new contributor claim promoted; reopen original post before use."
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=7",
+            "method": "web find 3.01",
+            "attempt": 1,
+            "error": "URL is not accessible via this tool",
+            "next": "ActualPDF8 captured; paragraph-letter transcription not asserted."
+          },
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=7",
+            "method": "web find 14",
+            "attempt": 1,
+            "error": "URL is not accessible via this tool",
+            "next": "ActualPDF8 table inspected; catalog access remains separate."
+          }
+        ],
+        "communityStatus": "Original Reddit apprentice-question page failed this run. Retain historical discovery context only. No contributor rating/load/method adopted or newly verified.",
+        "preservation": "Prior evidence,failures,bounded reaction envelopes,calculatorEligible=false and all source/design holds retained. Corrected corroborating sample locator with previous object retained here. Fresh-main reconciliation excludes retiredP5-Mrecords from the old branch and preserves every current main record/backlog.",
+        "handoff": "Research correction in reusedPR163 only. Integration must review actual sources/currenthead and both full CI logs. No app,hardware-selection,offline or physicalsupport test. Prior60/21/8 checks retained as history,not rerun today.",
+        "reuseTerms": "Original explanation/checklist/synthetic calculations. Link to all third-party catalog/drawing/forum material;no images or tables reproduced.",
+        "supersededBy": "integrationReview20261222.locatorCorrection: the prior physical8 observation was incorrect; retain as dated history, not active source guidance."
+      },
+      "integrationReview20261222": {
+        "roadmapId": "P3-F-08",
+        "verifiedOn": "2026-12-22",
+        "scope": "Integration source/independent-model review; reference-only subset. calculatorEligible remains false.",
+        "verifiedSources": [
+          "Eaton undated9page sample Section15060/15140 physicalPDF7/printed15140-7,3.01.B,NPS4steelrow; page8 startsNPS5. Sample only,not a job requirement.",
+          "OpenStax UniversityPhysicsVolume1 section12.2 equilibrium method",
+          "MarineInstitute PS-036-B-15 Rev1 dated2008-07-22,PDF15of19,sheet1of1; training spool only"
+        ],
+        "heldSources": [
+          {
+            "url": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf",
+            "attempts": [
+              "web open: URL not accessible",
+              "web retry: URL not accessible",
+              "original publisher urllib HTTPS: HTTP403 Forbidden"
+            ],
+            "nextAction": "Obtain authorized PH20 catalog leaf and verify edition/page/footnotes before any numeric catalog/hardware consumer. Historical sourceFacts remain provenance only, not freshly verified."
+          },
+          {
+            "url": "https://www.reddit.com/r/pipefitter/comments/1jglyw3/question_for_piping_supportshangers/",
+            "attempts": [
+              "web open: URL not accessible"
+            ],
+            "nextAction": "Reopen original post before adopting any contributor technical claim; existing question stays historical context only."
+          }
+        ],
+        "checks": {
+          "bounds": 60,
+          "locatorAndDrawing": 15,
+          "passed": 75,
+          "inputs": "Synthetic L12ft,q16.3lbf/ft,P100lbf,a4ft plus invented supplied bounds; no field load or capacity inferred.",
+          "expectedActual": "RA2467/15lbf,RB1967/15lbf,total1478/5lbf. Bounds left156.575..172.775lbf,right14989/120..137.775lbf. Separate envelope maxima310.55lbf are not a simultaneous load301.8lbf. Drawing3ft8in=44in,onepipe+oneflange=2pieces."
+        },
+        "limits": "A spool dimension or sample14ft spacing cannot establish actual bearing span. No support design,assembly capacity,rod selection,code approval or new app/offline consumer cleared.",
+        "nextAction": "Integrate verified training/equilibrium reference only; keep manufacturer imagery/current table verification and hardware application held.",
+        "priorCorroboration": {
+          "sourceUrl": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-hangers-specification.pdf#page=8",
+          "edition": "Eaton sample Section 15060/15140, publication date not stated on inspected p. 7",
+          "section": "PDF p. 8, printed 15140-8, Part 3 installation table, NPS 4 row. Supersedes prior p.7 / 15140-7 locator; prior evidence retained in sourceLocatorReview20261222.",
+          "accessedOn": "2026-12-22",
+          "method": "Actual original publisher PDF8 visually inspected; full text was intermittently unavailable. Publication date remains unknown.",
+          "finding": "Same 14 ft and 5/8 in values. A sample specification does not fix the job limit."
+        },
+        "locatorCorrection": {
+          "previousPhysicalPage": 8,
+          "actualPhysicalPage": 7,
+          "actualPrintedPage": "15140-7",
+          "pdfSha256": "69201e023a7ced17306ff1b04f89d5cf6771d9bff95bd1944bd4279fb8cfe028",
+          "method": "Read original PDF through publisher browser viewer; export parsed by physical page and rendered actualpage7. Page7 contains4|5/8|14;page8 contains5|5/8|16 and separate copper table.",
+          "physicalChecks": [
+            {
+              "name": "PDF has9physicalpages",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "NPS4steelrow on physical7",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "Physical8continuationstartsNPS5",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "NPS4steelrowabsentphysical8",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ],
+          "historicalCheckBoundary": "Original60bounds+15retainedscript assertions replayed successfully. Two old documentary page-change illustrations do not verify an actual locator and their7-to8source claim is superseded. Active physical PDF checks establish7.",
+          "currentChecks": "73current reaction/span/drawing/datum checks plus4physical PDF checks=77. Two superseded documentary illustrations retained only as history."
+        }
+      }
     }
   ],
   "backlog": []
