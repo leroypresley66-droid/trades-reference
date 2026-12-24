@@ -6535,6 +6535,3261 @@
         "intendedConsumer": "Integration-owned linked WPS/PQR/welder-record work in PR193 and any future procedure reference card. Preserve person/record identities, input data and saved records; require wrong-kind/name-only/unknown evidence rejection and offline phone acceptance before publication.",
         "nextAction": "Integration reopens original form/source editions, reviews this purpose boundary together with prior packet/attribution models, inspects both exact-head CIlogs and applies normal release gates. Obtain governing edition and controlled qualification evidence before any performance decision. Research submitted; no merge/live/offline or physical qualification test."
       }
+    },
+    {
+      "id": "lanl-wps-3001-1-sc-r2-document-check-200703",
+      "roadmapId": "P2-W-05",
+      "topicFamily": "Procedure records and revision control",
+      "fieldQuestion": "Two phones show the same WPS number. How can the crew check the revision and supporting record list before using a printed copy?",
+      "sourceUrl": "https://engstandards.lanl.gov/esm/welding/welding_specs/3001-1-SC%20Rev_2.pdf#page=1",
+      "edition": "Los Alamos National Laboratory WPS 3001-1-SC, revision 2, March 13, 2007",
+      "section": "PDF pp.1-2of2: page1 WPS/revision/date and supporting-PQR header; page2 continuation content and Page2of2 footer, with no visible repeated WPS/revision identifiers.",
+      "accessedOn": "2026-12-13",
+      "verifiedOn": "2026-12-20",
+      "verificationStatus": "source-checked",
+      "applicability": "Historical LANL GMAW-SC document identification exercise. Apply the job’s controlled document system and obtain the applicable procedure, GWS and WFP references. The example checks packet identity only.",
+      "units": {
+        "documentIds": "literal text, including suffixes",
+        "dates": "YYYY-MM-DD",
+        "elapsedTime": "calendar days",
+        "counts": "sheets and distinct record identifiers"
+      },
+      "observed": {
+        "issuer": "Los Alamos National Laboratory",
+        "wps": "3001-1-SC",
+        "revision": "2",
+        "sheetCount": 2,
+        "page1HeaderDate": "2007-03-13",
+        "page1FooterDate": "2007-03-27",
+        "page1SupportingPqrIds": [
+          "Z-WS-10-AO",
+          "Z-WS-10-AV",
+          "Z-WS-10-AH",
+          "Z-WS-10-B",
+          "Z-WS-10-E"
+        ],
+        "page2": "Actual continuation sheet has no visible WPS number or revision header. Footer identifies Page2of2 and March27,2007. This is not an independently self-identifying continuation; preserve the controlled issuer PDF and obtain job packet/release evidence rather than inventing labels."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+          "edition": "ASME suggested Form QW-482, both current downloaded sheets show footer07/17; template footer does not establish a governing SectionIX edition.",
+          "section": "Actual PDF1 organization/WPS/revision/supporting-PQR header; PDF2 WPS/revision header and footer",
+          "accessedOn": "2026-12-20",
+          "finding": "The suggested layout separates organization, WPS number and date, revision and date, and supporting PQR numbers. The continuation identifies the WPS and revision. The form date cannot establish the job code edition."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://groups.google.com/g/materials-welding/c/mOCt-z4_vvU",
+        "edition": "Materials & Welding, Change in WPS & PQR, opening post by S. Kharwar, May 4, 2018",
+        "accessedOn": "2026-12-13",
+        "reported": "The writer described an inspector questioning an older material designation and asked about revising the WPS and PQR together.",
+        "use": "Document-control scenario only. No material assignment, PQR editing right or qualification decision is inferred from the thread."
+      },
+      "fieldChecklist": [
+        "Compare the issuer, job-controlled WPS number and revision on each sheet with the released copy. Keep the issue date, revision date, footer and phone save time in separate fields. Escalate mismatched or incomplete identifiers.",
+        "Read each supporting PQR identifier against the controlled list, including its suffix. Flag missing, extra and repeated references separately. Obtain the underlying records for review.",
+        "Keep both drafts and the original records when a number collides across devices. Compare revisions, changes and supporting links before confirming an update. Refer a changed technical variable to the responsible welding authority.",
+        "Retain the released revision, its approval and distribution record, the supporting record index and the affected weld IDs. Resolve discrepancies before relying on the packet."
+      ],
+      "integrationHandoff": "Keep local draft number/revision and save time separate from issuer, controlled document date, revision date, approval evidence and the supporting ID list. Preserve old drafts. Provide a comparison warning without assigning qualification status.",
+      "limitations": "Only the two WPS sheets and suggested form were inspected. The five references identify records, without proving their contents, validity or availability. Footer meaning, governing edition, variable changes, requalification and site authorization remain unresolved. No technical ranges or joint dimensions transferred. Link to originals only. Training scenarios are synthetic.",
+      "workedTests": [
+        {
+          "input": "Subtract the page 1 WPS header date from the printed page 1 footer date, in calendar days.",
+          "expected": 14,
+          "actual": 14,
+          "passed": true
+        },
+        {
+          "input": "Training only. Sheet 1 revision 2, sheet 2 revision 2, both numbered 3001-1-SC. Packet labels in order: Z-WS-10-E, Z-WS-10-B, Z-WS-10-AH, Z-WS-10-AV, Z-WS-10-AO.",
+          "expected": "2/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "actual": "2/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "passed": true
+        },
+        {
+          "input": "Training only. Sheet 1 revision 2, sheet 2 revision 2, both numbered 3001-1-SC. Packet labels in order: Z-WS-10-AO, Z-WS-10-AV, Z-WS-10-AH, Z-WS-10-B, Z-WS-10-AO.",
+          "expected": "2/2 sheet identifiers match. Missing Z-WS-10-E. Repeated Z-WS-10-AO.",
+          "actual": "2/2 sheet identifiers match. Missing Z-WS-10-E. Repeated Z-WS-10-AO.",
+          "passed": true
+        },
+        {
+          "input": "Training only. Sheet 1 revision 2, sheet 2 revision 1, both numbered 3001-1-SC. Packet labels in order: Z-WS-10-AO, Z-WS-10-AV, Z-WS-10-AH, Z-WS-10-B, Z-WS-10-E.",
+          "expected": "1/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "actual": "1/2 sheet identifiers match. 5/5 distinct PQR identifiers present.",
+          "passed": true
+        }
+      ],
+      "review20261217": {
+        "objective": "P2-W-05 breadth: repair existing #161 packet-comparison evidence and distinguish current mixed template footer dates from actual WPS revisions.",
+        "sourceAccess": [
+          {
+            "url": "https://engstandards.lanl.gov/esm/welding/welding_specs/3001-1-SC%20Rev_2.pdf#page=1",
+            "edition": "Los Alamos National Laboratory WPS 3001-1-SC, revision 2, March 13, 2007",
+            "accessedOn": "2026-12-17",
+            "method": "Both actual publisher-hosted WPS sheets opened and screenshot-inspected; identity, supporting list and dates compared."
+          },
+          {
+            "url": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+            "edition": "ASME suggested Form QW-482, current accessible PDF: sheet1 footer (07/17), sheet2 footer (07/13). Template dates are not the governing code edition.",
+            "accessedOn": "2026-12-17",
+            "method": "Both actual ASME sheets screenshot-inspected. Prior blanket footer07/13 description is incomplete; no conclusion whether URL content changed or earlier inspection missed sheet1 date."
+          }
+        ],
+        "priorCorroboration": {
+          "sourceUrl": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+          "edition": "ASME suggested Form QW-482, footer (07/13)",
+          "section": "Sheet 1 header and sheet 2 continuation header and footer",
+          "accessedOn": "2026-12-13",
+          "finding": "The suggested layout separates organization, WPS number and date, revision and date, and supporting PQR numbers. The continuation identifies the WPS and revision. The form date cannot establish the job code edition."
+        },
+        "comparisonContract": [
+          "Establish the controlled issuer/WPS/revision and expected sheet index before comparing local copies. A local save time, file name, template footer or number alone does not supply release authority.",
+          "Preserve literal supporting-ID suffixes. Missing, extra and repeated labels must be listed separately; AO is not automatically A0. A reordered list can match without proving any supporting record's contents or qualification.",
+          "Compare completed WPS revision fields independently from template footer dates. The current suggested format has two different template dates; that alone is not a completed WPS revision mismatch.",
+          "Keep missing-sheet and missing-support evidence simultaneously visible. A complete label match remains only a document-identity screen; approval, release, PQR contents, technical variables and applicable edition remain unassessed."
+        ],
+        "limitations": "Original training method, not a mandatory ASME form/schema or code-prescribed document-control procedure. No right to revise a PQR, variable qualification, material assignment, code edition or job approval inferred. Underlying PQR documents and GWS/WFP requirements remain outside this inspection. This review adds no normative SectionIX clause access.",
+        "checks": {
+          "count": 20,
+          "result": "20/20 PASS",
+          "command": "python inline (embedded)",
+          "script": "from collections import Counter\nfrom datetime import date\nfrom copy import deepcopy\nimport json\nexpected_refs=[\"Z-WS-10-AO\",\"Z-WS-10-AV\",\"Z-WS-10-AH\",\"Z-WS-10-B\",\"Z-WS-10-E\"]\nmaster=dict(issuer=\"TRAIN-issuer\",wps=\"3001-1-SC\",revision=\"2\",sheets=2)\npages=[dict(issuer=master[\"issuer\"],wps=master[\"wps\"],revision=\"2\",sheet=i,templateFooter=f) for i,f in [(1,\"07/17\"),(2,\"07/13\")]]\ndef compare(pages,refs,master):\n flags=set()\n if not master or any(not master.get(k) for k in [\"issuer\",\"wps\",\"revision\",\"sheets\"]): return [\"hold controlled identity\"]\n if sorted(p.get(\"sheet\",0) for p in pages)!=list(range(1,master[\"sheets\"]+1)): flags.add(\"hold sheet completeness\")\n if any(any(p.get(k)!=master[k] for k in [\"issuer\",\"wps\",\"revision\"]) for p in pages): flags.add(\"hold WPS identity\")\n if refs is None: flags.add(\"hold PQR index evidence\")\n else:\n  c=Counter(refs)\n  if set(expected_refs)-set(c): flags.add(\"missing PQR labels\")\n  if set(c)-set(expected_refs): flags.add(\"extra PQR labels\")\n  if any(n>1 for n in c.values()): flags.add(\"repeated PQR labels\")\n return sorted(flags) or [\"labels consistent; qualification unassessed\"]\ndef changed(key,value):\n p=deepcopy(pages);p[1][key]=value;return p\ncases=[\n(\"baseline mixed template footers\",pages,expected_refs,master,[\"labels consistent; qualification unassessed\"]),\n(\"reordered PQR\",pages,list(reversed(expected_refs)),master,[\"labels consistent; qualification unassessed\"]),\n(\"duplicate hides missing\",pages,expected_refs[:-1]+[expected_refs[0]],master,[\"missing PQR labels\",\"repeated PQR labels\"]),\n(\"AO is not A0\",pages,[\"Z-WS-10-A0\"]+expected_refs[1:],master,[\"extra PQR labels\",\"missing PQR labels\"]),\n(\"one sheet missing\",pages[:1],expected_refs,master,[\"hold sheet completeness\"]),\n(\"duplicate sheet\",pages+[pages[0]],expected_refs,master,[\"hold sheet completeness\"]),\n(\"out of range sheet\",changed(\"sheet\",3),expected_refs,master,[\"hold sheet completeness\"]),\n(\"revision mismatch\",changed(\"revision\",\"1\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"blank revision\",changed(\"revision\",\"\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"different WPS\",changed(\"wps\",\"3001-1\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"different issuer\",changed(\"issuer\",\"OTHER\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"no controlled master\",pages,expected_refs,None,[\"hold controlled identity\"]),\n(\"master revision unknown\",pages,expected_refs,dict(master,revision=\"\"),[\"hold controlled identity\"]),\n(\"empty PQR index\",pages,[],master,[\"missing PQR labels\"]),\n(\"extra PQR label\",pages,expected_refs+[\"TRAIN-extra\"],master,[\"extra PQR labels\"]),\n(\"unknown PQR index\",pages,None,master,[\"hold PQR index evidence\"]),\n(\"sheet order irrelevant\",list(reversed(pages)),expected_refs,master,[\"labels consistent; qualification unassessed\"]),\n(\"template date not WPS rev\",changed(\"revision\",\"07/13\"),expected_refs,master,[\"hold WPS identity\"]),\n(\"simultaneous missing sheet and PQR\",pages[:1],expected_refs[:-1],master,[\"hold sheet completeness\",\"missing PQR labels\"])]\nout=[]\nfor name,p,r,m,want in cases:\n actual=compare(p,r,m);out.append(dict(case=name,expected=want,actual=actual,passed=actual==want))\ndays=(date(2007,3,27)-date(2007,3,13)).days\nout.append(dict(case=\"header footer calendar difference\",expected=14,actual=days,passed=days==14))\nprint(json.dumps(dict(total=len(out),passed=sum(x[\"passed\"] for x in out),results=out)))\nassert len(out)==20 and all(x[\"passed\"] for x in out)\n"
+        },
+        "community": {
+          "url": "https://groups.google.com/g/materials-welding/c/mOCt-z4_vvU",
+          "accessedOn": "2026-12-17",
+          "locator": "S. Kharwar opening post, May4,2018",
+          "reported": "Contributor described a material-designation revision question and inspector concern. Original post reopened; this supports only the document-control scenario, not correctness of a designation, reply advice or authorization to alter underlying records."
+        },
+        "handoff": "Future comparison UI must keep packet labels, controlled release and technical qualification separate; show simultaneous holds, preserve both drafts and supporting links, and test current app offline/save/cancel behavior under integration ownership. Historical December13 offline result is not a current app test."
+      },
+      "packetCountReview20261219": {
+        "roadmapId": "P2-W-05",
+        "slotPurpose": "breadth",
+        "topicFamily": "Controlled WPS packet identity and supporting-record completeness",
+        "objective": "Repair controlled packet-completeness evidence: invalid sheet-count handling and the incorrect current description of continuation identifiers, retaining independent PQR/identity holds.",
+        "fieldQuestion": "Can an empty packet pass a document-identity screen when its expected sheet count is invalid, and can missing PQR evidence remain visible at the same time?",
+        "selection": "Morning06 served historical thermal evidence172. Recent breadth covered SMAW deposits149;161 document-control work was last served December17.139 crack disposition remains an older distinct integration review; this actionable validation gap is confined to the existing161 handoff.",
+        "sourceAccess": [
+          {
+            "url": "https://engstandards.lanl.gov/esm/welding/welding_specs/3001-1-SC%20Rev_2.pdf#page=1",
+            "edition": "Los Alamos National Laboratory WPS 3001-1-SC, revision 2, March 13, 2007",
+            "section": "Both actual WPS sheets, header/footer identity and literal supporting PQR list",
+            "accessedOn": "2026-12-19",
+            "pageCount": 2,
+            "sha256": "582b22f3584390461f949a150173fe46bcca4d10b4c727aff2031dc777416848",
+            "method": "Original LANL PDF reopened and downloaded; both sheets text inspected, page1 header and actual full page2 visually inspected. Underlying PQRs/GWS/WFP and job authorization remain unverified."
+          },
+          {
+            "url": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+            "edition": "Current accessible ASME suggested QW-482 form, sheet1footer07/17 and sheet2footer07/13",
+            "section": "Two sheets, WPS/revision/PQR fields and continuation identifiers",
+            "accessedOn": "2026-12-19",
+            "method": "Original publisher PDF reopened; suggested form only, not normative SectionIX qualification clauses."
+          }
+        ],
+        "observedPriorMethodGap": {
+          "source": "Preserved review20261217.checks.script, executed unchanged",
+          "retainedCases": "20/20 original cases still pass; they omit malformed controlled sheet counts.",
+          "observations": [
+            {
+              "masterSheetCount": "-1",
+              "pages": [],
+              "supportingPqrLabels": "all five retained",
+              "actual": "labels consistent; qualification unassessed",
+              "disposition": "False clear for an invalid expected count."
+            },
+            {
+              "masterSheetCount": "2.0 float",
+              "actual": "TypeError: float object cannot be interpreted as an integer",
+              "disposition": "Input-shape crash."
+            },
+            {
+              "masterSheetCount": "2 string",
+              "actual": "TypeError: can only concatenate str (not int) to str",
+              "disposition": "Input-shape crash."
+            }
+          ],
+          "scope": "Research comparison method only; no claim this helper is running in the app."
+        },
+        "priorPage2Description": {
+          "observed": "The number and revision repeat. Leave the unfilled header date unassigned.",
+          "section": "PDF pp. 1–2 of 2. Page 1 header, supporting PQR line, joint note and footer. Page 2 WPS number, revision and footer.",
+          "disposition": "Corrected after actual current source inspection: sheet2does not visibly repeat WPS/revision. Preserve old wording as history, not a verified current observation. The old positive two-labelled-sheet fixtures are synthetic inputs; they do not describe actual sheet2."
+        },
+        "correctedContract": [
+          "A controlled expected sheet count must be a positive integer in this original method. Boolean, negative, zero, missing, floating-point, text, NaN and list values hold count evidence. These are original software-validation conventions, not an ASME-prescribed data type or numeric sheet limit.",
+          "Compare actual sheet count before allocating the expected sequence; a huge count with no pages holds completeness without allocating an unbounded range.",
+          "Evaluate PQR index and known WPS identity separately, retaining their holds together with invalid count evidence. No packet-label match proves approval or qualification.",
+          "A UI parser may normalize a valid user entry before this method, but must not silently repair an unknown controlled count or replace it with the local page count. Preserve the controlled source and local copies.",
+          "An actual continuation lacking visible self-identifying WPS/revision labels must not receive synthetic labels merely because a template shows such fields. Obtain controlled PDF/packet-release evidence; no conclusion that the historical WPS is invalid or unqualified follows from this documentary screen."
+        ],
+        "checks": {
+          "passed": 38,
+          "failed": 0,
+          "results": [
+            {
+              "name": "baseline mixed template footers",
+              "expected": [
+                "labels consistent; qualification unassessed"
+              ],
+              "actual": [
+                "labels consistent; qualification unassessed"
+              ],
+              "passed": true
+            },
+            {
+              "name": "reordered PQR",
+              "expected": [
+                "labels consistent; qualification unassessed"
+              ],
+              "actual": [
+                "labels consistent; qualification unassessed"
+              ],
+              "passed": true
+            },
+            {
+              "name": "duplicate hides missing",
+              "expected": [
+                "missing PQR labels",
+                "repeated PQR labels"
+              ],
+              "actual": [
+                "missing PQR labels",
+                "repeated PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "AO is not A0",
+              "expected": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "actual": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "one sheet missing",
+              "expected": [
+                "hold sheet completeness"
+              ],
+              "actual": [
+                "hold sheet completeness"
+              ],
+              "passed": true
+            },
+            {
+              "name": "duplicate sheet",
+              "expected": [
+                "hold sheet completeness"
+              ],
+              "actual": [
+                "hold sheet completeness"
+              ],
+              "passed": true
+            },
+            {
+              "name": "out of range sheet",
+              "expected": [
+                "hold sheet completeness"
+              ],
+              "actual": [
+                "hold sheet completeness"
+              ],
+              "passed": true
+            },
+            {
+              "name": "revision mismatch",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "blank revision",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "different WPS",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "different issuer",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "no controlled master",
+              "expected": [
+                "hold controlled identity"
+              ],
+              "actual": [
+                "hold controlled identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "master revision unknown",
+              "expected": [
+                "hold controlled identity"
+              ],
+              "actual": [
+                "hold controlled identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "empty PQR index",
+              "expected": [
+                "missing PQR labels"
+              ],
+              "actual": [
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "extra PQR label",
+              "expected": [
+                "extra PQR labels"
+              ],
+              "actual": [
+                "extra PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "unknown PQR index",
+              "expected": [
+                "hold PQR index evidence"
+              ],
+              "actual": [
+                "hold PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "sheet order irrelevant",
+              "expected": [
+                "labels consistent; qualification unassessed"
+              ],
+              "actual": [
+                "labels consistent; qualification unassessed"
+              ],
+              "passed": true
+            },
+            {
+              "name": "template date not WPS rev",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "simultaneous missing sheet and PQR",
+              "expected": [
+                "hold sheet completeness",
+                "missing PQR labels"
+              ],
+              "actual": [
+                "hold sheet completeness",
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "header/footer calendar arithmetic retained",
+              "expected": 14,
+              "actual": 14,
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count -1",
+              "inputCount": "-1",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count -2",
+              "inputCount": "-2",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count 0",
+              "inputCount": "0",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count True",
+              "inputCount": "True",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count False",
+              "inputCount": "False",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count None",
+              "inputCount": "None",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count 2.0",
+              "inputCount": "2.0",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count 2.5",
+              "inputCount": "2.5",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count '2'",
+              "inputCount": "'2'",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count ''",
+              "inputCount": "''",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count nan",
+              "inputCount": "nan",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid controlled count []",
+              "inputCount": "[]",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "count and PQR evidence unknown",
+              "expected": [
+                "hold PQR index evidence",
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold PQR index evidence",
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "invalid count and revision mismatch",
+              "expected": [
+                "hold WPS identity",
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold WPS identity",
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "very large count no allocation",
+              "expected": [
+                "hold sheet completeness"
+              ],
+              "actual": [
+                "hold sheet completeness"
+              ],
+              "passed": true
+            },
+            {
+              "name": "actual source sheet 1 literal WPS presence",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "actual source sheet 2 literal WPS presence",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "continuation with no self-identifying labels",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            }
+          ],
+          "command": "python /tmp/packet18-check.py",
+          "script": "from collections import Counter\nfrom copy import deepcopy\nimport contextlib,io,json,runpy\nimport fitz,re\nwith contextlib.redirect_stdout(io.StringIO()):\n old=runpy.run_path('/tmp/old16118.py')\ndef compare(pages,refs,master):\n flags=set()\n if not master or any(not master.get(k) for k in ['issuer','wps','revision']): return ['hold controlled identity']\n count=master.get('sheets')\n valid_count=isinstance(count,int) and not isinstance(count,bool) and count>0\n if not valid_count: flags.add('hold controlled sheet-count evidence')\n elif len(pages)!=count or sorted(p.get('sheet',0) for p in pages)!=list(range(1,count+1)):\n  flags.add('hold sheet completeness')\n if any(any(p.get(k)!=master[k] for k in ['issuer','wps','revision']) for p in pages):flags.add('hold WPS identity')\n if refs is None:flags.add('hold PQR index evidence')\n else:\n  c=Counter(refs)\n  if set(old['expected_refs'])-set(c):flags.add('missing PQR labels')\n  if set(c)-set(old['expected_refs']):flags.add('extra PQR labels')\n  if any(n>1 for n in c.values()):flags.add('repeated PQR labels')\n return sorted(flags) or ['labels consistent; qualification unassessed']\nresults=[]\nfor name,p,r,m,want in old['cases']:\n actual=compare(p,r,m);assert actual==want,(name,want,actual)\n results.append(dict(name=name,expected=want,actual=actual,passed=True))\nresults.append(dict(name='header/footer calendar arithmetic retained',expected=14,actual=old['days'],passed=old['days']==14))\nfor value in [-1,-2,0,True,False,None,2.0,2.5,'2','',float('nan'),[]]:\n master=dict(old['master'],sheets=value)\n actual=compare([],old['expected_refs'],master);want=['hold controlled sheet-count evidence']\n assert actual==want,(repr(value),actual)\n results.append(dict(name='invalid controlled count '+repr(value),inputCount=repr(value),expected=want,actual=actual,passed=True))\nfor name,p,refs,m,want in [\n ('count and PQR evidence unknown',[],None,dict(old['master'],sheets=-1),['hold controlled sheet-count evidence','hold PQR index evidence']),\n ('invalid count and revision mismatch',old['changed']('revision','1'),old['expected_refs'],dict(old['master'],sheets='2'),['hold WPS identity','hold controlled sheet-count evidence']),\n ('very large count no allocation',[],old['expected_refs'],dict(old['master'],sheets=10**20),['hold sheet completeness'])]:\n actual=compare(p,refs,m);want=sorted(want);assert actual==want,(name,want,actual)\n results.append(dict(name=name,expected=want,actual=actual,passed=True))\np=fitz.open('/tmp/lanl18.pdf')\nfor i,want in [(0,True),(1,False)]:\n actual='3001-1-SC' in p[i].get_text();assert actual==want\n results.append(dict(name='actual source sheet '+str(i+1)+' literal WPS presence',expected=want,actual=actual,passed=True))\nsource_pages=deepcopy(old['pages']);source_pages[1]['wps']=None;source_pages[1]['revision']=None\nactual=compare(source_pages,old['expected_refs'],old['master']);want=['hold WPS identity'];assert actual==want\nresults.append(dict(name='continuation with no self-identifying labels',expected=want,actual=actual,passed=True))\njson.dump(dict(passed=len(results),failed=0,results=results),open('/tmp/packet18-results.json','w'),indent=2)\nprint(json.dumps(dict(passed=len(results),failed=0,retained=20,new=18)))\n",
+          "reproductionDependency": "First write unchanged review20261217.checks.script to /tmp/old16118.py; the new script replays its19packet fixtures and1calendar check, then15count controls and3source-continuation checks. Uses the original linked LANL PDF as /tmp/lanl18.pdf.",
+          "result": "38/38PASS,0failures;20retained plus18new.",
+          "example": "Controlled count−1 and empty pages now hold controlled sheet-count evidence; unknown PQR list also retains hold PQR index evidence. Text2/floating2.0 do not crash. Actual sheet2 lacks visible WPS/revision identity; source-labelled fixture holds identity.",
+          "limits": "Documentary input/identity screening only. No technical variable, assigned material number, change authorization, supporting-record contents, code edition or weld qualification assessed."
+        },
+        "communityAccess": {
+          "url": "https://groups.google.com/g/materials-welding/c/mOCt-z4_vvU",
+          "accessedOn": "2026-12-19",
+          "contributor": "S. Kharwar",
+          "date": "2018-05-04",
+          "reported": "Opening contributor asks about changing an older material designation in a WPS/PQR after an inspector question. Original post reopened as a document-control scenario only.",
+          "independentUse": "No reply advice, material assignment or authority to revise a PQR adopted. The original negative-count/unknown-support fixtures test documentary completeness independently."
+        },
+        "publication": "Research repair submitted to reused161; no merge, live consumer or offline test. Current app saves draft revision/PQR fields; no claim that this research comparator is implemented there. Integration owns app changes and preservation/offline tests.",
+        "preservation": {
+          "main": "fcc891c3d1340a22da5515abe057eb59edfd19ea",
+          "priorPRHead": "10424bf5cb11f5f4b3bdae401820749b249651f0",
+          "scope": "All8main procedure records and unchanged backlog preserved; prior161literal labels/dates/community limits/20case script retained. Two current source descriptions corrected with old wording stored in priorPage2Description. No controls, Codes/settings/app/test/cache change."
+        },
+        "nextAction": "Integration reviews161 source applicability and exact final-head CI; any comparison UI must retain simultaneous holds, preserve drafts/support links and receive phone/offline/save tests. Full SectionIX and actual job authorization remain separate evidence gates.",
+        "reuse": "Original checker/fixtures and explanation; links to original publisher forms only. No third-party drawing/table/image reproduced."
+      },
+      "controlledSupportingIndexReview20261220": {
+        "roadmapId": "P2-W-05",
+        "slotPurpose": "depth",
+        "topicFamily": "Controlled WPS and supporting PQR record identity",
+        "objective": "Repair reused PR161 documentary comparison: bind supporting-PQR comparisons to the supplied controlled master index and retain missing evidence; never substitute a fixed example list.",
+        "fieldQuestion": "Can matching WPS number and revision conceal an absent or different controlled supporting-PQR index?",
+        "sourceAccess": [
+          {
+            "url": "https://engstandards.lanl.gov/esm/welding/welding_specs/3001-1-SC%20Rev_2.pdf#page=1",
+            "edition": "Los Alamos National Laboratory WPS 3001-1-SC, revision 2, March 13, 2007",
+            "section": "Actual PDF1 WPS/revision/date and five supporting-PQR labels; actual PDF2 continuation and footer",
+            "accessedOn": "2026-12-20",
+            "pageCount": 2,
+            "bytes": 138261,
+            "sha256": "582b22f3584390461f949a150173fe46bcca4d10b4c727aff2031dc777416848",
+            "method": "Opened original URL, TLS-verified download, text inspection and both actual sheets rendered and visually inspected. Same LANL bytes as December19; supporting labels confirmed independently from PDF text and image."
+          },
+          {
+            "url": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+            "edition": "ASME suggested Form QW-482, both current downloaded sheets show footer07/17; template footer does not establish a governing SectionIX edition.",
+            "section": "Actual PDF1 organization/WPS/revision/supporting-PQR header; PDF2 WPS/revision header and footer",
+            "accessedOn": "2026-12-20",
+            "pageCount": 2,
+            "bytes": 603374,
+            "sha256": "35916cc486429efde87190b1ea2779f2db78eb1682116de057b4a4fb8a323494",
+            "method": "Original URL opened, TLS-verified PDF download, both sheets text inspected and visually rendered. Earlier sheet2footer07/13 description retained below as historical observation; this run cannot determine whether URL content changed or prior inspection was wrong. Suggested form only, not normative qualification text."
+          }
+        ],
+        "sourceComparison": {
+          "wps": "3001-1-SC",
+          "revision": "2",
+          "supportingPqrIds": [
+            "Z-WS-10-AO",
+            "Z-WS-10-AV",
+            "Z-WS-10-AH",
+            "Z-WS-10-B",
+            "Z-WS-10-E"
+          ],
+          "actualLabelCount": 5,
+          "qualifyingContentsVerified": false,
+          "interpretation": "The historical sheet visibly distinguishes five supporting identifiers from WPS/revision. The source and suggested form support separate documentary fields. The original software hold conventions are not prescribed by ASME, and copying the five labels does not establish controlled release or qualification."
+        },
+        "observedPriorGap": [
+          {
+            "case": "missing controlled supporting index",
+            "input": {
+              "issuer": "TRAIN-issuer",
+              "wps": "3001-1-SC",
+              "revision": "2",
+              "sheets": 2
+            },
+            "actual": [
+              "labels consistent; qualification unassessed"
+            ],
+            "expected": "hold or missing/extra labels",
+            "finding": "Prior method ignores controlled supporting index and uses fixed example list."
+          },
+          {
+            "case": "changed controlled supporting index",
+            "input": {
+              "issuer": "TRAIN-issuer",
+              "wps": "3001-1-SC",
+              "revision": "2",
+              "sheets": 2,
+              "supportingPqrs": [
+                "Z-WS-10-AO",
+                "Z-WS-10-AV",
+                "Z-WS-10-AH",
+                "Z-WS-10-B",
+                "TRAIN-PQR-D"
+              ]
+            },
+            "actual": [
+              "labels consistent; qualification unassessed"
+            ],
+            "expected": "hold or missing/extra labels",
+            "finding": "Prior method ignores controlled supporting index and uses fixed example list."
+          }
+        ],
+        "originalContract": [
+          "Within this PQR-supported documentary training screen, the caller supplies the controlled issuer/WPS/revision/sheet count and supportingPqrs from separately established released evidence. Do not derive the controlled list from the candidate being checked or replace it with this historical example.",
+          "A missing, empty, malformed or repeated controlled supporting index holds controlled PQR index evidence. This original nonempty-list convention applies only to the stated PQR-supported example, not every WPS qualification route or a rule requiring PQR support for a prequalified WPS.",
+          "Compare literal labels with the validated controlled list. Order is immaterial; retain exact missing, extra and repeated labels. Do not conflate AO and A0, trim suffixes, repair unknown values or use a fixed publication list for another released master.",
+          "A known empty candidate means its required labels are missing; an unknown candidate index is a separate evidence hold. Retain independent sheet-count, continuation-identity and supporting-index holds together.",
+          "A matching label set returns only labels consistent; qualification unassessed. No PQR contents, controlled release authority, technical variable, construction-code applicability, edition, permission to revise a PQR, weld acceptance or job approval is determined."
+        ],
+        "fieldChecklist": [
+          "Identify the released issuer, WPS, revision, expected sheets and separately controlled supporting-record index. Retain its document source and release/approval evidence; matching numbers on two phones alone are insufficient.",
+          "Compare local candidate identifiers literally with that index. Show exact missing/extra/repeated labels, unknown baseline and incomplete continuation warnings without clearing one warning when another is present.",
+          "Keep both drafts, old supporting links and original publication bytes. Resolve changed supporting references with the responsible welding authority; do not overwrite a PQR or infer permission to revise it from this check.",
+          "Obtain complete supporting records, actual qualification/test results and the governing construction and qualification editions before a technical determination. A successful identity check does not release the job."
+        ],
+        "workedExample": {
+          "inputs": "Synthetic two labelled sheets with issuer TRAIN-issuer, WPS3001-1-SC/rev2. Candidate five historical labels. Controlled master list replaces Z-WS-10-E with TRAIN-PQR-D. This is an invented comparison fixture, not a real LANL revision.",
+          "expected": {
+            "flags": [
+              "extra PQR labels",
+              "missing PQR labels"
+            ],
+            "missing": [
+              "TRAIN-PQR-D"
+            ],
+            "extra": [
+              "Z-WS-10-E"
+            ]
+          },
+          "actual": {
+            "flags": [
+              "extra PQR labels",
+              "missing PQR labels"
+            ],
+            "missing": [
+              "TRAIN-PQR-D"
+            ],
+            "extra": [
+              "Z-WS-10-E"
+            ]
+          },
+          "passed": true,
+          "units": "Identifier sets/counts, dimensionless; no qualification arithmetic."
+        },
+        "checks": {
+          "command": "python /tmp/procedure06-check.py",
+          "passed": 66,
+          "failed": 0,
+          "retained": 38,
+          "new": 28,
+          "interpretation": "38 earlier fixture assertions replayed with an explicit controlled supportingPqrs baseline added to controlled-master fixtures. Two unchanged old-method false-clears reproduced separately. New28 controls include missing/malformed/duplicate controlled indices, changed master versus exact missing/extra labels, independent warning combinations, literal suffixes, five actual source labels and both current ASME footers.",
+          "results": [
+            {
+              "name": "retained baseline mixed template footers",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "labels consistent; qualification unassessed"
+              ],
+              "actual": [
+                "labels consistent; qualification unassessed"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained reordered PQR",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "labels consistent; qualification unassessed"
+              ],
+              "actual": [
+                "labels consistent; qualification unassessed"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained duplicate hides missing",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "missing PQR labels",
+                "repeated PQR labels"
+              ],
+              "actual": [
+                "missing PQR labels",
+                "repeated PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained AO is not A0",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "actual": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained one sheet missing",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold sheet completeness"
+              ],
+              "actual": [
+                "hold sheet completeness"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained duplicate sheet",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold sheet completeness"
+              ],
+              "actual": [
+                "hold sheet completeness"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained out of range sheet",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold sheet completeness"
+              ],
+              "actual": [
+                "hold sheet completeness"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained revision mismatch",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained blank revision",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained different WPS",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained different issuer",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained no controlled master",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold controlled identity"
+              ],
+              "actual": [
+                "hold controlled identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained master revision unknown",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold controlled identity"
+              ],
+              "actual": [
+                "hold controlled identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained empty PQR index",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "missing PQR labels"
+              ],
+              "actual": [
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained extra PQR label",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "extra PQR labels"
+              ],
+              "actual": [
+                "extra PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained unknown PQR index",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold PQR index evidence"
+              ],
+              "actual": [
+                "hold PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained sheet order irrelevant",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "labels consistent; qualification unassessed"
+              ],
+              "actual": [
+                "labels consistent; qualification unassessed"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained template date not WPS rev",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained simultaneous missing sheet and PQR",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold sheet completeness",
+                "missing PQR labels"
+              ],
+              "actual": [
+                "hold sheet completeness",
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained header/footer calendar arithmetic",
+              "input": "March13 to March27 2007",
+              "expected": 14,
+              "actual": 14,
+              "passed": true
+            },
+            {
+              "name": "retained invalid count -1",
+              "input": "-1",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count -2",
+              "input": "-2",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count 0",
+              "input": "0",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count True",
+              "input": "True",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count False",
+              "input": "False",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count None",
+              "input": "None",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count 2.0",
+              "input": "2.0",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count 2.5",
+              "input": "2.5",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count '2'",
+              "input": "'2'",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count ''",
+              "input": "''",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count nan",
+              "input": "nan",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count []",
+              "input": "[]",
+              "expected": [
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained count and PQR unknown",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold PQR index evidence",
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold PQR index evidence",
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained invalid count and revision mismatch",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold WPS identity",
+                "hold controlled sheet-count evidence"
+              ],
+              "actual": [
+                "hold WPS identity",
+                "hold controlled sheet-count evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained huge count",
+              "input": "same fixture plus explicit controlled supporting index",
+              "expected": [
+                "hold sheet completeness"
+              ],
+              "actual": [
+                "hold sheet completeness"
+              ],
+              "passed": true
+            },
+            {
+              "name": "retained source WPS presence sheet1",
+              "input": 1,
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "retained source WPS presence sheet2",
+              "input": 2,
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "retained unlabelled continuation",
+              "input": "historical page2 lacks WPS/revision",
+              "expected": [
+                "hold WPS identity"
+              ],
+              "actual": [
+                "hold WPS identity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index missing",
+              "input": "None",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index empty",
+              "input": "[]",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index text",
+              "input": "'Z-WS-10-AO,Z-WS-10-AV,Z-WS-10-AH,Z-WS-10-B,Z-WS-10-E'",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index boolean",
+              "input": "True",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index mapping",
+              "input": "{'Z-WS-10-AO': None, 'Z-WS-10-AV': None, 'Z-WS-10-AH': None, 'Z-WS-10-B': None, 'Z-WS-10-E': None}",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index blank",
+              "input": "['']",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index whitespace",
+              "input": "[' ']",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index null entry",
+              "input": "[None]",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index numeric entry",
+              "input": "[1]",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled index repeated baseline",
+              "input": "['Z-WS-10-AO', 'Z-WS-10-AV', 'Z-WS-10-AH', 'Z-WS-10-B', 'Z-WS-10-E', 'Z-WS-10-AO']",
+              "expected": [
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "both indexes unknown",
+              "input": "master index missing; candidate unknown",
+              "expected": [
+                "hold PQR index evidence",
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold PQR index evidence",
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "sheet and controlled index holds coexist",
+              "input": "one sheet; no controlled PQR index",
+              "expected": [
+                "hold controlled PQR index evidence",
+                "hold sheet completeness"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence",
+                "hold sheet completeness"
+              ],
+              "passed": true
+            },
+            {
+              "name": "identity and controlled index holds coexist",
+              "input": "mismatched revision; no controlled PQR index",
+              "expected": [
+                "hold WPS identity",
+                "hold controlled PQR index evidence"
+              ],
+              "actual": [
+                "hold WPS identity",
+                "hold controlled PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "changed controlled list same WPS and revision",
+              "input": "controlled E replaced with synthetic D",
+              "expected": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "actual": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "changed controlled list exact missing label",
+              "input": [
+                "Z-WS-10-AO",
+                "Z-WS-10-AV",
+                "Z-WS-10-AH",
+                "Z-WS-10-B",
+                "TRAIN-PQR-D"
+              ],
+              "expected": [
+                "TRAIN-PQR-D"
+              ],
+              "actual": [
+                "TRAIN-PQR-D"
+              ],
+              "passed": true
+            },
+            {
+              "name": "changed controlled list exact extra label",
+              "input": [
+                "Z-WS-10-AO",
+                "Z-WS-10-AV",
+                "Z-WS-10-AH",
+                "Z-WS-10-B",
+                "Z-WS-10-E"
+              ],
+              "expected": [
+                "Z-WS-10-E"
+              ],
+              "actual": [
+                "Z-WS-10-E"
+              ],
+              "passed": true
+            },
+            {
+              "name": "candidate follows changed controlled list",
+              "input": "same synthetic changed master",
+              "expected": [
+                "labels consistent; qualification unassessed"
+              ],
+              "actual": [
+                "labels consistent; qualification unassessed"
+              ],
+              "passed": true
+            },
+            {
+              "name": "reordered controlled list",
+              "input": "literal set retained",
+              "expected": [
+                "labels consistent; qualification unassessed"
+              ],
+              "actual": [
+                "labels consistent; qualification unassessed"
+              ],
+              "passed": true
+            },
+            {
+              "name": "controlled literal AO not A0",
+              "input": "same master; candidate A0 substitution",
+              "expected": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "actual": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "repeated candidate remains visible with missing baseline",
+              "input": "duplicate without controlled index",
+              "expected": [
+                "hold controlled PQR index evidence",
+                "repeated PQR labels"
+              ],
+              "actual": [
+                "hold controlled PQR index evidence",
+                "repeated PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "exact repeated label",
+              "input": "one duplicate",
+              "expected": [
+                "Z-WS-10-AO"
+              ],
+              "actual": [
+                "Z-WS-10-AO"
+              ],
+              "passed": true
+            },
+            {
+              "name": "empty candidate means missing labels",
+              "input": "explicit valid controlled list",
+              "expected": [
+                "missing PQR labels"
+              ],
+              "actual": [
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "unknown candidate is not empty",
+              "input": "valid controlled list; unknown candidate",
+              "expected": [
+                "hold PQR index evidence"
+              ],
+              "actual": [
+                "hold PQR index evidence"
+              ],
+              "passed": true
+            },
+            {
+              "name": "whitespace suffix is not silently stripped",
+              "input": "AO has extra trailing space",
+              "expected": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "actual": [
+                "extra PQR labels",
+                "missing PQR labels"
+              ],
+              "passed": true
+            },
+            {
+              "name": "independent source extraction exact labels",
+              "input": "LANL PDF1 supporting PQR field",
+              "expected": [
+                "Z-WS-10-AO",
+                "Z-WS-10-AV",
+                "Z-WS-10-AH",
+                "Z-WS-10-B",
+                "Z-WS-10-E"
+              ],
+              "actual": [
+                "Z-WS-10-AO",
+                "Z-WS-10-AV",
+                "Z-WS-10-AH",
+                "Z-WS-10-B",
+                "Z-WS-10-E"
+              ],
+              "passed": true
+            },
+            {
+              "name": "source list count",
+              "input": "LANL PDF1",
+              "expected": 5,
+              "actual": 5,
+              "passed": true
+            },
+            {
+              "name": "current ASME footer page1",
+              "input": "actual downloaded publisher sheet",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "current ASME footer page2",
+              "input": "actual downloaded publisher sheet",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ],
+          "script": "from collections import Counter\nfrom copy import deepcopy\nfrom pathlib import Path\nimport contextlib,io,json,runpy,re,fitz\n\nrecord=json.loads(Path('/tmp/procedure06-pr161.json').read_text())['records'][-1]\nPath('/tmp/old16118.py').write_text(record['review20261217']['checks']['script'])\nPath('/tmp/packet18-check.py').write_text(record['packetCountReview20261219']['checks']['script'])\nPath('/tmp/lanl18.pdf').write_bytes(Path('/tmp/lanl06.pdf').read_bytes())\nwith contextlib.redirect_stdout(io.StringIO()):\n old=runpy.run_path('/tmp/old16118.py')\n prior=runpy.run_path('/tmp/packet18-check.py')\nclear=['labels consistent; qualification unassessed']\ndef labels(value):\n return isinstance(value,list) and bool(value) and all(isinstance(x,str) and bool(x.strip()) for x in value)\ndef details(pages,refs,master):\n flags=set();missing=[];extra=[];repeated=[]\n if not master or any(not master.get(k) for k in ['issuer','wps','revision']):\n  return dict(flags=['hold controlled identity'],missing=[],extra=[],repeated=[],controlledIndexValid=False)\n count=master.get('sheets')\n if not isinstance(count,int) or isinstance(count,bool) or count<=0:flags.add('hold controlled sheet-count evidence')\n elif len(pages)!=count or sorted(p.get('sheet',0) for p in pages)!=list(range(1,count+1)):flags.add('hold sheet completeness')\n if any(any(p.get(k)!=master[k] for k in ['issuer','wps','revision']) for p in pages):flags.add('hold WPS identity')\n required=master.get('supportingPqrs')\n valid=labels(required) and len(set(required))==len(required)\n if not valid:flags.add('hold controlled PQR index evidence')\n candidate_valid=refs==[] or labels(refs)\n if not candidate_valid:flags.add('hold PQR index evidence')\n else:\n  c=Counter(refs);repeated=sorted(x for x,n in c.items() if n>1)\n  if repeated:flags.add('repeated PQR labels')\n  if valid:\n   missing=sorted(set(required)-set(c));extra=sorted(set(c)-set(required))\n   if missing:flags.add('missing PQR labels')\n   if extra:flags.add('extra PQR labels')\n return dict(flags=sorted(flags) or clear,missing=missing,extra=extra,repeated=repeated,controlledIndexValid=valid)\ndef compare(pages,refs,master):return details(pages,refs,master)['flags']\ndef controlled(m):\n return dict(m,supportingPqrs=deepcopy(old['expected_refs'])) if m else m\nresults=[]\ndef check(name,inputs,want,actual):\n ok=want==actual;results.append(dict(name=name,input=inputs,expected=want,actual=actual,passed=ok));assert ok,(name,want,actual)\nfor name,p,r,m,want in old['cases']:\n check('retained '+name,'same fixture plus explicit controlled supporting index',want,compare(p,r,controlled(m)))\ncheck('retained header/footer calendar arithmetic','March13 to March27 2007',14,old['days'])\nfor v in [-1,-2,0,True,False,None,2.0,2.5,'2','',float('nan'),[]]:\n check('retained invalid count '+repr(v),repr(v),['hold controlled sheet-count evidence'],compare([],old['expected_refs'],dict(controlled(old['master']),sheets=v)))\nfor name,p,r,m,want in [\n ('count and PQR unknown',[],None,dict(old['master'],sheets=-1),['hold PQR index evidence','hold controlled sheet-count evidence']),\n ('invalid count and revision mismatch',old['changed']('revision','1'),old['expected_refs'],dict(old['master'],sheets='2'),['hold WPS identity','hold controlled sheet-count evidence']),\n ('huge count',[],old['expected_refs'],dict(old['master'],sheets=10**20),['hold sheet completeness'])]:\n check('retained '+name,'same fixture plus explicit controlled supporting index',sorted(want),compare(p,r,controlled(m)))\npdf=fitz.open('/tmp/lanl06.pdf')\nfor i,want in [(0,True),(1,False)]:check('retained source WPS presence sheet'+str(i+1),i+1,want,'3001-1-SC' in pdf[i].get_text())\nunlabelled=deepcopy(old['pages']);unlabelled[1]['wps']=None;unlabelled[1]['revision']=None\ncheck('retained unlabelled continuation','historical page2 lacks WPS/revision',['hold WPS identity'],compare(unlabelled,old['expected_refs'],controlled(old['master'])))\nassert len(results)==38\n\npages=deepcopy(old['pages']);refs=deepcopy(old['expected_refs']);master=controlled(old['master'])\nfor label,value in [('missing',None),('empty',[]),('text',','.join(refs)),('boolean',True),('mapping',dict.fromkeys(refs)),('blank',['']),('whitespace',[' ']),('null entry',[None]),('numeric entry',[1]),('repeated baseline',refs+[refs[0]])]:\n m=deepcopy(master)\n if label=='missing':del m['supportingPqrs']\n else:m['supportingPqrs']=value\n check('controlled index '+label,repr(value),['hold controlled PQR index evidence'],compare(pages,refs,m))\ncheck('both indexes unknown','master index missing; candidate unknown',['hold PQR index evidence','hold controlled PQR index evidence'],compare(pages,None,old['master']))\ncheck('sheet and controlled index holds coexist','one sheet; no controlled PQR index',['hold controlled PQR index evidence','hold sheet completeness'],compare(pages[:1],refs,old['master']))\ncheck('identity and controlled index holds coexist','mismatched revision; no controlled PQR index',['hold WPS identity','hold controlled PQR index evidence'],compare(old['changed']('revision','1'),refs,old['master']))\nchanged=deepcopy(master);changed['supportingPqrs'][-1]='TRAIN-PQR-D'\ncheck('changed controlled list same WPS and revision','controlled E replaced with synthetic D',['extra PQR labels','missing PQR labels'],compare(pages,refs,changed))\nd=details(pages,refs,changed)\ncheck('changed controlled list exact missing label',changed['supportingPqrs'],['TRAIN-PQR-D'],d['missing'])\ncheck('changed controlled list exact extra label',refs,['Z-WS-10-E'],d['extra'])\ncheck('candidate follows changed controlled list','same synthetic changed master',clear,compare(pages,changed['supportingPqrs'],changed))\ncheck('reordered controlled list','literal set retained',clear,compare(pages,refs,dict(master,supportingPqrs=list(reversed(refs)))))\ncheck('controlled literal AO not A0','same master; candidate A0 substitution',['extra PQR labels','missing PQR labels'],compare(pages,['Z-WS-10-A0']+refs[1:],master))\ncheck('repeated candidate remains visible with missing baseline','duplicate without controlled index',['hold controlled PQR index evidence','repeated PQR labels'],compare(pages,refs+[refs[0]],old['master']))\ncheck('exact repeated label','one duplicate',['Z-WS-10-AO'],details(pages,refs+[refs[0]],master)['repeated'])\ncheck('empty candidate means missing labels','explicit valid controlled list',['missing PQR labels'],compare(pages,[],master))\ncheck('unknown candidate is not empty','valid controlled list; unknown candidate',['hold PQR index evidence'],compare(pages,None,master))\ncheck('whitespace suffix is not silently stripped','AO has extra trailing space',['extra PQR labels','missing PQR labels'],compare(pages,[refs[0]+' ']+refs[1:],master))\nliteral=re.findall(r'Z-WS-10-(?:AO|AV|AH|B|E)\\b',pdf[0].get_text())\ncheck('independent source extraction exact labels','LANL PDF1 supporting PQR field',refs,literal)\ncheck('source list count','LANL PDF1',5,len(literal))\nfor i,p in enumerate(fitz.open('/tmp/asme06.pdf')):\n check('current ASME footer page'+str(i+1),'actual downloaded publisher sheet',True,p.get_text().rstrip().endswith('(07/17)') if i==0 else '(07/17)' in p.get_text())\nobservations=[]\nfor name,m in [('missing controlled supporting index',old['master']),('changed controlled supporting index',changed)]:\n actual=prior['compare'](pages,refs,m)\n observations.append(dict(case=name,input=m,actual=actual,expected='hold or missing/extra labels',finding='Prior method ignores controlled supporting index and uses fixed example list.'))\n assert actual==clear\npayload=dict(passed=len(results),failed=0,retained=38,new=len(results)-38,priorMethodObservations=observations,results=results)\nPath('/tmp/procedure06-results.json').write_text(json.dumps(payload,indent=2)+'\\n')\nprint(json.dumps({k:v for k,v in payload.items() if k!='results'},indent=2))\n",
+          "scriptSha256": "8a9508dfbb632e10d160d553029654f0542cf56ddd001fec107ced32daadd749",
+          "reproduction": "Write the full preserved PR161 register to /tmp/procedure06-pr161.json, download the two linked PDFs to /tmp/lanl06.pdf and /tmp/asme06.pdf, and run this script. It reconstructs and executes both earlier preserved scripts before the corrected checks. Uses Python standard library plus PyMuPDF; no app helper is replaced.",
+          "limits": "Research comparison method only. Positive two-labelled-sheet fixtures are synthetic; actual LANL continuation has no repeated WPS/revision header. Current app has draft revision/PQR fields, but this comparator is not implemented or browser/offline-tested."
+        },
+        "priorCorroboration": [
+          {
+            "sourceUrl": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+            "edition": "ASME suggested Form QW-482, current accessible PDF: sheet1 footer (07/17), sheet2 footer (07/13). Template dates are not the governing code edition.",
+            "section": "Actual PDF sheets1–2, header and continuation identifiers, distinct footer dates",
+            "accessedOn": "2026-12-17",
+            "finding": "The suggested layout separates organization, WPS number and date, revision and date, and supporting PQR numbers. The continuation identifies the WPS and revision. The form date cannot establish the job code edition."
+          }
+        ],
+        "communityLeadRecheck": {
+          "url": "https://groups.google.com/g/materials-welding/c/mOCt-z4_vvU",
+          "accessedOn": "2026-12-20",
+          "contributor": "S. Kharwar",
+          "postDate": "2018-05-04",
+          "locator": "Opening post",
+          "reported": "Contributor asks about changing an older material designation on a WPS/PQR after an inspector question.",
+          "use": "Reopened as a document-change scenario only. No reply advice, material assignment or purported code excerpt is adopted; no permission to change a PQR inferred."
+        },
+        "readiness": "Source-backed documentary correction submitted in reused PR161, for integration review. Not merged, live, an automatic qualification screen or a current app feature.",
+        "dependencies": "Retain earlier20/38 checks, all original labels/suffixes, source conflicts and old observations. All8 current-main procedure records/backlog unchanged. Other outstanding139/149/172/183/190/193 records are distinct questions and not implicitly integrated. Integration owns comparison UI, record preservation and phone/offline/save/rejection testing.",
+        "reuse": "Original explanation, comparator and synthetic fixtures. Links to publisher PDFs and community post only; no source sheet, drawing or photo reproduced. No dimensioned geometry is inferred from these document headers.",
+        "nextAction": "Integration reviews this exact head, current base, source/applicability and both full CI logs. Publish only through normal expected-head release gates; maintain explicit master-index and independent documentary holds."
+      },
+      "controlledIdentityReview20261221": {
+        "roadmapId": "P2-W-05",
+        "purpose": "Breadth, controlled document identity and supporting-record comparison, repair reused161.",
+        "fieldQuestion": "Can the same malformed issuer/WPS/revision value on both sides make an unidentified packet look consistent?",
+        "verifiedOn": "2026-12-21",
+        "sources": [
+          {
+            "url": "https://engstandards.lanl.gov/esm/welding/welding_specs/3001-1-SC%20Rev_2.pdf#page=1",
+            "edition": "Los Alamos National Laboratory WPS 3001-1-SC, revision 2, March 13, 2007",
+            "section": "PDF1WPS/revision/date/supporting-PQR fields andPDF2continuation/footer",
+            "access": "Original government PDF text reopenedDecember21. Actual continuation still does not repeatWPS/revision labels. Prior visual/hash observation remains historical; fresh local download failed twice with curl28: Connection timed out after12002milliseconds each; same exact URL without page fragment. Next step is fresh visual verification of both sheets by integration."
+          },
+          {
+            "url": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf#page=1",
+            "edition": "ASME suggestedQW-482, downloaded web text both sheets show07/17footer, accessedDecember21",
+            "section": "PDF1organization/WPS/revision/supportingPQR fields;PDF2WPSNo/Rev",
+            "finding": "Distinct documentary fields. Form footer is not a governing SectionIXedition. No normative qualification rule inferred."
+          },
+          {
+            "url": "https://groups.google.com/g/materials-welding/c/mOCt-z4_vvU",
+            "edition": "S.Kharwar openingMay4,2018, reopenedDecember21",
+            "section": "Opening question about revising front-page material designation",
+            "reported": "Contributor asked whether material assignment changes could be edited into oldWPS/PQR. This is a documentary scenario, not permission or a verified qualification decision. No reply advice/code extract promoted."
+          }
+        ],
+        "priorBehavior": "Executed the preserved December20labels/details functions by AST extraction. Fifteen synthetic controlled-and-candidate identity pairs with nontext or whitespace values returned labels consistent; qualification unassessed. Equal malformed values are not evidence of a known issuer or released identity. This is a research comparator gap, not a reproduced live app defect.",
+        "method": "Original scoped wrapper requires explicitly nonblank text in controlled issuer,WPS,revision and on candidate sheets before accepting documentary consistency. It retains literal comparisons and prior supporting-reference/sheet holds. Numeric or structured inputs go to responsible review; no universal revision-format rule is asserted. Do not invent repeated labels on the actual LANL continuation.",
+        "example": "TRAIN-issuer/WPS3001-1-SC/revision2 on both synthetic sheets is internally consistent. Replacing the issuer everywhere with whitespace previously returned consistency; expected/actual now hold controlled identity. A different actual issuer yields hold WPS identity. Neither result establishes qualification or released authority.",
+        "execution": {
+          "count": 33,
+          "cases": [
+            {
+              "name": "invalid controlled issuer True",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": true,
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": true,
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": true,
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled issuer 7",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": 7,
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": 7,
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": 7,
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled issuer ' '",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": " ",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": " ",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": " ",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled issuer ['TRAIN-label']",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": [
+                      "TRAIN-label"
+                    ],
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": [
+                      "TRAIN-label"
+                    ],
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": [
+                    "TRAIN-label"
+                  ],
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled issuer {'id': 'TRAIN-label'}",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": {
+                      "id": "TRAIN-label"
+                    },
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": {
+                      "id": "TRAIN-label"
+                    },
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": {
+                    "id": "TRAIN-label"
+                  },
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled wps True",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": true,
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": true,
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": true,
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled wps 7",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": 7,
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": 7,
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": 7,
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled wps ' '",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": " ",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": " ",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": " ",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled wps ['TRAIN-label']",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": [
+                      "TRAIN-label"
+                    ],
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": [
+                      "TRAIN-label"
+                    ],
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": [
+                    "TRAIN-label"
+                  ],
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled wps {'id': 'TRAIN-label'}",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": {
+                      "id": "TRAIN-label"
+                    },
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": {
+                      "id": "TRAIN-label"
+                    },
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": {
+                    "id": "TRAIN-label"
+                  },
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled revision True",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": true,
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": true,
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": true,
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled revision 7",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": 7,
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": 7,
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": 7,
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled revision ' '",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": " ",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": " ",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": " ",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled revision ['TRAIN-label']",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": [
+                      "TRAIN-label"
+                    ],
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": [
+                      "TRAIN-label"
+                    ],
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": [
+                    "TRAIN-label"
+                  ],
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "invalid controlled revision {'id': 'TRAIN-label'}",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": {
+                      "id": "TRAIN-label"
+                    },
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": {
+                      "id": "TRAIN-label"
+                    },
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": {
+                    "id": "TRAIN-label"
+                  },
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "missing controlled issuer None",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": null,
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "missing controlled issuer False",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": false,
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "missing controlled issuer ''",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "missing controlled wps None",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": null,
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "missing controlled wps False",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": false,
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "missing controlled wps ''",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "missing controlled revision None",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": null,
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "missing controlled revision False",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": false,
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "missing controlled revision ''",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold controlled identity\"]",
+              "actual": "[\"hold controlled identity\"]",
+              "passed": true
+            },
+            {
+              "name": "synthetic complete labelled packet",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"labels consistent; qualification unassessed\"]",
+              "actual": "[\"labels consistent; qualification unassessed\"]",
+              "passed": true
+            },
+            {
+              "name": "different issuer",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-other",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold WPS identity\"]",
+              "actual": "[\"hold WPS identity\"]",
+              "passed": true
+            },
+            {
+              "name": "historical continuation does not self-identify",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": null,
+                    "revision": null,
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold WPS identity\"]",
+              "actual": "[\"hold WPS identity\"]",
+              "passed": true
+            },
+            {
+              "name": "literal trailing space not silently normalized",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer ",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold WPS identity\"]",
+              "actual": "[\"hold WPS identity\"]",
+              "passed": true
+            },
+            {
+              "name": "unknown candidate",
+              "input": {
+                "pages": null,
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold candidate packet evidence\"]",
+              "actual": "[\"hold candidate packet evidence\"]",
+              "passed": true
+            },
+            {
+              "name": "null candidate sheet",
+              "input": {
+                "pages": [
+                  null
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold candidate packet evidence\"]",
+              "actual": "[\"hold candidate packet evidence\"]",
+              "passed": true
+            },
+            {
+              "name": "one sheet and missing reference",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"hold sheet completeness\", \"missing PQR labels\"]",
+              "actual": "[\"hold sheet completeness\", \"missing PQR labels\"]",
+              "passed": true
+            },
+            {
+              "name": "changed controlled supporting list",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-AO",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-B",
+                  "Z-WS-10-E"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "TRAIN-PQR-D"
+                  ]
+                }
+              },
+              "expected": "[\"extra PQR labels\", \"missing PQR labels\"]",
+              "actual": "[\"extra PQR labels\", \"missing PQR labels\"]",
+              "passed": true
+            },
+            {
+              "name": "reordered references",
+              "input": {
+                "pages": [
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 1
+                  },
+                  {
+                    "issuer": "TRAIN-issuer",
+                    "wps": "3001-1-SC",
+                    "revision": "2",
+                    "sheet": 2
+                  }
+                ],
+                "refs": [
+                  "Z-WS-10-E",
+                  "Z-WS-10-B",
+                  "Z-WS-10-AH",
+                  "Z-WS-10-AV",
+                  "Z-WS-10-AO"
+                ],
+                "master": {
+                  "issuer": "TRAIN-issuer",
+                  "wps": "3001-1-SC",
+                  "revision": "2",
+                  "sheets": 2,
+                  "supportingPqrs": [
+                    "Z-WS-10-AO",
+                    "Z-WS-10-AV",
+                    "Z-WS-10-AH",
+                    "Z-WS-10-B",
+                    "Z-WS-10-E"
+                  ]
+                }
+              },
+              "expected": "[\"labels consistent; qualification unassessed\"]",
+              "actual": "[\"labels consistent; qualification unassessed\"]",
+              "passed": true
+            }
+          ],
+          "reproduced": [
+            {
+              "field": "issuer",
+              "value": true,
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "issuer",
+              "value": 7,
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "issuer",
+              "value": " ",
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "issuer",
+              "value": [
+                "TRAIN-label"
+              ],
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "issuer",
+              "value": {
+                "id": "TRAIN-label"
+              },
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "wps",
+              "value": true,
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "wps",
+              "value": 7,
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "wps",
+              "value": " ",
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "wps",
+              "value": [
+                "TRAIN-label"
+              ],
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "wps",
+              "value": {
+                "id": "TRAIN-label"
+              },
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "revision",
+              "value": true,
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "revision",
+              "value": 7,
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "revision",
+              "value": " ",
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "revision",
+              "value": [
+                "TRAIN-label"
+              ],
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            },
+            {
+              "field": "revision",
+              "value": {
+                "id": "TRAIN-label"
+              },
+              "prior": [
+                "labels consistent; qualification unassessed"
+              ],
+              "expected": [
+                "hold controlled identity"
+              ]
+            }
+          ]
+        },
+        "reproductionPython": "import json,ast\nfrom pathlib import Path\nfrom collections import Counter\nfrom copy import deepcopy\nr=json.load(open('proc-input18.json'))\nscript=r['controlledSupportingIndexReview20261220']['checks']['script']\n# Execute only the preserved documentary functions, independent of prior PDF downloads.\ntree=ast.parse(script)\nns={'Counter':Counter,'clear':['labels consistent; qualification unassessed']}\nfuncs=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('labels','details')]\nassert len(funcs)==2\nexec(compile(ast.Module(body=funcs,type_ignores=[]),'<prior comparison>','exec'),ns)\nprior=ns['details']\nrefs=r['observed']['page1SupportingPqrIds']\nmaster={'issuer':'TRAIN-issuer','wps':'3001-1-SC','revision':'2','sheets':2,'supportingPqrs':refs}\npages=[dict(issuer=master['issuer'],wps=master['wps'],revision='2',sheet=i) for i in (1,2)]\nclear=['labels consistent; qualification unassessed']\ndef label(v):return type(v)==str and bool(v.strip())\ndef review(pages,refs,master):\n if type(master)!=dict or any(not label(master.get(k)) for k in ('issuer','wps','revision')):\n  # Original controlled-baseline hold. Keep raw data for responsible review.\n  return ['hold controlled identity']\n if type(pages)!=list or any(type(p)!=dict for p in pages):return ['hold candidate packet evidence']\n out=prior(pages,refs,master)['flags']\n # Candidate labels must also be explicit text, including continuation labels.\n if any(any(not label(p.get(k)) for k in ('issuer','wps','revision')) for p in pages):\n  out=sorted(set([f for f in out if f not in clear]+['hold WPS identity']))\n return out\nresults=[];reproduced=[]\ndef check(name,pages,refs,master,expected):\n actual=review(pages,refs,master)\n assert expected==actual,(name,expected,actual)\n results.append(dict(name=name,input=dict(pages=pages,refs=refs,master=master),expected=json.dumps(expected),actual=json.dumps(actual),passed=True))\nfor field in ('issuer','wps','revision'):\n for value in (True,7,' ',['TRAIN-label'],{'id':'TRAIN-label'}):\n  m=deepcopy(master);p=deepcopy(pages);m[field]=value\n  for page in p:page[field]=value\n  baseline=prior(p,refs,m)['flags'];assert baseline==clear\n  reproduced.append(dict(field=field,value=value,prior=baseline,expected=['hold controlled identity']))\n  check('invalid controlled '+field+' '+repr(value),p,refs,m,['hold controlled identity'])\nfor field in ('issuer','wps','revision'):\n for value in (None,False,''):\n  m=deepcopy(master);m[field]=value\n  check('missing controlled '+field+' '+repr(value),pages,refs,m,['hold controlled identity'])\ncheck('synthetic complete labelled packet',pages,refs,master,clear)\np=deepcopy(pages);p[1]['issuer']='TRAIN-other';check('different issuer',p,refs,master,['hold WPS identity'])\np=deepcopy(pages);p[1]['wps']=None;p[1]['revision']=None;check('historical continuation does not self-identify',p,refs,master,['hold WPS identity'])\np=deepcopy(pages);p[0]['issuer']='TRAIN-issuer ';check('literal trailing space not silently normalized',p,refs,master,['hold WPS identity'])\ncheck('unknown candidate',None,refs,master,['hold candidate packet evidence'])\ncheck('null candidate sheet',[None],refs,master,['hold candidate packet evidence'])\ncheck('one sheet and missing reference',pages[:1],refs[:-1],master,['hold sheet completeness','missing PQR labels'])\nm=deepcopy(master);m['supportingPqrs'][-1]='TRAIN-PQR-D'\ncheck('changed controlled supporting list',pages,refs,m,['extra PQR labels','missing PQR labels'])\ncheck('reordered references',pages,list(reversed(refs)),master,clear)\nprint(len(results),'passed; prior false clears',len(reproduced))\nPath('proc18-results.json').write_text(json.dumps(dict(count=len(results),cases=results,reproduced=reproduced),indent=2))\n",
+        "scriptSha256": "21aec87449057f19dcdd558c812cdb2c5bb219c9efa5463cfe39007090615d7b",
+        "dependencies": "Pythonstandardlibrary; requires this whole record written to proc-input18.json in the current directory. Extracts prior labels/details functions without executing old source-download scripts. No PDF dependency for synthetic checks. Outputsproc18-results.json.",
+        "testAccounting": "33/33cases including15prior false-clears,9missing-controlled-identity inputs and9packet/reference checks. Existing66/38/20historical suites preserved without claiming rerun. Initial harness lacked the clear constant needed by extractedfunctions; corrected dependency before successful execution.",
+        "fieldChecklist": [
+          "Identify the source of the controlled issuer,WPS,revision and supporting index. Do not derive the controlled baseline from the candidate being checked.",
+          "Hold unknown,blank or structured identity fields for review. Matching malformed values cannot establish the issuer. Preserve original input and both drafts.",
+          "Compare literal identities and retain independent sheet-completeness and missing/extra/repeated-PQR holds. Do not silently repair labels.",
+          "Retain the original controlled packet and release evidence. The actual unlabelled continuation needs its packet provenance; copying suggested-form headings into it would invent evidence.",
+          "Obtain responsible disposition and review complete supporting records,governing editions and actual qualification scope separately."
+        ],
+        "limits": "Training documentary method only. No permission to revisePQRs,ASMEclause interpretation,qualification,job approval or automatic technical release. No ASMEform text or publisher graphic reproduced. Positive fixtures use invented repeated sheet identities.",
+        "consumer": "Current app has draft and revision controls, but this research comparison wrapper has no demonstrated live consumer. Integration owns any UI/schema/offline/draft-preservation work and both final-headCIreviews.",
+        "nextAction": "Integration reopens the exact original sheets, checks controlled release evidence and bothCIlogs, then tests malformed identities and simultaneous packet/index holds in any proposed consumer."
+      },
+      "sourceVisualReview20261224": {
+        "roadmapId": "P2-W-05",
+        "slotPurpose": "depth",
+        "topicFamily": "Procedure records/revision and continuation provenance",
+        "fieldQuestion": "Can the pending controlled WPS comparison be reviewed against fresh actual publisher sheets without inventing missing continuation identity?",
+        "verifiedOn": "2026-12-24",
+        "gapResolved": "Fresh visual access requested by controlledIdentityReview20261221 is now completed for both original LANL sheets and both ASME suggested-form sheets. Prior failed downloads remain dated evidence; no new binary/download hash claimed.",
+        "sources": [
+          {
+            "url": "https://engstandards.lanl.gov/esm/welding/welding_specs/3001-1-SC%20Rev_2.pdf#page=1",
+            "publisher": "Los Alamos National Laboratory",
+            "edition": "WPS3001-1-SC revision2 March13,2007",
+            "section": "Both actual PDF sheets1–2 of2, identity/supporting-PQR header and continuation/footer",
+            "access": "Public PDF text and actual rendered sheets inspected December24,2026",
+            "observed": "Page1 identifies3001-1-SC/rev2/headerMarch13,2007 and five literal supporting labels; both footersMarch27,2007. Page2 has Page2of2 but no repeated WPS/revision. No label backfill or authorization inferred."
+          },
+          {
+            "url": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_ix_qw-482.pdf",
+            "publisher": "ASME",
+            "edition": "Suggested FormQW-482 current accessible two-page template, both actual sheet footers07/17",
+            "section": "Front organization/WPS/revision/supportingPQR fields; back WPSNo/Rev fields; both bottom footers",
+            "access": "Public text and both actual rendered sheets inspected December24,2026",
+            "observed": "Different documentary fields and repeated back-sheet identification shown. Earlier07/13or mixed-footer observations retained as dated conflicts, not silently replaced. Template date is not a governing SectionIXedition."
+          }
+        ],
+        "originalFieldChecklist": [
+          "Keep the issuer source packet together; preserve continuation provenance rather than inserting identifiers that were not printed. A matching Page2of2/footer is not a job release record.",
+          "Record document/header date, footer date, template revision and local save time separately. The14calendar-day difference is arithmetic only; footer semantics remain unknown.",
+          "Compare all five literal supporting labels including suffixes, but obtain underlying records and controlled master index for responsible review. Labels do not prove qualification.",
+          "Retain conflicting or incomplete packet identities, old drafts and source URLs; keep technical-variable/requalification and site approval decisions with the responsible welding authority."
+        ],
+        "sourceChecksAndArithmetic": {
+          "count": 14,
+          "passed": 14,
+          "checks": [
+            {
+              "check": "issuer",
+              "expected": "Los Alamos National Laboratory",
+              "actual": "Los Alamos National Laboratory",
+              "passed": true
+            },
+            {
+              "check": "wps",
+              "expected": "3001-1-SC",
+              "actual": "3001-1-SC",
+              "passed": true
+            },
+            {
+              "check": "revision",
+              "expected": "2",
+              "actual": "2",
+              "passed": true
+            },
+            {
+              "check": "sheetCount",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "check": "page1HeaderDate",
+              "expected": "2007-03-13",
+              "actual": "2007-03-13",
+              "passed": true
+            },
+            {
+              "check": "page1FooterDate",
+              "expected": "2007-03-27",
+              "actual": "2007-03-27",
+              "passed": true
+            },
+            {
+              "check": "supporting label index 0",
+              "expected": "Z-WS-10-AO",
+              "actual": "Z-WS-10-AO",
+              "passed": true
+            },
+            {
+              "check": "supporting label index 1",
+              "expected": "Z-WS-10-AV",
+              "actual": "Z-WS-10-AV",
+              "passed": true
+            },
+            {
+              "check": "supporting label index 2",
+              "expected": "Z-WS-10-AH",
+              "actual": "Z-WS-10-AH",
+              "passed": true
+            },
+            {
+              "check": "supporting label index 3",
+              "expected": "Z-WS-10-B",
+              "actual": "Z-WS-10-B",
+              "passed": true
+            },
+            {
+              "check": "supporting label index 4",
+              "expected": "Z-WS-10-E",
+              "actual": "Z-WS-10-E",
+              "passed": true
+            },
+            {
+              "check": "supporting label count",
+              "expected": 5,
+              "actual": 5,
+              "passed": true
+            },
+            {
+              "check": "distinct label count",
+              "expected": 5,
+              "actual": 5,
+              "passed": true
+            },
+            {
+              "check": "calendar-day difference",
+              "expected": 14,
+              "actual": 14,
+              "passed": true
+            }
+          ],
+          "basis": "Expected identity/date/reference facts independently read from actual LANL sheets; actuals compared with retained register extraction. Calendar arithmetic uses datetime.date."
+        },
+        "retainedExecution": {
+          "count": 33,
+          "passed": 33,
+          "basis": "Replayed prior controlledIdentityReview20261221 unchanged in isolated temporary fixtures. Fifteen earlier malformed-identity false clears reproduced inside that harness; no live-app defect claimed. Other prior66/38/20case suites retained without fresh execution claims."
+        },
+        "reproductionPython": "from pathlib import Path\nimport json,sys,tempfile,contextlib,io\nfrom datetime import date\ndoc=json.loads(Path(sys.argv[1]).read_text());r=next(x for x in doc['records'] if x['id']=='lanl-wps-3001-1-sc-r2-document-check-200703')\nwith tempfile.TemporaryDirectory() as td:\n f=Path(td)/'record.json';f.write_text(json.dumps(r))\n code=r['controlledIdentityReview20261221']['reproductionPython'].replace('proc-input18.json',str(f)).replace('proc18-results.json',td+'/results.json')\n with contextlib.redirect_stdout(io.StringIO()):exec(code,{})\n prior=json.loads(Path(td+'/results.json').read_text());assert prior['count']==33 and all(x['passed'] for x in prior['cases'])\nchecks=[]\ndef ck(n,a,e):\n assert a==e,(n,a,e);checks.append(dict(check=n,expected=e,actual=a,passed=True))\no=r['observed']\nfor k,e in [('issuer','Los Alamos National Laboratory'),('wps','3001-1-SC'),('revision','2'),('sheetCount',2),('page1HeaderDate','2007-03-13'),('page1FooterDate','2007-03-27')]:ck(k,o[k],e)\nfor i,e in enumerate(['Z-WS-10-AO','Z-WS-10-AV','Z-WS-10-AH','Z-WS-10-B','Z-WS-10-E']):ck('supporting label index '+str(i),o['page1SupportingPqrIds'][i],e)\nck('supporting label count',len(o['page1SupportingPqrIds']),5);ck('distinct label count',len(set(o['page1SupportingPqrIds'])),5)\nck('calendar-day difference',(date.fromisoformat(o['page1FooterDate'])-date.fromisoformat(o['page1HeaderDate'])).days,14)\nprint(json.dumps(dict(retainedPassed=33,sourceAndArithmeticPassed=len(checks),checks=checks)))\n",
+        "scriptSha256": "adefc26a1fbd482f4a17909c797c378b9bc6325b32be659e3dfe61dd32ffca64",
+        "community": {
+          "url": "https://groups.google.com/g/materials-welding/c/mOCt-z4_vvU",
+          "post": "S.Kharwar opening May4,2018",
+          "access": "Actual opening post reopened December24",
+          "reported": "Contributor described a material-designation revision question and proposed editing WPS/PQR front-page information.",
+          "checked": "Source layouts independently distinguish document identities and supporting records. No material assignment, edit permission, qualification or reply advice adopted."
+        },
+        "limits": "Document identification only. Actual job jurisdiction/contract and governing construction/qualification edition remain unknown. No normativeSectionIXrequirement, technicalWPSrange, jointdimension, acceptance/test/turnover rule or permission to use LANLprocedures transferred. No complete code-access claim. These forms are not a dimensioned spool/BOM; cut length/fitting quantity cannot be checked. Source links/original explanations only; no forms/signatures/artwork redistributed.",
+        "handoff": "Source-access gap resolved for this dated review; reference candidate submitted,not merged/live/offline tested. Integration owns publication and any draft/packet UI, preservation and exact-head fullCI/release gates. Job approval and qualification holds remain."
+      }
     }
   ],
   "backlog": []
