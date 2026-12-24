@@ -28829,6 +28829,478 @@
         "disposition": "Source-access hold resolved for this dated review only. Reference evidence candidate; not merged/live. Prior evidence preserved. Five missing-condition holds and physicalProductionAllowed=false remain. No average/equipment preset/rotary/duty or qualification inference.",
         "ciHold": "Prior exact-head Field51541656015 cancelled Android; aggregate failure; desktop168passed. New complete exact-head CI required after this review/control update."
       }
+    },
+    {
+      "id": "lincoln-fleetweld-5p-e6010-smaw-c110-202310",
+      "roadmapId": "P2-S-12",
+      "type": "SMAW published unpaired current intervals and product/polarity separation reference",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=34",
+      "edition": "Lincoln Electric Welding Consumables Catalog C1.10, issue 10/23",
+      "section": "PDF34/printed A-17 Typical Operating Procedures and footnote4; comparison PDF33/A-16; issue/date PDF658",
+      "pageCount": 658,
+      "accessedOn": "2026-12-24",
+      "verifiedOn": "2026-12-24",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Lincoln Electric",
+      "product": "Fleetweld 5P",
+      "classification": "AWS E6010",
+      "process": "SMAW",
+      "materialFamily": "Mild steel",
+      "units": {
+        "current": "A",
+        "diameter": "in; manufacturer nominal mm"
+      },
+      "positions": "Manufacturer lists All; no position-specific endpoints supplied in this table.",
+      "preferredPolarity": "DCEP; footnote4 says preferred polarity is listed first",
+      "applicability": "Exact Fleetweld 5P product and listed size/polarity only. Do not substitute 5P+ or a generic E6010. Match package identification and applicable WPS before use.",
+      "summary": "Identify the plus sign before selecting the reference table. Product and polarity are independent matching inputs.",
+      "publishedRanges": [
+        {
+          "diameterIn": 0.09375,
+          "nominalDiameterMm": 2.4,
+          "polarity": "DCEP",
+          "minA": 40,
+          "maxA": 80
+        },
+        {
+          "diameterIn": 0.125,
+          "nominalDiameterMm": 3.2,
+          "polarity": "DCEP",
+          "minA": 70,
+          "maxA": 130
+        },
+        {
+          "diameterIn": 0.15625,
+          "nominalDiameterMm": 4.0,
+          "polarity": "DCEP",
+          "minA": 90,
+          "maxA": 165
+        },
+        {
+          "diameterIn": 0.1875,
+          "nominalDiameterMm": 4.8,
+          "polarity": "DCEP",
+          "minA": 140,
+          "maxA": 225
+        },
+        {
+          "diameterIn": 0.21875,
+          "nominalDiameterMm": 5.6,
+          "polarity": "DCEP",
+          "minA": 200,
+          "maxA": 275
+        },
+        {
+          "diameterIn": 0.25,
+          "nominalDiameterMm": 6.4,
+          "polarity": "DCEP",
+          "minA": 220,
+          "maxA": 325
+        },
+        {
+          "diameterIn": 0.09375,
+          "nominalDiameterMm": 2.4,
+          "polarity": "DCEN",
+          "minA": 50,
+          "maxA": 85
+        },
+        {
+          "diameterIn": 0.125,
+          "nominalDiameterMm": 3.2,
+          "polarity": "DCEN",
+          "minA": 75,
+          "maxA": 135
+        },
+        {
+          "diameterIn": 0.15625,
+          "nominalDiameterMm": 4.0,
+          "polarity": "DCEN",
+          "minA": 100,
+          "maxA": 175
+        }
+      ],
+      "calculatedAverage": {
+        "publicationCount": 1,
+        "range": null,
+        "reason": "Only one original publication verified here. Adjacent 5P+ page, mirrored copies, other polarity and field reports cannot supply additional averaging votes."
+      },
+      "unreported": {
+        "voltage": null,
+        "travelSpeed": null,
+        "depositionRate": null,
+        "dutyCycle": null,
+        "CTWD": null,
+        "joint": null,
+        "testEquipment": null,
+        "baseMetalThickness": null
+      },
+      "sourceInspection": {
+        "method": "Original publisher PDF web open and actual rendered A-17, adjacent A-16 and final issue/date sheet inspected. Full-document completeness not audited.",
+        "reuse": "Link publisher; original explanations and normalized factual intervals only. No catalog sheet, image or drawing redistributed. Reproduction permission unknown.",
+        "limits": "Catalog historical issue10/23, not a live product-availability or qualification statement. A-17 packaging omits1/4in while operating table includes it: retain that operating row without asserting availability. Dash means unreported, not zero or permission to extend a neighboring DCEN row."
+      },
+      "fieldObservation": {
+        "sourceUrl": "https://www.polytechforum.com/welding/found-a-verywsweet-welding-rod-today-13887-.htm",
+        "threadDate": "2009-04-19 as displayed; reply dates only relative, exact reply date unknown",
+        "contributor": "Ernie Leimkuhler, reply beginning Lincoln makes my 2 favorite stick electrodes",
+        "reported": "Contributor distinguishes 5P from 5P+ and reports different slag-removal experience. This is a qualitative field report, not a verified setting, product-equivalence claim or color-identification rule.",
+        "independentCheck": "Manufacturer A-16/A-17 independently confirm separate product labels and different current intervals. Reported cleaning behavior was not independently verified; no forum numeric settings promoted."
+      },
+      "limitations": "Unpaired current ranges only; no automatic equipment values, position correction, current/WFS calibration, travel/RPM/duty calculation, WPS or qualification inference. DCEN is listed for three small sizes; do not extend it to larger sizes. One publication means no multi-publication mean. All existing sources/conflicts remain intact.",
+      "readiness": "Research evidence submitted for integration review. Intended consumers Wire & Electrode Index and Welding Settings; app consumer absent. Integration must verify exact product/size/polarity, unsupported requests, single-publication label and offline/user-record preservation before release.",
+      "independentCheck": {
+        "reproductionPython": "import json\nfrom pathlib import Path\nfrom fractions import Fraction as F\nfrom decimal import Decimal, ROUND_HALF_UP\nr=next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records'] if x['id']=='lincoln-fleetweld-5p-e6010-smaw-c110-202310')\nchecks=[]\ndef check(label,actual,expected):\n assert actual==expected,(label,actual,expected)\n checks.append(dict(check=label,expected=expected,actual=actual,passed=True))\nexpected=[(.09375,'DCEP',40,80),(.125,'DCEP',70,130),(.15625,'DCEP',90,165),(.1875,'DCEP',140,225),(.21875,'DCEP',200,275),(.25,'DCEP',220,325),(.09375,'DCEN',50,85),(.125,'DCEN',75,135),(.15625,'DCEN',100,175)]\nfor i,row in enumerate(r['publishedRanges']):check('source row '+str(i),list((row['diameterIn'],row['polarity'],row['minA'],row['maxA'])),list(expected[i]))\nfor row in r['publishedRanges'][:6]:\n exact=F(str(row['diameterIn']))*F('25.4')\n check('nominal rounding '+str(row['diameterIn']),float((Decimal(str(row['diameterIn']))*Decimal('25.4')).quantize(Decimal('0.1'),rounding=ROUND_HALF_UP)),row['nominalDiameterMm'])\ndef select(product,size,polarity,process='SMAW',gas=None):\n if (product,process,gas)!=('Fleetweld 5P','SMAW',None):return None\n matches=[x for x in r['publishedRanges'] if x['diameterIn']==size and x['polarity']==polarity]\n return [matches[0]['minA'],matches[0]['maxA']] if len(matches)==1 else None\ncheck('exact 1/8 DCEP',select('Fleetweld 5P',.125,'DCEP'),[70,130])\ncheck('exact 1/8 DCEN',select('Fleetweld 5P',.125,'DCEN'),[75,135])\nfor product,size,pol,process,gas in [('Fleetweld 5P+',.125,'DCEP','SMAW',None),('E6010',.125,'DCEP','SMAW',None),('Fleetweld 5P',.125,'AC','SMAW',None),('Fleetweld 5P',.1875,'DCEN','SMAW',None),('Fleetweld 5P',.25,'DCEN','SMAW',None),('Fleetweld 5P',.125,'DCEP','GTAW',None),('Fleetweld 5P',.125,'DCEP','SMAW','C25')]:\n check('reject '+str((product,size,pol,process,gas)),select(product,size,pol,process,gas),None)\ncheck('one publication',r['calculatedAverage']['publicationCount'],1)\ncheck('no invented mean',r['calculatedAverage']['range'],None)\ncheck('1/8 exact mm',str(F(1,8)*F('25.4')),'127/40')\nfor a,within in [(69,False),(70,True),(130,True),(131,False)]:check('1/8 membership '+str(a),70<=a<=130,within)\nplus=next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records'] if x['id']=='lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310')['sourceTables'][0]['currentRanges']\nfor i,(dl,dh) in enumerate([(10,5),(5,5),(10,10),(0,0)]):\n x=r['publishedRanges'][i];y=plus[i];check('same-catalog plus minus 5P '+str(i),[y['minA']-x['minA'],y['maxA']-x['maxA']],[dl,dh])\nprint(json.dumps(dict(passed=len(checks),failed=0,results=checks)))\n",
+        "command": "Execute reproductionPython from repository root with Python3; research contract, not app execution.",
+        "passed": 35,
+        "failed": 0,
+        "results": [
+          {
+            "check": "source row 0",
+            "expected": [
+              0.09375,
+              "DCEP",
+              40,
+              80
+            ],
+            "actual": [
+              0.09375,
+              "DCEP",
+              40,
+              80
+            ],
+            "passed": true
+          },
+          {
+            "check": "source row 1",
+            "expected": [
+              0.125,
+              "DCEP",
+              70,
+              130
+            ],
+            "actual": [
+              0.125,
+              "DCEP",
+              70,
+              130
+            ],
+            "passed": true
+          },
+          {
+            "check": "source row 2",
+            "expected": [
+              0.15625,
+              "DCEP",
+              90,
+              165
+            ],
+            "actual": [
+              0.15625,
+              "DCEP",
+              90,
+              165
+            ],
+            "passed": true
+          },
+          {
+            "check": "source row 3",
+            "expected": [
+              0.1875,
+              "DCEP",
+              140,
+              225
+            ],
+            "actual": [
+              0.1875,
+              "DCEP",
+              140,
+              225
+            ],
+            "passed": true
+          },
+          {
+            "check": "source row 4",
+            "expected": [
+              0.21875,
+              "DCEP",
+              200,
+              275
+            ],
+            "actual": [
+              0.21875,
+              "DCEP",
+              200,
+              275
+            ],
+            "passed": true
+          },
+          {
+            "check": "source row 5",
+            "expected": [
+              0.25,
+              "DCEP",
+              220,
+              325
+            ],
+            "actual": [
+              0.25,
+              "DCEP",
+              220,
+              325
+            ],
+            "passed": true
+          },
+          {
+            "check": "source row 6",
+            "expected": [
+              0.09375,
+              "DCEN",
+              50,
+              85
+            ],
+            "actual": [
+              0.09375,
+              "DCEN",
+              50,
+              85
+            ],
+            "passed": true
+          },
+          {
+            "check": "source row 7",
+            "expected": [
+              0.125,
+              "DCEN",
+              75,
+              135
+            ],
+            "actual": [
+              0.125,
+              "DCEN",
+              75,
+              135
+            ],
+            "passed": true
+          },
+          {
+            "check": "source row 8",
+            "expected": [
+              0.15625,
+              "DCEN",
+              100,
+              175
+            ],
+            "actual": [
+              0.15625,
+              "DCEN",
+              100,
+              175
+            ],
+            "passed": true
+          },
+          {
+            "check": "nominal rounding 0.09375",
+            "expected": 2.4,
+            "actual": 2.4,
+            "passed": true
+          },
+          {
+            "check": "nominal rounding 0.125",
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          {
+            "check": "nominal rounding 0.15625",
+            "expected": 4.0,
+            "actual": 4.0,
+            "passed": true
+          },
+          {
+            "check": "nominal rounding 0.1875",
+            "expected": 4.8,
+            "actual": 4.8,
+            "passed": true
+          },
+          {
+            "check": "nominal rounding 0.21875",
+            "expected": 5.6,
+            "actual": 5.6,
+            "passed": true
+          },
+          {
+            "check": "nominal rounding 0.25",
+            "expected": 6.4,
+            "actual": 6.4,
+            "passed": true
+          },
+          {
+            "check": "exact 1/8 DCEP",
+            "expected": [
+              70,
+              130
+            ],
+            "actual": [
+              70,
+              130
+            ],
+            "passed": true
+          },
+          {
+            "check": "exact 1/8 DCEN",
+            "expected": [
+              75,
+              135
+            ],
+            "actual": [
+              75,
+              135
+            ],
+            "passed": true
+          },
+          {
+            "check": "reject ('Fleetweld 5P+', 0.125, 'DCEP', 'SMAW', None)",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "check": "reject ('E6010', 0.125, 'DCEP', 'SMAW', None)",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "check": "reject ('Fleetweld 5P', 0.125, 'AC', 'SMAW', None)",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "check": "reject ('Fleetweld 5P', 0.1875, 'DCEN', 'SMAW', None)",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "check": "reject ('Fleetweld 5P', 0.25, 'DCEN', 'SMAW', None)",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "check": "reject ('Fleetweld 5P', 0.125, 'DCEP', 'GTAW', None)",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "check": "reject ('Fleetweld 5P', 0.125, 'DCEP', 'SMAW', 'C25')",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "check": "one publication",
+            "expected": 1,
+            "actual": 1,
+            "passed": true
+          },
+          {
+            "check": "no invented mean",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "check": "1/8 exact mm",
+            "expected": "127/40",
+            "actual": "127/40",
+            "passed": true
+          },
+          {
+            "check": "1/8 membership 69",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "check": "1/8 membership 70",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "check": "1/8 membership 130",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "check": "1/8 membership 131",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "check": "same-catalog plus minus 5P 0",
+            "expected": [
+              10,
+              5
+            ],
+            "actual": [
+              10,
+              5
+            ],
+            "passed": true
+          },
+          {
+            "check": "same-catalog plus minus 5P 1",
+            "expected": [
+              5,
+              5
+            ],
+            "actual": [
+              5,
+              5
+            ],
+            "passed": true
+          },
+          {
+            "check": "same-catalog plus minus 5P 2",
+            "expected": [
+              10,
+              10
+            ],
+            "actual": [
+              10,
+              10
+            ],
+            "passed": true
+          },
+          {
+            "check": "same-catalog plus minus 5P 3",
+            "expected": [
+              0,
+              0
+            ],
+            "actual": [
+              0,
+              0
+            ],
+            "passed": true
+          }
+        ]
+      },
+      "workedTests": [
+        {
+          "description": "Source rows, exact units, matching rejection, boundary and same-publication product comparison",
+          "input": "Nine published intervals; six nominal conversions; exact and rejected product/polarity requests; current boundaries and 5P+ contrasts",
+          "expected": "35/35 PASS",
+          "actual": "35/35 PASS",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
