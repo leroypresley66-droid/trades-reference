@@ -1,5 +1,18 @@
 # Trades Reference Assistant master punch list
 
+## December 24 · Atom Arc source-access and release-gate review · P2-S-12 / P8-002b
+
+Oldest pending consumables handoff #194, reviewed head406419cdd2dea50da8bc8e4af766f9a224c42a86, is reconciled on fresh main6b817e6061b660cb3d98a635791d9cdae78acbe1. Reference evidence candidate only, not merged/live. Latest02 ledger8026025935 and previous14 ledger8007005069 reviewed; FRONTIARC189 already shipped and must not be merged again. Queue17 before;194only included,196BlueMax/197MX-A100/211XLM answer separate product questions and remain pending their own reviews. No new PR or superseded closure.
+
+Reopened actual original ESAB US Specifications/Welding Current and Deposition Data,3.2x356mm row, December24: https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/ . Successful expanded web text exposes90–160A,23.9V,72.23%,70sec,1.36kg/h(3lb/h), heading90%Imax; product AC/DC+ is general applicability, not test polarity. Undated web edition; access date is not publication date. This resolves the02 access hold without erasing its actual failures. Also reopened text and actual rendered sheet1/1 of ESAB-authored11-en_US-FactSheet_Main-01.pdf footer10/26/16: https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf . Two1/8in rows120A/2.6lb/h/71.6% and140A/2.7lb/h/70.9%, both90–160A and rounded1.2kg/h, remain distinct tests/one publication. Source graphics linked only. Historical community dial report remains historical; no new forum measurement adopted.
+
+Executed182/182technical assertions: retained26+18+122 and16fresh source-value/unit checks. Derived90%of160=144A is arithmetic, not paired-voltage proof. Exact3lb/h=1.36077711kg/h; hypothetical70sec mass7/120lb cannot establish physical electrode yield. Five missing-condition holds, no averaging/presets/production/rotary/duty/qualification claims. No application consumer added. Appv2.189/cache2189, all32main settings records/backlog and every prior AtomArc field preserved; candidate33settings/77complete-tree records.22Python tests,35validator mutations,zero structural errors/gaps and whitespace pass.
+
+Actual prior exact-head Reference51541655979/job159291800749 passed77records/35mutations. Field51541656015 desktop159291801395 passed168tests; Android159291800838 cancelled after long browser installation consumed job time; aggregate159308294500 failed on RESULT=cancelled and Python step skipped. No complete browser pass inferred. Current finalized source/control update requires fresh complete exact-head Reference and Field logs, expected-head merge, successful mainpush and public changed-file verification. Final run/head/outcome belongs in issue20 key2026-12-24T03:00-06:00. Source verification is distinct from CI/release eligibility. No app/offline or physical-device test claimed.
+
+Next: finish194completeCI/release when eligible; retain unknown test conditions and unsupported outputs as holds. Keep196/197/211pending, independent Codes, retiredP5-Mscope, all user records, weekly audit, December10reassessment, December20review and every scheduled task unchanged.
+
+
 ## December 23 · Bray valve evidence release review · P3-F-06 / P8-002b
 
 One23fabrication objective reviews oldest pending handoff173,head74fdb99a906467f02d0df6ffea2525eaa912b53c,on fresh main44c023db8db7e5cda5363109e64e4b6028d62c05. Reuse173and preserve its exact Bray record plus15unrelated main records/backlog; retain current app, registers and preservation-baseline workflow. Reference publication only; no new app/offline consumer or installation approval. Candidate; final gate/merge/public outcome recorded in issue20.
