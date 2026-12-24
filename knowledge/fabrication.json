@@ -39,7 +39,7 @@
       "sourceUrl": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
       "section": "§2.3.0 Template for Two-Piece Turn, printed pp. 2-20–2-21, Figure 2-22; §2.5.0, p.2-22",
       "edition": "NAVEDTRA 14251A",
-      "verifiedOn": "2026-12-08",
+      "verifiedOn": "2026-12-15",
       "verificationStatus": "source-checked",
       "method": "Develop cylinder circumference into equal intervals; project axial ordinates for half the turn angle.",
       "formula": "Derived: ordinate from short point = OD/2*(1-cos(phi))*tan(turnAngle/2); spacing=pi*OD/N",
@@ -169,7 +169,607 @@
       ],
       "applicability": "Ideal cylindrical outside-surface two-piece miter development, actual OD, total turn 1–90 degrees, equal circumferential divisions; half-angle of total turn. Not pressure design or a qualified cutting/welding procedure.",
       "units": "OD, ordinate and spacing in consistent length units; total turn and circumferential angle in degrees, convert to radians for trigonometry; N is positive integer number of divisions.",
-      "readiness": "Source-checked using transcription and independently checked projection arithmetic; original figure and independent authoritative corroboration pending. No automatic fabrication integration."
+      "readiness": "Source-checked using transcription and independently checked projection arithmetic; original figure and independent authoritative corroboration pending. No automatic fabrication integration.",
+      "review20261215": {
+        "roadmapIds": [
+          "P4-F-05",
+          "P4-F-10"
+        ],
+        "scheduledKey": "2026-12-15T07:00-06:00",
+        "coverageMode": "depth",
+        "topicFamily": "layout / miter templates",
+        "fieldQuestion": "Where is the miter-template baseline, which angle is halved, and can repeating rounded station spacing prevent closure?",
+        "scope": "Repair existing evidence only. Preserve historical tests and failed access. Verify ideal outside-surface geometry against an independently derived cylinder-plane intersection and the existing app handler. No pressure-design, qualification, WPS or production-cut approval.",
+        "originalSourceAccess": {
+          "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
+          "edition": "NAVEDTRA 14251A",
+          "status": "Original PDF and Figure 2-22 still not visually verified. Existing section locator remains unverified; indexed text suggests a numbering discrepancy. Do not treat index excerpts as sheet access.",
+          "attempts": [
+            {
+              "method": "web open",
+              "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
+              "error": "Internal Error; URL not accessible via this tool"
+            },
+            {
+              "method": "TLS curl with configured CA",
+              "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
+              "error": "HTTP 403; curl exit 22"
+            },
+            {
+              "method": "web open page fragment",
+              "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf#page=52",
+              "error": "Internal Error; URL not accessible via this tool"
+            },
+            {
+              "method": "web screenshot indexed source, pageno 51",
+              "url": "https://media.defense.gov/2014/Jun/20/2002655939/-1/-1/1/140620-N-ZZ182-6578.pdf",
+              "error": "Unable to resolve screenshot call because content type is not application/pdf and web screenshot is not enabled"
+            }
+          ],
+          "nextAction": "Obtain a permitted readable NAVEDTRA 14251A copy and inspect Figure 2-22 and its section heading. Keep that exact-edition visual gap open."
+        },
+        "authoritativeDrawingCorroboration": {
+          "publisher": "U.S. Navy / Naval Construction Training Center; archived by U.S. Department of Education ERIC with Ohio State National Center for Research in Vocational Education curriculum adaptation",
+          "url": "https://files.eric.ed.gov/fulltext/ED221681.pdf",
+          "title": "Steelworker—Gas Welding, 3-24, Military Curriculum Materials for Vocational and Technical Education",
+          "editionDate": "ERIC document resume publication date 1978; bibliography identifies Steelworker 3 & 2 NAVPERS 10653E. Underlying manual publication year/revision date not established; this is not NAVEDTRA 14251A.",
+          "drawingNumber": "Figure 6-24, Principles of template layout; figure identifier 145.188X",
+          "sheet": "PDF page 200, printed manual page 105, handwritten packet page 195; preceding explanation PDF page 199, printed manual page 104, handwritten 194",
+          "actualAccess": "Downloaded original archive PDF successfully with curl; rendered and visually inspected PDF pages 199 and 200 with pdftoppm/view_image on 2026-12-15. Package is selected instructional extracts; no full-manual completeness claim.",
+          "units": "Symbolic OD and degrees; no dimensional length unit or numerical OD supplied.",
+          "observations": "View C starts and ends at a on the lower square baseline, reaches i at the opposite long point, and projects equal circumferential divisions from views A/B. Figure explicitly labels template angle as one-half angle of turn. The 90-degree example therefore uses a 45-degree cut from square.",
+          "missingInformation": "Training illustration, not a dimensioned production spool isometric. No material list, tolerances, actual OD, wall thickness, bevel, kerf, root gap, or fitting quantity is specified; no cut length or material count can be certified from it.",
+          "reuse": "Archive introductory page describes dissemination/adaptation and says copyrighted material was omitted or permission obtained. No blanket downstream reproduction permission established for this sheet. Link only; retain original explanations/calculations here, no copied image.",
+          "drawingCheck": "At the two-piece 90-degree turn shown, symbolic rise/OD = tan(45 degrees) = 1. Original training example assumes OD 10.75 in: short mark 0, quarter-wrap 5.375 in, opposite long mark 10.75 in, closure 0; app values agree within display precision."
+        },
+        "forumLead": {
+          "url": "https://www.polytechforum.com/welding/pipefitting-question-44942-.htm",
+          "threadDate": "2006-05-10",
+          "contributors": "ED; R. Zimmerman",
+          "reported": "ED reported differing table/template markoffs for a three-piece 90-degree assembly, later reported actual OD 6.01 in and improved fit after correcting cutback. Zimmerman identified nominal-versus-actual OD as a possible cause. These are contributor reports, not verified production measurements.",
+          "independentCheck": "Three-piece 90-degree total turn means two 45-degree joint turns and 22.5-degree cuts from square. Short-to-long rise at actual OD 6.01 in is 2.489423509862301 in; at hypothetical OD 6.625 in it is 2.744164850721755 in. App displays 2.4894235 and 2.7441649 in. Thread markoff baseline/station and template scaling are unknown; the reported 2.75/2.375 in discrepancy and reply arithmetic are not promoted as verified guidance.",
+          "rights": "Link only; no copied photo, drawing or quoted passage."
+        },
+        "publisherExampleCrossCheck": {
+          "publisher": "Accuwright Mechanical",
+          "url": "https://room.accuwrightmechanical.com/stretchout/how-to/pipe-miter-cut",
+          "editionDate": "Undated web guide, accessed 2026-12-15",
+          "section": "Input example, station table and formula explanation",
+          "applicability": "Instructional 10.75-inch actual OD, 45-degree cut from square / two-piece 90-degree turn, 16 stations; not a code-design source.",
+          "limits": "Web text inspected; embedded diagram not visually inspected. Publisher describes cutback from long point; app uses square baseline through short point. State datum and direction explicitly rather than transferring source labels.",
+          "roundingCheck": "True wrap pi*10.75 = 33.772121026090275 in; exact step = 2.110757564130642 in. Repeating the published rounded 2.125-in step 16 times gives 34 in, overrun 0.2278789739097249 in versus true wrap (0.25 in versus its rounded 33.75-in wrap). App uses cumulative exact station coordinates, displaying closure 33.772121 in. Use cumulative positions rounded individually; do not accumulate rounded step lengths.",
+          "reuse": "Source link only; original arithmetic and explanation."
+        },
+        "independentDerivation": {
+          "variables": "D actual outside diameter, r=D/2; T total turn; for two pieces alpha=T/2; for p equal-angle pieces alpha=T/[2(p-1)]; N divisions; phi=2*pi*i/N. All lengths use one unit. Angles converted to radians for trig.",
+          "construction": "Cylinder x=r*cos(phi), y=r*sin(phi). Intersect plane z*cos(alpha)+x*sin(alpha)=r*sin(alpha). Solve z=(r*sin(alpha)-x*sin(alpha))/cos(alpha), independently of app sin-squared implementation. Short point phi=0; positive z toward long point; opposite phi=pi; cumulative wrap coordinate pi*D*i/N.",
+          "limits": "Ideal round cylinder and planar cut. Existing app restricts each joint turn to at most 90 degrees and divisions to 8/16/24/32. No allowance for ovality, fit-up, wall/bevel, shrinkage, kerf, loads or governing construction-code requirements.",
+          "drawingApplicability": "Older Navy illustration independently corroborates geometry and datum; it does not close the exact NAVEDTRA 14251A visual-access gap."
+        },
+        "executedChecks": {
+          "objective": "P4-F-05/P4-F-10 navy-miter baseline and half-angle verification",
+          "appSourceBlob": "12b242a51d2b4e8080928685d66f7bfafe70f47d",
+          "execution": "Node VM actual miter form handler with DOM stubs; independent plane intersection; no browser/offline test",
+          "checksPassed": 8,
+          "checksFailed": 0,
+          "profileStationsCompared": 75,
+          "checks": [
+            {
+              "name": "plane intersection OD 10.75 in, turn 90, N 16",
+              "inputs": {
+                "od": 10.75,
+                "turn": 90,
+                "divisions": 16,
+                "unit": "in"
+              },
+              "expectedLong": 10.749999999999998,
+              "actualLong": 10.75,
+              "stations": 17,
+              "maxDisplayedAxialError": 4.872481653706018e-07,
+              "pass": true
+            },
+            {
+              "name": "plane intersection OD 4.5 in, turn 60, N 24",
+              "inputs": {
+                "od": 4.5,
+                "turn": 60,
+                "divisions": 24,
+                "unit": "in"
+              },
+              "expectedLong": 2.598076211353315,
+              "actualLong": 2.5980762,
+              "stations": 25,
+              "maxDisplayedAxialError": 4.148501364653612e-08,
+              "pass": true
+            },
+            {
+              "name": "plane intersection OD 200 mm, turn 45, N 32",
+              "inputs": {
+                "od": 200,
+                "turn": 45,
+                "divisions": 32,
+                "unit": "mm"
+              },
+              "expectedLong": 82.842712474619,
+              "actualLong": 82.842712,
+              "stations": 33,
+              "maxDisplayedAxialError": 4.893719705023614e-07,
+              "pass": true
+            },
+            {
+              "name": "inch/mm conversion",
+              "inputs": "10.75 in = 273.05 mm",
+              "stations": 17,
+              "toleranceMm": 2e-05,
+              "pass": true
+            },
+            {
+              "name": "forum reported 6.01-inch OD distinguished from 6.625-inch OD",
+              "inputs": {
+                "turn": 90,
+                "pieces": 3,
+                "odIn": [
+                  6.01,
+                  6.625
+                ]
+              },
+              "expected": [
+                2.489423509862301,
+                2.744164850721755
+              ],
+              "actual": [
+                2.4894235,
+                2.7441649
+              ],
+              "reportedForumMarkoffs": "2.75 and 2.375 in; station/datum unknown, not reconstructed",
+              "pass": true
+            },
+            {
+              "name": "reject two-piece turn above 90 degrees",
+              "expected": "rejection",
+              "actual": "Add another piece to keep each joint turn at 90° or less.",
+              "pass": true
+            },
+            {
+              "name": "reject unsupported division count",
+              "expected": "rejection",
+              "actual": "Enter a positive actual OD, a 1–180° turn and at least two whole pieces.",
+              "pass": true
+            },
+            {
+              "name": "rounded repeated spacing closure",
+              "inputs": {
+                "odIn": 10.75,
+                "divisions": 16,
+                "roundedStepIn": 2.125
+              },
+              "expectedCircumference": 33.772121026090275,
+              "actualAppClosure": 33.772121,
+              "exactSpacing": 2.110757564130642,
+              "repeatedRoundedSpacing": 34,
+              "driftIn": 0.2278789739097249,
+              "lesson": "Use cumulative stations; do not repeat a rounded single interval.",
+              "pass": true
+            }
+          ]
+        },
+        "originalFieldChecklist": [
+          "Measure actual OD and check roundness; do not substitute nominal size.",
+          "State total turn and number of equal-angle pieces; distinguish joint turn from each cut angle.",
+          "Mark square baseline through the short point and measure axial ordinates toward the long point.",
+          "Lay out cumulative circumferential station positions; confirm zero/long/closure marks before cutting.",
+          "Use a trial wrap and verify mating orientation; obtain job-specific bevel, kerf, fit-up and design requirements separately."
+        ],
+        "readiness": "Existing app arithmetic passed the scoped independent check; no app correction found. Submit evidence for integration review. Exact NAVEDTRA 14251A figure/section remains unverified; older archive training figure is corroboration only. Full phone/offline rendering and physical fit-up were not tested in this research run."
+      },
+      "radiusPiecesReview20261223": {
+        "roadmapIds": [
+          "P4-F-05",
+          "P4-F-10"
+        ],
+        "topicFamily": "Layout / segmented miter piece lengths",
+        "coverage": "Breadth: optional centerline-radius piece lengths were absent from the prior191app checks. Morning23served valve alignment; recent evenings valves/supports/stock, this family lastservedDecember15.",
+        "fieldQuestion": "When a centerline bend radius is supplied, do the calculator's end/middle throat/centerline/heel lengths reconstruct the ideal segmented bend rather than a smooth circular arc?",
+        "accessedOn": "2026-12-23",
+        "verifiedOn": "2026-12-23",
+        "verificationStatus": "independent geometry and actual form-handler checks passed; physical fabrication/pressure-service suitability not verified",
+        "originalSource": {
+          "url": "https://files.eric.ed.gov/fulltext/ED221681.pdf#page=200",
+          "publisher": "U.S.Navy/Naval Construction Training Center material archived by U.S.Department of Education ERIC in military vocational curriculum",
+          "edition": "ERICdocument resume1978; bibliography identifies NAVPERS10653E; underlying edition year unknown, not NAVEDTRA14251A",
+          "drawing": "Figure6-24,145.188X; Principles of template layout",
+          "sheet": "PDF200/231; printedmanual105; handwrittenpacket195",
+          "actualAccess": "HTTP200,5759483bytes; actual sheet rendered/visually inspected December23.",
+          "sha256": "6b1e0ea216d40a5c6973ae7535edd6c0c9f4d8d9f7fbf5f4733405c4e75f7632",
+          "units": "SymbolicOD,degrees; no dimensional length unit or actual numericalOD/radius",
+          "drawingCheck": "The90degree illustration gives half-turn cut45degrees and symbolicrise/OD=1. Independent app check OD10,R20,two pieces: heel25minus throat15=10,ratio1;13thcheckPASS. The figure does not supply a radius-based piece-length table.",
+          "missing": "No dimensioned spool/BOM, actual wall/OD/radius/tolerances or cut allowances; training drawing only. Exact NAVEDTRA14251A gap remains open.",
+          "reuse": "Original link only; no source image/PDF reproduced, no blanket downstream reuse license newly established."
+        },
+        "supportingSource": {
+          "url": "https://tnbpositioners.com/miter-cut-calculator/",
+          "publisher": "TNBPositioners",
+          "edition": "Undated public calculator explanation accessedDecember23;2025footer is not a technical revision",
+          "section": "About this calculator",
+          "fact": "Totalturn/[2(pieces-1)] gives each mating-end cut angle; end pieces have one angled end and middle pieces two. Source does not establish a centerline-radius dimensional table or code suitability."
+        },
+        "reportedFieldLead": {
+          "url": "https://www.polytechforum.com/welding/pipefitting-question-44942-.htm",
+          "date": "May10,2006",
+          "contributors": "ED andR.Zimmerman",
+          "reported": "Contributor described a three-piece90degree assembly, template/table disagreement and later reported6.01in actualOD and improved fit.",
+          "independentCheck": "Use6.01in only as an explicitly supplied training geometry input in a separate120degree/five-piece example; independently intersect offset lines. No claim that it reconstructs the contributor's marks, radius, scale or completed fitting. Prior forum interpretations retained historically.",
+          "reuse": "Link/original paraphrase only."
+        },
+        "independentDerivation": {
+          "variables": "D=actualOD,R=centerline bend radius,T=totalturn,p=piececount;alllengths in oneunit. Equaljointturns,roundequalOD,oneplane,squareouterends,zeroallowances. R>D/2.",
+          "construction": "Forpiecei,theta=i*T/(p-1), directiond=(cos(theta),sin(theta)), inwardnormaln=(-sin(theta),cos(theta)), tangencypointq=(R*sin(theta),R*(1-cos(theta))). The centerline is n dot x=n dot q. Offset inward bys for throat/centerline/heel using s=D/2,0,-D/2. Solve each pair of adjacent offset line equations by2x2determinants; endpoints are q+s*n at the first/last square cut planes. Euclidean distances between consecutive intersections independently produce every piece length; no tan expression used to generate expected lengths.",
+          "comparison": "App end=(R+sOut)*tan(T/[2(p-1)]),middle=2*end,where sOut=-D/2,0,+D/2. Compare numerical decimal portions only; tape fractions stubbed and not tested.",
+          "limits": "Ideal finished geometry only. No straight extensions, ovality, wall/bevel, kerf, rootgap, shrinkage, usable stock length, fit-up or pressure-code design. Positive near-zero throat is not physically feasible clearance/approval."
+        },
+        "executedChecks": {
+          "checksPassed": 13,
+          "checksFailed": 0,
+          "pieceLengthsCompared": 60,
+          "maxDisplayedError": 4.528298461536906e-06,
+          "checks": [
+            {
+              "name": "offset-line geometry",
+              "inputs": {
+                "D": 10,
+                "R": 20,
+                "T": 90,
+                "P": 2,
+                "U": "in"
+              },
+              "actual": [
+                [
+                  "Throat",
+                  "15 in"
+                ],
+                [
+                  "Centerline",
+                  "20 in"
+                ],
+                [
+                  "Heel",
+                  "25 in"
+                ]
+              ],
+              "expectedPieceLengths": [
+                [
+                  15,
+                  14.999999999999996
+                ],
+                [
+                  20,
+                  19.999999999999996
+                ],
+                [
+                  25,
+                  24.999999999999996
+                ]
+              ],
+              "maxError": 3.552713678800501e-15,
+              "passed": true
+            },
+            {
+              "name": "offset-line geometry",
+              "inputs": {
+                "D": 10,
+                "R": 20,
+                "T": 90,
+                "P": 3,
+                "U": "in"
+              },
+              "actual": [
+                [
+                  "Throat",
+                  "6.2132034 in",
+                  "12.426407 in"
+                ],
+                [
+                  "Centerline",
+                  "8.2842712 in",
+                  "16.568542 in"
+                ],
+                [
+                  "Heel",
+                  "10.355339 in",
+                  "20.710678 in"
+                ]
+              ],
+              "expectedPieceLengths": [
+                [
+                  6.213203435596425,
+                  12.426406871192853,
+                  6.213203435596421
+                ],
+                [
+                  8.2842712474619,
+                  16.568542494923804,
+                  8.284271247461897
+                ],
+                [
+                  10.355339059327376,
+                  20.71067811865475,
+                  10.355339059327378
+                ]
+              ],
+              "maxError": 4.949238032736503e-07,
+              "passed": true
+            },
+            {
+              "name": "offset-line geometry",
+              "inputs": {
+                "D": 6.01,
+                "R": 15,
+                "T": 120,
+                "P": 5,
+                "U": "in"
+              },
+              "actual": [
+                [
+                  "Throat",
+                  "3.2140506 in",
+                  "6.4281011 in"
+                ],
+                [
+                  "Centerline",
+                  "4.0192379 in",
+                  "8.0384758 in"
+                ],
+                [
+                  "Heel",
+                  "4.8244252 in",
+                  "9.6488504 in"
+                ]
+              ],
+              "expectedPieceLengths": [
+                [
+                  3.2140505632113165,
+                  6.428101126422632,
+                  6.428101126422632,
+                  6.428101126422636,
+                  3.2140505632113148
+                ],
+                [
+                  4.019237886466841,
+                  8.03847577293368,
+                  8.038475772933682,
+                  8.038475772933678,
+                  4.019237886466841
+                ],
+                [
+                  4.8244252097223645,
+                  9.648850419444726,
+                  9.648850419444726,
+                  9.648850419444722,
+                  4.824425209722371
+                ]
+              ],
+              "maxError": 3.6788685431332624e-08,
+              "passed": true
+            },
+            {
+              "name": "offset-line geometry",
+              "inputs": {
+                "D": 200,
+                "R": 400,
+                "T": 180,
+                "P": 3,
+                "U": "mm"
+              },
+              "actual": [
+                [
+                  "Throat",
+                  "300 mm",
+                  "600 mm"
+                ],
+                [
+                  "Centerline",
+                  "400 mm",
+                  "800 mm"
+                ],
+                [
+                  "Heel",
+                  "500 mm",
+                  "1000 mm"
+                ]
+              ],
+              "expectedPieceLengths": [
+                [
+                  300,
+                  600,
+                  300
+                ],
+                [
+                  400,
+                  800,
+                  400
+                ],
+                [
+                  500,
+                  999.9999999999999,
+                  500
+                ]
+              ],
+              "maxError": 1.1368683772161603e-13,
+              "passed": true
+            },
+            {
+              "name": "offset-line geometry",
+              "inputs": {
+                "D": 4.5,
+                "R": 7,
+                "T": 1,
+                "P": 4,
+                "U": "in"
+              },
+              "actual": [
+                [
+                  "Throat",
+                  "0.013817229 in",
+                  "0.027634458 in"
+                ],
+                [
+                  "Centerline",
+                  "0.020362232 in",
+                  "0.040724464 in"
+                ],
+                [
+                  "Heel",
+                  "0.026907235 in",
+                  "0.05381447 in"
+                ]
+              ],
+              "expectedPieceLengths": [
+                [
+                  0.013817228883623371,
+                  0.02763445776699545,
+                  0.02763445776735911,
+                  0.013817228883474112
+                ],
+                [
+                  0.020362232039008922,
+                  0.04072446407774839,
+                  0.04072446407809125,
+                  0.02036223203887025
+                ],
+                [
+                  0.026907235194400355,
+                  0.05381447038856043,
+                  0.053814470388617766,
+                  0.02690723519440701
+                ]
+              ],
+              "maxError": 3.8861776296972295e-10,
+              "passed": true
+            },
+            {
+              "name": "offset-line geometry",
+              "inputs": {
+                "D": 254,
+                "R": 508,
+                "T": 90,
+                "P": 3,
+                "U": "mm"
+              },
+              "actual": [
+                [
+                  "Throat",
+                  "157.81537 mm",
+                  "315.63073 mm"
+                ],
+                [
+                  "Centerline",
+                  "210.42049 mm",
+                  "420.84098 mm"
+                ],
+                [
+                  "Heel",
+                  "263.02561 mm",
+                  "526.05122 mm"
+                ]
+              ],
+              "expectedPieceLengths": [
+                [
+                  157.81536726414913,
+                  315.6307345282985,
+                  157.81536726414913
+                ],
+                [
+                  210.42048968553223,
+                  420.8409793710646,
+                  210.42048968553223
+                ],
+                [
+                  263.02561210691533,
+                  526.0512242138308,
+                  263.0256121069152
+                ]
+              ],
+              "maxError": 4.528298461536906e-06,
+              "passed": true
+            },
+            {
+              "name": "nonpositive throat boundary",
+              "radius": 5,
+              "expected": "rejection",
+              "actual": "Centerline radius must exceed half the pipe OD for a positive throat length.",
+              "passed": true
+            },
+            {
+              "name": "nonpositive throat boundary",
+              "radius": 4.999999,
+              "expected": "rejection",
+              "actual": "Centerline radius must exceed half the pipe OD for a positive throat length.",
+              "passed": true
+            },
+            {
+              "name": "positive throat immediately above boundary",
+              "expected": "positive unrounded geometry",
+              "actual": [
+                "Throat",
+                "4.1421356e-7 in",
+                "8.2842712e-7 in"
+              ],
+              "passed": true
+            },
+            {
+              "name": "missing optional radius",
+              "expected": "profile only, no piece lengths",
+              "actual": "profile only, no piece lengths",
+              "passed": true
+            },
+            {
+              "name": "unit equivalents",
+              "expected": "6 corresponding outputs within0.00003mm",
+              "actual": "6 corresponding outputs within0.00003mm",
+              "passed": true
+            },
+            {
+              "name": "polygon total is not smooth arc length",
+              "expected": 33.13708498984761,
+              "actual": 33.1370844,
+              "smoothArc": 31.41592653589793,
+              "passed": true
+            },
+            {
+              "name": "Navy90-degree symbolic rise/OD",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            }
+          ]
+        },
+        "execution": {
+          "method": "NodeVM executing actual current miter-layout.js miterForm.onsubmit with DOMstubs; separate offset-line intersection reference. Source extracted only through the miter handler, not the unrelated existing-elbow pilot.",
+          "appSourceBlob": "12b242a51d2b4e8080928685d66f7bfafe70f47d",
+          "command": "node check.cjs from candidate checkout; standalone reproduction source below",
+          "reproductionJavaScript": "const fs=require('fs'),vm=require('vm'),assert=require('assert');\nconst src=fs.readFileSync('miter-layout.js','utf8');const part=src.slice(0,src.indexOf(\"  const trimForm\"))+'})();';\nconst nodes={},tables={};const get=id=>nodes[id]??=( {value:'',valueAsNumber:NaN,children:[],textContent:'',addEventListener(){},replaceChildren(){this.children=[];this.textContent='';for(const k in tables)delete tables[k]},querySelectorAll(){return []},append(x){this.children.push(x)}} );\nvm.runInNewContext(part,{$:get,document:{createElement:()=>({textContent:''})},layoutLength:x=>x.value===''?NaN:Number(x.value),ordinateFraction:x=>'training',pipeTable:(id,headers,rows)=>tables[id]={headers,rows}});\nfunction app(D,R,T,P,U='in'){get('miterOD').value=String(D);get('miterRadius').value=R===null?'':String(R);get('miterTurn').valueAsNumber=T;get('miterPieces').valueAsNumber=P;get('miterDivisions').value='16';get('miterUnit').value=U;get('miterForm').onsubmit({preventDefault(){}});return JSON.parse(JSON.stringify({tables,text:get('miterResult').textContent,notes:get('miterResult').children.map(x=>x.textContent)}))}\n// Independent offset-tangent-line intersection. No r*tan(alpha) used to form expected lengths.\nfunction geometry(D,R,T,P){const a=T*Math.PI/180/(P-1),lines=[];\n for(let i=0;i<P;i++){const t=i*a,n=[-Math.sin(t),Math.cos(t)],point=[R*Math.sin(t),R*(1-Math.cos(t))];lines.push({n,point});}\n return [D/2,0,-D/2].map(s=>{const pts=[lines[0].point.map((v,k)=>v+s*lines[0].n[k])];for(let i=0;i<P-1;i++){const A=lines[i],B=lines[i+1],c=A.n[0]*A.point[0]+A.n[1]*A.point[1]+s,d=B.n[0]*B.point[0]+B.n[1]*B.point[1]+s,det=A.n[0]*B.n[1]-A.n[1]*B.n[0];pts.push([(c*B.n[1]-A.n[1]*d)/det,(A.n[0]*d-c*B.n[0])/det]);}const l=lines[P-1];pts.push(l.point.map((v,k)=>v+s*l.n[k]));return pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]));});}\nconst checks=[];let lengths=0,maxErr=0;\nfor(const [D,R,T,P,U] of [[10,20,90,2,'in'],[10,20,90,3,'in'],[6.01,15,120,5,'in'],[200,400,180,3,'mm'],[4.5,7,1,4,'in'],[254,508,90,3,'mm']]){const a=app(D,R,T,P,U),e=geometry(D,R,T,P);assert(a.tables.miterLengths);let err=0;for(let row=0;row<3;row++){const vals=a.tables.miterLengths.rows[row].slice(1).map(x=>parseFloat(x));for(let p=0;p<P;p++){const actual=p===0||p===P-1?vals[0]:vals[1];err=Math.max(err,Math.abs(actual-e[row][p]));lengths++;assert(Math.abs(actual-e[row][p])<Math.max(1e-6,Math.abs(e[row][p])*1e-7));}}maxErr=Math.max(maxErr,err);checks.push({name:'offset-line geometry',inputs:{D,R,T,P,U},actual:a.tables.miterLengths.rows,expectedPieceLengths:e,maxError:err,passed:true});}\nfor(const r of [5,4.999999]){const a=app(10,r,90,3);assert(a.text.includes('radius must exceed'));checks.push({name:'nonpositive throat boundary',radius:r,expected:'rejection',actual:a.text,passed:true});}\n{const a=app(10,5.000001,90,3);assert(a.tables.miterLengths);checks.push({name:'positive throat immediately above boundary',expected:'positive unrounded geometry',actual:a.tables.miterLengths.rows[0],passed:true});}\n{const a=app(10,null,90,3);assert(!a.tables.miterLengths&&a.tables.miterStations);checks.push({name:'missing optional radius',expected:'profile only, no piece lengths',actual:'profile only, no piece lengths',passed:true});}\n{const a=app(10,20,90,3),b=app(254,508,90,3,'mm');for(let i=0;i<3;i++)for(let j=1;j<=2;j++){const ai=parseFloat(a.tables.miterLengths.rows[i][j]),bi=parseFloat(b.tables.miterLengths.rows[i][j]);assert(Math.abs(ai*25.4-bi)<0.00003);}checks.push({name:'unit equivalents',expected:'6 corresponding outputs within0.00003mm',actual:'6 corresponding outputs within0.00003mm',passed:true});}\n{const a=app(10,20,90,3),end=parseFloat(a.tables.miterLengths.rows[1][1]),middle=parseFloat(a.tables.miterLengths.rows[1][2]),sum=2*end+middle,arc=20*Math.PI/2;assert(Math.abs(sum-33.13708498984761)<2e-6&&sum>arc);checks.push({name:'polygon total is not smooth arc length',expected:33.13708498984761,actual:sum,smoothArc:arc,passed:true});}\n{const a=app(10,20,90,2),rise=parseFloat(a.tables.miterLengths.rows[2][1])-parseFloat(a.tables.miterLengths.rows[0][1]);assert(Math.abs(rise/10-1)<1e-12);checks.push({name:'Navy90-degree symbolic rise/OD',expected:1,actual:rise/10,passed:true});}\nconst result={checksPassed:checks.length,checksFailed:0,pieceLengthsCompared:lengths,maxDisplayedError:maxErr,checks};fs.writeFileSync('/workspace/scratch/ae4916136f0f/fabrication19-evidence/results.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));\n",
+          "tolerance": "Perpiece max(1e-6 lengthunit,1e-7*expected); inch/mm counterparts within0.00003mm. Overall maximum displayed numerical discrepancy4.5283e-6mm; no pre-comparison rounding of reference.",
+          "scope": "Six positive geometry cases/60piece-length comparisons, two nonpositive-throat rejections, positive-boundary and missing-radius checks, unit equivalence, polygon-versus-smooth-arc and sourcefigure ratio:13casesPASS. DOMnumeric-output test, not a browser/offline/physical/tape-reading test."
+        },
+        "originalFieldChecklist": [
+          "Use actualOD and centerline radius; distinguish both from nominalsize and inside/outsideradius.",
+          "Record totalturn and number of equal-angle pieces includingbothends. Identify the two square-ended endpieces versus doublymitered middlepieces.",
+          "Measure each length on its specified throat/centerline/heel line. Align throat marks toward the inside of the bend.",
+          "Use segmented polygon lengths rather than substituteR*turn(radians). TrainingD10,R20,T90,p3 centerline total33.1370849898in versus smootharc31.4159265359in.",
+          "Keep extensions/cut allowances and fabrication/design verification separate; missingradius means no radius-based piece lengths."
+        ],
+        "accessGap": {
+          "url": "https://d2avly8h3zb2z7.cloudfront.net/4/suppliers/106/curv-o-mark_contour_instructions.pdf",
+          "attempts": 1,
+          "error": "Webopen InternalError/URLnotaccessible",
+          "nextAction": "Obtain JacksonSafety original-publisher instructions and visuallyverify before relying on that linked source; no claims from this unavailable sheet promoted."
+        },
+        "handoff": {
+          "state": "Submitted research coverage; no app defect found or app/control/cache edit, merge/live/offline claim.",
+          "consumer": "Existing Pipefitting miterCard optionalcenterline-radius output; new coverage belongs to existingnavy-miter handoff191.",
+          "nextAction": "Integration rechecks source/currenthandler and exact-head CI before release; browser phone/offline/tapefraction/physicalfit-up remain unrun. Existing exactNAV14251A sourcegap remains open."
+        }
+      }
     },
     {
       "id": "P3-rolling-offset-navy",
