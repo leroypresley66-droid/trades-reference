@@ -13057,6 +13057,3705 @@
         "readiness": "Submitted reference-method repair only. No app defect, automatic installation approval, source authenticity or offline workflow established. Integration must combine this guard with exactSumReview20261223 and prior payload/inventory guards.",
         "limits": "Marker list is an original conservative input convention; ambiguous actual labels require manual review. Substring matches are deliberately avoided. No equipment/cable ratings inferred, physical test, WPS, ASME boundary, NEC edition, acceptance or pressure-test claim."
       }
+    },
+    {
+      "id": "uscg-steam-outlet-pressure-basis-2025",
+      "roadmapId": "P6-C-02",
+      "type": "Scoped marine steam pressure-basis field checklist",
+      "sourceUrl": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol2/pdf/CFR-2025-title46-vol2-sec56-50-15.pdf",
+      "edition": "46 CFR Title 46 volume 2, revised October 1, 2025; corroborating eCFR pages retrieved December 15, 2026 with displayed currency dates recorded below.",
+      "section": "Section 56.50-15(a)–(b), one-page section PDF p. 1 / printed p. 188. Related §§56.07-10(a), (d), (e); 56.01-2(b)(22); 56.01-3; 52.01-1(a); 52.01-105(a)–(b).",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "source-checked",
+      "units": "All hypothetical pressure inputs and outputs use the same gauge basis, psig. No temperature, stress, wall-thickness or test-pressure value is inferred.",
+      "applicability": "US Coast Guard marine steam piping subject to the cited regulations. Confirm vessel applicability, construction/conversion date and approved design basis. This is not a land-based B31.1 rule or a universal ASME boundary determination.",
+      "publisherEdition": "Latest ASME publisher edition not reverified in this occurrence. Do not substitute a publisher catalog edition for a legally incorporated edition.",
+      "adoption": {
+        "jurisdiction": "US Coast Guard, 46 CFR subchapter F",
+        "incorporatedEditions": "B31.1-2016 per §56.01-2(b)(22); Section I-2019 per §52.01-1(a), only as incorporated and modified. §56.01-3(b) restricts wholesale adoption of external-piping provisions.",
+        "regulatorySnapshot": "Official annual CFR revised October 1, 2025. The retrieved eCFR steam section displayed December 9, 2026; incorporation and general design pages displayed December 11 on the final reads. The boundary applicability page displayed November 3. These are source-displayed dates, not a verified December 15 consolidated legal status.",
+        "effectiveDatesAndExceptions": "Vessel-specific applicability, later amendments, effective dates and exceptions remain open. Reconcile against current official regulations and approved vessel documents before a job decision."
+      },
+      "contractEdition": "Unknown until vessel contract, approved plans, line list and authority requirements are reconciled.",
+      "summary": "Identify the actual steam connection before selecting the pressure floor. For drum-connected steam piping or a superheater inlet header, §56.50-15(a) uses the lowest drum safety-valve setting. For the listed superheater outlet/directly led superheated systems, (b) uses the superheater safety-valve setting; a drum-pilot-actuated safety valve instead requires the actuator valve setting on the drum. These are minimum pressure screens, not a completed design.",
+      "decisionTable": [
+        {
+          "connection": "Boiler drum steam / superheater inlet",
+          "basis": "Lowest drum safety-valve setting",
+          "section": "56.50-15(a)"
+        },
+        {
+          "connection": "Main superheater outlet, desuperheater or directly led auxiliary superheated system; non-pilot case",
+          "basis": "Superheater safety-valve setting",
+          "section": "56.50-15(b)"
+        },
+        {
+          "connection": "Same superheated systems; safety valve actuated by drum pilot",
+          "basis": "Drum actuator valve setting; obtain pilot documentation",
+          "section": "56.50-15(b)"
+        }
+      ],
+      "fieldChecklist": [
+        "Trace the tagged steam connection and line on the approved P&ID/isometric; classify drum/inlet versus superheater outlet and identify the actual protective device and any drum-pilot arrangement.",
+        "Retain safety-valve tags, certified settings, pilot setpoint/logic documentation and pressure-unit basis with the line list. Missing or conflicting pilot status means unresolved pressure basis, not permission to select a convenient valve.",
+        "Record the selected paragraph and minimum pressure. Compare the proposed design pressure on the same gauge basis; a lower value fails this screen. A higher value passes only this pressure-floor comparison.",
+        "Carry the temperature/stress and component-rating checks separately: paragraph (a) links allowable stress to saturated steam at drum pressure and §56.07-10(e); paragraph (b) links valve/fitting selection to accepted pressure-temperature ratings. No cold-rating substitution is established here.",
+        "Mark the Section I terminal joint only against authorized PG-58/PG-59, the approved boundary drawing and executed reports. A selected pressure does not locate that joint. Retain the signed pressure-basis disposition and applicable examination/test/turnover package."
+      ],
+      "dependencies": [
+        {
+          "stage": "Boundary",
+          "verified": "§52.01-105(a)–(b) directs PG-58/PG-59 and lists added stress, NDE, fitting and threaded-joint requirements; §56.01-3 applies Part 56 to external piping.",
+          "open": "Exact terminal joint and authorized incorporated-edition figures remain job-specific."
+        },
+        {
+          "stage": "Materials / pressure-temperature ratings",
+          "verified": "§56.50-15(a)–(b) and §56.07-10(d)–(e) supply cross-references, not numeric material allowables in this record.",
+          "open": "Exact material, accepted standard edition, allowable stress and component ratings require separate verification."
+        },
+        {
+          "stage": "Qualification, examination, acceptance, testing and turnover",
+          "verified": "§52.01-105(b) identifies §56.95-10; §56.07-10(e)(3) identifies subpart 56.97 as potentially affecting design.",
+          "open": "No qualification range, NDE percentage, acceptance criterion or pressure-test multiplier reviewed here. Verify exact applicable provisions and editions; retain controlled WPS/PQR/welder, weld map, examination, acceptance and test evidence as the job requires."
+        }
+      ],
+      "corroboration": [
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.50/section-56.50-15",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.07/section-56.07-10",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.01/section-56.01-2",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.01/section-56.01-3",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-52/subpart-52.01/section-52.01-1",
+        "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-52/subpart-52.01/section-52.01-105"
+      ],
+      "evidence": "Official one-page CFR PDF read as text and visually inspected; paragraphs (a)–(b) agree with retrieved eCFR. Synthetic training cases independently executed with Decimal comparisons; these are not actual vessel data or approved designs. Complements the existing boundary, P-4A and feedwater records; it does not duplicate their tests.",
+      "workedTests": [
+        {
+          "input": {
+            "case": "drum",
+            "drumSafetySettingsPsig": [
+              600,
+              620
+            ],
+            "superheaterSafetySettingPsig": null,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 600,
+            "trainingOnly": true
+          },
+          "expected": "600 psig; floor comparison passes",
+          "actual": "600 psig; floor comparison passes",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "drum",
+            "drumSafetySettingsPsig": [
+              600,
+              620
+            ],
+            "superheaterSafetySettingPsig": null,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 599,
+            "trainingOnly": true
+          },
+          "expected": "600 psig; floor comparison fails",
+          "actual": "600 psig; floor comparison fails",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "superheater",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 580,
+            "trainingOnly": true
+          },
+          "expected": "580 psig; floor comparison passes",
+          "actual": "580 psig; floor comparison passes",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "pilot",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": 610,
+            "proposedDesignPsig": 600,
+            "trainingOnly": true
+          },
+          "expected": "610 psig; floor comparison fails",
+          "actual": "610 psig; floor comparison fails",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "pilot",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": 610,
+            "proposedDesignPsig": 610,
+            "trainingOnly": true
+          },
+          "expected": "610 psig; floor comparison passes",
+          "actual": "610 psig; floor comparison passes",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "pilot",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 610,
+            "trainingOnly": true
+          },
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "unknown",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": 580,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 610,
+            "trainingOnly": true
+          },
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        },
+        {
+          "input": {
+            "case": "drum",
+            "drumSafetySettingsPsig": [],
+            "superheaterSafetySettingPsig": null,
+            "drumActuatorSettingPsig": null,
+            "proposedDesignPsig": 600,
+            "trainingOnly": true
+          },
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        }
+      ],
+      "limitations": "Scope is the cited marine pressure-floor selection only. Do not substitute boiler MAWP, a downstream regulator setting, or an assumed pilot setting. Passing the comparison does not prove component ratings, relief capacity, stress, temperature, material, qualification, examination, test or code compliance. ASME full normative text was not accessed in this occurrence. No new calculator or stand-alone Codes UI is published.",
+      "reuseTerms": "Link to original US government regulation and original explanations; no ASME text or third-party drawing/image redistributed.",
+      "readiness": "Research handoff for a stand-alone Codes checklist after integration review. Keep snapshot dates, marine scope and unresolved dependencies visible.",
+      "pressureEvidenceReview20261220": {
+        "roadmapId": "P6-C-02",
+        "verifiedOn": "2026-12-20",
+        "purpose": "Breadth: power-boiler/marine steam design-pressure basis, distinct from the morning construction-return inspection objective. Repair the existing PR188 handoff rather than add another record or app consumer.",
+        "fieldQuestion": "Can a known superheater safety-valve setting or a rounded converted pressure clear the pressure-floor comparison when pilot status, pressure units or gauge basis are unresolved?",
+        "coverageReview": {
+          "main": "053c44d178dfaf138faecdc70149c9e089fb8886",
+          "priorHead": "52160fb627c382babd1e04764bfdffe7bb469e00",
+          "mainCodesBlob": "5883a25a503bd6d4803a80a5d377190598aa57d9",
+          "mainCodesRecords": 17,
+          "queueBefore": 33,
+          "recentService": "This marine pressure-basis handoff last served December15 04:00 (ledger7731018728); B31.8 reader access December18 20:00, construction return December20 04:00, fire watch December18 16:00 and Oklahoma vessel entry December19 16:00 were more recent. P6-C-02 remains open. Existing boundary/feedwater/P-4A records answer different questions.",
+          "appAvailability": "Main index.html, job-code-guide.js, code-editions.js and job-code-guide.spec.cjs inspected. Existing job-scoped boiler boundary guide and marine qualification link do not implement 56.50-15 or a superheater pressure-floor consumer; index has no target ID, 56.50-15 or superheater match. No live/offline feature claimed."
+        },
+        "sourceReview": [
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol2/pdf/CFR-2025-title46-vol2-sec56-50-15.pdf",
+            "http": 200,
+            "bytes": 215417,
+            "sha256": "5db03959199e60b891ca13f59bbbf01c08c9fbeadb63d1bd137153685bd83dd6",
+            "pages": 1,
+            "inspectedPhysicalPages": [
+              1
+            ],
+            "publisher": "US Government Publishing Office / US Coast Guard regulation",
+            "edition": "Title46 volume2, revised October1,2025",
+            "locator": "Section56.50-15(a)-(b), physicalPDF1 / printed188",
+            "access": "December20: web text and independent HTTPS download HTTP200; actual page rendered and visually inspected",
+            "applicability": "Marine steam systems subject to this provision; not a universal land-based B31.1 rule",
+            "limits": "Only pressure-floor selection under(a)-(b) reviewed; no new relief staging, material, stress, qualification or test claim."
+          },
+          {
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+            "http": 200,
+            "bytes": 2027518,
+            "sha256": "788dd8f0bcb0ec06e40c300690266742532a7e760a93be57764b77ed0ef3482f",
+            "pages": 90,
+            "inspectedPhysicalPages": [
+              65,
+              66,
+              78
+            ],
+            "publisher": "National Institute of Standards and Technology",
+            "edition": "SP811,2008 edition, November2008 second printing",
+            "locator": "AppendixB.8 printed50 / PDF62 inch; printed53 / PDF65 pound-force footnote23 and psi conversion",
+            "visuallyInspectedPhysicalPages": [
+              62,
+              65
+            ],
+            "access": "December20 HTTPS HTTP200; actual sheets rendered and visually inspected. Pages65,66,78 text extracted; only62/65 visually checked.",
+            "limits": "The listed6.894757kPa/psi is rounded. Exact factor used here is derived from the exact lbf definition in footnote23 and exact international inch, with no precomparison rounding."
+          }
+        ],
+        "regulatoryCurrency": {
+          "steamUrl": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.50/section-56.50-15",
+          "steamDisplayedAsOf": "2026-12-11",
+          "steamDisplayedTitleLastAmended": "2026-10-26",
+          "incorporationPages": [
+            {
+              "url": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.01/section-56.01-2",
+              "section": "56.01-2(b)(22)",
+              "displayedAsOf": "2026-12-17",
+              "displayedTitleLastAmended": "2026-12-16",
+              "observed": "B31.1-2016, issuedJune30,2016, identified as incorporated"
+            },
+            {
+              "url": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-52/subpart-52.01/section-52.01-1",
+              "section": "52.01-1(a)",
+              "displayedAsOf": "2026-12-16",
+              "displayedTitleLastAmended": "2026-12-16",
+              "observed": "BPVC.I-2019, issuedJuly1,2019, identified as incorporated"
+            }
+          ],
+          "consolidationLimit": "Access date is December20; source-displayed currency dates disagree and are retained. Current fully consolidated December20 status, later amendments/effective dates and vessel-specific applicability remain unknown. No automatic substitution of current publisher or contract edition. Original adoption/boundary/dependency fields retained; not all cross-references re-reviewed."
+        },
+        "reportedFieldScenario": {
+          "url": "https://www.eng-tips.com/threads/safety-relief-valves-power-plants.73532/",
+          "publisher": "Eng-Tips; user-generated discussion",
+          "post": "KSU, thread post1, October2,2003",
+          "reported": "KSU described a combined-cycle plant with different drum and superheater relief settings and asked about simultaneous versus staged opening. This is a contributor report, not verified valve data, marine applicability or approved design.",
+          "independentCheck": "Checked only the relevant distinction against official56.50-15(a)-(b): drum/inlet and superheater/pilot configurations use different pressure bases. The report does not establish either configuration, approved setpoints or compliance; no field numbers promoted.",
+          "reuse": "Source link only; no post, photo, drawing or copyrighted table reproduced. No license to redistribute the forum content established."
+        },
+        "referenceContract": {
+          "dataKind": "Original executable training-only evidence screen; not application code, vessel design or a qualified procedure",
+          "selection": "Use the minimum of supplied documented drum settings for the drum/inlet case. For a superheater case require explicit Boolean pilot status: false selects the superheater valve; true selects the drum actuator. Missing status does not default to false. A complete/correct valve list and authenticated configuration are assumptions requiring evidence, not discovered by this method.",
+          "inputConvention": "Each used pressure requires a positive finite decimal string or integer, explicit unit psi/kPa/MPa and confirmed common gauge basis. Fraction strings and nondecimal tokens are rejected. Zero/negative values are outside this training steam-pressure domain, not a new legal prohibition. Absolute or unknown basis is held without assumed atmosphere. Invalid/missing required values hold; unused alternate-valve values do not control the selected paragraph.",
+          "formula": {
+            "exactFactorFractionKPaPerPsi": "8896443230521/1290320000000",
+            "decimalKPaPerPsi": "6.89475729316836133672267344534689069378138756277512555025110",
+            "publishedRoundedTableFactor": "6.894757",
+            "exactFormula": "4.4482216152605 / (0.0254 squared) / 1000"
+          },
+          "comparison": "Compare exact rational normalized kPa before display rounding. Outputs distinguish below-floor, at-or-above-floor and unresolved; retain a known selected floor when only the proposed pressure is missing. Collect independent selection and proposed-input holds together. Every result keeps designApproval=false.",
+          "roundingExample": {
+            "trainingOnly": true,
+            "input": {
+              "drumPilot": true,
+              "drumActuatorPsig": 610,
+              "superheaterValvePsig": 580,
+              "proposedDesignKPaGauge": "4205.8"
+            },
+            "expectedFloorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+            "expected": "Both one-decimal labels show4205.8kPa, but the proposed value is below the exact converted610psi floor. Even using rounded-table4205.80177kPa is below it. No real-device precision, certification tolerance or engineering acceptance inferred.",
+            "actual": "below-floor",
+            "passed": true
+          },
+          "remainingHolds": "An at-or-above result clears only this arithmetic comparison. Governing edition, vessel application, approved connection/pilot identity, certified valve data, pressure-temperature ratings, stress/materials, terminal joint, relief capacity/staging, qualification, examination/acceptance/testing and turnover remain separately unresolved as applicable. No hardware setting, code approval or automatic equipment action."
+        },
+        "originalFieldChecklist": [
+          "Identify drum/inlet versus superheater service; record valve and actuator tags and whether drum-pilot actuation is confirmed, absent or unknown. Unknown remains a hold.",
+          "Write each source pressure value, unit, gauge/absolute basis and certification reference. Retain the approved configuration and complete drum-valve list if used. A job folder is optional for learning the screen; absent evidence prevents a job clearance.",
+          "Normalize confirmed like-basis units, retain exact source values and show the chosen paragraph/valve. Compare before rounding; retain both a rounded display and the calculated value.",
+          "Keep input holds, a numeric shortfall and remaining design dependencies visible. A successful pressure-floor screen alone authorizes no setting change, fabrication, examination waiver or operation."
+        ],
+        "evidenceToRetain": [
+          "Vessel/applicability and governing/contract-edition disposition",
+          "Approved connection and pilot schematic with valve/actuator tag trace",
+          "Certified setpoints, units and common pressure-reference basis",
+          "Original and normalized values, unrounded comparison and independent review",
+          "Separate material/rating, boundary, qualification, examination/test and turnover dispositions as applicable"
+        ],
+        "independentCheck": {
+          "command": "python3 /tmp/codes16-check.py",
+          "method": "Fraction exact-unit/comparison implementation; independent75-digit Decimal SI-definition arithmetic on580/600/610/620psi, tolerance1e-55kPa for rendered values. Eight prior training scenarios replayed;23new selection/input/unit/rounding cases;5additional numeric/display checks. Test fixtures do not represent an actual vessel.",
+          "counts": {
+            "cases": 31,
+            "independentNumericChecks": 5,
+            "total": 36,
+            "passed": 36
+          },
+          "results": [
+            {
+              "name": "prior-drum-equality",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": 620,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "selectedBasis": "56.50-15(a)",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-drum-below",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": 620,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 599,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "selectedBasis": "56.50-15(a)",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-superheater-equality",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": false,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": null,
+                "proposed": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "selectedBasis": "56.50-15(b):superheater-valve",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-pilot-below",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-pilot-equality",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-pilot-missing",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": null,
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-connection-unknown",
+              "input": {
+                "connection": "unknown",
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "connection:unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "connection:unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-drum-empty",
+              "input": {
+                "connection": "drum",
+                "drum": [],
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "drum:list-missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:list-missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unknown-pilot",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": null,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "superheater:pilot-status-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "superheater:pilot-status-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unknown-pilot-and-proposed",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": null,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": null
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "superheater:pilot-status-unconfirmed",
+                  "proposed:missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "superheater:pilot-status-unconfirmed",
+                  "proposed:missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "string-false-is-unknown",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": "false",
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "superheater:pilot-status-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "superheater:pilot-status-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "documented-nonpilot-no-actuator-substitution",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": false,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "selectedBasis": "56.50-15(b):superheater-valve",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "mixed-drum-units-above",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": "4.3",
+                    "unit": "MPa",
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 4200,
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "selectedBasis": "56.50-15(a)",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "mixed-drum-units-below",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": "4.3",
+                    "unit": "MPa",
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 4100,
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "selectedBasis": "56.50-15(a)",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "pilot-actuator-MPa",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "4.2",
+                  "unit": "MPa",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4200",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4200",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-unit-unknown",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "bar",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-absolute-basis-held",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "absolute"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-unknown-basis-held",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": null
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-NaN",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "NaN",
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-infinity",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "Infinity",
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-blank",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "",
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-negative",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": -1,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-boolean",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": true,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-zero",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 0,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "known-floor-missing-proposed",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": null
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [
+                  "proposed:missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "partial-drum-list-not-min-of-valid-subset",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  null
+                ],
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "drum:1:missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "proposed-absolute-not-gauge-conversion",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": false,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": null,
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "absolute"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "holds": [
+                  "proposed:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "selectedBasis": "56.50-15(b):superheater-valve",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "lower-proposal-same-rounded-label",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": "4205.8",
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "rounded-table-factor-is-not-exact-equality",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": "4205.80177",
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "higher-proposal-after-conversion",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": "4205.81",
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "fraction-string-is-not-a-decimal-pressure",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "1220/2",
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "decimal-independent-psi-to-kPa-580",
+              "input": {
+                "psi": 580
+              },
+              "expected": "3998.95923003764957529915059830119660239320478640957281914563829127658255317",
+              "actual": "3998.95923003764957529915059830119660239320478640957281914564",
+              "absoluteToleranceKPa": "1e-55",
+              "passed": true
+            },
+            {
+              "name": "decimal-independent-psi-to-kPa-600",
+              "input": {
+                "psi": 600
+              },
+              "expected": "4136.85437590101680203360406720813441626883253766507533015066030132060264121",
+              "actual": "4136.85437590101680203360406720813441626883253766507533015066",
+              "absoluteToleranceKPa": "1e-55",
+              "passed": true
+            },
+            {
+              "name": "decimal-independent-psi-to-kPa-610",
+              "input": {
+                "psi": 610
+              },
+              "expected": "4205.80194883270041540083080166160332320664641329282658565317130634261268523",
+              "actual": "4205.80194883270041540083080166160332320664641329282658565317",
+              "absoluteToleranceKPa": "1e-55",
+              "passed": true
+            },
+            {
+              "name": "decimal-independent-psi-to-kPa-620",
+              "input": {
+                "psi": 620
+              },
+              "expected": "4274.74952176438402876805753611507223014446028892057784115568231136462272925",
+              "actual": "4274.74952176438402876805753611507223014446028892057784115568",
+              "absoluteToleranceKPa": "1e-55",
+              "passed": true
+            },
+            {
+              "name": "display-rounding-does-not-control-comparison",
+              "input": {
+                "floorPsi": 610,
+                "proposalKPa": "4205.8"
+              },
+              "expected": "both labels 4205.8 kPa; comparison below-floor",
+              "actual": "both labels 4205.8 kPa; comparison below-floor",
+              "passed": true
+            }
+          ],
+          "reproductionPython": "\"\"\"Original training-only pressure-basis method; no app or code approval.\"\"\"\nfrom fractions import Fraction as F\nfrom decimal import Decimal as D, localcontext\nfrom copy import deepcopy\nfrom pathlib import Path\nimport json, re\n\n# NIST SP811 2008, p50 inch and p53 footnote23 exact lbf definition.\nPSI_KPA=F('4.4482216152605')/F('0.0254')**2/1000\nFACTORS={'psi':PSI_KPA,'kPa':F(1),'MPa':F(1000)}\ndef render(x):\n if x is None:return None\n with localcontext() as ctx:\n  ctx.prec=60\n  return str(D(x.numerator)/D(x.denominator))\ndef pressure(p,tag,holds):\n if not isinstance(p,dict):holds.append(tag+':missing');return None\n if p.get('basis')!='gauge':holds.append(tag+':gauge-basis-unconfirmed');return None\n if p.get('unit') not in FACTORS:holds.append(tag+':unsupported-unit');return None\n v=p.get('value')\n if isinstance(v,bool) or not isinstance(v,(str,int)):\n  holds.append(tag+':invalid-value');return None\n if isinstance(v,str) and re.fullmatch(r'[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)',v) is None:\n  holds.append(tag+':invalid-value');return None\n try:\n  n=F(v)\n  if n<=0:raise ValueError('positive steam-pressure input required')\n except (ValueError,ZeroDivisionError):\n  holds.append(tag+':invalid-value');return None\n return n*FACTORS[p['unit']]\ndef screen(case):\n holds=[];floor=None;source=None\n if case.get('connection')=='drum':\n  valves=case.get('drum')\n  if not isinstance(valves,list) or not valves:holds.append('drum:list-missing')\n  else:\n   values=[pressure(v,'drum:'+str(i),holds) for i,v in enumerate(valves)]\n   if all(v is not None for v in values):floor=min(values);source='56.50-15(a)'\n elif case.get('connection')=='superheater':\n  pilot=case.get('drumPilot')\n  if type(pilot) is not bool:holds.append('superheater:pilot-status-unconfirmed')\n  else:\n   floor=pressure(case.get('actuator' if pilot else 'superheater'),'actuator' if pilot else 'superheater',holds)\n   source='56.50-15(b):drum-actuator' if pilot else '56.50-15(b):superheater-valve'\n else:holds.append('connection:unconfirmed')\n proposed=pressure(case.get('proposed'),'proposed',holds)\n comparison='unresolved' if floor is None or proposed is None else ('below-floor' if proposed<floor else 'at-or-above-floor')\n return {'floorKPa':render(floor),'selectedBasis':source,'comparison':comparison,'holds':holds,'designApproval':False}\n\ndef P(v,u='psi',basis='gauge'):return {'value':v,'unit':u,'basis':basis}\ndef drum(values,proposed):return {'connection':'drum','drum':values,'proposed':proposed}\ndef sh(pilot,sv,act,proposed):return {'connection':'superheater','drumPilot':pilot,'superheater':sv,'actuator':act,'proposed':proposed}\ncases=[]\ndef add(name,case,comparison,floor_psi=None,floor_kpa=None,holds=()):\n floor=F(floor_psi)*PSI_KPA if floor_psi is not None else (F(floor_kpa) if floor_kpa is not None else None)\n cases.append({'name':name,'input':case,'expected':{'comparison':comparison,'floorKPa':render(floor),'holds':list(holds),'designApproval':False}})\n# Eight original scenarios replayed; all inputs remain synthetic gauge pressures.\nadd('prior-drum-equality',drum([P(600),P(620)],P(600)),'at-or-above-floor',600)\nadd('prior-drum-below',drum([P(600),P(620)],P(599)),'below-floor',600)\nadd('prior-superheater-equality',sh(False,P(580),None,P(580)),'at-or-above-floor',580)\nadd('prior-pilot-below',sh(True,P(580),P(610),P(600)),'below-floor',610)\nadd('prior-pilot-equality',sh(True,P(580),P(610),P(610)),'at-or-above-floor',610)\nadd('prior-pilot-missing',sh(True,P(580),None,P(610)),'unresolved',holds=['actuator:missing'])\nadd('prior-connection-unknown',{'connection':'unknown','proposed':P(610)},'unresolved',holds=['connection:unconfirmed'])\nadd('prior-drum-empty',drum([],P(600)),'unresolved',holds=['drum:list-missing'])\n# Conditional selection and unit/basis evidence guards.\nadd('unknown-pilot',sh(None,P(580),P(610),P(600)),'unresolved',holds=['superheater:pilot-status-unconfirmed'])\nadd('unknown-pilot-and-proposed',sh(None,P(580),P(610),None),'unresolved',holds=['superheater:pilot-status-unconfirmed','proposed:missing'])\nadd('string-false-is-unknown',sh('false',P(580),P(610),P(600)),'unresolved',holds=['superheater:pilot-status-unconfirmed'])\nadd('documented-nonpilot-no-actuator-substitution',sh(False,P(580),P(610),P(600)),'at-or-above-floor',580)\nadd('mixed-drum-units-above',drum([P(600),P('4.3','MPa')],P(4200,'kPa')),'at-or-above-floor',600)\nadd('mixed-drum-units-below',drum([P(600),P('4.3','MPa')],P(4100,'kPa')),'below-floor',600)\nadd('pilot-actuator-MPa',sh(True,P(580),P('4.2','MPa'),P(610)),'at-or-above-floor',floor_kpa=4200)\nadd('required-unit-unknown',sh(True,P(580),P(610,'bar'),P(610)),'unresolved',holds=['actuator:unsupported-unit'])\nadd('required-absolute-basis-held',sh(True,P(580),P(610,'psi','absolute'),P(610)),'unresolved',holds=['actuator:gauge-basis-unconfirmed'])\nadd('required-unknown-basis-held',sh(True,P(580),P(610,'psi',None),P(610)),'unresolved',holds=['actuator:gauge-basis-unconfirmed'])\nfor name,value in [('NaN','NaN'),('infinity','Infinity'),('blank',''),('negative',-1),('boolean',True),('zero',0)]:\n add('required-invalid-'+name,sh(True,P(580),P(value),P(610)),'unresolved',holds=['actuator:invalid-value'])\nadd('known-floor-missing-proposed',sh(True,P(580),P(610),None),'unresolved',610,holds=['proposed:missing'])\nadd('partial-drum-list-not-min-of-valid-subset',drum([P(600),None],P(610)),'unresolved',holds=['drum:1:missing'])\nadd('proposed-absolute-not-gauge-conversion',sh(False,P(580),None,P(600,'psi','absolute')),'unresolved',580,holds=['proposed:gauge-basis-unconfirmed'])\nadd('lower-proposal-same-rounded-label',sh(True,P(580),P(610),P('4205.8','kPa')),'below-floor',610)\nadd('rounded-table-factor-is-not-exact-equality',sh(True,P(580),P(610),P('4205.80177','kPa')),'below-floor',610)\nadd('higher-proposal-after-conversion',sh(True,P(580),P(610),P('4205.81','kPa')),'at-or-above-floor',610)\nadd('fraction-string-is-not-a-decimal-pressure',sh(True,P(580),P('1220/2'),P(610)),'unresolved',holds=['actuator:invalid-value'])\nresults=[]\nfor c in cases:\n actual=screen(c['input'])\n for key,value in c['expected'].items():assert actual[key]==value,(c['name'],key,value,actual)\n results.append(dict(c,actual=actual,passed=True))\n# Independent Decimal arithmetic uses SI base definitions directly, not Fraction factors.\nwith localcontext() as ctx:\n ctx.prec=75\n exact=D('4.4482216152605')/(D('0.0254')*D('0.0254'))/D(1000)\n assert abs(D(render(PSI_KPA))-exact)<D('1e-58')\n for value in [580,600,610,620]:\n  expected=D(value)*exact;actual=D(render(F(value)*PSI_KPA))\n  assert abs(expected-actual)<D('1e-55')\n  results.append({'name':'decimal-independent-psi-to-kPa-'+str(value),'input':{'psi':value},'expected':str(expected),'actual':str(actual),'absoluteToleranceKPa':'1e-55','passed':True})\n assert f'{D(render(F(610)*PSI_KPA)):.1f}'==f'{D(\"4205.8\"):.1f}'=='4205.8'\n results.append({'name':'display-rounding-does-not-control-comparison','input':{'floorPsi':610,'proposalKPa':'4205.8'},'expected':'both labels 4205.8 kPa; comparison below-floor','actual':'both labels 4205.8 kPa; comparison below-floor','passed':True})\noutput={'trainingOnly':True,'counts':{'cases':len(cases),'independentNumericChecks':5,'total':len(results),'passed':len(results)},'conversion':{'exactFactorFractionKPaPerPsi':str(PSI_KPA),'decimalKPaPerPsi':render(PSI_KPA),'publishedRoundedTableFactor':'6.894757','exactFormula':'4.4482216152605 / (0.0254 squared) / 1000'},'results':results}\nPath('/tmp/codes16-results.json').write_text(json.dumps(output,indent=2)+'\\n')\nprint(json.dumps({'counts':output['counts'],'conversion':output['conversion'],'roundingCase':screen(sh(True,P(580),P(610),P('4205.8','kPa')))},indent=2))\n",
+          "scriptSha256": "f2ff7830eb9b3d996e2bc6f8e51a26fc59a561a902ba4ea30ad03f04bcba7e45",
+          "resultsSha256": "f47648e615944b06b1550defa3f50dabf2b283fb121931f087cc8e3eae1733fc"
+        },
+        "accessAttempts": [
+          {
+            "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b8",
+            "tool": "web open",
+            "attempt": 1,
+            "outcome": "URL not accessible via this tool; incorrect short locator. Correct original NIST SP811 PDF opened/downloaded successfully. No transient connector error or retry."
+          }
+        ],
+        "handoff": "Submitted evidence for the independent Codes library after integration source/current-head/exact-head-CI review. No app, calculator, cache, control files or saved user records changed. No full standards document completeness, authorized ASME full-text access, new reader or offline workflow asserted.",
+        "reuseTerms": "Original explanatory checklist/code and synthetic cases; original government/NIST URLs retained. No ASME normative full text or forum image reproduced.",
+        "nextAction": "Integration reviews this preserved PR188 subset against current source currency, dependency holds and both final-head CI logs before a stand-alone Codes publication. A future consumer needs exact branch/unit/basis rejection, display rounding and phone-offline tests; current run makes no app availability claim."
+      },
+      "payloadReview20261222": {
+        "roadmapId": "P6-C-02",
+        "verifiedOn": "2026-12-22",
+        "purpose": "Depth repair of existing marine steam pressure-basis evidence method in PR188. Malformed evidence must retain an unresolved comparison rather than terminate the method. Research method only; no live app defect asserted.",
+        "fieldQuestion": "Can malformed source units or a non-object evidence packet clear or interrupt the marine steam pressure-floor screen?",
+        "sourceReview": [
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol2/pdf/CFR-2025-title46-vol2-sec56-50-15.pdf",
+            "edition": "46 CFR volume2, October1,2025",
+            "section": "56.50-15(a)-(b), physicalPDF1 / printed188",
+            "access": "Web text and actual sheet screenshot inspected December22. Drum/inlet and superheater/pilot pressure bases corroborated. This regulation does not prescribe the JSON representation."
+          },
+          {
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+            "edition": "2008 edition, second printing November2008",
+            "section": "AppendixB.8, physicalPDF62/printed50 inch definition and physicalPDF65/printed53 footnote23 lbf definition",
+            "access": "Web PDF text and both actual sheets inspected December22. Exact SI definitions corroborate retained conversion arithmetic."
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.50/section-56.50-15",
+            "access": "Readable December22 but displayed July23,2026 currency. Does not verify a consolidated December22 legal snapshot."
+          }
+        ],
+        "reportedFieldScenario": {
+          "url": "https://www.eng-tips.com/threads/safety-relief-valves-power-plants.73532/",
+          "post": "KSU, October2,2003, post1",
+          "access": "Original post reopened December22. Contributor reports differing drum and superheater relief settings in a combined-cycle plant. Vessel applicability and actual settings unverified. The regulation corroborates conditional pressure bases only. No contributor numeric values or third-party image reproduced."
+        },
+        "baselineFailures": [
+          {
+            "name": "root-null",
+            "error": "AttributeError: 'NoneType' object has no attribute 'get'"
+          },
+          {
+            "name": "root-list",
+            "error": "AttributeError: 'list' object has no attribute 'get'"
+          },
+          {
+            "name": "unit-list",
+            "error": "TypeError: unhashable type: 'list'"
+          },
+          {
+            "name": "unit-object",
+            "error": "TypeError: unhashable type: 'dict'"
+          }
+        ],
+        "referenceContract": "Root must be an object. Each required pressure unit must be a supported string. Malformed evidence yields explicit holds and unresolved comparison. A known actuator floor survives an invalid proposal. An invalid drum neighbor prevents a minimum from an incomplete subset. No design approval is produced.",
+        "originalFieldChecklist": [
+          "Keep the tagged connection and documented drum-pilot status with the pressure evidence.",
+          "Retain source values and units on an explicitly confirmed gauge basis. Resolve malformed or missing evidence before comparison.",
+          "Keep known pressure floors visible while a proposed value is held. Never silently discard an invalid drum-valve entry.",
+          "Compare unrounded normalized pressures. Carry boundary, materials, stress, ratings, examination, test and turnover checks separately."
+        ],
+        "independentCheck": {
+          "counts": {
+            "priorChecks": 36,
+            "payloadChecks": 6,
+            "unitShapeChecks": 12,
+            "total": 54,
+            "passed": 54
+          },
+          "results": [
+            {
+              "name": "prior-drum-equality",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": 620,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "selectedBasis": "56.50-15(a)",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-drum-below",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": 620,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 599,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "selectedBasis": "56.50-15(a)",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-superheater-equality",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": false,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": null,
+                "proposed": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "selectedBasis": "56.50-15(b):superheater-valve",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-pilot-below",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-pilot-equality",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-pilot-missing",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": null,
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-connection-unknown",
+              "input": {
+                "connection": "unknown",
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "connection:unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "connection:unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "prior-drum-empty",
+              "input": {
+                "connection": "drum",
+                "drum": [],
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "drum:list-missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:list-missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unknown-pilot",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": null,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "superheater:pilot-status-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "superheater:pilot-status-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unknown-pilot-and-proposed",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": null,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": null
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "superheater:pilot-status-unconfirmed",
+                  "proposed:missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "superheater:pilot-status-unconfirmed",
+                  "proposed:missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "string-false-is-unknown",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": "false",
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "superheater:pilot-status-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "superheater:pilot-status-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "documented-nonpilot-no-actuator-substitution",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": false,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "selectedBasis": "56.50-15(b):superheater-valve",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "mixed-drum-units-above",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": "4.3",
+                    "unit": "MPa",
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 4200,
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "selectedBasis": "56.50-15(a)",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "mixed-drum-units-below",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": "4.3",
+                    "unit": "MPa",
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 4100,
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4136.85437590101680203360406720813441626883253766507533015066",
+                "selectedBasis": "56.50-15(a)",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "pilot-actuator-MPa",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "4.2",
+                  "unit": "MPa",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4200",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4200",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-unit-unknown",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "bar",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-absolute-basis-held",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "absolute"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-unknown-basis-held",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": null
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-NaN",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "NaN",
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-infinity",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "Infinity",
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-blank",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "",
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-negative",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": -1,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-boolean",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": true,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "required-invalid-zero",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 0,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "known-floor-missing-proposed",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": null
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [
+                  "proposed:missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "partial-drum-list-not-min-of-valid-subset",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  null
+                ],
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "drum:1:missing"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:missing"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "proposed-absolute-not-gauge-conversion",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": false,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": null,
+                "proposed": {
+                  "value": 600,
+                  "unit": "psi",
+                  "basis": "absolute"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "holds": [
+                  "proposed:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "3998.95923003764957529915059830119660239320478640957281914564",
+                "selectedBasis": "56.50-15(b):superheater-valve",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:gauge-basis-unconfirmed"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "lower-proposal-same-rounded-label",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": "4205.8",
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "rounded-table-factor-is-not-exact-equality",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": "4205.80177",
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "below-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "below-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "higher-proposal-after-conversion",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": "4205.81",
+                  "unit": "kPa",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "at-or-above-floor",
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "holds": [],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "at-or-above-floor",
+                "holds": [],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "fraction-string-is-not-a-decimal-pressure",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": "1220/2",
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "comparison": "unresolved",
+                "floorKPa": null,
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:invalid-value"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "decimal-independent-psi-to-kPa-580",
+              "input": {
+                "psi": 580
+              },
+              "expected": "3998.95923003764957529915059830119660239320478640957281914563829127658255317",
+              "actual": "3998.95923003764957529915059830119660239320478640957281914564",
+              "absoluteToleranceKPa": "1e-55",
+              "passed": true
+            },
+            {
+              "name": "decimal-independent-psi-to-kPa-600",
+              "input": {
+                "psi": 600
+              },
+              "expected": "4136.85437590101680203360406720813441626883253766507533015066030132060264121",
+              "actual": "4136.85437590101680203360406720813441626883253766507533015066",
+              "absoluteToleranceKPa": "1e-55",
+              "passed": true
+            },
+            {
+              "name": "decimal-independent-psi-to-kPa-610",
+              "input": {
+                "psi": 610
+              },
+              "expected": "4205.80194883270041540083080166160332320664641329282658565317130634261268523",
+              "actual": "4205.80194883270041540083080166160332320664641329282658565317",
+              "absoluteToleranceKPa": "1e-55",
+              "passed": true
+            },
+            {
+              "name": "decimal-independent-psi-to-kPa-620",
+              "input": {
+                "psi": 620
+              },
+              "expected": "4274.74952176438402876805753611507223014446028892057784115568231136462272925",
+              "actual": "4274.74952176438402876805753611507223014446028892057784115568",
+              "absoluteToleranceKPa": "1e-55",
+              "passed": true
+            },
+            {
+              "name": "display-rounding-does-not-control-comparison",
+              "input": {
+                "floorPsi": 610,
+                "proposalKPa": "4205.8"
+              },
+              "expected": "both labels 4205.8 kPa; comparison below-floor",
+              "actual": "both labels 4205.8 kPa; comparison below-floor",
+              "passed": true
+            },
+            {
+              "name": "payload-null",
+              "input": null,
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "payload-list",
+              "input": [],
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "payload-text",
+              "input": "steam",
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "payload-integer",
+              "input": 610,
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "payload-boolean",
+              "input": false,
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "payload-nested-list",
+              "input": [
+                {}
+              ],
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "payload:object-required"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "actuator-unit-list",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": [],
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 620,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "proposed-unit-list",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 620,
+                  "unit": [],
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "drum-unit-list",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": 620,
+                    "unit": [],
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "actuator-unit-object",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": {},
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 620,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "proposed-unit-object",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 620,
+                  "unit": {},
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "drum-unit-object",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": 620,
+                    "unit": {},
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "actuator-unit-null",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": null,
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 620,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "proposed-unit-null",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 620,
+                  "unit": null,
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "drum-unit-null",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": 620,
+                    "unit": null,
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "actuator-unit-boolean",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": true,
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 620,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "actuator:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "proposed-unit-boolean",
+              "input": {
+                "connection": "superheater",
+                "drumPilot": true,
+                "superheater": {
+                  "value": 580,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "actuator": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                },
+                "proposed": {
+                  "value": 620,
+                  "unit": true,
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": "4205.80194883270041540083080166160332320664641329282658565317",
+                "selectedBasis": "56.50-15(b):drum-actuator",
+                "comparison": "unresolved",
+                "holds": [
+                  "proposed:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            },
+            {
+              "name": "drum-unit-boolean",
+              "input": {
+                "connection": "drum",
+                "drum": [
+                  {
+                    "value": 600,
+                    "unit": "psi",
+                    "basis": "gauge"
+                  },
+                  {
+                    "value": 620,
+                    "unit": true,
+                    "basis": "gauge"
+                  }
+                ],
+                "proposed": {
+                  "value": 610,
+                  "unit": "psi",
+                  "basis": "gauge"
+                }
+              },
+              "expected": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "actual": {
+                "floorKPa": null,
+                "selectedBasis": null,
+                "comparison": "unresolved",
+                "holds": [
+                  "drum:1:unsupported-unit"
+                ],
+                "designApproval": false
+              },
+              "passed": true
+            }
+          ],
+          "conversion": {
+            "exactFactorFractionKPaPerPsi": "8896443230521/1290320000000",
+            "decimalKPaPerPsi": "6.89475729316836133672267344534689069378138756277512555025110",
+            "publishedRoundedTableFactor": "6.894757",
+            "exactFormula": "4.4482216152605 / (0.0254 squared) / 1000"
+          },
+          "reproductionPython": "\"\"\"Original training-only pressure-basis method; no app or code approval.\"\"\"\nfrom fractions import Fraction as F\nfrom decimal import Decimal as D, localcontext\nfrom copy import deepcopy\nfrom pathlib import Path\nimport json, re\n\n# NIST SP811 2008, p50 inch and p53 footnote23 exact lbf definition.\nPSI_KPA=F('4.4482216152605')/F('0.0254')**2/1000\nFACTORS={'psi':PSI_KPA,'kPa':F(1),'MPa':F(1000)}\ndef render(x):\n if x is None:return None\n with localcontext() as ctx:\n  ctx.prec=60\n  return str(D(x.numerator)/D(x.denominator))\ndef pressure(p,tag,holds):\n if not isinstance(p,dict):holds.append(tag+':missing');return None\n if p.get('basis')!='gauge':holds.append(tag+':gauge-basis-unconfirmed');return None\n if not isinstance(p.get('unit'),str) or p.get('unit') not in FACTORS:holds.append(tag+':unsupported-unit');return None\n v=p.get('value')\n if isinstance(v,bool) or not isinstance(v,(str,int)):\n  holds.append(tag+':invalid-value');return None\n if isinstance(v,str) and re.fullmatch(r'[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)',v) is None:\n  holds.append(tag+':invalid-value');return None\n try:\n  n=F(v)\n  if n<=0:raise ValueError('positive steam-pressure input required')\n except (ValueError,ZeroDivisionError):\n  holds.append(tag+':invalid-value');return None\n return n*FACTORS[p['unit']]\ndef screen(case):\n holds=[];floor=None;source=None\n if not isinstance(case,dict):return {'floorKPa':None,'selectedBasis':None,'comparison':'unresolved','holds':['payload:object-required'],'designApproval':False}\n if case.get('connection')=='drum':\n  valves=case.get('drum')\n  if not isinstance(valves,list) or not valves:holds.append('drum:list-missing')\n  else:\n   values=[pressure(v,'drum:'+str(i),holds) for i,v in enumerate(valves)]\n   if all(v is not None for v in values):floor=min(values);source='56.50-15(a)'\n elif case.get('connection')=='superheater':\n  pilot=case.get('drumPilot')\n  if type(pilot) is not bool:holds.append('superheater:pilot-status-unconfirmed')\n  else:\n   floor=pressure(case.get('actuator' if pilot else 'superheater'),'actuator' if pilot else 'superheater',holds)\n   source='56.50-15(b):drum-actuator' if pilot else '56.50-15(b):superheater-valve'\n else:holds.append('connection:unconfirmed')\n proposed=pressure(case.get('proposed'),'proposed',holds)\n comparison='unresolved' if floor is None or proposed is None else ('below-floor' if proposed<floor else 'at-or-above-floor')\n return {'floorKPa':render(floor),'selectedBasis':source,'comparison':comparison,'holds':holds,'designApproval':False}\n\ndef P(v,u='psi',basis='gauge'):return {'value':v,'unit':u,'basis':basis}\ndef drum(values,proposed):return {'connection':'drum','drum':values,'proposed':proposed}\ndef sh(pilot,sv,act,proposed):return {'connection':'superheater','drumPilot':pilot,'superheater':sv,'actuator':act,'proposed':proposed}\ncases=[]\ndef add(name,case,comparison,floor_psi=None,floor_kpa=None,holds=()):\n floor=F(floor_psi)*PSI_KPA if floor_psi is not None else (F(floor_kpa) if floor_kpa is not None else None)\n cases.append({'name':name,'input':case,'expected':{'comparison':comparison,'floorKPa':render(floor),'holds':list(holds),'designApproval':False}})\n# Eight original scenarios replayed; all inputs remain synthetic gauge pressures.\nadd('prior-drum-equality',drum([P(600),P(620)],P(600)),'at-or-above-floor',600)\nadd('prior-drum-below',drum([P(600),P(620)],P(599)),'below-floor',600)\nadd('prior-superheater-equality',sh(False,P(580),None,P(580)),'at-or-above-floor',580)\nadd('prior-pilot-below',sh(True,P(580),P(610),P(600)),'below-floor',610)\nadd('prior-pilot-equality',sh(True,P(580),P(610),P(610)),'at-or-above-floor',610)\nadd('prior-pilot-missing',sh(True,P(580),None,P(610)),'unresolved',holds=['actuator:missing'])\nadd('prior-connection-unknown',{'connection':'unknown','proposed':P(610)},'unresolved',holds=['connection:unconfirmed'])\nadd('prior-drum-empty',drum([],P(600)),'unresolved',holds=['drum:list-missing'])\n# Conditional selection and unit/basis evidence guards.\nadd('unknown-pilot',sh(None,P(580),P(610),P(600)),'unresolved',holds=['superheater:pilot-status-unconfirmed'])\nadd('unknown-pilot-and-proposed',sh(None,P(580),P(610),None),'unresolved',holds=['superheater:pilot-status-unconfirmed','proposed:missing'])\nadd('string-false-is-unknown',sh('false',P(580),P(610),P(600)),'unresolved',holds=['superheater:pilot-status-unconfirmed'])\nadd('documented-nonpilot-no-actuator-substitution',sh(False,P(580),P(610),P(600)),'at-or-above-floor',580)\nadd('mixed-drum-units-above',drum([P(600),P('4.3','MPa')],P(4200,'kPa')),'at-or-above-floor',600)\nadd('mixed-drum-units-below',drum([P(600),P('4.3','MPa')],P(4100,'kPa')),'below-floor',600)\nadd('pilot-actuator-MPa',sh(True,P(580),P('4.2','MPa'),P(610)),'at-or-above-floor',floor_kpa=4200)\nadd('required-unit-unknown',sh(True,P(580),P(610,'bar'),P(610)),'unresolved',holds=['actuator:unsupported-unit'])\nadd('required-absolute-basis-held',sh(True,P(580),P(610,'psi','absolute'),P(610)),'unresolved',holds=['actuator:gauge-basis-unconfirmed'])\nadd('required-unknown-basis-held',sh(True,P(580),P(610,'psi',None),P(610)),'unresolved',holds=['actuator:gauge-basis-unconfirmed'])\nfor name,value in [('NaN','NaN'),('infinity','Infinity'),('blank',''),('negative',-1),('boolean',True),('zero',0)]:\n add('required-invalid-'+name,sh(True,P(580),P(value),P(610)),'unresolved',holds=['actuator:invalid-value'])\nadd('known-floor-missing-proposed',sh(True,P(580),P(610),None),'unresolved',610,holds=['proposed:missing'])\nadd('partial-drum-list-not-min-of-valid-subset',drum([P(600),None],P(610)),'unresolved',holds=['drum:1:missing'])\nadd('proposed-absolute-not-gauge-conversion',sh(False,P(580),None,P(600,'psi','absolute')),'unresolved',580,holds=['proposed:gauge-basis-unconfirmed'])\nadd('lower-proposal-same-rounded-label',sh(True,P(580),P(610),P('4205.8','kPa')),'below-floor',610)\nadd('rounded-table-factor-is-not-exact-equality',sh(True,P(580),P(610),P('4205.80177','kPa')),'below-floor',610)\nadd('higher-proposal-after-conversion',sh(True,P(580),P(610),P('4205.81','kPa')),'at-or-above-floor',610)\nadd('fraction-string-is-not-a-decimal-pressure',sh(True,P(580),P('1220/2'),P(610)),'unresolved',holds=['actuator:invalid-value'])\nresults=[]\nfor c in cases:\n actual=screen(c['input'])\n for key,value in c['expected'].items():assert actual[key]==value,(c['name'],key,value,actual)\n results.append(dict(c,actual=actual,passed=True))\n# Independent Decimal arithmetic uses SI base definitions directly, not Fraction factors.\nwith localcontext() as ctx:\n ctx.prec=75\n exact=D('4.4482216152605')/(D('0.0254')*D('0.0254'))/D(1000)\n assert abs(D(render(PSI_KPA))-exact)<D('1e-58')\n for value in [580,600,610,620]:\n  expected=D(value)*exact;actual=D(render(F(value)*PSI_KPA))\n  assert abs(expected-actual)<D('1e-55')\n  results.append({'name':'decimal-independent-psi-to-kPa-'+str(value),'input':{'psi':value},'expected':str(expected),'actual':str(actual),'absoluteToleranceKPa':'1e-55','passed':True})\n assert f'{D(render(F(610)*PSI_KPA)):.1f}'==f'{D(\"4205.8\"):.1f}'=='4205.8'\n results.append({'name':'display-rounding-does-not-control-comparison','input':{'floorPsi':610,'proposalKPa':'4205.8'},'expected':'both labels 4205.8 kPa; comparison below-floor','actual':'both labels 4205.8 kPa; comparison below-floor','passed':True})\noutput={'trainingOnly':True,'counts':{'cases':len(cases),'independentNumericChecks':5,'total':len(results),'passed':len(results)},'conversion':{'exactFactorFractionKPaPerPsi':str(PSI_KPA),'decimalKPaPerPsi':render(PSI_KPA),'publishedRoundedTableFactor':'6.894757','exactFormula':'4.4482216152605 / (0.0254 squared) / 1000'},'results':results}\nPath('/tmp/codes16-results.json').write_text(json.dumps(output,indent=2)+'\\n')\nprint(json.dumps({'counts':output['counts'],'conversion':output['conversion'],'roundingCase':screen(sh(True,P(580),P(610),P('4205.8','kPa')))},indent=2))\n\n# Additional evidence-shape cases preserve every prior numerical test.\nfor name,value in [('null',None),('list',[]),('text','steam'),('integer',610),('boolean',False),('nested-list',[{}])]:\n expected={'floorKPa':None,'selectedBasis':None,'comparison':'unresolved','holds':['payload:object-required'],'designApproval':False}\n actual=screen(value);assert actual==expected,(name,actual)\n results.append({'name':'payload-'+name,'input':value,'expected':expected,'actual':actual,'passed':True})\nfor label,unit in [('list',[]),('object',{}),('null',None),('boolean',True)]:\n for location in ['actuator','proposed','drum']:\n  if location=='actuator':\n   case=sh(True,P(580),P(610,unit),P(620));expected={'floorKPa':None,'selectedBasis':'56.50-15(b):drum-actuator','comparison':'unresolved','holds':['actuator:unsupported-unit'],'designApproval':False}\n  elif location=='proposed':\n   case=sh(True,P(580),P(610),P(620,unit));expected={'floorKPa':render(F(610)*PSI_KPA),'selectedBasis':'56.50-15(b):drum-actuator','comparison':'unresolved','holds':['proposed:unsupported-unit'],'designApproval':False}\n  else:\n   case=drum([P(600),P(620,unit)],P(610));expected={'floorKPa':None,'selectedBasis':None,'comparison':'unresolved','holds':['drum:1:unsupported-unit'],'designApproval':False}\n  actual=screen(case);assert actual==expected,(label,location,actual)\n  results.append({'name':location+'-unit-'+label,'input':case,'expected':expected,'actual':actual,'passed':True})\noutput['counts']={'priorChecks':36,'payloadChecks':6,'unitShapeChecks':12,'total':len(results),'passed':sum(r['passed'] for r in results)}\noutput['results']=results\nPath('/tmp/codes04-20261222/results.json').write_text(json.dumps(output,indent=2)+'\\n')\nprint(json.dumps(output['counts']))\n",
+          "scriptSha256": "96ba732aa801a752981a9befc9923bed7e5dfb2f8dd8281fe0a4400361351a9d",
+          "resultsSha256": "a5cd2f0187bdb84d70f3f59251b1c2c046e74155a357efe45f2d9633340adc2b"
+        },
+        "limitations": "Synthetic training cases, no real valve settings. Publisher, contract and legally applicable editions remain separate. Current adoption/amendments, authorized full PG58/59 text, vessel applicability and approved job boundary remain unresolved. This method does not establish full compliance.",
+        "handoff": "Reused PR188 research evidence only. Integration must apply both prior pressureEvidenceReview20261220 and this payload guard together, verify current source/heads and both full CI workflows before publication. No app consumer, offline workflow, release or source-drawing completeness asserted.",
+        "reuseTerms": "Original explanations, synthetic inputs and executable method. Original publisher links only for third-party material."
+      },
+      "currencyReview20261224": {
+        "roadmapId": "P6-C-02",
+        "purpose": "Breadth: marine steam pressure basis and evidence currency, distinct from morning construction electrical safety. Repair current-source cutoff gap in reused188 without altering existing pressure method.",
+        "verifiedOn": "2026-12-24",
+        "fieldQuestion": "Which retrieved edition/date supports the marine pressure-floor reference, and what job evidence is still missing?",
+        "sources": [
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol2/pdf/CFR-2025-title46-vol2-sec56-50-15.pdf",
+            "edition": "46CFR ChI10-1-25 Edition",
+            "locator": "PDF1/printed188,56.50-15(a)-(b)",
+            "method": "Original official annual section text and rendered sheet inspected",
+            "pages": 1,
+            "generationStamp": "June10,2026 is a production stamp, not the edition year"
+          },
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title46-vol2/pdf/CFR-2025-title46-vol2-sec56-01-2.pdf",
+            "edition": "46CFR ChI10-1-25 Edition",
+            "locator": "PDF2/printed165,56.01-2(b)(22)",
+            "method": "Official annual section text opened; B31.1-2016 scoped incorporation verified",
+            "pages": 6
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.50/section-56.50-15",
+            "section": "56.50-15(a)-(b)",
+            "displayedTitleCurrentThrough": "2026-12-17",
+            "displayedTitleLastAmended": "2026-12-16"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.01/section-56.01-2",
+            "section": "56.01-2(b)(22)",
+            "displayedTitleCurrentThrough": "2026-12-17",
+            "displayedTitleLastAmended": "2026-12-16"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.07/section-56.07-10",
+            "section": "56.07-10(a),(d),(e)",
+            "displayedTitleCurrentThrough": "2026-11-10",
+            "displayedTitleLastAmended": "2026-10-26"
+          },
+          {
+            "url": "https://www.ecfr.gov/current/title-46/chapter-I/subchapter-F/part-56/subpart-56.01/section-56.01-3",
+            "section": "56.01-3(a)-(b)",
+            "displayedTitleCurrentThrough": "2026-12-22",
+            "displayedTitleLastAmended": "2026-12-16"
+          }
+        ],
+        "interpretation": "Page-specific displayed title currency is not the section amendment date, job effective date or proof of December24 consolidation. Do not transfer the freshest page date to all dependencies. Earliest displayed cutoff among these four eCFR pages is November10,2026; retain each snapshot and the verified2025 annual text separately.",
+        "editionSeparation": {
+          "publisherEdition": "Latest ASME publisher edition not reverified; not inferred from a catalog",
+          "incorporatedB31_1": "2016, specifically56.01-2(b)(22) approved cross-references;56.01-3(b) limits wholesale adoption of external-piping provisions",
+          "annualRegulatoryEdition": "October1,2025",
+          "contractEdition": null,
+          "vesselApplicability": null,
+          "jobEffectiveDateAndExceptions": null,
+          "asOfRunConsolidation": "Unresolved for December24; retrieved pages have different earlier cutoffs"
+        },
+        "originalPocketChecklist": [
+          "Identify drum connection/superheater inlet versus superheater outlet or directly led superheated system before choosing the reference branch.",
+          "Check whether the superheater safety valve is drum-pilot actuated. Retain actuator identity and authenticated setting; do not substitute a downstream regulator setting.",
+          "For a documentary training comparison, use the lowest known drum safety-valve setting only with complete inventory. A missing setting retains a hold; it does not become zero.",
+          "Read the 2025 annual section and each dependency with its own edition/currency label. Do not treat HTTP200, a file extension or a production timestamp as a verified code edition.",
+          "For an actual vessel, obtain scope/construction-conversion date, approved boundary, applicable editions and subsequent amendments/exceptions from the responsible authority.",
+          "Retain material/temperature/component rating evidence and the applicable WPS/PQR/personnel, examination/acceptance and pressure-test/turnover records. This pressure comparison supplies none of their limits.",
+          "Keep a source capture with URL,section,date checked,displayed currency and approved design reference. These instructions remain useful as a reference without requiring a job folder."
+        ],
+        "dependencies": "Existing boundary/materials/qualification/examination/acceptance/testing/turnover dependency entries remain unchanged. No newly verified NDE percentage, allowable stress, test multiplier or ASME normative clause. Obtain authorized exact-edition standards for those open decisions.",
+        "sourceAttempts": [
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title46-vol2/pdf/CFR-2026-title46-vol2-sec56-50-15.pdf",
+            "attempt": 1,
+            "method": "web open",
+            "result": "InternalError: URL is not accessible via this tool"
+          },
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title46-vol2/pdf/CFR-2026-title46-vol2-sec56-50-15.pdf",
+            "attempt": 2,
+            "method": "verified-TLS urllib",
+            "result": "HTTP200/44172bytes; did not establish a PDF or edition; no successful document access claimed"
+          },
+          {
+            "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title46-vol2/pdf/CFR-2026-title46-vol2-sec56-50-15.pdf",
+            "attempt": 3,
+            "method": "verified-TLS urllib with MIME/signature/final URL inspection",
+            "result": "HTTP200,text/html,44172bytes,redirect to https://www.govinfo.gov/error,Page Not Found title,DOCTYPE signature. Not a PDF."
+          }
+        ],
+        "nextAccessStep": "Find the official publication landing-page inventory or authoritative amendment history; do not infer that a guessed2026 section URL exists. Retain verified2025 snapshot and page-specific eCFR cutoffs until updated legal evidence is obtained.",
+        "communityReview": {
+          "url": "https://www.eng-tips.com/threads/safety-relief-valves-power-plants.73532/",
+          "post": "KSU,October2,2003,#1",
+          "reported": "Contributor describes drum/superheater relief-valve staging and simmering concerns at a combined-cycle plant. Report only; not evidence of a marine scope, actual setpoint or approved strategy.",
+          "independentUse": "Official56.50-15 independently supplies the three pressure-floor branches used in synthetic checks. No forum pressure percentage, deadband, causation or qualification adopted."
+        },
+        "limits": "Original evidence/reference screening only. Passing synthetic pressure/date comparisons is not a design or compliance approval, source authenticity test, authorized ASME access or establishment of missing job facts. All prior holds remain. No current app consumer or physical/offline test.",
+        "reuse": "Original pocket checklist and training fixtures; link public regulations/forum. No publisher standard, diagram or third-party attachment reproduced.",
+        "independentCheck": {
+          "reproductionPython": "import json\nfrom pathlib import Path\nfrom fractions import Fraction as F\nfrom datetime import date\nr=next(x for x in json.loads(Path('knowledge/codes.json').read_text())['records'] if x['id']=='uscg-steam-outlet-pressure-basis-2025');v=r['currencyReview20261224'];checks=[]\ndef check(n,a,e):\n assert a==e,(n,a,e)\n checks.append(dict(name=n,expected=e,actual=a,passed=True))\npages=[s for s in v['sources'] if 'displayedTitleCurrentThrough' in s]\ncheck('four independently labeled eCFR pages',len(pages),4)\ncheck('pressure page cutoff',pages[0]['displayedTitleCurrentThrough'],'2026-12-17')\ncheck('IBR page cutoff',pages[1]['displayedTitleCurrentThrough'],'2026-12-17')\ncheck('design page cutoff',pages[2]['displayedTitleCurrentThrough'],'2026-11-10')\ncheck('boundary page cutoff',pages[3]['displayedTitleCurrentThrough'],'2026-12-22')\ncheck('earliest dependency cutoff',min(x['displayedTitleCurrentThrough'] for x in pages),'2026-11-10')\ncheck('all current at check date',all(date.fromisoformat(x['displayedTitleCurrentThrough'])>=date(2026,12,24) for x in pages),False)\ncheck('amendment and cutoff distinct',pages[0]['displayedTitleLastAmended']!=pages[0]['displayedTitleCurrentThrough'],True)\ncheck('unresolved contract edition',v['editionSeparation']['contractEdition'],None)\ncheck('unresolved vessel scope',v['editionSeparation']['vesselApplicability'],None)\npsi=F('0.45359237')*F('9.80665')/F('0.0254')**2/1000\nfor branch,floor in [('drum',min(F(500),F(520))),('superheater',F(550)),('drum-pilot',F(575))]:\n check(branch+' exact equality',floor*psi>=floor*psi,True)\n check(branch+' below by0.001psi',(floor-F('.001'))*psi>=floor*psi,False)\n check(branch+' above by0.001psi',(floor+F('.001'))*psi>=floor*psi,True)\ncheck('drum lowest setting',min(F(500),F(520)),F(500))\ncheck('575psi independent exact kPa',str(575*psi),'204618194301983/51612800000')\ncheck('positive HTTP not document proof',v['sourceAttempts'][2]['result'].find('Not a PDF')>=0,True)\nprint(json.dumps(dict(passed=len(checks),failed=0,results=checks),default=str))\n",
+          "scope": "Original synthetic pressure/date arithmetic after attempted source retrieval; not app execution or legal-currentness proof.",
+          "passed": 22,
+          "failed": 0,
+          "results": [
+            {
+              "name": "four independently labeled eCFR pages",
+              "expected": 4,
+              "actual": 4,
+              "passed": true
+            },
+            {
+              "name": "pressure page cutoff",
+              "expected": "2026-12-17",
+              "actual": "2026-12-17",
+              "passed": true
+            },
+            {
+              "name": "IBR page cutoff",
+              "expected": "2026-12-17",
+              "actual": "2026-12-17",
+              "passed": true
+            },
+            {
+              "name": "design page cutoff",
+              "expected": "2026-11-10",
+              "actual": "2026-11-10",
+              "passed": true
+            },
+            {
+              "name": "boundary page cutoff",
+              "expected": "2026-12-22",
+              "actual": "2026-12-22",
+              "passed": true
+            },
+            {
+              "name": "earliest dependency cutoff",
+              "expected": "2026-11-10",
+              "actual": "2026-11-10",
+              "passed": true
+            },
+            {
+              "name": "all current at check date",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "amendment and cutoff distinct",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "unresolved contract edition",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unresolved vessel scope",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "drum exact equality",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "drum below by0.001psi",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "drum above by0.001psi",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "superheater exact equality",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "superheater below by0.001psi",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "superheater above by0.001psi",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "drum-pilot exact equality",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "drum-pilot below by0.001psi",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "drum-pilot above by0.001psi",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "drum lowest setting",
+              "expected": "500",
+              "actual": "500",
+              "passed": true
+            },
+            {
+              "name": "575psi independent exact kPa",
+              "expected": "204618194301983/51612800000",
+              "actual": "204618194301983/51612800000",
+              "passed": true
+            },
+            {
+              "name": "positive HTTP not document proof",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ]
+        },
+        "workedExample": {
+          "input": "Synthetic complete drum inventory500,520psig; superheater550; drum-pilot575; proposed equality and0.001psi below/above",
+          "expected": "Floors500/550/575psig; equality andabove pass arithmetic,below fails; source/job holds remain",
+          "actual": "Floors500/550/575psig; equality andabove pass arithmetic,below fails; source/job holds remain",
+          "passed": true
+        }
+      }
     }
   ],
   "backlog": [
