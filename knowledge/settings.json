@@ -26685,6 +26685,2150 @@
         "factor": "1 lb =0.45359237 kg exactly",
         "limits": "Used only for dimensional comparison. Diagnostic nearest0.1 bins are an explicit hypothesis about printed rounding, not source tolerances or uncertainty limits."
       }
+    },
+    {
+      "id": "esab-atomarc7018-125-smaw-20161026-web",
+      "roadmapId": "P2-S-12",
+      "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+      "edition": "ESAB US product page, undated snapshot accessed 2026-12-15",
+      "section": "Specifications / Welding Current; Deposition Data, 3.2 x 356 mm (1/8 x 14.0 in.) row",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "independently validated",
+      "manufacturer": "ESAB",
+      "product": "Atom Arc 7018",
+      "classification": "E7018 H4R",
+      "process": "SMAW",
+      "applicability": "Exact product and 1/8 in nominal diameter only. Manufacturer lists AC and DC+. No inference to other 7018 variants or qualification.",
+      "units": "A, V, nominal in/mm, kg/h and lb/h. Inch-to-mm exact factor 25.4; lb-to-kg 0.45359237.",
+      "publishedRange": {
+        "diameterIn": 0.125,
+        "nominalDiameterMm": 3.2,
+        "lengthIn": 14,
+        "nominalLengthMm": 356,
+        "currentMinA": 90,
+        "currentMaxA": 160,
+        "listedPolarities": [
+          "AC",
+          "DCEP"
+        ],
+        "gas": null,
+        "flux": "integral electrode coating",
+        "positionSpecificRange": null,
+        "verticalProgression": null
+      },
+      "webTestData": {
+        "voltageV": 23.9,
+        "depositionEfficiencyPercent": 72.23,
+        "burnOffSeconds": 70,
+        "depositionKgH": 1.36,
+        "depositionLbH": 3,
+        "depositionCurrentBasis": "90% I max in table heading",
+        "depositionCurrentDerivedA": 144,
+        "testPolarity": null,
+        "voltageCurrentBinding": null
+      },
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+          "publisher": "ESAB, distributor-hosted original fact sheet",
+          "edition": "Atom Arc 7018 11-en_US-FactSheet_Main-01.pdf, footer 10/26/16",
+          "section": "PDF p. 1, Deposition Data, two 3.2 mm (1/8 in.) rows",
+          "access": "Downloaded with TLS curl, pdftotext extraction and actual rendered page inspected. Nonfatal Invalid Font Weight warning. Footer date visually verified.",
+          "rows": [
+            {
+              "diameterIn": 0.125,
+              "currentMinA": 90,
+              "currentMaxA": 160,
+              "optimalCurrentA": 120,
+              "depositionKgH": 1.2,
+              "depositionLbH": 2.6,
+              "efficiencyPercent": 71.6
+            },
+            {
+              "diameterIn": 0.125,
+              "currentMinA": 90,
+              "currentMaxA": 160,
+              "optimalCurrentA": 140,
+              "depositionKgH": 1.2,
+              "depositionLbH": 2.7,
+              "efficiencyPercent": 70.9
+            }
+          ],
+          "testPolarity": null,
+          "testPosition": null,
+          "electrodeLength": null
+        }
+      ],
+      "comparisonDisposition": "Current endpoints agree. Repeated rows of the 2016 sheet count as one publication. Hold cross-publication averaging until polarity, position, length and comparable test conditions are verified. Published range is displayable with provenance. Do not transfer the newer page metadata into the older sheet. Distinct rate/test rows remain separate.",
+      "communityLead": {
+        "sourceUrl": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+        "section": "G-ManBart, post #2, August 30, 2016",
+        "reported": "Contributor tried 1/8 Atom Arc 7018 at a machine setting of 100 A and said they would increase it next time. Polarity and measured current unknown.",
+        "check": "100 lies within 90–160 arithmetically. This does not validate the weld, dial accuracy or a production recommendation.",
+        "reuse": "Link only, no photo reproduced."
+      },
+      "originalGuidance": "Identify exact product and diameter first. Treat the general current interval, each published test point and a machine dial report as different evidence. Confirm polarity and position against the applicable WPS before selecting settings.",
+      "limitations": "No progression-specific current range, qualified WPS, travel speed, setup allowance, or claimed production deposition. Voltage is not a paired endpoint or equipment preset. Do not derive rotary travel, heat input or duty from these rows. No reproduction license established; link to the original publications and retain factual extraction only.",
+      "readiness": "Research handoff for offline index and Welding Settings review. No app changes. Keep deposition tests and averaging hold explicit; manual current reference requires applicability review. No automatic settings.",
+      "workedTests": [
+        {
+          "description": "1/8 inch exact conversion, mm",
+          "expected": "3.175",
+          "actual": "3.175",
+          "passed": true
+        },
+        {
+          "description": "nominal manufacturer metric size at one decimal",
+          "expected": "3.2",
+          "actual": "3.2",
+          "passed": true
+        },
+        {
+          "description": "100 A field report lies inside published range only",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "description": "90 percent of maximum current, A",
+          "expected": "144",
+          "actual": "144",
+          "passed": true
+        },
+        {
+          "description": "3.0 lb/h converted and rounded kg/h",
+          "expected": "1.36",
+          "actual": "1.36",
+          "passed": true
+        },
+        {
+          "description": "2.6 lb/h converts to one decimal kg/h",
+          "expected": "1.2",
+          "actual": "1.2",
+          "passed": true
+        },
+        {
+          "description": "2.7 lb/h converts to one decimal kg/h",
+          "expected": "1.2",
+          "actual": "1.2",
+          "passed": true
+        },
+        {
+          "description": "two repeated ranges in one publication count once",
+          "expected": "1",
+          "actual": "1",
+          "passed": true
+        },
+        {
+          "description": "two 90-160 intervals intersection",
+          "expected": "(Decimal('90'), Decimal('160'))",
+          "actual": "(Decimal('90'), Decimal('160'))",
+          "passed": true
+        },
+        {
+          "description": "2016 PDF contains both distinct 1/8 test rows",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        }
+      ],
+      "review20261218": {
+        "objective": "P2-S-12: repair pending #194 test-basis validation; distinguish reported ranges, derived test-current arithmetic and conditional mass from actual production settings.",
+        "accessedOn": "2026-12-18",
+        "verifiedOn": "2026-12-18",
+        "sources": [
+          {
+            "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+            "edition": "Undated US web publication, snapshot accessed December 18, 2026",
+            "section": "Specifications / Welding Current and Deposition Data, 3.2 x 356 mm (1/8 x 14.0 in.) row and exact table headings",
+            "access": "Web open/find successful first attempt; actual product identity, current/polarity and row/heading text read. No edition date inferred.",
+            "verifiedValues": "AC, DC+; 90–160 A; 23.9 V; 72.23%; 70 sec; 1.36 kg/h (3.0 lb/h). Heading 'Deposition Rate @ 90% I max' belongs to rate column. Do not extend binding to adjacent columns without evidence."
+          },
+          {
+            "sourceUrl": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+            "publisher": "ESAB, original publication hosted by distributor",
+            "edition": "11-en_US-FactSheet_Main-01.pdf, footer 10/26/16",
+            "section": "PDF page 1/1, Deposition Data, two 3.2 mm rows",
+            "access": "Web PDF open and actual page screenshot visually inspected December 18; first attempts succeeded.",
+            "verifiedValues": "Separate 120 A/1.2 kg/h (2.6 lb/h)/71.6% and 140 A/1.2 kg/h (2.7 lb/h)/70.9% tests. Both list 90–160 A. The two rows are not two distinct publications."
+          },
+          {
+            "sourceUrl": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+            "edition": "August 30, 2016",
+            "section": "G-ManBart post #2",
+            "access": "Actual post opened and read December 18",
+            "reported": "Contributor reports 1/8 in ESAB Atom Arc 7018 with machine set to 100 A and would increase next time.",
+            "independentCheck": "Only 90 <= 100 <= 160 verified. No measured current, polarity, accepted weld or transferable setting inferred."
+          }
+        ],
+        "classification": "Original conservative evidence contract; not executed app code, WPS, qualification, duty or production guidance.",
+        "testBasis": {
+          "derivedCurrentA": 144,
+          "derivation": "0.90 × 160 A, calculated from rate heading; not a separately published operating point, observed current, optimum recommendation or voltage pairing.",
+          "publishedBurnOffTimeSeconds": 70,
+          "actualPerElectrodeDepositedMass": null,
+          "holdReasons": [
+            "Rate-versus-burn-off test-condition binding not explicit",
+            "Test polarity and position unknown",
+            "Consumed length/stub loss basis unreported",
+            "Nominal 14 in / 356 mm is not an exact conversion or consumed length"
+          ],
+          "doNotInfer": [
+            "23.9 V paired with derived 144 A",
+            "14 in consumed wire length or WFS",
+            "Production per-electrode mass from adjacent columns",
+            "Duty/thermal allowance or rotary travel from burn-off time"
+          ],
+          "conditionalMethodExample": "If an independently established 3.0 lb/h deposited rate applied for a separately established 70 s arc-on duration, mass = rate × 70/3600 = 7/120 lb = 26.460 g rounded to 0.001 g. This does NOT establish ESAB's actual electrode mass. Starting instead with rounded 1.36 kg/h gives 26.444 g; preserve published unit rounding.",
+          "efficiencySeparation": "Do not multiply an already-deposited mass by 72.23% again: this would understate it by 27.77%. No coating/waste/slag quantity inferred.",
+          "averaging": "Cross-publication averaging remains held for missing comparable conditions. Repeated 2016 rows count once. Current ranges and each deposition test remain separate; no new calculated manufacturer range."
+        },
+        "workedTests": [
+          {
+            "description": "90 percent of 160 A is derived, not measured",
+            "expected": "144",
+            "actual": "144.0",
+            "passed": true
+          },
+          {
+            "description": "144 A is inside the published interval",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "reported 100 A dial setting is inside interval only",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "exact nominal inch conversion",
+            "expected": "3.175",
+            "actual": "3.1750",
+            "passed": true
+          },
+          {
+            "description": "14 inch and 356 mm are nominal counterparts, not exact equality",
+            "expected": "355.6",
+            "actual": "355.6",
+            "passed": true
+          },
+          {
+            "description": "3 lb/h to kg/h rounded",
+            "expected": "1.36",
+            "actual": "1.36",
+            "passed": true
+          },
+          {
+            "description": "hypothetical 70 seconds at 3 lb/h, lb",
+            "expected": "7/120",
+            "actual": "7/120",
+            "passed": true
+          },
+          {
+            "description": "same hypothetical quantity, grams rounded",
+            "expected": "26.460",
+            "actual": "26.460",
+            "passed": true
+          },
+          {
+            "description": "metric rounded rate gives a separately rounded conditional mass g",
+            "expected": "26.444",
+            "actual": "26.444",
+            "passed": true
+          },
+          {
+            "description": "wrongly reapplying deposition efficiency reduces deposited mass",
+            "expected": "0.7223",
+            "actual": "0.7223",
+            "passed": true
+          },
+          {
+            "description": "relative understatement from reapplying efficiency percent",
+            "expected": "27.77",
+            "actual": "27.77",
+            "passed": true
+          },
+          {
+            "description": "current source row remains held for actual per-electrode output",
+            "expected": "5",
+            "actual": "5",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: testPolarity",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: testPosition",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: electrodeLengthBasis",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: stubLossBasis",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "one field cannot remove other holds: rateTimeBinding",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding None",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding ''",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding 'unknown'",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding 'unreported'",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding True",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "invalid time-rate binding 144",
+            "expected": "['rateTimeBinding']",
+            "actual": "['rateTimeBinding']",
+            "passed": true
+          },
+          {
+            "description": "synthetic complete metadata method case",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "description": "two fact-sheet rows remain two distinct tests",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "two rows of same dated publication count once",
+            "expected": "1",
+            "actual": "1",
+            "passed": true
+          }
+        ],
+        "reproductionPython": "from decimal import Decimal as D, ROUND_HALF_UP\nfrom fractions import Fraction as F\nimport json\nresults=[]\ndef check(name, actual, expected):\n    results.append(dict(description=name,expected=str(expected),actual=str(actual),passed=actual==expected))\n    assert actual==expected,name\ncheck(\"90 percent of 160 A is derived, not measured\",D(\"160\")*D(\".9\"),D(\"144\"))\ncheck(\"144 A is inside the published interval\",90<=144<=160,True)\ncheck(\"reported 100 A dial setting is inside interval only\",90<=100<=160,True)\ncheck(\"exact nominal inch conversion\",D(\".125\")*D(\"25.4\"),D(\"3.175\"))\ncheck(\"14 inch and 356 mm are nominal counterparts, not exact equality\",D(14)*D(\"25.4\"),D(\"355.6\"))\ncheck(\"3 lb/h to kg/h rounded\", (D(3)*D(\".45359237\")).quantize(D(\".01\"),rounding=ROUND_HALF_UP),D(\"1.36\"))\n# Original conditional arithmetic, NOT an asserted ESAB per-electrode mass:\n# The table does not explicitly bind burn-off time to deposition-rate test conditions.\ncheck(\"hypothetical 70 seconds at 3 lb/h, lb\",F(3)*F(70,3600),F(7,120))\ncheck(\"same hypothetical quantity, grams rounded\",(D(3)*D(\".45359237\")*D(70)/D(3600)*D(1000)).quantize(D(\".001\"),rounding=ROUND_HALF_UP),D(\"26.460\"))\ncheck(\"metric rounded rate gives a separately rounded conditional mass g\",(D(\"1.36\")*D(70)/D(3600)*D(1000)).quantize(D(\".001\"),rounding=ROUND_HALF_UP),D(\"26.444\"))\ncheck(\"wrongly reapplying deposition efficiency reduces deposited mass\",D(\"72.23\")/D(100),D(\".7223\"))\ncheck(\"relative understatement from reapplying efficiency percent\",D(100)-D(\"72.23\"),D(\"27.77\"))\n# Reference consumer guard model: no physical production output is authorized by partial metadata.\ndef held(m):\n    required=(\"testPolarity\",\"testPosition\",\"electrodeLengthBasis\",\"stubLossBasis\",\"rateTimeBinding\")\n    return [x for x in required if not isinstance(m.get(x),str) or not m[x].strip() or m[x].strip().lower() in (\"unknown\",\"unreported\")]\nbase={k:None for k in (\"testPolarity\",\"testPosition\",\"electrodeLengthBasis\",\"stubLossBasis\",\"rateTimeBinding\")}\ncheck(\"current source row remains held for actual per-electrode output\",len(held(base)),5)\nfor k in base:\n    x=dict(base);x[k]=\"confirmed\"\n    check(\"one field cannot remove other holds: \"+k,len(held(x)),4)\nfor value in (None,\"\",\"unknown\",\"unreported\",True,144):\n    x={k:\"documented\" for k in base};x[\"rateTimeBinding\"]=value\n    check(\"invalid time-rate binding \"+repr(value),held(x),[\"rateTimeBinding\"])\n# This positive method-only test validates completeness, not the unseen documents or weld.\ncheck(\"synthetic complete metadata method case\",held({k:\"documented\" for k in base}),[])\ncheck(\"two fact-sheet rows remain two distinct tests\",len({(120,\"2.6\",\"71.6\"),(140,\"2.7\",\"70.9\")}),2)\ncheck(\"two rows of same dated publication count once\",len({\"ESAB-11-en_US-FactSheet_Main-01-20161026\" for _ in range(2)}),1)\nprint(json.dumps(dict(passed=sum(x[\"passed\"] for x in results),total=len(results),checks=results),indent=2))\n",
+        "preservation": "Original target fields and ten prior worked checks retained; all 23 main settings records and backlog unchanged. Reuse existing #194, no new product PR.",
+        "intendedConsumer": "Offline consumables index / Welding Settings factual reference with source and unknowns visible. No automatic values or deposition/rotary/duty use. Integration must test exact product/diameter/conditions, mismatches, original inputs/save preservation and phone offline behavior before consumer release.",
+        "readiness": "Source-backed research repair submitted only; not integrated, merged, live, app-tested or physical-device-tested. No source images/full document copied. Drawing is not applicable to this test-condition evidence question."
+      },
+      "roundingReview20261222": {
+        "roadmapId": "P2-S-12",
+        "objective": "Repair pending PR194 handoff: preserve distinct Atom Arc 7018 deposition tests despite equal rounded metric display; reconcile current main without replacing newer evidence.",
+        "accessedOn": "2026-12-22",
+        "verifiedOn": "2026-12-22",
+        "sources": [
+          {
+            "sourceUrl": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+            "publisher": "ESAB original fact sheet, distributor-hosted",
+            "edition": "11-en_US-FactSheet_Main-01.pdf, 10/26/16",
+            "section": "Actual PDF sheet 1 of 1, Deposition Data, two 3.2 mm (1/8 in.) rows",
+            "access": "Web text and actual sheet screenshot inspected December22. Two current/rate/efficiency tuples corroborated. No test polarity, position or length established."
+          },
+          {
+            "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+            "publisher": "ESAB US",
+            "edition": "Undated web publication, accessed December22,2026",
+            "section": "Deposition Data, 3.2x356mm row and rate-column heading",
+            "access": "Web open and find read 90–160A,23.9V,72.23%,70sec,1.36kg/h(3lb/h), rate at90%Imax. Adjacent-column binding remains unverified."
+          },
+          {
+            "sourceUrl": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+            "section": "G-ManBart post2, August30,2016",
+            "reported": "Contributor reports 1/8in Atom Arc7018 at100A machine dial, would increase next time. Actual post reopened. Only range inclusion checked; no observed-current, polarity, accepted-weld or deposition validation."
+          }
+        ],
+        "interpretation": "2.6 and2.7lb/h convert exactly to1.179340162 and1.224699399kg/h. Each rounds to1.2 at nearest tenth. This demonstrates numeric compatibility, not the publisher rounding rule, measurement uncertainty, equal underlying rates or a new manufacturer setting. Never regenerate source imperial values from rounded metric display. Keep120A/71.6% and140A/70.9% rows distinct under one publication. Cross-publication averaging stays held for missing comparable conditions.",
+        "originalWorkedExample": "Conditional arithmetic only: if each published deposited rate applied to10 separately established arc-minutes, outputs would be13/30lb and9/20lb, a7.559873g difference. Neither interval is a measured ESAB test duration or field production estimate. Do not apply efficiency again or infer consumed-electrode mass, travel, WFS, heat input or duty.",
+        "consumerContract": {
+          "rowIdentity": [
+            "publication",
+            "product",
+            "nominalDiameter",
+            "optimalCurrentA",
+            "depositionLbH",
+            "efficiencyPercent"
+          ],
+          "deduplicateByRoundedMetric": false,
+          "regenerateSourceImperialFromRoundedMetric": false,
+          "averagingReady": false,
+          "equipmentPresetAllowed": false,
+          "testPolarity": null,
+          "testPosition": null,
+          "testLength": null
+        },
+        "checks": {
+          "passed": 18,
+          "total": 18,
+          "checks": [
+            {
+              "description": "source tuple 0",
+              "expected": "(120, '2.6', '71.6')",
+              "actual": "(120, '2.6', '71.6')",
+              "passed": true
+            },
+            {
+              "description": "exact kg/h conversion 0",
+              "expected": "1.179340162",
+              "actual": "1.179340162",
+              "passed": true
+            },
+            {
+              "description": "nearest tenth kg/h illustration 0",
+              "expected": "1.2",
+              "actual": "1.2",
+              "passed": true
+            },
+            {
+              "description": "conditional ten arc-minute deposited lb 0",
+              "expected": "13/30",
+              "actual": "13/30",
+              "passed": true
+            },
+            {
+              "description": "source tuple 1",
+              "expected": "(140, '2.7', '70.9')",
+              "actual": "(140, '2.7', '70.9')",
+              "passed": true
+            },
+            {
+              "description": "exact kg/h conversion 1",
+              "expected": "1.224699399",
+              "actual": "1.224699399",
+              "passed": true
+            },
+            {
+              "description": "nearest tenth kg/h illustration 1",
+              "expected": "1.2",
+              "actual": "1.2",
+              "passed": true
+            },
+            {
+              "description": "conditional ten arc-minute deposited lb 1",
+              "expected": "9/20",
+              "actual": "9/20",
+              "passed": true
+            },
+            {
+              "description": "imperial rates remain distinct",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "description": "optimal currents remain distinct",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "description": "identical displayed metric values do not identify tests",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "description": "single publication, not two averaging votes",
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "description": "conditional deposit difference grams at ten arc-minutes",
+              "expected": "7.559873",
+              "actual": "7.559873",
+              "passed": true
+            },
+            {
+              "description": "reverse rounded metric loses second imperial value",
+              "expected": "False",
+              "actual": "False",
+              "passed": true
+            },
+            {
+              "description": "contributor dial lies in general interval only",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "description": "test polarity remains unknown",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "description": "test position remains unknown",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "description": "test length remains unknown",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            }
+          ]
+        },
+        "reproductionPython": "from decimal import Decimal as D, ROUND_HALF_UP\nfrom fractions import Fraction as F\nimport json, hashlib\nfrom pathlib import Path\nr=json.load(open('/tmp/atomarc10-prior.json'))\nchecks=[]\ndef check(name,a,e):\n    checks.append(dict(description=name,expected=str(e),actual=str(a),passed=a==e))\n    assert a==e,(name,a,e)\nrows=r['supplementalSources'][0]['rows']\nfor i,(amps,lb,eff,exact,mass) in enumerate([(120,'2.6','71.6','1.179340162',F(13,30)),(140,'2.7','70.9','1.224699399',F(9,20))]):\n    row=rows[i]\n    check('source tuple '+str(i),(row['optimalCurrentA'],str(row['depositionLbH']),str(row['efficiencyPercent'])),(amps,lb,eff))\n    kg=D(lb)*D('.45359237')\n    check('exact kg/h conversion '+str(i),kg,D(exact))\n    check('nearest tenth kg/h illustration '+str(i),kg.quantize(D('.1'),rounding=ROUND_HALF_UP),D('1.2'))\n    check('conditional ten arc-minute deposited lb '+str(i),F(lb)*F(10,60),mass)\ncheck('imperial rates remain distinct',rows[0]['depositionLbH']!=rows[1]['depositionLbH'],True)\ncheck('optimal currents remain distinct',rows[0]['optimalCurrentA']!=rows[1]['optimalCurrentA'],True)\ncheck('identical displayed metric values do not identify tests',rows[0]['depositionKgH']==rows[1]['depositionKgH'],True)\ncheck('single publication, not two averaging votes',len({r['supplementalSources'][0]['edition'] for x in rows}),1)\ndelta=(D('2.7')-D('2.6'))*D(10)/D(60)*D('453.59237')\ncheck('conditional deposit difference grams at ten arc-minutes',delta.quantize(D('.000001'),rounding=ROUND_HALF_UP),D('7.559873'))\ncheck('reverse rounded metric loses second imperial value',(D('1.2')/D('.45359237')).quantize(D('.1'),rounding=ROUND_HALF_UP)==D('2.7'),False)\ncheck('contributor dial lies in general interval only',D(90)<=D(100)<=D(160),True)\ncheck('test polarity remains unknown',r['supplementalSources'][0]['testPolarity'],None)\ncheck('test position remains unknown',r['supplementalSources'][0]['testPosition'],None)\ncheck('test length remains unknown',r['supplementalSources'][0]['electrodeLength'],None)\n\nprint(json.dumps(dict(passed=sum(c[\"passed\"] for c in checks),total=len(checks),checks=checks),indent=2))\n",
+        "checkScriptScope": "Reproduce new18checks with prior target JSON at /tmp/atomarc10-prior.json; script prefix stops before legacy replay/register writing. Existing26checks also replayed separately this occurrence.",
+        "readiness": "Submitted research only. Existing offline index/Welding Settings consumer remains integration-owned; no app or saved-record change. Before release retain exact rows/unknowns, test mismatches and phone offline save behavior. No source images/forms reproduced; link-only. Dimensioned drawing not applicable to rate-rounding objective.",
+        "ciBaseReview": {
+          "failedRun": 51103665323,
+          "job": 157805213276,
+          "observedBase": "8edc217dcc786888cbcbb7387034874d3774a5e9",
+          "error": "Six removed P5-M records flagged against historical base, while current-main complete-tree validation passes.",
+          "correction": "PR194 base metadata explicitly refreshed to6074cfcc0b42f9488cde543e4c45079bc2305d86. Fresh head/checks required; no retired record restored or validator weakened."
+        }
+      },
+      "unknownEvidenceReview20261223": {
+        "roadmapId": "P2-S-12",
+        "verifiedOn": "2026-12-23",
+        "objective": "Repair unknown-marker handling in the existing research completeness guard, preserving every source value and prior model as dated history.",
+        "fieldQuestion": "Can alternate missing-value wording accidentally clear per-electrode-output evidence holds?",
+        "topicFamily": "SMAW E7018 reference applicability / missing evidence",
+        "observedGap": {
+          "scope": "Existing review20261218 research guard only; no live app defect asserted.",
+          "reproduction": "Set all five required metadata fields to not reported, N/A, not established or unverified. The old held() function returns an empty list for each case; expected missing-evidence disposition retains all five holds.",
+          "priorActualHolds": [],
+          "correctedExpectedActualHolds": [
+            "testPolarity",
+            "testPosition",
+            "electrodeLengthBasis",
+            "stubLossBasis",
+            "rateTimeBinding"
+          ],
+          "interpretation": "This is a completeness false-clear. Neither the older synthetic positive case nor the corrected completeness check establishes the truth of documents, source applicability or physical production output."
+        },
+        "sources": [
+          {
+            "url": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+            "publisher": "ESAB US",
+            "edition": "Undated web page, accessed 2026-12-23",
+            "section": "Specifications/Welding Current and Deposition Data, 3.2x356mm (1/8x14in) row; heading Deposition Rate @90% I max",
+            "verification": "Reopened primary page text. General AC/DC+ listing and90–160A range do not identify the deposition test polarity or explicitly bind70s burn-off to rate, voltage and consumed-length/stub conditions. Existing144A remains derived arithmetic, not a new measured or paired point."
+          },
+          {
+            "url": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+            "publisher": "ESAB-authored original fact sheet, distributor-hosted copy",
+            "edition": "11-en_US-FactSheet_Main-01.pdf, footer10/26/16",
+            "section": "Actual single PDF sheet, Deposition Data two3.2mm rows and date footer",
+            "access": "Verified-TLS HTTP200 download and rendered actual sheet inspected2026-12-23;37647bytes,1page",
+            "sha256": "d6faebbc2e9758f3bff4c0a8db3ea972eab701072cd025d4df2648dc444edfba",
+            "verification": "120A/2.6lb-h/71.6percent and140A/2.7lb-h/70.9percent remain distinct despite both1.2kg-h labels. No explicit test polarity, position or electrode-length field established by this sheet. No web conditions backfilled into the older tests."
+          }
+        ],
+        "community": {
+          "url": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+          "post": "G-ManBart, August30,2016, post2",
+          "accessedOn": "2026-12-23",
+          "reported": "Contributor tried1/8in AtomArc7018 with a100A machine setting and intended to increase it later.",
+          "independentCheck": "100 is numerically within90–160A only. The report supplies no measured current, test polarity, deposition or time/length binding; it cannot remove any missing-evidence hold. No photo reproduced."
+        },
+        "originalMethod": {
+          "requiredFields": [
+            "testPolarity",
+            "testPosition",
+            "electrodeLengthBasis",
+            "stubLossBasis",
+            "rateTimeBinding"
+          ],
+          "normalization": "Original input-screen policy: Unicode NFKC, casefold, collapse punctuation/whitespace; reject recognized missing-value labels and their explanatory suffixes. Nonmapping metadata and nontext values remain held. Preserve the original input values; normalization does not invent technical evidence.",
+          "limits": "Configured marker recognition is not natural-language proof or a manufacturer-required schema. A nonplaceholder string passes only this completeness screen; actual source/row/condition review remains required. All outcomes keep physicalProductionAllowed=false. No polarity, length, stub allowance, qualification, production quantity or settings default is supplied.",
+          "supersession": "Supersedes only the missing-marker/container handling in review20261218 for a future consumer. The original script and all its historical results remain unchanged."
+        },
+        "independentCheck": {
+          "command": "python3 <embedded guard script> <JSON containing this source record>",
+          "scriptSha256": "772c162f3c699198bf3158d389062c02e852a581050d972db70d48c2806aed83",
+          "executablePython": "from pathlib import Path\nfrom fractions import Fraction as F\nimport json,sys,unicodedata,re,contextlib,io\nrecord=json.loads(Path(sys.argv[1]).read_text());ns={}\nwith contextlib.redirect_stdout(io.StringIO()):exec(record['review20261218']['reproductionPython'],ns)\nprior=ns['held']\nFIELDS=('testPolarity','testPosition','electrodeLengthBasis','stubLossBasis','rateTimeBinding')\nMARKERS=('unknown','unreported','not reported','not known','not established','not provided','not available','not applicable','no data','not determined','not recorded','not measured','n a','na','none','null','missing','pending','tbd','to be determined','unverified','unconfirmed','not verified','not confirmed','unspecified')\ndef missing(v):\n if not isinstance(v,str):return True\n s=re.sub(r'[\\W_]+',' ',unicodedata.normalize('NFKC',v).casefold()).strip()\n return not s or any(s==m or s.startswith(m+' ') for m in MARKERS)\ndef inspect(v):\n holds=list(FIELDS) if not isinstance(v,dict) else [k for k in FIELDS if missing(v.get(k))]\n return dict(state='held' if holds else 'ready-for-manual-evidence-review',holds=holds,physicalProductionAllowed=False,completenessOnly=True)\nchecks=[]\ndef ck(name,e,a):\n checks.append(dict(name=name,expected=e,actual=a,passed=e==a));assert e==a,(name,e,a)\n# Reproduce earlier completeness false-clears without asserting a live app defect.\nfor marker in ['not reported','N/A','not established','unverified']:\n v={k:marker for k in FIELDS};ck('prior false-clear '+marker,[],prior(v));ck('corrected hold '+marker,list(FIELDS),inspect(v)['holds'])\nbase={k:'training-document: review reference '+k for k in FIELDS}\nfor marker in ['UNKNOWN',' unreported ','Not Reported','not applicable','no data','not determined','N/A','n.a.','—',' ? ','Ｎ／Ａ','not-reported in source','not established','not provided','not measured','TBD','None','Unverified','not confirmed']:\n for field in FIELDS:\n  v=dict(base);v[field]=marker;ck('placeholder '+repr(marker)+' in '+field,[field],inspect(v)['holds'])\nfor value in [None,[],True,42,'not a metadata mapping']:\n ck('nonmapping '+repr(value),list(FIELDS),inspect(value)['holds'])\nfor value in [None,True,0,[],{}]:\n v=dict(base);v['rateTimeBinding']=value;ck('nontext binding '+repr(value),['rateTimeBinding'],inspect(v)['holds'])\nck('absent metadata',list(FIELDS),inspect({})['holds'])\nck('synthetic nonplaceholder references are completeness only','ready-for-manual-evidence-review',inspect(base)['state'])\nfor value in [base,{},None]:ck('never authorizes physical production '+repr(type(value)),False,inspect(value)['physicalProductionAllowed'])\n# Retain known conditional arithmetic separately from missing physical evidence.\nck('conditional web-rate mass lb',str(F(7,120)),str(F(3)*F(70,3600)))\nck('conditional source-point mass kg exactly',str(F(7,120)*F('0.45359237')),str(F(3)*F('0.45359237')*F(70,3600)))\nck('actual unreported metadata stays held',list(FIELDS),inspect({k:None for k in FIELDS})['holds'])\nck('both source rows survive',2,len(record['supplementalSources'][0]['rows']))\nprint(json.dumps(dict(passed=len(checks),failed=0,checks=checks),indent=2))\n",
+          "passed": 122,
+          "failed": 0,
+          "checks": [
+            {
+              "name": "prior false-clear not reported",
+              "expected": [],
+              "actual": [],
+              "passed": true
+            },
+            {
+              "name": "corrected hold not reported",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "prior false-clear N/A",
+              "expected": [],
+              "actual": [],
+              "passed": true
+            },
+            {
+              "name": "corrected hold N/A",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "prior false-clear not established",
+              "expected": [],
+              "actual": [],
+              "passed": true
+            },
+            {
+              "name": "corrected hold not established",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "prior false-clear unverified",
+              "expected": [],
+              "actual": [],
+              "passed": true
+            },
+            {
+              "name": "corrected hold unverified",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'UNKNOWN' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'UNKNOWN' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'UNKNOWN' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'UNKNOWN' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'UNKNOWN' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' unreported ' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' unreported ' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' unreported ' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' unreported ' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' unreported ' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Not Reported' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Not Reported' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Not Reported' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Not Reported' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Not Reported' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not applicable' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not applicable' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not applicable' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not applicable' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not applicable' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'no data' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'no data' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'no data' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'no data' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'no data' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not determined' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not determined' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not determined' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not determined' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not determined' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'N/A' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'N/A' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'N/A' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'N/A' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'N/A' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'n.a.' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'n.a.' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'n.a.' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'n.a.' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'n.a.' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder '—' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder '—' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder '—' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder '—' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder '—' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' ? ' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' ? ' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' ? ' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' ? ' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder ' ? ' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Ｎ／Ａ' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Ｎ／Ａ' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Ｎ／Ａ' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Ｎ／Ａ' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Ｎ／Ａ' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not-reported in source' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not-reported in source' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not-reported in source' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not-reported in source' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not-reported in source' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not established' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not established' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not established' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not established' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not established' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not provided' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not provided' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not provided' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not provided' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not provided' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not measured' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not measured' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not measured' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not measured' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not measured' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'TBD' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'TBD' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'TBD' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'TBD' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'TBD' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'None' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'None' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'None' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'None' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'None' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Unverified' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Unverified' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Unverified' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Unverified' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'Unverified' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not confirmed' in testPolarity",
+              "expected": [
+                "testPolarity"
+              ],
+              "actual": [
+                "testPolarity"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not confirmed' in testPosition",
+              "expected": [
+                "testPosition"
+              ],
+              "actual": [
+                "testPosition"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not confirmed' in electrodeLengthBasis",
+              "expected": [
+                "electrodeLengthBasis"
+              ],
+              "actual": [
+                "electrodeLengthBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not confirmed' in stubLossBasis",
+              "expected": [
+                "stubLossBasis"
+              ],
+              "actual": [
+                "stubLossBasis"
+              ],
+              "passed": true
+            },
+            {
+              "name": "placeholder 'not confirmed' in rateTimeBinding",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nonmapping None",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nonmapping []",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nonmapping True",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nonmapping 42",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nonmapping 'not a metadata mapping'",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nontext binding None",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nontext binding True",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nontext binding 0",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nontext binding []",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "nontext binding {}",
+              "expected": [
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "absent metadata",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "synthetic nonplaceholder references are completeness only",
+              "expected": "ready-for-manual-evidence-review",
+              "actual": "ready-for-manual-evidence-review",
+              "passed": true
+            },
+            {
+              "name": "never authorizes physical production <class 'dict'>",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "never authorizes physical production <class 'dict'>",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "never authorizes physical production <class 'NoneType'>",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "name": "conditional web-rate mass lb",
+              "expected": "7/120",
+              "actual": "7/120",
+              "passed": true
+            },
+            {
+              "name": "conditional source-point mass kg exactly",
+              "expected": "317514659/12000000000",
+              "actual": "317514659/12000000000",
+              "passed": true
+            },
+            {
+              "name": "actual unreported metadata stays held",
+              "expected": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "actual": [
+                "testPolarity",
+                "testPosition",
+                "electrodeLengthBasis",
+                "stubLossBasis",
+                "rateTimeBinding"
+              ],
+              "passed": true
+            },
+            {
+              "name": "both source rows survive",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            }
+          ],
+          "priorReplays": {
+            "review20261218": 26,
+            "roundingReview20261222": 18
+          },
+          "workedArithmetic": {
+            "inputs": "Conditional only:3lb/h and70s, with a hypothetical common test/time basis",
+            "expectedLb": "7/120",
+            "actualLb": "7/120",
+            "expectedKg": "0.026459554916666666...",
+            "actualKgExact": "317514659/12000000000",
+            "result": "pass",
+            "limits": "Arithmetic remains separate from the five actual missing-evidence holds. No actual per-electrode yield or machine thermal duty derived."
+          }
+        },
+        "preservation": {
+          "main": "b6d7d0987855324261d4695c540ad1c5e27815b8",
+          "priorPrHead": "989daa1a63107e481868239b9a8ce5aaf4c0bb9c",
+          "baseSettingsBlob": "2a18387827109035bd49f32dc59e2189058e6d50",
+          "method": "Append only the reviewed AtomArc record plus this scoped repair onto fresh main; all current records/backlog and every prior target field/review retained. No app/control-file changes."
+        },
+        "consumerHandoff": {
+          "intended": "Future original AtomArc index/reference details and any per-electrode-output intake in Welding Settings/Formulas & Reference. No current AtomArc consumer found in the inspected app.",
+          "displayAllowed": "Source-specific current interval and separate test facts with their limitations; original conditional arithmetic with explicit training label.",
+          "held": "Production prediction, automatic equipment settings, cross-publication averages, polarity/position/time-length inference and rotary/duty calculation.",
+          "integrationAcceptance": "Test unknown spelling/Unicode/punctuation, missing/nonmapping metadata, each field separately and source-specific holds; preserve prior records and input values. Phone/offline acceptance belongs to integration."
+        },
+        "state": "Research correction submitted in reused PR194; not merged, live or app/offline-tested. Integration reviews exact-head CI and original evidence before any release.",
+        "reuse": "Source links and original analysis/checks only. No source table/image/forum photo redistribution; reuse permission for source art not established. No technical drawing needed for this metadata-screen objective."
+      },
+      "reconciliationReview20261224": {
+        "roadmapId": "P2-S-12",
+        "verifiedOn": "2026-12-24",
+        "objective": "Verify oldest pending Atom Arc handoff and reconcile it with newly integrated main evidence before release review; no duplicate product or settings.",
+        "sourceVerification": {
+          "datedSheet": {
+            "url": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+            "edition": "ESAB-authored 11-en_US-FactSheet_Main-01.pdf footer10/26/16, distributor-hosted",
+            "page": 1,
+            "access": "Actual one-page PDF text and rendered sheet inspected December24; both 3.2mm/1/8in deposition rows verified; no fresh binary fingerprint claimed.",
+            "finding": "Two different tests:120A/2.6lb-h/71.6% and140A/2.7lb-h/70.9%, both printed1.2kg-h; range90–160A. No test polarity/position/electrode length established."
+          },
+          "webSnapshot": {
+            "url": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+            "state": "Prior dated snapshot retained; technical table not freshly reverified in this occurrence.",
+            "attempts": [
+              "Initial web open returned926lines but displayed navigation/form text, not the target technical rows.",
+              "Three follow-up find operations for72.23,90% and90-160 returned Internal Error / URL not accessible.",
+              "Open at line620 returned same Internal Error.",
+              "Verified-TLS direct HTTPS download returnedHTTP403Forbidden."
+            ],
+            "nextAction": "Integration must reopen the actual technical rows before treating newer web test quantities as freshly verified. Dated2016fact rows are separately verified; never backfill missing conditions or bind web70s to older rates."
+          },
+          "community": {
+            "url": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+            "section": "G-ManBart,August30,2016,post2",
+            "access": "Original public post reopened and read.",
+            "reported": "Contributor reported a1/8AtomArc7018 trial at100A machine dial and intention to increase it.",
+            "checked": "100 lies inside90–160 arithmetically only; no measured current or production evidence."
+          }
+        },
+        "independentCheck": {
+          "retainedTopLevelAssertions": 166,
+          "retainedCounts": [
+            26,
+            18,
+            122
+          ],
+          "freshAssertions": 12,
+          "passed": 178,
+          "failed": 0,
+          "checks": [
+            {
+              "input": "120A printed 2016 tuple",
+              "expected": "(120, 90, 160, 2.6, 1.2, 71.6)",
+              "actual": "(120, 90, 160, 2.6, 1.2, 71.6)",
+              "passed": true
+            },
+            {
+              "input": "120A converted kg/h",
+              "expected": "589670081/500000000",
+              "actual": "589670081/500000000",
+              "passed": true
+            },
+            {
+              "input": "120A hypothetical ten arc-minute lb",
+              "expected": "13/30",
+              "actual": "13/30",
+              "passed": true
+            },
+            {
+              "input": "120A rounded kg/h illustration",
+              "expected": "1.2",
+              "actual": "1.2",
+              "passed": true
+            },
+            {
+              "input": "140A printed 2016 tuple",
+              "expected": "(140, 90, 160, 2.7, 1.2, 70.9)",
+              "actual": "(140, 90, 160, 2.7, 1.2, 70.9)",
+              "passed": true
+            },
+            {
+              "input": "140A converted kg/h",
+              "expected": "1224699399/1000000000",
+              "actual": "1224699399/1000000000",
+              "passed": true
+            },
+            {
+              "input": "140A hypothetical ten arc-minute lb",
+              "expected": "9/20",
+              "actual": "9/20",
+              "passed": true
+            },
+            {
+              "input": "140A rounded kg/h illustration",
+              "expected": "1.2",
+              "actual": "1.2",
+              "passed": true
+            },
+            {
+              "input": "hypothetical ten-minute difference g exact",
+              "expected": "45359237/6000000",
+              "actual": "45359237/6000000",
+              "passed": true
+            },
+            {
+              "input": "nominal 1/8 inch exact mm",
+              "expected": "127/40",
+              "actual": "127/40",
+              "passed": true
+            },
+            {
+              "input": "nominal 14 inch exact mm",
+              "expected": "1778/5",
+              "actual": "1778/5",
+              "passed": true
+            },
+            {
+              "input": "conditional unbound 70s at3lb/h",
+              "expected": "7/120",
+              "actual": "7/120",
+              "passed": true
+            }
+          ],
+          "method": "Exact Fraction unit/conditional-quantity calculations and Decimal half-up display comparisons; retained portable scripts replayed against the exact research record. Nested setup execution is not additional unique coverage."
+        },
+        "consumerHold": "Physical per-electrode production remains prohibited by the retained completeness model. Unknown test polarity,position,electrode length/stub basis and rate/time binding remain held; complete-looking strings require manual source review. Newer web-row freshness is unresolved. No average, physical yield, equipment preset, WPS, duty or rotary output authorized.",
+        "sourceCharacter": "Only the dated historical manufacturer sheet is freshly technically verified here. Existing web snapshot/conflicts/prior reviews retained unchanged as historical evidence. No new publication or averaging vote. Publisher tables/photos linked, not reproduced. Product-data sheet, not dimensioned spool/BOM.",
+        "reconciliation": {
+          "main": "6b817e6061b660cb3d98a635791d9cdae78acbe1",
+          "priorHead": "50cbbd803dd999672b01bf3738c247c05ace1e62",
+          "preservation": "All32current main settings records/backlog including FRONTIARC116retained; all prior AtomArc fields/reviews unchanged except this additive review. Research edits settings.json only."
+        },
+        "limits": "Independent arithmetic is conditional, not measured production. No physical welding, app, offline or qualification test. Integration owns release after source/access holds and exact-head gates."
+      },
+      "integrationReview20261224": {
+        "roadmapId": "P2-S-12",
+        "verifiedOn": "2026-12-24",
+        "objective": "Reopen original Atom Arc sources and resolve web-table access hold for reference publication only.",
+        "sourceVerification": {
+          "web": {
+            "url": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+            "edition": "Undated ESAB US web publication, accessed December24,2026; no publisher edition date established",
+            "section": "Specifications/Welding Current and Deposition Data, 3.2 x 356 mm row; web lines687,709–718",
+            "access": "Web open, find and expanded text open successfully exposed actual technical table. Prior02 source failures remain dated history.",
+            "verified": "E7018 H4R/SMAW, AC/DC+ general product listing; 1/8 x14in nominal3.2x356mm;90–160A,23.9V,72.23%,70s,1.36kg/h(3lb/h); deposition heading90%Imax. Test polarity/rate-time binding not established."
+          },
+          "sheet": {
+            "url": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+            "edition": "11-en_US-FactSheet_Main-01.pdf footer10/26/16",
+            "section": "Actual rendered PDF sheet1/1, two1/8in Deposition Data rows",
+            "verified": "120A/2.6lb/h/71.6% and140A/2.7lb/h/70.9%; each90–160A and printed1.2kg/h. Two rows, one publication; unknown test conditions remain unknown."
+          }
+        },
+        "independentCheck": {
+          "retainedCounts": [
+            26,
+            18,
+            122
+          ],
+          "freshCount": 16,
+          "checks": [
+            {
+              "description": "currentMinA",
+              "expected": "90",
+              "actual": "90",
+              "passed": true
+            },
+            {
+              "description": "currentMaxA",
+              "expected": "160",
+              "actual": "160",
+              "passed": true
+            },
+            {
+              "description": "lengthIn",
+              "expected": "14",
+              "actual": "14",
+              "passed": true
+            },
+            {
+              "description": "nominalLengthMm",
+              "expected": "356",
+              "actual": "356",
+              "passed": true
+            },
+            {
+              "description": "nominalDiameterMm",
+              "expected": "3.2",
+              "actual": "3.2",
+              "passed": true
+            },
+            {
+              "description": "listedPolarities",
+              "expected": "['AC', 'DCEP']",
+              "actual": "['AC', 'DCEP']",
+              "passed": true
+            },
+            {
+              "description": "voltageV",
+              "expected": "23.9",
+              "actual": "23.9",
+              "passed": true
+            },
+            {
+              "description": "depositionEfficiencyPercent",
+              "expected": "72.23",
+              "actual": "72.23",
+              "passed": true
+            },
+            {
+              "description": "burnOffSeconds",
+              "expected": "70",
+              "actual": "70",
+              "passed": true
+            },
+            {
+              "description": "depositionKgH",
+              "expected": "1.36",
+              "actual": "1.36",
+              "passed": true
+            },
+            {
+              "description": "depositionLbH",
+              "expected": "3",
+              "actual": "3",
+              "passed": true
+            },
+            {
+              "description": "derived 90 percent current",
+              "expected": "144",
+              "actual": "144",
+              "passed": true
+            },
+            {
+              "description": "exact nominal diameter mm",
+              "expected": "127/40",
+              "actual": "127/40",
+              "passed": true
+            },
+            {
+              "description": "exact length mm",
+              "expected": "1778/5",
+              "actual": "1778/5",
+              "passed": true
+            },
+            {
+              "description": "3lb/h exact kg/h",
+              "expected": "1.36077711",
+              "actual": "1.36077711",
+              "passed": true
+            },
+            {
+              "description": "conditional 70s mass, not physical yield",
+              "expected": "7/120",
+              "actual": "7/120",
+              "passed": true
+            }
+          ],
+          "method": "Replayed embedded Python checks in temporary fixtures, then independent Fraction/Decimal source-value and unit checks; expected=actual for all."
+        },
+        "disposition": "Source-access hold resolved for this dated review only. Reference evidence candidate; not merged/live. Prior evidence preserved. Five missing-condition holds and physicalProductionAllowed=false remain. No average/equipment preset/rotary/duty or qualification inference.",
+        "ciHold": "Prior exact-head Field51541656015 cancelled Android; aggregate failure; desktop168passed. New complete exact-head CI required after this review/control update."
+      }
     }
   ],
   "backlog": [
