@@ -68,7 +68,14 @@ const baseDocs = {};
 const base = process.env.REFERENCE_BASE || 'HEAD';
 if (!/^(HEAD|[0-9a-f]{40})$/.test(base)) throw Error('Invalid reference base');
 for (const domain of Object.keys(docs)) {
-  const previous = execFileSync('git', ['show', base + ':knowledge/' + domain + '.json'], {cwd:root, encoding:'utf8'});
+  const blob = base + ':knowledge/' + domain + '.json';
+  const options = {cwd: root, encoding: 'utf8'};
+  const bytes = Number(execFileSync('git', ['cat-file', '-s', blob], options).trim());
+  if (!Number.isSafeInteger(bytes) || bytes <= 0) throw Error('Invalid register blob size: '+blob);
+  // Git's stdout can exceed Node's default buffer as the registers grow.
+  const previous = execFileSync('git', ['cat-file', 'blob', blob], {
+    ...options, maxBuffer: Math.max(1024 * 1024, bytes + 1),
+  });
   baseDocs[domain] = JSON.parse(previous);
 }
 const baseSha = execFileSync('git',['rev-parse',base],{cwd:root,encoding:'utf8'}).trim();
