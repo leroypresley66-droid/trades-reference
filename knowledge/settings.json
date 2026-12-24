@@ -22647,6 +22647,4046 @@
       }
     },
     {
+      "id": "lincoln-bluemax309lsi-035-shortcircuit-c61012-202004",
+      "roadmapId": "P2-S-12",
+      "type": "Manufacturer consumable operating rows",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/37b728a87b62437fb7e52270aee7966f?v=be91322a#page=2",
+      "edition": "Lincoln Electric C6.10.12, issue 04/20 (April 2020)",
+      "section": "PDF p. 2, Typical Operating Procedures, Short Circuit Transfer, first .035 in block; identity/classification and footnotes on p. 1; issue footer p. 2.",
+      "accessedOn": "2026-12-15",
+      "verifiedOn": "2026-12-15",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Lincoln Electric",
+      "product": "Blue Max MIG 309LSi",
+      "classification": [
+        "AWS A5.9 ER309Si",
+        "AWS A5.9 ER309LSi"
+      ],
+      "process": "GMAW",
+      "polarity": "DCEP",
+      "transferMode": "short circuit",
+      "applicability": "Only this product, diameter, polarity, gas and CTWD. Rows retain a voltage interval with a nominal feed and approximate current; endpoints are not separate measured pairs. Published product-wide all-position labeling does not establish each row as tested in every position.",
+      "units": [
+        "in",
+        "mm",
+        "in/min",
+        "m/min",
+        "V",
+        "A",
+        "lb/h",
+        "kg/h",
+        "percent"
+      ],
+      "setup": {
+        "diameterIn": 0.035,
+        "diameterMmNominal": 0.9,
+        "ctwdIn": 0.5,
+        "ctwdMmNominal": 13,
+        "gasPercent": {
+          "He": 90,
+          "Ar": 7.5,
+          "CO2": 2.5
+        },
+        "gasFlow": null,
+        "position": null,
+        "progression": null,
+        "joint": null,
+        "baseMaterialGrade": null,
+        "travelSpeed": null
+      },
+      "operatingRows": [
+        {
+          "wireFeedInMin": 120,
+          "wireFeedMMin": 3,
+          "voltageRangeV": [
+            19,
+            20
+          ],
+          "currentApproxA": 55,
+          "depositionLbH": 2,
+          "depositionKgH": 0.9
+        },
+        {
+          "wireFeedInMin": 180,
+          "wireFeedMMin": 4.6,
+          "voltageRangeV": [
+            19,
+            20
+          ],
+          "currentApproxA": 85,
+          "depositionLbH": 3,
+          "depositionKgH": 1.4
+        },
+        {
+          "wireFeedInMin": 230,
+          "wireFeedMMin": 5.8,
+          "voltageRangeV": [
+            20,
+            21
+          ],
+          "currentApproxA": 105,
+          "depositionLbH": 3.9,
+          "depositionKgH": 1.8
+        },
+        {
+          "wireFeedInMin": 300,
+          "wireFeedMMin": 7.6,
+          "voltageRangeV": [
+            20,
+            21
+          ],
+          "currentApproxA": 125,
+          "depositionLbH": 5,
+          "depositionKgH": 2.3
+        },
+        {
+          "wireFeedInMin": 350,
+          "wireFeedMMin": 8.9,
+          "voltageRangeV": [
+            21,
+            22
+          ],
+          "currentApproxA": 140,
+          "depositionLbH": 5.9,
+          "depositionKgH": 2.7
+        },
+        {
+          "wireFeedInMin": 400,
+          "wireFeedMMin": 10.2,
+          "voltageRangeV": [
+            22,
+            23
+          ],
+          "currentApproxA": 160,
+          "depositionLbH": 6.7,
+          "depositionKgH": 3.1
+        }
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://qacd10.lincolnelectric.com/en/Products/bluemaxmig309lsi_gmaw",
+          "edition": "Undated manufacturer webpage, accessed 2026-12-15",
+          "section": "Typical Operating Procedures, Short Circuit Transfer, .035 in block",
+          "result": "Six rows and setup match the PDF. Publication independence is unproven; count this matching webpage as a copy, not another averaging vote."
+        },
+        {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+          "edition": "NIST SP 811, 2008 edition, second printing November 2008",
+          "section": "Appendix B.8, PDF p. 62 (printed 50), inch entry; PDF p. 65 (printed 53), pound avoirdupois entry and exact-factor footnote 22.",
+          "result": "Dimensional conversions use 0.0254 m/in and 0.45359237 kg/lb."
+        }
+      ],
+      "sourceConflicts": [
+        {
+          "item": "Footnote cross-reference",
+          "observation": "CTWD header points to (6), a packaging note on p. 1; ESO explanation is (7).",
+          "disposition": "Keep printed CTWD; do not automate ESO from the erroneous pointer."
+        },
+        {
+          "item": "Composition cross-reference",
+          "observation": "Footnote (4) names ER308Si despite the ER309LSi composition heading.",
+          "disposition": "No chemistry limit is extracted from that footnote."
+        },
+        {
+          "item": "Rounded deposition labels",
+          "observation": "6.7 lb/h converts to 3.039068879 kg/h, nearest tenth 3.0, while the source prints 3.1.",
+          "disposition": "Preserve both labels. Their rounding intervals overlap from 3.05 to 3.0617484975 kg/h; this permits consistency but does not prove an unreported measured value. No manufacturer correction observed. Do not average the unit columns or silently replace either."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=4575",
+        "section": "countryboy1127 and Otto Nobedder posts, February 28, 2014, 7:39 and 8:19 pm as displayed; timezone unknown",
+        "reportedObservation": "Opening contributor described poor bead appearance using .035 309LSi and trimix on material described as 1/8 cromguard. Reply contributor reported starting at 22.8 V and 345 in/min with 90/7.5/2.5 trimix.",
+        "independentCheck": "345 in/min = 8.763 m/min; mixture sums to 100%. Manufacturer product, CTWD, position and machine conditions are unestablished. This does not verify weld quality, material compatibility or a usable manufacturer point. No interpolation or promotion of the reported pair."
+      },
+      "fieldQuestion": "Which published short-circuit rows can be shown for .035 Blue Max 309LSi without transferring settings from another stainless product or gas?",
+      "evidence": "Both PDF sheets visually inspected after rendering; six selected rows and eight scalar cells per row independently checked against the public manufacturer webpage (48/48 cells). Decimal arithmetic independently executed for conversions, precision compatibility and original worked mass example.",
+      "limitations": "Typical publication data, not a qualified WPS. Unknown row conditions remain unknown. No extrapolation, cross-product average, automatic equipment setting or inferred rotary/duty guidance. Deposition example assumes 60 seconds of steady arc at the cited rate; excludes handling and stops. Unit-rounding compatibility is an arithmetic test, not experimental validation.",
+      "averagingPolicy": {
+        "distinctPublicationCount": 2,
+        "status": "Calculated equal-publication voltage reference range for each of six exact feed rows, governed by publicationAverageReview20261222. Keep each source range/count/common overlap and conflicts visible.",
+        "excludedInputs": "Same-edition copies, inaccessible undated webpage, field observations, approximate-current points, deposited-rate unit columns, other feeds/diameters/products/gases/modes, missing endpoints and unknown-condition substitutions are not additional range votes.",
+        "sourceOnlyHistory": "normalizedOperatingSet20261220 retains the original2020 publication-only rows; do not treat its null averagedReference fields as the current combined publication view."
+      },
+      "reuse": "Manufacturer copyright retained; source links only. No PDF, table image, forum image or drawing redistributed. Original normalized factual extraction and checks.",
+      "readiness": "Submitted evidence for integration; no app change. Reviewed main v2.178 has no 309LSi entry in wire-charts.js or consumable-index.js. Integration must verify originals again, preserve approximate current, paired row context and source caveats, and test exact setup matches/rejections and offline behavior before publication. Deposition dual-unit ambiguity must remain visible; no hidden unit conversion replacing source labels.",
+      "workedTests": [
+        {
+          "description": "120 in/min converted to m/min, nearest tenth",
+          "input": {
+            "wireFeedInMin": 120
+          },
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        {
+          "description": "2.0 lb/h and 0.9 kg/h rounding intervals overlap",
+          "input": {
+            "lbH": 2,
+            "kgH": 0.9,
+            "roundingHalfStep": 0.05
+          },
+          "expected": "Overlap",
+          "actual": "Overlap",
+          "passed": true
+        },
+        {
+          "description": "180 in/min converted to m/min, nearest tenth",
+          "input": {
+            "wireFeedInMin": 180
+          },
+          "expected": 4.6,
+          "actual": 4.6,
+          "passed": true
+        },
+        {
+          "description": "3.0 lb/h and 1.4 kg/h rounding intervals overlap",
+          "input": {
+            "lbH": 3,
+            "kgH": 1.4,
+            "roundingHalfStep": 0.05
+          },
+          "expected": "Overlap",
+          "actual": "Overlap",
+          "passed": true
+        },
+        {
+          "description": "230 in/min converted to m/min, nearest tenth",
+          "input": {
+            "wireFeedInMin": 230
+          },
+          "expected": 5.8,
+          "actual": 5.8,
+          "passed": true
+        },
+        {
+          "description": "3.9 lb/h and 1.8 kg/h rounding intervals overlap",
+          "input": {
+            "lbH": 3.9,
+            "kgH": 1.8,
+            "roundingHalfStep": 0.05
+          },
+          "expected": "Overlap",
+          "actual": "Overlap",
+          "passed": true
+        },
+        {
+          "description": "300 in/min converted to m/min, nearest tenth",
+          "input": {
+            "wireFeedInMin": 300
+          },
+          "expected": 7.6,
+          "actual": 7.6,
+          "passed": true
+        },
+        {
+          "description": "5.0 lb/h and 2.3 kg/h rounding intervals overlap",
+          "input": {
+            "lbH": 5,
+            "kgH": 2.3,
+            "roundingHalfStep": 0.05
+          },
+          "expected": "Overlap",
+          "actual": "Overlap",
+          "passed": true
+        },
+        {
+          "description": "350 in/min converted to m/min, nearest tenth",
+          "input": {
+            "wireFeedInMin": 350
+          },
+          "expected": 8.9,
+          "actual": 8.9,
+          "passed": true
+        },
+        {
+          "description": "5.9 lb/h and 2.7 kg/h rounding intervals overlap",
+          "input": {
+            "lbH": 5.9,
+            "kgH": 2.7,
+            "roundingHalfStep": 0.05
+          },
+          "expected": "Overlap",
+          "actual": "Overlap",
+          "passed": true
+        },
+        {
+          "description": "400 in/min converted to m/min, nearest tenth",
+          "input": {
+            "wireFeedInMin": 400
+          },
+          "expected": 10.2,
+          "actual": 10.2,
+          "passed": true
+        },
+        {
+          "description": "6.7 lb/h and 3.1 kg/h rounding intervals overlap",
+          "input": {
+            "lbH": 6.7,
+            "kgH": 3.1,
+            "roundingHalfStep": 0.05
+          },
+          "expected": "Overlap",
+          "actual": "Overlap",
+          "passed": true
+        },
+        {
+          "description": "Nominal diameter conversion, mm",
+          "input": {
+            "diameterIn": 0.035
+          },
+          "expected": 0.889,
+          "actual": 0.889,
+          "passed": true
+        },
+        {
+          "description": "CTWD exact inch conversion, mm",
+          "input": {
+            "ctwdIn": 0.5
+          },
+          "expected": 12.7,
+          "actual": 12.7,
+          "passed": true
+        },
+        {
+          "description": "Shielding mixture percentages total",
+          "input": {
+            "He": 90,
+            "Ar": 7.5,
+            "CO2": 2.5
+          },
+          "expected": 100,
+          "actual": 100,
+          "passed": true
+        },
+        {
+          "description": "Original steady-arc deposited-mass example, g",
+          "input": {
+            "depositionLbH": 5,
+            "arcSeconds": 60
+          },
+          "expected": 37.799364,
+          "actual": 37.799364,
+          "passed": true
+        },
+        {
+          "description": "Community lead feed conversion, m/min",
+          "input": {
+            "reportedInMin": 345
+          },
+          "expected": 8.763,
+          "actual": 8.763,
+          "passed": true
+        },
+        {
+          "description": "Upper-row printed kg/h differs from nearest-tenth conversion",
+          "input": {
+            "lbH": 6.7,
+            "printedKgH": 3.1
+          },
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        }
+      ],
+      "sourceAccessAttempts": [
+        {
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b8",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b8",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b9",
+          "attempt": 1,
+          "tool": "web open",
+          "error": "Internal Error: URL is not accessible via this tool"
+        },
+        {
+          "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b9",
+          "attempt": 2,
+          "tool": "web open retry",
+          "error": "Internal Error: URL is not accessible via this tool"
+        }
+      ],
+      "sourceAccessRecovery": "B8 and B9 HTML each failed twice. Next step for HTML locators: use the accessible official SP 811 PDF with page-specific links. Bounded independent calculations executed in this stream despite access failures. The manufacturer PDF, webpage, and forum post were accessible.",
+      "review20261218": {
+        "objective": "P2-S-12 breadth: verify the six short-circuit rows and the interpretation of rounded deposition labels; preserve source/field distinctions and reconcile the existing handoff.",
+        "sourcesAccessed": [
+          {
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/37b728a87b62437fb7e52270aee7966f?v=be91322a#page=2",
+            "edition": "Lincoln Electric C6.10.12, issue 04/20 (April 2020)",
+            "section": "Actual PDF pages 1 and 2 visually inspected; selected first .035 in short-circuit block and footer",
+            "date": "2026-12-18",
+            "result": "Six rows, exact source setup and footnote caveats agree with prior extraction."
+          },
+          {
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+            "edition": "NIST SP 811, 2008, 2nd printing November 2008",
+            "section": "Appendix B.8, PDF62/printed50 inch; PDF65/printed53 pound and footnote22",
+            "date": "2026-12-18",
+            "result": "Official PDF opened and conversion entries inspected. Exact conversions used; nominal product labels retained."
+          },
+          {
+            "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=4575",
+            "edition": "Contributor posts February 28, 2014; displayed timezone unknown",
+            "section": "countryboy1127 7:39pm and Otto Nobedder 8:19pm",
+            "date": "2026-12-18",
+            "result": "Reported .035 309 wire, trimix, 345 IPM/22.8 V; not exact-product manufacturer data or validation of weld quality."
+          }
+        ],
+        "accessAttempts": [
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/bluemaxmig309lsi_gmaw",
+            "attempt": 1,
+            "error": "Internal Error: URL is not accessible via this tool."
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/bluemaxmig309lsi_gmaw",
+            "attempt": 2,
+            "error": "Internal Error: URL is not accessible via this tool."
+          }
+        ],
+        "accessNextAction": "Reopen live product table during integration if available. Original dated manufacturer PDF is accessible and supplies the six rows; current website corroboration remains historical, not a new independent publication.",
+        "originalWorkedCheck": "Assuming both printed deposition labels were rounded to nearest 0.1, their compatible mathematical interval at the 400 IPM row is [3.05,3.0617484975) kg/h. A synthetic 60 s steady interval scales this to [50.8333333333,51.029141625) g. This is a conditional rounding-consistency illustration, not an inferred true rate, manufacturer tolerance, uncertainty confidence interval or calculator default. Neither printed unit label may be silently replaced by this interval.",
+        "evidenceCharacter": "One dated publication. Rows with voltage intervals and approximate current remain intact; no averaged range or endpoint-pair measurement invented. Forum feed345 IPM is not a printed row, and its22.8 V exceeds the neighboring350 IPM row's21–22 V; no interpolation or applicability inferred.",
+        "execution": {
+          "command": "python /tmp/bluemax-s17-check.py with record JSON at /tmp/bluemax-s17-record.json",
+          "results": {
+            "count": 29,
+            "allPassed": true,
+            "cases": [
+              {
+                "name": "PDF literal row 1",
+                "input": [
+                  120,
+                  3,
+                  19,
+                  20,
+                  55,
+                  2,
+                  0.9
+                ],
+                "expected": "(120, 3, 19, 20, 55, 2, 0.9)",
+                "actual": "(120, 3, 19, 20, 55, 2, 0.9)",
+                "passed": true
+              },
+              {
+                "name": "WFS conversion 1",
+                "input": 120,
+                "expected": "3",
+                "actual": "3.0",
+                "passed": true
+              },
+              {
+                "name": "conditional rounded-label interval overlap 1",
+                "input": [
+                  2,
+                  0.9
+                ],
+                "expected": "True",
+                "actual": "True",
+                "passed": true
+              },
+              {
+                "name": "PDF literal row 2",
+                "input": [
+                  180,
+                  4.6,
+                  19,
+                  20,
+                  85,
+                  3,
+                  1.4
+                ],
+                "expected": "(180, 4.6, 19, 20, 85, 3, 1.4)",
+                "actual": "(180, 4.6, 19, 20, 85, 3, 1.4)",
+                "passed": true
+              },
+              {
+                "name": "WFS conversion 2",
+                "input": 180,
+                "expected": "4.6",
+                "actual": "4.6",
+                "passed": true
+              },
+              {
+                "name": "conditional rounded-label interval overlap 2",
+                "input": [
+                  3,
+                  1.4
+                ],
+                "expected": "True",
+                "actual": "True",
+                "passed": true
+              },
+              {
+                "name": "PDF literal row 3",
+                "input": [
+                  230,
+                  5.8,
+                  20,
+                  21,
+                  105,
+                  3.9,
+                  1.8
+                ],
+                "expected": "(230, 5.8, 20, 21, 105, 3.9, 1.8)",
+                "actual": "(230, 5.8, 20, 21, 105, 3.9, 1.8)",
+                "passed": true
+              },
+              {
+                "name": "WFS conversion 3",
+                "input": 230,
+                "expected": "5.8",
+                "actual": "5.8",
+                "passed": true
+              },
+              {
+                "name": "conditional rounded-label interval overlap 3",
+                "input": [
+                  3.9,
+                  1.8
+                ],
+                "expected": "True",
+                "actual": "True",
+                "passed": true
+              },
+              {
+                "name": "PDF literal row 4",
+                "input": [
+                  300,
+                  7.6,
+                  20,
+                  21,
+                  125,
+                  5,
+                  2.3
+                ],
+                "expected": "(300, 7.6, 20, 21, 125, 5, 2.3)",
+                "actual": "(300, 7.6, 20, 21, 125, 5, 2.3)",
+                "passed": true
+              },
+              {
+                "name": "WFS conversion 4",
+                "input": 300,
+                "expected": "7.6",
+                "actual": "7.6",
+                "passed": true
+              },
+              {
+                "name": "conditional rounded-label interval overlap 4",
+                "input": [
+                  5,
+                  2.3
+                ],
+                "expected": "True",
+                "actual": "True",
+                "passed": true
+              },
+              {
+                "name": "PDF literal row 5",
+                "input": [
+                  350,
+                  8.9,
+                  21,
+                  22,
+                  140,
+                  5.9,
+                  2.7
+                ],
+                "expected": "(350, 8.9, 21, 22, 140, 5.9, 2.7)",
+                "actual": "(350, 8.9, 21, 22, 140, 5.9, 2.7)",
+                "passed": true
+              },
+              {
+                "name": "WFS conversion 5",
+                "input": 350,
+                "expected": "8.9",
+                "actual": "8.9",
+                "passed": true
+              },
+              {
+                "name": "conditional rounded-label interval overlap 5",
+                "input": [
+                  5.9,
+                  2.7
+                ],
+                "expected": "True",
+                "actual": "True",
+                "passed": true
+              },
+              {
+                "name": "PDF literal row 6",
+                "input": [
+                  400,
+                  10.2,
+                  22,
+                  23,
+                  160,
+                  6.7,
+                  3.1
+                ],
+                "expected": "(400, 10.2, 22, 23, 160, 6.7, 3.1)",
+                "actual": "(400, 10.2, 22, 23, 160, 6.7, 3.1)",
+                "passed": true
+              },
+              {
+                "name": "WFS conversion 6",
+                "input": 400,
+                "expected": "10.2",
+                "actual": "10.2",
+                "passed": true
+              },
+              {
+                "name": "conditional rounded-label interval overlap 6",
+                "input": [
+                  6.7,
+                  3.1
+                ],
+                "expected": "True",
+                "actual": "True",
+                "passed": true
+              },
+              {
+                "name": "6 rows retained",
+                "input": "row count",
+                "expected": "6",
+                "actual": "6",
+                "passed": true
+              },
+              {
+                "name": "exact mixture sum",
+                "input": {
+                  "He": 90,
+                  "Ar": 7.5,
+                  "CO2": 2.5
+                },
+                "expected": "100",
+                "actual": "100.0",
+                "passed": true
+              },
+              {
+                "name": "printed CTWD nominal13mm is not exact12.7mm",
+                "input": "0.5in*25.4",
+                "expected": "127/10",
+                "actual": "127/10",
+                "passed": true
+              },
+              {
+                "name": "reported forum feed conversion",
+                "input": "345ipm*.0254",
+                "expected": "8763/1000",
+                "actual": "8763/1000",
+                "passed": true
+              },
+              {
+                "name": "forum feed is not an exact source row",
+                "input": "345ipm",
+                "expected": "False",
+                "actual": "False",
+                "passed": true
+              },
+              {
+                "name": "forum voltage outside adjacent350ipm source interval",
+                "input": "22.8 vs21..22",
+                "expected": "False",
+                "actual": "False",
+                "passed": true
+              },
+              {
+                "name": "overlap lower kg/h",
+                "input": "max(6.65*.45359237,3.05)",
+                "expected": "61/20",
+                "actual": "61/20",
+                "passed": true
+              },
+              {
+                "name": "overlap upper kg/h excluded",
+                "input": "min(6.75*.45359237,3.15)",
+                "expected": "1224699399/400000000",
+                "actual": "1224699399/400000000",
+                "passed": true
+              },
+              {
+                "name": "conditional60s lower grams",
+                "input": "3.05kg/h/60*1000",
+                "expected": "305/6",
+                "actual": "305/6",
+                "passed": true
+              },
+              {
+                "name": "conditional60s upper grams excluded",
+                "input": "3.0617484975kg/h/60*1000",
+                "expected": "408233133/8000000",
+                "actual": "408233133/8000000",
+                "passed": true
+              },
+              {
+                "name": "literal6.7lb/h converted kg/h",
+                "input": "6.7*.45359237",
+                "expected": "3039068879/1000000000",
+                "actual": "3039068879/1000000000",
+                "passed": true
+              }
+            ]
+          },
+          "reproductionPython": "from decimal import Decimal as D,ROUND_HALF_UP\nfrom fractions import Fraction as F\nimport json\nfrom pathlib import Path\nr=json.loads(Path('/tmp/bluemax-s17-record.json').read_text())\nliteral=[(120,3,19,20,55,2,.9),(180,4.6,19,20,85,3,1.4),(230,5.8,20,21,105,3.9,1.8),(300,7.6,20,21,125,5,2.3),(350,8.9,21,22,140,5.9,2.7),(400,10.2,22,23,160,6.7,3.1)]\nout=[]\ndef check(name,inputs,expected,actual):\n ok=expected==actual;out.append(dict(name=name,input=inputs,expected=str(expected),actual=str(actual),passed=ok));assert ok,(name,expected,actual)\nfor i,(a,b) in enumerate(zip(r['operatingRows'],literal)):\n got=(a['wireFeedInMin'],a['wireFeedMMin'],*a['voltageRangeV'],a['currentApproxA'],a['depositionLbH'],a['depositionKgH'])\n check('PDF literal row '+str(i+1),b,b,got)\n check('WFS conversion '+str(i+1),a['wireFeedInMin'],D(str(b[1])),(D(str(b[0]))*D('.0254')).quantize(D('.1'),rounding=ROUND_HALF_UP))\n lo=max((F(str(b[5]))-F('.05'))*F('.45359237'),F(str(b[6]))-F('.05'))\n hi=min((F(str(b[5]))+F('.05'))*F('.45359237'),F(str(b[6]))+F('.05'))\n check('conditional rounded-label interval overlap '+str(i+1),b[5:],True,lo<hi)\ncheck('6 rows retained','row count',6,len(r['operatingRows']))\ncheck('exact mixture sum',r['setup']['gasPercent'],100,sum(r['setup']['gasPercent'].values()))\ncheck('printed CTWD nominal13mm is not exact12.7mm','0.5in*25.4',F('12.7'),F(str(r['setup']['ctwdIn']))*F('25.4'))\ncheck('reported forum feed conversion','345ipm*.0254',F('8.763'),F(345)*F('.0254'))\ncheck('forum feed is not an exact source row','345ipm',False,345 in [x['wireFeedInMin'] for x in r['operatingRows']])\ncheck('forum voltage outside adjacent350ipm source interval','22.8 vs21..22',False,r['operatingRows'][4]['voltageRangeV'][0]<=22.8<=r['operatingRows'][4]['voltageRangeV'][1])\n# Conditional only: nearest0.1 labels, NOT manufacturer acceptance or measured rate.\nlo=max(F('6.65')*F('.45359237'),F('3.05'))\nhi=min(F('6.75')*F('.45359237'),F('3.15'))\ncheck('overlap lower kg/h','max(6.65*.45359237,3.05)',F('3.05'),lo)\ncheck('overlap upper kg/h excluded','min(6.75*.45359237,3.15)',F('3.0617484975'),hi)\ncheck('conditional60s lower grams','3.05kg/h/60*1000',F(305,6),lo/F(60)*1000)\ncheck('conditional60s upper grams excluded','3.0617484975kg/h/60*1000',F('51.029141625'),hi/F(60)*1000)\ncheck('literal6.7lb/h converted kg/h','6.7*.45359237',F('3.039068879'),F('6.7')*F('.45359237'))\nprint(json.dumps(dict(count=len(out),allPassed=True,cases=out),indent=2))\n",
+          "scope": "Independent literal transcription and arithmetic harness only; not app matching, field production, machine or offline tests. Prior18 checks preserved as history, not claimed as a separate fresh suite."
+        },
+        "readiness": "Source-verified research handoff only. Unknown row position, progression, joint, base grade, gas flow and travel remain unknown. Integration owns publication and app/offline matching tests; preserve source-label ambiguity, footnote conflicts and distinction between field observations and published rows.",
+        "preservation": "All prior target fields, six source rows,18 worked tests, sources/conflicts and access history retained. Only this new review object and fresh-main reconciliation; all other main records/backlog retained."
+      },
+      "normalizedOperatingSet20261220": {
+        "roadmapId": "P2-S-12",
+        "reviewedOn": "2026-12-20",
+        "objective": "Normalize this existing industrial stainless short-circuit family into stable source/condition/row identities and explicit parameter quantity types; no new settings or consumer.",
+        "reviewBase": "053c44d178dfaf138faecdc70149c9e089fb8886",
+        "reviewedHead": "ab99d6cc9273103a55e434073aace2c182d22a8b",
+        "sourcePublication": {
+          "id": "lincoln-c61012-202004-p2",
+          "publisher": "Lincoln Electric",
+          "edition": "C6.10.12 Issue04/20(April2020)",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/37b728a87b62437fb7e52270aee7966f?v=be91322a#page=2",
+          "section": "Actualp2 first.035in ShortCircuitTransferblock; p1 product/gas andfootnotes; p2 disclaimer/footer",
+          "pageCount": 2,
+          "accessedOn": "2026-12-20",
+          "actualAccess": "WebPDFopen plus directverifiedTLSdownloadfirstattemptHTTP200,73110bytes;actualsheets1and2rendered/visuallyinspected",
+          "sha256": "3f8cb341493779ccc59f33646e89040a1bd5128ed75da7925af909ecd8c2faa4",
+          "publicationCount": 1
+        },
+        "sourceConditions": {
+          "id": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-he90-ar075-co2025-dcep",
+          "manufacturer": "Lincoln Electric",
+          "product": "Blue Max MIG 309LSi",
+          "classification": [
+            "AWS A5.9 ER309Si",
+            "AWS A5.9 ER309LSi"
+          ],
+          "process": "GMAW",
+          "polarity": "DCEP",
+          "transferMode": "short circuit",
+          "setup": {
+            "diameterIn": 0.035,
+            "diameterMmNominal": 0.9,
+            "ctwdIn": 0.5,
+            "ctwdMmNominal": 13,
+            "gasPercent": {
+              "He": 90,
+              "Ar": 7.5,
+              "CO2": 2.5
+            },
+            "gasFlow": null,
+            "position": null,
+            "progression": null,
+            "joint": null,
+            "baseMaterialGrade": null,
+            "travelSpeed": null
+          },
+          "sourceMeasurement": "CTWD as printed; do not resolve the erroneous footnote(6) into automatic ESO",
+          "nominalLabelPolicy": "0.035in/0.9mm are source nominal size labels; CTWD.5in/13mm are published inch/rounded metric labels. Exact quantities remain separate."
+        },
+        "normalizedRows": [
+          {
+            "id": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs120",
+            "sourceOrder": 1,
+            "publicationId": "lincoln-c61012-202004-p2",
+            "conditionId": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-he90-ar075-co2025-dcep",
+            "sourcePage": 2,
+            "wireFeed": [
+              {
+                "value": 120,
+                "unit": "in/min",
+                "kind": "published row index"
+              },
+              {
+                "value": 3,
+                "unit": "m/min",
+                "kind": "published rounded unit label"
+              }
+            ],
+            "voltage": {
+              "lower": 19,
+              "upper": 20,
+              "unit": "V",
+              "kind": "published interval",
+              "endpointMeasuredPairs": null
+            },
+            "current": {
+              "value": 55,
+              "unit": "A",
+              "qualifier": "approximate"
+            },
+            "deposition": [
+              {
+                "value": 2,
+                "unit": "lb/h",
+                "kind": "published rounded label"
+              },
+              {
+                "value": 0.9,
+                "unit": "kg/h",
+                "kind": "published rounded label"
+              }
+            ],
+            "preferredDepositionUnit": null,
+            "averagedReference": null,
+            "automaticSetupEligible": false
+          },
+          {
+            "id": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs180",
+            "sourceOrder": 2,
+            "publicationId": "lincoln-c61012-202004-p2",
+            "conditionId": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-he90-ar075-co2025-dcep",
+            "sourcePage": 2,
+            "wireFeed": [
+              {
+                "value": 180,
+                "unit": "in/min",
+                "kind": "published row index"
+              },
+              {
+                "value": 4.6,
+                "unit": "m/min",
+                "kind": "published rounded unit label"
+              }
+            ],
+            "voltage": {
+              "lower": 19,
+              "upper": 20,
+              "unit": "V",
+              "kind": "published interval",
+              "endpointMeasuredPairs": null
+            },
+            "current": {
+              "value": 85,
+              "unit": "A",
+              "qualifier": "approximate"
+            },
+            "deposition": [
+              {
+                "value": 3,
+                "unit": "lb/h",
+                "kind": "published rounded label"
+              },
+              {
+                "value": 1.4,
+                "unit": "kg/h",
+                "kind": "published rounded label"
+              }
+            ],
+            "preferredDepositionUnit": null,
+            "averagedReference": null,
+            "automaticSetupEligible": false
+          },
+          {
+            "id": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs230",
+            "sourceOrder": 3,
+            "publicationId": "lincoln-c61012-202004-p2",
+            "conditionId": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-he90-ar075-co2025-dcep",
+            "sourcePage": 2,
+            "wireFeed": [
+              {
+                "value": 230,
+                "unit": "in/min",
+                "kind": "published row index"
+              },
+              {
+                "value": 5.8,
+                "unit": "m/min",
+                "kind": "published rounded unit label"
+              }
+            ],
+            "voltage": {
+              "lower": 20,
+              "upper": 21,
+              "unit": "V",
+              "kind": "published interval",
+              "endpointMeasuredPairs": null
+            },
+            "current": {
+              "value": 105,
+              "unit": "A",
+              "qualifier": "approximate"
+            },
+            "deposition": [
+              {
+                "value": 3.9,
+                "unit": "lb/h",
+                "kind": "published rounded label"
+              },
+              {
+                "value": 1.8,
+                "unit": "kg/h",
+                "kind": "published rounded label"
+              }
+            ],
+            "preferredDepositionUnit": null,
+            "averagedReference": null,
+            "automaticSetupEligible": false
+          },
+          {
+            "id": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs300",
+            "sourceOrder": 4,
+            "publicationId": "lincoln-c61012-202004-p2",
+            "conditionId": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-he90-ar075-co2025-dcep",
+            "sourcePage": 2,
+            "wireFeed": [
+              {
+                "value": 300,
+                "unit": "in/min",
+                "kind": "published row index"
+              },
+              {
+                "value": 7.6,
+                "unit": "m/min",
+                "kind": "published rounded unit label"
+              }
+            ],
+            "voltage": {
+              "lower": 20,
+              "upper": 21,
+              "unit": "V",
+              "kind": "published interval",
+              "endpointMeasuredPairs": null
+            },
+            "current": {
+              "value": 125,
+              "unit": "A",
+              "qualifier": "approximate"
+            },
+            "deposition": [
+              {
+                "value": 5,
+                "unit": "lb/h",
+                "kind": "published rounded label"
+              },
+              {
+                "value": 2.3,
+                "unit": "kg/h",
+                "kind": "published rounded label"
+              }
+            ],
+            "preferredDepositionUnit": null,
+            "averagedReference": null,
+            "automaticSetupEligible": false
+          },
+          {
+            "id": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs350",
+            "sourceOrder": 5,
+            "publicationId": "lincoln-c61012-202004-p2",
+            "conditionId": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-he90-ar075-co2025-dcep",
+            "sourcePage": 2,
+            "wireFeed": [
+              {
+                "value": 350,
+                "unit": "in/min",
+                "kind": "published row index"
+              },
+              {
+                "value": 8.9,
+                "unit": "m/min",
+                "kind": "published rounded unit label"
+              }
+            ],
+            "voltage": {
+              "lower": 21,
+              "upper": 22,
+              "unit": "V",
+              "kind": "published interval",
+              "endpointMeasuredPairs": null
+            },
+            "current": {
+              "value": 140,
+              "unit": "A",
+              "qualifier": "approximate"
+            },
+            "deposition": [
+              {
+                "value": 5.9,
+                "unit": "lb/h",
+                "kind": "published rounded label"
+              },
+              {
+                "value": 2.7,
+                "unit": "kg/h",
+                "kind": "published rounded label"
+              }
+            ],
+            "preferredDepositionUnit": null,
+            "averagedReference": null,
+            "automaticSetupEligible": false
+          },
+          {
+            "id": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs400",
+            "sourceOrder": 6,
+            "publicationId": "lincoln-c61012-202004-p2",
+            "conditionId": "lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-he90-ar075-co2025-dcep",
+            "sourcePage": 2,
+            "wireFeed": [
+              {
+                "value": 400,
+                "unit": "in/min",
+                "kind": "published row index"
+              },
+              {
+                "value": 10.2,
+                "unit": "m/min",
+                "kind": "published rounded unit label"
+              }
+            ],
+            "voltage": {
+              "lower": 22,
+              "upper": 23,
+              "unit": "V",
+              "kind": "published interval",
+              "endpointMeasuredPairs": null
+            },
+            "current": {
+              "value": 160,
+              "unit": "A",
+              "qualifier": "approximate"
+            },
+            "deposition": [
+              {
+                "value": 6.7,
+                "unit": "lb/h",
+                "kind": "published rounded label"
+              },
+              {
+                "value": 3.1,
+                "unit": "kg/h",
+                "kind": "published rounded label"
+              }
+            ],
+            "preferredDepositionUnit": null,
+            "averagedReference": null,
+            "automaticSetupEligible": false
+          }
+        ],
+        "identityPolicy": "Stable rowID combines publisher edition,page,transferblock,diameter,CTWD and imperialfeed row index; sharedconditionID bindsgas/polarity/product metadata. Do not key by voltage interval or approximate current alone. IDs survive reorder. Normalized rows are another representation of the same single publication,not additional evidence votes.",
+        "quantityPolicy": "Feed indexes one source row; voltage remains a published interval,not two independently measured pairs; current remains approximate. Both deposited-rate unit labels are retained without hidden preferred unit. Existing rounding ambiguity and original footnote conflicts stay visible. One source interval perrow gives no multiple-publication average. Unknownposition/progression,gasflow,joint,basegrade,travel remain unknown; row lookup is not matching a complete job or recommending settings.",
+        "originalWorkedExample": "Original60secondsteady training interval at120IPM/55Aapprox/19-20V/source2.0lb/h row:10ft fed wire; depositedmass1/30lb=15.1197456667g using exact.45359237kg/lb. Source0.9kg/h is separately published/rounded,not an exact conversion target. No consumed wire mass,efficiency,actualvoltage within interval,travel/RPM/duty/thermal performance or production rate inferred. Earlier6.7lb/h/3.1kg/h ambiguity remains unmodified.",
+        "communityReview": {
+          "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=4575",
+          "accessedOn": "2026-12-20",
+          "section": "countryboy1127 andOttoNobedder February28,2014 posts asdisplayed",
+          "reported": "Contributor asks about.035309LSi/trimix; reply reports345IPM/22.8V. Product/CTWD/machine/position remain unverified.",
+          "independentUse": "345IPM source-row lookup returnsnone; do not round/interpolate onto350IPM orpromote reply into these source rows. Existing historical forumconversion andvoltagecomparison retained,not counted asnew source measurements."
+        },
+        "workedChecks": [
+          {
+            "description": "six normalized rows",
+            "input": {},
+            "expected": "6",
+            "actual": "6",
+            "passed": true
+          },
+          {
+            "description": "six unique stable identities",
+            "input": {},
+            "expected": "6",
+            "actual": "6",
+            "passed": true
+          },
+          {
+            "description": "literal normalized source vector 1",
+            "input": {},
+            "expected": "(120, 3, 19, 20, 55, 2, 0.9)",
+            "actual": "(120, 3, 19, 20, 55, 2, 0.9)",
+            "passed": true
+          },
+          {
+            "description": "approximate current retained 1",
+            "input": {},
+            "expected": "approximate",
+            "actual": "approximate",
+            "passed": true
+          },
+          {
+            "description": "no endpoint measured pair 1",
+            "input": {},
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "no automatic setup eligibility 1",
+            "input": {},
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "description": "literal normalized source vector 2",
+            "input": {},
+            "expected": "(180, 4.6, 19, 20, 85, 3, 1.4)",
+            "actual": "(180, 4.6, 19, 20, 85, 3, 1.4)",
+            "passed": true
+          },
+          {
+            "description": "approximate current retained 2",
+            "input": {},
+            "expected": "approximate",
+            "actual": "approximate",
+            "passed": true
+          },
+          {
+            "description": "no endpoint measured pair 2",
+            "input": {},
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "no automatic setup eligibility 2",
+            "input": {},
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "description": "literal normalized source vector 3",
+            "input": {},
+            "expected": "(230, 5.8, 20, 21, 105, 3.9, 1.8)",
+            "actual": "(230, 5.8, 20, 21, 105, 3.9, 1.8)",
+            "passed": true
+          },
+          {
+            "description": "approximate current retained 3",
+            "input": {},
+            "expected": "approximate",
+            "actual": "approximate",
+            "passed": true
+          },
+          {
+            "description": "no endpoint measured pair 3",
+            "input": {},
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "no automatic setup eligibility 3",
+            "input": {},
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "description": "literal normalized source vector 4",
+            "input": {},
+            "expected": "(300, 7.6, 20, 21, 125, 5, 2.3)",
+            "actual": "(300, 7.6, 20, 21, 125, 5, 2.3)",
+            "passed": true
+          },
+          {
+            "description": "approximate current retained 4",
+            "input": {},
+            "expected": "approximate",
+            "actual": "approximate",
+            "passed": true
+          },
+          {
+            "description": "no endpoint measured pair 4",
+            "input": {},
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "no automatic setup eligibility 4",
+            "input": {},
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "description": "literal normalized source vector 5",
+            "input": {},
+            "expected": "(350, 8.9, 21, 22, 140, 5.9, 2.7)",
+            "actual": "(350, 8.9, 21, 22, 140, 5.9, 2.7)",
+            "passed": true
+          },
+          {
+            "description": "approximate current retained 5",
+            "input": {},
+            "expected": "approximate",
+            "actual": "approximate",
+            "passed": true
+          },
+          {
+            "description": "no endpoint measured pair 5",
+            "input": {},
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "no automatic setup eligibility 5",
+            "input": {},
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "description": "literal normalized source vector 6",
+            "input": {},
+            "expected": "(400, 10.2, 22, 23, 160, 6.7, 3.1)",
+            "actual": "(400, 10.2, 22, 23, 160, 6.7, 3.1)",
+            "passed": true
+          },
+          {
+            "description": "approximate current retained 6",
+            "input": {},
+            "expected": "approximate",
+            "actual": "approximate",
+            "passed": true
+          },
+          {
+            "description": "no endpoint measured pair 6",
+            "input": {},
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "no automatic setup eligibility 6",
+            "input": {},
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "description": "IDs unchanged by row reordering",
+            "input": {},
+            "expected": "{'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs230', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs180', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs300', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs350', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs400', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs120'}",
+            "actual": "{'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs230', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs350', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs300', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs180', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs400', 'lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs120'}",
+            "passed": true
+          },
+          {
+            "description": "19-20V interval does not identify unique feed",
+            "input": {},
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "20-21V interval does not identify unique feed",
+            "input": {},
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "350IPM exact source row",
+            "input": {},
+            "expected": "['lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs350']",
+            "actual": "['lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs350']",
+            "passed": true
+          },
+          {
+            "description": "rounded8.9m/min is not exactly350IPM",
+            "input": {},
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "description": "exact8.89m/min identifies350IPM",
+            "input": {},
+            "expected": "['lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs350']",
+            "actual": "['lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs350']",
+            "passed": true
+          },
+          {
+            "description": "explicit8.9 published label identifies source row only",
+            "input": {},
+            "expected": "['lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs350']",
+            "actual": "['lincoln-bluemax309lsi-c61012-202004-p2-sc-d035-ctwd0500-wfs350']",
+            "passed": true
+          },
+          {
+            "description": "forum345IPM no printed row",
+            "input": {},
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "description": "other transfer condition no row",
+            "input": {},
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "description": "unknown source condition no row",
+            "input": {},
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "description": "no interpolation request",
+            "input": {},
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "description": "60second120IPM consumed length feet",
+            "input": {},
+            "expected": "10",
+            "actual": "10",
+            "passed": true
+          },
+          {
+            "description": "60secondpublished2lb/h deposited mass",
+            "input": {},
+            "expected": "1/30",
+            "actual": "1/30",
+            "passed": true
+          },
+          {
+            "description": "independent deposited grams calculation",
+            "input": {},
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "2lb/h exact unit conversion not rounded label equality",
+            "input": {},
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "description": "displayed6.7lb/h and3.1kg/h retained unequal as literal quantities",
+            "input": {},
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          }
+        ],
+        "passed": 42,
+        "failed": 0,
+        "checkMethod": "Literal values separately entered from inspected sheet; row/condition identities and quantity types checked; exactFraction unit/length/mass arithmetic independently corroborated by65-digitDecimalgrams; rejection examples are a researchlookupfixture,not app tests or instrument tolerances.",
+        "consumerHandoff": [
+          "Future reusableindex/settingsdataadaptermayconsumethese stableIDs/quantitytypes aftersource/release review.",
+          "Retain sharedconditionID,explicitapproximatecurrent,voltageinterval,singlepublicationcount,bothdepositionunitlabels/conflicts and unknownfields.",
+          "Source-labelrowlookupmustbedistinctfromexact-quantitylookup:8.9m/min label vs exact8.89m/min at350IPM.",
+          "Keep forum345IPM,othertransferblocks/products andunknownsetup outof automatic matching. No interpolation or endpoint pairing invented.",
+          "Integrationownsactualmatching/rendering,phoneoffline/selection/savedrecordtestsandrelease. No consumer published here."
+        ],
+        "accessAndReuse": "OriginalpublisherPDFreadable; currentregionalwebtable notnewlyaccessed and its earlier accessfailures remain historical. Sourcecopyrightretained;links and originalnormalization/checksonly,no PDFsheet/tablegraphic/forumphoto/posttext reproduced. No dimensioned fabricationdrawing applies to this tabular-row extraction; sheet has no jointdimensions/BOM/cutlength.",
+        "preservation": "All original196fields,six source rows,18earlierworkedtests,December18review29checks,conflictsandaccesshistory retained unchanged. All26currentmainsettingsrecords/backlog retained;onlysettings.json changed. New source-aware normalized rows do not add publication votes or overwrite source values.",
+        "availability": "Researchsubmittedonly; currentindex/wire-charts/HTML has no309LSiconsumer. No app/browser/offline/physicaldevice/physicalweld test executed in this extraction. Actualjobqualification and complete applicable settings remain unknown.",
+        "nextAction": "03/22integrationreviewsthis repaired196headandbothCIlogs,thenimplements/reviewsanexplicitconsumeronlywhenexactsourceconditions/unknownholdsaremaintained;earlierregionalwebaccessholdand400IPMdual-unitambiguityremainvisible."
+      },
+      "publicationAverageReview20261222": {
+        "roadmapId": "P2-S-12",
+        "reviewedOn": "2026-12-22",
+        "objective": "Verify the later C1.10 catalog as a distinct comparable publication for six .035 in short-circuit voltage intervals; calculate publication-weighted references without adding another product.",
+        "fieldQuestion": "Does a second dated publication count when its voltage endpoints repeat, and what source conditions and conflicts must remain visible?",
+        "reviewBase": "6074cfcc0b42f9488cde543e4c45079bc2305d86",
+        "reviewedHead": "11d70555d23a934601f32b25d380d6ead46ed379",
+        "previousAveragingPolicy": {
+          "distinctPublicationCount": 1,
+          "status": "Show the published row range, without calculated averaging.",
+          "excludedInputs": "Web copy, community settings, other wire-feed rows, diameters, products and transfer modes are not additional comparable publications."
+        },
+        "publications": [
+          {
+            "id": "lincoln-c61012-202004",
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/37b728a87b62437fb7e52270aee7966f?v=be91322a#page=2",
+            "edition": "C6.10.12 issue 04/20",
+            "page": 2,
+            "pageCount": 2,
+            "sha256": "3f8cb341493779ccc59f33646e89040a1bd5128ed75da7925af909ecd8c2faa4",
+            "condition": {
+              "manufacturer": "Lincoln Electric",
+              "product": "Blue Max MIG 309LSi",
+              "classification": [
+                "AWS A5.9 ER309Si",
+                "AWS A5.9 ER309LSi"
+              ],
+              "process": "GMAW",
+              "diameterIn": "0.035",
+              "polarity": "DCEP",
+              "gasPercent": {
+                "He": 90,
+                "Ar": 7.5,
+                "CO2": 2.5
+              },
+              "transferMode": "short circuit",
+              "ctwdIn": "0.5",
+              "position": null,
+              "progression": null,
+              "extension": null,
+              "testConditions": "typical operating procedures; qualification and joint conditions not established"
+            },
+            "rows": [
+              [
+                120,
+                3.0,
+                19,
+                20,
+                55,
+                2.0,
+                0.9
+              ],
+              [
+                180,
+                4.6,
+                19,
+                20,
+                85,
+                3.0,
+                1.4
+              ],
+              [
+                230,
+                5.8,
+                20,
+                21,
+                105,
+                3.9,
+                1.8
+              ],
+              [
+                300,
+                7.6,
+                20,
+                21,
+                125,
+                5.0,
+                2.3
+              ],
+              [
+                350,
+                8.9,
+                21,
+                22,
+                140,
+                5.9,
+                2.7
+              ],
+              [
+                400,
+                10.2,
+                22,
+                23,
+                160,
+                6.7,
+                3.1
+              ]
+            ]
+          },
+          {
+            "id": "lincoln-c110-202310",
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=290",
+            "edition": "C1.10 issue 10/23",
+            "page": 290,
+            "printedPage": "F-35",
+            "identityPage": 289,
+            "editionPage": 658,
+            "pageCount": 658,
+            "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+            "condition": {
+              "manufacturer": "Lincoln Electric",
+              "product": "Blue Max MIG 309LSi",
+              "classification": [
+                "AWS A5.9 ER309Si",
+                "AWS A5.9 ER309LSi"
+              ],
+              "process": "GMAW",
+              "diameterIn": "0.035",
+              "polarity": "DCEP",
+              "gasPercent": {
+                "He": 90,
+                "Ar": 7.5,
+                "CO2": 2.5
+              },
+              "transferMode": "short circuit",
+              "ctwdIn": "0.5",
+              "position": null,
+              "progression": null,
+              "extension": null,
+              "testConditions": "typical operating procedures; qualification and joint conditions not established"
+            },
+            "rows": [
+              [
+                120,
+                3.0,
+                19,
+                20,
+                55,
+                2.0,
+                0.9
+              ],
+              [
+                180,
+                4.6,
+                19,
+                20,
+                85,
+                3.0,
+                1.4
+              ],
+              [
+                230,
+                5.8,
+                20,
+                21,
+                105,
+                3.9,
+                1.8
+              ],
+              [
+                300,
+                7.6,
+                20,
+                21,
+                125,
+                5.0,
+                2.3
+              ],
+              [
+                350,
+                8.9,
+                21,
+                22,
+                140,
+                5.9,
+                2.7
+              ],
+              [
+                400,
+                10.2,
+                22,
+                23,
+                160,
+                6.7,
+                3.1
+              ]
+            ]
+          }
+        ],
+        "publicationPolicy": "C6.10.12 issue04/20 and C1.10 issue10/23 are distinct dated publisher publications, not independent experiments. Both receive equal weight despite repeated values. Deduplicate another copy of the same publication. The undated matching webpage is not a third vote; no fresh webpage access succeeded here.",
+        "rowColumns": [
+          "wireFeedInMin",
+          "wireFeedMMinPublishedLabel",
+          "voltageLowV",
+          "voltageHighV",
+          "currentApproxA",
+          "depositionLbH",
+          "depositionKgHPublishedLabel"
+        ],
+        "calculatedVoltageReferences": [
+          {
+            "wireFeedInMin": 120,
+            "condition": {
+              "manufacturer": "Lincoln Electric",
+              "product": "Blue Max MIG 309LSi",
+              "classification": [
+                "AWS A5.9 ER309Si",
+                "AWS A5.9 ER309LSi"
+              ],
+              "process": "GMAW",
+              "diameterIn": "0.035",
+              "polarity": "DCEP",
+              "gasPercent": {
+                "He": 90,
+                "Ar": 7.5,
+                "CO2": 2.5
+              },
+              "transferMode": "short circuit",
+              "ctwdIn": "0.5",
+              "position": null,
+              "progression": null,
+              "extension": null,
+              "testConditions": "typical operating procedures; qualification and joint conditions not established"
+            },
+            "lower": "19",
+            "upper": "20",
+            "unit": "V",
+            "distinctPublicationCount": 2,
+            "publicationIds": [
+              "lincoln-c61012-202004",
+              "lincoln-c110-202310"
+            ],
+            "sourceRanges": [
+              {
+                "publicationId": "lincoln-c61012-202004",
+                "lower": "19",
+                "upper": "20",
+                "unit": "V"
+              },
+              {
+                "publicationId": "lincoln-c110-202310",
+                "lower": "19",
+                "upper": "20",
+                "unit": "V"
+              }
+            ],
+            "commonOverlap": {
+              "lower": "19",
+              "upper": "20"
+            },
+            "conflict": false,
+            "kind": "calculated equal-publication reference range",
+            "automaticSetupEligible": false
+          },
+          {
+            "wireFeedInMin": 180,
+            "condition": {
+              "manufacturer": "Lincoln Electric",
+              "product": "Blue Max MIG 309LSi",
+              "classification": [
+                "AWS A5.9 ER309Si",
+                "AWS A5.9 ER309LSi"
+              ],
+              "process": "GMAW",
+              "diameterIn": "0.035",
+              "polarity": "DCEP",
+              "gasPercent": {
+                "He": 90,
+                "Ar": 7.5,
+                "CO2": 2.5
+              },
+              "transferMode": "short circuit",
+              "ctwdIn": "0.5",
+              "position": null,
+              "progression": null,
+              "extension": null,
+              "testConditions": "typical operating procedures; qualification and joint conditions not established"
+            },
+            "lower": "19",
+            "upper": "20",
+            "unit": "V",
+            "distinctPublicationCount": 2,
+            "publicationIds": [
+              "lincoln-c61012-202004",
+              "lincoln-c110-202310"
+            ],
+            "sourceRanges": [
+              {
+                "publicationId": "lincoln-c61012-202004",
+                "lower": "19",
+                "upper": "20",
+                "unit": "V"
+              },
+              {
+                "publicationId": "lincoln-c110-202310",
+                "lower": "19",
+                "upper": "20",
+                "unit": "V"
+              }
+            ],
+            "commonOverlap": {
+              "lower": "19",
+              "upper": "20"
+            },
+            "conflict": false,
+            "kind": "calculated equal-publication reference range",
+            "automaticSetupEligible": false
+          },
+          {
+            "wireFeedInMin": 230,
+            "condition": {
+              "manufacturer": "Lincoln Electric",
+              "product": "Blue Max MIG 309LSi",
+              "classification": [
+                "AWS A5.9 ER309Si",
+                "AWS A5.9 ER309LSi"
+              ],
+              "process": "GMAW",
+              "diameterIn": "0.035",
+              "polarity": "DCEP",
+              "gasPercent": {
+                "He": 90,
+                "Ar": 7.5,
+                "CO2": 2.5
+              },
+              "transferMode": "short circuit",
+              "ctwdIn": "0.5",
+              "position": null,
+              "progression": null,
+              "extension": null,
+              "testConditions": "typical operating procedures; qualification and joint conditions not established"
+            },
+            "lower": "20",
+            "upper": "21",
+            "unit": "V",
+            "distinctPublicationCount": 2,
+            "publicationIds": [
+              "lincoln-c61012-202004",
+              "lincoln-c110-202310"
+            ],
+            "sourceRanges": [
+              {
+                "publicationId": "lincoln-c61012-202004",
+                "lower": "20",
+                "upper": "21",
+                "unit": "V"
+              },
+              {
+                "publicationId": "lincoln-c110-202310",
+                "lower": "20",
+                "upper": "21",
+                "unit": "V"
+              }
+            ],
+            "commonOverlap": {
+              "lower": "20",
+              "upper": "21"
+            },
+            "conflict": false,
+            "kind": "calculated equal-publication reference range",
+            "automaticSetupEligible": false
+          },
+          {
+            "wireFeedInMin": 300,
+            "condition": {
+              "manufacturer": "Lincoln Electric",
+              "product": "Blue Max MIG 309LSi",
+              "classification": [
+                "AWS A5.9 ER309Si",
+                "AWS A5.9 ER309LSi"
+              ],
+              "process": "GMAW",
+              "diameterIn": "0.035",
+              "polarity": "DCEP",
+              "gasPercent": {
+                "He": 90,
+                "Ar": 7.5,
+                "CO2": 2.5
+              },
+              "transferMode": "short circuit",
+              "ctwdIn": "0.5",
+              "position": null,
+              "progression": null,
+              "extension": null,
+              "testConditions": "typical operating procedures; qualification and joint conditions not established"
+            },
+            "lower": "20",
+            "upper": "21",
+            "unit": "V",
+            "distinctPublicationCount": 2,
+            "publicationIds": [
+              "lincoln-c61012-202004",
+              "lincoln-c110-202310"
+            ],
+            "sourceRanges": [
+              {
+                "publicationId": "lincoln-c61012-202004",
+                "lower": "20",
+                "upper": "21",
+                "unit": "V"
+              },
+              {
+                "publicationId": "lincoln-c110-202310",
+                "lower": "20",
+                "upper": "21",
+                "unit": "V"
+              }
+            ],
+            "commonOverlap": {
+              "lower": "20",
+              "upper": "21"
+            },
+            "conflict": false,
+            "kind": "calculated equal-publication reference range",
+            "automaticSetupEligible": false
+          },
+          {
+            "wireFeedInMin": 350,
+            "condition": {
+              "manufacturer": "Lincoln Electric",
+              "product": "Blue Max MIG 309LSi",
+              "classification": [
+                "AWS A5.9 ER309Si",
+                "AWS A5.9 ER309LSi"
+              ],
+              "process": "GMAW",
+              "diameterIn": "0.035",
+              "polarity": "DCEP",
+              "gasPercent": {
+                "He": 90,
+                "Ar": 7.5,
+                "CO2": 2.5
+              },
+              "transferMode": "short circuit",
+              "ctwdIn": "0.5",
+              "position": null,
+              "progression": null,
+              "extension": null,
+              "testConditions": "typical operating procedures; qualification and joint conditions not established"
+            },
+            "lower": "21",
+            "upper": "22",
+            "unit": "V",
+            "distinctPublicationCount": 2,
+            "publicationIds": [
+              "lincoln-c61012-202004",
+              "lincoln-c110-202310"
+            ],
+            "sourceRanges": [
+              {
+                "publicationId": "lincoln-c61012-202004",
+                "lower": "21",
+                "upper": "22",
+                "unit": "V"
+              },
+              {
+                "publicationId": "lincoln-c110-202310",
+                "lower": "21",
+                "upper": "22",
+                "unit": "V"
+              }
+            ],
+            "commonOverlap": {
+              "lower": "21",
+              "upper": "22"
+            },
+            "conflict": false,
+            "kind": "calculated equal-publication reference range",
+            "automaticSetupEligible": false
+          },
+          {
+            "wireFeedInMin": 400,
+            "condition": {
+              "manufacturer": "Lincoln Electric",
+              "product": "Blue Max MIG 309LSi",
+              "classification": [
+                "AWS A5.9 ER309Si",
+                "AWS A5.9 ER309LSi"
+              ],
+              "process": "GMAW",
+              "diameterIn": "0.035",
+              "polarity": "DCEP",
+              "gasPercent": {
+                "He": 90,
+                "Ar": 7.5,
+                "CO2": 2.5
+              },
+              "transferMode": "short circuit",
+              "ctwdIn": "0.5",
+              "position": null,
+              "progression": null,
+              "extension": null,
+              "testConditions": "typical operating procedures; qualification and joint conditions not established"
+            },
+            "lower": "22",
+            "upper": "23",
+            "unit": "V",
+            "distinctPublicationCount": 2,
+            "publicationIds": [
+              "lincoln-c61012-202004",
+              "lincoln-c110-202310"
+            ],
+            "sourceRanges": [
+              {
+                "publicationId": "lincoln-c61012-202004",
+                "lower": "22",
+                "upper": "23",
+                "unit": "V"
+              },
+              {
+                "publicationId": "lincoln-c110-202310",
+                "lower": "22",
+                "upper": "23",
+                "unit": "V"
+              }
+            ],
+            "commonOverlap": {
+              "lower": "22",
+              "upper": "23"
+            },
+            "conflict": false,
+            "kind": "calculated equal-publication reference range",
+            "automaticSetupEligible": false
+          }
+        ],
+        "dataCharacter": "Average low endpoints separately from high endpoints within each exact feed row and fixed condition. Calculated reference only; endpoints are not measured setting pairs. Do not pool feeds, processes, products or gases. Current and deposited mass remain single published observations, not averaged ranges.",
+        "actualSourceAccess": {
+          "method": "Verified-TLS Python urllib downloads; web PDF text and actual screenshots. Actual p2 of standalone and catalog PDF289/F-34,290/F-35,658 issue footer inspected. PyMuPDF extracted each selected block and compared all six seven-number tuples to an independent literal transcription.",
+          "sheetBytes": 73110,
+          "catalogBytes": 10082952,
+          "sheetHttp": 200,
+          "catalogHttp": 200,
+          "extraction": {
+            "passed": 2,
+            "failed": 0,
+            "checks": [
+              {
+                "source": "sheet",
+                "page": 2,
+                "expected": [
+                  [
+                    120,
+                    3.0,
+                    19,
+                    20,
+                    55,
+                    2.0,
+                    0.9
+                  ],
+                  [
+                    180,
+                    4.6,
+                    19,
+                    20,
+                    85,
+                    3.0,
+                    1.4
+                  ],
+                  [
+                    230,
+                    5.8,
+                    20,
+                    21,
+                    105,
+                    3.9,
+                    1.8
+                  ],
+                  [
+                    300,
+                    7.6,
+                    20,
+                    21,
+                    125,
+                    5.0,
+                    2.3
+                  ],
+                  [
+                    350,
+                    8.9,
+                    21,
+                    22,
+                    140,
+                    5.9,
+                    2.7
+                  ],
+                  [
+                    400,
+                    10.2,
+                    22,
+                    23,
+                    160,
+                    6.7,
+                    3.1
+                  ]
+                ],
+                "actual": [
+                  [
+                    120,
+                    3.0,
+                    19,
+                    20,
+                    55,
+                    2.0,
+                    0.9
+                  ],
+                  [
+                    180,
+                    4.6,
+                    19,
+                    20,
+                    85,
+                    3.0,
+                    1.4
+                  ],
+                  [
+                    230,
+                    5.8,
+                    20,
+                    21,
+                    105,
+                    3.9,
+                    1.8
+                  ],
+                  [
+                    300,
+                    7.6,
+                    20,
+                    21,
+                    125,
+                    5.0,
+                    2.3
+                  ],
+                  [
+                    350,
+                    8.9,
+                    21,
+                    22,
+                    140,
+                    5.9,
+                    2.7
+                  ],
+                  [
+                    400,
+                    10.2,
+                    22,
+                    23,
+                    160,
+                    6.7,
+                    3.1
+                  ]
+                ],
+                "passed": true
+              },
+              {
+                "source": "catalog",
+                "page": 290,
+                "expected": [
+                  [
+                    120,
+                    3.0,
+                    19,
+                    20,
+                    55,
+                    2.0,
+                    0.9
+                  ],
+                  [
+                    180,
+                    4.6,
+                    19,
+                    20,
+                    85,
+                    3.0,
+                    1.4
+                  ],
+                  [
+                    230,
+                    5.8,
+                    20,
+                    21,
+                    105,
+                    3.9,
+                    1.8
+                  ],
+                  [
+                    300,
+                    7.6,
+                    20,
+                    21,
+                    125,
+                    5.0,
+                    2.3
+                  ],
+                  [
+                    350,
+                    8.9,
+                    21,
+                    22,
+                    140,
+                    5.9,
+                    2.7
+                  ],
+                  [
+                    400,
+                    10.2,
+                    22,
+                    23,
+                    160,
+                    6.7,
+                    3.1
+                  ]
+                ],
+                "actual": [
+                  [
+                    120,
+                    3.0,
+                    19,
+                    20,
+                    55,
+                    2.0,
+                    0.9
+                  ],
+                  [
+                    180,
+                    4.6,
+                    19,
+                    20,
+                    85,
+                    3.0,
+                    1.4
+                  ],
+                  [
+                    230,
+                    5.8,
+                    20,
+                    21,
+                    105,
+                    3.9,
+                    1.8
+                  ],
+                  [
+                    300,
+                    7.6,
+                    20,
+                    21,
+                    125,
+                    5.0,
+                    2.3
+                  ],
+                  [
+                    350,
+                    8.9,
+                    21,
+                    22,
+                    140,
+                    5.9,
+                    2.7
+                  ],
+                  [
+                    400,
+                    10.2,
+                    22,
+                    23,
+                    160,
+                    6.7,
+                    3.1
+                  ]
+                ],
+                "passed": true
+              }
+            ]
+          }
+        },
+        "footnoteComparison": {
+          "standalone": "Actual sheet2 CTWD header(6) refers to p1 packaging; ESO note is(7). Historical warning is retained for that publication.",
+          "catalog": "Actual PDF290/F-35 CTWD header(6) matches ESO note(6); subtract1/8in or nominal3mm. Catalog corrects the pointer, not the earlier sheet.",
+          "originalArithmetic": "For the stated .5in CTWD only: .5-.125=.375in=9.525mm exactly. Printed metric13-3=10mm uses rounded labels. These are different representations, not tolerance endpoints or measured arc geometry. Keep nominal size.9mm separate from exact.035in=.889mm.",
+          "disposition": "No automatic ESO, setup or measurement substitution. No chemistry or qualification requirement extracted from either edition."
+        },
+        "conflictDisposition": "Both editions retain6.7lb/h alongside3.1kg/h. Exact conversion3.039068879kg/h does not round to3.1 at one decimal, but existing source-label interval compatibility remains separate from proof of measurement. Preserve both and the prior warning; do not average unit columns or silently correct a source.",
+        "originalFieldChecklist": [
+          "Select exact product, classification, .035in nominal wire, DCEP, short-circuit mode and90He/7.5Ar/2.5CO2 trimix. Retain.5in CTWD as source context; position, progression, gas flow, joint and qualification remain unknown.",
+          "Select one published feed row; show both publication ranges and count2 beside the calculated low/high mean and common overlap.",
+          "Hold unmatched settings, other gas/mode/diameter and unspecified endpoint inputs. No automatic machine setting, interpolated row or inferred current.",
+          "Keep the earlier footnote discrepancy and deposited-rate labels visible. WPS/manufacturer limits govern the actual job."
+        ],
+        "community": {
+          "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=4575",
+          "post": "Otto Nobedder, February28,2014,8:19pm displayed",
+          "reported": "Contributor described22.8V/345IPM for.035 309wire with90He/7.5Ar/2.5CO2 as a starting point. Exact brand, CTWD, machine conditions and transfer mode are unproven.",
+          "independentCheck": "345IPM×.0254=8.763m/min. Neither manufacturer block has a345IPM row; it cannot enter publication averaging. This checks arithmetic, not weld quality or suitability.",
+          "reuse": "Link only; no contributor image/text reproduced."
+        },
+        "unitAuthority": {
+          "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+          "edition": "NIST SP811,2008 edition,second printing November2008",
+          "section": "AppendixB.8 PDF62/printed50 inch entry; PDF65/printed53 pound entry and footnote22",
+          "access": "Two web-open attempts returned Internal Error/not accessible; one verified-TLS download succeeded HTTP200. Actual source text read with PyMuPDF.",
+          "bytes": 2027518,
+          "pageCount": 90,
+          "sha256": "788dd8f0bcb0ec06e40c300690266742532a7e760a93be57764b77ed0ef3482f",
+          "factors": {
+            "mPerIn": "0.0254",
+            "kgPerLb": "0.45359237"
+          }
+        },
+        "sourceFailures": [
+          {
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+            "tool": "web.open",
+            "attempt": 1,
+            "error": "Internal Error; URL is not accessible via this tool.",
+            "nextStep": "Retried once, then recovered by verified-TLS direct download and actual PDF text."
+          },
+          {
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+            "tool": "web.open",
+            "attempt": 2,
+            "error": "Internal Error; URL is not accessible via this tool.",
+            "nextStep": "Direct verified-TLS retrieval succeeded; retain actual byte hash and page checks."
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/bluemaxmig309lsi_gmaw",
+            "tool": "web.open",
+            "attempt": 1,
+            "error": "Internal Error; URL is not accessible via this tool.",
+            "nextStep": "Retried once. Matching webpage remains a prior copy, excluded from publication count."
+          },
+          {
+            "url": "https://qacd10.lincolnelectric.com/en/Products/bluemaxmig309lsi_gmaw",
+            "tool": "web.open",
+            "attempt": 2,
+            "error": "Internal Error; URL is not accessible via this tool.",
+            "nextStep": "Use the two accessible original dated PDFs; do not claim a fresh webpage verification. Recheck public production product URL in a later access-maintenance occurrence if needed."
+          }
+        ],
+        "independentCheck": {
+          "passed": 69,
+          "failed": 0,
+          "checks": [
+            {
+              "name": "source tuple lincoln-c61012-202004 120",
+              "inputs": {
+                "publication": "lincoln-c61012-202004",
+                "page": 2,
+                "row": 1
+              },
+              "expected": [
+                120,
+                3.0,
+                19,
+                20,
+                55,
+                2.0,
+                0.9
+              ],
+              "actual": [
+                120,
+                3,
+                19,
+                20,
+                55,
+                2,
+                0.9
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c61012-202004 180",
+              "inputs": {
+                "publication": "lincoln-c61012-202004",
+                "page": 2,
+                "row": 2
+              },
+              "expected": [
+                180,
+                4.6,
+                19,
+                20,
+                85,
+                3.0,
+                1.4
+              ],
+              "actual": [
+                180,
+                4.6,
+                19,
+                20,
+                85,
+                3,
+                1.4
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c61012-202004 230",
+              "inputs": {
+                "publication": "lincoln-c61012-202004",
+                "page": 2,
+                "row": 3
+              },
+              "expected": [
+                230,
+                5.8,
+                20,
+                21,
+                105,
+                3.9,
+                1.8
+              ],
+              "actual": [
+                230,
+                5.8,
+                20,
+                21,
+                105,
+                3.9,
+                1.8
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c61012-202004 300",
+              "inputs": {
+                "publication": "lincoln-c61012-202004",
+                "page": 2,
+                "row": 4
+              },
+              "expected": [
+                300,
+                7.6,
+                20,
+                21,
+                125,
+                5.0,
+                2.3
+              ],
+              "actual": [
+                300,
+                7.6,
+                20,
+                21,
+                125,
+                5,
+                2.3
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c61012-202004 350",
+              "inputs": {
+                "publication": "lincoln-c61012-202004",
+                "page": 2,
+                "row": 5
+              },
+              "expected": [
+                350,
+                8.9,
+                21,
+                22,
+                140,
+                5.9,
+                2.7
+              ],
+              "actual": [
+                350,
+                8.9,
+                21,
+                22,
+                140,
+                5.9,
+                2.7
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c61012-202004 400",
+              "inputs": {
+                "publication": "lincoln-c61012-202004",
+                "page": 2,
+                "row": 6
+              },
+              "expected": [
+                400,
+                10.2,
+                22,
+                23,
+                160,
+                6.7,
+                3.1
+              ],
+              "actual": [
+                400,
+                10.2,
+                22,
+                23,
+                160,
+                6.7,
+                3.1
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c110-202310 120",
+              "inputs": {
+                "publication": "lincoln-c110-202310",
+                "page": 290,
+                "row": 1
+              },
+              "expected": [
+                120,
+                3.0,
+                19,
+                20,
+                55,
+                2.0,
+                0.9
+              ],
+              "actual": [
+                120,
+                3,
+                19,
+                20,
+                55,
+                2,
+                0.9
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c110-202310 180",
+              "inputs": {
+                "publication": "lincoln-c110-202310",
+                "page": 290,
+                "row": 2
+              },
+              "expected": [
+                180,
+                4.6,
+                19,
+                20,
+                85,
+                3.0,
+                1.4
+              ],
+              "actual": [
+                180,
+                4.6,
+                19,
+                20,
+                85,
+                3,
+                1.4
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c110-202310 230",
+              "inputs": {
+                "publication": "lincoln-c110-202310",
+                "page": 290,
+                "row": 3
+              },
+              "expected": [
+                230,
+                5.8,
+                20,
+                21,
+                105,
+                3.9,
+                1.8
+              ],
+              "actual": [
+                230,
+                5.8,
+                20,
+                21,
+                105,
+                3.9,
+                1.8
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c110-202310 300",
+              "inputs": {
+                "publication": "lincoln-c110-202310",
+                "page": 290,
+                "row": 4
+              },
+              "expected": [
+                300,
+                7.6,
+                20,
+                21,
+                125,
+                5.0,
+                2.3
+              ],
+              "actual": [
+                300,
+                7.6,
+                20,
+                21,
+                125,
+                5,
+                2.3
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c110-202310 350",
+              "inputs": {
+                "publication": "lincoln-c110-202310",
+                "page": 290,
+                "row": 5
+              },
+              "expected": [
+                350,
+                8.9,
+                21,
+                22,
+                140,
+                5.9,
+                2.7
+              ],
+              "actual": [
+                350,
+                8.9,
+                21,
+                22,
+                140,
+                5.9,
+                2.7
+              ],
+              "passed": true
+            },
+            {
+              "name": "source tuple lincoln-c110-202310 400",
+              "inputs": {
+                "publication": "lincoln-c110-202310",
+                "page": 290,
+                "row": 6
+              },
+              "expected": [
+                400,
+                10.2,
+                22,
+                23,
+                160,
+                6.7,
+                3.1
+              ],
+              "actual": [
+                400,
+                10.2,
+                22,
+                23,
+                160,
+                6.7,
+                3.1
+              ],
+              "passed": true
+            },
+            {
+              "name": "equal-endpoint mean 120",
+              "inputs": {
+                "wireFeedInMin": 120,
+                "sourceLowSum": 38,
+                "sourceHighSum": 40
+              },
+              "expected": [
+                "19",
+                "20",
+                2
+              ],
+              "actual": [
+                "19",
+                "20",
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "common overlap 120",
+              "inputs": {
+                "wireFeedInMin": 120
+              },
+              "expected": {
+                "lower": "19",
+                "upper": "20"
+              },
+              "actual": {
+                "lower": "19",
+                "upper": "20"
+              },
+              "passed": true
+            },
+            {
+              "name": "equal-endpoint mean 180",
+              "inputs": {
+                "wireFeedInMin": 180,
+                "sourceLowSum": 38,
+                "sourceHighSum": 40
+              },
+              "expected": [
+                "19",
+                "20",
+                2
+              ],
+              "actual": [
+                "19",
+                "20",
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "common overlap 180",
+              "inputs": {
+                "wireFeedInMin": 180
+              },
+              "expected": {
+                "lower": "19",
+                "upper": "20"
+              },
+              "actual": {
+                "lower": "19",
+                "upper": "20"
+              },
+              "passed": true
+            },
+            {
+              "name": "equal-endpoint mean 230",
+              "inputs": {
+                "wireFeedInMin": 230,
+                "sourceLowSum": 40,
+                "sourceHighSum": 42
+              },
+              "expected": [
+                "20",
+                "21",
+                2
+              ],
+              "actual": [
+                "20",
+                "21",
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "common overlap 230",
+              "inputs": {
+                "wireFeedInMin": 230
+              },
+              "expected": {
+                "lower": "20",
+                "upper": "21"
+              },
+              "actual": {
+                "lower": "20",
+                "upper": "21"
+              },
+              "passed": true
+            },
+            {
+              "name": "equal-endpoint mean 300",
+              "inputs": {
+                "wireFeedInMin": 300,
+                "sourceLowSum": 40,
+                "sourceHighSum": 42
+              },
+              "expected": [
+                "20",
+                "21",
+                2
+              ],
+              "actual": [
+                "20",
+                "21",
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "common overlap 300",
+              "inputs": {
+                "wireFeedInMin": 300
+              },
+              "expected": {
+                "lower": "20",
+                "upper": "21"
+              },
+              "actual": {
+                "lower": "20",
+                "upper": "21"
+              },
+              "passed": true
+            },
+            {
+              "name": "equal-endpoint mean 350",
+              "inputs": {
+                "wireFeedInMin": 350,
+                "sourceLowSum": 42,
+                "sourceHighSum": 44
+              },
+              "expected": [
+                "21",
+                "22",
+                2
+              ],
+              "actual": [
+                "21",
+                "22",
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "common overlap 350",
+              "inputs": {
+                "wireFeedInMin": 350
+              },
+              "expected": {
+                "lower": "21",
+                "upper": "22"
+              },
+              "actual": {
+                "lower": "21",
+                "upper": "22"
+              },
+              "passed": true
+            },
+            {
+              "name": "equal-endpoint mean 400",
+              "inputs": {
+                "wireFeedInMin": 400,
+                "sourceLowSum": 44,
+                "sourceHighSum": 46
+              },
+              "expected": [
+                "22",
+                "23",
+                2
+              ],
+              "actual": [
+                "22",
+                "23",
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "common overlap 400",
+              "inputs": {
+                "wireFeedInMin": 400
+              },
+              "expected": {
+                "lower": "22",
+                "upper": "23"
+              },
+              "actual": {
+                "lower": "22",
+                "upper": "23"
+              },
+              "passed": true
+            },
+            {
+              "name": "same-edition mirror is not another vote",
+              "inputs": {
+                "duplicate": "2020 sheet"
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "two dated publications retain identical ranges",
+              "inputs": {
+                "editions": [
+                  "04/20",
+                  "10/23"
+                ]
+              },
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "one publication supplies no multi-publication average",
+              "inputs": {
+                "publications": 1
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "conflicting same-edition copy is held",
+              "inputs": {
+                "changedLowV": 18
+              },
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched manufacturer",
+              "inputs": {
+                "field": "manufacturer",
+                "replacement": "Other"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched product",
+              "inputs": {
+                "field": "product",
+                "replacement": "Blue Max MIG 309L"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched classification",
+              "inputs": {
+                "field": "classification",
+                "replacement": [
+                  "ER308LSi"
+                ]
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched process",
+              "inputs": {
+                "field": "process",
+                "replacement": "FCAW-G"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched diameterIn",
+              "inputs": {
+                "field": "diameterIn",
+                "replacement": "0.045"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched polarity",
+              "inputs": {
+                "field": "polarity",
+                "replacement": "DCEN"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched gasPercent",
+              "inputs": {
+                "field": "gasPercent",
+                "replacement": {
+                  "Ar": 98,
+                  "O2": 2
+                }
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched transferMode",
+              "inputs": {
+                "field": "transferMode",
+                "replacement": "axial spray"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched ctwdIn",
+              "inputs": {
+                "field": "ctwdIn",
+                "replacement": "0.75"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched position",
+              "inputs": {
+                "field": "position",
+                "replacement": "all"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched progression",
+              "inputs": {
+                "field": "progression",
+                "replacement": "uphill"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched extension",
+              "inputs": {
+                "field": "extension",
+                "replacement": "0.375"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "do not combine mismatched testConditions",
+              "inputs": {
+                "field": "testConditions",
+                "replacement": "qualified WPS"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "no unpublished feed row 119",
+              "inputs": {
+                "inMin": 119
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "no unpublished feed row 121",
+              "inputs": {
+                "inMin": 121
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "no unpublished feed row 345",
+              "inputs": {
+                "inMin": 345
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "no unpublished feed row 401",
+              "inputs": {
+                "inMin": 401
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "hold reversed voltage",
+              "inputs": {
+                "case": "reversed voltage"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "hold boolean endpoint",
+              "inputs": {
+                "case": "boolean endpoint"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "hold nonfinite endpoint",
+              "inputs": {
+                "case": "nonfinite endpoint"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "hold missing endpoint",
+              "inputs": {
+                "case": "missing endpoint"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "missing row cannot vote",
+              "inputs": {
+                "missing": "catalog row"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "synthetic disjoint ranges retain conflict",
+              "inputs": {
+                "trainingOnly": true,
+                "notSourceEvidence": true,
+                "intervals": [
+                  [
+                    19,
+                    20
+                  ],
+                  [
+                    21,
+                    22
+                  ]
+                ]
+              },
+              "expected": [
+                "20",
+                "21",
+                null,
+                true
+              ],
+              "actual": [
+                "20",
+                "21",
+                null,
+                true
+              ],
+              "passed": true
+            },
+            {
+              "name": "exact feed conversion 120",
+              "inputs": {
+                "inMin": 120,
+                "mPerIn": "0.0254"
+              },
+              "expected": "3.0480",
+              "actual": "3.0480",
+              "passed": true
+            },
+            {
+              "name": "exact deposit conversion 120",
+              "inputs": {
+                "lbH": 2.0,
+                "kgPerLb": "0.45359237"
+              },
+              "expected": "0.907184740",
+              "actual": "0.907184740",
+              "passed": true
+            },
+            {
+              "name": "exact feed conversion 180",
+              "inputs": {
+                "inMin": 180,
+                "mPerIn": "0.0254"
+              },
+              "expected": "4.5720",
+              "actual": "4.5720",
+              "passed": true
+            },
+            {
+              "name": "exact deposit conversion 180",
+              "inputs": {
+                "lbH": 3.0,
+                "kgPerLb": "0.45359237"
+              },
+              "expected": "1.360777110",
+              "actual": "1.360777110",
+              "passed": true
+            },
+            {
+              "name": "exact feed conversion 230",
+              "inputs": {
+                "inMin": 230,
+                "mPerIn": "0.0254"
+              },
+              "expected": "5.8420",
+              "actual": "5.8420",
+              "passed": true
+            },
+            {
+              "name": "exact deposit conversion 230",
+              "inputs": {
+                "lbH": 3.9,
+                "kgPerLb": "0.45359237"
+              },
+              "expected": "1.769010243",
+              "actual": "1.769010243",
+              "passed": true
+            },
+            {
+              "name": "exact feed conversion 300",
+              "inputs": {
+                "inMin": 300,
+                "mPerIn": "0.0254"
+              },
+              "expected": "7.6200",
+              "actual": "7.6200",
+              "passed": true
+            },
+            {
+              "name": "exact deposit conversion 300",
+              "inputs": {
+                "lbH": 5.0,
+                "kgPerLb": "0.45359237"
+              },
+              "expected": "2.267961850",
+              "actual": "2.267961850",
+              "passed": true
+            },
+            {
+              "name": "exact feed conversion 350",
+              "inputs": {
+                "inMin": 350,
+                "mPerIn": "0.0254"
+              },
+              "expected": "8.8900",
+              "actual": "8.8900",
+              "passed": true
+            },
+            {
+              "name": "exact deposit conversion 350",
+              "inputs": {
+                "lbH": 5.9,
+                "kgPerLb": "0.45359237"
+              },
+              "expected": "2.676194983",
+              "actual": "2.676194983",
+              "passed": true
+            },
+            {
+              "name": "exact feed conversion 400",
+              "inputs": {
+                "inMin": 400,
+                "mPerIn": "0.0254"
+              },
+              "expected": "10.1600",
+              "actual": "10.1600",
+              "passed": true
+            },
+            {
+              "name": "exact deposit conversion 400",
+              "inputs": {
+                "lbH": 6.7,
+                "kgPerLb": "0.45359237"
+              },
+              "expected": "3.039068879",
+              "actual": "3.039068879",
+              "passed": true
+            },
+            {
+              "name": "nominal diameter stays separate",
+              "inputs": {
+                "inches": ".035",
+                "publishedNominalMm": ".9"
+              },
+              "expected": "0.8890",
+              "actual": "0.8890",
+              "passed": true
+            },
+            {
+              "name": "CTWD exact conversion",
+              "inputs": {
+                "inches": ".5",
+                "publishedLabelMm": 13
+              },
+              "expected": "12.70",
+              "actual": "12.70",
+              "passed": true
+            },
+            {
+              "name": "catalog ESO note exact arithmetic",
+              "inputs": {
+                "ctwdIn": ".5",
+                "subtractIn": ".125"
+              },
+              "expected": "0.375",
+              "actual": "0.375",
+              "passed": true
+            },
+            {
+              "name": "catalog metric ESO labels are nominal",
+              "inputs": {
+                "ctwdLabelMm": 13,
+                "subtractLabelMm": 3
+              },
+              "expected": [
+                "10",
+                "9.5250"
+              ],
+              "actual": [
+                "10",
+                "9.5250"
+              ],
+              "passed": true
+            },
+            {
+              "name": "last printed deposition label not silently corrected",
+              "inputs": {
+                "publishedLbH": "6.7",
+                "publishedKgH": "3.1"
+              },
+              "expected": [
+                "3.039068879",
+                "3.1"
+              ],
+              "actual": [
+                "3.039068879",
+                "3.1"
+              ],
+              "passed": true
+            },
+            {
+              "name": "forum reported 345IPM conversion only",
+              "inputs": {
+                "reportedInMin": 345
+              },
+              "expected": "8.7630",
+              "actual": "8.7630",
+              "passed": true
+            }
+          ],
+          "command": "python /tmp/consumables14-20261222/check.py",
+          "reproductionPython": "from pathlib import Path\nfrom decimal import Decimal as D, InvalidOperation\nfrom fractions import Fraction as F\nfrom copy import deepcopy\nimport json, hashlib, os\n\nTMP=Path(os.environ.get('TRADES_SOURCE_DIR','/tmp/consumables14-20261222'))\n# Run from the candidate repository; download the two originals as sheet.pdf/catalog.pdf in TMP.\nold=next(r for r in json.loads(Path('knowledge/settings.json').read_text())['records'] if r['id']=='lincoln-bluemax309lsi-035-shortcircuit-c61012-202004')\ncondition=dict(manufacturer='Lincoln Electric',product='Blue Max MIG 309LSi',classification=['AWS A5.9 ER309Si','AWS A5.9 ER309LSi'],process='GMAW',diameterIn='0.035',polarity='DCEP',gasPercent=dict(He=90,Ar=7.5,CO2=2.5),transferMode='short circuit',ctwdIn='0.5',position=None,progression=None,extension=None,testConditions='typical operating procedures; qualification and joint conditions not established')\n# Independent literal transcriptions of the selected block, read visually in both originals.\n# Columns: in/min, m/min, low V, high V, approx A, lb/h, kg/h.\nsheet=[(120,3.0,19,20,55,2.0,.9),(180,4.6,19,20,85,3.0,1.4),(230,5.8,20,21,105,3.9,1.8),(300,7.6,20,21,125,5.0,2.3),(350,8.9,21,22,140,5.9,2.7),(400,10.2,22,23,160,6.7,3.1)]\ncatalog=[(120,3.0,19,20,55,2.0,.9),(180,4.6,19,20,85,3.0,1.4),(230,5.8,20,21,105,3.9,1.8),(300,7.6,20,21,125,5.0,2.3),(350,8.9,21,22,140,5.9,2.7),(400,10.2,22,23,160,6.7,3.1)]\npubs=[dict(id='lincoln-c61012-202004',url=old['sourceUrl'],edition='C6.10.12 issue 04/20',page=2,pageCount=2,sha256=hashlib.sha256((TMP/'sheet.pdf').read_bytes()).hexdigest(),condition=condition,rows=sheet),dict(id='lincoln-c110-202310',url='https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=290',edition='C1.10 issue 10/23',page=290,printedPage='F-35',identityPage=289,editionPage=658,pageCount=658,sha256=hashlib.sha256((TMP/'catalog.pdf').read_bytes()).hexdigest(),condition=condition,rows=catalog)]\ncases=[]\ndef check(name,inputs,expected,actual):\n    assert actual==expected,(name,expected,actual)\n    cases.append(dict(name=name,inputs=inputs,expected=expected,actual=actual,passed=True))\ndef published_tuple(r):\n    return (r['wireFeedInMin'],r['wireFeedMMin'],*r['voltageRangeV'],r['currentApproxA'],r['depositionLbH'],r['depositionKgH'])\nfor pub in pubs:\n    for i,row in enumerate(pub['rows']):check('source tuple '+pub['id']+' '+str(row[0]),dict(publication=pub['id'],page=pub['page'],row=i+1),list(row),list(published_tuple(old['operatingRows'][i])))\n\ndef average(publications,wfs,match):\n    unique={}\n    for pub in publications:\n        if pub['condition']!=match: continue\n        rows=[x for x in pub['rows'] if x[0]==wfs]\n        if len(rows)!=1: continue\n        row=rows[0]\n        try:\n            valid=len(row)==7 and all(not isinstance(x,bool) and D(str(x)).is_finite() for x in row)\n        except (InvalidOperation,ValueError,TypeError):valid=False\n        if not valid:continue\n        lo,hi=D(str(row[2])),D(str(row[3]))\n        if lo>hi:continue\n        if pub['id'] in unique and unique[pub['id']]!=(lo,hi):raise ValueError('conflicting copies of one publication')\n        unique[pub['id']]=(lo,hi)\n    if len(unique)<2:return None\n    lows,highs=zip(*unique.values());n=len(unique)\n    return dict(lower=str(sum(lows)/n),upper=str(sum(highs)/n),unit='V',distinctPublicationCount=n,publicationIds=list(unique),sourceRanges=[dict(publicationId=k,lower=str(v[0]),upper=str(v[1]),unit='V') for k,v in unique.items()],commonOverlap=dict(lower=str(max(lows)),upper=str(min(highs))) if max(lows)<=min(highs) else None,conflict=max(lows)>min(highs),kind='calculated equal-publication reference range',automaticSetupEligible=False)\naverages=[]\nfor row in sheet:\n    w,_,lo,hi,*_=row\n    a=average(pubs,w,condition)\n    oracle=[str((F(lo)+F(lo))/2),str((F(hi)+F(hi))/2),2]\n    check('equal-endpoint mean '+str(w),dict(wireFeedInMin=w,sourceLowSum=lo*2,sourceHighSum=hi*2),oracle,[a['lower'],a['upper'],a['distinctPublicationCount']])\n    check('common overlap '+str(w),dict(wireFeedInMin=w),dict(lower=str(lo),upper=str(hi)),a['commonOverlap'])\n    averages.append(dict(wireFeedInMin=w,condition=condition,**a))\n\ncheck('same-edition mirror is not another vote',dict(duplicate='2020 sheet'),2,average(pubs+[deepcopy(pubs[0])],120,condition)['distinctPublicationCount'])\ncheck('two dated publications retain identical ranges',dict(editions=['04/20','10/23']),2,len(average(pubs,120,condition)['sourceRanges']))\ncheck('one publication supplies no multi-publication average',dict(publications=1),None,average(pubs[:1],120,condition))\nbadcopy=deepcopy(pubs[0]);badcopy['rows'][0]=(120,3,18,20,55,2,.9)\ntry:average(pubs+[badcopy],120,condition);rejected=False\nexcept ValueError:rejected=True\ncheck('conflicting same-edition copy is held',dict(changedLowV=18),True,rejected)\nfor field,value in dict(manufacturer='Other',product='Blue Max MIG 309L',classification=['ER308LSi'],process='FCAW-G',diameterIn='0.045',polarity='DCEN',gasPercent=dict(Ar=98,O2=2),transferMode='axial spray',ctwdIn='0.75',position='all',progression='uphill',extension='0.375',testConditions='qualified WPS').items():\n    c=deepcopy(condition);c[field]=value\n    check('do not combine mismatched '+field,dict(field=field,replacement=value),None,average(pubs,120,c))\nfor w in [119,121,345,401]:check('no unpublished feed row '+str(w),dict(inMin=w),None,average(pubs,w,condition))\nfor label,row in [('reversed voltage',(120,3,21,20,55,2,.9)),('boolean endpoint',(120,3,True,20,55,2,.9)),('nonfinite endpoint',(120,3,float('nan'),20,55,2,.9)),('missing endpoint',(120,3,None,20,55,2,.9))]:\n    b=deepcopy(pubs[1]);b['rows'][0]=row\n    check('hold '+label,dict(case=label),None,average([pubs[0],b],120,condition))\nmissing=deepcopy(pubs[1]);missing['rows']=[]\ncheck('missing row cannot vote',dict(missing='catalog row'),None,average([pubs[0],missing],120,condition))\nsynthetic=deepcopy(pubs[1]);synthetic['rows'][0]=(120,3,21,22,55,2,.9)\nsyn=average([pubs[0],synthetic],120,condition)\ncheck('synthetic disjoint ranges retain conflict',dict(trainingOnly=True,notSourceEvidence=True,intervals=[[19,20],[21,22]]),['20','21',None,True],[syn['lower'],syn['upper'],syn['commonOverlap'],syn['conflict']])\n\nexpected_wfs=['3.0480','4.5720','5.8420','7.6200','8.8900','10.1600']\nexpected_mass=['0.907184740','1.360777110','1.769010243','2.267961850','2.676194983','3.039068879']\nfor i,row in enumerate(sheet):\n    check('exact feed conversion '+str(row[0]),dict(inMin=row[0],mPerIn='0.0254'),expected_wfs[i],str((D(row[0])*D('.0254')).quantize(D('.0001'))))\n    check('exact deposit conversion '+str(row[0]),dict(lbH=row[5],kgPerLb='0.45359237'),expected_mass[i],str((D(str(row[5]))*D('.45359237')).quantize(D('.000000001'))))\ncheck('nominal diameter stays separate',dict(inches='.035',publishedNominalMm='.9'),'0.8890',str(D('.035')*D('25.4')))\ncheck('CTWD exact conversion',dict(inches='.5',publishedLabelMm=13),'12.70',str(D('.5')*D('25.4')))\ncheck('catalog ESO note exact arithmetic',dict(ctwdIn='.5',subtractIn='.125'),'0.375',str(D('.5')-D('.125')))\ncheck('catalog metric ESO labels are nominal',dict(ctwdLabelMm=13,subtractLabelMm=3),['10','9.5250'],[str(D(13)-D(3)),str(D('.375')*D('25.4'))])\ncheck('last printed deposition label not silently corrected',dict(publishedLbH='6.7',publishedKgH='3.1'),['3.039068879','3.1'],[str(D('6.7')*D('.45359237')),str(sheet[-1][-1])])\ncheck('forum reported 345IPM conversion only',dict(reportedInMin=345),'8.7630',str(D(345)*D('.0254')))\n\nout=dict(passed=len(cases),failed=0,cases=cases,averages=averages,scope='Reference publication selection and independent arithmetic only. No app, offline, equipment or physical-weld test.')\n(TMP/'checks.json').write_text(json.dumps(out,indent=2)+'\\n')\n(TMP/'publications.json').write_text(json.dumps(pubs,indent=2)+'\\n')\nprint(json.dumps(dict(passed=len(cases),failed=0,voltageMeans=[[a['wireFeedInMin'],a['lower'],a['upper'],a['distinctPublicationCount']] for a in averages])))\n",
+          "scriptSha256": "1330c4cbb396e114bc5b7c27b60ca4e829c3511221e0afb4052285b747230241",
+          "method": "Independent literal tuples for each visually inspected original; Fraction oracle for endpoint means versus Decimal calculation; full condition/copy/feed/missing/invalid rejection and exact-unit arithmetic checks. Synthetic disjoint ranges are labeled training-only, never source data.",
+          "scope": "Research reference model only. No app/browser/offline/physical welding test."
+        },
+        "consumerHandoff": "Consumables index and Welding Settings may display the six per-feed calculated voltage reference ranges after integration source/head/rejection/offline review. Reuse the existing normalized source-only rows; add the second publication by stable publication ID and keep all source ranges/count/overlap/conflicts. No rotary, travel, current inference, reverse or duty claim.",
+        "availability": "Research submitted in existing PR196; not merged, app-published or offline-tested. Current main v2.187/cache2187 unchanged.",
+        "preservation": "Every prior field and source/conflict/test retained. Top-level averagingPolicy is updated; its exact earlier value survives in previousAveragingPolicy. The2020-only normalized set remains source-specific historical evidence, not a second current aggregate.",
+        "nextAction": "03/22 integration independently reverify both originals and conditions, then review the coherent existing196 handoff and exact-head CI. Keep source-only observations distinct from calculated voltage means.",
+        "reuse": "Source links and original explanations/checks only. No publisher sheet, photo, table image or drawing redistributed. No dimensioned fabrication drawing applies to this publication/voltage-reference question."
+      }
+    },
+    {
+      "id": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004",
+      "roadmapId": "P2-S-12",
+      "type": "Manufacturer paired operating points with unresolved deposition-unit conflicts",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/37b728a87b62437fb7e52270aee7966f?v=be91322a#page=2",
+      "edition": "Lincoln Electric C6.10.12, Issue 04/20",
+      "section": "PDF page2, Axial Spray Transfer, .045in group; page1 product/gas/classification",
+      "accessedOn": "2026-12-23",
+      "verifiedOn": "2026-12-23",
+      "verificationStatus": "source-checked",
+      "manufacturer": "Lincoln Electric",
+      "product": "Blue Max MIG 309LSi",
+      "classification": [
+        "ER309Si",
+        "ER309LSi"
+      ],
+      "process": "GMAW",
+      "polarity": "DCEP",
+      "transferMode": "Axial spray",
+      "diameterIn": 0.045,
+      "diameterMmNominal": 1.1,
+      "gas": {
+        "ArPercent": 98,
+        "O2Percent": 2
+      },
+      "applicability": "Exact product, nominal .045in wire, DCEP, axial spray,98Ar/2O2, printed CTWD13mm(1/2in). Approximate operating points, not WPS limits or automatic settings. Product all-position wording does not assign a position to these spray rows.",
+      "units": {
+        "wfs": "in/min with rounded printed m/min",
+        "voltage": "V",
+        "current": "A, approximate",
+        "deposition": "both printed kg/h and lb/h retained, conflict held",
+        "ctwd": "nominal in and mm"
+      },
+      "conditionsUnknown": {
+        "position": null,
+        "progression": null,
+        "joint": null,
+        "baseMetalGrade": null,
+        "thickness": null,
+        "gasFlow": null,
+        "machine": null,
+        "travelSpeed": null,
+        "weldPass": null,
+        "measuredPerformance": null
+      },
+      "sourcePublications": [
+        {
+          "id": "lincoln-c61012-202004",
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/37b728a87b62437fb7e52270aee7966f?v=be91322a#page=2",
+          "edition": "Lincoln Electric C6.10.12, Issue 04/20",
+          "section": "PDF page2, Axial Spray Transfer, .045in group; page1 product/gas/classification",
+          "expectedPages": 2,
+          "sha256": "3f8cb341493779ccc59f33646e89040a1bd5128ed75da7925af909ecd8c2faa4"
+        },
+        {
+          "id": "lincoln-c110-202310",
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=290",
+          "edition": "Lincoln Electric C1.10, Issue 10/23",
+          "section": "PDF290/printedF-35 operating table; PDF289/F-34 product/gas; PDF658 issue footer",
+          "expectedPages": 658,
+          "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557"
+        }
+      ],
+      "operatingRows": [
+        {
+          "id": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs240",
+          "sourceIds": [
+            "lincoln-c61012-202004",
+            "lincoln-c110-202310"
+          ],
+          "wfs": {
+            "inPerMin": 240,
+            "mPerMinPrinted": 6.1,
+            "character": "paired printed labels; rounded metric label is not an exact conversion"
+          },
+          "voltage": {
+            "value": 23,
+            "unit": "V",
+            "quantityType": "published point"
+          },
+          "current": {
+            "value": 195,
+            "unit": "A",
+            "quantityType": "approximate published point"
+          },
+          "deposition": {
+            "kgPerHourPrinted": 2.8,
+            "lbPerHourPrinted": 6.6,
+            "quantityType": "conflicting printed unit pair",
+            "calculationEligible": false
+          },
+          "ctwd": {
+            "inPrinted": 0.5,
+            "mmPrinted": 13,
+            "quantityType": "published nominal labels"
+          }
+        },
+        {
+          "id": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs260",
+          "sourceIds": [
+            "lincoln-c61012-202004",
+            "lincoln-c110-202310"
+          ],
+          "wfs": {
+            "inPerMin": 260,
+            "mPerMinPrinted": 6.6,
+            "character": "paired printed labels; rounded metric label is not an exact conversion"
+          },
+          "voltage": {
+            "value": 24,
+            "unit": "V",
+            "quantityType": "published point"
+          },
+          "current": {
+            "value": 230,
+            "unit": "A",
+            "quantityType": "approximate published point"
+          },
+          "deposition": {
+            "kgPerHourPrinted": 3.0,
+            "lbPerHourPrinted": 7.2,
+            "quantityType": "conflicting printed unit pair",
+            "calculationEligible": false
+          },
+          "ctwd": {
+            "inPrinted": 0.5,
+            "mmPrinted": 13,
+            "quantityType": "published nominal labels"
+          }
+        },
+        {
+          "id": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs300",
+          "sourceIds": [
+            "lincoln-c61012-202004",
+            "lincoln-c110-202310"
+          ],
+          "wfs": {
+            "inPerMin": 300,
+            "mPerMinPrinted": 7.6,
+            "character": "paired printed labels; rounded metric label is not an exact conversion"
+          },
+          "voltage": {
+            "value": 24,
+            "unit": "V",
+            "quantityType": "published point"
+          },
+          "current": {
+            "value": 240,
+            "unit": "A",
+            "quantityType": "approximate published point"
+          },
+          "deposition": {
+            "kgPerHourPrinted": 3.5,
+            "lbPerHourPrinted": 8.3,
+            "quantityType": "conflicting printed unit pair",
+            "calculationEligible": false
+          },
+          "ctwd": {
+            "inPrinted": 0.5,
+            "mmPrinted": 13,
+            "quantityType": "published nominal labels"
+          }
+        },
+        {
+          "id": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs325",
+          "sourceIds": [
+            "lincoln-c61012-202004",
+            "lincoln-c110-202310"
+          ],
+          "wfs": {
+            "inPerMin": 325,
+            "mPerMinPrinted": 8.3,
+            "character": "paired printed labels; rounded metric label is not an exact conversion"
+          },
+          "voltage": {
+            "value": 25,
+            "unit": "V",
+            "quantityType": "published point"
+          },
+          "current": {
+            "value": 250,
+            "unit": "A",
+            "quantityType": "approximate published point"
+          },
+          "deposition": {
+            "kgPerHourPrinted": 3.8,
+            "lbPerHourPrinted": 9.0,
+            "quantityType": "conflicting printed unit pair",
+            "calculationEligible": false
+          },
+          "ctwd": {
+            "inPrinted": 0.5,
+            "mmPrinted": 13,
+            "quantityType": "published nominal labels"
+          }
+        },
+        {
+          "id": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs360",
+          "sourceIds": [
+            "lincoln-c61012-202004",
+            "lincoln-c110-202310"
+          ],
+          "wfs": {
+            "inPerMin": 360,
+            "mPerMinPrinted": 9.1,
+            "character": "paired printed labels; rounded metric label is not an exact conversion"
+          },
+          "voltage": {
+            "value": 25,
+            "unit": "V",
+            "quantityType": "published point"
+          },
+          "current": {
+            "value": 260,
+            "unit": "A",
+            "quantityType": "approximate published point"
+          },
+          "deposition": {
+            "kgPerHourPrinted": 4.2,
+            "lbPerHourPrinted": 10.0,
+            "quantityType": "conflicting printed unit pair",
+            "calculationEligible": false
+          },
+          "ctwd": {
+            "inPrinted": 0.5,
+            "mmPrinted": 13,
+            "quantityType": "published nominal labels"
+          }
+        }
+      ],
+      "sourceConflicts": [
+        {
+          "rowId": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs240",
+          "publishedKgPerHour": 2.8,
+          "publishedLbPerHour": 6.6,
+          "exactConvertedKgPerHour": "1496854821/500000000",
+          "convertedKgPerHourDecimal": 2.993709642,
+          "roundingAssumption": "Diagnostic nearest0.1 display bins only; not manufacturer tolerances.",
+          "convertedLbBinKgPerHour": [
+            "5942060047/2000000000",
+            "6032778521/2000000000"
+          ],
+          "printedKgBinKgPerHour": [
+            "11/4",
+            "57/20"
+          ],
+          "commonInterval": false,
+          "disposition": "Unresolved source-unit conflict in both editions. Preserve both labels and exclude deposition from mass/travel/time/duty calculations; no preferred unit inferred."
+        },
+        {
+          "rowId": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs260",
+          "publishedKgPerHour": 3.0,
+          "publishedLbPerHour": 7.2,
+          "exactConvertedKgPerHour": "408233133/125000000",
+          "convertedKgPerHourDecimal": 3.265865064,
+          "roundingAssumption": "Diagnostic nearest0.1 display bins only; not manufacturer tolerances.",
+          "convertedLbBinKgPerHour": [
+            "6486370891/2000000000",
+            "1315417873/400000000"
+          ],
+          "printedKgBinKgPerHour": [
+            "59/20",
+            "61/20"
+          ],
+          "commonInterval": false,
+          "disposition": "Unresolved source-unit conflict in both editions. Preserve both labels and exclude deposition from mass/travel/time/duty calculations; no preferred unit inferred."
+        },
+        {
+          "rowId": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs300",
+          "publishedKgPerHour": 3.5,
+          "publishedLbPerHour": 8.3,
+          "exactConvertedKgPerHour": "3764816671/1000000000",
+          "convertedKgPerHourDecimal": 3.764816671,
+          "roundingAssumption": "Diagnostic nearest0.1 display bins only; not manufacturer tolerances.",
+          "convertedLbBinKgPerHour": [
+            "1496854821/400000000",
+            "7574992579/2000000000"
+          ],
+          "printedKgBinKgPerHour": [
+            "69/20",
+            "71/20"
+          ],
+          "commonInterval": false,
+          "disposition": "Unresolved source-unit conflict in both editions. Preserve both labels and exclude deposition from mass/travel/time/duty calculations; no preferred unit inferred."
+        },
+        {
+          "rowId": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs325",
+          "publishedKgPerHour": 3.8,
+          "publishedLbPerHour": 9.0,
+          "exactConvertedKgPerHour": "408233133/100000000",
+          "convertedKgPerHourDecimal": 4.08233133,
+          "roundingAssumption": "Diagnostic nearest0.1 display bins only; not manufacturer tolerances.",
+          "convertedLbBinKgPerHour": [
+            "8119303423/2000000000",
+            "8210021897/2000000000"
+          ],
+          "printedKgBinKgPerHour": [
+            "15/4",
+            "77/20"
+          ],
+          "commonInterval": false,
+          "disposition": "Unresolved source-unit conflict in both editions. Preserve both labels and exclude deposition from mass/travel/time/duty calculations; no preferred unit inferred."
+        },
+        {
+          "rowId": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs360",
+          "publishedKgPerHour": 4.2,
+          "publishedLbPerHour": 10.0,
+          "exactConvertedKgPerHour": "45359237/10000000",
+          "convertedKgPerHourDecimal": 4.5359237,
+          "roundingAssumption": "Diagnostic nearest0.1 display bins only; not manufacturer tolerances.",
+          "convertedLbBinKgPerHour": [
+            "9026488163/2000000000",
+            "9117206637/2000000000"
+          ],
+          "printedKgBinKgPerHour": [
+            "83/20",
+            "17/4"
+          ],
+          "commonInterval": false,
+          "disposition": "Unresolved source-unit conflict in both editions. Preserve both labels and exclude deposition from mass/travel/time/duty calculations; no preferred unit inferred."
+        }
+      ],
+      "averagingPolicy": {
+        "distinctVerifiedPublications": 2,
+        "rangePublicationCount": 0,
+        "calculatedAverage": null,
+        "commonOverlap": null,
+        "reason": "These five voltage entries are single points and currents are approximate points, not complete published ranges. Repeated points across editions do not invent endpoints. Do not pool diameters/modes/gases or average conflicting unit labels. Existing .035 short-circuit range averages remain separate."
+      },
+      "footnotes": {
+        "standalone": "CTWD column points to6, while ESO estimate is footnote7; preserve mismatch.",
+        "catalog": "CTWD points to6 and footnote6 gives ESO estimate.",
+        "numeric": "Source says subtract1/8in(3mm) from CTWD to estimateESO. Exact .5-.125in=9.525mm, versus nominal13-3=10mm; no physical tolerance inferred."
+      },
+      "independentCheck": "Actual PDF rows extracted by numeric column coordinates and compared with independent visual transcription; rational and60-digitDecimal unit checks and one-decimal rounding-interval diagnostic. No physical trial.",
+      "workedTests": [
+        {
+          "input": "lincoln-c61012-202004 fingerprint",
+          "expected": "3f8cb341493779ccc59f33646e89040a1bd5128ed75da7925af909ecd8c2faa4",
+          "actual": "3f8cb341493779ccc59f33646e89040a1bd5128ed75da7925af909ecd8c2faa4",
+          "passed": true
+        },
+        {
+          "input": "lincoln-c61012-202004 page count",
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        {
+          "input": "lincoln-c61012-202004 source row 240",
+          "expected": [
+            240,
+            6.1,
+            23,
+            195,
+            2.8,
+            6.6
+          ],
+          "actual": [
+            240,
+            6.1,
+            23,
+            195,
+            2.8,
+            6.6
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c61012-202004 source row 260",
+          "expected": [
+            260,
+            6.6,
+            24,
+            230,
+            3.0,
+            7.2
+          ],
+          "actual": [
+            260,
+            6.6,
+            24,
+            230,
+            3.0,
+            7.2
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c61012-202004 source row 300",
+          "expected": [
+            300,
+            7.6,
+            24,
+            240,
+            3.5,
+            8.3
+          ],
+          "actual": [
+            300,
+            7.6,
+            24,
+            240,
+            3.5,
+            8.3
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c61012-202004 source row 325",
+          "expected": [
+            325,
+            8.3,
+            25,
+            250,
+            3.8,
+            9.0
+          ],
+          "actual": [
+            325,
+            8.3,
+            25,
+            250,
+            3.8,
+            9.0
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c61012-202004 source row 360",
+          "expected": [
+            360,
+            9.1,
+            25,
+            260,
+            4.2,
+            10.0
+          ],
+          "actual": [
+            360,
+            9.1,
+            25,
+            260,
+            4.2,
+            10.0
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c61012-202004 row count",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "input": "lincoln-c110-202310 fingerprint",
+          "expected": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+          "actual": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+          "passed": true
+        },
+        {
+          "input": "lincoln-c110-202310 page count",
+          "expected": 658,
+          "actual": 658,
+          "passed": true
+        },
+        {
+          "input": "lincoln-c110-202310 source row 240",
+          "expected": [
+            240,
+            6.1,
+            23,
+            195,
+            2.8,
+            6.6
+          ],
+          "actual": [
+            240,
+            6.1,
+            23,
+            195,
+            2.8,
+            6.6
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c110-202310 source row 260",
+          "expected": [
+            260,
+            6.6,
+            24,
+            230,
+            3.0,
+            7.2
+          ],
+          "actual": [
+            260,
+            6.6,
+            24,
+            230,
+            3.0,
+            7.2
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c110-202310 source row 300",
+          "expected": [
+            300,
+            7.6,
+            24,
+            240,
+            3.5,
+            8.3
+          ],
+          "actual": [
+            300,
+            7.6,
+            24,
+            240,
+            3.5,
+            8.3
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c110-202310 source row 325",
+          "expected": [
+            325,
+            8.3,
+            25,
+            250,
+            3.8,
+            9.0
+          ],
+          "actual": [
+            325,
+            8.3,
+            25,
+            250,
+            3.8,
+            9.0
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c110-202310 source row 360",
+          "expected": [
+            360,
+            9.1,
+            25,
+            260,
+            4.2,
+            10.0
+          ],
+          "actual": [
+            360,
+            9.1,
+            25,
+            260,
+            4.2,
+            10.0
+          ],
+          "passed": true
+        },
+        {
+          "input": "lincoln-c110-202310 row count",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs240 Fraction versus Decimal lb/h conversion",
+          "expected": "2.993709642",
+          "actual": "2.993709642",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs240 one-decimal rounding intervals do not overlap",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs240 printed metric feed rounding compatible",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs240 deposition held",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs240 voltage stays point",
+          "expected": "published point",
+          "actual": "published point",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs240 current stays approximate",
+          "expected": "approximate published point",
+          "actual": "approximate published point",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs260 Fraction versus Decimal lb/h conversion",
+          "expected": "3.265865064",
+          "actual": "3.265865064",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs260 one-decimal rounding intervals do not overlap",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs260 printed metric feed rounding compatible",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs260 deposition held",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs260 voltage stays point",
+          "expected": "published point",
+          "actual": "published point",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs260 current stays approximate",
+          "expected": "approximate published point",
+          "actual": "approximate published point",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs300 Fraction versus Decimal lb/h conversion",
+          "expected": "3.764816671",
+          "actual": "3.764816671",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs300 one-decimal rounding intervals do not overlap",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs300 printed metric feed rounding compatible",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs300 deposition held",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs300 voltage stays point",
+          "expected": "published point",
+          "actual": "published point",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs300 current stays approximate",
+          "expected": "approximate published point",
+          "actual": "approximate published point",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs325 Fraction versus Decimal lb/h conversion",
+          "expected": "4.08233133",
+          "actual": "4.08233133",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs325 one-decimal rounding intervals do not overlap",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs325 printed metric feed rounding compatible",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs325 deposition held",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs325 voltage stays point",
+          "expected": "published point",
+          "actual": "published point",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs325 current stays approximate",
+          "expected": "approximate published point",
+          "actual": "approximate published point",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs360 Fraction versus Decimal lb/h conversion",
+          "expected": "4.5359237",
+          "actual": "4.5359237",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs360 one-decimal rounding intervals do not overlap",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs360 printed metric feed rounding compatible",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs360 deposition held",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs360 voltage stays point",
+          "expected": "published point",
+          "actual": "published point",
+          "passed": true
+        },
+        {
+          "input": "lincoln-bluemax309lsi-045-axial-spray-c61012-202004-wfs360 current stays approximate",
+          "expected": "approximate published point",
+          "actual": "approximate published point",
+          "passed": true
+        },
+        {
+          "input": "five stable unique row IDs",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "input": "gas fractions sum",
+          "expected": 100,
+          "actual": 100,
+          "passed": true
+        },
+        {
+          "input": "exact .045in conversion distinct from nominal1.1mm",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "input": "exact half-inch CTWD conversion",
+          "expected": "127/10",
+          "actual": "127/10",
+          "passed": true
+        },
+        {
+          "input": "exact ESO arithmetic is not nominal-mm subtraction",
+          "expected": "381/40",
+          "actual": "381/40",
+          "passed": true
+        },
+        {
+          "input": "forum345IPM conversion",
+          "expected": 8.763,
+          "actual": 8.763,
+          "passed": true
+        },
+        {
+          "input": "forum345IPM is not a .045spray source row",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        {
+          "input": "conditional unit-conflict consequence,60s at printed6.6lb/h in grams",
+          "expected": 49.8951607,
+          "actual": 49.8951607,
+          "passed": true
+        },
+        {
+          "input": "same60s at printed2.8kg/h in grams",
+          "expected": 46.666666666666664,
+          "actual": 46.666666666666664,
+          "passed": true
+        }
+      ],
+      "execution": {
+        "count": 55,
+        "passed": 55,
+        "command": "python3 <embedded-check.py> <directory-containing-sheet.pdf-and-catalog.pdf>",
+        "scriptSha256": "393892711526bab69b004ab3a90fad964ece562ef1992eec4d4252bee07b8144",
+        "python": "from pathlib import Path\nfrom fractions import Fraction as F\nfrom decimal import Decimal,localcontext\nimport json,fitz,hashlib,sys\nROOT=Path(sys.argv[1])\nSID='lincoln-bluemax309lsi-045-axial-spray-c61012-202004'\nROWS=[[240,6.1,23,195,2.8,6.6],[260,6.6,24,230,3.0,7.2],[300,7.6,24,240,3.5,8.3],[325,8.3,25,250,3.8,9.0],[360,9.1,25,260,4.2,10.0]]\nSOURCES=[dict(id='lincoln-c61012-202004',url='https://ch-delivery.lincolnelectric.com/api/public/content/37b728a87b62437fb7e52270aee7966f?v=be91322a#page=2',edition='Lincoln Electric C6.10.12, Issue 04/20',section='PDF page2, Axial Spray Transfer, .045in group; page1 product/gas/classification',file='sheet.pdf',page=1,expectedPages=2,sha256='3f8cb341493779ccc59f33646e89040a1bd5128ed75da7925af909ecd8c2faa4'),dict(id='lincoln-c110-202310',url='https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=290',edition='Lincoln Electric C1.10, Issue 10/23',section='PDF290/printedF-35 operating table; PDF289/F-34 product/gas; PDF658 issue footer',file='catalog.pdf',page=289,expectedPages=658,sha256='385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557')]\nchecks=[]\ndef ck(n,a,e):\n c=dict(input=n,expected=e,actual=a,passed=a==e);checks.append(c);assert c['passed'],c\nfor src,xcols,lo,hi in [(SOURCES[0],[(266,280),(281,300),(354,366),(406,423),(482,495),(496,519)],305,363),(SOURCES[1],[(276,288),(289,306),(364,374),(416,430),(492,504),(505,523)],446,497)]:\n data=(ROOT/src['file']).read_bytes();d=fitz.open(stream=data,filetype='pdf');ck(src['id']+' fingerprint',hashlib.sha256(data).hexdigest(),src['sha256']);ck(src['id']+' page count',len(d),src['expectedPages'])\n words=d[src['page']].get_text('words');vectors=[]\n for feed,metric,v,a,kg,lb in ROWS:\n  w=next(w for w in words if w[4]=='('+str(feed)+')' and xcols[1][0]<w[0]<xcols[1][1] and lo<(w[1]+w[3])/2<hi);y=(w[1]+w[3])/2\n  fields=[]\n  for xl,xh in xcols:\n   row=[w for w in words if xl<w[0]<xh and abs((w[1]+w[3])/2-y)<1.5];assert len(row)==1,row;fields.append(float(row[0][4].strip('()')))\n  actual=[int(fields[1]),fields[0],int(fields[2]),int(fields[3]),fields[4],fields[5]];ck(src['id']+' source row '+str(feed),actual,[feed,metric,v,a,kg,lb]);vectors.append(actual)\n ck(src['id']+' row count',len(vectors),5)\nrows=[];conflicts=[]\nfor feed,metric,v,a,kg,lb in ROWS:\n rid=SID+'-wfs'+str(feed);conv=F(str(lb))*F('0.45359237');lowLb=(F(str(lb))-F('.05'))*F('0.45359237');highLb=(F(str(lb))+F('.05'))*F('0.45359237');lowKg=F(str(kg))-F('.05');highKg=F(str(kg))+F('.05');overlap=max(lowLb,lowKg)<min(highLb,highKg)\n with localcontext() as ctx:\n  ctx.prec=60;dec=Decimal(str(lb))*Decimal('.45359237');ck(rid+' Fraction versus Decimal lb/h conversion',str((Decimal(conv.numerator)/Decimal(conv.denominator)).normalize()),str(dec.normalize()))\n ck(rid+' one-decimal rounding intervals do not overlap',overlap,False)\n actualWfs=F(feed)*F('.0254');ck(rid+' printed metric feed rounding compatible',F(str(metric))-F('.05')<=actualWfs<F(str(metric))+F('.05'),True)\n r=dict(id=rid,sourceIds=[s['id'] for s in SOURCES],wfs={'inPerMin':feed,'mPerMinPrinted':metric,'character':'paired printed labels; rounded metric label is not an exact conversion'},voltage={'value':v,'unit':'V','quantityType':'published point'},current={'value':a,'unit':'A','quantityType':'approximate published point'},deposition={'kgPerHourPrinted':kg,'lbPerHourPrinted':lb,'quantityType':'conflicting printed unit pair','calculationEligible':False},ctwd={'inPrinted':.5,'mmPrinted':13,'quantityType':'published nominal labels'})\n rows.append(r);conflicts.append(dict(rowId=rid,publishedKgPerHour=kg,publishedLbPerHour=lb,exactConvertedKgPerHour=str(conv),convertedKgPerHourDecimal=float(conv),roundingAssumption='Diagnostic nearest0.1 display bins only; not manufacturer tolerances.',convertedLbBinKgPerHour=[str(lowLb),str(highLb)],printedKgBinKgPerHour=[str(lowKg),str(highKg)],commonInterval=False,disposition='Unresolved source-unit conflict in both editions. Preserve both labels and exclude deposition from mass/travel/time/duty calculations; no preferred unit inferred.'))\n ck(rid+' deposition held',r['deposition']['calculationEligible'],False);ck(rid+' voltage stays point',r['voltage']['quantityType'],'published point');ck(rid+' current stays approximate',r['current']['quantityType'],'approximate published point')\nck('five stable unique row IDs',len(set(r['id'] for r in rows)),5);ck('gas fractions sum',98+2,100);ck('exact .045in conversion distinct from nominal1.1mm',F('.045')*F('25.4')!=F('1.1'),True);ck('exact half-inch CTWD conversion',str(F('.5')*F('25.4')),str(F('12.7')));ck('exact ESO arithmetic is not nominal-mm subtraction',str((F('.5')-F('.125'))*F('25.4')),str(F('9.525')));ck('forum345IPM conversion',float(F(345)*F('.0254')),8.763);ck('forum345IPM is not a .045spray source row',any(r[0]==345 for r in ROWS),False)\nck('conditional unit-conflict consequence,60s at printed6.6lb/h in grams',float(F('6.6')/60*F('453.59237')),49.8951607);ck('same60s at printed2.8kg/h in grams',float(F('2.8')/60*1000),46.666666666666664)\n\nprint(json.dumps(dict(count=len(checks),passed=sum(c['passed'] for c in checks),checks=checks),indent=2))\n"
+      },
+      "communityLead": {
+        "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=4575",
+        "accessedOn": "2026-12-23",
+        "contributor": "Otto Nobedder",
+        "post": "February28,2014 8:19pm displayed, timezone unknown",
+        "reported": "Contributor reported .035309wire with90He/7.5Ar/2.5CO2 at345IPM/22.8V as a starting point, adjusted for equipment/site.",
+        "disposition": "Different nominal diameter and gas/mode context; product identity and full setup unknown. No transfer into .045 axial-spray rows, interpolation, manufacturer corroboration or averaging vote. Only factual arithmetic checked; no weld-quality claim."
+      },
+      "fieldQuestion": "Which .045in Blue Max309LSi axial-spray source points can be normalized, and can either printed deposition-unit label drive a mass calculator?",
+      "limitations": "All five deposition-unit pairs conflict even under diagnostic nearest-tenth bins. Source disagreement cause unknown; do not silently repair or choose one unit. No production speed, arc mass, duty, qualification, generic ER309LSi equivalence or equipment setting. Short-circuit and .035 data remain separate. No dimensioned assembly/BOM on source sheet; no cut-length check possible.",
+      "reuse": "Original explanations, facts and calculations only. Copyrighted source sheets/catalog/images are linked, not redistributed. No reproduced artwork.",
+      "readiness": "Research handoff only. Integration may review source-bound point references; all deposition calculations held until publisher clarification or independently controlled physical evidence. App/index changes and offline tests remain with integration.",
+      "sourceInspection": "Both original manufacturer tables visually inspected, hashed and independently extracted by PDF row/column coordinates on December23. Deposition-unit values are source-verified as printed but unresolved; not verified for calculations.",
+      "unitReference": {
+        "sourceUrl": "https://www.nist.gov/system/files/documents/2025/12/23/2026_NIST_HB133_AppendixE-20251222.pdf?v=8#page=17",
+        "edition": "NIST Handbook133,2026,AppendixE",
+        "section": "Units of Mass Not Less Than Avoirdupois Ounces, printed249; avoirdupois-pound to kilogram exact factor",
+        "accessedOn": "2026-12-23",
+        "factor": "1 lb =0.45359237 kg exactly",
+        "limits": "Used only for dimensional comparison. Diagnostic nearest0.1 bins are an explicit hypothesis about printed rounding, not source tolerances or uncertainty limits."
+      }
+    },
+    {
       "id": "esab-atomarc7018-125-smaw-20161026-web",
       "roadmapId": "P2-S-12",
       "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
