@@ -2465,9 +2465,9 @@
       "section": "PDF p.2, Recommended welding conditions and deposition rate",
       "edition": "October 2022",
       "accessedOn": "2026-12-08",
-      "verifiedOn": "2026-12-08",
+      "verifiedOn": "2026-12-20",
       "verificationStatus": "source-checked; original tables visually checked",
-      "integrationStatus": "pending independent technical validation",
+      "integrationStatus": ".045 numeric tuples and arithmetic rechecked; consumer provenance review pending; no physical production validation",
       "process": "FCAW-G",
       "product": "Kobelco FRONTIARC-711",
       "classification": [
@@ -2560,8 +2560,8 @@
         }
       ],
       "evidenceType": "published approximate paired settings and deposition rows",
-      "limitations": "Gas-specific voltage adjustment applies only to this product. No separately measured C25 current or deposition curve, travel speed, bead area, pass-specific range or qualification; do not assume CO2 deposition rate independently validated for C25. Do not extrapolate or treat ranges as a class-wide mapping. Uploaded historical version says voltage measured at feeder. Historical and 2022 sources differ for 1/16 in 190 IPM stick-out, excluded here. At 265 IPM neither .045 neighboring row is an exact match. Weldcote .045 ranges and Lincoln 71A85/HD-M paired data are different products; do not pool them.",
-      "readiness": "Reference only pending independent technical validation, not automatic setpoint recommendation.",
+      "limitations": "Gas-specific voltage adjustment applies only to this product. No separately measured C25 current or deposition curve, travel speed, bead area, pass-specific range or qualification; do not assume CO2 deposition rate independently validated for C25. Do not extrapolate or treat ranges as a class-wide mapping. Uploaded historical version says voltage measured at feeder. The earlier historical/2022 difference claim for1/16in190IPM is superseded by historicalCopyReview20261223; both inspected files show1in. This .045 record does not authorize use of1/16in rows. At 265 IPM neither .045 neighboring row is an exact match. Weldcote .045 ranges and Lincoln 71A85/HD-M paired data are different products; do not pool them.",
+      "readiness": "Evidence repair for integration. Existing .045 CO2/C25 chart consumers require clear labels distinguishing published CO2-linked rows and manufacturer-adjusted C25 voltage from separately measured C25 performance. Preserve source-term stick-out, unknown row position/transfer/joint/travel and edition-specific voltage measurement point. Conditional deposited-mass example is not an automatic recommended travel setting or a machine duty rating.",
       "workedTests": [
         {
           "input": "Five .045 rows from uploaded older FRONTIARC-711 p2 compared with manufacturer October 2022 p2",
@@ -2579,7 +2579,347 @@
           "status": "illustrative mass balance only; not a prescribed travel speed"
         }
       ],
-      "corroboration": "User-uploaded historical FRONTIARC-711 three-page brochure p2, visually inspected; manufacturer 2022 PDF p2 visually inspected. Both agree in .045 rows."
+      "corroboration": "User-uploaded historical FRONTIARC-711 three-page brochure p2, visually inspected; manufacturer 2022 PDF p2 visually inspected. Both agree in .045 rows.",
+      "review20261215": {
+        "originalVerifiedOn": "2026-12-08",
+        "objective": "P2-S-12/P2-A-06 depth: close independent arithmetic and provenance gap without changing published points",
+        "sourceAccess": "Original publisher two-page PDF downloaded with TLS verification; p.2 rendered and visually inspected; Oct.2022 printed at bottom. Historical manufacturer-authored two-page copy hosted by Gas Innovations read as text; no date/revision established for that copy.",
+        "historicalCorroborationUrl": "https://gasinnovations.com/wp-content/uploads/Frontiarc-711.pdf#page=2",
+        "historicalScope": "This hosted manufacturer document explicitly says DCEP and voltage measured at feeder. The 2022 sheet does not repeat those footnotes; preserve edition scope, do not silently transfer voltage measurement location to a measured arc-energy input. It corroborates all five .045 tuples. It does not resolve the different user-uploaded1/16 history.",
+        "wireMeasurement": {
+          "sourceTerm": "Wire Stick-Out",
+          "valueIn": 0.75,
+          "convertedMm": 19.05,
+          "limits": "No row-specific arc-gap/contact-tip sketch or CTWD definition on this sheet. Preserve source term and do not auto-fill a CTWD field from it. No numeric generic extension adjustment adopted.",
+          "generalReference": "https://www.kobelco-welding.jp/education-center/Fundamentals/Fundamentals03.html",
+          "section": "Section8 Wire extension; undated manufacturer educational page; qualitative evidence that extension affects performance, not FRONTIARC-specific bounds."
+        },
+        "c25Provenance": "The2022 instruction explicitly changes voltage by2 V for75Ar/25CO2; the page has no separately labeled measured C25 deposition/current series. Keep the adjustment labeled. Any reused rate/current is a table-derived comparison, not independently measured C25 performance. Do not infer travel, bead area, qualification or machine duty from the voltage adjustment.",
+        "consumerFinding": {
+          "file": "wire-charts.js",
+          "blob": "c577474b9bb96204ce6c9dc5e19e761f43734cec",
+          "base": "e27659c92ccddab6040052114b05106c2d025ab9",
+          "observation": "front25 copies amperage and deposited-rate columns from frontRows while lowering only voltage endpoints. That is the existing chart behavior. Integration should expose the inherited/table-derived provenance and review uses of this rate, rather than label it a separately measured C25 series.",
+          "availability": "Existing FRONTIARC charts already live in app code; this register repair adds evidence only and does not change that behavior.",
+          "tests": "Five isolated existing app chart checks executed in Node VM; unrelated chart-constructor dependencies stubbed; no full app or offline browser pass claimed."
+        },
+        "formulaEvidence": {
+          "primarySource": "https://www.twi-global.com/technical-knowledge/job-knowledge/welding-costs-continued-097?vAction=swpTextOnly",
+          "section": "TWI Job Knowledge97, Gene Mathers, opening deposition-rate definition and weigh/deposit/reweigh method; undated page",
+          "formula": "Original dimensional mass balance: R=60*rho*A*v; v=R/(60*rho*A). R deposited lb per arc-hour; rho deposit lb/in3; A deposited area per pass in2; v in/min.",
+          "assumptions": "Uniform net deposited cross-section, supplied deposit density, applicable steady deposited rate. No extra recovery factor after a deposited rate. No dilution, penetration or whole-joint area assumed. This is a conditional arithmetic example, not a production speed/WPS.",
+          "fieldValidation": "Record plate masses before/after and actual arc-on duration under the exact product/gas/setup; keep cleaning and scale resolution controlled. No such physical trial was run here."
+        },
+        "communityLead": {
+          "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=10280",
+          "contributor": "J.Fitz",
+          "date": "2016-10-11",
+          "section": "15:09 reply",
+          "reported": "Reported thin-tube burnthrough and a work distance near1/4 in; other replies used stickout/CTWD loosely.",
+          "status": "Unverified field observation with different self-shielded wire, process and equipment. It motivates measurement-endpoint clarity only; no setting, diagnosis or voltage correction transferred. Forum attachment rights unknown; link only."
+        },
+        "averaging": "Only one dated identified publication is used for operating ranges; the undated hosted copy is corroboration with unestablished publication identity, not an additional weighted edition. No fabricated averaged range.",
+        "sourceErrors": [
+          {
+            "url": "https://www.twi-global.com/technical-knowledge/job-knowledge/measurement-of-fillet-welds-065",
+            "error": "Web open Internal Error / not accessible; not relied on",
+            "nextAction": "Use retrieved TWI Job Knowledge97 for deposited-rate definition; geometric area remains an explicit synthetic user input."
+          }
+        ],
+        "discoveryNote": "The initially opened Kobelco ABC_2005-03 page concerned stainless rust, not this objective, and was discarded without adopting its content."
+      },
+      "independentChecks20261215": [
+        {
+          "input": "Five source .045 rows: WFS, current, CO2 voltage endpoints, deposited lb/h, source-term stick-out inches",
+          "expected": "[[140, 120, 23, 26, 4, 0.75], [200, 160, 25, 28, 6, 0.75], [290, 200, 27, 30, 8, 0.75], [330, 220, 27, 30, 9, 0.75], [400, 250, 28, 30, 10.5, 0.75]]",
+          "actual": "[[140, 120, 23, 26, 4, 0.75], [200, 160, 25, 28, 6, 0.75], [290, 200, 27, 30, 8, 0.75], [330, 220, 27, 30, 9, 0.75], [400, 250, 28, 30, 10.5, 0.75]]",
+          "passed": true
+        },
+        {
+          "input": "Manufacturer C25 adjustment: subtract2 V from each endpoint; no averaging or other-product transfer",
+          "expected": "[[21, 24], [23, 26], [25, 28], [25, 28], [26, 28]]",
+          "actual": "[[21, 24], [23, 26], [25, 28], [25, 28], [26, 28]]",
+          "passed": true
+        },
+        {
+          "input": "Synthetic8 lb/h deposited, area0.05 in2, assumed density0.283 lb/in3: mass balance in/min",
+          "expected": 9.422850412249705,
+          "actual": 9.422850412249705,
+          "passed": true
+        },
+        {
+          "input": "Independent inverse60*rho*A*v recovers8 lb/h",
+          "expected": 8,
+          "actual": 8,
+          "passed": true
+        },
+        {
+          "input": "Doubling user-supplied deposited area to0.10 in2 halves the conditional speed",
+          "expected": 4.711425206124853,
+          "actual": 4.7114252061248525,
+          "passed": true
+        },
+        {
+          "input": "Continuous60s at8 lb/h: deposited lb, not elapsed completion productivity",
+          "expected": 0.13333333333333333,
+          "actual": 0.13333333333333333,
+          "passed": true
+        },
+        {
+          "input": "Zero deposited area rejected",
+          "expected": "unavailable",
+          "actual": "unavailable",
+          "passed": true
+        },
+        {
+          "input": "Unknown deposit density rejected",
+          "expected": "unavailable",
+          "actual": "unavailable",
+          "passed": true
+        },
+        {
+          "input": "Source0.75 in stick-out converted to mm without relabeling as CTWD",
+          "expected": 19.05,
+          "actual": 19.05,
+          "passed": true
+        },
+        {
+          "input": "No exact .045 manufacturer row at265 IPM",
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "input": "Isolated existing app chart: CO2 .045 290 IPM at27 V",
+          "expected": "[200,27,30,8,false]",
+          "actual": "[200,27,30,8,false]",
+          "passed": true
+        },
+        {
+          "input": "Isolated existing app chart: C25 .045 290 IPM at25 V",
+          "expected": "[200,25,28,8,false]",
+          "actual": "[200,25,28,8,false]",
+          "passed": true
+        },
+        {
+          "input": "Existing app carries same deposited-rate column into all five C25 rows; observed behavior, not separate measured C25 evidence",
+          "expected": "[4,6,8,9,10.5]",
+          "actual": "[4,6,8,9,10.5]",
+          "passed": true
+        },
+        {
+          "input": "Existing lookup rejects feed below140 IPM",
+          "expected": "[140,400]",
+          "actual": "[140,400]",
+          "passed": true
+        },
+        {
+          "input": "Existing lookup rejects feed above400 IPM",
+          "expected": "[140,400]",
+          "actual": "[140,400]",
+          "passed": true
+        }
+      ],
+      "historicalWorkedTestsNote": "Original workedTests retained as historical assertions; their status strings are not newly executed test counts. Fifteen explicit expected/actual checks were executed in the December15 review.",
+      "arcTimeReview20261220": {
+        "objective": "P2-S-12: separate arc-hour deposition from elapsed-hour productivity in existing handoff189",
+        "accessedOn": "2026-12-20",
+        "source": {
+          "url": "https://www.kobelcowelding.com/wp-content/uploads/brochures/Frontiarc-711-2022.pdf#page=2",
+          "edition": "October2022",
+          "section": "PDF2 of2 Recommended welding conditions and deposition rate; actual rendered sheet inspected",
+          "download": "Python urllib403; TLS curl retry200,208185bytes; SHA256 b685057f46c27ad94b1668a52d2358d7f7819e89aa3dfae9a8926e1a1655804c"
+        },
+        "primaryDefinition": {
+          "url": "https://www.twi-global.com/technical-knowledge/job-knowledge/welding-costs-continued-097?vAction=swpTextOnly",
+          "edition": "undated; Gene Mathers, Job Knowledge97",
+          "section": "opening definition before Table1 and weigh/deposit/reweigh paragraph",
+          "finding": "Deposition rate uses continuous welding without electrode-change/deslagging breaks. Specific performance requires an actual controlled mass-gain trial."
+        },
+        "formula": "Original dimensional normalization: m=R*t_arc/3600; R_elapsed=3600*m/t_elapsed=R*t_arc/t_elapsed. Seconds; lb; lb per stated hour basis. Recorded arc-on fraction is not equipment thermal duty cycle.",
+        "assumptions": "Steady applicable source deposition rate; positive finite numeric rate and durations with arc<=elapsed. Synthetic durations and masses, not field observations. Product/gas/setup applicability must be independently established; no prediction for other wires.",
+        "workedExample": "Conditional CO2-linked 290 IPM/200 A/27–30 V/8 lb per arc-hour row, .045 wire and source-term .75 in stick-out. Synthetic30 s arc in120 s elapsed:1/15 lb (about.066667) deposited,2 lb per elapsed-hour,25% recorded arc-on fraction. Separate synthetic .1lb net mass/60s arc/120s elapsed gives6 lb per arc-hour and3 lb per elapsed-hour, not validation of published8.",
+        "communityContext": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=10280",
+          "post": "J.Fitz, October6,2016 13:20; reopened December20",
+          "reported": "Contributor reported making the joint with five spaced tacks; durations and deposited mass unknown. Different self-shielded wire/setup. Only motivation to log arc and elapsed time separately; no diagnosis, numeric duration, settings or structural adequacy adopted; link-only."
+        },
+        "drawingScope": "Manufacturer sheet has no dimensioned welded assembly/BOM or time-measurement drawing. No fitting-count/cut-length check possible; actual table sheet inspected and linked only.",
+        "consumer": "Proposed Formulas & Reference / Automation deposition-time explanation. Research only: no app consumer, production travel recommendation, thermal duty permission or qualification. Retain existing C25 inherited-rate hold; no new range/average publication member.",
+        "originalChecklist": [
+          "Confirm exact product, gas, size, polarity, source-term extension and applicable source row.",
+          "Measure net deposited mass with consistent cleaning and scale resolution; record scale units.",
+          "Record arc-on seconds and complete elapsed seconds independently; include stated breaks only in elapsed time.",
+          "Keep nominal publisher estimate separate from measured result; retain trial setup, masses, times and uncertainties."
+        ],
+        "checks": [
+          {
+            "input": "8 lb/arc-hour, 30 s arc, 120 s elapsed: deposited lb",
+            "expected": "1/15",
+            "actual": "1/15",
+            "passed": true
+          },
+          {
+            "input": "same: lb/elapsed-hour",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "input": "same: observed arc-on fraction",
+            "expected": "1/4",
+            "actual": "1/4",
+            "passed": true
+          },
+          {
+            "input": "continuous 60/60 seconds: lb/elapsed-hour",
+            "expected": "8",
+            "actual": "8",
+            "passed": true
+          },
+          {
+            "input": "continuous 60/60 seconds: deposited lb",
+            "expected": "2/15",
+            "actual": "2/15",
+            "passed": true
+          },
+          {
+            "input": "same arc time, doubled elapsed time leaves mass unchanged",
+            "expected": "1/15",
+            "actual": "1/15",
+            "passed": true
+          },
+          {
+            "input": "same arc time, doubled elapsed time halves average rate",
+            "expected": "1",
+            "actual": "1",
+            "passed": true
+          },
+          {
+            "input": "hypothetical measured net gain .1 lb / 60 s arc: arc-hour rate",
+            "expected": "6",
+            "actual": "6",
+            "passed": true
+          },
+          {
+            "input": "same .1 lb /120 s elapsed: elapsed-hour rate",
+            "expected": "3",
+            "actual": "3",
+            "passed": true
+          },
+          {
+            "input": "exact lb to kg on 1/15 lb deposited",
+            "expected": "45359237/1500000000",
+            "actual": "45359237/1500000000",
+            "passed": true
+          },
+          {
+            "input": "zero arc",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "zero elapsed",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "arc exceeds elapsed",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "missing rate",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "string rate",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "boolean arc",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "NaN rate",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "infinite elapsed",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "negative elapsed",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "zero rate",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "reopened October2022 PDF2 .045 row 1",
+            "expected": "[140, 120, [23, 26], 4]",
+            "actual": "[140, 120, [23, 26], 4]",
+            "passed": true
+          },
+          {
+            "input": "reopened October2022 PDF2 .045 row 2",
+            "expected": "[200, 160, [25, 28], 6]",
+            "actual": "[200, 160, [25, 28], 6]",
+            "passed": true
+          },
+          {
+            "input": "reopened October2022 PDF2 .045 row 3",
+            "expected": "[290, 200, [27, 30], 8]",
+            "actual": "[290, 200, [27, 30], 8]",
+            "passed": true
+          },
+          {
+            "input": "reopened October2022 PDF2 .045 row 4",
+            "expected": "[330, 220, [27, 30], 9]",
+            "actual": "[330, 220, [27, 30], 9]",
+            "passed": true
+          },
+          {
+            "input": "reopened October2022 PDF2 .045 row 5",
+            "expected": "[400, 250, [28, 30], 10.5]",
+            "actual": "[400, 250, [28, 30], 10.5]",
+            "passed": true
+          }
+        ],
+        "count": 25,
+        "reproductionPython": "import json, math\nfrom fractions import Fraction as F\nfrom pathlib import Path\ncases=[]\ndef check(name,actual,expected):\n    cases.append(dict(input=name,expected=str(expected),actual=str(actual),passed=actual==expected))\ndef estimate(rate,arc,elapsed):\n    values=(rate,arc,elapsed)\n    if any(type(v) not in (int,float) or not math.isfinite(v) or v<=0 for v in values) or arc>elapsed:\n        return None\n    r,a,t=map(lambda v:F(str(v)),values)\n    mass=r*a/3600\n    return mass,mass*3600/t,a/t\n# Original exact dimensional calculations; no manufacturer duty rating inferred.\ncheck('8 lb/arc-hour, 30 s arc, 120 s elapsed: deposited lb',estimate(8,30,120)[0],F(1,15))\ncheck('same: lb/elapsed-hour',estimate(8,30,120)[1],F(2))\ncheck('same: observed arc-on fraction',estimate(8,30,120)[2],F(1,4))\ncheck('continuous 60/60 seconds: lb/elapsed-hour',estimate(8,60,60)[1],F(8))\ncheck('continuous 60/60 seconds: deposited lb',estimate(8,60,60)[0],F(2,15))\ncheck('same arc time, doubled elapsed time leaves mass unchanged',estimate(8,30,240)[0],F(1,15))\ncheck('same arc time, doubled elapsed time halves average rate',estimate(8,30,240)[1],F(1))\ncheck('hypothetical measured net gain .1 lb / 60 s arc: arc-hour rate',F('0.1')*3600/60,F(6))\ncheck('same .1 lb /120 s elapsed: elapsed-hour rate',F('0.1')*3600/120,F(3))\ncheck('exact lb to kg on 1/15 lb deposited',F(1,15)*F('0.45359237'),F(45359237,1500000000))\nfor name,args in [('zero arc',(8,0,120)),('zero elapsed',(8,30,0)),('arc exceeds elapsed',(8,121,120)),('missing rate',(None,30,120)),('string rate',('8',30,120)),('boolean arc',(8,True,120)),('NaN rate',(float('nan'),30,120)),('infinite elapsed',(8,30,float('inf'))),('negative elapsed',(8,30,-1)),('zero rate',(0,30,120))]:\n    check(name,estimate(*args),None)\n\nimport sys\ndoc=json.loads(Path(sys.argv[1]).read_text())\nr=next(r for r in doc['records'] if r['id']=='kobelco-frontiarc711-2022-045-deposition')\nexpected=[[140,120,[23,26],4],[200,160,[25,28],6],[290,200,[27,30],8],[330,220,[27,30],9],[400,250,[28,30],10.5]]\nfor i,p in enumerate(r['points']):\n    check('October2022 PDF2 .045 source row '+str(i+1),[p['wfs'],p['amps'],p['voltageCO2'],p['deposition']],expected[i])\nassert len(cases)==25 and all(c['passed'] for c in cases),cases\nprint('25/25 PASS')\n",
+        "limits": "No uncertainty bounds supplied by manufacturer, no physical coupon trial, no whole-job completion or shift productivity estimate; zero/unknown time held. No source figure reproduced.",
+        "previousVerifiedOn": "2026-12-15"
+      },
+      "stickoutCorrection20261223": {
+        "relatedId": "kobelco-frontiarc711-116-stickout-202210",
+        "review": "historicalCopyReview20261223",
+        "previousLimitations": "Gas-specific voltage adjustment applies only to this product. No separately measured C25 current or deposition curve, travel speed, bead area, pass-specific range or qualification; do not assume CO2 deposition rate independently validated for C25. Do not extrapolate or treat ranges as a class-wide mapping. Uploaded historical version says voltage measured at feeder. Historical and 2022 sources differ for 1/16 in 190 IPM stick-out, excluded here. At 265 IPM neither .045 neighboring row is an exact match. Weldcote .045 ranges and Lincoln 71A85/HD-M paired data are different products; do not pool them.",
+        "previousCurrentMainMetadata": {
+          "verifiedOn": "2026-12-08",
+          "integrationStatus": "pending independent technical validation",
+          "readiness": "Reference only pending independent technical validation, not automatic setpoint recommendation."
+        },
+        "finding": "The located saved three-page brochure and2022PDF both show1in at1/16in190IPM. Prior claim of a difference is superseded for these identified bytes; .045 points remain unchanged."
+      }
     },
     {
       "id": "lincoln-techrod-308-308l-16-smaw-202508",
@@ -20942,6 +21282,1368 @@
           "total": 30
         },
         "nextAction": "03/22 integration independently reopens original publications and reviews the reconciled exact head. Publish verified reference subset only after both exact-head CI logs and release gates; a future app consumer must implement and offline-test this contract. This research run does not merge or declare live availability."
+      }
+    },
+    {
+      "id": "kobelco-frontiarc711-116-stickout-202210",
+      "roadmapId": "P2-S-12",
+      "type": "Manufacturer operating points and stick-out boundary review",
+      "fieldQuestion": "At 190 in/min on 1/16 in FRONTIARC-711, which wire stick-out cell covers the row?",
+      "sourceUrl": "https://www.kobelcowelding.com/wp-content/uploads/brochures/Frontiarc-711-2022.pdf#page=2",
+      "edition": "Kobelco Welding of America, October 2022, two pages",
+      "section": "Page 1 product and shielding gases. Page 2 operating conditions and deposition table, 1/16 in group, final column, voltage notes and October footer.",
+      "accessedOn": "2026-12-22",
+      "verifiedOn": "2026-12-22",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "sourceCheck": {
+        "sha256": "b685057f46c27ad94b1668a52d2358d7f7819e89aa3dfae9a8926e1a1655804c",
+        "method": "TLS download, visual inspection of the rendered table and independent extraction by cell coordinates. Page 2 of 2, origin at upper left in PDF points. The final column splits at y=406.18. The center of 190 is y=415.60, within the 1 in cell ending at y=456.39. Use the cell border even though the 1 in label is centered beside 250.",
+        "reuse": "Original explanation and factual inputs only. Link to the publisher for the sheet, images and full table. Reproduction terms unknown."
+      },
+      "manufacturer": "Kobelco Welding of America",
+      "product": "FRONTIARC-711",
+      "process": "FCAW-G",
+      "classification": [
+        "E71T-1C H8",
+        "E71T-1M H8",
+        "E71T-12C H8",
+        "E71T-12M H8"
+      ],
+      "diameterIn": 0.0625,
+      "polarity": null,
+      "applicability": "Mild steel, 1/16 in nominal wire only. AWS A5.20 designations shown for this product. Straight CO2 voltage is published. The manufacturer specifies subtracting 2 V at each endpoint for 75% Ar / 25% CO2. These are approximate paired points. The all-position product description assigns no particular position or progression to a row.",
+      "units": {
+        "diameterIn": "in",
+        "wfs": "in/min",
+        "amps": "A",
+        "voltageCO2": "V",
+        "voltageC25ManufacturerAdjustment": "V",
+        "deposition": "lb per arc-hour",
+        "stickOut": "in"
+      },
+      "points": [
+        {
+          "wfs": 100,
+          "amps": 180,
+          "voltageCO2": [
+            24,
+            27
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            22,
+            25
+          ],
+          "deposition": 4.5,
+          "stickOut": 0.75
+        },
+        {
+          "wfs": 165,
+          "amps": 240,
+          "voltageCO2": [
+            25,
+            28
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            23,
+            26
+          ],
+          "deposition": 7.0,
+          "stickOut": 0.75
+        },
+        {
+          "wfs": 190,
+          "amps": 260,
+          "voltageCO2": [
+            26,
+            29
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            24,
+            27
+          ],
+          "deposition": 8.0,
+          "stickOut": 1.0
+        },
+        {
+          "wfs": 250,
+          "amps": 300,
+          "voltageCO2": [
+            29,
+            31
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            27,
+            29
+          ],
+          "deposition": 10.0,
+          "stickOut": 1.0
+        },
+        {
+          "wfs": 300,
+          "amps": 340,
+          "voltageCO2": [
+            30,
+            32
+          ],
+          "voltageC25ManufacturerAdjustment": [
+            28,
+            30
+          ],
+          "deposition": 11.5,
+          "stickOut": 1.0
+        }
+      ],
+      "conditions": {
+        "measurement": "Wire stick-out",
+        "ctwd": null,
+        "position": null,
+        "progression": null,
+        "transferMode": null,
+        "weldPass": null,
+        "travelSpeed": null,
+        "gasFlow": null,
+        "machine": null,
+        "voltageMeasurementPoint": null,
+        "measuredC25Current": null,
+        "measuredC25Deposition": null
+      },
+      "evidence": {
+        "character": "Published WFS, current, CO2 voltage range, deposition and wire stick-out belong to the same row. C25 voltage endpoints are calculated from the product note. Do not reclassify the other columns as measured C25 data.",
+        "identity": "Match product, process, classification, size, gas, exact feed and source-term distance. A CTWD entry cannot satisfy a stick-out check. No interpolation. No current, voltage or travel may be inferred from an adjacent row."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://exocor.com/files/products/kobelco-frontiarc-711-876771.pdf#page=2",
+          "edition": "Kobelco, October 2019 printed footer, hosted by Exocor",
+          "section": "Page 2 of 2, 1/16 in operating rows and voltage notes",
+          "sha256": "2b6f97e0d79ee353a7a215450b2f5eaacfd9428e04a8013e2ec7bb4c80dd5077",
+          "finding": "All five rows and both distance cells agree. CWB W48-06 label differs from the October 2022 W48-18 label. No certification transfer."
+        },
+        {
+          "sourceUrl": "https://gasinnovations.com/wp-content/uploads/Frontiarc-711.pdf#page=2",
+          "edition": "Undated Kobelco sheet hosted by Gas Innovations",
+          "section": "Page 2 of 2, 1/16 in operating rows, current and voltage footnotes",
+          "sha256": "4b750e6035ceb80b7c6dcd3531b31841fda9e7587afa0e42e27211421dfd5048",
+          "finding": "All five rows agree. Only this copy explicitly identifies DCEP and voltage measured at the feeder. Its publication identity is unresolved. Do not assign those conditions to the two dated sheets."
+        }
+      ],
+      "conflicts": [
+        {
+          "relatedId": "kobelco-frontiarc711-2022-045-deposition",
+          "scope": "1/16 in at 190 in/min",
+          "finding": "The earlier record reports a differing stick-out in an uploaded historical copy. That file was not re-examined here. The three public sheets each read 1 in. The earlier report is retained and its exact value and edition remain unconfirmed.",
+          "action": "Obtain the original uploaded revision or publisher clarification before releasing this point as guidance.",
+          "resolution20261223": {
+            "status": "superseded for inspected exact source files",
+            "review": "historicalCopyReview20261223",
+            "finding": "Located saved three-page brochure also shows1in at190IPM. The prior differing-value claim is unsupported by this inspected copy. Preserve original text above as historical evidence; no unseen edition inferred."
+          }
+        }
+      ],
+      "averagingPolicy": {
+        "datedPublications": 2,
+        "undatedCopiesExcluded": 1,
+        "comparablePublicationCount": 0,
+        "calculatedAverage": null,
+        "commonOverlap": null,
+        "reason": "The two dated voltage ranges coincide at each feed but the table does not establish matching polarity, position and test conditions across editions. Withhold the average and overlap until comparable. Repeated values in distinct verified comparable editions would count once per edition. Never average across feed or stick-out groups."
+      },
+      "communityLead": {
+        "sourceUrl": "https://www.reddit.com/r/Welding/comments/ybna94",
+        "date": "2022-10-23",
+        "section": "Opening post and reply suggesting 300 IPM, 27–28 V and close to one inch",
+        "access": "Indexed public thread text only. Direct open unavailable. Contributor names unknown.",
+        "reported": "A structural-shop welder described difficulty dialing in 1/16 in dual shield. A reply suggested a high-feed example. Exact product, gas and conditions unknown.",
+        "check": "At 300 in/min the dated FRONTIARC sheet gives 30–32 V with CO2. The reported 27–28 V has no common interval with that band. Even a numerical match to an adjusted endpoint would not establish product or shielding gas. No forum value adopted."
+      },
+      "independentCheck": "Python PyMuPDF grouped feed baselines by the drawn bounds of the final column. Compared 15 rows against visual transcription across three PDFs. Used Fraction arithmetic for conversions, 25.4 mm/in and 0.45359237 kg/lb. The 165 to 190 IPM change of source distance is 6.35 mm. No intermediate breakpoint is specified.",
+      "workedTests": [
+        {
+          "input": "190 IPM calculated 75/25 V",
+          "expected": [
+            24,
+            27
+          ],
+          "actual": [
+            24,
+            27
+          ],
+          "passed": true
+        },
+        {
+          "input": "1/16 in to mm",
+          "expected": 1.5875,
+          "actual": 1.5875,
+          "passed": true
+        },
+        {
+          "input": "190 IPM to m/min",
+          "expected": 4.826,
+          "actual": 4.826,
+          "passed": true
+        },
+        {
+          "input": "3/4 in to mm",
+          "expected": 19.05,
+          "actual": 19.05,
+          "passed": true
+        },
+        {
+          "input": "1 in to mm",
+          "expected": 25.4,
+          "actual": 25.4,
+          "passed": true
+        },
+        {
+          "input": "delta mm",
+          "expected": 6.35,
+          "actual": 6.35,
+          "passed": true
+        },
+        {
+          "input": "8 lb per arc-hour to kg per arc-hour",
+          "expected": 3.62873896,
+          "actual": 3.62873896,
+          "passed": true
+        },
+        {
+          "input": "exact row 165 IPM 0.75 in",
+          "expected": 240,
+          "actual": 240,
+          "passed": true
+        },
+        {
+          "input": "exact row 190 IPM 1 in",
+          "expected": 260,
+          "actual": 260,
+          "passed": true
+        },
+        {
+          "input": "exact row 190 IPM 0.75 in",
+          "expected": null,
+          "actual": null,
+          "passed": true
+        },
+        {
+          "input": "exact row 165 IPM 1 in",
+          "expected": null,
+          "actual": null,
+          "passed": true
+        },
+        {
+          "input": "exact row 175 IPM 1 in",
+          "expected": null,
+          "actual": null,
+          "passed": true
+        },
+        {
+          "input": "exact row 190 IPM None in",
+          "expected": null,
+          "actual": null,
+          "passed": true
+        },
+        {
+          "input": "CTWD substitution",
+          "expected": null,
+          "actual": null,
+          "passed": true
+        },
+        {
+          "input": "wrong size",
+          "expected": null,
+          "actual": null,
+          "passed": true
+        },
+        {
+          "input": "gas substitution",
+          "expected": null,
+          "actual": null,
+          "passed": true
+        },
+        {
+          "input": "forum 300 IPM 27-28 V vs CO2 table intersection",
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      ],
+      "limitations": "No WPS, qualification, duty cycle, rotary speed, reverse calculation or machine setting follows. Keep 0.045 and 0.052 in records separate. The 1/16 in feed table does not establish a travel speed. No physical welding trial.",
+      "readiness": "Historical190IPM distance discrepancy resolved for the inspected files by historicalCopyReview20261223. Research handoff only; retain all automatic-setting and other applicability holds. Integration publication and any new offline consumer remain pending.",
+      "historicalCopyReview20261223": {
+        "roadmapId": "P2-S-12",
+        "depthBreadth": "depth",
+        "topicFamily": "FCAW-G operating-row applicability / wire stick-out",
+        "fieldQuestion": "Does the actual saved three-page FRONTIARC-711 brochure support the previously reported 1/16-in 190-IPM stick-out discrepancy?",
+        "reviewedOn": "2026-12-23",
+        "finding": "No disagreement is present in the located saved brochure and the original October2022 PDF: both place 100/165IPM in the 3/4-in cell and190/250/300IPM in the1-in cell. The prior unconfirmed historical discrepancy is superseded for these exact identified source bytes. Do not generalize this finding to any unseen historical edition.",
+        "historicalSource": {
+          "publisher": "Kobelco Welding of America Inc., manufacturer-authored brochure",
+          "filename": "Frontiarc-711_221126_022019.pdf",
+          "edition": "Undated; filename digits, upload date and CWB W48-06 designation do not establish a publication date",
+          "pages": 3,
+          "sheetInspected": 2,
+          "actualAccess": "Located the exact saved manufacturer brochure, read pages1–3 and materialized current bytes; actual page2 rendered and visually inspected December23. No source file modified.",
+          "sizeBytes": 137553,
+          "sha256": "7918fa453f8eee760baf257588f9b23392cee96e605f61d8e7146b7e10dd5b03",
+          "section": "Recommended welding conditions and deposition rate, 1/16-in group, final Wire stick-out column; footnotes below table",
+          "cellGeometry": "PDF points, upper-left origin: 3/4-in cell y520.5–553.8; border y553.8–555.3;1-in cell y555.3–606.0.190IPM row center y563.45 is inside the1-in cell. The centered1-in label beside250 does not restrict that cell to250.",
+          "applicability": "Historical sheet explicitly says DC-electrode positive and arc voltage measured at wire feeder. These statements remain historical-source conditions; do not backfill missing conditions in the2022 publication."
+        },
+        "publicSource": {
+          "url": "https://www.kobelcowelding.com/wp-content/uploads/brochures/Frontiarc-711-2022.pdf#page=2",
+          "publisher": "Kobelco Welding of America Inc.",
+          "edition": "October2022 printed footer",
+          "pages": 2,
+          "sheetInspected": 2,
+          "sha256": "b685057f46c27ad94b1668a52d2358d7f7819e89aa3dfae9a8926e1a1655804c",
+          "access": "WebPDF readable. Direct verified-TLS download returnedHTTP403. Ordinary browser opened originalPDF and exported it successfully; actual sheet rendered and visually inspected.",
+          "cellGeometry": "3/4-in group y372.71–406.18;1-in group y406.18–456.39.190IPM row center415.60 lies in1-in group.",
+          "limits": "Approximate published table; separate CO2 voltage column and product-specific minus2V C25 note. Table row position/progression, mode, pass, travel, measured C25 current/deposition and2022polarity/voltage measurement point remain unestablished."
+        },
+        "sourceCharacter": "Saved historical copy has unresolved publication identity and is not a new distinct-publication averaging vote. The public2022PDF is the same identified manufacturer publication already in the record, not new operating data or an independent welding trial.",
+        "workedCheck": {
+          "inputs": {
+            "diameterIn": "1/16",
+            "feedInMin": 190,
+            "historicalRowCenterPdfY": 563.45,
+            "historicalOneInCell": [
+              555.3,
+              606
+            ],
+            "currentRowCenterPdfY": 415.6,
+            "currentOneInCell": [
+              406.18,
+              456.39
+            ]
+          },
+          "expected": "Both source rows belong to1-in wire stick-out; not CTWD",
+          "actual": "Both source rows belong to1-in wire stick-out; not CTWD",
+          "passed": true,
+          "unitChecks": "190×.0254=4.826m/min;1×25.4=25.4mm;Exact difference(1−3/4)×25.4=6.35mm. Source-specific26–29V minus2V yields24–27V only as a calculated voltage adjustment, not measured C25 current/deposition."
+        },
+        "checks": [
+          {
+            "check": "uploaded historical source fingerprint",
+            "inputs": {
+              "path": "Frontiarc-711_221126_022019.pdf"
+            },
+            "expected": "7918fa453f8eee760baf257588f9b23392cee96e605f61d8e7146b7e10dd5b03",
+            "actual": "7918fa453f8eee760baf257588f9b23392cee96e605f61d8e7146b7e10dd5b03",
+            "passed": true
+          },
+          {
+            "check": "uploaded historical source tuple 100",
+            "inputs": {
+              "feedInMin": 100
+            },
+            "expected": [
+              100,
+              180,
+              "24-27",
+              4.5
+            ],
+            "actual": [
+              100,
+              180,
+              "24-27",
+              4.5
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical stick-out cell 100",
+            "inputs": {
+              "feedInMin": 100,
+              "rowCenterPdfY": 528.6570129394531,
+              "cellBounds": [
+                [
+                  520.5,
+                  553.8,
+                  0.75
+                ],
+                [
+                  555.3,
+                  606,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              0.75
+            ],
+            "actual": [
+              0.75
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical source tuple 165",
+            "inputs": {
+              "feedInMin": 165
+            },
+            "expected": [
+              165,
+              240,
+              "25-28",
+              7
+            ],
+            "actual": [
+              165,
+              240,
+              "25-28",
+              7.0
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical stick-out cell 165",
+            "inputs": {
+              "feedInMin": 165,
+              "rowCenterPdfY": 546.0569152832031,
+              "cellBounds": [
+                [
+                  520.5,
+                  553.8,
+                  0.75
+                ],
+                [
+                  555.3,
+                  606,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              0.75
+            ],
+            "actual": [
+              0.75
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical source tuple 190",
+            "inputs": {
+              "feedInMin": 190
+            },
+            "expected": [
+              190,
+              260,
+              "26-29",
+              8
+            ],
+            "actual": [
+              190,
+              260,
+              "26-29",
+              8.0
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical stick-out cell 190",
+            "inputs": {
+              "feedInMin": 190,
+              "rowCenterPdfY": 563.4568786621094,
+              "cellBounds": [
+                [
+                  520.5,
+                  553.8,
+                  0.75
+                ],
+                [
+                  555.3,
+                  606,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical source tuple 250",
+            "inputs": {
+              "feedInMin": 250
+            },
+            "expected": [
+              250,
+              300,
+              "29-31",
+              10
+            ],
+            "actual": [
+              250,
+              300,
+              "29-31",
+              10.0
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical stick-out cell 250",
+            "inputs": {
+              "feedInMin": 250,
+              "rowCenterPdfY": 580.8569030761719,
+              "cellBounds": [
+                [
+                  520.5,
+                  553.8,
+                  0.75
+                ],
+                [
+                  555.3,
+                  606,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical source tuple 300",
+            "inputs": {
+              "feedInMin": 300
+            },
+            "expected": [
+              300,
+              340,
+              "30-32",
+              11.5
+            ],
+            "actual": [
+              300,
+              340,
+              "30-32",
+              11.5
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical stick-out cell 300",
+            "inputs": {
+              "feedInMin": 300,
+              "rowCenterPdfY": 598.2568664550781,
+              "cellBounds": [
+                [
+                  520.5,
+                  553.8,
+                  0.75
+                ],
+                [
+                  555.3,
+                  606,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "passed": true
+          },
+          {
+            "check": "uploaded historical 190 not upper-distance cell",
+            "inputs": {
+              "feedInMin": 190
+            },
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 source fingerprint",
+            "inputs": {
+              "path": "e0905543-81ff-4157-8bf8-7788e859c0a1.pdf"
+            },
+            "expected": "b685057f46c27ad94b1668a52d2358d7f7819e89aa3dfae9a8926e1a1655804c",
+            "actual": "b685057f46c27ad94b1668a52d2358d7f7819e89aa3dfae9a8926e1a1655804c",
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 source tuple 100",
+            "inputs": {
+              "feedInMin": 100
+            },
+            "expected": [
+              100,
+              180,
+              "24-27",
+              4.5
+            ],
+            "actual": [
+              100,
+              180,
+              "24-27",
+              4.5
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 stick-out cell 100",
+            "inputs": {
+              "feedInMin": 100,
+              "rowCenterPdfY": 382.1400146484375,
+              "cellBounds": [
+                [
+                  372.71,
+                  406.18,
+                  0.75
+                ],
+                [
+                  406.18,
+                  456.39,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              0.75
+            ],
+            "actual": [
+              0.75
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 source tuple 165",
+            "inputs": {
+              "feedInMin": 165
+            },
+            "expected": [
+              165,
+              240,
+              "25-28",
+              7
+            ],
+            "actual": [
+              165,
+              240,
+              "25-28",
+              7.0
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 stick-out cell 165",
+            "inputs": {
+              "feedInMin": 165,
+              "rowCenterPdfY": 398.8599853515625,
+              "cellBounds": [
+                [
+                  372.71,
+                  406.18,
+                  0.75
+                ],
+                [
+                  406.18,
+                  456.39,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              0.75
+            ],
+            "actual": [
+              0.75
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 source tuple 190",
+            "inputs": {
+              "feedInMin": 190
+            },
+            "expected": [
+              190,
+              260,
+              "26-29",
+              8
+            ],
+            "actual": [
+              190,
+              260,
+              "26-29",
+              8.0
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 stick-out cell 190",
+            "inputs": {
+              "feedInMin": 190,
+              "rowCenterPdfY": 415.6000061035156,
+              "cellBounds": [
+                [
+                  372.71,
+                  406.18,
+                  0.75
+                ],
+                [
+                  406.18,
+                  456.39,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 source tuple 250",
+            "inputs": {
+              "feedInMin": 250
+            },
+            "expected": [
+              250,
+              300,
+              "29-31",
+              10
+            ],
+            "actual": [
+              250,
+              300,
+              "29-31",
+              10.0
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 stick-out cell 250",
+            "inputs": {
+              "feedInMin": 250,
+              "rowCenterPdfY": 432.3399963378906,
+              "cellBounds": [
+                [
+                  372.71,
+                  406.18,
+                  0.75
+                ],
+                [
+                  406.18,
+                  456.39,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 source tuple 300",
+            "inputs": {
+              "feedInMin": 300
+            },
+            "expected": [
+              300,
+              340,
+              "30-32",
+              11.5
+            ],
+            "actual": [
+              300,
+              340,
+              "30-32",
+              11.5
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 stick-out cell 300",
+            "inputs": {
+              "feedInMin": 300,
+              "rowCenterPdfY": 449.0799865722656,
+              "cellBounds": [
+                [
+                  372.71,
+                  406.18,
+                  0.75
+                ],
+                [
+                  406.18,
+                  456.39,
+                  1
+                ]
+              ]
+            },
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "passed": true
+          },
+          {
+            "check": "publisher October2022 190 not upper-distance cell",
+            "inputs": {
+              "feedInMin": 190
+            },
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "check": "190IPM conversion",
+            "inputs": {
+              "inPerMin": 190
+            },
+            "expected": 4.826,
+            "actual": 4.826,
+            "passed": true
+          },
+          {
+            "check": "three-quarter stick-out conversion",
+            "inputs": {
+              "in": ".75"
+            },
+            "expected": 19.05,
+            "actual": 19.05,
+            "passed": true
+          },
+          {
+            "check": "one-inch stick-out conversion",
+            "inputs": {
+              "in": 1
+            },
+            "expected": 25.4,
+            "actual": 25.4,
+            "passed": true
+          },
+          {
+            "check": "distance-label difference",
+            "inputs": {
+              "in": [
+                1,
+                0.75
+              ]
+            },
+            "expected": 6.35,
+            "actual": 6.35,
+            "passed": true
+          },
+          {
+            "check": "190 C25 voltage note arithmetic",
+            "inputs": {
+              "CO2V": [
+                26,
+                29
+              ],
+              "subtractV": 2
+            },
+            "expected": [
+              24,
+              27
+            ],
+            "actual": [
+              24,
+              27
+            ],
+            "passed": true
+          },
+          {
+            "check": "old discrepancy is contradicted by both inspected sheets",
+            "inputs": {
+              "historical190Stickout": 1,
+              "current190Stickout": 1
+            },
+            "expected": true,
+            "actual": true,
+            "passed": true
+          }
+        ],
+        "execution": {
+          "passed": 30,
+          "total": 30,
+          "composition": "2 PDF fingerprints,10 source-tuple comparisons,10 row-to-distance cell checks,2 upper-cell rejection checks,5 exact unit/voltage calculations,1 supersession check",
+          "command": "python3 <embedded-script.py> <saved-historical-brochure.pdf> <publisher-2022.pdf>",
+          "python": "import fitz,hashlib,json,sys\nfrom fractions import Fraction as F\nfrom pathlib import Path\nhist,current=map(Path,sys.argv[1:3]);out=[]\ndef ck(n,i,e,a):\n v=dict(check=n,inputs=i,expected=e,actual=a,passed=e==a);out.append(v);assert v['passed'],v\nexpected=[(100,180,'24-27',4.5,.75),(165,240,'25-28',7,.75),(190,260,'26-29',8,1),(250,300,'29-31',10,1),(300,340,'30-32',11.5,1)]\nfor tag,path,yrange,xfeed,xcols,bounds,sha in [\n ('uploaded historical',hist,(519,608),(160,185),[(250,280),(320,360),(400,445)],[(520.5,553.8,.75),(555.3,606,1)],'7918fa453f8eee760baf257588f9b23392cee96e605f61d8e7146b7e10dd5b03'),\n ('publisher October2022',current,(372,457),(120,145),[(210,240),(280,330),(385,420)],[(372.71,406.18,.75),(406.18,456.39,1)],'b685057f46c27ad94b1668a52d2358d7f7819e89aa3dfae9a8926e1a1655804c')]:\n d=fitz.open(path);words=d[1].get_text('words');ck(tag+' source fingerprint',dict(path=path.name),sha,hashlib.sha256(path.read_bytes()).hexdigest())\n for feed,amps,voltage,dep,stickout in expected:\n  w=next(w for w in words if w[4]==str(feed) and xfeed[0]<w[0]<xfeed[1] and yrange[0]<(w[1]+w[3])/2<yrange[1]);y=(w[1]+w[3])/2\n  values=[]\n  for lo,hi in xcols:\n   row=sorted([v for v in words if lo<v[0]<hi and abs((v[1]+v[3])/2-y)<2],key=lambda v:v[0]);values.append(''.join(v[4] for v in row))\n  actual=[feed,int(values[0]),values[1],float(values[2])]\n  ck(tag+' source tuple '+str(feed),{'feedInMin':feed},[feed,amps,voltage,dep],actual)\n  group=[s for low,high,s in bounds if low<y<high]\n  ck(tag+' stick-out cell '+str(feed),dict(feedInMin=feed,rowCenterPdfY=y,cellBounds=bounds),[stickout],group)\n ck(tag+' 190 not upper-distance cell',{'feedInMin':190},False,any(low<next((w[1]+w[3])/2 for w in words if w[4]=='190' and xfeed[0]<w[0]<xfeed[1])<high for low,high,s in bounds if s==.75))\nfor n,i,e,a in [\n ('190IPM conversion',{'inPerMin':190},4.826,float(F(190)*F('.0254'))),\n ('three-quarter stick-out conversion',{'in':'.75'},19.05,float(F('.75')*F('25.4'))),\n ('one-inch stick-out conversion',{'in':1},25.4,float(F('25.4'))),\n ('distance-label difference',{'in':[1,.75]},6.35,float((F(1)-F('.75'))*F('25.4'))),\n ('190 C25 voltage note arithmetic',{'CO2V':[26,29],'subtractV':2},[24,27],[int(F(v)-2) for v in [26,29]])]:ck(n,i,e,a)\nck('old discrepancy is contradicted by both inspected sheets',{'historical190Stickout':1,'current190Stickout':1},True,all(row[-1]==1 for row in expected if row[0]==190))\nprint(json.dumps(dict(total=len(out),passed=sum(x['passed'] for x in out),checks=out),indent=2))\n",
+          "scriptSha256": "77d0f902147dc790cd9490433a1b4bef576cdde7ea49f886e43e1a05e0730cf0",
+          "limits": "Requires the two exact source PDFs; no document image or file is committed. Positive document matching does not establish a WPS, actual weld result or automatic equipment setup."
+        },
+        "supersededPriorConflict": {
+          "relatedId": "kobelco-frontiarc711-2022-045-deposition",
+          "scope": "1/16 in at 190 in/min",
+          "finding": "The earlier record reports a differing stick-out in an uploaded historical copy. That file was not re-examined here. The three public sheets each read 1 in. The earlier report is retained and its exact value and edition remain unconfirmed.",
+          "action": "Obtain the original uploaded revision or publisher clarification before releasing this point as guidance."
+        },
+        "originalFieldChecklist": [
+          "Record exact product, nominal wire diameter, gas and source publication. At1/16in190IPM read the final-column cell boundary, not proximity to the centered label.",
+          "Retain1-in wire stick-out as the source term; do not substitute CTWD or interpolate across the165–190IPM distance change.",
+          "Keep historical DCEP/feeder-voltage footnotes with that undated sheet. Missing row position, machine and test conditions require separate evidence.",
+          "Retain the source URL or source fingerprint, row identity, visual/cell check and correction history; original suggested evidence aid only."
+        ],
+        "communityAccess": {
+          "url": "https://www.reddit.com/r/Welding/comments/ybna94",
+          "attempts": 2,
+          "actualError": "Both web opens returned Internal Error () / URL is not accessible via this tool.",
+          "disposition": "Previous indexed contributor account remains unverified history. No new contributor setting or product/gas identity adopted; this correction rests on the actual manufacturer sheets."
+        },
+        "reuse": "Original explanations, factual inputs and independent checks only. Manufacturer table, photographs/macros and saved PDF not redistributed or committed. Artwork redistribution terms unknown. Original public source link retained; no private saved-file locator published.",
+        "preservation": "Both pending FRONTIARC records, .045 numeric tuples/arc-time evidence, prior discrepancy claims and all other current-main records/backlog retained. Numerical points unchanged. Earlier claims are dated history superseded by this exact-file inspection.",
+        "nextAction": "03/22 integration reopens exact sources and reviews this supersession with prior handoffs, then applies both exact-head CI and release gates. Historical-discrepancy hold is resolved for these files only; all automatic-setting, C25 measured-performance, position, WPS and publication-average holds remain. Any consumer requires exact size/gas/source-term distance, rejection and phone-offline input-preservation tests.",
+        "previousReadiness": "Research evidence only. Keep all five points outside automatic settings. Integration should recheck the original sheet and historical discrepancy, retain the 0.045 in charts, validate exact diameter and distance type plus wrong size, gas, blank and off-row rejections offline before any new index or Welding Settings use."
+      },
+      "exactRowComparisonReview20261223": {
+        "roadmapId": "P2-S-12",
+        "objective": "Prevent interpolation across the 165–190 IPM source-term wire-stick-out boundary; supply a documentary row-selection check for integration. Research method only, not an app consumer.",
+        "accessedOn": "2026-12-23",
+        "source": {
+          "url": "https://www.kobelcowelding.com/wp-content/uploads/brochures/Frontiarc-711-2022.pdf#page=2",
+          "edition": "Kobelco Welding of America, October 2022, two pages",
+          "section": "actual publisher PDF sheet 2, 1/16 in group, final distance-column border and voltage footnote",
+          "access": "Original publisher web PDF text and actual sheet screenshot reopened. No fresh binary hash claimed."
+        },
+        "method": "Match exact product/process/nominal inch diameter, publication, gas, feed and source-term distance. Normalize explicit units with rational conversion. Do not interpolate, use proximity, silently accept string/bool/unknown inputs or treat CTWD as stick-out. An explicit unreported polarity/position/machine request is held. Missing source conditions remain unknown even for a matching documentary row. No equipment-setting approval.",
+        "example": "190 in/min = 4.826 m/min; 1 in = 25.4 mm; row is 260 A and 26–29 V CO2. C25 note gives 24–27 V by subtraction, not measured C25 current/deposition. 165 IPM uses .75 in, not 1 in. 175 IPM has no exact row; no breakpoint between 165 and190 is inferred.",
+        "expectedActualChecks": [
+          {
+            "input": "100IPM 100% CO2",
+            "expected": [
+              180,
+              [
+                24,
+                27
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              180,
+              [
+                24,
+                27
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "100IPM 75% Ar / 25% CO2",
+            "expected": [
+              180,
+              [
+                22,
+                25
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              180,
+              [
+                22,
+                25
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "165IPM 100% CO2",
+            "expected": [
+              240,
+              [
+                25,
+                28
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              240,
+              [
+                25,
+                28
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "165IPM 75% Ar / 25% CO2",
+            "expected": [
+              240,
+              [
+                23,
+                26
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              240,
+              [
+                23,
+                26
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "190IPM 100% CO2",
+            "expected": [
+              260,
+              [
+                26,
+                29
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              260,
+              [
+                26,
+                29
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "190IPM 75% Ar / 25% CO2",
+            "expected": [
+              260,
+              [
+                24,
+                27
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              260,
+              [
+                24,
+                27
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "250IPM 100% CO2",
+            "expected": [
+              300,
+              [
+                29,
+                31
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              300,
+              [
+                29,
+                31
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "250IPM 75% Ar / 25% CO2",
+            "expected": [
+              300,
+              [
+                27,
+                29
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              300,
+              [
+                27,
+                29
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "300IPM 100% CO2",
+            "expected": [
+              340,
+              [
+                30,
+                32
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              340,
+              [
+                30,
+                32
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "300IPM 75% Ar / 25% CO2",
+            "expected": [
+              340,
+              [
+                28,
+                30
+              ],
+              false,
+              false
+            ],
+            "actual": [
+              340,
+              [
+                28,
+                30
+              ],
+              false,
+              false
+            ],
+            "passed": true
+          },
+          {
+            "input": "190 IPM in SI at exact source distance",
+            "expected": 190,
+            "actual": 190,
+            "passed": true
+          },
+          {
+            "input": "165 IPM in SI at exact source distance",
+            "expected": 165,
+            "actual": 165,
+            "passed": true
+          },
+          {
+            "input": "between rows175",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "near row190.01",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "190 wrong upper distance",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "165 wrong lower distance",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "CTWD not stick-out",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "wrong diameter",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "gas unknown",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "wrong gas",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "explicit polarity",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "explicit position",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "machine unreported",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "wrong purpose",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "string feed",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "boolean feed",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "zero feed",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "negative distance",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "nonfinite feed",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "unknown distance unit",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source row",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source distance",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source voltage-note",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source source",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source edition",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source null-row",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source product",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source diameter",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source process",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source condition",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "altered source units",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          }
+        ],
+        "execution": {
+          "count": 41,
+          "passed": 41,
+          "scriptSha256": "0e7045d4601ba6696b30f034caf7bbe0b6d18dd110e8df48538553a1eb5302f0",
+          "python": "import json,math,sys,copy\nfrom fractions import Fraction as F\nfrom pathlib import Path\nID='kobelco-frontiarc711-116-stickout-202210'\nROWS=[(100,180,[24,27],4.5,.75),(165,240,[25,28],7,.75),(190,260,[26,29],8,1),(250,300,[29,31],10,1),(300,340,[30,32],11.5,1)]\ndef number(v):\n return F(str(v)) if type(v) in (int,float) and math.isfinite(v) and v>0 else None\ndef select(r,q):\n # Documentary lookup only: unknown source conditions cannot become equipment settings.\n if r.get('id')!=ID or r.get('edition')!='Kobelco Welding of America, October 2022, two pages' or r.get('sourceUrl')!='https://www.kobelcowelding.com/wp-content/uploads/brochures/Frontiarc-711-2022.pdf#page=2':return None\n if r.get('product')!='FRONTIARC-711' or r.get('manufacturer')!='Kobelco Welding of America' or r.get('process')!='FCAW-G' or number(r.get('diameterIn'))!=F(1,16):return None\n if r.get('classification')!=['E71T-1C H8','E71T-1M H8','E71T-12C H8','E71T-12M H8']:return None\n if r.get('units')!={'diameterIn':'in','wfs':'in/min','amps':'A','voltageCO2':'V','voltageC25ManufacturerAdjustment':'V','deposition':'lb per arc-hour','stickOut':'in'}:return None\n conditions=r.get('conditions')\n if r.get('polarity') is not None or not isinstance(conditions,dict) or conditions.get('measurement')!='Wire stick-out' or any(v is not None for k,v in conditions.items() if k!='measurement'):return None\n pts=r.get('points');keys=['wfs','amps','voltageCO2','deposition','stickOut']\n if not isinstance(pts,list) or len(pts)!=5:return None\n for p,wanted in zip(pts,ROWS):\n  if not isinstance(p,dict) or [p.get(k) for k in keys]!=list(wanted) or p.get('voltageC25ManufacturerAdjustment')!=[v-2 for v in wanted[2]]:return None\n if q.get('purpose')!='source-row comparison' or q.get('product')!='FRONTIARC-711' or q.get('process')!='FCAW-G' or number(q.get('diameterIn'))!=F(1,16):return None\n if q.get('gas') not in ['100% CO2','75% Ar / 25% CO2'] or q.get('distanceType')!='Wire stick-out':return None\n if any(q.get(k) is not None for k in ['polarity','position','machine','transferMode','pass','travelSpeed','ctwd']):return None\n feed=number(q.get('feed'));distance=number(q.get('distance'))\n if feed is None or distance is None:return None\n if q.get('feedUnit')=='m/min':feed/=F('.0254')\n elif q.get('feedUnit')!='in/min':return None\n if q.get('distanceUnit')=='mm':distance/=F('25.4')\n elif q.get('distanceUnit')!='in':return None\n row=next((p for p in pts if F(str(p['wfs']))==feed and F(str(p['stickOut']))==distance),None)\n if row is None:return None\n return dict(sourceFeed=row['wfs'],sourceCurrentCO2=row['amps'],voltage=row['voltageCO2'] if q['gas']=='100% CO2' else row['voltageC25ManufacturerAdjustment'],voltageBasis='published CO2' if q['gas']=='100% CO2' else 'manufacturer minus-2-V calculation',automaticSetting=False,measuredC25=False,polarity=None,position=None)\ndef execute(doc):\n r=next(x for x in doc['records'] if x['id']==ID);cases=[]\n def ck(name,actual,expected):\n  c=dict(input=name,expected=expected,actual=actual,passed=actual==expected);cases.append(c);assert c['passed'],c\n q=dict(purpose='source-row comparison',product='FRONTIARC-711',process='FCAW-G',diameterIn=.0625,gas='100% CO2',distanceType='Wire stick-out',distance=1,distanceUnit='in',feed=190,feedUnit='in/min')\n for feed,amps,v,dep,stick in ROWS:\n  for gas,volts in [('100% CO2',v),('75% Ar / 25% CO2',[x-2 for x in v])]:\n   a=select(r,dict(q,feed=feed,distance=stick,gas=gas));ck(str(feed)+'IPM '+gas,[a['sourceCurrentCO2'],a['voltage'],a['automaticSetting'],a['measuredC25']],[amps,volts,False,False])\n ck('190 IPM in SI at exact source distance',select(r,dict(q,feed=4.826,feedUnit='m/min',distance=25.4,distanceUnit='mm'))['sourceFeed'],190)\n ck('165 IPM in SI at exact source distance',select(r,dict(q,feed=4.191,feedUnit='m/min',distance=19.05,distanceUnit='mm'))['sourceFeed'],165)\n for name,changes in [('between rows175',dict(feed=175)),('near row190.01',dict(feed=190.01)),('190 wrong upper distance',dict(distance=.75)),('165 wrong lower distance',dict(feed=165,distance=1)),('CTWD not stick-out',dict(distanceType='CTWD')),('wrong diameter',dict(diameterIn=.045)),('gas unknown',dict(gas=None)),('wrong gas',dict(gas='100% Argon')),('explicit polarity',dict(polarity='DCEP')),('explicit position',dict(position='Flat')),('machine unreported',dict(machine='XMT')),('wrong purpose',dict(purpose='equipment settings')),('string feed',dict(feed='190')),('boolean feed',dict(feed=True)),('zero feed',dict(feed=0)),('negative distance',dict(distance=-1)),('nonfinite feed',dict(feed=float('nan'))),('unknown distance unit',dict(distanceUnit=None))]:ck(name,select(r,dict(q,**changes)),None)\n for name in ['row','distance','voltage-note','source','edition','null-row','product','diameter','process','condition','units']:\n  b=copy.deepcopy(r)\n  if name=='row':b['points'][2]['amps']=261\n  if name=='distance':b['points'][2]['stickOut']=.75\n  if name=='voltage-note':b['points'][2]['voltageC25ManufacturerAdjustment']=[25,28]\n  if name=='source':b['sourceUrl']='https://example.com'\n  if name=='edition':b['edition']='unknown'\n  if name=='null-row':b['points'][2]=None\n  if name=='product':b['product']='Other wire'\n  if name=='diameter':b['diameterIn']=.045\n  if name=='process':b['process']='GMAW'\n  if name=='condition':b['conditions']['position']='Flat'\n  if name=='units':b['units']['wfs']='m/min'\n  ck('altered source '+name,select(b,q),None)\n return cases\nif __name__=='__main__':\n cases=execute(json.loads(Path(sys.argv[1]).read_text()));print(json.dumps(dict(count=len(cases),passed=sum(c['passed'] for c in cases),checks=cases),indent=2))\n",
+          "command": "python3 <embedded-script.py> knowledge/settings.json"
+        },
+        "limits": "Source-row documentary comparison only. Original source points and unknown conditions unchanged. No average, WPS, position adjustment, duty, rotary or automatic setting. Historical discrepancy correction remains intact. No manufacturer image reproduced.",
+        "community": {
+          "url": "https://www.reddit.com/r/Welding/comments/ybna94",
+          "attempts": 1,
+          "error": "Web open Internal Error / URL not accessible via this tool",
+          "disposition": "No fresh contributor claim verified or promoted. Existing indexed field report remains historical lead only; exact product/gas unknown."
+        },
+        "consumerHandoff": "03/22 may use these exact-match/rejection cases when reviewing the existing handoff. New offline index/Settings consumer remains held until its own source/applicability/CI review."
       }
     }
   ],
