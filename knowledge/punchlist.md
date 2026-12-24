@@ -1,5 +1,16 @@
 # Trades Reference Assistant master punch list
 
+## December 23 · Bray valve evidence release review · P3-F-06 / P8-002b
+
+One23fabrication objective reviews oldest pending handoff173,head74fdb99a906467f02d0df6ffea2525eaa912b53c,on fresh main44c023db8db7e5cda5363109e64e4b6028d62c05. Reuse173and preserve its exact Bray record plus15unrelated main records/backlog; retain current app, registers and preservation-baseline workflow. Reference publication only; no new app/offline consumer or installation approval. Candidate; final gate/merge/public outcome recorded in issue20.
+
+Reopened original SR Drawing#30/31-2/12-in,03_2019,PDF1/printed6,NPS2–12 imperial/metric B/K rows and actual dimensioned views; plus copyright2025 BrayIOM36pages,PDF5sections3.0/3.1 andPDF10–11section4.1 actual sheets. Sources: https://www.bray.com/docs/default-source/specifications/weights-dimensions/series-30-31-weights-dimensions.pdf#page=1 ; https://www.bray.com/docs/default-source/manuals-guides/iom-manuals/en_br_iom_bf_all.pdf#page=5 . B is axial; K is a chord at the valve face, not an entire sweep envelope. Reference drawing directs users to order-specific ES drawings. Preserve unknown tolerances, acceptable offset, alignment and full-travel holds. Link publisher figures, no reproduction license established.
+
+Replayed94/94 retained interval,mixed-unit,axial-stack and alignment assertions with documented I/O fixtures restored in a temporary directory. Independently checked9dimension tuples, exact NPS4 B/K conversions and paired maximum rounding residuals (12assertions);106/106total PASS. Synthetic span3.60in,chord3.57in,shift.020in gives positive total.030in but endpoint gaps.035in and−.005in; this is a one-dimensional training counterexample, not an actual valve-clearance model. Unknown allowances/bounds/alignment stay held. Original checklist and all unique evidence retained. Appv2.189/cache2189 unchanged; complete-tree/Python/full exact-head CI and post-merge public proof required, finalIDs in issue20.
+
+Queue18before;173only included.184stock balance and191miter geometry are separate field objectives held for their own source/current-head review; no same-file batch or superseded closure.184is next oldest fabrication review candidate; earlier eligibility/elapsed windows unknown. Preserve independentCodes,user records,retiredP5-M,weekly audit,December10reassessment,December20review and all schedules.
+
+
 ## December 23 · FRONTIARC reference release review · P2-S-12 / P8-002b
 
 One22consumables objective reuses oldest pending PR189 (reviewedhead7483f371fba6512aeb9161b6b0491bea7051bea1). Fresh main412e6d3ae706fe2569678a01f2f21c41423a7fe5 adds the preservation-baseline workflow fix; reconcile that actual base before fresh complete CI. Existing two FRONTIARC evidence records are preserved exactly from the reviewed head; all other main settings records/backlog, app v2.189/cache2189 and user records remain unchanged. No calculator, index, rotary or duty consumer added. Candidate evidence only; final merge/push/public outcome belongs in issue20.
