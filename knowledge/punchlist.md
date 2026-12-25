@@ -1,5 +1,14 @@
 # Trades Reference Assistant master punch list
 
+## December 25 11:00 · XMT control/output reference release review · P2-S-07 / P8-002b
+
+Reuse oldest welding #213, reviewed800f66e5d2cb5a1d2716944abe2faebb39e714b0, isolated on freshmain3c2e725e2a39154545cbe5ee0f772cff28637679. One reference-only objective separates ArcControl function and output CONTROL from actual terminal state. Existing stableIDmiller-xmt350-cccv-singlephase-cord-duty-202005 retains every original field; add three complete prior213reviews plus scoped integrationReview20261225. All39mainrecords/backlog preserved, including laterTurbaloy. Appv2.191/cache2191 unchanged; no newUI/settings/clearance claim.
+
+Original https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/owners-manual/e0a371-o2247ah_mil.pdf OM2247AH/212857/2020-05/52pages:actual27/28/42 inspectedDecember25,6-1/6-2 and9-5. Eight output-control classes match; inactiveTIGmodes includehot andremote controls. ActualTerminalStateunknown/no contactclearance. DrawingRef803692-C/239083-A linked only; no dimensionedspool/BOM. https://app.aws.org/forum/topic_show.pl?tid=38151 opening/clarification remains reported304/S74context,not350guidance.55retained+11fresh source/countchecks=66PASS; no STIFF5/penetration/amperage prediction. Prior178+178CI is history; finalcandidate requiresfullCI/expected-headmerge/mainpush/Pages/publicbytes, actualstate inissue20key2026-12-25T11:00-06:00.
+
+Queue9before;213onlyincluded, no duplicatePR/supersededclosure.220latestExcalibur7018-1MR is separate product/source objective;retain for03/22review and08/12sharedindex/settings work. RemainingCodes/procedures/fabrication heads heldforownscope. Release-first takes priority over discretionaryP2-S-12development inthis occurrence. Next weldinghandoff220eligibilityunknown untiloriginalsource/fullheadreview. Preserve alluserrecords,standaloneCodes,retiredP5-M,weeklyaudit/December10/December20reviews andevery schedule/task. Noautomationchange.
+
+
 ## December 25 09:00 · Controlled WPS identity release review · P2-W-05 / P8-002b
 
 Reuse oldest pending #161, reviewed c2dbc5c7ff810f6b4f5b5e3cab7097e6ff836154, isolated on fresh main afdfa64ec5b5f29ca164b88dd0865dc18550d47b. One reference-only objective adds stable ID lanl-wps-3001-1-sc-r2-document-check-200703, retaining all11mainprocedures/backlog and every prior161field/conflict/test. Currentv2.191/cache2191 unchanged. No app/storage/other-register changes or WPS UI/qualification publication claim.

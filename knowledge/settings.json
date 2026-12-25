@@ -4930,7 +4930,1025 @@
           "actual": 104,
           "passed": true
         }
-      ]
+      ],
+      "arcControlReview20261223": {
+        "roadmapId": "P2-S-07",
+        "topicFamily": "Equipment controls / mode-specific arc response",
+        "coverage": "Evening breadth; different from morning FRONTIARC stick-out and recent consumable-range, SAW-condition and storage work.",
+        "fieldQuestion": "Does an XMT Arc Control label identify inductance, Dig or pulse adjustment without matching the power source, feeder and selected mode?",
+        "accessedOn": "2026-12-23",
+        "verifiedOn": "2026-12-23",
+        "verificationStatus": "source-checked manual, original control diagram visually inspected; arithmetic independently executed",
+        "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/owners-manual/e0a371-o2247ah_mil.pdf",
+        "edition": "Miller OM-2247AH, 212857, 2020-05; XMT 350 CC/CV Auto-Line; 52 PDF pages",
+        "section": "6-1 Front Panel Controls, printed23-24/PDF27-28; 6-2 mode table, printed24/PDF28; 8-2 MIG, printed30/PDF34; 8-6 V-Sense, printed34/PDF38",
+        "applicability": "Only equipment and controls matching this exact manual; not a manual for every XMT, MPa, feeder or digital SOFT/STIFF scale. User equipment serial, feeder model and exact manual remain unverified. No welding setting, penetration or qualification recommendation.",
+        "units": {
+          "arcControl": "manufacturer 0-100 scale; not calibrated henries, amperes or volts",
+          "wireFeed": "in/min and mm/min",
+          "relativeChange": "percent"
+        },
+        "sourceFacts": [
+          "In MIG and V-Sense Feeder modes the power-source control adjusts inductance: lower settings stiffen the arc and reduce fluidity; higher settings soften it and increase fluidity.",
+          "In Stick or CC modes it adjusts Dig. Higher Dig increases short-circuit current at low arc voltage; this is not the MIG inductance function.",
+          "The power-source Arc Control is inactive in Pulsed MIG and TIG modes in this manual. Pulsed MIG requires an external pulsing device.",
+          "The self-shielded-wire FCAW marking instruction is not a published default for gas-shielded E71T-1 with C25.",
+          "A wire-feeder voltage control, if present, overrides the power-source preset-voltage adjustment in MIG. V-Sense output terminals are energized continuously in that mode."
+        ],
+        "modeIdentification": [
+          {
+            "position": "MIG",
+            "function": "inductance",
+            "source": "6-1 and 8-2"
+          },
+          {
+            "position": "V-Sense Feeder",
+            "function": "inductance",
+            "source": "6-1 and 8-6"
+          },
+          {
+            "position": "Stick",
+            "function": "Dig",
+            "source": "6-1"
+          },
+          {
+            "position": "CC",
+            "function": "Dig",
+            "source": "6-1"
+          },
+          {
+            "position": "Pulsed MIG",
+            "function": "power-source Arc Control inactive",
+            "source": "6-1; external device dependency 6-2"
+          },
+          {
+            "position": "TIG / Lift-Arc TIG / Scratch Start TIG",
+            "function": "power-source Arc Control inactive",
+            "source": "6-1"
+          }
+        ],
+        "originalFieldCard": [
+          "Identify power source and feeder separately from their labels/serials. Match each manual and note which physical control is being discussed.",
+          "Record selected process/mode, control scale and control owner. A bare Arc Control or STIFF5 label is insufficient.",
+          "For this manual, keep MIG inductance, CC/Stick Dig and external pulse/feeder controls separate. Do not translate another model's scale numerically.",
+          "Retain volts, WFS, gas, wire, CTWD, joint geometry and observations separately. A control change is not measured current or verified penetration.",
+          "For an authorized comparison, hold the other variables fixed and retain the observed result. Do not label a simultaneous WFS/control change as an isolated inductance test."
+        ],
+        "forumLead": {
+          "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=38151",
+          "title": "Arc control setting",
+          "post": "Savanvickle, December5-6,2018; TimGary and Lawrence replies December5-7,2018",
+          "reported": "Contributor described an XMT304/S74 system and clarified that the question concerned the power-source knob in plain MIG. Replies disagreed about pulse and feeder functions and later requested serial-specific manuals.",
+          "treatment": "Reported troubleshooting context, not an operating setting or proof about XMT350. Independently checked the selected350manual: its mode-specific control functions demonstrate why the label alone is insufficient. Does not resolve the contributor's actual304 configuration. No forum pulse-frequency or heat-input claim promoted.",
+          "reuse": "Link and original paraphrase; attached third-party images not reproduced."
+        },
+        "diagram": {
+          "publisher": "Miller Electric Mfg. LLC",
+          "drawingReferences": "Ref.803692-C / Ref.239083-A in section6-1;239083-A in8-2",
+          "revisionDate": "Manual2020-05; drawing letter suffixes shown, separate drawing dates unknown",
+          "sheet": "PDF27 Front Panel Controls and PDF34 MIG diagram; PDF28 mode table",
+          "units": "0-100 control scale; no dimensional units for fabrication",
+          "access": "HTTP200,4596723bytes. PyMuPDF text read and actual PDF27,28,34 rendered/visually inspected. PDF38 text read. Cover confirms edition.",
+          "sha256": "66c865e836f17a022aa1dd50562bd86ecdb9edc8d1bb61f673e597e0ea3bfe42",
+          "workedCheck": "Diagram shows eight selector positions; independent count of the eight 6-2 table rows agrees. MIG arrows/section8-2 and the separate0-100 Arc Control dial identify different controls.",
+          "missing": "No dimensioned spool/BOM, physical inductance values or mapping to a digital STIFF5 setting. Not a fabrication drawing.",
+          "reuse": "No redistribution license identified; original link only. PDF and rendered images not committed."
+        },
+        "independentChecks": [
+          {
+            "input": "WFS increase ipm",
+            "expected": "25",
+            "actual": "25",
+            "passed": true
+          },
+          {
+            "input": "WFS increase percent",
+            "expected": "25/2",
+            "actual": "25/2",
+            "passed": true
+          },
+          {
+            "input": "200 ipm to mm/min",
+            "expected": "5080",
+            "actual": "5080",
+            "passed": true
+          },
+          {
+            "input": "225 ipm to mm/min",
+            "expected": "5715",
+            "actual": "5715",
+            "passed": true
+          }
+        ],
+        "checkMethod": "Python fractions.Fraction exact arithmetic. Synthetic comparison 200 to225ipm, exact1in=25.4mm. Four checks pass at zero tolerance. 25/2percent=12.5percent. These are original training inputs, not published paired manufacturer points or a recommendation at18V.",
+        "documentChecks": {
+          "expected": "8 selector positions and8 mode-table rows; separate voltage and Arc Control knobs",
+          "actual": "8 selector positions and8 rows visually counted; distinct knobs confirmed in actual PDF27/34",
+          "passed": true,
+          "kind": "manual visual document comparison, not executable app test"
+        },
+        "unresolved": [
+          "No mapping from STIFF5 to this manual's0-100 scale.",
+          "No prediction that225ipm at18V increases root penetration or gives a certain amperage.",
+          "No fixed inductance correction for C25 versusCO2 or gas-shielded versus self-shielded wire.",
+          "No changes to prior supplied-cord duty evidence, limitations or user field records."
+        ],
+        "handoff": {
+          "state": "Submitted research only, not live, merged or offline-tested.",
+          "consumer": "Proposed Welding Settings machine-control identification/help card; existing machine/duty selector remains. No Arc Control/inductance text found in current index.html,wire-charts.js or consumable-index.js.",
+          "integrationAcceptance": "Publish the bounded manual-specific explanation only; verify unknown-model and feeder-control cases stay unresolved, distinguish inactive power-source pulse control from external pulse-device controls, and check phone/offline readability without changing saved inputs or equipment setpoints.",
+          "nextAction": "Integration reviews isolated settings-only PR and exact-head CI; retain manual/model gates and unsupported digital-scale/penetration holds."
+        }
+      },
+      "modeIdentificationReview20261224": {
+        "roadmapId": "P2-S-07",
+        "depthBreadth": "depth",
+        "topicFamily": "Equipment controls / mode-specific applicability",
+        "fieldQuestion": "Can the Arc Control identification card be selected without a reviewed exact manual, selected mode and physical control owner?",
+        "verifiedOn": "2026-12-24",
+        "source": {
+          "url": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/owners-manual/e0a371-o2247ah_mil.pdf",
+          "edition": "OM-2247AH 212857 2020-05; 52pages",
+          "sections": "6-1 printed23-24/PDF27-28;6-2 printed24/PDF28;8-2 printed30/PDF34;8-6 printed34/PDF38 text",
+          "access": "Cover/text reopened; actual PDF27,28,34 sheets inspected December24. Prior download hash remains dated evidence; no new binary/hash claimed.",
+          "drawing": "Ref.803692-C / Ref.239083-A at6-1;239083-A at8-2. Original control diagrams, not a dimensional spool/BOM; no reproduction license established, link only."
+        },
+        "gap": "Earlier original field card described model/mode/control holds but supplied no executable identification contract. This adds a research acceptance method, not a live app repair or a new setting.",
+        "sourceBoundModes": {
+          "Scratch Start TIG": "inactive",
+          "Lift-Arc TIG": "inactive",
+          "TIG": "inactive",
+          "MIG": "inductance",
+          "Pulsed MIG": "inactive",
+          "CC": "Dig",
+          "Stick": "Dig",
+          "V-Sense Feeder": "inductance"
+        },
+        "independentCheck": {
+          "selectorCases": 28,
+          "arithmeticCases": 4,
+          "checks": [
+            {
+              "check": "exact mode Scratch Start TIG",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "Scratch Start TIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": "inactive",
+              "actual": "inactive",
+              "passed": true
+            },
+            {
+              "check": "exact mode Lift-Arc TIG",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "Lift-Arc TIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": "inactive",
+              "actual": "inactive",
+              "passed": true
+            },
+            {
+              "check": "exact mode TIG",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "TIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": "inactive",
+              "actual": "inactive",
+              "passed": true
+            },
+            {
+              "check": "exact mode MIG",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": "inductance",
+              "actual": "inductance",
+              "passed": true
+            },
+            {
+              "check": "exact mode Pulsed MIG",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "Pulsed MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": "inactive",
+              "actual": "inactive",
+              "passed": true
+            },
+            {
+              "check": "exact mode CC",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "CC",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": "Dig",
+              "actual": "Dig",
+              "passed": true
+            },
+            {
+              "check": "exact mode Stick",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "Stick",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": "Dig",
+              "actual": "Dig",
+              "passed": true
+            },
+            {
+              "check": "exact mode V-Sense Feeder",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "V-Sense Feeder",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": "inductance",
+              "actual": "inductance",
+              "passed": true
+            },
+            {
+              "check": "reject model 'XMT'",
+              "input": {
+                "model": "XMT",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject model 'XMT 304 CC/CV'",
+              "input": {
+                "model": "XMT 304 CC/CV",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject model 'XMT 350 MPa'",
+              "input": {
+                "model": "XMT 350 MPa",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject model None",
+              "input": {
+                "model": null,
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject manual 'OM-2247AG'",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AG",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject manual None",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": null,
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject manualMatchReviewed False",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": false,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject manualMatchReviewed 'true'",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": "true",
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject manualMatchReviewed 1",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": 1,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject controlOwner 'wire feeder'",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "wire feeder",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject controlOwner 'external pulse device'",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "external pulse device",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject controlName 'V/A Adjust'",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "V/A Adjust",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject scale 'STIFF 5'",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "STIFF 5"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject mode 'FCAW'",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "FCAW",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject mode None",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": null,
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject mode []",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": [],
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "missing evidence field",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "unexpected equipment setpoint request",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100",
+                "setpoint": 5
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "source mutation sourceUrl",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "source mutation edition",
+              "input": {
+                "model": "XMT 350 CC/CV Auto-Line",
+                "manual": "OM-2247AH 2020-05",
+                "manualMatchReviewed": true,
+                "mode": "MIG",
+                "controlOwner": "power source",
+                "controlName": "Arc Control",
+                "scale": "0-100"
+              },
+              "expected": null,
+              "actual": null,
+              "passed": true
+            }
+          ],
+          "oracles": [
+            {
+              "check": "WFS delta",
+              "expected": "25",
+              "actual": "25",
+              "passed": true
+            },
+            {
+              "check": "WFS percent",
+              "expected": "25/2",
+              "actual": "25/2",
+              "passed": true
+            },
+            {
+              "check": "200ipm mm/min",
+              "expected": "5080",
+              "actual": "5080",
+              "passed": true
+            },
+            {
+              "check": "225ipm mm/min",
+              "expected": "5715",
+              "actual": "5715",
+              "passed": true
+            }
+          ],
+          "reproductionPython": "import json,sys,copy\nfrom pathlib import Path\nfrom fractions import Fraction as F\ndoc=json.loads(Path(sys.argv[1]).read_text());record=next(x for x in doc['records'] if x['id']=='miller-xmt350-cccv-singlephase-cord-duty-202005')\nreview=record['arcControlReview20261223']\nURL='https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/owners-manual/e0a371-o2247ah_mil.pdf'\nEDITION='Miller OM-2247AH, 212857, 2020-05; XMT 350 CC/CV Auto-Line; 52 PDF pages'\nMODES={'Scratch Start TIG':'inactive','Lift-Arc TIG':'inactive','TIG':'inactive','MIG':'inductance','Pulsed MIG':'inactive','CC':'Dig','Stick':'Dig','V-Sense Feeder':'inductance'}\ndef identify(q,source=review):\n if not isinstance(q,dict) or set(q)!={'model','manual','manualMatchReviewed','mode','controlOwner','controlName','scale'}:return None\n if source.get('sourceUrl')!=URL or source.get('edition')!=EDITION:return None\n if q['model']!='XMT 350 CC/CV Auto-Line' or q['manual']!='OM-2247AH 2020-05' or q['manualMatchReviewed'] is not True:return None\n if q['controlOwner']!='power source' or q['controlName']!='Arc Control' or q['scale']!='0-100':return None\n if not isinstance(q['mode'],str) or q['mode'] not in MODES:return None\n return dict(function=MODES[q['mode']],scope='power-source control identification only',automaticSetting=False,setpoint=None,currentA=None,penetrationPrediction=None)\nbase=dict(model='XMT 350 CC/CV Auto-Line',manual='OM-2247AH 2020-05',manualMatchReviewed=True,mode='MIG',controlOwner='power source',controlName='Arc Control',scale='0-100')\nchecks=[]\ndef ck(name,q,expected,source=review):\n actual=identify(q,source);result=actual['function'] if actual else None\n assert result==expected,(name,expected,result)\n if actual:assert actual['automaticSetting'] is False and all(actual[k] is None for k in ['setpoint','currentA','penetrationPrediction'])\n checks.append(dict(check=name,input=q,expected=expected,actual=result,passed=True))\nfor mode,function in MODES.items():ck('exact mode '+mode,dict(base,mode=mode),function)\nfor key,value in [('model','XMT'),('model','XMT 304 CC/CV'),('model','XMT 350 MPa'),('model',None),('manual','OM-2247AG'),('manual',None),('manualMatchReviewed',False),('manualMatchReviewed','true'),('manualMatchReviewed',1),('controlOwner','wire feeder'),('controlOwner','external pulse device'),('controlName','V/A Adjust'),('scale','STIFF 5'),('mode','FCAW'),('mode',None),('mode',[])]:ck('reject '+key+' '+repr(value),dict(base,**{key:value}),None)\nck('missing evidence field',{k:v for k,v in base.items() if k!='manualMatchReviewed'},None)\nck('unexpected equipment setpoint request',dict(base,setpoint=5),None)\nfor key,value in [('sourceUrl','https://example.invalid/manual'),('edition','2024-01')]:\n changed=copy.deepcopy(review);changed[key]=value;ck('source mutation '+key,base,None,changed)\noracles=[]\nfor name,a,e in [('WFS delta',F(225)-F(200),F(25)),('WFS percent',(F(225)-F(200))/F(200)*100,F(25,2)),('200ipm mm/min',F(200)*F('25.4'),F(5080)),('225ipm mm/min',F(225)*F('25.4'),F(5715))]:\n assert a==e;oracles.append(dict(check=name,expected=str(e),actual=str(a),passed=True))\nprint(json.dumps(dict(selectorPassed=len(checks),arithmeticPassed=len(oracles),checks=checks,oracles=oracles)))\n",
+          "scriptSha256": "b8b6ce6226d9440bf8d13f2fb3aac6010b09c669303d7d87e9211242b944228f"
+        },
+        "fieldChecklist": [
+          "Identify the actual power source and control owner; a shared trade name or matching label alone is insufficient.",
+          "Match serial-applicable manual and selected mode before using the card. Reviewed manual match is supplied synthetic evidence in these tests, not evidence about the user machine.",
+          "Read function only. Do not convert digital STIFF5 into this scale, choose a setpoint, infer current/penetration or extend a power-source inactive-control result to feeder/external pulse controls.",
+          "Keep output-terminal warnings, remote voltage override and alternate configurations separate; an inactive control does not imply deenergized terminals."
+        ],
+        "forum": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=38151",
+          "access": "Actual opening post and reply context reopened December24",
+          "reported": "Savanvickle December5,2018 reported XMT304 with S74MPSplus and asked about Arc Control; model/control-owner confusion remained in discussion.",
+          "check": "The inspected350manual and eight-mode classification demonstrate why a304orfeeder label cannot be resolved by this350card. No forum pulse-frequency/heat claim promoted."
+        },
+        "applicability": "Identification only for reviewed matching OM-2247AH equipment and power-source Arc Control. Actual user serial/feeder/manual unknown; no numerical equipment output supplied. Neither bool review fixture nor matching text establishes physical applicability.",
+        "handoff": "Research submitted for integration-owned Welding Settings help. Require source/applicability review, exact/mismatch/unknown-owner cases and phone/offline tests before app publication. No app/control/cache edits. Preserve prior supplied-cord duty evidence and all user records."
+      },
+      "terminalControlReview20261225": {
+        "roadmapId": "P2-S-07",
+        "depthBreadth": "depth",
+        "topicFamily": "Equipment controls / output-control applicability",
+        "verifiedOn": "2026-12-25",
+        "fieldQuestion": "Does an inactive power-source Arc Control establish that weld terminals are off?",
+        "gap": "Prior213 correctly cautions against that inference but its identification output does not supply the separate source-bound output-control classification. Add a research contract, not a deployed-app defect claim or operating setting.",
+        "source": {
+          "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/owners-manual/e0a371-o2247ah_mil.pdf",
+          "edition": "Miller OM-2247AH,212857,2020-05;52PDFpages",
+          "section": "6-1 continuation and6-2, actual PDF28/printed24; cross-section text7-2/PDF30,7-3/PDF31,7-4/PDF32,8-2/PDF34,8-4/PDF36,8-6/PDF38,9-2/PDF40,9-3/PDF41;9-5/PDF42 configuration reference",
+          "access": "December25 webPDF open succeeded, actual sheet28 screenshot inspected; find text confirms individual mode terminal warnings and9-5 alternate remote/amperage configuration context. No new binary hash claimed.",
+          "finding": "Arc Control function and output control are separate. Scratch Start and Lift-Arc TIG are inactive-control modes with hot-electrode output control; TIG and Pulsed MIG are inactive-control modes with remote output control. Remote control does not mean measured isolation.",
+          "drawing": "Original manual control/operation illustration Ref239083-A linked by source, not reproduced. The inspected sheet28 is a control table, not a dimensioned fabrication sheet; no dimensional check claimed. Publisher reproduction terms not established."
+        },
+        "sourceBoundOutputControl": {
+          "Scratch Start TIG": "electrode-hot",
+          "Lift-Arc TIG": "electrode-hot",
+          "TIG": "remote-14",
+          "MIG": "remote-14",
+          "Pulsed MIG": "remote-14",
+          "CC": "remote-14",
+          "Stick": "electrode-hot",
+          "V-Sense Feeder": "electrode-hot"
+        },
+        "originalInterpretation": "Use only alongside the existing exact-manual, model, mode and physical-control-owner identification. Describe the published mode output CONTROL, retain actualTerminalState=unknown, and never grant safe-to-touch clearance from the card. Neither an inactive adjustment nor a remote-output mode proves physical isolation. A lookup is not a measurement.",
+        "conditionsAndUnits": "Categorical equipment-control reference, no numeric settings/units. Applicability limited to matching OM-2247AH hardware and reviewed manual; user serial, actual feeder, selected configuration, remote state and actual terminal energization unknown. Alternate configurations and actual operating instructions must be checked on the machine. No remote-pin wiring or live testing instruction.",
+        "communityLead": {
+          "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=38151",
+          "publisher": "AWS public forum",
+          "post": "Savanvickle,December5-6,2018, opening post and clarification",
+          "accessedOn": "2026-12-25",
+          "actualAccess": "Successful web open",
+          "reported": "Contributor described XMT304 with S74MPSplus and clarified the power-source control. This differs from the350manual; no pulse/heat/voltage reply is adopted as guidance.",
+          "independentCheck": "Cross-read manufacturer6-1/6-2 and mode-specific terminal warnings; fixture inputs for304,feeder owner,unreviewed manual orSTIFF5 are rejected by the executed contract."
+        },
+        "fieldChecklist": [
+          "Match power-source identity, serial-applicable manual, mode and physical control owner. Keep feeder and power-source controls distinct.",
+          "Read the control-function and output-control fields separately; unknown identity or configuration stays unresolved.",
+          "Retain actual terminal state as unknown. An inactive Arc Control or remote output control cannot establish isolation or authorize contact. Follow the applicable manufacturer safety and isolation procedures.",
+          "Retain manual edition/page, mode/configuration, control owner and actual equipment evidence; do not infer amperage, penetration, WPS qualification or a STIFF5 setpoint."
+        ],
+        "independentCheck": {
+          "priorSelectorPassed": 28,
+          "priorArithmeticPassed": 4,
+          "newPassed": 23,
+          "newCases": [
+            {
+              "check": "source row Scratch Start TIG",
+              "expected": {
+                "function": "inactive",
+                "outputControl": "electrode-hot",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "actual": {
+                "function": "inactive",
+                "outputControl": "electrode-hot",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "passed": true
+            },
+            {
+              "check": "inactive is not isolation Scratch Start TIG",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "check": "source row Lift-Arc TIG",
+              "expected": {
+                "function": "inactive",
+                "outputControl": "electrode-hot",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "actual": {
+                "function": "inactive",
+                "outputControl": "electrode-hot",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "passed": true
+            },
+            {
+              "check": "inactive is not isolation Lift-Arc TIG",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "check": "source row TIG",
+              "expected": {
+                "function": "inactive",
+                "outputControl": "remote-14",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "actual": {
+                "function": "inactive",
+                "outputControl": "remote-14",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "passed": true
+            },
+            {
+              "check": "inactive is not isolation TIG",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "check": "source row MIG",
+              "expected": {
+                "function": "inductance",
+                "outputControl": "remote-14",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "actual": {
+                "function": "inductance",
+                "outputControl": "remote-14",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "passed": true
+            },
+            {
+              "check": "source row Pulsed MIG",
+              "expected": {
+                "function": "inactive",
+                "outputControl": "remote-14",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "actual": {
+                "function": "inactive",
+                "outputControl": "remote-14",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "passed": true
+            },
+            {
+              "check": "inactive is not isolation Pulsed MIG",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "check": "source row CC",
+              "expected": {
+                "function": "Dig",
+                "outputControl": "remote-14",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "actual": {
+                "function": "Dig",
+                "outputControl": "remote-14",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "passed": true
+            },
+            {
+              "check": "source row Stick",
+              "expected": {
+                "function": "Dig",
+                "outputControl": "electrode-hot",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "actual": {
+                "function": "Dig",
+                "outputControl": "electrode-hot",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "passed": true
+            },
+            {
+              "check": "source row V-Sense Feeder",
+              "expected": {
+                "function": "inductance",
+                "outputControl": "electrode-hot",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "actual": {
+                "function": "inductance",
+                "outputControl": "electrode-hot",
+                "actualTerminalState": "unknown",
+                "safeToTouch": false,
+                "automaticSetting": false
+              },
+              "passed": true
+            },
+            {
+              "check": "reject model 'XMT 304 CC/CV'",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject manual 'OM-2247AG'",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject manualMatchReviewed False",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject mode 'FCAW'",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject mode None",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject controlOwner 'wire feeder'",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject scale 'STIFF 5'",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "reject controlName 'V/A Adjust'",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "check": "eight source modes partitioned",
+              "expected": 8,
+              "actual": 8,
+              "passed": true
+            },
+            {
+              "check": "no mode in both control classes",
+              "expected": [],
+              "actual": [],
+              "passed": true
+            },
+            {
+              "check": "two inactive modes have hot-output control",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            }
+          ],
+          "method": "Executed Python research contract using the existing strict identifier and a separate source-transcribed output-control partition. Eight full-output expected objects, four inactive-control/no-clearance cases, eight mismatches and three partition/count checks. All32 prior cases replayed first.",
+          "expectedExample": "Scratch Start TIG -> inactive function; electrode-hot output control; actual terminal state unknown; no contact clearance",
+          "actualExample": "Matches expected exactly, PASS",
+          "reproductionPython": "import contextlib,io,json,sys\nfrom pathlib import Path\nrecord=next(r for r in json.loads(Path(sys.argv[1]).read_text())['records'] if r['id']=='miller-xmt350-cccv-singlephase-cord-duty-202005')\nns={}\nwith contextlib.redirect_stdout(io.StringIO()):\n exec(record['modeIdentificationReview20261224']['independentCheck']['reproductionPython'],ns)\n# Original research cross-check: mode-table output CONTROL is not measured terminal state.\nHOT={'Scratch Start TIG','Lift-Arc TIG','Stick','V-Sense Feeder'}\nREMOTE={'TIG','MIG','Pulsed MIG','CC'}\nexpected=[('Scratch Start TIG','inactive','electrode-hot'),('Lift-Arc TIG','inactive','electrode-hot'),('TIG','inactive','remote-14'),('MIG','inductance','remote-14'),('Pulsed MIG','inactive','remote-14'),('CC','Dig','remote-14'),('Stick','Dig','electrode-hot'),('V-Sense Feeder','inductance','electrode-hot')]\nresults=[]\ndef ck(name,expected,actual):\n assert expected==actual,(name,expected,actual)\n results.append(dict(check=name,expected=expected,actual=actual,passed=True))\ndef describe(q):\n identity=ns['identify'](q)\n if identity is None:return None\n return dict(function=identity['function'],outputControl='electrode-hot' if q['mode'] in HOT else 'remote-14',actualTerminalState='unknown',safeToTouch=False,automaticSetting=False)\nfor mode,function,control in expected:\n actual=describe(dict(ns['base'],mode=mode))\n ck('source row '+mode,dict(function=function,outputControl=control,actualTerminalState='unknown',safeToTouch=False,automaticSetting=False),actual)\n if function=='inactive':ck('inactive is not isolation '+mode,False,actual['safeToTouch'])\nfor key,value in [('model','XMT 304 CC/CV'),('manual','OM-2247AG'),('manualMatchReviewed',False),('mode','FCAW'),('mode',None),('controlOwner','wire feeder'),('scale','STIFF 5'),('controlName','V/A Adjust')]:\n ck('reject '+key+' '+repr(value),None,describe(dict(ns['base'],**{key:value})))\nck('eight source modes partitioned',8,len(HOT|REMOTE))\nck('no mode in both control classes',[],sorted(HOT&REMOTE))\nck('two inactive modes have hot-output control',2,sum(function=='inactive' and mode in HOT for mode,function,_ in expected))\nprint(json.dumps(dict(priorSelectorPassed=len(ns['checks']),priorArithmeticPassed=len(ns['oracles']),newPassed=len(results),newCases=results),indent=2))\n",
+          "scriptSha256": "12ac5115979dedbe10ba937e3b646d27bd357ff9a24400f9378241aa05aa0a90",
+          "tolerance": "Exact categorical equality; no rounding"
+        },
+        "preservation": {
+          "freshMain": "565321e6699e7b1cd7d339fd8a875cc7cdf58f7d",
+          "mainSettingsBlob": "2c1712370280124fe96c13f7e1cb829e208f273b",
+          "priorHead": "40c25a4468a7e3d657b422dc1dbf58cc28a310c3",
+          "priorSettingsBlob": "3f1d1d6cac0345ed8378a40cb0910995c45a719f",
+          "result": "All38mainsettingsrecords/backlog and all prior213fields preserved. Existing duty/field records, conflicts, paired data and later consumables releases remain unchanged. Add two prior reviews plus this scoped review to the same existing stableID; no duplicate record/publication."
+        },
+        "reuse": "Original explanation, research code and synthetic fixtures. Source document/forum links only, no publisher table artwork or forum attachment reproduced.",
+        "availability": "Submitted research only in reused213; not merged/live or app/offline-tested. No automatic equipment settings or measured terminal state.",
+        "nextAction": "Integration reviews exact source/applicability and both final-head CI logs before release; any Welding Settings help consumer must preserve manual/owner/mode rejection, unknown actual state, separate output control and no contact-clearance behavior on a phone offline. Codes remains standalone."
+      },
+      "integrationReview20261225": {
+        "roadmapId": "P2-S-07",
+        "reviewedHead": "800f66e5d2cb5a1d2716944abe2faebb39e714b0",
+        "freshMain": "3c2e725e2a39154545cbe5ee0f772cff28637679",
+        "reviewedOn": "2026-12-25",
+        "objective": "Publish the oldest welding reference handoff: separate exact-manual Arc Control function and output-control classification without inferring actual terminal state or a welding setpoint.",
+        "source": "Original Miller OM-2247AH/212857/2020-05,52PDFpages reopened; actual27/printed23 front-panel Ref803692-C/239083-A,actual28/printed24 sections6-1/6-2 eight-row table,actual42/printed38 section9-5 inspected visually. OriginalURL retained in earlier reviews. Source download/hash in sourceDownload below.",
+        "sourceDownload": {
+          "status": 403,
+          "error": "VerifiedTLS urllib download returned HTTP403 Forbidden on first attempt; not retried as transient. No binary/hash result.",
+          "bytes": null,
+          "sha256": null,
+          "actualAccess": "Same original publisher PDF successfully opened through web source and actual sheets27/28/42 visually inspected before this download failure. Prior dated hash retained as history only.",
+          "nextAction": "Integration may use successful actual-sheet review for categorical reference; obtain authorized binary access before any fresh hash claim."
+        },
+        "applicability": "Exact model/manual/control owner/mode identification only.8mode output CONTROL categories cross-checked. Inactive Arc Control and Remote14 do not measure physical isolation; actualTerminalState remains unknown and safeToTouch=false means no clearance granted.9-5 alternate remote/amperage configuration remains an explicit dependency; actual machine/serial/feeder/configuration unverified. No live testing, wiring, contact instruction, STIFF5mapping or settings recommendation.",
+        "community": "AWS38151 opening/clarification reopenedDecember25: contributor reported XMT304/S74MPSplus and clarified power-source knob. Different304hardware remains unresolved; no forum pulse/heat reply promoted.",
+        "independentChecks": {
+          "retainedSelector": 28,
+          "retainedArithmetic": 4,
+          "retainedTerminal": 23,
+          "freshSourceRowsAndCounts": 11,
+          "freshChecks": [
+            {
+              "input": "fresh actual6-2 row Scratch Start TIG",
+              "expected": "electrode-hot",
+              "actual": "electrode-hot",
+              "passed": true
+            },
+            {
+              "input": "fresh actual6-2 row Lift-Arc TIG",
+              "expected": "electrode-hot",
+              "actual": "electrode-hot",
+              "passed": true
+            },
+            {
+              "input": "fresh actual6-2 row TIG",
+              "expected": "remote-14",
+              "actual": "remote-14",
+              "passed": true
+            },
+            {
+              "input": "fresh actual6-2 row MIG",
+              "expected": "remote-14",
+              "actual": "remote-14",
+              "passed": true
+            },
+            {
+              "input": "fresh actual6-2 row Pulsed MIG",
+              "expected": "remote-14",
+              "actual": "remote-14",
+              "passed": true
+            },
+            {
+              "input": "fresh actual6-2 row CC",
+              "expected": "remote-14",
+              "actual": "remote-14",
+              "passed": true
+            },
+            {
+              "input": "fresh actual6-2 row Stick",
+              "expected": "electrode-hot",
+              "actual": "electrode-hot",
+              "passed": true
+            },
+            {
+              "input": "fresh actual6-2 row V-Sense Feeder",
+              "expected": "electrode-hot",
+              "actual": "electrode-hot",
+              "passed": true
+            },
+            {
+              "input": "total source-mode controls",
+              "expected": 8,
+              "actual": 8,
+              "passed": true
+            },
+            {
+              "input": "inactive hot modes",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "input": "inactive remote modes",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            }
+          ],
+          "totalPassed": 66
+        },
+        "preservation": "All39current settings records/backlog retained; target receives only three complete prior213reviews and this scoped review. Turbaloy/SDX/field/duty/conflicts and all original targetfields unchanged. No app/cache/storage or otherregister change; v2.191/cache2191.",
+        "consumer": "Reference-only handoff. No current app ArcControl identification/help consumer demonstrated. Future WeldingSettings help must keep identity/owner/mode/source rejection, separate function/output-control/unknown actual state, no clearance or automatic setting, preserve saved inputs and test phoneoffline under development ownership.",
+        "releaseGate": "Previous exact-head Reference51774311563 and Field51774311549 logs read as history85records/178desktop+178Android/22Python. Newfulltree/Python/exact-headCI required after fresh-main reconciliation/control updates. Expected-headmerge then postpush/Pages/publicbytes proof belongs issue20; not predeclared live."
+      }
     },
     {
       "id": "lincoln-mc6-045-200ipm-meltoff-conflict",
