@@ -10,7 +10,7 @@ async function browse(page) {
 test('documentary GTAW product is searchable offline without changing settings or records', async ({page, context}) => {
   await page.setViewportSize({width:360,height:800});
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('39 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('41 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const notes=[{text:'Keep prior spool and welding note'}];
   await page.evaluate(value=>localStorage.setItem('notes',JSON.stringify(value)),notes);
@@ -62,7 +62,7 @@ for (const mutation of ['source','grade','gas','operating']) test('documentary s
     await route.fulfill({response,json:doc});
   });
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('38 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('40 matching charts');
   await browse(page);
   await page.locator('#consumableQuery').fill('USWC 625');
   await expect(page.locator('#consumableResults details:visible')).toHaveCount(0);
