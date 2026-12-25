@@ -1,5 +1,15 @@
 # Trades Reference Assistant master punch list
 
+## December 24 22:00 · Plain Fleetweld 5P reference release review · P2-S-12 / P8-002b
+
+Reuse oldest eligible consumables [PR #216](https://github.com/leroypresley66-droid/trades-reference/pull/216), head6e3ef57f3219c90dcb40950e610407cc6e60476e, on fresh maina7018165feaad069af6b59cfd2c07a29ea1ac869. Main/head1ahead/12behind,reverse12ahead/1behind. Fresh isolated reconciliation preserves all36mainsettingsrecords/backlog, prior216evidence, XLM/5P+/Pipemaster/Tools/independentCodes and userstorage. Add same uniqueplain5Precord only; no oldregister/app/cache restored. Appv2.190/cache2190 unchanged. Finalmerge/mainpush/publication evidence belongs to issue20key2026-12-24T22:00-06:00.
+
+Original LincolnC1.10issue10/23 publisherPDF reopened with verifiedTLS,658pages,10082952bytes,SHA256385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557. ActualPDF34/A-17nineplain5Pcurrentintervals,adjacentPDF33/A-16separate5P+ andPDF658issue/date inspected. Source https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=34 . SixDCEP/threeDCENrows remainunpairedreferenceonly.1/8inDCEP70-130A versusDCEN75-135A;unknownlargerDCEN dashesnotzero. Onepublication/noaverage,no automaticsetting or qualification. Packagingomits1/4inwhileoperatingtableincludesit;no availabilityinferred. No publisherartwork redistributed.
+
+Executed35retainedchecks+6exactFractionunit/boundary/roundingchecks=41PASS. Synthetic0.070001kA=70.001AisinsideDCEPbutbelowDCEN75minimum;130.0001Acanrender130.0butremainsaboveDCEP130. Exact1/8in3.175mm is distinctfromnominal3.2mm. These arearithmeticfixtures,notinstrumentprecisionclaims. Sourcevalues and applicablepolarity/size/process matched;5P+currentrecord/app remainsunchanged. Futureindex/settingsconsumer stillneedsitsownreviewedmatching/rejection/offline/savedrecordgate;thispublicationaddsreferenceevidenceonly.
+
+Queue12before;include216only.213machineArcControl isoutsidethisconsumables-onlyrelease;217SAWsourceconditions/conflicts and218nickelGTAWidentityanswerdistinctproductquestions,heldfortheirownsource/currentheadreviews. No common-filebatch,newPR orsupersededclosure. Nextconsumablescandidate217byage,subjecttoitsunresolvedunit/conditionholds;coordinate03viaissue20. Preservealluserrecords,retiredP5-M,independentCodes,weeklyaudit,December10reassessment,December20review andallotherschedules/tasks. Noautomationchange.
+
 ## December 24 21:00 · B31.9 errata and reader-integrity release review · P6-C-07 / P8-002b
 
 Reused [PR #214](https://github.com/leroypresley66-droid/trades-reference/pull/214), reviewed headcaf9269dc267204f33a144b7e5fbb923be35fb86, on fresh maina17352d8c432449fdf1db30b47a9c6453b396273. Source-backed reference-register publication only; final merge/push/public state belongs to the matching issue20 entry. All19mainCodes records/backlog, complete prior214history and allother registers/user storage retained. Appv2.190/cache2190 unchanged; no new UI/offline consumer or complete-library milestone.
