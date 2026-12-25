@@ -120,6 +120,52 @@ const consumableIndex = (() => {
       ['Size', 'Current range'], record.currentRanges.map(row => [electrodeSize(row), row.minA + '–' + row.maxA + ' A']), record.sourceUrl);
   }
 
+  // Reviewed documentary products share this adapter; they never enter setting lookups.
+  const documentaryProfiles = new Map([
+    ['uswc-turbaloy625-mc-gtaw-5837-reva', {
+      identity: {
+        manufacturer: 'United States Welding Corporation', product: 'Turbaloy625', grade: 'MC',
+        stockIdentity: '5837-V per manufacturer directory; V=MC', process: 'GTAW',
+        classification: 'ERNiCrMo-3 manufacturer SDS family label; exact lot/grade certification not verified',
+        sourceUrl: 'https://usweldingcorp.com/TDS/tds5837.pdf#page=1',
+        edition: 'USWC Data Sheet5837,RevisionA,undated'
+      },
+      stock: '5837-V', gas: 'Pure argon', gasText: 'Pure argon required for GTAW',
+      aliases: ['USWC', 'Turbaloy625', 'Turbaloy', '625', 'MC', '5837-V', 'ERNiCrMo-3', 'GTAW', 'TIG', 'pure', 'argon', 'nickel'],
+      directory: 'https://usweldingcorp.com/technical-data/tds-sds-nickel-base-alloys/',
+      sds: 'https://usweldingcorp.com/SDS/sds5837.pdf#page=1'
+    }]
+  ]);
+
+  function addDocumentaryReference(record, profile) {
+    if (!profile || record.verificationStatus !== 'independently validated' ||
+        Object.entries(profile.identity).some(([key, value]) => record[key] !== value)) return;
+    const gas = record.publishedShieldingGas, accounting = record.publicationAccounting;
+    if (!gas || gas.gas !== profile.gas || gas.sourceText !== profile.gasText ||
+        gas.flow !== null || gas.quantifiedPurityPercent !== null ||
+        !record.unknownOperatingFields || Object.keys(record.unknownOperatingFields).length !== 16 ||
+        Object.values(record.unknownOperatingFields).some(value => value !== null) ||
+        accounting?.gasPublicationCount !== 1 || accounting.comparablePublishedCurrentRanges !== 0 ||
+        accounting.calculatedAverage !== null || accounting.densityAverage !== null ||
+        !record.corroboration?.some(source => source.url === profile.directory) ||
+        !record.corroboration?.some(source => source.url === profile.sds)) return;
+    const panel = addEntry(record.product + ' · ' + record.grade + ' · ' + profile.stock,
+      record.manufacturer + ' · ' + record.process + ' · Identification and gas reference only.', '',
+      ['Reference', 'Published evidence'], [
+        ['Product / stock', record.grade + ' grade · ' + profile.stock + '. Stock suffix V identifies MC; document Revision A is separate.'],
+        ['Classification provenance', record.classification],
+        ['Shielding gas', profile.gasText + '. Purity percentage and flow unknown.'],
+        ['Operating conditions', 'Current, voltage, polarity, diameter, position and travel unknown. No operating range or calculated average.'],
+        ['Publication', record.edition + ' · 1 gas publication.']
+      ], record.sourceUrl);
+    for (const [label, url] of [['Manufacturer stock directory', profile.directory], ['Product-family SDS', profile.sds]]) {
+      const link = sourceLink(url); link.textContent = label; panel.append(link);
+    }
+    panel.append(element('p', 'No automatic equipment settings or qualification claim. Follow the approved procedure and exact product documentation. This card is available offline; external source documents require a connection.'));
+    const tokens = new Set([...profile.aliases, ...record.manufacturer.split(/\s+/)].map(normalize));
+    entries.at(-1).matches = (raw, token) => tokens.has(token);
+  }
+
   // Only reviewed product/market matches may combine nominal inch and metric rows.
   const comparisonId = 'lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310';
   const comparisons = new Map();
@@ -750,6 +796,7 @@ const consumableIndex = (() => {
       return;
     }
     for (const record of records) {
+      if (documentaryProfiles.has(record.id)) addDocumentaryReference(record, documentaryProfiles.get(record.id));
       if (averagedStickProfiles.has(record.id)) {
         const reviewed = reviewedAveragedStick(record,averagedStickProfiles.get(record.id));
         if (reviewed) addPublishedStickRanges(reviewed);
