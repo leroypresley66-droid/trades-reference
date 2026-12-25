@@ -32094,6 +32094,1220 @@
         "releaseState": "Candidate reviewed referenceonly. Final exact-headCI/merge/push/public evidence belongs inissue20; no earlyliveclaim.",
         "nextAction": "Integration verifiesfinalexactheadfullReference/Fieldlogs andexpectedheadmerge;verify mainpush/Pages/publicblobs. AnyfutureWire&ElectrodeIndex/WeldingSettingsconsumer needs exactidentity/size/polarity/source/year/singlepublication guards,unknown/mismatch rejection andphoneoffline/savedrecord tests."
       }
+    },
+    {
+      "id": "hobart-sdx-s2si-em12k-125-saw-20240205",
+      "roadmapId": "P2-S-12",
+      "type": "SAW wire-specific published operating observations; flux/polarity unknown; unit conflict held",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SDX_S2Si-EM12K.pdf#page=3",
+      "edition": "Hobart SDX S2Si-EM12K revision 240205, replaces 230914",
+      "section": "PDF3 Typical Operating Parameters, four 1/8 rows, note and revision footer; PDF1 product/current/flux/classification scope",
+      "accessedOn": "2026-12-24",
+      "verifiedOn": "2026-12-24",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Hobart Brothers LLC",
+      "product": "SDX S2Si-EM12K",
+      "process": "SAW",
+      "classification": "AWS A5.17 EM12K; edition unspecified",
+      "diameterIn": 0.125,
+      "nominalDiameterMm": 3.2,
+      "units": {
+        "current": "A",
+        "voltage": "V",
+        "wireFeed": "source imperial label Inches, adjacent metric m/min; imperial in/min interpretation retained explicitly",
+        "deposition": "lb/hr and kg/hr separately published",
+        "CTWD": "in and mm"
+      },
+      "fieldQuestion": "Can the 1/8 wire table be treated as SWX 120 settings when its flux/polarity are unreported and one feed conversion disagrees?",
+      "applicability": "Wire-specific approximate informational observations, not a named flux operating window. The general product lists DCEP/DCEN/AC and HA-495/HN-590/SWX120/SWX150, but neither list binds the page3 rows to a test polarity or flux. No field settings released.",
+      "publishedPoints": [
+        {
+          "currentA": 400,
+          "voltageV": 31,
+          "wireFeedImperial": 54,
+          "wireFeedMetricMMin": 1.37,
+          "depositionLbHr": 11.4,
+          "depositionKgHr": 5.2,
+          "ctwdIn": 1.25,
+          "ctwdMm": 32,
+          "flux": null,
+          "polarity": null,
+          "status": "reference-only-unknown-conditions"
+        },
+        {
+          "currentA": 500,
+          "voltageV": 32,
+          "wireFeedImperial": 68,
+          "wireFeedMetricMMin": 1.73,
+          "depositionLbHr": 13.1,
+          "depositionKgHr": 5.9,
+          "ctwdIn": 1.25,
+          "ctwdMm": 32,
+          "flux": null,
+          "polarity": null,
+          "status": "reference-only-unknown-conditions"
+        },
+        {
+          "currentA": 600,
+          "voltageV": 35,
+          "wireFeedImperial": 80,
+          "wireFeedMetricMMin": 2.03,
+          "depositionLbHr": 15.6,
+          "depositionKgHr": 7.1,
+          "ctwdIn": 1.25,
+          "ctwdMm": 32,
+          "flux": null,
+          "polarity": null,
+          "status": "reference-only-unknown-conditions"
+        },
+        {
+          "currentA": 700,
+          "voltageV": 37,
+          "wireFeedImperial": 90,
+          "wireFeedMetricMMin": 2.41,
+          "depositionLbHr": 19.3,
+          "depositionKgHr": 8.8,
+          "ctwdIn": 1.25,
+          "ctwdMm": 32,
+          "flux": null,
+          "polarity": null,
+          "status": "unit-conflict-held"
+        }
+      ],
+      "unknownConditions": {
+        "flux": null,
+        "polarity": null,
+        "position": null,
+        "joint": null,
+        "baseMetalThickness": null,
+        "travelSpeed": null,
+        "testEquipment": null,
+        "testConfiguration": null,
+        "qualification": null
+      },
+      "publicationCount": 1,
+      "calculatedAverage": null,
+      "sourceInspection": {
+        "pages": 3,
+        "method": "Original publisher PDF text opened and actual page3 rendered sheet inspected; footer 240205 replaces230914. Page1 exact labels and pairing table read.",
+        "reuse": "Original explanation and normalized factual observations only; source PDF and third-party attachments linked, not copied.",
+        "imperialFeedLabel": "Inches",
+        "imperialFeedInterpretation": "Interpreted in/min from Wire Feed Speed heading and adjacent m/min. Preserve missing /min in source label; do not silently fix publisher text.",
+        "sourceNote": "Approximate informational data. Voltage and deposition depend on flux and application conditions; do not use the note to invent a flux-specific plus/minus voltage range."
+      },
+      "crossReference": {
+        "existingRecord": "hobart-swx120-sdx-s2si-em12k-flux-handling-20240205",
+        "relationship": "Existing SWX120 sheet supplies named combination classifications/handling, not the missing flux/polarity of this wire-only operating table. Remains unchanged.",
+        "pairing": "SWX120 + exact SDX S2Si-EM12K classifications on page1 are separate AW/PWHT evidence; not imported into the operating-point conditions."
+      },
+      "sourceConflict": {
+        "row": "1/8 in,700 A,37 V",
+        "publishedImperialFeed": 90,
+        "publishedMetricFeed": 2.41,
+        "calculatedMetricFromImperial": "2.286 m/min; rounds 2.29, not 2.41",
+        "reverseMetricToImperial": "2.41/0.0254 = 94.8818897638 in/min",
+        "disposition": "Preserve both without preferring either. Entire row held from calculator pairing; no substitution of 95 or editing of 90/2.41. Manufacturer clarification required."
+      },
+      "communityLead": {
+        "url": "https://groups.google.com/g/materials-welding/c/D0YHB_qWnwo",
+        "accessedOn": "2026-12-24",
+        "contributor": "masthan / M.Masthan, June9,2010 initial post",
+        "reported": "Reported pock marks using L-61 wire with865 flux. Configuration and outcome are contributor-reported, not established by this research.",
+        "independentCheck": "That reported combination differs from Hobart SDX S2Si-EM12K and supplies no binding flux/polarity for this datasheet. Identity rejection check executed. No proposed cause, remedy, setting, attachment or qualification adopted."
+      },
+      "limitations": "Unknown flux/polarity/position prevents equipment guidance even for rows with consistent conversions. WFS imperial unit interpretation remains visible. One publication means no endpoint average; four points are not four publications. Do not interpolate, create 50A steps, infer travel/rotary/duty, recommend WPS settings or reconstruct missing conditions. Published classification is not a job qualification.",
+      "readiness": "Source-verified documentary evidence for integration review only. Future Wire & Electrode Index may show exact product/source, original pairs, unit conflict and unknowns. Welding Settings, reverse lookup, rotary and duty remain held until flux/polarity and conflicting WFS are resolved. Integration owns consumer/rejection/offline/save tests; none run by research.",
+      "workedTests": [
+        {
+          "description": "Original 700A wire-feed unit check detects conflict",
+          "input": "90 interpreted in/min and separately printed2.41m/min",
+          "expected": "2.286m/min, rounded2.29 differs from2.41; hold",
+          "actual": "2.286m/min, rounded2.29 differs from2.41; hold",
+          "passed": true
+        },
+        {
+          "description": "Source tuples, unit conversions, unknowns and identity boundary",
+          "input": "Four 1/8in source rows, exact conversions and preserved unknown conditions",
+          "expected": "30/30 PASS including detected WFS conflict",
+          "actual": "30/30 PASS including detected WFS conflict",
+          "passed": true
+        }
+      ],
+      "independentCheck": {
+        "reproductionPython": "import json\nfrom pathlib import Path\nfrom decimal import Decimal as D, ROUND_HALF_UP\nr=next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records'] if x['id']=='hobart-sdx-s2si-em12k-125-saw-20240205')\nchecks=[]\ndef check(name,actual,expected):\n assert actual==expected,(name,actual,expected)\n checks.append(dict(description=name,input='Source observations or original conversion',expected=expected,actual=actual,passed=True))\nfor i,(a,v,w,wm,dep,dm) in enumerate([(400,31,54,1.37,11.4,5.2),(500,32,68,1.73,13.1,5.9),(600,35,80,2.03,15.6,7.1),(700,37,90,2.41,19.3,8.8)]):\n x=r['publishedPoints'][i]\n check('source tuple '+str(a),[x[k] for k in ['currentA','voltageV','wireFeedImperial','wireFeedMetricMMin','depositionLbHr','depositionKgHr','ctwdIn','ctwdMm']],[a,v,w,wm,dep,dm,1.25,32])\n converted=D(str(x['wireFeedImperial']))*D('.0254')\n check('feed conversion consistent '+str(a),converted.quantize(D('.01'),rounding=ROUND_HALF_UP)==D(str(wm)),a!=700)\n check('deposition conversion '+str(a),str((D(str(dep))*D('.45359237')).quantize(D('.1'),rounding=ROUND_HALF_UP)),str(dm))\n check('row conditions unknown '+str(a),[x['flux'],x['polarity']],[None,None])\n check('row status '+str(a),x['status'],'unit-conflict-held' if a==700 else 'reference-only-unknown-conditions')\ncheck('700 exact feed conversion',str(D(90)*D('.0254')),'2.2860')\ncheck('700 rounded discrepancy',str((D(90)*D('.0254')).quantize(D('.01'),rounding=ROUND_HALF_UP)),'2.29')\ncheck('exact diameter mm',str(D('.125')*D('25.4')),'3.1750')\ncheck('nominal diameter remains separate',r['nominalDiameterMm'],3.2)\ncheck('exact CTWD mm',str(D('1.25')*D('25.4')),'31.750')\ncheck('rounded published CTWD',int((D('1.25')*D('25.4')).quantize(D('1'),rounding=ROUND_HALF_UP)),32)\ncheck('one publication',r['publicationCount'],1)\ncheck('no invented average',r['calculatedAverage'],None)\ncheck('remaining conditions unknown',all(x is None for x in r['unknownConditions'].values()),True)\ncheck('forum combination different',('L-61','865')==('SDX S2Si-EM12K','SWX 120'),False)\nprint(json.dumps(dict(passed=len(checks),failed=0,results=checks)))\n",
+        "scope": "Research contract, not application execution. Expected conflict detection counts as a passing check; publisher discrepancy remains unresolved.",
+        "passed": 30,
+        "failed": 0,
+        "results": [
+          {
+            "description": "source tuple 400",
+            "input": "Source observations or original conversion",
+            "expected": [
+              400,
+              31,
+              54,
+              1.37,
+              11.4,
+              5.2,
+              1.25,
+              32
+            ],
+            "actual": [
+              400,
+              31,
+              54,
+              1.37,
+              11.4,
+              5.2,
+              1.25,
+              32
+            ],
+            "passed": true
+          },
+          {
+            "description": "feed conversion consistent 400",
+            "input": "Source observations or original conversion",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "description": "deposition conversion 400",
+            "input": "Source observations or original conversion",
+            "expected": "5.2",
+            "actual": "5.2",
+            "passed": true
+          },
+          {
+            "description": "row conditions unknown 400",
+            "input": "Source observations or original conversion",
+            "expected": [
+              null,
+              null
+            ],
+            "actual": [
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "description": "row status 400",
+            "input": "Source observations or original conversion",
+            "expected": "reference-only-unknown-conditions",
+            "actual": "reference-only-unknown-conditions",
+            "passed": true
+          },
+          {
+            "description": "source tuple 500",
+            "input": "Source observations or original conversion",
+            "expected": [
+              500,
+              32,
+              68,
+              1.73,
+              13.1,
+              5.9,
+              1.25,
+              32
+            ],
+            "actual": [
+              500,
+              32,
+              68,
+              1.73,
+              13.1,
+              5.9,
+              1.25,
+              32
+            ],
+            "passed": true
+          },
+          {
+            "description": "feed conversion consistent 500",
+            "input": "Source observations or original conversion",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "description": "deposition conversion 500",
+            "input": "Source observations or original conversion",
+            "expected": "5.9",
+            "actual": "5.9",
+            "passed": true
+          },
+          {
+            "description": "row conditions unknown 500",
+            "input": "Source observations or original conversion",
+            "expected": [
+              null,
+              null
+            ],
+            "actual": [
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "description": "row status 500",
+            "input": "Source observations or original conversion",
+            "expected": "reference-only-unknown-conditions",
+            "actual": "reference-only-unknown-conditions",
+            "passed": true
+          },
+          {
+            "description": "source tuple 600",
+            "input": "Source observations or original conversion",
+            "expected": [
+              600,
+              35,
+              80,
+              2.03,
+              15.6,
+              7.1,
+              1.25,
+              32
+            ],
+            "actual": [
+              600,
+              35,
+              80,
+              2.03,
+              15.6,
+              7.1,
+              1.25,
+              32
+            ],
+            "passed": true
+          },
+          {
+            "description": "feed conversion consistent 600",
+            "input": "Source observations or original conversion",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "description": "deposition conversion 600",
+            "input": "Source observations or original conversion",
+            "expected": "7.1",
+            "actual": "7.1",
+            "passed": true
+          },
+          {
+            "description": "row conditions unknown 600",
+            "input": "Source observations or original conversion",
+            "expected": [
+              null,
+              null
+            ],
+            "actual": [
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "description": "row status 600",
+            "input": "Source observations or original conversion",
+            "expected": "reference-only-unknown-conditions",
+            "actual": "reference-only-unknown-conditions",
+            "passed": true
+          },
+          {
+            "description": "source tuple 700",
+            "input": "Source observations or original conversion",
+            "expected": [
+              700,
+              37,
+              90,
+              2.41,
+              19.3,
+              8.8,
+              1.25,
+              32
+            ],
+            "actual": [
+              700,
+              37,
+              90,
+              2.41,
+              19.3,
+              8.8,
+              1.25,
+              32
+            ],
+            "passed": true
+          },
+          {
+            "description": "feed conversion consistent 700",
+            "input": "Source observations or original conversion",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "description": "deposition conversion 700",
+            "input": "Source observations or original conversion",
+            "expected": "8.8",
+            "actual": "8.8",
+            "passed": true
+          },
+          {
+            "description": "row conditions unknown 700",
+            "input": "Source observations or original conversion",
+            "expected": [
+              null,
+              null
+            ],
+            "actual": [
+              null,
+              null
+            ],
+            "passed": true
+          },
+          {
+            "description": "row status 700",
+            "input": "Source observations or original conversion",
+            "expected": "unit-conflict-held",
+            "actual": "unit-conflict-held",
+            "passed": true
+          },
+          {
+            "description": "700 exact feed conversion",
+            "input": "Source observations or original conversion",
+            "expected": "2.2860",
+            "actual": "2.2860",
+            "passed": true
+          },
+          {
+            "description": "700 rounded discrepancy",
+            "input": "Source observations or original conversion",
+            "expected": "2.29",
+            "actual": "2.29",
+            "passed": true
+          },
+          {
+            "description": "exact diameter mm",
+            "input": "Source observations or original conversion",
+            "expected": "3.1750",
+            "actual": "3.1750",
+            "passed": true
+          },
+          {
+            "description": "nominal diameter remains separate",
+            "input": "Source observations or original conversion",
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          {
+            "description": "exact CTWD mm",
+            "input": "Source observations or original conversion",
+            "expected": "31.750",
+            "actual": "31.750",
+            "passed": true
+          },
+          {
+            "description": "rounded published CTWD",
+            "input": "Source observations or original conversion",
+            "expected": 32,
+            "actual": 32,
+            "passed": true
+          },
+          {
+            "description": "one publication",
+            "input": "Source observations or original conversion",
+            "expected": 1,
+            "actual": 1,
+            "passed": true
+          },
+          {
+            "description": "no invented average",
+            "input": "Source observations or original conversion",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "description": "remaining conditions unknown",
+            "input": "Source observations or original conversion",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "description": "forum combination different",
+            "input": "Source observations or original conversion",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ]
+      },
+      "catalogReview20261224": {
+        "roadmapId": "P2-S-12",
+        "objective": "Resolve whether a generic catalog comparison can corroborate or correct the exact-product 700A feed discrepancy in pending217.",
+        "accessedOn": "2026-12-24",
+        "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/2026/01/24-07559_-_ITW101_-_Hobart_Filler_Metals_Catalog_2025_-_FINAL_Web_Use_2.pdf#page=56",
+        "edition": "Hobart Filler Metals Catalog, filename2025; actual page3 INDEX CAT-FM REV12/25; URL directory2026/01 is not an edition date.",
+        "section": "Actual PDF/printed56 Approximate Wire Feed Speeds and Deposition Rates, SDX Wires 1/8 rows400–700A. Product scope compared with actual47 SDX S2Si-EM12K and48 SDX EM14K; actual3 revision footer.",
+        "download": {
+          "status": 200,
+          "bytes": 15782247,
+          "pages": 120,
+          "sha256": "54aa2c53952674ddcb0cb63c2f50b7dacb5ff594b342d61812f442231f1f7c01"
+        },
+        "inspection": "Publisher web open returned URL not accessible; one ordinary curl download with trustedCA succeeded. Actual47,56 and3 rendered sheets visually inspected; adjacent48 text read. Named datasheet revision240205 reopened. No publisher graphics copied.",
+        "scope": {
+          "manufacturer": "Hobart Brothers LLC",
+          "process": "SAW",
+          "publishedFamily": "SDX Wires",
+          "exactProduct": null,
+          "diameterIn": 0.125,
+          "nominalDiameterMm": 3.2,
+          "ctwdIn": 1.25,
+          "ctwdMm": 32,
+          "flux": null,
+          "polarity": null,
+          "position": null,
+          "travelSpeed": null
+        },
+        "catalogObservations": [
+          {
+            "currentA": 400,
+            "voltageV": 29,
+            "imperialFeedInMin": 54,
+            "rightPrintedFeed": 1.37,
+            "imperialDepositionLbHr": 11.4,
+            "rightPrintedDeposition": 5.2
+          },
+          {
+            "currentA": 500,
+            "voltageV": 30,
+            "imperialFeedInMin": 68,
+            "rightPrintedFeed": 1.73,
+            "imperialDepositionLbHr": 13.1,
+            "rightPrintedDeposition": 5.9
+          },
+          {
+            "currentA": 600,
+            "voltageV": 32,
+            "imperialFeedInMin": 80,
+            "rightPrintedFeed": 2.03,
+            "imperialDepositionLbHr": 15.6,
+            "rightPrintedDeposition": 7.1
+          },
+          {
+            "currentA": 700,
+            "voltageV": 34,
+            "imperialFeedInMin": 95,
+            "rightPrintedFeed": 2.41,
+            "imperialDepositionLbHr": 19.3,
+            "rightPrintedDeposition": 8.8
+          }
+        ],
+        "headerConflict": "Both halves repeat in/min and lbs/hr headers, but right SDX values are1.37/1.73/2.03/2.41 feed and5.2/5.9/7.1/8.8 mass. Metric interpretation agrees with exact imperial conversions; retain printed headers separately. Do not read these values literally as a second imperial observation or silently repair publisher labels.",
+        "noteScope": "Page56 refers to SDX/SubCOR families and states values depend on flux, CTWD and/or polarity; separate note refers to SubCOR seamed cored wires. No exact SDX grade or test flux/polarity identifies these four rows.",
+        "comparison": "Catalog solid-wire feed95 at700A is conversion-consistent with2.41 interpreted m/min, while original named sheet90 is not. Catalog voltages29/30/32/34 differ from named sheet31/32/35/37. Original90/2.41 pair is retained unresolved;95/34V is not a replacement named-product point.",
+        "publicationAccounting": {
+          "distinctDocuments": 2,
+          "exactProductOperatingPublications": 1,
+          "comparablePublicationsForAverage": 0,
+          "averagedRange": null,
+          "reason": "A generic family table with differing voltages and unknown flux/polarity is not a second comparable exact-product operating range. Preserve both publications; no averaging or automatic equipment settings."
+        },
+        "consumerContract": "Documentary comparison only; exact-product/gas-flux/polarity/condition binding must be independently established before any index settings, calculator, reverse, rotary or duty consumer. Existing top-level unknowns and700A conflict unchanged.",
+        "community": "Existing initial M.Masthan June9,2010 L61/865 report reopened at recorded URL. Different pair remains unverified field context; no cause, remedy, numeric setting or attachment adopted.",
+        "reuse": "Links, original explanation and normalized factual observations only; no page, drawing or forum attachment redistributed.",
+        "preservation": "Append review only to existing stableID in reused217; all prior target fields/checks, all36main records/backlog and source conflicts retained.",
+        "independentCheck": {
+          "reproductionPython": "import json\nfrom pathlib import Path\nfrom decimal import Decimal as D, ROUND_HALF_UP\nr=next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records'] if x['id']=='hobart-sdx-s2si-em12k-125-saw-20240205')\nv=r['catalogReview20261224'];results=[]\ndef check(n,a,e):\n assert a==e,(n,a,e)\n results.append(dict(name=n,expected=e,actual=a,passed=True))\nfor i,expected in enumerate([(400,29,54,1.37,11.4,5.2),(500,30,68,1.73,13.1,5.9),(600,32,80,2.03,15.6,7.1),(700,34,95,2.41,19.3,8.8)]):\n x=v['catalogObservations'][i];a,vol,w,wm,dep,dm=expected\n check('catalog tuple '+str(a),[x[k] for k in ['currentA','voltageV','imperialFeedInMin','rightPrintedFeed','imperialDepositionLbHr','rightPrintedDeposition']],list(expected))\n check('catalog feed metric interpretation '+str(a),str((D(str(w))*D('.0254')).quantize(D('.01'),rounding=ROUND_HALF_UP)),str(wm))\n check('catalog mass metric interpretation '+str(a),str((D(str(dep))*D('.45359237')).quantize(D('.1'),rounding=ROUND_HALF_UP)),str(dm))\n check('voltage difference '+str(a),r['publishedPoints'][i]['voltageV']-vol,[2,2,3,3][i])\ncheck('catalog95 converts',str(D(95)*D('.0254')),'2.4130')\ncheck('named90 preserved',r['publishedPoints'][3]['wireFeedImperial'],90)\ncheck('named2.41 preserved',r['publishedPoints'][3]['wireFeedMetricMMin'],2.41)\ncheck('named row still held',r['publishedPoints'][3]['status'],'unit-conflict-held')\ncheck('unknown catalog exact product',v['scope']['exactProduct'],None)\ncheck('unknown catalog flux and polarity',[v['scope']['flux'],v['scope']['polarity']],[None,None])\ncheck('two documents',v['publicationAccounting']['distinctDocuments'],2)\ncheck('one exact-product operating source',v['publicationAccounting']['exactProductOperatingPublications'],1)\ncheck('no comparable ranges',v['publicationAccounting']['comparablePublicationsForAverage'],0)\ncheck('no average',v['publicationAccounting']['averagedRange'],None)\ncheck('original unknowns retained',all(x is None for x in r['unknownConditions'].values()),True)\ncheck('reference scope only',v['consumerContract'].startswith('Documentary comparison only'),True)\nprint(json.dumps(dict(passed=len(results),failed=0,results=results)))\n",
+          "scope": "Independent source/mathematical comparison, not app tests or authority to correct the named datasheet.",
+          "passed": 28,
+          "failed": 0,
+          "results": [
+            {
+              "name": "catalog tuple 400",
+              "expected": [
+                400,
+                29,
+                54,
+                1.37,
+                11.4,
+                5.2
+              ],
+              "actual": [
+                400,
+                29,
+                54,
+                1.37,
+                11.4,
+                5.2
+              ],
+              "passed": true
+            },
+            {
+              "name": "catalog feed metric interpretation 400",
+              "expected": "1.37",
+              "actual": "1.37",
+              "passed": true
+            },
+            {
+              "name": "catalog mass metric interpretation 400",
+              "expected": "5.2",
+              "actual": "5.2",
+              "passed": true
+            },
+            {
+              "name": "voltage difference 400",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "catalog tuple 500",
+              "expected": [
+                500,
+                30,
+                68,
+                1.73,
+                13.1,
+                5.9
+              ],
+              "actual": [
+                500,
+                30,
+                68,
+                1.73,
+                13.1,
+                5.9
+              ],
+              "passed": true
+            },
+            {
+              "name": "catalog feed metric interpretation 500",
+              "expected": "1.73",
+              "actual": "1.73",
+              "passed": true
+            },
+            {
+              "name": "catalog mass metric interpretation 500",
+              "expected": "5.9",
+              "actual": "5.9",
+              "passed": true
+            },
+            {
+              "name": "voltage difference 500",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "catalog tuple 600",
+              "expected": [
+                600,
+                32,
+                80,
+                2.03,
+                15.6,
+                7.1
+              ],
+              "actual": [
+                600,
+                32,
+                80,
+                2.03,
+                15.6,
+                7.1
+              ],
+              "passed": true
+            },
+            {
+              "name": "catalog feed metric interpretation 600",
+              "expected": "2.03",
+              "actual": "2.03",
+              "passed": true
+            },
+            {
+              "name": "catalog mass metric interpretation 600",
+              "expected": "7.1",
+              "actual": "7.1",
+              "passed": true
+            },
+            {
+              "name": "voltage difference 600",
+              "expected": 3,
+              "actual": 3,
+              "passed": true
+            },
+            {
+              "name": "catalog tuple 700",
+              "expected": [
+                700,
+                34,
+                95,
+                2.41,
+                19.3,
+                8.8
+              ],
+              "actual": [
+                700,
+                34,
+                95,
+                2.41,
+                19.3,
+                8.8
+              ],
+              "passed": true
+            },
+            {
+              "name": "catalog feed metric interpretation 700",
+              "expected": "2.41",
+              "actual": "2.41",
+              "passed": true
+            },
+            {
+              "name": "catalog mass metric interpretation 700",
+              "expected": "8.8",
+              "actual": "8.8",
+              "passed": true
+            },
+            {
+              "name": "voltage difference 700",
+              "expected": 3,
+              "actual": 3,
+              "passed": true
+            },
+            {
+              "name": "catalog95 converts",
+              "expected": "2.4130",
+              "actual": "2.4130",
+              "passed": true
+            },
+            {
+              "name": "named90 preserved",
+              "expected": 90,
+              "actual": 90,
+              "passed": true
+            },
+            {
+              "name": "named2.41 preserved",
+              "expected": 2.41,
+              "actual": 2.41,
+              "passed": true
+            },
+            {
+              "name": "named row still held",
+              "expected": "unit-conflict-held",
+              "actual": "unit-conflict-held",
+              "passed": true
+            },
+            {
+              "name": "unknown catalog exact product",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "unknown catalog flux and polarity",
+              "expected": [
+                null,
+                null
+              ],
+              "actual": [
+                null,
+                null
+              ],
+              "passed": true
+            },
+            {
+              "name": "two documents",
+              "expected": 2,
+              "actual": 2,
+              "passed": true
+            },
+            {
+              "name": "one exact-product operating source",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            },
+            {
+              "name": "no comparable ranges",
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "name": "no average",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "original unknowns retained",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "reference scope only",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ]
+        },
+        "workedExample": {
+          "input": "Catalog95in/min versus named90in/min, each shown beside2.41",
+          "expected": "2.413m/min versus2.286m/min; distinct scope andvoltage prevent replacement",
+          "actual": "2.413m/min versus2.286m/min; distinct scope andvoltage prevent replacement",
+          "passed": true
+        }
+      },
+      "conditionBindingReview20261225": {
+        "roadmapId": "P2-S-12",
+        "objective": "Keep exact-pair classification lookup separate from the missing operating-table flux, polarity and test conditions.",
+        "accessedOn": "2026-12-25",
+        "sources": [
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SDX_S2Si-EM12K.pdf#page=3",
+            "edition": "Hobart SDX S2Si-EM12K revision 240205, replaces 230914",
+            "section": "Actual PDF1 classification rows and general Current/Recommended Fluxes; actual PDF3 operating rows, note and revision footer",
+            "method": "Publisher-linked web PDF text and rendered sheets1/3 inspected. Direct verified-TLS download returned HTTP403; current downloadable artifact hash unknown. Web reader edition is240205, not proof of latest revision.",
+            "finding": "The general flux and current lists do not assign a test setup to the operating rows. The named wire table distinguishes SWX120 as-welded from PWHT classifications."
+          },
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SWX_120.pdf#page=1",
+            "edition": "SWX120 revision240205 replaces190909",
+            "section": "Actual PDF1 exact SDX S2Si-EM12K classification rows, condition footnote and Current; actual PDF2 revision footer",
+            "method": "Original publisher-linked PDF text and both rendered sheets inspected. A guessed SWX120.pdf URL failed; correct underscored publisher URL succeeded.",
+            "finding": "Corroborates the existing SWX120 handling record exact pair and separate conditions. General supported polarities still do not identify test polarity or diameter."
+          }
+        ],
+        "referencedRecord": "hobart-swx120-sdx-s2si-em12k-flux-handling-20240205",
+        "classificationScope": "Documentary exact manufacturer/wire/flux/specification/condition matching only. Published as-welded and PWHT identities remain distinct. PWHT lookup additionally retains the literal source treatment1h/1150F(620C); it is not a job heat-treatment instruction. No test polarity, diameter, WPS qualification or operating setup is inferred.",
+        "originalReviewChecklist": [
+          "Match exact manufacturer, wire, flux, specification and weld condition; keep source revision and page.",
+          "For a PWHT documentary match, retain the stated source treatment. Unknown or different treatment stays held; an exact label does not authenticate actual job evidence.",
+          "Keep classification references separate from operating observations. Never fill missing flux/polarity from a product-wide list or from a different table.",
+          "Retain source unit/header conflicts. Require manufacturer clarification before treating the700A feed pair as calculator data.",
+          "A future documentary index may link the pair and conditions; Welding Settings, reverse, rotary and duty remain held until row-specific applicability is supported."
+        ],
+        "communityCheck": {
+          "sourceUrl": "https://groups.google.com/g/materials-welding/c/D0YHB_qWnwo",
+          "contributor": "M.Masthan, initial June9,2010 post",
+          "access": "Original Google Groups thread reopened; initial post read.",
+          "reported": "Pock marks with L-61 wire and865 flux, contributor report only.",
+          "check": "Exact identity matcher rejects that different pair. No cause/remedy or attachment promoted."
+        },
+        "independentCheck": {
+          "passed": 31,
+          "failed": 0,
+          "results": [
+            {
+              "name": "exact documentary AW pair",
+              "expected": [
+                "F7A6-EM12K",
+                "F48A5-EM12K",
+                null,
+                null
+              ],
+              "actual": [
+                "F7A6-EM12K",
+                "F48A5-EM12K",
+                null,
+                null
+              ],
+              "passed": true
+            },
+            {
+              "name": "exact documentary PWHT pair",
+              "expected": [
+                "F7P8-EM12K",
+                "F48P6-EM12K",
+                null,
+                null
+              ],
+              "actual": [
+                "F7P8-EM12K",
+                "F48P6-EM12K",
+                null,
+                null
+              ],
+              "passed": true
+            },
+            {
+              "name": "reject manufacturer Other",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject wire EM12K",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject wire SDX EM14K",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject flux SWX 150",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject flux 865",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject specification AWS A5.23/A5.23M",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject condition Unknown",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject condition None",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject wire True",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject flux ['SWX 120']",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject PWHT treatment missing",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject PWHT treatment different",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject PWHT treatment blank",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject treatment on AW",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject malformed request None",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject malformed request []",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject malformed request True",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "reject malformed request SWX 120",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "name": "operating flux/polarity still unknown 400",
+              "expected": [
+                null,
+                null
+              ],
+              "actual": [
+                null,
+                null
+              ],
+              "passed": true
+            },
+            {
+              "name": "operating flux/polarity still unknown 500",
+              "expected": [
+                null,
+                null
+              ],
+              "actual": [
+                null,
+                null
+              ],
+              "passed": true
+            },
+            {
+              "name": "operating flux/polarity still unknown 600",
+              "expected": [
+                null,
+                null
+              ],
+              "actual": [
+                null,
+                null
+              ],
+              "passed": true
+            },
+            {
+              "name": "operating flux/polarity still unknown 700",
+              "expected": [
+                null,
+                null
+              ],
+              "actual": [
+                null,
+                null
+              ],
+              "passed": true
+            },
+            {
+              "name": "classification cannot bind operating diameter",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "classification cannot bind operating polarity",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "700A feed conflict preserved",
+              "expected": "unit-conflict-held",
+              "actual": "unit-conflict-held",
+              "passed": true
+            },
+            {
+              "name": "90 IPM exact m/min",
+              "expected": "1143/500",
+              "actual": "1143/500",
+              "passed": true
+            },
+            {
+              "name": "2.41 m/min exact IPM",
+              "expected": "12050/127",
+              "actual": "12050/127",
+              "passed": true
+            },
+            {
+              "name": "95 conversion not authority to replace90",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "name": "forum identity differs",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            }
+          ],
+          "reproductionPython": "import json,copy\nfrom pathlib import Path\nfrom fractions import Fraction as F\nr=next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records'] if x['id']=='hobart-sdx-s2si-em12k-125-saw-20240205')\ns=next(x for x in json.loads(Path('knowledge/settings.json').read_text())['records'] if x['id']=='hobart-swx120-sdx-s2si-em12k-flux-handling-20240205')\nresults=[]\ndef check(name,actual,expected):\n assert actual==expected,(name,actual,expected)\n results.append(dict(name=name,expected=expected,actual=actual,passed=True))\ndef documentary_pair(q):\n if not isinstance(q,dict):return None\n required={'manufacturer':'Hobart Brothers LLC','wire':'SDX S2Si-EM12K','flux':'SWX 120','specification':'AWS A5.17/A5.17M'}\n if any(type(q.get(k)) is not str or q[k]!=v for k,v in required.items()):return None\n condition=q.get('condition')\n if condition not in ['As-welded','PWHT']:return None\n if condition=='PWHT' and q.get('sourceTreatment')!='1 h at 1150 degrees F (620 degrees C)':return None\n if condition=='As-welded' and q.get('sourceTreatment') is not None:return None\n row=next(x for x in s['publishedCombinationClassifications'] if x['condition']==condition)\n return [row['usDesignation'],row['siDesignation'],row['testPolarity'],row['testDiameterIn']]\nq={'manufacturer':'Hobart Brothers LLC','wire':'SDX S2Si-EM12K','flux':'SWX 120','specification':'AWS A5.17/A5.17M','condition':'As-welded'}\ncheck('exact documentary AW pair',documentary_pair(q),['F7A6-EM12K','F48A5-EM12K',None,None])\np={**q,'condition':'PWHT','sourceTreatment':'1 h at 1150 degrees F (620 degrees C)'}\ncheck('exact documentary PWHT pair',documentary_pair(p),['F7P8-EM12K','F48P6-EM12K',None,None])\nfor key,value in [('manufacturer','Other'),('wire','EM12K'),('wire','SDX EM14K'),('flux','SWX 150'),('flux','865'),('specification','AWS A5.23/A5.23M'),('condition','Unknown'),('condition',None),('wire',True),('flux',['SWX 120'])]:\n check('reject '+key+' '+str(value),documentary_pair({**q,key:value}),None)\nfor label,value in [('missing',None),('different','2 h at 1150 degrees F (620 degrees C)'),('blank','')]:\n check('reject PWHT treatment '+label,documentary_pair({**p,'sourceTreatment':value}),None)\ncheck('reject treatment on AW',documentary_pair({**q,'sourceTreatment':p['sourceTreatment']}),None)\nfor bad in [None,[],True,'SWX 120']:check('reject malformed request '+str(bad),documentary_pair(bad),None)\nfor point in r['publishedPoints']:\n check('operating flux/polarity still unknown '+str(point['currentA']),[point['flux'],point['polarity']],[None,None])\ncheck('classification cannot bind operating diameter',all(x['testDiameterIn'] is None for x in s['publishedCombinationClassifications']),True)\ncheck('classification cannot bind operating polarity',all(x['testPolarity'] is None for x in s['publishedCombinationClassifications']),True)\ncheck('700A feed conflict preserved',r['publishedPoints'][3]['status'],'unit-conflict-held')\ncheck('90 IPM exact m/min',str(F(90)*F('0.0254')),'1143/500')\ncheck('2.41 m/min exact IPM',str(F('2.41')/F('0.0254')),'12050/127')\ncheck('95 conversion not authority to replace90',F(95)*F('0.0254')==F('2.413'),True)\ncheck('forum identity differs',documentary_pair({**q,'wire':'L-61','flux':'865'}),None)\nprint(json.dumps(dict(passed=len(results),failed=0,results=results)))\n",
+          "scope": "Research-only documentary contract, not app code or executed index/UI. Positive matches establish only this lookup; actual tests and production evidence remain unknown."
+        },
+        "readiness": "Research follow-up submitted in reused217; not merged/live. Existing37main settings records/backlog, prior target record and all conflicts retained. SWX120 companion record unchanged. New31checks plus freshly replayed30+28=89PASS. No new publication average or operating point, no app/control/cache change. Integration owns exact-head CI/source review/release and any later consumer."
+      },
+      "integrationReview20261225": {
+        "roadmapIds": [
+          "P2-S-12",
+          "P8-002b"
+        ],
+        "scheduledFor": "2026-12-25T03:00:00-06:00",
+        "reviewedPr": 217,
+        "reviewedHead": "6924bda623d7f8776a9c3ba609445003d4f5e938",
+        "baseMain": "01a2d3649e5d8386deec8797ec210426064fb2cf",
+        "objective": "Publish verified documentary SDX operating observations and exact-pair condition references while retaining all unsupported numerical-consumer holds.",
+        "accessedOn": "2026-12-25",
+        "sources": [
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SDX_S2Si-EM12K.pdf",
+            "edition": "Revision240205 replaces230914",
+            "section": "Actual PDF1 general current/flux and exact-pair classifications; PDF3 four1/8in rows/notes/footer",
+            "pages": 3,
+            "status": 200,
+            "bytes": 275351,
+            "sha256": "483cfea8a78a7e1879b0eb6c812e794158b41a5b3f8816bcd454bd9d13989262",
+            "method": "One curl request with verified TLS and browser user-agent succeeded. Original physical sheets inspected as specified; no source artwork redistributed."
+          },
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/SWX_120.pdf",
+            "edition": "Revision240205 replaces190909",
+            "section": "Actual PDF1 exact SDX S2Si-EM12K combination/condition/current scope; PDF2 revision footer text",
+            "pages": 2,
+            "status": 200,
+            "bytes": 251450,
+            "sha256": "2137a9ff8eab390ee289c487227f0f0ee62cd3071dde6754b5e0352b81ac1586",
+            "method": "One curl request with verified TLS and browser user-agent succeeded. Original physical sheets inspected as specified; no source artwork redistributed."
+          },
+          {
+            "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/2026/01/24-07559_-_ITW101_-_Hobart_Filler_Metals_Catalog_2025_-_FINAL_Web_Use_2.pdf",
+            "edition": "Filename2025; actual PDF3 INDEX CAT-FM REV12/25; directory2026/01 is not an edition date",
+            "section": "Actual PDF3/47/56 rendered; PDF48 text inspected for different SDX EM14K family",
+            "pages": 120,
+            "status": 200,
+            "bytes": 15782247,
+            "sha256": "54aa2c53952674ddcb0cb63c2f50b7dacb5ff594b342d61812f442231f1f7c01",
+            "method": "One curl request with verified TLS and browser user-agent succeeded. Original physical sheets inspected as specified; no source artwork redistributed."
+          }
+        ],
+        "verifiedAndCrossReferenced": "Matched manufacturer, exact SDX S2Si-EM12K wire/AWS A5.17 EM12K/SAW,1/8in(nominal3.2mm),four400–700A rows,31/32/35/37V,54/68/80/90 imperial feed and adjacent1.37/1.73/2.03/2.41m/min,11.4/13.1/15.6/19.3lb/hr and5.2/5.9/7.1/8.8kg/hr,1.25in/32mm CTWD against actual named sheet. Operating-row flux/polarity/position/test configuration remain unknown; product general current/flux lists do not bind them. SWX120 exact-pair AW/PWHT documentary references corroborate the unchanged existing handling record, not operating setup or job qualification.",
+        "catalogDisposition": "Actual page56 generic SDX Wires rows400–700A retain29/30/32/34V,54/68/80/95 imperial feed and metric-looking right-hand values under repeated imperial headings. Broader family scope, different voltages and missing test conditions prevent substitution or averaging. Only these four comparison rows reviewed; other catalog data is outside this release.",
+        "sourceConflict": "Named700A37V90/2.41 remains unresolved.90in/min converts2.286m/min, not2.41; catalog95 converts2.413 but does not correct the named table. Preserve source imperial label Inches and its in/min interpretation; no numeric defaults or automatic voltage adjustment.",
+        "independentCheck": {
+          "retainedOriginal": 30,
+          "retainedCatalog": 28,
+          "retainedConditions": 31,
+          "retainedPassed": 89,
+          "newReviewerChecks": [
+            {
+              "name": "90feed",
+              "expected": "1143/500",
+              "actual": "1143/500",
+              "passed": true
+            },
+            {
+              "name": "95feed",
+              "expected": "2413/1000",
+              "actual": "2413/1000",
+              "passed": true
+            },
+            {
+              "name": "feed discrepancy",
+              "expected": "31/250",
+              "actual": "31/250",
+              "passed": true
+            },
+            {
+              "name": "reverse feed",
+              "expected": "12050/127",
+              "actual": "12050/127",
+              "passed": true
+            },
+            {
+              "name": "400feed",
+              "expected": "3429/2500",
+              "actual": "3429/2500",
+              "passed": true
+            },
+            {
+              "name": "diameter",
+              "expected": "127/40",
+              "actual": "127/40",
+              "passed": true
+            },
+            {
+              "name": "nominal diameter difference",
+              "expected": "1/40",
+              "actual": "1/40",
+              "passed": true
+            },
+            {
+              "name": "CTWD",
+              "expected": "127/4",
+              "actual": "127/4",
+              "passed": true
+            }
+          ],
+          "newReviewerPassed": 8,
+          "totalTechnicalPassed": 97,
+          "method": "Freshly replayed all three embedded research scripts against the isolated candidate; separate Python Fraction reviewer arithmetic. Actual table and applicability review remains distinct from structural tests."
+        },
+        "offlineCheck": {
+          "viewport": "360x800 Chromium emulation",
+          "passed": 8,
+          "results": [
+            {
+              "name": "new documentary record cached offline",
+              "actual": "hobart-sdx-s2si-em12k-125-saw-20240205",
+              "expected": "hobart-sdx-s2si-em12k-125-saw-20240205",
+              "passed": true
+            },
+            {
+              "name": "row conditions remain unknown",
+              "actual": true,
+              "expected": true,
+              "passed": true
+            },
+            {
+              "name": "700A conflict remains held",
+              "actual": "unit-conflict-held",
+              "expected": "unit-conflict-held",
+              "passed": true
+            },
+            {
+              "name": "unreviewed numeric SDX consumer absent",
+              "actual": 0,
+              "expected": 0,
+              "passed": true
+            },
+            {
+              "name": "existing verified lookup still present",
+              "actual": 1,
+              "expected": 1,
+              "passed": true
+            },
+            {
+              "name": "saved thickness retained",
+              "actual": "3/8 in",
+              "expected": "3/8 in",
+              "passed": true
+            },
+            {
+              "name": "prior note retained",
+              "actual": "Retain SAW evidence review note",
+              "expected": "Retain SAW evidence review note",
+              "passed": true
+            },
+            {
+              "name": "offline state",
+              "actual": true,
+              "expected": true,
+              "passed": true
+            }
+          ],
+          "scope": "Actual service-worker cached reload offline. New documentary record and holds survive cached fetch, SDX numerical lookup absent, existing FabCOR exact lookup present, prior thickness and note retained. No new SDX UI/calculator or physical device test claimed."
+        },
+        "community": "Original M.Masthan June9,2010 Google Groups initial L61/865 pock-mark report reopened. Contributor report/different pair remains unverified field context; no diagnosis/remedy adopted.",
+        "consumerState": "Reference-register publication candidate only; final head/CI/merge/push/live proof belongs to issue20key2026-12-25T03:00-06:00. Wire & Electrode Index documentary consumer remains separate work. Welding Settings/reverse/rotary/duty and all qualification/production claims remain held for row-specific conditions and feed clarification.",
+        "preservation": "All37mainsettingsrecords/backlog and every prior217record field preserved. Existing SWX120 handling record unchanged; no new record ID or duplicate publication. Appv2.190/cache2190, other registers, user storage and independent Codes unchanged."
+      }
     }
   ],
   "backlog": [
