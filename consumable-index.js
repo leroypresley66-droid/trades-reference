@@ -318,6 +318,45 @@ const consumableIndex = (() => {
     return {...record, currentRanges, referenceOnly:true, settingsOnly:true, referenceConditions:profile.note,
       publishedRangeSets:sets.map(set => ({...set,ranges:set.ranges.flatMap(row => row.polarities.map(polarity => ({...row,polarity})))}))};
   }
+
+  // Reviewed manifests with separate polarity rows share the range renderer and settings view.
+  const polarityRangeProfiles = new Map([['lincoln-excalibur7018-1mr-125-smaw-201506-202310', {"manufacturer": "Lincoln Electric", "product": "Excalibur 7018-1 MR", "classification": "E7018-1 H4R", "process": "SMAW", "diameterIn": 0.125, "diameterMmNominal": 3.2, "flux": "integral electrode coating", "positionScope": "general published current range; not position-specific", "polarities": ["DCEP", "AC"], "positions": ["Flat", "Horizontal", "Vertical-up", "Overhead"], "excludedPositions": ["Vertical-down"], "rows": [{"diameterIn": 0.125, "diameterMmNominal": 3.2, "polarity": "DCEP", "minA": 90, "maxA": 160}, {"diameterIn": 0.125, "diameterMmNominal": 3.2, "polarity": "AC", "minA": 100, "maxA": 160}], "sources": [{"sourceId": "lincoln-c21010b-201506-p7", "publicationKey": "lincoln:C2.10.10b:201506", "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/653ac89ef3e94fe28272091c8856cc43#page=7", "edition": "Lincoln Electric C2.10.10b, Issue Date06/15", "section": "PDF/printed7 of8, Excalibur7018-1MR heading, packaging, Typical Operating Procedures and footnote4; actual8 publication date/disclaimers"}, {"sourceId": "lincoln-c110-202310-a4", "publicationKey": "lincoln:C1.10:202310", "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=21", "edition": "Lincoln Electric C1.10, Issue Date10/23", "section": "ActualPDF21/printedA-4, product/classification/positions/packaging and Typical Operating Procedures/footnote4; actualPDF658 issue date"}], "note": "General current reference, not position-adjusted settings. Machine selection does not change this published range. Voltage, travel, deposition and electrode extension are unknown. No thickness scaling, automatic equipment setting or procedure import. Match the approved WPS and manufacturer limits."}]]);
+  function reviewedPolarityRanges(record, profile) {
+    const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+    if (!record || record.verificationStatus !== 'independently validated' ||
+        !['manufacturer','product','classification','process','diameterIn','diameterMmNominal','flux','positionScope'].every(k=>record[k]===profile[k]) ||
+        record.gas !== null || record.units?.current !== 'A' ||
+        record.sourceUrl !== profile.sources[0].sourceUrl || record.edition !== profile.sources[0].edition ||
+        !same(record.observedProductPositions?.positions,profile.positions) ||
+        !same(record.observedProductPositions?.excluded,profile.excludedPositions) ||
+        !record.unknowns || Object.keys(record.unknowns).length !== 9 || Object.values(record.unknowns).some(v=>v!==null) ||
+        !Array.isArray(record.publishedRangeSets) || record.publishedRangeSets.length !== profile.sources.length) return null;
+    const sets=record.publishedRangeSets;
+    if (!sets.every((s,i)=>s && Object.entries(profile.sources[i]).every(([k,v])=>s[k]===v) &&
+        Array.isArray(s.ranges) && s.ranges.length===profile.rows.length && s.ranges.every((row,j)=>row &&
+        Object.entries(profile.rows[j]).every(([k,v])=>row[k]===v)))) return null;
+    const refs=record.calculatedReference?.ranges;
+    if (!Array.isArray(refs) || refs.length!==profile.rows.length ||
+        !Array.isArray(record.currentRanges) || record.currentRanges.length!==profile.rows.length) return null;
+    const currentRanges=[];
+    for (const [i,row] of profile.rows.entries()) {
+      const values=sets.map(s=>s.ranges[i]), n=values.length;
+      const lows=values.map(v=>v.minA), highs=values.map(v=>v.maxA);
+      const lowSumA=lows.reduce((a,b)=>a+b,0), highSumA=highs.reduce((a,b)=>a+b,0);
+      const minA=lowSumA/n,maxA=highSumA/n,start=Math.max(...lows),end=Math.min(...highs);
+      const ref=refs[i],current=record.currentRanges[i];
+      if (!ref || ref.polarity!==row.polarity || ref.parameter!=='current' || ref.unit!=='A' ||
+          ref.sourceCount!==n || !same(ref.sourceIds,sets.map(s=>s.sourceId)) || ref.lowSumA!==lowSumA || ref.highSumA!==highSumA ||
+          ref.meanMinA!==minA || ref.meanMaxA!==maxA || ref.commonOverlap?.minA!==start || ref.commonOverlap?.maxA!==end ||
+          ref.conflict!==values.some(v=>v.minA!==start || v.maxA!==end) || !current ||
+          !Object.entries(row).every(([k,v])=>current[k]===v) || current.sourceCount!==n ||
+          current.commonOverlap?.minA!==start || current.commonOverlap?.maxA!==end) return null;
+      currentRanges.push({...row,minA,maxA,sourceCount:n,commonOverlap:{minA:start,maxA:end}});
+    }
+    return {...record,currentRanges,positions:profile.positions,referenceOnly:true,exactSizeSearch:true,
+      referenceConditions:profile.note,publishedRangeSets:sets.map(s=>({...s,pageSection:s.section}))};
+  }
+
   function addPublishedStickRanges(record) {
     for (const match of record.currentRanges) {
       const publications = new Map();
@@ -380,7 +419,11 @@ const consumableIndex = (() => {
         return terms.includes(token);
       };
       if (!record.settingsOnly) {
-        entries.push({panel, matches});
+        const exact=electrodeSizeMatcher({diameterIn:match.diameterIn,nominalDiameterMm:match.diameterMmNominal},[match.polarity],terms,[record.classification.split(' ')[0]]);
+        entries.push({panel, matches:record.exactSizeSearch ? (raw,token,next,previous)=>{
+          if (/^e\d/.test(raw) && token!==normalize(record.classification.split(' ')[0])) return false;
+          return exact(raw,token,next,previous);
+        } : matches});
         results.append(panel);
       }
     }
@@ -694,7 +737,7 @@ const consumableIndex = (() => {
     const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
-    const averaged = [...averagedStickProfiles.values()].find(p => wire.endsWith(' · ' + p.product));
+    const averaged = [...averagedStickProfiles.values(), ...polarityRangeProfiles.values()].find(p => wire.endsWith(' · ' + p.product));
     if (averaged) {
       const out = $('recResult');
       if (process !== averaged.process || material !== 'Carbon steel' || $('indGas').value !== 'None' ||
@@ -797,6 +840,10 @@ const consumableIndex = (() => {
     }
     for (const record of records) {
       if (documentaryProfiles.has(record.id)) addDocumentaryReference(record, documentaryProfiles.get(record.id));
+      if (polarityRangeProfiles.has(record.id)) {
+        const reviewed=reviewedPolarityRanges(record,polarityRangeProfiles.get(record.id));
+        if (reviewed) addPublishedStickRanges(reviewed);
+      }
       if (averagedStickProfiles.has(record.id)) {
         const reviewed = reviewedAveragedStick(record,averagedStickProfiles.get(record.id));
         if (reviewed) addPublishedStickRanges(reviewed);
