@@ -1,5 +1,14 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 25 09:00 · Controlled WPS identity release review · P2-W-05 / P8-002b
+
+Reuse oldest pending #161, reviewed c2dbc5c7ff810f6b4f5b5e3cab7097e6ff836154, isolated on fresh main afdfa64ec5b5f29ca164b88dd0865dc18550d47b. One reference-only objective adds stable ID lanl-wps-3001-1-sc-r2-document-check-200703, retaining all11mainprocedures/backlog and every prior161field/conflict/test. Currentv2.191/cache2191 unchanged. No app/storage/other-register changes or WPS UI/qualification publication claim.
+
+Independent original-source review December25: LANL WPS actual1-2, GWS1-12 rev1 October27,2006 actual4-5/5.3-5.6, PQR5-01 rev1 same date actual2, publisher index row3001-xxxx-1-SC. Same linked WPS3001-1-SC/rev2 has headerMarch13,indexMarch17,footerMarch27; preserve identifier/date conflicts, unlabelled continuation and unknown controlled-release/PQRcontents. URL/edition/locator in integrationReview20261225 and retained publisherControlReview20261225. ASME suggested form and forum opening provide documentary context only. 66retained replay+4fresh independent checks=70PASS; 4/10/14calendar days and5distinctPQRlabels do not establish release or qualification. Source graphics/forms linked only.
+
+Old161CI51782634488desktop177pass/1timeout at B12fitTB;Android178pass. Final candidate requires fresh focused/fulltree/Python/exact-headPRCI, single expected-headmerge and postpush/publicbytes. Actual final states/IDs belong issue20key2026-12-25T09:00-06:00. Historical complete releases remain history. Queue9before;161included alone.183/190thermal,193forms,181/188/212Codes,213machinecontrol,219fabrication are distinct objectives retained open; no superseded closure. Next oldest pending181eligibilityunknown. Preserve allrecords,independentCodes,retiredP5-M,weeklyaudit/December10/December20reviews andall schedules; noautomationchanges.
+
+
 ## December 25 08:00 · Turbaloy625 MC offline identity release candidate · P2-S-12 / P8-002b
 
 Reuse oldest consumables218, reviewed224ce6acd97e11026ba7f265abe6b45972c6174f, on fresh main565321e6699e7b1cd7d339fd8a875cc7cdf58f7d. One objective publishes exact USWC Turbaloy625 MC stock5837-V identity/source-specific GTAW gas reference in offline Wire&ElectrodeIndex. Retain all38mainsettingsrecords/backlog and every218field; no stale register/app/control restored. Reusable documentary adapter guards source/edition/product/grade/gas/unknowns; strict known-token search rejects HQstock,GMAW-P,C25,unknowndiameter/position/polarity. No current/purity/flow default,automatic equipment setting,densityaverage or qualification. Candidatev2.191/cache2191; not predeclared merged/live.
