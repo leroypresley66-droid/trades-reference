@@ -397,7 +397,11 @@ test('Welding Settings reuses the exact Excalibur reference offline', async ({pa
   await page.locator('#browseConsumables').click();
   await page.locator('#consumableQuery').fill('Excalibur 1/8 DCEP');
   const result = page.locator('#consumableResults details:visible');
+  await expect(result).toHaveCount(2); // Both distinct Excalibur product variants match the broad query.
+  await page.locator('#consumableQuery').fill('E7018 Excalibur 1/8 DCEP');
   await expect(result).toHaveCount(1);
+  await expect(result.locator('summary')).toContainText('Excalibur 7018 MR');
+  await expect(result.locator('summary')).not.toContainText('7018-1');
   await result.locator('summary').click();
   await expect(result.locator('section')).toHaveText(displayed, {useInnerText: true});
 
