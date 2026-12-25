@@ -8157,6 +8157,2465 @@
           "currentChecks": "73current reaction/span/drawing/datum checks plus4physical PDF checks=77. Two superseded documentary illustrations retained only as history."
         }
       }
+    },
+    {
+      "id": "P4-F-08-stock-kerf-length-balance-20261214",
+      "roadmapId": "P4-F-08",
+      "sourceUrl": "https://assets.jpwindustries.com/m/d4d137ad43199ba/original/BS_20M_DM_01_2021_JPWA_pdf.pdf#page=28",
+      "edition": "Baileigh Industrial BS-20M-DM Operator's Manual, Rev. 02/2021, copyright 2019",
+      "section": "Printed p. 25 / PDF p. 28 in the source accessed December24,2026, Blade Terminology G, H and I; title-page Rev.02/2021. Prior p.26 locator retained in sensitivityReview20261224.",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "independently validated",
+      "applicability": "Original one-dimensional stock consumption check for square-cut straight pipe blanks of one compatible material/size/specification. Finished blank lengths must already have approved end datums, takeoffs, fit-up and preparation allowances. Numerical examples are synthetic training inputs, not drawing-derived released cuts or machine settings.",
+      "units": "Lengths in inches, or all in millimetres; integer count of actual cut planes. Exact inch-to-mm conversion factor 25.4.",
+      "facts": {
+        "kerfMeaning": "Material removed across the cut width.",
+        "bladeGaugeMeaning": "Blade thickness is separately identified from tooth set and kerf.",
+        "publishedKerfValue": "Unknown for the installed blade and process. No numerical kerf default taken from this manual."
+      },
+      "formula": "R = S - sum(L_i) - sum(k_j) - T; feasible when R >= 0, provided the planned cut sequence and machine/clamp/end-use constraints are satisfied.",
+      "variables": {
+        "S": "Measured available stock length before planned trimming.",
+        "L_i": "Each required finished blank length, counted by piece mark and quantity.",
+        "k_j": "Measured or explicitly assumed axial loss at each actual square cut plane.",
+        "T": "All additional axial stock consumed by end trimming, including its cutting loss, excluding every cut already in sum(k_j).",
+        "R": "Unallocated stock length. Negative means shortage; a positive remnant is not automatically reusable."
+      },
+      "originalFieldChecklist": [
+        "Confirm material, grade, schedule, size and traceability before grouping stock. Record drawing revision and each approved blank length separately.",
+        "Record the measured stock length, acceptable existing end surfaces and the cut sequence. Count actual cut planes. Do not assume either n or n-1 cuts for every job.",
+        "Measure representative loss for the actual blade/process. Keep blade gauge, tooth set, saw kerf, bevel preparation and weld gaps distinct.",
+        "Account for end-trim consumption once. If trim is measured as offcut length alone, include its separate kerf. If it already includes the kerf, do not add that kerf again.",
+        "Add finished lengths, all cut losses and additional trim consumption. Compare with measured stock before releasing the plan. Preserve each finished target length when accounting for kerf.",
+        "Check saw capacity, minimum clamping/hold length, usable end condition and actual dimensional tolerance separately. Track remnant identity and usable length after cutting."
+      ],
+      "drawingReview": {
+        "publisher": "Marine Institute, Memorial University of Newfoundland",
+        "publisherPage": "https://www.mi.mun.ca/programs/marinemechanicaldesign/sampleprojects/",
+        "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+        "drawing": "PS-036-B-12",
+        "revision": "0",
+        "dateAsPrinted": "11/05/07",
+        "sheet": "1 of 1, PDF p. 12 of 19",
+        "job": "B401",
+        "units": "feet/inches with bracketed decimal inch labels",
+        "scope": "Educational bilge spool, pipe class 2. Visually rechecked ISO, plan, sections and BOM. Four pipe marks, three 90-degree elbows, two slip-on flanges agree with the existing mi-b401-ps-036-b12-spool-bom-rev0 evidence.",
+        "missingInputs": "Sheet supplies no stock length, saw kerf, end-trim consumption, clamping limits or usable remnant criteria. Existing B-12-03 datum/dimension conflict remains held in PR #128. The 119.75-inch training targets below are assumed approved blank lengths and do not release that drawing's cuts.",
+        "reuse": "Public link only. Redistribution permission for sheet not established. No sheet artwork or table reproduced.",
+        "deduplication": "References the existing drawing/BOM record without submitting its same count evidence as a new discovery. New objective is the stock-loss balance and cut-plane assumptions."
+      },
+      "communityLead": {
+        "url": "https://www.polytechforum.com/welding/plasma-cutting-detailed-cut-outs-43099-.htm",
+        "threadDate": "2006-01-13",
+        "contributor": "John P.",
+        "section": "Reply beginning Personally, I cut things out with a hand held torch",
+        "reported": "Contributor said actual cut width affects detailed layout and suggested a possible 1/8-inch torch kerf.",
+        "treatment": "Reported observation only. Its numerical width and torch advice are not verified settings. The manufacturer independently confirms the meaning of kerf. Training arithmetic uses an expressly assumed 1/8-inch loss without validating a torch or saw capability."
+      },
+      "workedTests": [
+        {
+          "check": "Two sequential detached blanks, two cut planes, zero trim",
+          "inputs": "S=240 in; L1=L2=119.75 in; k1=k2=.125 in; T=0",
+          "expected": 239.75,
+          "actual": 239.75,
+          "units": "in consumed",
+          "passed": true
+        },
+        {
+          "check": "Remaining stock",
+          "expected": 0.25,
+          "actual": 0.25,
+          "units": "in",
+          "passed": true
+        },
+        {
+          "check": "Consumption converted exactly",
+          "expected": 6089.65,
+          "actual": 6089.65,
+          "units": "mm",
+          "passed": true
+        },
+        {
+          "check": "Additional .5 in total end-trim consumption",
+          "expected": 240.25,
+          "actual": 240.25,
+          "units": "in consumed",
+          "passed": true
+        },
+        {
+          "check": "Trimmed plan shortage",
+          "expected": -0.25,
+          "actual": -0.25,
+          "units": "in remaining",
+          "passed": true
+        },
+        {
+          "check": "Two 120 in targets and two .125 in cut planes",
+          "expected": -0.25,
+          "actual": -0.25,
+          "units": "in remaining",
+          "passed": true
+        },
+        {
+          "check": "Using two original acceptable stock ends changes count to one separating cut",
+          "expected": "shortage",
+          "actual": "shortage",
+          "inputs": "S=240 in; two 120 in blanks; one .125 in cut = 240.125 in consumption",
+          "passed": true
+        },
+        {
+          "check": "Explicit mathematical zero-loss boundary",
+          "expected": 240,
+          "actual": 240,
+          "inputs": "Two 120 in lengths, zero cuts/loss and zero trim as an abstract sum only. Does not establish a feasible physical cutting operation.",
+          "units": "in consumed",
+          "passed": true
+        }
+      ],
+      "independentCheck": "Executed Python Fraction arithmetic for eight explicit expectations. A separate JavaScript check recomputes consumption and metric conversion before submission. All comparisons use unrounded quantities.",
+      "limitations": "Original planning balance only, not a nesting optimizer or approved cutting instruction. No blade-specific kerf or machine clamping limit verified. Miters, saddles, shared contour cuts, thermal distortion, facing, bevel losses and manufacturing tolerances need their own model or measured allowances. Numeric feasibility does not establish an executable machine sequence. Do not replace unknown losses with zero or shorten finished blanks by the kerf.",
+      "readiness": "Verified research handoff for integration review. Current app has piece cut status and finished-length calculations; reviewed spool-cut-list.js has no stock allocation/kerf balance. Proposed original reference remains unintegrated.",
+      "sourceAccessGaps": [
+        {
+          "url": "https://www.pfi-institute.org/media/files/ES-44.pdf",
+          "error": "Web open returned Internal Error / URL is not accessible via this tool.",
+          "nextStep": "Retrieve original PDF through publisher download before relying on any drafting clause. Not used for stock formula."
+        },
+        {
+          "url": "https://www.reddit.com/r/Welding/comments/whtd6c",
+          "error": "Web open returned Internal Error / URL is not accessible via this tool.",
+          "nextStep": "Use accessible original thread or author post if this lead is needed. No claim taken from failed page."
+        },
+        {
+          "url": "https://www.robins.af.mil/Portals/59/10%20Dec_TO_34-1-10.pdf",
+          "error": "Web open returned Internal Error / URL is not accessible via this tool.",
+          "nextStep": "Retry official technical-order access only if its content becomes necessary. Manufacturer manual supplied the kerf definition."
+        }
+      ],
+      "review20261218": {
+        "objective": "P4-F-08 breadth: independently verify the existing stock balance, trim accounting and supplied uncertainty bounds without treating unknown cut loss as zero.",
+        "sources": [
+          {
+            "sourceUrl": "https://assets.jpwindustries.com/m/d4d137ad43199ba/original/BS_20M_DM_01_2021_JPWA_pdf.pdf#page=28",
+            "edition": "Baileigh Industrial BS-20M-DM Operator's Manual, Rev. 02/2021, copyright 2019",
+            "section": "Actual title and PDF28/printed26 Blade Terminology G/H/I visually inspected December18,2026; 69-page manual",
+            "result": "Kerf, tooth set and blade gauge remain separate. No installed-blade numerical kerf or clamping limit obtained; manual reproduction restriction retained, source link only."
+          },
+          {
+            "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+            "edition": "PS-036-B-12 Rev0, date11/05/07 as printed; educational bilge spool",
+            "section": "Actual PDF12of19, sheet1of1 ISO/plan/sections/BOM/title visually inspected after verified HTTPS download December18",
+            "result": "Four pipe marks, three elbows, two flanges;119.75/119.77in discrepancy remains. No stock length, kerf, end-trim or clamp/remnant criteria on sheet.",
+            "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+            "bytes": 1112966,
+            "reuse": "Publisher link only, no sheet redistribution license established."
+          },
+          {
+            "sourceUrl": "https://www.polytechforum.com/welding/plasma-cutting-detailed-cut-outs-43099-.htm",
+            "edition": "Thread January13,2006; John P. reply",
+            "section": "Reply discussing speed, steadiness and kerf",
+            "result": "Contributor reports possible1/8in torch kerf. Manufacturer confirms kerf meaning only; numerical torch/saw applicability not verified. Existing.125in examples remain assumed training inputs."
+          }
+        ],
+        "accessAttempts": [
+          {
+            "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+            "tool": "web open",
+            "attempt": 1,
+            "error": "Internal Error: URL is not accessible via this tool."
+          },
+          {
+            "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+            "tool": "web open retry",
+            "attempt": 2,
+            "error": "Internal Error: URL is not accessible via this tool."
+          },
+          {
+            "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf",
+            "tool": "TLS-verified curl",
+            "attempt": 1,
+            "result": "HTTP200;1112966bytes;19pages;PDF12 rendered and visually inspected."
+          }
+        ],
+        "originalIntervalCheck": {
+          "formula": "For documented bounds on compatible square-cut axial quantities, R_low=S_low-L_total_high-K_total_high-T_high; R_high=S_high-L_total_low-K_total_low-T_low.",
+          "variables": "L_total is the sum of finished blank lengths; K_total all cut losses; T additional trim consumption including its own cutting loss once. All quantities one length unit. Bounds must be supplied/justified, not generated from defaults.",
+          "example": "Synthetic S239.75in,finishedTotal239.5in,cutLossTotal[.2,.4]in,trim0 gives R[-.15,.05]in: indeterminate, not a confirmed fit. S240 with same totals gives[.1,.3]in: nonnegative balance only, not machine-sequence approval.",
+          "limits": "Nonnegative balance alone does not establish compatible materials, approved blank datums, tolerance, attainable sequence, saw capacity, workholding or usable remnant. No distribution/probability/confidence is assigned. Scalar unknowns are not zero; missing/reversed/nonfinite/negative bounds require review. Explicit zero is only an entered mathematical value, not a physical zero-loss assumption."
+        },
+        "execution": {
+          "command": "python /tmp/stock-f19-check.py",
+          "results": {
+            "count": 23,
+            "passed": true,
+            "cases": [
+              {
+                "name": "baseline consumed inches",
+                "input": "240-[119.75,119.75]-[.125,.125]-0",
+                "expected": "959/4",
+                "actual": "959/4",
+                "passed": true
+              },
+              {
+                "name": "baseline remaining inches",
+                "input": "two detached blanks, two cuts",
+                "expected": "1/4",
+                "actual": "1/4",
+                "passed": true
+              },
+              {
+                "name": "total .5 trim shortage",
+                "input": "trim already includes its cut loss",
+                "expected": "-1/4",
+                "actual": "-1/4",
+                "passed": true
+              },
+              {
+                "name": "two120in blanks two cuts",
+                "input": "S240",
+                "expected": "-1/4",
+                "actual": "-1/4",
+                "passed": true
+              },
+              {
+                "name": "two original acceptable ends one separating cut",
+                "input": "S240 two120",
+                "expected": "-1/8",
+                "actual": "-1/8",
+                "passed": true
+              },
+              {
+                "name": "consumption metric conversion",
+                "input": "239.75*25.4",
+                "expected": "121793/20",
+                "actual": "121793/20",
+                "passed": true
+              },
+              {
+                "name": "remaining metric conversion",
+                "input": ".25*25.4",
+                "expected": "127/20",
+                "actual": "127/20",
+                "passed": true
+              },
+              {
+                "name": "trim offcut plus own kerf equals all-in trim",
+                "input": ".375+.125",
+                "expected": "1/2",
+                "actual": "1/2",
+                "passed": true
+              },
+              {
+                "name": "equivalent trim encodings same remaining",
+                "input": ".5 vs.375+.125",
+                "expected": "-1/4",
+                "actual": "-1/4",
+                "passed": true
+              },
+              {
+                "name": "double-count trim kerf counterexample",
+                "input": ".5+.125 charged as total trim",
+                "expected": "-3/8",
+                "actual": "-3/8",
+                "passed": true
+              },
+              {
+                "name": "abstract zero-loss boundary not machine sequence",
+                "input": "S240 L120+120 no loss",
+                "expected": "0",
+                "actual": "0",
+                "passed": true
+              },
+              {
+                "name": "bounded balance includes zero",
+                "input": {
+                  "stock": [
+                    239.9,
+                    240.1
+                  ],
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": [
+                    0.2,
+                    0.3
+                  ],
+                  "trimTotal": [
+                    0,
+                    0.1
+                  ]
+                },
+                "expected": "('nonnegative balance only', (Fraction(0, 1), Fraction(2, 5)))",
+                "actual": "('nonnegative balance only', (Fraction(0, 1), Fraction(2, 5)))",
+                "passed": true
+              },
+              {
+                "name": "nominal may fit but worst case short",
+                "input": {
+                  "stock": [
+                    239.75,
+                    239.75
+                  ],
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": [
+                    0.2,
+                    0.4
+                  ],
+                  "trimTotal": [
+                    0,
+                    0
+                  ]
+                },
+                "expected": "('indeterminate', (Fraction(-3, 20), Fraction(1, 20)))",
+                "actual": "('indeterminate', (Fraction(-3, 20), Fraction(1, 20)))",
+                "passed": true
+              },
+              {
+                "name": "definite shortage",
+                "input": {
+                  "stock": [
+                    239.5,
+                    239.5
+                  ],
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": [
+                    0.2,
+                    0.4
+                  ],
+                  "trimTotal": [
+                    0,
+                    0
+                  ]
+                },
+                "expected": "('shortage', (Fraction(-2, 5), Fraction(-1, 5)))",
+                "actual": "('shortage', (Fraction(-2, 5), Fraction(-1, 5)))",
+                "passed": true
+              },
+              {
+                "name": "strictly nonnegative balance still not approval",
+                "input": {
+                  "stock": [
+                    240,
+                    240
+                  ],
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": [
+                    0.2,
+                    0.4
+                  ],
+                  "trimTotal": [
+                    0,
+                    0
+                  ]
+                },
+                "expected": "('nonnegative balance only', (Fraction(1, 10), Fraction(3, 10)))",
+                "actual": "('nonnegative balance only', (Fraction(1, 10), Fraction(3, 10)))",
+                "passed": true
+              },
+              {
+                "name": "unknown cut loss",
+                "input": {
+                  "stock": [
+                    240,
+                    240
+                  ],
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": null,
+                  "trimTotal": [
+                    0,
+                    0
+                  ]
+                },
+                "expected": "('hold', None)",
+                "actual": "('hold', None)",
+                "passed": true
+              },
+              {
+                "name": "unknown trim",
+                "input": {
+                  "stock": [
+                    240,
+                    240
+                  ],
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": [
+                    0.25,
+                    0.25
+                  ],
+                  "trimTotal": null
+                },
+                "expected": "('hold', None)",
+                "actual": "('hold', None)",
+                "passed": true
+              },
+              {
+                "name": "unknown stock",
+                "input": {
+                  "stock": null,
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": [
+                    0.25,
+                    0.25
+                  ],
+                  "trimTotal": [
+                    0,
+                    0
+                  ]
+                },
+                "expected": "('hold', None)",
+                "actual": "('hold', None)",
+                "passed": true
+              },
+              {
+                "name": "reversed cut bounds",
+                "input": {
+                  "stock": [
+                    240,
+                    240
+                  ],
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": [
+                    0.3,
+                    0.2
+                  ],
+                  "trimTotal": [
+                    0,
+                    0
+                  ]
+                },
+                "expected": "('hold', None)",
+                "actual": "('hold', None)",
+                "passed": true
+              },
+              {
+                "name": "negative loss",
+                "input": {
+                  "stock": [
+                    240,
+                    240
+                  ],
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": [
+                    -0.1,
+                    0.2
+                  ],
+                  "trimTotal": [
+                    0,
+                    0
+                  ]
+                },
+                "expected": "('hold', None)",
+                "actual": "('hold', None)",
+                "passed": true
+              },
+              {
+                "name": "nonfinite stock",
+                "input": {
+                  "stock": [
+                    "NaN",
+                    240
+                  ],
+                  "finishedTotal": [
+                    239.5,
+                    239.5
+                  ],
+                  "cutLossTotal": [
+                    0.2,
+                    0.3
+                  ],
+                  "trimTotal": [
+                    0,
+                    0
+                  ]
+                },
+                "expected": "('hold', None)",
+                "actual": "('hold', None)",
+                "passed": true
+              },
+              {
+                "name": "drawing BOM count context only",
+                "input": [
+                  "06",
+                  "01",
+                  "05",
+                  "02",
+                  "05",
+                  "03",
+                  "05",
+                  "04",
+                  "06"
+                ],
+                "expected": "(4, 3, 2)",
+                "actual": "(4, 3, 2)",
+                "passed": true
+              },
+              {
+                "name": "drawing label discrepancy remains unresolved",
+                "input": "9ft11.75in vs119.77in",
+                "expected": "1/50",
+                "actual": "1/50",
+                "passed": true
+              }
+            ]
+          },
+          "reproductionPython": "from fractions import Fraction as F\nimport json\nout=[]\ndef check(n,inputs,e,a):\n ok=e==a;out.append(dict(name=n,input=inputs,expected=str(e),actual=str(a),passed=ok));assert ok,(n,e,a)\ndef rem(s,lengths,cuts,trim):return F(str(s))-sum(F(str(v)) for v in lengths)-sum(F(str(v)) for v in cuts)-F(str(trim))\ncheck('baseline consumed inches','240-[119.75,119.75]-[.125,.125]-0',F('239.75'),F(240)-rem(240,[119.75,119.75],[.125,.125],0))\ncheck('baseline remaining inches','two detached blanks, two cuts',F('.25'),rem(240,[119.75,119.75],[.125,.125],0))\ncheck('total .5 trim shortage','trim already includes its cut loss',F('-.25'),rem(240,[119.75,119.75],[.125,.125],.5))\ncheck('two120in blanks two cuts','S240',F('-.25'),rem(240,[120,120],[.125,.125],0))\ncheck('two original acceptable ends one separating cut','S240 two120',F('-.125'),rem(240,[120,120],[.125],0))\ncheck('consumption metric conversion','239.75*25.4',F('6089.65'),F('239.75')*F('25.4'))\ncheck('remaining metric conversion','.25*25.4',F('6.35'),F('.25')*F('25.4'))\ncheck('trim offcut plus own kerf equals all-in trim','.375+.125',F('.5'),F('.375')+F('.125'))\ncheck('equivalent trim encodings same remaining','.5 vs.375+.125',rem(240,[119.75,119.75],[.125,.125],.5),rem(240,[119.75,119.75],[.125,.125],F('.375')+F('.125')))\ncheck('double-count trim kerf counterexample','.5+.125 charged as total trim',F('-.375'),rem(240,[119.75,119.75],[.125,.125],F('.5')+F('.125')))\ncheck('abstract zero-loss boundary not machine sequence','S240 L120+120 no loss',F(0),rem(240,[120,120],[],0))\ndef bounds(v):\n if v is None or len(v)!=2:return None\n try:a,b=[F(str(x)) for x in v]\n except (ValueError,TypeError,ZeroDivisionError):return None\n return (a,b) if 0<=a<=b else None\ndef interval(s,l,k,t):\n parts=[bounds(v) for v in (s,l,k,t)]\n if any(v is None for v in parts):return 'hold',None\n (sl,sh),(ll,lh),(kl,kh),(tl,th)=parts\n lo,hi=sl-lh-kh-th,sh-ll-kl-tl\n state='shortage' if hi<0 else ('nonnegative balance only' if lo>=0 else 'indeterminate')\n return state,(lo,hi)\nscenarios=[\n('bounded balance includes zero',[239.9,240.1],[239.5,239.5],[.2,.3],[0,.1],('nonnegative balance only',(F(0),F('.4')))),\n('nominal may fit but worst case short',[239.75,239.75],[239.5,239.5],[.2,.4],[0,0],('indeterminate',(F('-.15'),F('.05')))),\n('definite shortage',[239.5,239.5],[239.5,239.5],[.2,.4],[0,0],('shortage',(F('-.4'),F('-.2')))),\n('strictly nonnegative balance still not approval',[240,240],[239.5,239.5],[.2,.4],[0,0],('nonnegative balance only',(F('.1'),F('.3'))))]\nfor name,s,l,k,t,expected in scenarios:check(name,dict(stock=s,finishedTotal=l,cutLossTotal=k,trimTotal=t),expected,interval(s,l,k,t))\nfor name,s,l,k,t in [\n('unknown cut loss',[240,240],[239.5,239.5],None,[0,0]),\n('unknown trim',[240,240],[239.5,239.5],[.25,.25],None),\n('unknown stock',None,[239.5,239.5],[.25,.25],[0,0]),\n('reversed cut bounds',[240,240],[239.5,239.5],[.3,.2],[0,0]),\n('negative loss',[240,240],[239.5,239.5],[-.1,.2],[0,0]),\n('nonfinite stock',['NaN',240],[239.5,239.5],[.2,.3],[0,0])]:\n check(name,dict(stock=s,finishedTotal=l,cutLossTotal=k,trimTotal=t),('hold',None),interval(s,l,k,t))\ntrace=['06','01','05','02','05','03','05','04','06']\ncheck('drawing BOM count context only',trace,(4,3,2),(sum(x in ['01','02','03','04'] for x in trace),trace.count('05'),trace.count('06')))\ncheck('drawing label discrepancy remains unresolved','9ft11.75in vs119.77in',F('.02'),F('119.77')-(9*12+F('11.75')))\nprint(json.dumps(dict(count=len(out),passed=True,cases=out),indent=2))\n",
+          "scope": "23 independently executed Fraction checks including scalar/trim/unit/bounds/rejection cases and two drawing-context checks. Isolated arithmetic oracle, not app behavior, machine test or B-12 cut approval. Prior8 worked examples preserved as history."
+        },
+        "originalFieldChecklist": [
+          "Retain approved blank lengths and piece identities; do not borrow B-12-03 span as an authorized blank.",
+          "Record actual cut-plane list and whether trim includes its own kerf; do not count the same cut twice.",
+          "Supply justified stock, finished-length, total-loss and trim bounds if evaluating uncertainty; unknown endpoints hold.",
+          "Report shortage/indeterminate/nonnegative balance separately from physical sequence approval and remnant usability."
+        ],
+        "state": "Submitted research reference repair/reconciliation; not integrated, live, offline-tested or executable cutting plan.",
+        "preservation": "Only stock record extended. All current main fabrication/mechanical records, especially released B-12 end/datum evidence, remain unchanged; do not replace current B-12 with this older branch's snapshot. All prior stock fields/eight examples/source gaps retained."
+      },
+      "inventoryReview20261221": {
+        "objective": "P4-F-08 breadth, material quantities and stock losses. Attach the existing scalar balance to a complete identified inventory.",
+        "verifiedOn": "2026-12-21",
+        "fieldQuestion": "Can an omitted finished blank or a repeated cut-loss identity give a misleading remnant?",
+        "sourceCheck": [
+          {
+            "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+            "publisher": "MarineInstitute,MemorialUniversityofNewfoundland",
+            "drawing": "PS-036-B-12",
+            "revision": "0",
+            "dateAsPrinted": "11/05/07",
+            "sheet": "1of1,actualPDF12of19",
+            "units": "feet/inches with bracketed decimal-inch dimensions",
+            "method": "Actual sheet inspected in browserDecember21, ISO/plan/sections/BOM/title. WebPDFtext alone supplied no drawing content.",
+            "finding": "Independent BOM tally four distinct pipe marks B-12-01 through04, quantity1each, plus3elbows and2flanges. These are quantities, not four interchangeable cuts. No stock/kerf/trim/clamp values established.119.75/119.77in and end-datum holds retained.",
+            "reuse": "Link only; reproduction permission not established. No drawing/table artwork redistributed."
+          },
+          {
+            "url": "https://assets.jpwindustries.com/m/d4d137ad43199ba/original/BS_20M_DM_01_2021_JPWA_pdf.pdf#page=28",
+            "publisher": "BaileighIndustrial",
+            "edition": "Baileigh Industrial BS-20M-DM Operator's Manual, Rev. 02/2021, copyright 2019",
+            "section": "ActualPDF28/printed26,BladeTerminologyG/H/I",
+            "method": "Original sheet visually inspected in browserDecember21; title/revision read in original PDFwebtext",
+            "finding": "Kerf,toothset andbladegauge are separate. No installed kerf numerical value imported."
+          },
+          {
+            "url": "https://www.polytechforum.com/welding/plasma-cutting-detailed-cut-outs-43099-.htm",
+            "edition": "JohnP.reply,January13,2006",
+            "section": "Handheld-torch layout and possible1/8in kerf",
+            "finding": "Contributor-reported width remains unverified. No torch number becomes a saw default. The synthetic0.125in below is an explicit assumed loss."
+          }
+        ],
+        "originalMethod": "Keep an explicitly confirmed inventory of required finished-piece identities and planned actual cut-plane identities. Require one supplied nonnegative length per identified row, reject missing/repeated/extra identities, and keep trim-loss identities distinct from cuts already counted. Sum finished lengths,cutlosses and totaltrim once. This scoped one-stock square-cut model is original bookkeeping, not a nesting optimizer or a machine sequence.",
+        "trainingInputs": "Assumed stock141in,finishedblanks20/30/40/50in under TRAIN-A/B/C/D,four detached-blank cutplanes C1-C4each0.125in,one totaltrim allowanceT1=0.25in including its cutting loss. These are invented training values, not B-12 released cut lengths or machine capability.",
+        "expectedActual": "Full inventory uses140infinished+0.5incutloss+0.25intrim=140.75in,remnant0.25in=6.35mm. Omitting the50inpiece gives a misleading scalar50.25inremnant; identified-inventory check holds it. Positive balance does not approve workholding or the cut sequence.",
+        "execution": {
+          "count": 24,
+          "cases": [
+            {
+              "check": "complete assumed inventory",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"cutLossIn\": \"1/2\", \"finishedTotalIn\": \"140\", \"remnantIn\": \"1/4\", \"state\": \"nonnegative balance only\", \"trimIn\": \"1/4\"}",
+              "actual": "{\"cutLossIn\": \"1/2\", \"finishedTotalIn\": \"140\", \"remnantIn\": \"1/4\", \"state\": \"nonnegative balance only\", \"trimIn\": \"1/4\"}",
+              "passed": true
+            },
+            {
+              "check": "row order independent",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"cutLossIn\": \"1/2\", \"finishedTotalIn\": \"140\", \"remnantIn\": \"1/4\", \"state\": \"nonnegative balance only\", \"trimIn\": \"1/4\"}",
+              "actual": "{\"cutLossIn\": \"1/2\", \"finishedTotalIn\": \"140\", \"remnantIn\": \"1/4\", \"state\": \"nonnegative balance only\", \"trimIn\": \"1/4\"}",
+              "passed": true
+            },
+            {
+              "check": "missing pieces",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "repeated pieces",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  },
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "unknown pieces length",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": null
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "boolean pieces length",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": true
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "missing cuts",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "repeated cuts",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "unknown cuts length",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": null
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "boolean cuts length",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": true
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "missing trim",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": []
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "repeated trim",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  },
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "unknown trim length",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": null
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "boolean trim length",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": true
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed completeness False",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": false,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed completeness None",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": null,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "unconfirmed completeness 1",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": 1,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "invalid loss negative",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "-0.1"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "invalid loss infinite",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "Infinity"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "invalid loss blank",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": ""
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "same cut counted as trim",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "C1"
+                ],
+                "trim": [
+                  {
+                    "id": "C1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "complete but short",
+              "input": {
+                "stock": "140",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"cutLossIn\": \"1/2\", \"finishedTotalIn\": \"140\", \"remnantIn\": \"-3/4\", \"state\": \"shortage\", \"trimIn\": \"1/4\"}",
+              "actual": "{\"cutLossIn\": \"1/2\", \"finishedTotalIn\": \"140\", \"remnantIn\": \"-3/4\", \"state\": \"shortage\", \"trimIn\": \"1/4\"}",
+              "passed": true
+            },
+            {
+              "check": "extra candidate piece",
+              "input": {
+                "stock": "141",
+                "unit": "in",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            },
+            {
+              "check": "mixed unit basis not silently converted",
+              "input": {
+                "stock": "141",
+                "unit": "mm",
+                "complete": true,
+                "requiredPieces": [
+                  "TRAIN-A",
+                  "TRAIN-B",
+                  "TRAIN-C",
+                  "TRAIN-D"
+                ],
+                "pieces": [
+                  {
+                    "id": "TRAIN-A",
+                    "length": "20"
+                  },
+                  {
+                    "id": "TRAIN-B",
+                    "length": "30"
+                  },
+                  {
+                    "id": "TRAIN-C",
+                    "length": "40"
+                  },
+                  {
+                    "id": "TRAIN-D",
+                    "length": "50"
+                  }
+                ],
+                "plannedCuts": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4"
+                ],
+                "cuts": [
+                  {
+                    "id": "C1",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C2",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C3",
+                    "length": "0.125"
+                  },
+                  {
+                    "id": "C4",
+                    "length": "0.125"
+                  }
+                ],
+                "plannedTrim": [
+                  "T1"
+                ],
+                "trim": [
+                  {
+                    "id": "T1",
+                    "length": "0.25"
+                  }
+                ]
+              },
+              "expected": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "actual": "{\"state\": \"hold inventory or quantity evidence\"}",
+              "passed": true
+            }
+          ],
+          "witnesses": {
+            "oneMissingPieceFalseRemnantIn": "50.25",
+            "fullRemnantIn": "0.25",
+            "fullRemnantMm": "6.35"
+          }
+        },
+        "reproductionPython": "from fractions import Fraction as F\nfrom copy import deepcopy\nfrom pathlib import Path\nimport json\n# Original training inventory, not released B-12 lengths or a machine cut sequence.\ndef numeric(v):\n if type(v) not in (str,int):raise ValueError('length')\n n=F(v)\n if n<0:raise ValueError('negative')\n return n\ndef inventory(rows,expected):\n if type(rows)!=list or type(expected)!=list or not expected:raise ValueError('inventory')\n ids=[r['id'] for r in rows]\n if any(type(x)!=str or not x.strip() for x in ids+expected):raise ValueError('identity')\n if len(set(ids))!=len(ids) or len(set(expected))!=len(expected) or set(ids)!=set(expected):raise ValueError('inventory')\n return sum((numeric(r['length']) for r in rows),F(0))\ndef balance(q):\n try:\n  if q['unit']!='in' or q['complete'] is not True:raise ValueError('basis')\n  pieces=inventory(q['pieces'],q['requiredPieces'])\n  cuts=inventory(q['cuts'],q['plannedCuts'])\n  trim=inventory(q['trim'],q['plannedTrim'])\n  if set(q['plannedCuts'])&set(q['plannedTrim']):raise ValueError('double loss')\n  remaining=numeric(q['stock'])-pieces-cuts-trim\n  return {'state':'shortage' if remaining<0 else 'nonnegative balance only','remnantIn':str(remaining),'finishedTotalIn':str(pieces),'cutLossIn':str(cuts),'trimIn':str(trim)}\n except (KeyError,TypeError,ValueError,ZeroDivisionError):return {'state':'hold inventory or quantity evidence'}\nq={'stock':'141','unit':'in','complete':True,'requiredPieces':['TRAIN-A','TRAIN-B','TRAIN-C','TRAIN-D'],'pieces':[{'id':'TRAIN-'+i,'length':str(n)} for i,n in zip('ABCD',(20,30,40,50))], 'plannedCuts':['C1','C2','C3','C4'],'cuts':[{'id':'C'+str(i),'length':'0.125'} for i in range(1,5)],'plannedTrim':['T1'],'trim':[{'id':'T1','length':'0.25'}]}\nexpected={'state':'nonnegative balance only','remnantIn':'1/4','finishedTotalIn':'140','cutLossIn':'1/2','trimIn':'1/4'}\nhold={'state':'hold inventory or quantity evidence'}\nresults=[]\ndef check(name,v,w):\n actual=balance(v);assert actual==w,(name,actual,w)\n results.append({'check':name,'input':v,'expected':json.dumps(w,sort_keys=True),'actual':json.dumps(actual,sort_keys=True),'passed':True})\ncheck('complete assumed inventory',q,expected)\nv=deepcopy(q);v['pieces'].reverse();v['cuts'].reverse();check('row order independent',v,expected)\nfor key in ('pieces','cuts','trim'):\n v=deepcopy(q);v[key].pop();check('missing '+key,v,hold)\n v=deepcopy(q);v[key].append(deepcopy(v[key][0]));check('repeated '+key,v,hold)\n v=deepcopy(q);v[key][0]['length']=None;check('unknown '+key+' length',v,hold)\n v=deepcopy(q);v[key][0]['length']=True;check('boolean '+key+' length',v,hold)\nfor flag in (False,None,1):\n v=deepcopy(q);v['complete']=flag;check('unconfirmed completeness '+str(flag),v,hold)\nfor name,value in [('negative','-0.1'),('infinite','Infinity'),('blank','')]:\n v=deepcopy(q);v['cuts'][0]['length']=value;check('invalid loss '+name,v,hold)\nv=deepcopy(q);v['plannedTrim']=['C1'];v['trim'][0]['id']='C1';check('same cut counted as trim',v,hold)\nv=deepcopy(q);v['stock']='140';check('complete but short',v,dict(expected,state='shortage',remnantIn='-3/4'))\nv=deepcopy(q);v['requiredPieces'].pop();check('extra candidate piece',v,hold)\nv=deepcopy(q);v['unit']='mm';check('mixed unit basis not silently converted',v,hold)\n# Independent exact unit and omission witnesses.\nassert F(1,4)*F('25.4')==F('6.35')\nomitted=F(141)-sum((F(p['length']) for p in q['pieces'][:-1]),F(0))-F('0.5')-F('0.25')\nassert omitted==F('50.25')\nassert len(q['pieces'])==4 and sum(F(p['length']) for p in q['pieces'])==140\nPath('stock19-results.json').write_text(json.dumps({'count':len(results),'cases':results,'witnesses':{'oneMissingPieceFalseRemnantIn':'50.25','fullRemnantIn':'0.25','fullRemnantMm':'6.35'}},indent=2))\nprint(len(results),'inventory cases PASS; 3 Fraction witnesses PASS')\n",
+        "scriptSha256": "90554c3638ce570d4904319bfd4060cea6ad67968f733420b20da299d570fd8b",
+        "independentCheck": "24/24inventorycases,3/3exactFractionwitnesses,2/2independentNodeintegerthousandth-inch/metricarithmeticchecks. Prior23bounded-loss cases and8historicaltests preserved without rerun claims.",
+        "fieldChecklist": [
+          "List all approved finished blank identities and lengths from their controlled drawing/end-datum review. Preserve their target lengths.",
+          "Identify stock/material compatibility and actual cut planes. Do not infer cut count from piece count alone.",
+          "Keep repeated/extra/missing identities and unconfirmed completeness on hold. Do not silently deduplicate manufacturing rows or replace unknown loss with zero.",
+          "Account for total trim once, with an explicit distinction from cutting losses already counted.",
+          "Compare the exact balance, then separately resolve dimensional tolerance,endcondition,clamping,capacity,cutsequence and remnant usability."
+        ],
+        "limits": "One stock and one compatible material/size/specification, square-cut axial model. Requires supplied inventories and justified losses. It cannot determine an omitted unknown part when the required inventory itself is falsely declared complete. Explicit zero is only a supplied arithmetic value. No actual saw/defaultkerf,structural approval,WPS or B-12 cut release follows.",
+        "access": "WebspoolPDFopen succeeded but contained no readable drawing text. Actual sheet was inspected through publisherPDFviewer. Two localTLSdownloads of the originalURLwithoutfragment each failed curl28: Connection timed out after12002milliseconds. No fresh hash/bytes claim.",
+        "availability": "Research only. Current spool-cut-list.js has no demonstrated stock-allocation/identified-loss consumer. Integration owns any application and offline saved-mark tests.",
+        "nextAction": "Integration rechecks source sheets, exact inventories/assumptions and final-headCIlogs. Test any consumer with a missing piece,duplicatecut,unknownloss,doubletrim and unchangedfinishedtargets before publishing.",
+        "reuse": "Original method,checklist and synthetic examples; manufacturer and drawing sources linked without redistribution.",
+        "drawingQuantityCheck": {
+          "input": "Inspected B-12 BOM pipe quantities1+1+1+1,elbows3,flanges2",
+          "expected": "4pipepieces,5fittingcomponents,9totalcomponents",
+          "actual": "4pipepieces,5fittingcomponents,9totalcomponents",
+          "passed": true,
+          "scope": "Independent tally of the linked drawing. Reuses the existing register drawing evidence; no stock loss or released cut length inferred."
+        }
+      },
+      "sensitivityReview20261224": {
+        "roadmapId": "P4-F-08",
+        "slotPurpose": "depth",
+        "topicFamily": "Material quantities / dimensional conflicts and stock losses",
+        "fieldQuestion": "Can an unresolved drawing-label choice change a near-zero stock balance even when both labels have the same rounded tape display?",
+        "verifiedOn": "2026-12-24",
+        "sources": [
+          {
+            "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+            "publisher": "Fisheries and Marine Institute, Memorial University of Newfoundland",
+            "drawing": "PS-036-B-12",
+            "revision": "0",
+            "dateAsPrinted": "11/05/07",
+            "sheet": "1of1, actual PDF12of19",
+            "units": "feet/inches with bracketed decimal-inch dimensions",
+            "access": "Actual ISO/plan/sections/BOM/title sheet inspected December24",
+            "finding": "Plan item03 span fractional9ft11-3/4in versus bracket119.77. Four pipe marks,threeelbows,twoflanges retained as prior verifiedcontext, not newcountresearch. Stock,kerf,trim,approvedblankdatums/clamp/remnant criteria absent. No controlling label or drawing tolerance inferred.",
+            "reuse": "Publisher link only; sheet redistribution permission not established."
+          },
+          {
+            "url": "https://assets.jpwindustries.com/m/d4d137ad43199ba/original/BS_20M_DM_01_2021_JPWA_pdf.pdf#page=28",
+            "publisher": "Baileigh Industrial",
+            "edition": "BS-20M-DM Rev.02/2021, copyright2019,69PDFpages",
+            "section": "ActualPDF28/printed25, Blade Terminology G/H/I",
+            "access": "Actual sheet inspected December24; title/revision text reopened",
+            "finding": "Current actual page footer25 corrects prior top-level26 locator. Gauge,toothset,kerf are distinct. No numerical installedkerf default or clamp limit verified.",
+            "priorLocator": "Printed p. 26 / PDF p. 28, Blade Terminology G, H and I; title-page revision",
+            "reuse": "Written approval required for reproduction; original link and independent explanation only."
+          }
+        ],
+        "originalExample": "Sensitivity only: invented240in stock, two provisional equalblank values119.75or119.77in,two assumed.125in cut losses. No trim gives.25or.21in residual. Adding.25in total trim gives zeroor−.04in. Neither provisional value is an approved B12cut. The pair is a source conflict,not proven tolerance/uncertainty bounds or an exhaustive set of true dimensions. Same1/16in display cannot resolve it.",
+        "independentCheck": {
+          "retainedInventoryCases": 24,
+          "retainedFractionWitnesses": 3,
+          "newCases": 12,
+          "passed": 39,
+          "checks": [
+            {
+              "check": "fractional drawing label in inches",
+              "expected": "479/4",
+              "actual": "479/4",
+              "passed": true
+            },
+            {
+              "check": "two printed alternatives difference in inches",
+              "expected": "1/50",
+              "actual": "1/50",
+              "passed": true
+            },
+            {
+              "check": "difference millimetres",
+              "expected": "127/250",
+              "actual": "127/250",
+              "passed": true
+            },
+            {
+              "check": "two provisional blanks sensitivity",
+              "expected": "1/25",
+              "actual": "1/25",
+              "passed": true
+            },
+            {
+              "check": "fractional alternative no trim",
+              "expected": "1/4",
+              "actual": "1/4",
+              "passed": true
+            },
+            {
+              "check": "decimal alternative no trim",
+              "expected": "21/100",
+              "actual": "21/100",
+              "passed": true
+            },
+            {
+              "check": "fractional alternative total trim .25",
+              "expected": "0",
+              "actual": "0",
+              "passed": true
+            },
+            {
+              "check": "decimal alternative total trim .25",
+              "expected": "-1/25",
+              "actual": "-1/25",
+              "passed": true
+            },
+            {
+              "check": "first residual mm",
+              "expected": "127/20",
+              "actual": "127/20",
+              "passed": true
+            },
+            {
+              "check": "second residual mm",
+              "expected": "2667/500",
+              "actual": "2667/500",
+              "passed": true
+            },
+            {
+              "check": "shortage mm",
+              "expected": "-127/125",
+              "actual": "-127/125",
+              "passed": true
+            },
+            {
+              "check": "same sixteenth tape display does not resolve alternatives",
+              "expected": "(Fraction(479, 4), Fraction(479, 4))",
+              "actual": "(Fraction(479, 4), Fraction(479, 4))",
+              "passed": true
+            }
+          ],
+          "reproductionPython": "from pathlib import Path\nfrom fractions import Fraction as F\nimport json,sys,io,contextlib,tempfile\ndoc=json.loads(Path(sys.argv[1]).read_text());r=next(x for x in doc['records'] if x['id']=='P4-F-08-stock-kerf-length-balance-20261214')\nwith tempfile.TemporaryDirectory() as td:\n prior=r['inventoryReview20261221']['reproductionPython'].replace('stock19-results.json',td+'/results.json')\n with contextlib.redirect_stdout(io.StringIO()):exec(prior,{})\n retained=json.loads(Path(td+'/results.json').read_text());assert retained['count']==24 and all(x['passed'] for x in retained['cases'])\nchecks=[]\ndef ck(name,actual,expected):\n assert actual==expected,(name,actual,expected)\n checks.append(dict(check=name,expected=str(expected),actual=str(actual),passed=True))\na=9*12+F('11.75');b=F('119.77')\nck('fractional drawing label in inches',a,F('119.75'));ck('two printed alternatives difference in inches',b-a,F('0.02'));ck('difference millimetres',(b-a)*F('25.4'),F('0.508'));ck('two provisional blanks sensitivity',2*(b-a),F('0.04'))\n# Invented stock/cut/trim inputs; a and b are alternative assumed blank values for sensitivity only.\n# Drawing spans are NOT approved blanks. These alternatives do not establish an uncertainty bound.\ndef remaining(length,trim):return F(240)-2*length-2*F('.125')-trim\nfor n,v,t,e in [('fractional alternative no trim',a,F(0),F('.25')),('decimal alternative no trim',b,F(0),F('.21')),('fractional alternative total trim .25',a,F('.25'),F(0)),('decimal alternative total trim .25',b,F('.25'),F('-.04'))]:ck(n,remaining(v,t),e)\nck('first residual mm',remaining(a,F(0))*F('25.4'),F('6.35'));ck('second residual mm',remaining(b,F(0))*F('25.4'),F('5.334'));ck('shortage mm',remaining(b,F('.25'))*F('25.4'),F('-1.016'))\ndef tape16(x):\n q=x*16;return F((2*q.numerator+q.denominator)//(2*q.denominator),16)\nck('same sixteenth tape display does not resolve alternatives',(tape16(a),tape16(b)),(F('119.75'),F('119.75')))\nprint(json.dumps(dict(retainedInventoryPassed=24,retainedFractionWitnesses=3,newPassed=len(checks),checks=checks)))\n",
+          "scriptSha256": "d07a57274527ca8b7346ea19259e830f409b5668b679adc0fd1216b3a348e0d6"
+        },
+        "fieldChecklist": [
+          "Keep unresolved dimensional alternatives and their exact source labels separate from released blanklengths and tolerances.",
+          "Record both enddatums,takeoffs,fitup/preparation and approved control before importing a blank into any stockplan.",
+          "Use provisional arithmetic only to expose sensitivity; a zero residual is not executable workholding or an approved sequence.",
+          "Record actual cuts and whether trim includes its own loss exactly once; do not replace unknown loss with zero.",
+          "Retain exact balance and tape display separately; obtain responsible drawing clarification rather than selecting the label that fits."
+        ],
+        "community": {
+          "url": "https://www.polytechforum.com/welding/plasma-cutting-detailed-cut-outs-43099-.htm",
+          "post": "JohnP.first reply in threaddatedJanuary13,2006",
+          "access": "Actual reply at lines83–94 reopened December24",
+          "reported": "Contributor said actual torch cut width matters and suggested it could be1/8in.",
+          "check": "Manufacturer confirms kerf meaning; numerical torchwidth remains unverified and is not a saw default. All.125in losses in examples are explicit invented assumptions."
+        },
+        "limits": "Reference sensitivity and source-locator repair only. Original 184inventory/interval models and all historic evidence retained. No approved drawing cut, uncertain-input bound, actual stock/blade/trim/clamp rating, optimized sequence, app/offline implementation or remnant usability inferred. No source graphics redistributed.",
+        "handoff": "Submittedresearchonly; integration owns complete source/headCIreview and publication. Source conflict and enddatum/physicalsequence holds remain; current B12record preserved unchanged."
+      },
+      "integrationReview20261224": {
+        "roadmapIds": [
+          "P4-F-08",
+          "P8-002b"
+        ],
+        "scheduledFor": "2026-12-24T23:00:00-06:00",
+        "question": "Which finished blanks and explicitly identified losses are included in a one-stock length balance, and which missing dimensions or machine conditions prevent release?",
+        "reviewedPr": 184,
+        "reviewedHead": "2b94dff23d7ae95ba6148519ad27475bd877a412",
+        "baseMain": "13618a2a540723e81af2972fd01bf0cd4aa0035c",
+        "status": "Source-verified reference publication candidate; final CI, merge and public-file evidence belongs to issue #20 scheduled key 2026-12-24T23:00-06:00. No stock calculator consumer or production-cut approval.",
+        "sourceChecks": [
+          {
+            "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+            "publisher": "Marine Institute, Memorial University of Newfoundland",
+            "httpStatus": 200,
+            "bytes": 1112966,
+            "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+            "pages": 19,
+            "actualSheetInspected": "PDF 12, PS-036-B-12, revision 0, date 11/05/07 as printed, job B401, sheet 1 of 1, N.T.S. Feet/inches and bracketed decimal inches. ISO, plan, sections and BOM inspected.",
+            "findings": "Four pipe marks, three elbows, two flanges = nine components, corroborating the existing B-12 evidence without adding duplicate BOM research. Plan item 03 has 9 ft 11-3/4 in versus [119.77]; exact fractional conversion is 119.75 in, a 0.02 in / 0.508 mm conflict. Neither alternative establishes an approved blank or a tolerance interval. Stock length, installed kerf, trim, cut sequence, hold length and usable remnant criteria are missing.",
+            "reuse": "Public source link only; redistribution permission not established. Educational drawing, not a production job instruction."
+          },
+          {
+            "url": "https://assets.jpwindustries.com/m/d4d137ad43199ba/original/BS_20M_DM_01_2021_JPWA_pdf.pdf#page=28",
+            "publisher": "Baileigh Industrial Holdings LLC",
+            "edition": "BS-20M-DM Operator manual, Rev. 02/2021, copyright 2019",
+            "httpStatus": 200,
+            "bytes": 4015063,
+            "sha256": "7d781b282cb72567db20f29bdbbd1bcdf92e735fb29f936f3b6931dbde89d4da",
+            "pages": 69,
+            "actualSheetInspected": "PDF 28 / printed 25, Blade Terminology G/H/I; title-page revision and reuse restriction read.",
+            "findings": "Blade gauge, tooth set and removed-material kerf are distinct. No numerical installed-blade kerf or clamping limit established. Prior page-locator correction/history retained.",
+            "reuse": "Manual requires written approval for reproduction. Link and original paraphrase only; no publisher artwork or tables redistributed."
+          }
+        ],
+        "independentChecks": {
+          "retainedInventoryCases": 24,
+          "retainedFractionWitnesses": 3,
+          "retainedSensitivityCases": 12,
+          "retainedPassed": 39,
+          "extraChecks": [
+            {
+              "check": "finished total",
+              "expected": "140",
+              "actual": "140",
+              "passed": true
+            },
+            {
+              "check": "stock consumed",
+              "expected": "563/4",
+              "actual": "563/4",
+              "passed": true
+            },
+            {
+              "check": "remainder",
+              "expected": "1/4",
+              "actual": "1/4",
+              "passed": true
+            },
+            {
+              "check": "remainder mm",
+              "expected": "127/20",
+              "actual": "127/20",
+              "passed": true
+            },
+            {
+              "check": "omitted-piece misleading scalar",
+              "expected": "201/4",
+              "actual": "201/4",
+              "passed": true
+            },
+            {
+              "check": "source BOM component total",
+              "expected": "9",
+              "actual": "9",
+              "passed": true
+            }
+          ],
+          "extraPassed": 6,
+          "totalPassed": 45,
+          "method": "Executed the final embedded sensitivity reproductionPython against this candidate register; then independently calculated the six listed Fraction expectations in a separate script. Prior eight scalar tests and 23 bounded-loss cases are preserved historical evidence, not freshly rerun."
+        },
+        "workedExample": "Synthetic stock 141 in; TRAIN A/B/C/D finished lengths 20/30/40/50 in sum to 140 in; four assumed 0.125 in cuts plus 0.25 in total trim consume 140.75 in. Remainder is 0.25 in = 6.35 mm. Omitting the 50 in piece misleadingly raises the scalar remainder to 50.25 in; an identified inventory must retain the missing-piece hold. These are expressly assumed training inputs, not values supplied by the drawing or saw.",
+        "dependencies": "Only the unique stock record is appended to fresh main. All 16 current fabrication records and backlog remain byte-equivalent as JSON values, including the corrected navy-miter evidence from completed #191; the stale shared-record copy in old #184 is not restored. All prior stock fields and reviews retained. No app, cache, storage, calculator or other register changes.",
+        "holds": [
+          "No approved drawing-derived finished blank lengths or resolved B-12 datum/dimension conflict.",
+          "Unknown stock/installed kerf/trim/workholding/sequence/end-use inputs are never zero defaults; a numerical nonnegative remainder does not authorize a cut or remnant reuse.",
+          "The historical John P. torch-width report remains an attributed unverified observation; it is not a saw setting or manufacturer capability.",
+          "Future stock calculator/reference-card consumer requires separate input, source, boundary/rejection, phone offline and saved-record acceptance through integration."
+        ]
+      }
     }
   ],
   "backlog": []
