@@ -1,5 +1,13 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 25 21:00 · B31.4 source/evidence release candidate · P6-C-07 / P8-002b
+
+Reuse PR #212, reviewed ab221113d2fa76e94779ed7ebd8551bb24529552, on fresh main7eca767c2e1086dcf304828c967354c2b20728a0. Publish only the public-regulation/reference-navigation subset for stableIDasme-b314-195110-edition-screen, including the original support evidence checklist and recovered195.228continuation access. App/cachev2.192 unchanged; no new UI/offline consumer or complete-library milestone. Final merge/push/public status belongs issue20key2026-12-25T21:00-06:00, not presumed here.
+
+Original195.110/214/310/3and actual annualCFR195.228printed659/660 rechecked. Nine fresh documentary checks pass;20research fixtures retained. ExactB31/APIclauses,attachment applicability/design/examination/qualification/testing and contract/adoption remain held. Alaska drawing first request and one retry returnedHTTP200/245byte RequestRejectedHTML instead of the historical86pagePDF; page48render failed. Preserve earlier dated drawing observations, but do not claim fresh verification or release drawing-based fabrication guidance. Obtain authorized readable original before that use. No source/table/signature copied.
+
+Queue10before;212onlyincluded/reused, verified stand-aloneB31priority.181fire/188marine/222tank and other six heads are separate field objectives, held for their own source/current-head reviews; no same-file batch,duplicatePR or supersededclosure. Oldestgeneral181eligibilityunverified; next eligible Codes/general review must check it. All19mainCodesIDs/backlog and everyprior212field retained;18otherrecords/allotherregisters/userstorage unchanged. Required final-headCI and expected-headmerge remain mandatory. Preserve weeklyaudit,December10reassessment,December20review,retiredP5-M and all schedules/tasks; noautomationchange.
+
 ## December 25 12:00 · Excalibur 7018-1 MR shared reference candidate · P2-S-12 / P8-002b
 
 Reuse oldest pending consumables handoff #220, reviewed af0d6477f736a2a6dbe50e975f7d48919165de4e, on fresh main 9e0f829d0623d9f0f6cac901bea9acf741a932d9. One objective connects the same exact-product 1/8 in record to the offline index and Welding Settings. Generic polarity-range review manifests reuse the shared renderer/settings guard. Keep Excalibur 7018-1 MR / E7018-1 H4R separate from plain Excalibur 7018 MR. Candidate v2.192/cache2192; not predeclared merged/live.
