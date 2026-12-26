@@ -39710,6 +39710,729 @@
         "main": "71a472d10abc17d19583e64bc100551f31602f16",
         "baseSettingsBlob": "ac944e11cea7be652986e3ec5271563bd6a0494d",
         "dedup": "No Fleetweld180/E6011 record or pending SMAW/GTAW PR in reviewed main/open queue"
+      },
+      "integrationReview20261226T11": {
+        "roadmapId": "P2-S-12",
+        "verifiedOn": "2026-12-26",
+        "reviewedPr": 226,
+        "reviewedHead": "10f5b2af8999d2633ff6ea49638186e7e51a707e",
+        "base": "71a472d10abc17d19583e64bc100551f31602f16",
+        "baseSettingsBlob": "ac944e11cea7be652986e3ec5271563bd6a0494d",
+        "reviewedSettingsBlob": "0fd6cd8c40b880815bf64f2a12051397bd2a9937",
+        "source": {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=36",
+          "publisher": "Lincoln Electric",
+          "edition": "C1.10 Issue Date 10/23",
+          "pageCount": 658,
+          "inspectedSheets": [
+            36,
+            658
+          ],
+          "section": "Printed A-19 Fleetweld 180: typical operating procedures, current columns, nominal sizes, footnote 4; PDF 658 edition/date",
+          "access": "Reopened original catalog and visually inspected both actual sheets December 26, 2026; historical edition, not a current replacement or lot qualification claim. Link artwork only."
+        },
+        "unitSource": "https://www.nist.gov/pml/owm/si-units-length — FAQ exact inch=25.4 mm, updated September 19 2025, reopened Dec 26.",
+        "applicability": "Exact Fleetweld 180 E6011 SMAW cellulosic covered electrode; no external gas. AC preferred per footnote 4; DC± source means DCEP or DCEN reference lookup, not a claim of identical technique, machine compatibility or result. All-position product listing is not position-specific current or progression qualification. Typical unpaired ranges only; no current/voltage pairs, WFS, travel, deposition, thickness, arc length, machine rating, numerical OCV or duty calculation.",
+        "ownerUnitPreference": "Owner directed U.S. imperial measurements by default on December 26. For this record, use published fractional inch nominal designation first (3/32, 1/8, 5/32); exact decimal inch aliases have the same value. Keep printed nominal mm and exact conversions for provenance; no physical manufacturing tolerance inferred. Explicit metric input is not silently converted to a different electrode size. The separate ESAB TTW basis follow-up is not changed in this release.",
+        "community": "Original contributor calixt0, July 10 2014 at displayed 12:50am and 12:16pm, timezone unknown, reread at https://www.forum.weldingtipsandtricks.com/viewtopic.php?t=5539. Reports differing arc behavior around 75/90 A and cites diameter-only 1 A per .001 in heuristic. Exact product and current not authenticated; independent 93.75 A comparison is hypothetical, not a diagnosis or setup recommendation.",
+        "publicationCount": 1,
+        "averaging": "Duplicates do not increase count. Different diameters or polarities are not comparable publications. Preserve each source interval; no average and no manufactured pairs.",
+        "consumer": "Verified register handoff only; current app has no Fleetweld 180-specific adapter. 08/12 must implement shared index/Settings matching, source links, unpaired range presentation, explicit source/size/polarity/gas checks, unknown handling and offline saved-state tests. Do not set equipment automatically or imply WPS compliance.",
+        "priorCi": {
+          "referenceRun": 51972801829,
+          "referenceJob": 160691326063,
+          "fieldRun": 51972801842,
+          "desktopJob": 160691326164,
+          "androidJob": 160691326487,
+          "aggregateJob": 160695750388,
+          "recordCount": 93,
+          "mutationChecks": 35,
+          "desktopTests": 191,
+          "androidTests": 191,
+          "helperTests": 22
+        },
+        "execution": {
+          "command": "python3 /tmp/fleet180_review11.py",
+          "method": "Fresh independent source interval transcription and exact Fraction/Decimal contract checks, not app outputs; full precision; no implicit unit conversion of nominal size.",
+          "passed": 70,
+          "failed": 0,
+          "cases": [
+            {
+              "description": "six independently transcribed intervals match",
+              "input": "PDF36 / A-19",
+              "expected": "[[\"1/8\", \"AC\", 65, 120], [\"1/8\", \"DC±\", 60, 110], [\"3/32\", \"AC\", 40, 90], [\"3/32\", \"DC±\", 40, 80], [\"5/32\", \"AC\", 115, 150], [\"5/32\", \"DC±\", 105, 135]]",
+              "actual": "[[\"1/8\", \"AC\", 65, 120], [\"1/8\", \"DC±\", 60, 110], [\"3/32\", \"AC\", 40, 90], [\"3/32\", \"DC±\", 40, 80], [\"5/32\", \"AC\", 115, 150], [\"5/32\", \"DC±\", 105, 135]]",
+              "passed": true
+            },
+            {
+              "description": "row IDs unique",
+              "input": "published rows",
+              "expected": "6",
+              "actual": "6",
+              "passed": true
+            },
+            {
+              "description": "one publication, not multi-source average",
+              "input": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=36",
+              "expected": "1",
+              "actual": "1",
+              "passed": true
+            },
+            {
+              "description": "canonical source URL",
+              "input": "PDF36",
+              "expected": "\"https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=36\"",
+              "actual": "\"https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=36\"",
+              "passed": true
+            },
+            {
+              "description": "prior record identities preserved",
+              "input": "all 42 main records and backlog",
+              "expected": "true",
+              "actual": "true",
+              "passed": true
+            },
+            {
+              "description": "unique stable IDs",
+              "input": "all records",
+              "expected": "43",
+              "actual": "43",
+              "passed": true
+            },
+            {
+              "description": "exact inch-to-mm correlation",
+              "input": "3/32",
+              "expected": "\"2.38125\"",
+              "actual": "\"2.38125\"",
+              "passed": true
+            },
+            {
+              "description": "nominal metric source label retained",
+              "input": "3/32",
+              "expected": "true",
+              "actual": "true",
+              "passed": true
+            },
+            {
+              "description": "exact inch-to-mm correlation",
+              "input": "1/8",
+              "expected": "\"3.175\"",
+              "actual": "\"3.175\"",
+              "passed": true
+            },
+            {
+              "description": "nominal metric source label retained",
+              "input": "1/8",
+              "expected": "true",
+              "actual": "true",
+              "passed": true
+            },
+            {
+              "description": "exact inch-to-mm correlation",
+              "input": "5/32",
+              "expected": "\"3.96875\"",
+              "actual": "\"3.96875\"",
+              "passed": true
+            },
+            {
+              "description": "nominal metric source label retained",
+              "input": "5/32",
+              "expected": "true",
+              "actual": "true",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "AC",
+                "amp": "40"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "AC",
+                "amp": "90"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "AC",
+                "amp": "399999/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "AC",
+                "amp": "900001/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "DCEP",
+                "amp": "40"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "DCEP",
+                "amp": "80"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "DCEP",
+                "amp": "399999/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "DCEP",
+                "amp": "800001/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "DCEN",
+                "amp": "40"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "DCEN",
+                "amp": "80"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "DCEN",
+                "amp": "399999/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "3/32",
+                "pol": "DCEN",
+                "amp": "800001/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "AC",
+                "amp": "65"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "AC",
+                "amp": "120"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "AC",
+                "amp": "649999/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "AC",
+                "amp": "1200001/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "DCEP",
+                "amp": "60"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "DCEP",
+                "amp": "110"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "DCEP",
+                "amp": "599999/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "DCEP",
+                "amp": "1100001/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "DCEN",
+                "amp": "60"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "DCEN",
+                "amp": "110"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "DCEN",
+                "amp": "599999/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "1/8",
+                "pol": "DCEN",
+                "amp": "1100001/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "AC",
+                "amp": "115"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "AC",
+                "amp": "150"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "AC",
+                "amp": "1149999/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "AC",
+                "amp": "1500001/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "DCEP",
+                "amp": "105"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "DCEP",
+                "amp": "135"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "DCEP",
+                "amp": "1049999/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "DCEP",
+                "amp": "1350001/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "DCEN",
+                "amp": "105"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "DCEN",
+                "amp": "135"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "DCEN",
+                "amp": "1049999/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "inclusive current boundaries and full precision",
+              "input": {
+                "size": "5/32",
+                "pol": "DCEN",
+                "amp": "1350001/10000"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "size": ".125",
+                "amp": "115"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "pol": "DCEP",
+                "amp": "115"
+              },
+              "expected": "\"outside reference\"",
+              "actual": "\"outside reference\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "pol": "DCEN",
+                "amp": "60"
+              },
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "pol": "DC±"
+              },
+              "expected": "\"unresolved polarity\"",
+              "actual": "\"unresolved polarity\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "pol": null
+              },
+              "expected": "\"unresolved polarity\"",
+              "actual": "\"unresolved polarity\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "size": "3.2",
+                "unit": "mm"
+              },
+              "expected": "\"explicit nominal-size review required\"",
+              "actual": "\"explicit nominal-size review required\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "size": "3.2"
+              },
+              "expected": "\"unmatched size\"",
+              "actual": "\"unmatched size\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "size": "1/16"
+              },
+              "expected": "\"unmatched size\"",
+              "actual": "\"unmatched size\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "size": "1/0"
+              },
+              "expected": "\"unmatched size\"",
+              "actual": "\"unmatched size\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "maker": "Other"
+              },
+              "expected": "\"unmatched conditions\"",
+              "actual": "\"unmatched conditions\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "product": "Fleetweld 5P+"
+              },
+              "expected": "\"unmatched conditions\"",
+              "actual": "\"unmatched conditions\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "classification": "E6010"
+              },
+              "expected": "\"unmatched conditions\"",
+              "actual": "\"unmatched conditions\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "process": "GTAW"
+              },
+              "expected": "\"unmatched conditions\"",
+              "actual": "\"unmatched conditions\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "gas": "C25"
+              },
+              "expected": "\"unmatched conditions\"",
+              "actual": "\"unmatched conditions\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "source": "unverified"
+              },
+              "expected": "\"unmatched conditions\"",
+              "actual": "\"unmatched conditions\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "amp": "NaN"
+              },
+              "expected": "\"invalid current\"",
+              "actual": "\"invalid current\"",
+              "passed": true
+            },
+            {
+              "description": "explicit applicability and imperial key test",
+              "input": {
+                "amp": "0"
+              },
+              "expected": "\"invalid current\"",
+              "actual": "\"invalid current\"",
+              "passed": true
+            },
+            {
+              "description": "reported diameter heuristic arithmetic",
+              "input": "3/32 in × 1000 A/in",
+              "expected": "\"375/4\"",
+              "actual": "\"375/4\"",
+              "passed": true
+            },
+            {
+              "description": "AC excess relative to chart upper endpoint",
+              "input": "93.75 A − 90 A",
+              "expected": "\"15/4\"",
+              "actual": "\"15/4\"",
+              "passed": true
+            },
+            {
+              "description": "DC excess relative to chart upper endpoint",
+              "input": "93.75 A − 80 A",
+              "expected": "\"55/4\"",
+              "actual": "\"55/4\"",
+              "passed": true
+            },
+            {
+              "description": "reported 75 A, hypothetical matching product AC only",
+              "input": "3/32 in AC",
+              "expected": "\"inside reference\"",
+              "actual": "\"inside reference\"",
+              "passed": true
+            },
+            {
+              "description": "reported 75 A, actual product unknown",
+              "input": "3/32 in AC",
+              "expected": "\"unmatched conditions\"",
+              "actual": "\"unmatched conditions\"",
+              "passed": true
+            }
+          ]
+        },
+        "historicalChecks": "47 prior worked tests preserved; not represented as freshly replayed.",
+        "preservation": "Every original 226 field and every pre-existing main record and backlog unchanged. Only additive scoped review and integration control evidence. App and cache unchanged; no new calculator consumer."
       }
     }
   ],
