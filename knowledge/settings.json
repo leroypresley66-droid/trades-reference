@@ -38898,6 +38898,819 @@
         "consumerHold": "Reference-register release only. No L-59 numeric/index consumer added. Printed12mm versus exact12.7mm and19mm versus19.05mm retained; CTWD/electrical extension distinct. Row gas flow, position, joint, thickness, machine, travel, deposition efficiency and qualification unknown. No rotary/duty/reverse inference, interpolation or automatic equipment setting. Future index/Settings requires explicit unit/reference matching and offline saved-record/rejection tests.",
         "preservation": "App/cache v2.192/2192, other registers and user storage unchanged. Candidate only; final CI/merge/push/public proof in issue20 scheduled-key2026-12-25T22:00-06:00."
       }
+    },
+    {
+      "id": "lincoln-fleetweld180-e6011-smaw-c110-202310",
+      "roadmapId": "P2-S-12",
+      "type": "SMAW cellulosic electrode polarity-specific published current ranges",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=36",
+      "edition": "Lincoln Electric Welding Consumables Catalog C1.10, issue10/23 (actual PDF658)",
+      "section": "ActualPDF36 / printedA-19 Fleetweld180, Typical Operating Procedures, polarity preference footnote4 and nominal size table; actualPDF658 issue date",
+      "accessedOn": "2026-12-26",
+      "verifiedOn": "2026-12-26",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Lincoln Electric",
+      "product": "Fleetweld 180",
+      "classification": "E6011",
+      "classificationBasis": "Manufacturer AWSA5.1 claim shown; standard edition, qualification and lot certification not established",
+      "process": "SMAW",
+      "gas": "No external shielding gas in this electrode reference",
+      "flux": "Integral cellulosic coating; formulation unknown",
+      "positions": "Manufacturer lists All; table is general, not a position-specific procedure or progression qualification",
+      "preferredPolarity": "AC, listed first per footnote4; DC± explicitly listed separately",
+      "units": "A; exact inch sizes and published nominalmm kept separate; kA conversion only in synthetic arithmetic",
+      "applicability": "Exact Lincoln Fleetweld180/E6011/SMAW nominal size/polarity only. AC and DC± current intervals separate. DC± permits reference lookup under DCEP or DCEN without implying identical penetration, technique or procedure qualification. Machine, material grade, joint, thickness, position-specific adjustment, arc voltage, arc length, OCV numeric limit, travel, deposition, WFS and duty data are unknown for these ranges.",
+      "publishedRangeSets": [
+        {
+          "rowId": "c110-202310-a19-3_32-ac",
+          "diameterIn": "3/32",
+          "diameterMmNominal": 2.4,
+          "publishedPolarity": "AC",
+          "minA": 40,
+          "maxA": 90,
+          "evidenceType": "published unpaired typical current range"
+        },
+        {
+          "rowId": "c110-202310-a19-3_32-dcpm",
+          "diameterIn": "3/32",
+          "diameterMmNominal": 2.4,
+          "publishedPolarity": "DC±",
+          "minA": 40,
+          "maxA": 80,
+          "evidenceType": "published unpaired typical current range"
+        },
+        {
+          "rowId": "c110-202310-a19-1_8-ac",
+          "diameterIn": "1/8",
+          "diameterMmNominal": 3.2,
+          "publishedPolarity": "AC",
+          "minA": 65,
+          "maxA": 120,
+          "evidenceType": "published unpaired typical current range"
+        },
+        {
+          "rowId": "c110-202310-a19-1_8-dcpm",
+          "diameterIn": "1/8",
+          "diameterMmNominal": 3.2,
+          "publishedPolarity": "DC±",
+          "minA": 60,
+          "maxA": 110,
+          "evidenceType": "published unpaired typical current range"
+        },
+        {
+          "rowId": "c110-202310-a19-5_32-ac",
+          "diameterIn": "5/32",
+          "diameterMmNominal": 4.0,
+          "publishedPolarity": "AC",
+          "minA": 115,
+          "maxA": 150,
+          "evidenceType": "published unpaired typical current range"
+        },
+        {
+          "rowId": "c110-202310-a19-5_32-dcpm",
+          "diameterIn": "5/32",
+          "diameterMmNominal": 4.0,
+          "publishedPolarity": "DC±",
+          "minA": 105,
+          "maxA": 135,
+          "evidenceType": "published unpaired typical current range"
+        }
+      ],
+      "unitSource": "https://www.nist.gov/pml/owm/si-units-length : FAQ inch definition, exact25.4mm/in, reopened December26",
+      "publicationCount": 1,
+      "averaging": "One verified publication; display published range, not calculated multi-source average. Catalog copies/version-query mirrors are not distinct editions. Different polarities or sizes cannot be pooled. No current/voltage pairs fabricated.",
+      "unreported": {
+        "voltageV": null,
+        "travel": null,
+        "deposition": null,
+        "machine": null,
+        "thickness": null,
+        "positionSpecificRange": null,
+        "qualification": null
+      },
+      "workedTests": [
+        {
+          "description": "exact current interval c110-202310-a19-3_32-ac",
+          "input": {
+            "currentA": "40",
+            "rangeA": [
+              40,
+              90
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-3_32-ac",
+          "input": {
+            "currentA": "90",
+            "rangeA": [
+              40,
+              90
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-3_32-ac",
+          "input": {
+            "currentA": "399999/10000",
+            "rangeA": [
+              40,
+              90
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-3_32-ac",
+          "input": {
+            "currentA": "900001/10000",
+            "rangeA": [
+              40,
+              90
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "midpoint arithmetic only c110-202310-a19-3_32-ac",
+          "input": {
+            "rangeA": [
+              40,
+              90
+            ]
+          },
+          "expected": 65.0,
+          "actual": 65.0,
+          "rawExpected": 65.0,
+          "rawActual": 65.0,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-3_32-dcpm",
+          "input": {
+            "currentA": "40",
+            "rangeA": [
+              40,
+              80
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-3_32-dcpm",
+          "input": {
+            "currentA": "80",
+            "rangeA": [
+              40,
+              80
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-3_32-dcpm",
+          "input": {
+            "currentA": "399999/10000",
+            "rangeA": [
+              40,
+              80
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-3_32-dcpm",
+          "input": {
+            "currentA": "800001/10000",
+            "rangeA": [
+              40,
+              80
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "midpoint arithmetic only c110-202310-a19-3_32-dcpm",
+          "input": {
+            "rangeA": [
+              40,
+              80
+            ]
+          },
+          "expected": 60.0,
+          "actual": 60.0,
+          "rawExpected": 60.0,
+          "rawActual": 60.0,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-1_8-ac",
+          "input": {
+            "currentA": "65",
+            "rangeA": [
+              65,
+              120
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-1_8-ac",
+          "input": {
+            "currentA": "120",
+            "rangeA": [
+              65,
+              120
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-1_8-ac",
+          "input": {
+            "currentA": "649999/10000",
+            "rangeA": [
+              65,
+              120
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-1_8-ac",
+          "input": {
+            "currentA": "1200001/10000",
+            "rangeA": [
+              65,
+              120
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "midpoint arithmetic only c110-202310-a19-1_8-ac",
+          "input": {
+            "rangeA": [
+              65,
+              120
+            ]
+          },
+          "expected": 92.5,
+          "actual": 92.5,
+          "rawExpected": 92.5,
+          "rawActual": 92.5,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-1_8-dcpm",
+          "input": {
+            "currentA": "60",
+            "rangeA": [
+              60,
+              110
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-1_8-dcpm",
+          "input": {
+            "currentA": "110",
+            "rangeA": [
+              60,
+              110
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-1_8-dcpm",
+          "input": {
+            "currentA": "599999/10000",
+            "rangeA": [
+              60,
+              110
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-1_8-dcpm",
+          "input": {
+            "currentA": "1100001/10000",
+            "rangeA": [
+              60,
+              110
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "midpoint arithmetic only c110-202310-a19-1_8-dcpm",
+          "input": {
+            "rangeA": [
+              60,
+              110
+            ]
+          },
+          "expected": 85.0,
+          "actual": 85.0,
+          "rawExpected": 85.0,
+          "rawActual": 85.0,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-5_32-ac",
+          "input": {
+            "currentA": "115",
+            "rangeA": [
+              115,
+              150
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-5_32-ac",
+          "input": {
+            "currentA": "150",
+            "rangeA": [
+              115,
+              150
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-5_32-ac",
+          "input": {
+            "currentA": "1149999/10000",
+            "rangeA": [
+              115,
+              150
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-5_32-ac",
+          "input": {
+            "currentA": "1500001/10000",
+            "rangeA": [
+              115,
+              150
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "midpoint arithmetic only c110-202310-a19-5_32-ac",
+          "input": {
+            "rangeA": [
+              115,
+              150
+            ]
+          },
+          "expected": 132.5,
+          "actual": 132.5,
+          "rawExpected": 132.5,
+          "rawActual": 132.5,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-5_32-dcpm",
+          "input": {
+            "currentA": "105",
+            "rangeA": [
+              105,
+              135
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-5_32-dcpm",
+          "input": {
+            "currentA": "135",
+            "rangeA": [
+              105,
+              135
+            ]
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-5_32-dcpm",
+          "input": {
+            "currentA": "1049999/10000",
+            "rangeA": [
+              105,
+              135
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "exact current interval c110-202310-a19-5_32-dcpm",
+          "input": {
+            "currentA": "1350001/10000",
+            "rangeA": [
+              105,
+              135
+            ]
+          },
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": false,
+          "rawActual": false,
+          "passed": true
+        },
+        {
+          "description": "midpoint arithmetic only c110-202310-a19-5_32-dcpm",
+          "input": {
+            "rangeA": [
+              105,
+              135
+            ]
+          },
+          "expected": 120.0,
+          "actual": 120.0,
+          "rawExpected": 120.0,
+          "rawActual": 120.0,
+          "passed": true
+        },
+        {
+          "description": "exact inch conversion, not nominal identity",
+          "input": {
+            "inches": "3/32",
+            "factor": "25.4mm/in"
+          },
+          "expected": 2.38125,
+          "actual": 2.38125,
+          "rawExpected": 2.38125,
+          "rawActual": 2.38125,
+          "passed": true
+        },
+        {
+          "description": "exact inch conversion, not nominal identity",
+          "input": {
+            "inches": "1/8",
+            "factor": "25.4mm/in"
+          },
+          "expected": 3.175,
+          "actual": 3.175,
+          "rawExpected": 3.175,
+          "rawActual": 3.175,
+          "passed": true
+        },
+        {
+          "description": "exact inch conversion, not nominal identity",
+          "input": {
+            "inches": "5/32",
+            "factor": "25.4mm/in"
+          },
+          "expected": 3.96875,
+          "actual": 3.96875,
+          "rawExpected": 3.96875,
+          "rawActual": 3.96875,
+          "passed": true
+        },
+        {
+          "description": "reported one-amp-per-thou heuristic arithmetic",
+          "input": {
+            "inches": "3/32",
+            "assumption": "1A per .001in"
+          },
+          "expected": 93.75,
+          "actual": 93.75,
+          "rawExpected": 93.75,
+          "rawActual": 93.75,
+          "passed": true
+        },
+        {
+          "description": "heuristic exceeds selected AC upper endpoint",
+          "input": {
+            "heuristicA": "93.75",
+            "publishedMaxA": 90
+          },
+          "expected": 3.75,
+          "actual": 3.75,
+          "rawExpected": 3.75,
+          "rawActual": 3.75,
+          "passed": true
+        },
+        {
+          "description": "heuristic exceeds selected DC upper endpoint",
+          "input": {
+            "heuristicA": "93.75",
+            "publishedMaxA": 80
+          },
+          "expected": 13.75,
+          "actual": 13.75,
+          "rawExpected": 13.75,
+          "rawActual": 13.75,
+          "passed": true
+        },
+        {
+          "description": "75A inside selected3/32range does not diagnose sticking",
+          "input": {
+            "polarity": "AC",
+            "currentA": 75
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "75A inside selected3/32range does not diagnose sticking",
+          "input": {
+            "polarity": "DC±",
+            "currentA": 75
+          },
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": true,
+          "rawActual": true,
+          "passed": true
+        },
+        {
+          "description": "declared future reference guard",
+          "input": [
+            "Fleetweld 180",
+            "E6011",
+            "SMAW",
+            "1/8",
+            "AC",
+            "115"
+          ],
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": "inside reference",
+          "rawActual": "inside reference",
+          "passed": true
+        },
+        {
+          "description": "declared future reference guard",
+          "input": [
+            "Fleetweld 180",
+            "E6011",
+            "SMAW",
+            "1/8",
+            "DCEP",
+            "115"
+          ],
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": "outside reference",
+          "rawActual": "outside reference",
+          "passed": true
+        },
+        {
+          "description": "declared future reference guard",
+          "input": [
+            "Fleetweld 180",
+            "E6011",
+            "SMAW",
+            "1/8",
+            "DCEN",
+            "60"
+          ],
+          "expected": "inside reference",
+          "actual": "inside reference",
+          "rawExpected": "inside reference",
+          "rawActual": "inside reference",
+          "passed": true
+        },
+        {
+          "description": "declared future reference guard",
+          "input": [
+            "Fleetweld 180",
+            "E6011",
+            "SMAW",
+            "1/8",
+            "AC",
+            ".1200001",
+            "kA"
+          ],
+          "expected": "outside reference",
+          "actual": "outside reference",
+          "rawExpected": "outside reference",
+          "rawActual": "outside reference",
+          "passed": true
+        },
+        {
+          "description": "declared future reference guard",
+          "input": [
+            "Fleetweld 5P+",
+            "E6010",
+            "SMAW",
+            "1/8",
+            "DCEP",
+            "90"
+          ],
+          "expected": "unmatched identity/process",
+          "actual": "unmatched identity/process",
+          "rawExpected": "unmatched identity/process",
+          "rawActual": "unmatched identity/process",
+          "passed": true
+        },
+        {
+          "description": "declared future reference guard",
+          "input": [
+            "unknown",
+            "E6011",
+            "SMAW",
+            "3/32",
+            "AC",
+            "75"
+          ],
+          "expected": "unmatched identity/process",
+          "actual": "unmatched identity/process",
+          "rawExpected": "unmatched identity/process",
+          "rawActual": "unmatched identity/process",
+          "passed": true
+        },
+        {
+          "description": "declared future reference guard",
+          "input": [
+            "Fleetweld 180",
+            "E6011",
+            "GTAW",
+            "1/8",
+            "DCEP",
+            "90"
+          ],
+          "expected": "unmatched identity/process",
+          "actual": "unmatched identity/process",
+          "rawExpected": "unmatched identity/process",
+          "rawActual": "unmatched identity/process",
+          "passed": true
+        },
+        {
+          "description": "declared future reference guard",
+          "input": [
+            "Fleetweld 180",
+            "E6011",
+            "SMAW",
+            "1/8",
+            null,
+            "90"
+          ],
+          "expected": "polarity unresolved",
+          "actual": "polarity unresolved",
+          "rawExpected": "polarity unresolved",
+          "rawActual": "polarity unresolved",
+          "passed": true
+        },
+        {
+          "description": "declared future reference guard",
+          "input": [
+            "Fleetweld 180",
+            "E6011",
+            "SMAW",
+            "3.2mm",
+            "AC",
+            "90"
+          ],
+          "expected": "diameter unresolved",
+          "actual": "diameter unresolved",
+          "rawExpected": "diameter unresolved",
+          "rawActual": "diameter unresolved",
+          "passed": true
+        }
+      ],
+      "community": {
+        "url": "https://www.forum.weldingtipsandtricks.com/viewtopic.php?t=5539",
+        "contributor": "calixt0",
+        "date": "July10,2014 12:50am and12:16pm displayed, timezoneunknown",
+        "reported": "Contributor described3/32E6011 with AC225 and sticking at75 versus very hot behavior near90A, later explaining a one-amp-per-thousandth sizing heuristic. Exact product and measured current were not established.",
+        "independentCheck": "3/32in=.09375in gives93.75A under that reported heuristic. For hypothetical exact Fleetweld1803/32 only, that is3.75A above selectedAC upper endpoint and13.75A aboveDC upper endpoint.75A is inside both manufacturer intervals but cannot establish actual setup or diagnose reported sticking. Product-unknown guard rejects matching this field report. No drying/soaking, damage, penetration, novice technique or equipment diagnosis promoted. Forum charts/photos linked only, not reproduced."
+      },
+      "originalFieldChecklist": [
+        "Identify exact product/classification and nominal electrode size from packaging; E6011 family alone is insufficient.",
+        "Record actual machine polarity independently; keep AC and DC± source rows separate. Do not infer machine compatibility from the published current interval.",
+        "Retain source edition/page and entered current/units. Compare full precision before display rounding. In-range is not a WPS or acceptance decision.",
+        "Keep field observations and unmeasured setpoint reports separate. Resolve actual condition and responsible WPS/manufacturer limits before use."
+      ],
+      "sourceInspection": "Original manufacturer-hosted658pagePDF opened; actualPDF36 and658 visually inspected December26. Two direct product-page opens failed; readable catalog is the primary evidence, not search snippets. Source artwork linked only. No relevant dimensioned spool/BOM in this scoped electrode table; no drawing-derived claim.",
+      "accessGaps": [
+        {
+          "url": "https://www.lincolnelectric.com/en/Products/fleetweld180_smaw",
+          "attempts": 2,
+          "error": "Both initial open and one retry returned URL is not accessible via this tool",
+          "nextAction": "Use verified historical manufacturer catalog for this handoff; reopen current official product publication before any current-edition or replacement claim"
+        }
+      ],
+      "limitations": "Published typical operating intervals for this product only, not automatic equipment settings or generic E6011 guidance. Nominal2.4/3.2/4.0mm is not exact2.38125/3.175/3.96875mm physical tolerance. Range midpoint and cross-polarity comparisons are arithmetic examples only. No presumed position scaling, low-OCV numeric limit, interpolation, WPS, qualification, defect diagnosis or forum-conditioning advice.",
+      "readiness": "Research handoff only in isolated PR; integration independently rechecks exact table/edition and applicability. Intended shared Wire/ElectrodeIndex and WeldingSettings consumer needs product/process/diameter/polarity/source/unit guards, known/unknown condition display, original inputs, saved records and phone offline/rejection tests. No UI/cache/app/control edits or deployment claim.",
+      "execution": {
+        "command": "python3 /tmp/fleet180_10.py",
+        "passed": 47,
+        "failed": 0,
+        "scope": "Source-row arithmetic and declared future matcher contract only; not actual app output",
+        "inputPreservation": "Existing42records/backlog retained exactly"
+      },
+      "preservation": {
+        "main": "71a472d10abc17d19583e64bc100551f31602f16",
+        "baseSettingsBlob": "ac944e11cea7be652986e3ec5271563bd6a0494d",
+        "dedup": "No Fleetweld180/E6011 record or pending SMAW/GTAW PR in reviewed main/open queue"
+      }
     }
   ],
   "backlog": [
