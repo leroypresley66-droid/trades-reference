@@ -8177,6 +8177,1093 @@
         ],
         "recovery": "TLS curl recovered Form3010 on first attempt; both PDFs inspected. No three-target-source-failure fallback triggered.",
         "preservation": "All21 base settings records and backlog retained unchanged; source histories, conflicts and missing conditions retained. Two-file release scope settings and punchlist; app/cache unchanged."
+      },
+      "dcPolarityReview20261225": {
+        "id": "ck-form116-202312-332-dcen-ceriated",
+        "roadmapId": "P2-S-14",
+        "relatedRoadmapId": "P2-S-12",
+        "accessedOn": "2026-12-25",
+        "verifiedOn": "2026-12-25",
+        "purpose": "Breadth: manual GTAW tungsten polarity applicability. Extend this evidence record without changing its existing AC subset.",
+        "fieldQuestion": "Can the selected 3/32 in CK current reference be reused after changing DCEN to DCEP?",
+        "sourceUrl": "https://www.ckworldwide.com/asset/65779b64a92db/CKWW_Form_116_2023_Update_WEB.pdf#page=8",
+        "edition": "CK Worldwide Form 116, December 2023 cover; 12 pages. PDF title retains Feb2019; modification metadata November 30, 2023.",
+        "section": "PDF/printed 8, Tungsten Electrode Current Ranges, 3/32 in row, DCEN column and argon note; 4 polarity definitions; 6 nominal-size comparison.",
+        "sourceAccess": {
+          "method": "Original web PDF and actual sheets 1,4,6,8 visually inspected; first TLS-verified urllib download HTTP 200; pdftotext layout extraction corroborates row.",
+          "bytes": 1961113,
+          "sha256": "f6a805636665d93f03247785c7f1baff4627ebd8682128d76e25ce673a705229"
+        },
+        "manufacturer": "CK Worldwide",
+        "process": "GTAW",
+        "family": "ceriated",
+        "nominalDiameterIn": "3/32",
+        "diameterIn": 0.09375,
+        "printedMetricLabelMm": 2.3,
+        "otherPrintedMetricLabelMm": 2.4,
+        "exactConvertedDiameterMm": 2.38125,
+        "polarity": "DCEN",
+        "sourcePolarityAlias": "DCSP",
+        "gas": "Argon",
+        "cupNumber": 8,
+        "cupInsideDiameterIn": 0.5,
+        "currentA": [
+          150,
+          250
+        ],
+        "valueKind": "published-unpaired-current-range",
+        "publicationCount": 1,
+        "dcepCurrentA": null,
+        "voltageV": null,
+        "gasFlowCfh": null,
+        "baseMetal": null,
+        "position": null,
+        "extensionIn": null,
+        "tipGeometry": null,
+        "pulseParameters": null,
+        "travelIpm": null,
+        "equipmentModel": null,
+        "dutyCycle": null,
+        "sourceScope": "The DCEN column groups ceriated, thoriated, lanthanated and LaYZr. This selected lookup includes ceriated only. Other families are outside this subset, not manufacturer-prohibited.",
+        "polarityBoundary": "Page 4 identifies DCSP as electrode negative and DCRP as electrode positive, with different electrode-capacity descriptions. Page 8 has no DCEP numeric column; leave that range unknown.",
+        "conflictsAndLimits": "Keep p8 2.3 mm and p6 2.4 mm labels with exact 2.38125 mm conversion. Nominal inch identity is required here; neither metric label alone selects the row. Page 6 thoriated/current and tip-geometry tables are different scopes, not another ceriated publication. The guide describes typical currents, not a universal acceptance limit; outside means outside this reference only.",
+        "averaging": "One current publication and one selected condition. No calculated average; no AC/DC or forum mixing. Copies and the identification catalog add no current publications.",
+        "fieldObservation": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?p=22946#p22946",
+          "threadUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=3415",
+          "contributor": "MinnesotaDave",
+          "postId": 22946,
+          "displayedDate": "January 7, 2014, 12:04 am; displayed timezone unspecified",
+          "reported": "Contributor reported about 30 A for 3/32 in tungsten on DC positive and personal experience with that process.",
+          "reportedCurrentA": 30,
+          "reportedPolarity": "DCEP",
+          "tungstenFamily": null,
+          "gas": null,
+          "cupNumber": null,
+          "independentDisposition": "CK p4 qualitatively corroborates different electrode capacity with polarity. CK p8 does not verify a DCEP numeric limit. The reported 30 A is retained as an unverified field observation; exact-condition lookup rejects it. Do not promote it into a manufacturer range, average or setup."
+        },
+        "unitSources": [
+          {
+            "url": "https://www.nist.gov/pml/owm/metric-si-prefixes",
+            "section": "Prefixes table, kilo k = 10^3",
+            "edition": "Undated current web page, accessed December 25, 2026"
+          },
+          {
+            "url": "https://www.nist.gov/pml/owm/si-units-length",
+            "section": "FAQ: When did the metric redefinition of the inch occur? 25.4 mm exact",
+            "edition": "NIST page updated September 19, 2025; historical July 1, 1959 definition; accessed December 25, 2026"
+          }
+        ],
+        "sourceAttempts": [
+          {
+            "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=3415",
+            "attempts": [
+              "Web open: Internal Error / URL not accessible",
+              "One retry: readable public thread"
+            ],
+            "nextStep": "Recovered canonical thread; retain post identifier, no login required for public text."
+          },
+          {
+            "url": "https://www.forum.weldingtipsandtricks.com/viewtopic.php?f=5&t=3415",
+            "attempts": [
+              "Web open: Internal Error / URL not accessible",
+              "One retry: same error"
+            ],
+            "nextStep": "Use recovered non-www canonical thread; do not retry this alias again."
+          },
+          {
+            "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b8",
+            "attempts": [
+              "Web open: Internal Error / URL not accessible",
+              "One retry: same error"
+            ],
+            "nextStep": "Use verified NIST SI Units Length definition instead; no failed-page contents asserted."
+          },
+          {
+            "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?p=22946#p22946",
+            "attempts": [
+              "Web open: Internal Error / URL not accessible",
+              "One retry: same error"
+            ],
+            "nextStep": "Read post on recovered canonical thread; quote-link identifies post22946 but quote endpoint requires login. No login attempted; public thread supplies the report."
+          }
+        ],
+        "drawingReview": {
+          "publisher": "CK Worldwide",
+          "document": "Form116 December2023",
+          "sheet": "4 of 12",
+          "drawingNumber": null,
+          "revision": "Document cover December2023; no separate drawing revision",
+          "units": "Conceptual polarity diagram; no dimensional scale or BOM",
+          "applicability": "Polarity identification only; no fabrication lengths or fitting counts. This settings occurrence does not source an unrelated spool drawing.",
+          "reuse": "Public reading; redistribution permission unknown. Link only; no publisher diagram or table image copied."
+        },
+        "fieldChecklist": [
+          "Read the tungsten family and nominal inch size from its identification; do not identify a rating from color alone.",
+          "Record actual polarity and gas plus the cup bore. Show the source and unknown conditions beside any interval.",
+          "Changing polarity invalidates a retained row selection. Preserve entered current, but ask for matching evidence again.",
+          "Keep numerical interval membership separate from complete setup eligibility. Confirm the job procedure, torch and machine requirements independently."
+        ],
+        "consumerContract": {
+          "target": "Future consumables index or Welding Settings source-linked tungsten reference card; no current CK consumer found in consumable-index.js.",
+          "requiredMatch": {
+            "manufacturer": "CK Worldwide",
+            "family": "ceriated",
+            "nominalDiameterIn": "3/32",
+            "polarity": "DCEN",
+            "gas": "Argon",
+            "cupNumber": 8,
+            "sourceId": "ck-form116-202312-332-dcen-ceriated"
+          },
+          "arithmetic": "Normalize supported A or kA input before inclusive comparison: low <= I_A <= high. Compare unrounded values. Missing/nonfinite/negative current is invalid; mismatched identity/condition is unmatched.",
+          "result": "inside-reference or outside-reference is arithmetic only; equipmentSettingEligible=false and automaticSetting=false in both cases.",
+          "integrationAcceptance": "Test exact source matches, wrong/unknown polarity, gas, family, size, cup and source; unit boundaries and unrounded comparison; retain all entered values and saved user records; phone-size offline reopen. This research oracle is not executed app behavior."
+        },
+        "readiness": "Source-backed research extension pending integration review. Existing AC data and all user records remain intact. No app or automatic setting, WPS qualification, DCEP limit, duty/rotary inference or physical-device test claimed.",
+        "workedTests": [
+          {
+            "input": "Exact 3/32 in times 25.4 mm/in",
+            "expected": "381/160",
+            "actual": "381/160",
+            "passed": true
+          },
+          {
+            "input": "#8 cup bore 8/16 in times 25.4 mm/in",
+            "expected": "127/10",
+            "actual": "127/10",
+            "passed": true
+          },
+          {
+            "input": "0.200 kA normalized to A",
+            "expected": "200",
+            "actual": "200.000",
+            "passed": true
+          },
+          {
+            "input": "p8 2.3 mm minus exact inch conversion, mm",
+            "expected": "-13/160",
+            "actual": "-13/160",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='149.999' A",
+            "expected": "outside-reference",
+            "actual": "outside-reference",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='150' A",
+            "expected": "inside-reference",
+            "actual": "inside-reference",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='200' A",
+            "expected": "inside-reference",
+            "actual": "inside-reference",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='250' A",
+            "expected": "inside-reference",
+            "actual": "inside-reference",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='250.001' A",
+            "expected": "outside-reference",
+            "actual": "outside-reference",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='0.200' kA",
+            "expected": "inside-reference",
+            "actual": "inside-reference",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='0.2500001' kA",
+            "expected": "outside-reference",
+            "actual": "outside-reference",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='' A",
+            "expected": "invalid-current",
+            "actual": "invalid-current",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current=None A",
+            "expected": "invalid-current",
+            "actual": "invalid-current",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='NaN' A",
+            "expected": "invalid-current",
+            "actual": "invalid-current",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='-1' A",
+            "expected": "invalid-current",
+            "actual": "invalid-current",
+            "passed": true
+          },
+          {
+            "input": "Exact match; current='200' KA",
+            "expected": "invalid-unit",
+            "actual": "invalid-unit",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: DCEP 30 A reported field value",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: DCEP 200 A",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: AC",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: unknown polarity",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: helium",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: unknown gas",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: cup 6",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: unknown family",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: unselected zirconiated",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: metric-only 2.3",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: metric-only 2.4",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "Proposed lookup guard: wrong source",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          }
+        ],
+        "executedChecks": {
+          "command": "python3 /tmp/ck17-build.py",
+          "count": 28,
+          "passed": 28,
+          "failed": 0,
+          "method": "Independent Fraction/Decimal unit calculations and explicit expected fixtures against a source-matching reference oracle. Not an app test.",
+          "example": {
+            "inputs": "CK ceriated, nominal3/32in, #8, argon, DCEN, 0.200kA",
+            "formula": "I_A=I_kA*1000; 150 <= I_A <= 250",
+            "expected": "200A; inside-reference; no equipment authorization",
+            "actual": "200A; inside-reference; no equipment authorization",
+            "passed": true
+          },
+          "boundary": "0.2500001kA = 250.0001A exceeds250A even though a one-decimal label is250.0A; synthetic precision tests comparison, not instrument accuracy."
+        },
+        "processBindingReview20261226": {
+          "id": "ck-form116-202312-332-dcen-process-binding-20261226",
+          "roadmapId": "P2-S-14",
+          "relatedRoadmapId": "P2-S-12",
+          "accessedOn": "2026-12-26",
+          "verifiedOn": "2026-12-26",
+          "fieldQuestion": "Can a generic lookup match the selected tungsten row when its process field says GMAW/SAW or is unknown?",
+          "finding": "The prior requiredMatch field list leaves GTAW implicit. A literal comparison of that field list still matches unrelated or unknown process inputs. This is a proposed handoff-contract gap, not a deployed-app defect. Require canonical GTAW explicitly before numeric interval membership.",
+          "source": {
+            "url": "https://www.ckworldwide.com/asset/65779b64a92db/CKWW_Form_116_2023_Update_WEB.pdf#page=8",
+            "edition": "CK Worldwide Form116 December2023 cover;12pages;metadata older title retained",
+            "section": "Actual1 TIG guide cover;4 Characteristics of Current Types for Gas Tungsten Arc Welding/DCEN definitions;8 selected3/32in #8cup argon DCEN grouped-family current row",
+            "actualAccess": "OriginalPDFopened;actualsheets1/4/8 visuallyinspectedDecember26. VerifiedTLSdownload200,sourcebinaryhashmatchespriorreview.",
+            "bytes": 1961113,
+            "sha256": "f6a805636665d93f03247785c7f1baff4627ebd8682128d76e25ce673a705229"
+          },
+          "sourceValues": {
+            "process": "GTAW",
+            "family": "ceriated selected subset of grouped source column",
+            "nominalDiameterIn": "3/32",
+            "gas": "Argon",
+            "polarity": "DCEN",
+            "cupNumber": 8,
+            "currentA": [
+              150,
+              250
+            ],
+            "publicationCount": 1,
+            "valueKind": "published unpaired typical current range",
+            "dcepCurrentA": null,
+            "voltageV": null,
+            "gasFlowCfh": null,
+            "position": null,
+            "tipGeometry": null,
+            "travelIpm": null,
+            "equipmentModel": null
+          },
+          "priorRequiredFieldsWitnesses": [
+            {
+              "process": "GMAW",
+              "legacyRequiredFieldsMatch": true,
+              "reviewedResult": "unmatched",
+              "scope": "Contract witness only; not a deployed lookup bug or hidden prior implementation claim."
+            },
+            {
+              "process": "SAW",
+              "legacyRequiredFieldsMatch": true,
+              "reviewedResult": "unmatched",
+              "scope": "Contract witness only; not a deployed lookup bug or hidden prior implementation claim."
+            },
+            {
+              "process": "",
+              "legacyRequiredFieldsMatch": true,
+              "reviewedResult": "unmatched",
+              "scope": "Contract witness only; not a deployed lookup bug or hidden prior implementation claim."
+            },
+            {
+              "process": null,
+              "legacyRequiredFieldsMatch": true,
+              "reviewedResult": "unmatched",
+              "scope": "Contract witness only; not a deployed lookup bug or hidden prior implementation claim."
+            }
+          ],
+          "requiredMatch": {
+            "manufacturer": "CK Worldwide",
+            "family": "ceriated",
+            "nominalDiameterIn": "3/32",
+            "polarity": "DCEN",
+            "gas": "Argon",
+            "cupNumber": 8,
+            "sourceId": "ck-form116-202312-332-dcen-ceriated",
+            "process": "GTAW"
+          },
+          "contractPrecedence": "This additive review completes dcPolarityReview20261225.consumerContract.requiredMatch with required process=GTAW. Earlier contract and28fixtures remain historical, unchanged; integration must use this explicit-process contract. Other exact identity/polarity/gas/cup/source requirements remain. Aliases need a separately documented canonicalization step; this oracle does not silently map TIG,gtaw orGTAW-P.",
+          "proposedOraclePython": "from decimal import Decimal, InvalidOperation\ndef reference(query, requiredMatch):\n    if any(query.get(k) != v for k, v in requiredMatch.items()):\n        return \"unmatched\"\n    unit = query.get(\"currentUnit\")\n    if unit not in (\"A\", \"kA\"):\n        return \"invalid-unit\"\n    try:\n        current = Decimal(str(query.get(\"current\"))) * (1000 if unit == \"kA\" else 1)\n    except (InvalidOperation, ValueError):\n        return \"invalid-current\"\n    if not current.is_finite() or current <= 0:\n        return \"invalid-current\"\n    return \"inside-reference\" if Decimal(150) <= current <= Decimal(250) else \"outside-reference\"\n",
+          "workedChecks": [
+            {
+              "input": "exact process-bound 0.200kA",
+              "expected": "inside-reference",
+              "actual": "inside-reference",
+              "passed": true
+            },
+            {
+              "input": "legacy required-fields witness GMAW",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "input": "new process guard GMAW",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "legacy required-fields witness SAW",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "input": "new process guard SAW",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "legacy required-fields witness ",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "input": "new process guard ",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "legacy required-fields witness None",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "input": "new process guard None",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "missing process",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "explicit unnormalized or different process SMAW",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "explicit unnormalized or different process FCAW-G",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "explicit unnormalized or different process GTAW-P",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "explicit unnormalized or different process TIG",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "explicit unnormalized or different process gtaw",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "unrounded 0.150 kA",
+              "expected": "inside-reference",
+              "actual": "inside-reference",
+              "passed": true
+            },
+            {
+              "input": "unrounded 0.250 kA",
+              "expected": "inside-reference",
+              "actual": "inside-reference",
+              "passed": true
+            },
+            {
+              "input": "unrounded 0.1499999 kA",
+              "expected": "outside-reference",
+              "actual": "outside-reference",
+              "passed": true
+            },
+            {
+              "input": "unrounded 0.2500001 kA",
+              "expected": "outside-reference",
+              "actual": "outside-reference",
+              "passed": true
+            },
+            {
+              "input": "unrounded 200 A",
+              "expected": "inside-reference",
+              "actual": "inside-reference",
+              "passed": true
+            },
+            {
+              "input": "unrounded 0 A",
+              "expected": "invalid-current",
+              "actual": "invalid-current",
+              "passed": true
+            },
+            {
+              "input": "unrounded -1 A",
+              "expected": "invalid-current",
+              "actual": "invalid-current",
+              "passed": true
+            },
+            {
+              "input": "unrounded NaN A",
+              "expected": "invalid-current",
+              "actual": "invalid-current",
+              "passed": true
+            },
+            {
+              "input": "unrounded Infinity A",
+              "expected": "invalid-current",
+              "actual": "invalid-current",
+              "passed": true
+            },
+            {
+              "input": "unrounded  A",
+              "expected": "invalid-current",
+              "actual": "invalid-current",
+              "passed": true
+            },
+            {
+              "input": "unrounded 200 KA",
+              "expected": "invalid-unit",
+              "actual": "invalid-unit",
+              "passed": true
+            },
+            {
+              "input": "retain exact-condition refusal manufacturer=Other",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "retain exact-condition refusal family=zirconiated",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "retain exact-condition refusal nominalDiameterIn=1/8",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "retain exact-condition refusal polarity=DCEP",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "retain exact-condition refusal polarity=None",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "retain exact-condition refusal gas=Helium",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "retain exact-condition refusal cupNumber=6",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "retain exact-condition refusal sourceId=other",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "forum DCEP30A still unmatched",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            },
+            {
+              "input": "GTAW to GMAW to GTAW",
+              "expected": "('inside-reference', 'unmatched', 'inside-reference')",
+              "actual": "('inside-reference', 'unmatched', 'inside-reference')",
+              "passed": true
+            },
+            {
+              "input": "input object unchanged",
+              "expected": "{'manufacturer': 'CK Worldwide', 'family': 'ceriated', 'nominalDiameterIn': '3/32', 'polarity': 'DCEN', 'gas': 'Argon', 'cupNumber': 8, 'sourceId': 'ck-form116-202312-332-dcen-ceriated', 'process': 'GTAW', 'current': '0.200', 'currentUnit': 'kA'}",
+              "actual": "{'manufacturer': 'CK Worldwide', 'family': 'ceriated', 'nominalDiameterIn': '3/32', 'polarity': 'DCEN', 'gas': 'Argon', 'cupNumber': 8, 'sourceId': 'ck-form116-202312-332-dcen-ceriated', 'process': 'GTAW', 'current': '0.200', 'currentUnit': 'kA'}",
+              "passed": true
+            },
+            {
+              "input": "0.200kA exact A",
+              "expected": "200",
+              "actual": "200",
+              "passed": true
+            },
+            {
+              "input": "3/32 exact mm",
+              "expected": "381/160",
+              "actual": "381/160",
+              "passed": true
+            },
+            {
+              "input": "cup8 bore exact mm",
+              "expected": "127/10",
+              "actual": "127/10",
+              "passed": true
+            },
+            {
+              "input": "compare before rounding",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "input": "source physical pages",
+              "expected": "12",
+              "actual": "12",
+              "passed": true
+            },
+            {
+              "input": "same reviewed binary",
+              "expected": "f6a805636665d93f03247785c7f1baff4627ebd8682128d76e25ce673a705229",
+              "actual": "f6a805636665d93f03247785c7f1baff4627ebd8682128d76e25ce673a705229",
+              "passed": true
+            },
+            {
+              "input": "guide cover GTAW/TIG identity",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "input": "p4 GTAW scope",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "input": "embedded executable positive",
+              "expected": "inside-reference",
+              "actual": "inside-reference",
+              "passed": true
+            },
+            {
+              "input": "embedded executable wrong process",
+              "expected": "unmatched",
+              "actual": "unmatched",
+              "passed": true
+            }
+          ],
+          "executedChecks": {
+            "command": "python3 /tmp/ck02-review.py",
+            "passed": 47,
+            "failed": 0,
+            "method": "Independent exact Fraction/Decimal conversion and explicit-process contract matching/refusal fixtures; not app tests."
+          },
+          "community": {
+            "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=3415",
+            "postId": 22946,
+            "contributor": "MinnesotaDave",
+            "displayedDate": "January7,2014 12:04am;timezoneunknown",
+            "accessedOn": "2026-12-26",
+            "reported": "About30A for3/32in tungsten onDCpositive; family/gas/cup unknown. Originalpublicpostreopened.",
+            "independentCheck": "Reported30A DCEP fails the exactGTAW/DCEN/source/family/size/gas/cup condition contract. CKp4 corroborates qualitativepolaritydependence only; p8providesnoDCEPnumericalrange. No fieldpointorstrength/processrecommendationpromoted."
+          },
+          "limits": "No additional current publication/range,average,equipmentsetpoint,WPS,qualification,gasflow,voltage,travel,rotary/duty or tipdefault. Existing2.3/2.4mmconflict/exact2.38125mmconversion remains; no metric-only row selection. No publisherartwork copied. CKp4diagramisconceptual/unnumbered,no scale/BOM/cutdimensions; unrelatedfabricationdrawingnotintroduced.",
+          "consumerHandoff": "Futureofflineindex/WeldingSettingsreferenceconsumer mustrejectwrong/missing/unknownprocessbeforematchingrow, retainallenteredcurrent/conditionvalueswhenprocesschanges,clearonlystalesource/resultselection,andrequirefreshapp-phoneoffline/save/rejectiontests. EquipmentSettingEligible=false andautomaticSetting=falseforinside/outside. No CKnumericconsumercurrentlyverified.",
+          "preservation": "All42fresh-mainrecords/backlog,includingbothreleasedL59records,andcompleteprior223AC/DCrecordretainedevidence. Only knowledge/settings.json changed inresearch. Existing28DCfixturesretainedashistory,notclaimedfreshlyrerun. Sourcevaluesunchanged;strictprocessbindingonly. Submittedresearch,notmerged/live/app-offline-tested;integrationownsrelease.",
+          "proposedOracleSha256": "455898f7dfa447370e8842de838e7e2154f9c63b0fdc6e3ab0cf46284574e9d1",
+          "equipmentSettingEligible": false,
+          "automaticSetting": false,
+          "workedExample": {
+            "inputs": {
+              "manufacturer": "CK Worldwide",
+              "family": "ceriated",
+              "nominalDiameterIn": "3/32",
+              "polarity": "DCEN",
+              "gas": "Argon",
+              "cupNumber": 8,
+              "sourceId": "ck-form116-202312-332-dcen-ceriated",
+              "process": "GTAW",
+              "current": "0.200",
+              "currentUnit": "kA"
+            },
+            "expected": "200A; inside-reference; no equipment authorization",
+            "actual": "200A; inside-reference; no equipment authorization",
+            "passed": true,
+            "processChangedToGMAWExpected": "unmatched",
+            "processChangedToGMAWActual": "unmatched",
+            "currentAfterChange": "0.200kA unchanged"
+          }
+        }
+      },
+      "integrationDcReview20261226": {
+        "roadmapId": "P2-S-14",
+        "relatedRoadmapIds": [
+          "P2-S-12",
+          "P8-002b"
+        ],
+        "scheduledKey": "2026-12-26T03:00-06:00",
+        "verifiedOn": "2026-12-26",
+        "question": "Which source-bound DCEN current reference may a future GTAW tungsten lookup use, and which mismatched process or polarity must remain excluded?",
+        "approved": true,
+        "approvalScope": "Reference-register evidence publication only; no new app/index/Settings numeric consumer, equipment setting or qualification.",
+        "source": {
+          "url": "https://www.ckworldwide.com/asset/65779b64a92db/CKWW_Form_116_2023_Update_WEB.pdf#page=8",
+          "publisher": "CK Worldwide",
+          "edition": "Form116 December2023 printed cover; internal title retains Feb2019 and metadata modified November30,2023",
+          "pages": 12,
+          "inspectedSheets": [
+            1,
+            4,
+            6,
+            8
+          ],
+          "access": "Fresh verified-TLS original PDF download and actual-sheet visual inspection December26,2026",
+          "bytes": 1961113,
+          "sha256": "f6a805636665d93f03247785c7f1baff4627ebd8682128d76e25ce673a705229",
+          "reuse": "Original artwork linked only; redistribution permission unknown. Page4 polarity drawing conceptual, no drawing number, scale, BOM or cut dimensions."
+        },
+        "applicability": {
+          "process": "GTAW",
+          "manufacturer": "CK Worldwide",
+          "family": "ceriated selected subset, not exclusive permission",
+          "nominalDiameterIn": "3/32",
+          "polarity": "DCEN",
+          "gas": "Argon",
+          "cupNumber": 8,
+          "cupInsideDiameterIn": "1/2",
+          "currentA": [
+            150,
+            250
+          ],
+          "kind": "published unpaired typical reference range",
+          "distinctPublications": 1,
+          "average": null,
+          "DCEPcurrentA": null,
+          "voltageV": null,
+          "gasFlow": null,
+          "position": null,
+          "tipGeometry": null,
+          "baseMetal": null,
+          "travelSpeed": null,
+          "equipment": null,
+          "qualification": null
+        },
+        "crossReference": "Latest02 ledger8088354544 supplies explicit process=GTAW precedence over the historical implicit-process contract. Prior17 ledger8078647315 and every original AC/DC field retained. Previous14/15 L59 handoff already published through221/ledger8084679332; both L59 records preserved, no duplicate shipment. Page6 nominal2.4mm/page8 printed2.3mm/exact2.38125mm remain distinct; no metric-only matching. No second publication/average or inferred point pair.",
+        "community": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=3415#p22946",
+          "contributor": "MinnesotaDave",
+          "displayedDate": "January7,2014 12:04am; timezone unknown",
+          "reported": "About30A for3/32in DC-positive tungsten; family/gas/cup unknown.",
+          "check": "Fresh original post read. DCEP30A is unmatched by the selected DCEN contract. CKp4 supports qualitative polarity dependence only; p8 provides no numerical DCEP range. Claim remains unverified field observation and is excluded from guidance/averages."
+        },
+        "checks": [
+          {
+            "input": "exact identity current=0.200 kA",
+            "expected": "inside-reference",
+            "actual": "inside-reference",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=0.150 kA",
+            "expected": "inside-reference",
+            "actual": "inside-reference",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=0.250 kA",
+            "expected": "inside-reference",
+            "actual": "inside-reference",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=0.1499999 kA",
+            "expected": "outside-reference",
+            "actual": "outside-reference",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=0.2500001 kA",
+            "expected": "outside-reference",
+            "actual": "outside-reference",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=200 A",
+            "expected": "inside-reference",
+            "actual": "inside-reference",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=0 A",
+            "expected": "invalid-current",
+            "actual": "invalid-current",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=-1 A",
+            "expected": "invalid-current",
+            "actual": "invalid-current",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=NaN A",
+            "expected": "invalid-current",
+            "actual": "invalid-current",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=Infinity A",
+            "expected": "invalid-current",
+            "actual": "invalid-current",
+            "passed": true
+          },
+          {
+            "input": "exact identity current= A",
+            "expected": "invalid-current",
+            "actual": "invalid-current",
+            "passed": true
+          },
+          {
+            "input": "exact identity current=200 KA",
+            "expected": "invalid-unit",
+            "actual": "invalid-unit",
+            "passed": true
+          },
+          {
+            "input": "condition refusal process=GMAW",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal process=SAW",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal process=GTAW-P",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal process=TIG",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal process=None",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal manufacturer=Other",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal family=zirconiated",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal nominalDiameterIn=1/8",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal polarity=DCEP",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal gas=Helium",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal cupNumber=6",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "condition refusal sourceId=other",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "missing manufacturer",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "missing family",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "missing nominalDiameterIn",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "missing polarity",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "missing gas",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "missing cupNumber",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "missing sourceId",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "missing process",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "GTAW / GMAW / GTAW sequence",
+            "expected": "('inside-reference', 'unmatched', 'inside-reference')",
+            "actual": "('inside-reference', 'unmatched', 'inside-reference')",
+            "passed": true
+          },
+          {
+            "input": "entered input unchanged",
+            "expected": "{'manufacturer': 'CK Worldwide', 'family': 'ceriated', 'nominalDiameterIn': '3/32', 'polarity': 'DCEN', 'gas': 'Argon', 'cupNumber': 8, 'sourceId': 'ck-form116-202312-332-dcen-ceriated', 'process': 'GTAW', 'current': '0.200', 'currentUnit': 'kA'}",
+            "actual": "{'manufacturer': 'CK Worldwide', 'family': 'ceriated', 'nominalDiameterIn': '3/32', 'polarity': 'DCEN', 'gas': 'Argon', 'cupNumber': 8, 'sourceId': 'ck-form116-202312-332-dcen-ceriated', 'process': 'GTAW', 'current': '0.200', 'currentUnit': 'kA'}",
+            "passed": true
+          },
+          {
+            "input": "0.200 kA in A",
+            "expected": "200",
+            "actual": "200",
+            "passed": true
+          },
+          {
+            "input": "3/32 in exact mm",
+            "expected": "381/160",
+            "actual": "381/160",
+            "passed": true
+          },
+          {
+            "input": "#8 cup 1/2in bore exact mm",
+            "expected": "127/10",
+            "actual": "127/10",
+            "passed": true
+          },
+          {
+            "input": "page8 metric label is not exact nominal inch size",
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "input": "page6 metric label is not exact nominal inch size",
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "input": "rounded boundary must not change membership",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "input": "forum DCEP30A refused",
+            "expected": "unmatched",
+            "actual": "unmatched",
+            "passed": true
+          },
+          {
+            "input": "publisher PDF SHA256",
+            "expected": "f6a805636665d93f03247785c7f1baff4627ebd8682128d76e25ce673a705229",
+            "actual": "f6a805636665d93f03247785c7f1baff4627ebd8682128d76e25ce673a705229",
+            "passed": true
+          },
+          {
+            "input": "publisher PDF bytes",
+            "expected": "1961113",
+            "actual": "1961113",
+            "passed": true
+          },
+          {
+            "input": "cover Form116 Dec2023 and TIG identity",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "input": "page4 GTAW current-type scope",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "input": "embedded oracle digest",
+            "expected": "455898f7dfa447370e8842de838e7e2154f9c63b0fdc6e3ab0cf46284574e9d1",
+            "actual": "455898f7dfa447370e8842de838e7e2154f9c63b0fdc6e3ab0cf46284574e9d1",
+            "passed": true
+          }
+        ],
+        "executedChecks": {
+          "command": "python3 /tmp/ck03-review.py",
+          "passed": 46,
+          "failed": 0,
+          "scope": "Fresh independent Fraction/Decimal/source checks and declared cases executed against embedded research oracle; not app tests. Earlier28/47research fixtures retained as history without fresh replay claim."
+        },
+        "dependencies": {
+          "reviewedPR": 223,
+          "reviewedHead": "5d1759a76851c37e2e37b8b7add5e90cb4d21853",
+          "freshMain": "2c9b2418a4206b5e89d333229efb532be2a65982",
+          "mainSettingsBlob": "3a40be08d3a75216cb3765d941ea0fc4b9a6be8e",
+          "reviewedSettingsBlob": "c146a12a8e2735ab51118a303e96e08824b567b9",
+          "comparison": "main/head2ahead0behind; reverse0ahead2behind; settings only. Integrate pending DC/process addition into current main, preserving original CK AC fields and all42settings records/backlog. No other PR serves this same field question."
+        },
+        "consumerHold": "Future08 index /12 WeldingSettings consumer requires explicit process,source,manufacturer,family,size,gas,cup,polarity matching; wrong/missing/unknown condition refusal; current/input/saved-record protection and phone offline tests. No rotary/duty/reverse claim from tungsten current data. Existing app/cachev2.192/2192 unchanged.",
+        "equipmentSettingEligible": false,
+        "automaticSetting": false,
+        "releaseGate": "Candidate source-reviewed only. Final full exact-head Reference/Field logs, refreshed refs/bidirectional comparisons and single expected-head merge, then mainpush/Pages/public-byte evidence required. Final state recorded in issue20 scheduledKey."
       }
     },
     {
