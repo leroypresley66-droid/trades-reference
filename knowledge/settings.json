@@ -41187,7 +41187,652 @@
           "passed": true
         }
       ],
-      "validationMethod": "Python 3 Fraction arithmetic, Decimal half-up rounding, independent visual tuple comparisons and documentary identity/row matching fixtures. No app runtime tests. The initial generic validator rejected array/boolean outcomes; serialized them as exact JSON strings after actual comparisons, preserving numeric equality and explicit results. All prior records and backlog retained."
+      "validationMethod": "Python 3 Fraction arithmetic, Decimal half-up rounding, independent visual tuple comparisons and documentary identity/row matching fixtures. No app runtime tests. The initial generic validator rejected array/boolean outcomes; serialized them as exact JSON strings after actual comparisons, preserving numeric equality and explicit results. All prior records and backlog retained.",
+      "classificationProvenanceReview": {
+        "id": "lincoln-l56-960-c1165-201206-intermix-provenance",
+        "roadmapId": "P2-S-12",
+        "fieldQuestion": "Does the historical H8 label and intermix impact evidence establish H4 or operating settings for the separately published 3/32-in test certificate?",
+        "checkedOn": "2026-12-26",
+        "publication": {
+          "publisher": "The Lincoln Electric Company",
+          "title": "D1.8 Seismic Supplement Welding Manual",
+          "edition": "Publication C1.65, Issue 06/12, confirmed PDF p48 footer; intermix certificate approval dates May 8 and 12, 2010",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/d1b1987c68d043bab385296102443ceb?v=4f9703df#page=41",
+          "section": "PDF/printed p41 of 48, lower manufacturer Annex B intermix CVN source; references AWS D1.8/D1.8M:2005; US products only",
+          "access": "Actual p41 and p48 rendered and visually inspected; publisher copyright stated. Link only; original explanation and selected factual inputs, no image or proprietary full table copied."
+        },
+        "historicalApplicability": {
+          "manufacturer": "Lincoln Electric",
+          "process": "Combined SAW substrate / FCAW-S fill",
+          "rootSubstrateElectrode": "Lincolnweld L-56",
+          "rootSubstrateFlux": "Lincolnweld 960",
+          "rootSubstrateDiameterIn": 0.125,
+          "rootSubstrateReportedClassification": "F7A2-EH11K-H8",
+          "fillElectrodes": [
+            "Innershield NR-233",
+            "Innershield NR-232"
+          ],
+          "fillDiameterIn": 0.078125,
+          "fillReportedClassification": "E71T-8-H16",
+          "polarity": null,
+          "position": null,
+          "currentA": null,
+          "voltageV": null,
+          "wireFeedInMin": null,
+          "travelInMin": null,
+          "ctwdIn": null,
+          "operatingLimits": null,
+          "notes": "The printed values concern mixed deposits, not an L-56/960-only result, and the 2010 document is historical. The test page does not provide an operating range, circuit details or full procedural variables. No present code or qualification decision is established."
+        },
+        "historicalImpactObservations": [
+          {
+            "fill": "NR-233",
+            "temperatureF": 0,
+            "temperatureCReported": -18,
+            "fillDiameterIn": 0.078125,
+            "fillClassification": "E71T-8-H16",
+            "specimenEnergyFtLbf": [
+              47,
+              48,
+              49
+            ],
+            "publishedMeanFtLbf": 48,
+            "specimenEnergyJ": [
+              64,
+              65,
+              66
+            ],
+            "publishedMeanJ": 65
+          },
+          {
+            "fill": "NR-233",
+            "temperatureF": 70,
+            "temperatureCReported": 20,
+            "fillDiameterIn": 0.078125,
+            "fillClassification": "E71T-8-H16",
+            "specimenEnergyFtLbf": [
+              73,
+              78,
+              79
+            ],
+            "publishedMeanFtLbf": 77,
+            "specimenEnergyJ": [
+              99,
+              106,
+              107
+            ],
+            "publishedMeanJ": 104
+          },
+          {
+            "fill": "NR-232",
+            "temperatureF": 0,
+            "temperatureCReported": -18,
+            "fillDiameterIn": 0.078125,
+            "fillClassification": "E71T-8-H16",
+            "specimenEnergyFtLbf": [
+              53,
+              57,
+              61
+            ],
+            "publishedMeanFtLbf": 57,
+            "specimenEnergyJ": [
+              72,
+              77,
+              83
+            ],
+            "publishedMeanJ": 77
+          },
+          {
+            "fill": "NR-232",
+            "temperatureF": 70,
+            "temperatureCReported": 20,
+            "fillDiameterIn": 0.078125,
+            "fillClassification": "E71T-8-H16",
+            "specimenEnergyFtLbf": [
+              89,
+              95,
+              100
+            ],
+            "publishedMeanFtLbf": 95,
+            "specimenEnergyJ": [
+              121,
+              129,
+              136
+            ],
+            "publishedMeanJ": 129
+          }
+        ],
+        "catalogComparison": {
+          "publisher": "The Lincoln Electric Company",
+          "edition": "C1.10 Issue 10/23",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=223",
+          "section": "PDF p223 / E-14, L-56 as-welded AWS test result; visually rechecked this run",
+          "reportedPairClassification": "F7A2-EH11K-H4",
+          "publishedImpactFtLbf": 48,
+          "temperatureF": -20,
+          "publishedImpactJ": 65,
+          "temperatureC": -29,
+          "testDiameterIn": null,
+          "polarity": null,
+          "scope": "Separate catalog AWS test result; the impact row has no printed diameter, polarity or added fill electrode. The repeated value 48 ft-lbf at a different temperature is not the same test."
+        },
+        "certificateComparison": {
+          "publicationId": "lincoln-56320-5-20250227",
+          "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/27933103962d446b806d97b40ac1c078?v=9b41e79d#page=1",
+          "section": "p1 results and lot statements; publisher text re-read this run",
+          "testDiameterIn": 0.09375,
+          "polarity": "DCEP",
+          "pairHydrogenClassification": null,
+          "scope": "The 2025 certificate reports A5.01 flux F2 and electrode S4 lot classes but no H4 or H8 pairing classification. Do not resolve the historical and modern classifications by choosing one for the 2025 lot. Do not infer a hydrogen measurement or reason for the differing suffix."
+        },
+        "corroboration": {
+          "publisher": "NIST",
+          "edition": "SP 811, 2008, Appendix B.9 Energy",
+          "sourceUrl": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9",
+          "section": "Energy, foot pound-force to joule factor 1.355818; actual entry read",
+          "factorJPerFtLbf": 1.355818,
+          "method": "Three reported specimen values in each unit averaged independently using exact rational arithmetic and rounded to a whole unit. For each paired printed energy, assess intersection of ±0.5-unit rounding intervals after applying the factor; agreement is compatible with rounding, not proof of original lab precision."
+        },
+        "limits": "Keep H8 and H4 as publication-specific provenance, not conflicting numerical endpoints to average; source conditions not comparable. No hydrogen values inferred. No code clause, qualification, intermix acceptance, WPS, equipment setting or current production approval asserted. No numerical operating ranges or new guidance.",
+        "handoff": "Consumables Index may display distinct source labels (historical intermix vs catalog classification vs 2025 certificate) without treating H4/H8 as lot properties. Welding Settings must not select intermix CVN values or transfer 1/8-in data to 3/32-in operating inputs. Keep the existing two 2025 observations unchanged, reference only; no auto-fill, averaging, interpolation, qualification or rotary/duty guidance.",
+        "workedTests": [
+          {
+            "description": "NR-233 at 0 F three printed specimens average, ft-lbf",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "values": [
+                47,
+                48,
+                49
+              ],
+              "unit": "ft-lbf",
+              "exactMean": "48"
+            },
+            "expected": 48,
+            "actual": 48,
+            "passed": true
+          },
+          {
+            "description": "NR-233 at 0 F three printed specimens average, J",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "values": [
+                64,
+                65,
+                66
+              ],
+              "unit": "J",
+              "exactMean": "65"
+            },
+            "expected": 65,
+            "actual": 65,
+            "passed": true
+          },
+          {
+            "description": "NR-233 0 F printed impact pair 1 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "ftLbf": 47,
+              "J": 64,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-233 0 F printed impact pair 2 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "ftLbf": 48,
+              "J": 65,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-233 0 F printed impact pair 3 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "ftLbf": 49,
+              "J": 66,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-233 0 F printed impact pair 4 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "ftLbf": 48,
+              "J": 65,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-233 at 70 F three printed specimens average, ft-lbf",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "values": [
+                73,
+                78,
+                79
+              ],
+              "unit": "ft-lbf",
+              "exactMean": "230/3"
+            },
+            "expected": 77,
+            "actual": 77,
+            "passed": true
+          },
+          {
+            "description": "NR-233 at 70 F three printed specimens average, J",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "values": [
+                99,
+                106,
+                107
+              ],
+              "unit": "J",
+              "exactMean": "104"
+            },
+            "expected": 104,
+            "actual": 104,
+            "passed": true
+          },
+          {
+            "description": "NR-233 70 F printed impact pair 1 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "ftLbf": 73,
+              "J": 99,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-233 70 F printed impact pair 2 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "ftLbf": 78,
+              "J": 106,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-233 70 F printed impact pair 3 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "ftLbf": 79,
+              "J": 107,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-233 70 F printed impact pair 4 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-233",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "ftLbf": 77,
+              "J": 104,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-232 at 0 F three printed specimens average, ft-lbf",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "values": [
+                53,
+                57,
+                61
+              ],
+              "unit": "ft-lbf",
+              "exactMean": "57"
+            },
+            "expected": 57,
+            "actual": 57,
+            "passed": true
+          },
+          {
+            "description": "NR-232 at 0 F three printed specimens average, J",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "values": [
+                72,
+                77,
+                83
+              ],
+              "unit": "J",
+              "exactMean": "232/3"
+            },
+            "expected": 77,
+            "actual": 77,
+            "passed": true
+          },
+          {
+            "description": "NR-232 0 F printed impact pair 1 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "ftLbf": 53,
+              "J": 72,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-232 0 F printed impact pair 2 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "ftLbf": 57,
+              "J": 77,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-232 0 F printed impact pair 3 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "ftLbf": 61,
+              "J": 83,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-232 0 F printed impact pair 4 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 0,
+              "temperatureCReported": -18,
+              "ftLbf": 57,
+              "J": 77,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-232 at 70 F three printed specimens average, ft-lbf",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "values": [
+                89,
+                95,
+                100
+              ],
+              "unit": "ft-lbf",
+              "exactMean": "284/3"
+            },
+            "expected": 95,
+            "actual": 95,
+            "passed": true
+          },
+          {
+            "description": "NR-232 at 70 F three printed specimens average, J",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "values": [
+                121,
+                129,
+                136
+              ],
+              "unit": "J",
+              "exactMean": "386/3"
+            },
+            "expected": 129,
+            "actual": 129,
+            "passed": true
+          },
+          {
+            "description": "NR-232 70 F printed impact pair 1 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "ftLbf": 89,
+              "J": 121,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-232 70 F printed impact pair 2 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "ftLbf": 95,
+              "J": 129,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-232 70 F printed impact pair 3 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "ftLbf": 100,
+              "J": 136,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "NR-232 70 F printed impact pair 4 compatible with independent whole-unit rounding (4 = published mean)",
+            "input": {
+              "fill": "NR-232",
+              "temperatureF": 70,
+              "temperatureCReported": 20,
+              "ftLbf": 95,
+              "J": 129,
+              "JPerFtLbf": 1.355818
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Catalog L-56/960 published 48 ft-lbf and 65 J compatible at printed precision",
+            "input": {
+              "ftLbf": 48,
+              "J": 65
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical 1/8 and certificate 3/32 are not same nominal size",
+            "input": {
+              "historicalIn": "1/8",
+              "certificateIn": "3/32"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Historical and catalog reported classifications are distinct strings",
+            "input": {
+              "historical": "F7A2-EH11K-H8",
+              "catalog": "F7A2-EH11K-H4"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Same printed 48 ft-lbf at historical 0 F and catalog -20 F cannot match conditions",
+            "input": {
+              "historicalF": 0,
+              "catalogF": -20
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Only 56320-5 is the exact 3/32 DCEP documentary operating-point source",
+            "input": {
+              "evidence": [
+                {
+                  "publication": "C1.65 issue 06/12 p41 May 2010 test",
+                  "wire": "Lincolnweld L-56",
+                  "flux": "Lincolnweld 960",
+                  "diameterIn": 0.125,
+                  "kind": "intermix impact test",
+                  "polarity": null,
+                  "fill": "NR-233 or NR-232",
+                  "classification": "F7A2-EH11K-H8",
+                  "range": null
+                },
+                {
+                  "publication": "C1.10 issue 10/23 E-14",
+                  "wire": "Lincolnweld L-56",
+                  "flux": "Lincolnweld 960",
+                  "diameterIn": null,
+                  "kind": "as-welded AWS test result",
+                  "polarity": null,
+                  "fill": null,
+                  "classification": "F7A2-EH11K-H4",
+                  "range": null
+                },
+                {
+                  "publication": "56320-5 2025-02-27 p1",
+                  "wire": "Lincolnweld L-56",
+                  "flux": "Lincolnweld 960",
+                  "diameterIn": 0.09375,
+                  "kind": "coupon operating observations",
+                  "polarity": "DCEP",
+                  "fill": null,
+                  "classification": null,
+                  "range": null
+                }
+              ]
+            },
+            "expected": "[\"56320-5 2025-02-27 p1\"]",
+            "actual": "[\"56320-5 2025-02-27 p1\"]",
+            "passed": true
+          },
+          {
+            "description": "No comparable published operating ranges or H-classification claim sourced from 56320-5",
+            "input": {
+              "evidence": [
+                {
+                  "publication": "C1.65 issue 06/12 p41 May 2010 test",
+                  "wire": "Lincolnweld L-56",
+                  "flux": "Lincolnweld 960",
+                  "diameterIn": 0.125,
+                  "kind": "intermix impact test",
+                  "polarity": null,
+                  "fill": "NR-233 or NR-232",
+                  "classification": "F7A2-EH11K-H8",
+                  "range": null
+                },
+                {
+                  "publication": "C1.10 issue 10/23 E-14",
+                  "wire": "Lincolnweld L-56",
+                  "flux": "Lincolnweld 960",
+                  "diameterIn": null,
+                  "kind": "as-welded AWS test result",
+                  "polarity": null,
+                  "fill": null,
+                  "classification": "F7A2-EH11K-H4",
+                  "range": null
+                },
+                {
+                  "publication": "56320-5 2025-02-27 p1",
+                  "wire": "Lincolnweld L-56",
+                  "flux": "Lincolnweld 960",
+                  "diameterIn": 0.09375,
+                  "kind": "coupon operating observations",
+                  "polarity": "DCEP",
+                  "fill": null,
+                  "classification": null,
+                  "range": null
+                }
+              ]
+            },
+            "expected": "[0,null]",
+            "actual": "[0,null]",
+            "passed": true
+          }
+        ],
+        "validationMethod": "Executed Python Fraction, Decimal ROUND_HALF_UP, interval intersection and documentary matching fixtures; not app behavior or a new code compliance determination."
+      }
     }
   ],
   "backlog": [
