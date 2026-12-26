@@ -2316,6 +2316,594 @@
         "preservation": "Only existing stable record updated from PR128 on currentmain; preserve19mainrecords/emptybacklog,37earliercases/reviews, drawingBOM/labels/sourceaccess limits. No app/control/cache/user-record changes.",
         "intendedConsumer": "Read-only fabrication training/reference and future per-end evidence review. Existing app has cut-end save tests, but this research does not claim implementation of record binding or test those flows. Integration must verify job/spool/piece/end/source mapping and exact-vs-tape values offline with saved-record preservation.",
         "state": "Submitted research correction; not merged/live/offline-tested."
+      },
+      "tapeConflictReview20261226": {
+        "roadmapId": "P3-F-07",
+        "relatedRoadmapId": "P4-F-08",
+        "verifiedOn": "2026-12-26",
+        "purpose": "depth",
+        "topicFamily": "spool drawing dimensions and tape-display accuracy",
+        "fieldQuestion": "Can equal rounded tape displays conceal conflicting fractional/decimal drawing dimensions?",
+        "source": {
+          "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+          "publisher": "Fisheries and Marine Institute, Memorial University of Newfoundland",
+          "drawing": "PS-036-B-12",
+          "revision": "0",
+          "dateAsPrinted": "11/05/07; date order not established",
+          "job": "B401",
+          "spool": "B-12",
+          "sheet": "1 of 1",
+          "pdfPage": 12,
+          "pdfPages": 19,
+          "actualAccess": "Original publisher PDF and actual sheet 12 visually inspected December 26: ISO, plan, sections A-A/B-B, BOM, title block and blank approval field.",
+          "units": "ft/in and bracketed decimal inch labels",
+          "scale": "N.T.S.",
+          "bytes": 1112966,
+          "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+          "reuse": "Public source link only; redistribution permission unverified. No source artwork copied."
+        },
+        "drawingAudit": [
+          {
+            "location": "plan long span/item03",
+            "fractionLabel": "9ft11 3/4in",
+            "fractionLabelExactIn": "119.75",
+            "bracketLabelIn": "119.77",
+            "differenceIn": "0.02",
+            "differenceMm": "0.508",
+            "displayIncrementIn": "1/16",
+            "displayRule": "nearest,positive half-up; illustrative only,notjobtolerance",
+            "fractionTapeIn": "119.75",
+            "decimalTapeIn": "119.75",
+            "sameTapeReading": true,
+            "state": "source discrepancy",
+            "productionCutIn": null
+          },
+          {
+            "location": "plan upper horizontal",
+            "fractionLabel": "1ft10 1/2in",
+            "fractionLabelExactIn": "22.5",
+            "bracketLabelIn": "22.60",
+            "differenceIn": "0.10",
+            "differenceMm": "2.54",
+            "displayIncrementIn": "1/16",
+            "displayRule": "nearest,positive half-up; illustrative only,notjobtolerance",
+            "fractionTapeIn": "22.5",
+            "decimalTapeIn": "22.625",
+            "sameTapeReading": false,
+            "state": "source discrepancy",
+            "productionCutIn": null
+          },
+          {
+            "location": "plan lower horizontal",
+            "fractionLabel": "1ft11 1/2in",
+            "fractionLabelExactIn": "23.5",
+            "bracketLabelIn": "23.61",
+            "differenceIn": "0.11",
+            "differenceMm": "2.794",
+            "displayIncrementIn": "1/16",
+            "displayRule": "nearest,positive half-up; illustrative only,notjobtolerance",
+            "fractionTapeIn": "23.5",
+            "decimalTapeIn": "23.625",
+            "sameTapeReading": false,
+            "state": "source discrepancy",
+            "productionCutIn": null
+          },
+          {
+            "location": "section B-B vertical",
+            "fractionLabel": "3ft8 3/4in",
+            "fractionLabelExactIn": "44.75",
+            "bracketLabelIn": "44.76",
+            "differenceIn": "0.01",
+            "differenceMm": "0.254",
+            "displayIncrementIn": "1/16",
+            "displayRule": "nearest,positive half-up; illustrative only,notjobtolerance",
+            "fractionTapeIn": "44.75",
+            "decimalTapeIn": "44.75",
+            "sameTapeReading": true,
+            "state": "source discrepancy",
+            "productionCutIn": null
+          }
+        ],
+        "finding": "At a 1/16-inch display increment, the long-span pair 119.75/119.77 and vertical pair 44.75/44.76 each produce identical tape readings while their source discrepancies remain. Upper and lower plan horizontal pairs differ by 0.10 and 0.11 inch. No value is averaged, preferred, corrected or released as a production cut. Drawing-owner intent and tolerance remain unknown.",
+        "sourceQuantityCheck": "The actual sheet/BOM and an independent ISO trace agree: four 3-inch schedule 80 pipe pieces B-12-01 through 04, three 90-degree butt-weld elbows (item 05), and two raised-face slip-on flanges (item 06). Part quantities are separate from interfaces, weld counts and completed work.",
+        "unitCorroboration": {
+          "url": "https://www.nist.gov/pml/owm/si-units-length",
+          "edition": "NIST page updated September 19, 2025; accessed December 26",
+          "section": "FAQ: When did the metric redefinition of the inch occur?",
+          "finding": "Exact 25.4 mm/in independently read; this conversion does not establish drawing tolerance or the controlling dimension."
+        },
+        "method": "Compare original full-precision labels before rounding. Retain exact differences, original unit labels, tape increment, rounding convention and discrepancy state independently. Equal tape readings cannot clear source disagreement. A display increment is neither an allowed cut error nor an instrument-uncertainty estimate.",
+        "proposedOraclePython": "from fractions import Fraction\ndef source_pair(fraction_label_in, decimal_label_in, increment_in):\n    try:\n        a,b,h=[Fraction(str(x)) for x in (fraction_label_in,decimal_label_in,increment_in)]\n    except (ValueError,ZeroDivisionError):return {'state':'unresolved input','productionCutIn':None}\n    if a<=0 or b<=0 or h<=0:return {'state':'unresolved input','productionCutIn':None}\n    def tape(x):\n        y=x/h\n        return ((2*y.numerator+y.denominator)//(2*y.denominator))*h\n    exact_difference=b-a\n    return {'state':'source discrepancy' if exact_difference else 'source labels agree only',\n            'exactDifferenceIn':str(exact_difference),'exactDifferenceMm':str(exact_difference*Fraction('25.4')),\n            'fractionTapeIn':str(tape(a)),'decimalTapeIn':str(tape(b)),\n            'sameTapeReading':tape(a)==tape(b),'productionCutIn':None}\n",
+        "oracleSha256": "74cbd72f03ddfaedcce2578015577df20048e2907759717a43e0f92bdd6dc6a2",
+        "execution": {
+          "command": "python3 /tmp/b12-07.py",
+          "passed": 45,
+          "failed": 0,
+          "cases": [
+            {
+              "name": "plan long span/item03 exact delta",
+              "input": [
+                "119.75",
+                "119.77"
+              ],
+              "expected": "1/50",
+              "actual": "1/50",
+              "passed": true
+            },
+            {
+              "name": "plan long span/item03 mm delta",
+              "input": [
+                "0.02",
+                "25.4mm/in"
+              ],
+              "expected": "127/250",
+              "actual": "127/250",
+              "passed": true
+            },
+            {
+              "name": "plan long span/item03 fractional tape",
+              "input": [
+                "119.75",
+                "1/16"
+              ],
+              "expected": "479/4",
+              "actual": "479/4",
+              "passed": true
+            },
+            {
+              "name": "plan long span/item03 decimal tape",
+              "input": [
+                "119.77",
+                "1/16"
+              ],
+              "expected": "479/4",
+              "actual": "479/4",
+              "passed": true
+            },
+            {
+              "name": "plan long span/item03 discrepancy survives tape",
+              "input": [
+                "119.75",
+                "119.77",
+                "1/16"
+              ],
+              "expected": "source discrepancy",
+              "actual": "source discrepancy",
+              "passed": true
+            },
+            {
+              "name": "plan long span/item03 production cut held",
+              "input": [
+                "119.75",
+                "119.77"
+              ],
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "plan upper horizontal exact delta",
+              "input": [
+                "22.5",
+                "22.60"
+              ],
+              "expected": "1/10",
+              "actual": "1/10",
+              "passed": true
+            },
+            {
+              "name": "plan upper horizontal mm delta",
+              "input": [
+                "0.10",
+                "25.4mm/in"
+              ],
+              "expected": "127/50",
+              "actual": "127/50",
+              "passed": true
+            },
+            {
+              "name": "plan upper horizontal fractional tape",
+              "input": [
+                "22.5",
+                "1/16"
+              ],
+              "expected": "45/2",
+              "actual": "45/2",
+              "passed": true
+            },
+            {
+              "name": "plan upper horizontal decimal tape",
+              "input": [
+                "22.60",
+                "1/16"
+              ],
+              "expected": "181/8",
+              "actual": "181/8",
+              "passed": true
+            },
+            {
+              "name": "plan upper horizontal discrepancy survives tape",
+              "input": [
+                "22.5",
+                "22.60",
+                "1/16"
+              ],
+              "expected": "source discrepancy",
+              "actual": "source discrepancy",
+              "passed": true
+            },
+            {
+              "name": "plan upper horizontal production cut held",
+              "input": [
+                "22.5",
+                "22.60"
+              ],
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "plan lower horizontal exact delta",
+              "input": [
+                "23.5",
+                "23.61"
+              ],
+              "expected": "11/100",
+              "actual": "11/100",
+              "passed": true
+            },
+            {
+              "name": "plan lower horizontal mm delta",
+              "input": [
+                "0.11",
+                "25.4mm/in"
+              ],
+              "expected": "1397/500",
+              "actual": "1397/500",
+              "passed": true
+            },
+            {
+              "name": "plan lower horizontal fractional tape",
+              "input": [
+                "23.5",
+                "1/16"
+              ],
+              "expected": "47/2",
+              "actual": "47/2",
+              "passed": true
+            },
+            {
+              "name": "plan lower horizontal decimal tape",
+              "input": [
+                "23.61",
+                "1/16"
+              ],
+              "expected": "189/8",
+              "actual": "189/8",
+              "passed": true
+            },
+            {
+              "name": "plan lower horizontal discrepancy survives tape",
+              "input": [
+                "23.5",
+                "23.61",
+                "1/16"
+              ],
+              "expected": "source discrepancy",
+              "actual": "source discrepancy",
+              "passed": true
+            },
+            {
+              "name": "plan lower horizontal production cut held",
+              "input": [
+                "23.5",
+                "23.61"
+              ],
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "section B-B vertical exact delta",
+              "input": [
+                "44.75",
+                "44.76"
+              ],
+              "expected": "1/100",
+              "actual": "1/100",
+              "passed": true
+            },
+            {
+              "name": "section B-B vertical mm delta",
+              "input": [
+                "0.01",
+                "25.4mm/in"
+              ],
+              "expected": "127/500",
+              "actual": "127/500",
+              "passed": true
+            },
+            {
+              "name": "section B-B vertical fractional tape",
+              "input": [
+                "44.75",
+                "1/16"
+              ],
+              "expected": "179/4",
+              "actual": "179/4",
+              "passed": true
+            },
+            {
+              "name": "section B-B vertical decimal tape",
+              "input": [
+                "44.76",
+                "1/16"
+              ],
+              "expected": "179/4",
+              "actual": "179/4",
+              "passed": true
+            },
+            {
+              "name": "section B-B vertical discrepancy survives tape",
+              "input": [
+                "44.75",
+                "44.76",
+                "1/16"
+              ],
+              "expected": "source discrepancy",
+              "actual": "source discrepancy",
+              "passed": true
+            },
+            {
+              "name": "section B-B vertical production cut held",
+              "input": [
+                "44.75",
+                "44.76"
+              ],
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "9ft11 3/4 exact",
+              "input": "9*12+11+3/4",
+              "expected": "479/4",
+              "actual": "479/4",
+              "passed": true
+            },
+            {
+              "name": "1ft10 1/2 exact",
+              "input": "12+10+1/2",
+              "expected": "45/2",
+              "actual": "45/2",
+              "passed": true
+            },
+            {
+              "name": "1ft11 1/2 exact",
+              "input": "12+11+1/2",
+              "expected": "47/2",
+              "actual": "47/2",
+              "passed": true
+            },
+            {
+              "name": "3ft8 3/4 exact",
+              "input": "3*12+8+3/4",
+              "expected": "179/4",
+              "actual": "179/4",
+              "passed": true
+            },
+            {
+              "name": "long span same display 1/16",
+              "input": [
+                119.75,
+                119.77,
+                "1/16"
+              ],
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "long span same display 1/32",
+              "input": [
+                119.75,
+                119.77,
+                "1/32"
+              ],
+              "expected": "False",
+              "actual": "False",
+              "passed": true
+            },
+            {
+              "name": "long span same display 1/64",
+              "input": [
+                119.75,
+                119.77,
+                "1/64"
+              ],
+              "expected": "False",
+              "actual": "False",
+              "passed": true
+            },
+            {
+              "name": "vertical span same display 1/16",
+              "input": [
+                44.75,
+                44.76,
+                "1/16"
+              ],
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "vertical span same display 1/32",
+              "input": [
+                44.75,
+                44.76,
+                "1/32"
+              ],
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "vertical span same display 1/64",
+              "input": [
+                44.75,
+                44.76,
+                "1/64"
+              ],
+              "expected": "False",
+              "actual": "False",
+              "passed": true
+            },
+            {
+              "name": "two source conflicts hidden at1/16",
+              "input": "four actual printed label pairs",
+              "expected": "2",
+              "actual": "2",
+              "passed": true
+            },
+            {
+              "name": "consistent labels do not release cut",
+              "input": "identical labels,actual cut datum stillunknown",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "invalid source input [None, '119.77', '1/16']",
+              "input": [
+                null,
+                "119.77",
+                "1/16"
+              ],
+              "expected": "unresolved input",
+              "actual": "unresolved input",
+              "passed": true
+            },
+            {
+              "name": "invalid source input ['NaN', '119.77', '1/16']",
+              "input": [
+                "NaN",
+                "119.77",
+                "1/16"
+              ],
+              "expected": "unresolved input",
+              "actual": "unresolved input",
+              "passed": true
+            },
+            {
+              "name": "invalid source input ['119.75', '119.77', '0']",
+              "input": [
+                "119.75",
+                "119.77",
+                "0"
+              ],
+              "expected": "unresolved input",
+              "actual": "unresolved input",
+              "passed": true
+            },
+            {
+              "name": "invalid source input ['119.75', '119.77', '-1']",
+              "input": [
+                "119.75",
+                "119.77",
+                "-1"
+              ],
+              "expected": "unresolved input",
+              "actual": "unresolved input",
+              "passed": true
+            },
+            {
+              "name": "invalid source input [True, '119.77', '1/16']",
+              "input": [
+                true,
+                "119.77",
+                "1/16"
+              ],
+              "expected": "unresolved input",
+              "actual": "unresolved input",
+              "passed": true
+            },
+            {
+              "name": "drawing pipe quantities",
+              "input": [
+                "06",
+                "01",
+                "05",
+                "02",
+                "05",
+                "03",
+                "05",
+                "04",
+                "06"
+              ],
+              "expected": "4",
+              "actual": "4",
+              "passed": true
+            },
+            {
+              "name": "drawing elbows",
+              "input": [
+                "06",
+                "01",
+                "05",
+                "02",
+                "05",
+                "03",
+                "05",
+                "04",
+                "06"
+              ],
+              "expected": "3",
+              "actual": "3",
+              "passed": true
+            },
+            {
+              "name": "drawing flanges",
+              "input": [
+                "06",
+                "01",
+                "05",
+                "02",
+                "05",
+                "03",
+                "05",
+                "04",
+                "06"
+              ],
+              "expected": "2",
+              "actual": "2",
+              "passed": true
+            },
+            {
+              "name": "same publisher PDF",
+              "input": "fresh TLS publisher download",
+              "expected": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+              "actual": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+              "passed": true
+            }
+          ],
+          "historicalFixtures": "EarlierB12cut/end-bindingfixturesremainhistory,notclaimedfreshlyreplayed."
+        },
+        "originalFieldChecklist": [
+          "Match job B401, spool B-12, drawing PS-036-B-12 revision 0, and the actual piece and physical ends.",
+          "Keep fractional and decimal source labels with their physical extension planes. List unresolved pairs before displaying tape fractions.",
+          "Show exact source values, their difference and rounded tape readings separately. Equal displays do not resolve a source conflict.",
+          "Obtain controlled drawing, datum, component takeoff, gap, allowance and tolerance confirmation before releasing a cut. Keep blank approval and N.T.S. visible."
+        ],
+        "missingEvidence": "Controlling labels, physical extension-plane datums, matching fitting-lot dimensions, actual joint gaps, kerf, trim, allowances, job tolerance and controlled approval remain unknown. The BOM has no final pipe-blank length column. The half-inch flange insertion note belongs to that illustrated detail. No universal allowance, production cut, qualification or pressure acceptance is established.",
+        "communityAccess": {
+          "url": "https://www.reddit.com/r/pipefitter/comments/1ov8qgq",
+          "attempts": 2,
+          "actualError": "Web open returned URL not accessible on the initial attempt and one retry.",
+          "treatment": "The earlier register report about visualizing isometrics remains a historical lead, not newly verified. No forum angle, photograph, tolerance or cut value was promoted.",
+          "nextAction": "Reopen the original post before adopting further field details. This review uses publisher drawing facts and original calculation fixtures."
+        },
+        "preservation": "All 18 main fabrication records and backlog are preserved; the 17 other records and every earlier B-12 field and test remain unchanged. Only tapeConflictReview20261226 is added. No app, control, cache or user-storage edits.",
+        "readiness": "Submitted research only; not merged, live or tested through the app offline. Future Formulas & Reference, fitting-takeoff and spool-cut-sheet consumers must preserve source discrepancies despite tape rounding and pass phone offline, save and rejection tests. Integration must independently review the source and both full exact-head CI logs before an expected-head release."
       }
     },
     {
