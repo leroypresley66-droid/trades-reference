@@ -40448,6 +40448,332 @@
         "historicalChecks": "47 prior worked tests preserved; not represented as freshly replayed.",
         "preservation": "Every original 226 field and every pre-existing main record and backlog unchanged. Only additive scoped review and integration control evidence. App and cache unchanged; no new calculator consumer."
       }
+    },
+    {
+      "id": "miller-weldcraft-a150-modular-head-duty-ay360-202309",
+      "roadmapId": "P2-S-07",
+      "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/spec-sheet/PIM/f6c6fe-ay36-0.pdf#page=3",
+      "edition": "Miller Electric Mfg. LLC, Weldcraft Modular Series, Index AY/36.0, issued September 2023; 8 PDF pages",
+      "section": "PDF p1 Quick Specs, p2 A-150 Modular Series and Torch Packages, p3 Torch Heads (A-150 Modular column, 60% footnote); rendered pages 1–3 visually inspected 2026-12-26.",
+      "accessedOn": "2026-12-26",
+      "verifiedOn": "2026-12-26",
+      "verificationStatus": "independently validated",
+      "topicFamily": "Manual GTAW accessory and installed-head duty ratings",
+      "process": "GTAW",
+      "product": "Miller Weldcraft A-150 Modular WP-150-12-R",
+      "applicability": "Exact air-cooled WP-150-12-R rubber one-piece 12.5 ft torch package, as supplied with 9-70 and 1726 heads. Only these two supplied head identities are in scope. Source specifies DC or AC, not DC polarity or AC balance/frequency/waveform. No assumption that a conventional WP-17, another package, another manufacturer, a modified assembly or a water-cooled torch is equivalent. Source rating is distinct from power source capability.",
+      "units": {
+        "current": "A",
+        "duty": "percent of 10 min",
+        "duration": "s",
+        "electrode": "nominal in; source-printed mm retained",
+        "cableLength": "ft",
+        "headAngle": "degrees",
+        "travel": "in/min (training only)"
+      },
+      "conditions": {
+        "package": "WP-150-12-R",
+        "body": "150TB",
+        "cableFt": 12.5,
+        "cableType": "one-piece rubber",
+        "cooling": "air",
+        "suppliedHeads": [
+          "1726",
+          "9-70"
+        ],
+        "suppliedElements": [
+          "150CE",
+          "150SE"
+        ],
+        "position": null,
+        "gas": null,
+        "gasFlowCfh": null,
+        "baseMaterial": null,
+        "filler": null,
+        "dcPolarity": null,
+        "acBalance": null,
+        "acFrequencyHz": null,
+        "waveform": null,
+        "ambientF": null,
+        "testProtocol": null,
+        "voltageV": null
+      },
+      "seriesSummary": {
+        "pages": [
+          1,
+          2
+        ],
+        "dcA": 150,
+        "acA": 105,
+        "dutyPct": 60,
+        "electrodeInNominal": [
+          ".020",
+          "1/8"
+        ],
+        "electrodeMmPrinted": [
+          0.5,
+          3.2
+        ]
+      },
+      "headRatings": [
+        {
+          "head": "9-70",
+          "angleDeg": 70,
+          "dcA": 125,
+          "acA": 100,
+          "dutyPct": 60,
+          "electrodeInNominal": [
+            ".020",
+            "1/8"
+          ],
+          "electrodeMmPrinted": [
+            0.5,
+            3.2
+          ]
+        },
+        {
+          "head": "1726",
+          "angleDeg": 70,
+          "dcA": 150,
+          "acA": 115,
+          "dutyPct": 60,
+          "electrodeInNominal": [
+            ".020",
+            "5/32"
+          ],
+          "electrodeMmPrinted": [
+            0.5,
+            4.0
+          ]
+        }
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.millerwelds.com/en-US/accessories-consumables/weldcraft-tig-torches/specialty-torches/weldcraft-a-150-modular-m00499/weldcraft-a-150-modular-rubber-torch-package-12-5-ft-3-8-m-wp-150-12-r",
+          "edition": "undated current US product page, accessed 2026-12-26",
+          "section": "What’s Included; A-150 Modular Torch Heads",
+          "verified": "Exact WP-150-12-R includes 1726 and 9-70; both head rows match the 2023 sheet; web head table does not itself provide 60% footnote."
+        },
+        {
+          "sourceUrl": "https://www.millerwelds.com/en-us/resources/knowledge-hub/tig-welding/filler-metal-equipment-setup/factors-to-consider-before-making-your-purchase-of-a-mig-gun-or-tig-torch",
+          "edition": "Apr 26, 2026",
+          "section": "Duty cycle",
+          "verified": "Miller defines torch duty fraction over a ten-minute period; used for time arithmetic only. Does not provide a specific A-150 thermal model or test protocol."
+        }
+      ],
+      "conflicts": [
+        {
+          "parameter": "1726 AC rating",
+          "series105A": 105,
+          "head115A": 115,
+          "source": "AY/36.0 pp1–2 vs p3; current US product head table agrees with p3",
+          "disposition": "Keep both printed values, do not calculate/apply an AC limit or time schedule for 1726 until Miller clarifies applicability; do not average."
+        },
+        {
+          "parameter": "1726 electrode size ceiling",
+          "seriesIn": "1/8",
+          "headIn": "5/32",
+          "source": "AY/36.0 pp1–2 vs p3; US product head table agrees with p3",
+          "disposition": "Distinct nominal scope, not an inferred expanded assembly limit. Hold above 1/8 in pending manufacturer clarification."
+        }
+      ],
+      "fieldLead": {
+        "sourceUrl": "https://www.forum.weldingtipsandtricks.com/viewtopic.php?t=16878",
+        "date": "2022-02-15 and 2022-02-16",
+        "post": "vdotmatrix 11:21 pm original and 5:40 pm follow-up",
+        "reported": "Contributor described a CK17 flex torch becoming hot after roughly ten four-inch aluminum practice beads or fewer; follow-up described roughly 125–140 A, 3/32 in tungsten and 1/8 in stock. Exact arc time, cooling and AC waveform not established. Different manufacturer/model, not Miller test data.",
+        "use": "Only rough length motivates an original synthetic time exercise using 8 and 6 IPM, neither a reported nor recommended speed. Do not infer measured temperature, actual travel time or cause; do not use community ratings or cooling suggestions."
+      },
+      "calculation": "Nominal arc budget seconds = 600 × published duty percent / 100. Remainder = 600 − budget. Synthetic arc duration seconds = length in / travel IPM × 60. A comparison to a documented exact load point is arithmetic only, not safe continuous run time or thermal-reset prediction. Use the lower separately verified limit of all system components, with actual conditions confirmed; if any applicable rating is unknown do not issue an overall operating permission.",
+      "fieldQuestion": "When a welder swaps the two supplied heads on the same A-150 Modular torch, which named rating and time evidence still applies?",
+      "limitations": "Published equipment ratings, not welding setpoints, WPS/PQR, allowable pulse peak or average current, thermal prediction, general tungsten current guidance, temperature limit or production approval. DC polarity, gas, flow, ambient, waveform and test method unknown. No extrapolation above or below a published point, no transfer from power-source duty curve or other head, no calculation for conflicting 1726 AC or above-series electrode size. Timing fixtures are reference arithmetic, not an authorization to operate.",
+      "readiness": "Reference evidence only; no live app consumer. Integration may create a separate torch/head rating reference beside Continuous welding time, not overwrite power-source duty selection or auto-set equipment. Show exact package, head, DC/AC, nominal inch labels, source locations, 60% timing basis and visible holds. Exact-head/identity/size/mode/offline and user-save tests required. Require clarification before numeric 1726 AC guidance or above-series electrode-size use; do not assume DCEN or DCEP. Existing XMT/Warrior source records remain separate. No rotary inference.",
+      "workedTests": [
+        {
+          "input": "2023 p3 vs US WP-150-12-R head 9-70: DC A, AC A, upper nominal electrode, angle",
+          "expected": "(125, 100, '1/8', 70)",
+          "actual": "(125, 100, '1/8', 70)",
+          "passed": true
+        },
+        {
+          "input": "2023 p3 vs US WP-150-12-R head 1726: DC A, AC A, upper nominal electrode, angle",
+          "expected": "(150, 115, '5/32', 70)",
+          "actual": "(150, 115, '5/32', 70)",
+          "passed": true
+        },
+        {
+          "input": "60% of 600 s",
+          "expected": "(360, 240)",
+          "actual": "(360, 240)",
+          "passed": true
+        },
+        {
+          "input": "9-70 DC 150 A compared with 125 A head rating",
+          "expected": "25",
+          "actual": "25",
+          "passed": true
+        },
+        {
+          "input": "A-150 nominal 150 DC vs 9-70 125 DC reduction, percent rounded 2 dp",
+          "expected": "16.67",
+          "actual": "16.67",
+          "passed": true
+        },
+        {
+          "input": "1726 AC printed 115 A vs package 105 A difference",
+          "expected": "10",
+          "actual": "10",
+          "passed": true
+        },
+        {
+          "input": "1726 5/32 vs series 1/8 nominal inch difference",
+          "expected": "1/32",
+          "actual": "1/32",
+          "passed": true
+        },
+        {
+          "input": "1/8 in exact mm",
+          "expected": "127/40",
+          "actual": "127/40",
+          "passed": true
+        },
+        {
+          "input": "5/32 in exact mm",
+          "expected": "127/32",
+          "actual": "127/32",
+          "passed": true
+        },
+        {
+          "input": ".020 in exact mm",
+          "expected": "127/250",
+          "actual": "127/250",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 125, 360, '3/32')",
+          "expected": "within nominal arc budget only",
+          "actual": "within nominal arc budget only",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 125, 361, '3/32')",
+          "expected": "outside nominal arc budget",
+          "actual": "outside nominal arc budget",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 150, 300, '3/32')",
+          "expected": "above published head rating",
+          "actual": "above published head rating",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '1726', 'DC', 150, 360, '1/8')",
+          "expected": "within nominal arc budget only",
+          "actual": "within nominal arc budget only",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '1726', 'AC', 115, 360, '1/8')",
+          "expected": "hold series/head AC difference",
+          "actual": "hold series/head AC difference",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '1726', 'AC', 105, 360, '1/8')",
+          "expected": "hold series/head AC difference",
+          "actual": "hold series/head AC difference",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '1726', 'DC', 150, 360, '5/32')",
+          "expected": "hold series/head diameter difference",
+          "actual": "hold series/head diameter difference",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'AC', 100, 360, '1/8')",
+          "expected": "within nominal arc budget only",
+          "actual": "within nominal arc budget only",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'AC', 100, 361, '1/8')",
+          "expected": "outside nominal arc budget",
+          "actual": "outside nominal arc budget",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 120, 360, '3/32')",
+          "expected": "no exact load point; no duty extrapolation",
+          "actual": "no exact load point; no duty extrapolation",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-17', '9-70', 'DC', 125, 360, '3/32')",
+          "expected": "identity unmatched",
+          "actual": "identity unmatched",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', 'unknown', 'DC', 150, 360, '3/32')",
+          "expected": "identity unmatched",
+          "actual": "identity unmatched",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DCEN', 125, 360, '3/32')",
+          "expected": "identity unmatched",
+          "actual": "identity unmatched",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 125, 360, '3/32', 'water')",
+          "expected": "identity unmatched",
+          "actual": "identity unmatched",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 125, 360, '5/32')",
+          "expected": "diameter outside head listing",
+          "actual": "diameter outside head listing",
+          "passed": true
+        },
+        {
+          "input": "forum scenario approximate ten beads * four inches",
+          "expected": "40",
+          "actual": "40",
+          "passed": true
+        },
+        {
+          "input": "hypothetical 40 in at 8 IPM, no inter-bead delays (s)",
+          "expected": "300",
+          "actual": "300",
+          "passed": true
+        },
+        {
+          "input": "hypothetical 40 in at 6 IPM, no inter-bead delays (s)",
+          "expected": "400",
+          "actual": "400",
+          "passed": true
+        },
+        {
+          "input": "synthetic 300 s vs 360 s nominal budget difference (s)",
+          "expected": "60",
+          "actual": "60",
+          "passed": true
+        },
+        {
+          "input": "synthetic 400 s vs 360 s nominal budget excess (s)",
+          "expected": "40",
+          "actual": "40",
+          "passed": true
+        }
+      ],
+      "access": {
+        "method": "Original publisher-linked 2023 PDF visually inspected sheets 1–3 and official current product web table; original Miller article and forum thread read. 2016 old Miller URL text accessible but screenshots of pages 1–3 inaccessible; not used as independently verified edition. Reddit discovery thread direct access also failed; accessible original forum used instead.",
+        "reuse": "Link original publications only; no source table image, photo, drawing or proprietary excerpts reproduced. Only factual values of two included heads and original arithmetic/explanations."
+      }
     }
   ],
   "backlog": [
