@@ -10616,6 +10616,702 @@
           "Future stock calculator/reference-card consumer requires separate input, source, boundary/rejection, phone offline and saved-record acceptance through integration."
         ]
       }
+    },
+    {
+      "id": "mi-b401-ps-036-b16-dimension-conflict-rev0",
+      "roadmapId": "P3-F-07",
+      "type": "Original dimension-conflict and cut-datum training check",
+      "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=16",
+      "edition": "Marine Institute PS-036-B-16 revision0,title-block11/05/07 as printed; date order not inferred,JobB401",
+      "section": "ActualPDF16of19,sheet1of1,ISO,PlanView,SectionA-A,BOM,title block and insertion note",
+      "accessedOn": "2026-12-25",
+      "verifiedOn": "2026-12-25",
+      "verificationStatus": "independently validated",
+      "depthBreadth": "depth",
+      "topicFamily": "Fitting-to-fitting cut length / conflicting drawing dimensions",
+      "fieldQuestion": "Can the B-16-02 cut be selected when fractional and decimal labels disagree,or after rounding both to tape marks?",
+      "applicability": "Training-only offshore utility vessel bilge spoolB-16,pipeclass2,not an approved production drawing or general fitting standard. All lengths checked arithmetically; no physical cut or qualification claim.",
+      "units": {
+        "sourceLength": "ft/in with bracketed decimal inches",
+        "calculation": "exact rational inches;25.4mm/in",
+        "counts": "physical pieces",
+        "tapeDisplay": "nearest1/16in synthetic half-up display,not a specified tolerance"
+      },
+      "drawing": {
+        "publisher": "Fisheries and Marine Institute of Memorial University of Newfoundland",
+        "drawingNumber": "PS-036-B-16",
+        "revision": "0",
+        "dateAsPrinted": "11/05/07",
+        "sheet": "1of1",
+        "pdfPage": 16,
+        "pdfPages": 19,
+        "job": "B401",
+        "scale": "N.T.S.",
+        "approval": "Blank approval field as inspected",
+        "actualAccess": "Original publisher PDF opened successfully. No readable text layer returned; actualPDF16 rendered and visually inspected for all cited content. Adjacent14 inspected during selection,not promoted as checked coverage.",
+        "reuse": "No reproduction license established; source link only,no sheet artwork copied."
+      },
+      "printedDimensionPairs": [
+        {
+          "location": "PlanView middle horizontal span associated with item02",
+          "feet": 5,
+          "remainingIn": "10.25",
+          "decimalIn": "70.16",
+          "mixedLabel": "5ft10-1/4in"
+        },
+        {
+          "location": "PlanView vertical span associated with item03/flange end",
+          "feet": 4,
+          "remainingIn": "5.25",
+          "decimalIn": "53.26",
+          "mixedLabel": "4ft5-1/4in"
+        },
+        {
+          "location": "SectionA-A upright span associated with item01",
+          "feet": 2,
+          "remainingIn": "1.5",
+          "decimalIn": "25.52",
+          "mixedLabel": "2ft1-1/2in"
+        }
+      ],
+      "billOfMaterial": [
+        {
+          "item": "01",
+          "quantity": 1,
+          "pieceMark": "B-16-01",
+          "kind": "pipe",
+          "description": "3in nominal Schedule80 pipe"
+        },
+        {
+          "item": "02",
+          "quantity": 1,
+          "pieceMark": "B-16-02",
+          "kind": "pipe",
+          "description": "3in nominal Schedule80 pipe"
+        },
+        {
+          "item": "03",
+          "quantity": 1,
+          "pieceMark": "B-16-03",
+          "kind": "pipe",
+          "description": "3in nominal Schedule80 pipe"
+        },
+        {
+          "item": "04",
+          "quantity": 2,
+          "pieceMark": null,
+          "kind": "elbow",
+          "description": "90degree butt-weld elbow,3in nominal Schedule80;radius not established here"
+        },
+        {
+          "item": "05",
+          "quantity": 1,
+          "pieceMark": null,
+          "kind": "flange",
+          "description": "3in raised-face slip-on flange,150#as printed;manufacturer/part not identified"
+        }
+      ],
+      "trace": [
+        "01",
+        "04",
+        "02",
+        "04",
+        "03",
+        "05"
+      ],
+      "sourceFinding": "Middle labels convert70.25versus70.16in,difference0.09in=2.286mm. Other displayed pairs differ too; preserve each signed difference and ask for the controlling dimension/tolerance. No choice or average is authorized by this research. The ISO places middle item02 between two item04elbows; the half-inch flange insertion note concerns a different interface.",
+      "measurementMethod": "Mark EndA andEndB at the two middle-run transitions shown inPlanView,then establish the intended physical reference planes with the drawing owner. The extensions appear at straight/curved transitions rather than virtual elbow intersections; no fitting-end/pipe-end plane is explicitly named. Do not scale theN.T.S.image or subtract assumed elbow centre-to-end values. Keep any job-approved end gaps and fabrication allowances separately identified.",
+      "originalCalculation": {
+        "formula": "For a confirmed fixed facing-fitting-end span D enclosing straight pipe,finished nominal L=D-a-b,where a/b are specified inward axial EndA/EndB offsets in the same units. Does not apply an elbow takeoff twice.",
+        "trainingInputs": "Hypothetically choose D70.25or70.16in,EndA1/16in andEndB1/8in. Neither choice ofDnor either gap is approved by the drawing or WPS.",
+        "expected": "Alternative lengths70.0625in and69.9725in;difference0.09in persists.Each inverse L+a+b reproduces its own assumedD.",
+        "actual": "ExactFraction checks match both alternatives,PASS. Neither is the production cut.",
+        "tape": "70.16in displays70-3/16in at nearest1/16,which differs from exact by0.0275in.70.25displays70-1/4in. Display rounding is neither source resolution nor tolerance; retain exact value and source label."
+      },
+      "productionCutIn": null,
+      "fieldChecklist": [
+        "Select pieceB-16-02 explicitly and preserve its EndA/EndB locations. Record both printed labels70.25converted and70.16decimal,with their source view.",
+        "Retain the exact calculated alternatives separately from any tape display. Obtain the drawing-owner controlling dimension and job tolerance; do not choose the more precise-looking label or average them.",
+        "Confirm physical measurement planes and approved offsets independently for both ends. Do not copy the half-inch slip-on note into this two-elbow straight run.",
+        "Retain source/revision,piece mark,end references,approvedgap/allowance evidence and an explicit unresolved cut. No production cut or material purchase is released by a training tally."
+      ],
+      "corroboration": {
+        "sourceUrl": "https://emtoolbox.nist.gov/Faq/Faq.asp",
+        "publisher": "NIST Engineering Metrology Toolbox",
+        "edition": "FAQpage last updatedJuly1,2019 as displayed;accessedDecember25,2026",
+        "section": "Miscellaneous:What is the definition of the meter and the inch?",
+        "actualAccess": "Officialpageopened and25.4mm exact definition found/read.",
+        "scope": "Supports exact international-inch conversion only,not drawing correctness or fabrication tolerance."
+      },
+      "communityLead": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=8362",
+        "title": "Welding slip on flanges",
+        "contributor": "medicinehawk",
+        "postDate": "2006-01-10",
+        "locator": "09:22reply,timezoneunknown",
+        "accessedOn": "2026-12-25",
+        "reported": "Contributor described a recess relative to the raised mating face. A reported shop practice only,not a general setting/code limit.",
+        "independentCheck": "ActualB16ISO/BOM puts middleitem02betweenelbows04;the separate flange05is at pipe03. No forum setback is used as a middle-run gap,manufacturer dimension or approved fit-up."
+      },
+      "accessGap": {
+        "sourceUrl": "https://www.reddit.com/r/pipefitter/comments/1ov8qgq",
+        "attempts": 2,
+        "errors": [
+          "Webopen returnedInternalError:URLisnotaccessiblevia this tool",
+          "One retry returned the sameInternalError:URLisnotaccessiblevia this tool"
+        ],
+        "disposition": "No fresh forum content verified from thisURL;no observations adopted. Original drawing,NIST andAWSforum access succeeded.",
+        "nextAction": "Recheck original public post in a later relevant occurrence if needed; no bypass or inferred content."
+      },
+      "limitations": "Three source dimension pairs conflict. Missing controlling dimension/tolerance,named physical extension-plane interpretation,actual fitting lot dimensions,approvedendgaps/allowances and job release. No definitive pipe blanks,weld count,radius,pressure rating,certification requirement or production approval inferred from title/BOM/fabrication note. The1/2in insertion magnitude is not a butt gap. Do not reuse the theoretical gaps as defaults.",
+      "independentCheck": {
+        "reproductionPython": "from fractions import Fraction as F\nfrom collections import Counter\nfrom pathlib import Path\nimport json,sys\nr=next(x for x in json.loads(Path(sys.argv[1]).read_text())['records'] if x['id']=='mi-b401-ps-036-b16-dimension-conflict-rev0')\ncases=[]\ndef ck(name,inputs,expected,actual):\n assert expected==actual,(name,expected,actual)\n cases.append(dict(input=inputs,check=name,expected=str(expected),actual=str(actual),passed=True))\nfor v,exp,delta,mm in zip(r['printedDimensionPairs'],['70.25','53.25','25.5'],['.09','-.01','-.02'],['2.286','-.254','-.508']):\n f=F(v['feet'])*12+F(v['remainingIn']);d=F(v['decimalIn'])\n ck(v['location']+' fractional conversion',v,F(exp),f)\n ck(v['location']+' signed label difference',v,F(delta),f-d)\n ck(v['location']+' signed difference millimetres',v,F(mm),(f-d)*F('25.4'))\n ck(v['location']+' labels disagree',v,True,f!=d)\nck('ISO trace vs BOM',r['trace'],Counter({x['item']:x['quantity'] for x in r['billOfMaterial']}),Counter(r['trace']))\nck('pipe piece count','B-16-01/02/03',3,sum(x['quantity'] for x in r['billOfMaterial'] if x['kind']=='pipe'))\nck('total physical pieces','3pipe+2elbows+1flange',6,sum(x['quantity'] for x in r['billOfMaterial']))\ni=r['trace'].index('02');ck('middle pipe neighbours','ISO item02 neighbours',('04','04'),(r['trace'][i-1],r['trace'][i+1]))\n# Positive synthetic tape rounding to nearest1/16, half-up; not a job tolerance.\ndef tape(v):\n scaled=v*16+F(1,2);return F(scaled.numerator//scaled.denominator,16)\na=F('70.25');b=F('70.16');ga=F(1,16);gb=F(1,8)\nck('fraction label tape display','70.25in -> nearest1/16',F('70.25'),tape(a))\nck('decimal label tape display','70.16in -> nearest1/16',F(1123,16),tape(b))\nck('decimal tape display error','display minus exact',F('.0275'),tape(b)-b)\nck('disagreement exceeds1/16','numeric comparison only,no tolerance',True,a-b>F(1,16))\n# Assumed fixed fitting-end planes and hypothetical gaps, not drawing/WPS values.\nla=a-ga-gb;lb=b-ga-gb\nck('fraction-label training length','D70.25,A1/16,B1/8',F('70.0625'),la)\nck('decimal-label training length','D70.16,A1/16,B1/8',F('69.9725'),lb)\nck('fraction-label inverse closure','L+A+B',a,la+ga+gb)\nck('decimal-label inverse closure','L+A+B',b,lb+ga+gb)\nck('conflict survives same gap deductions','La-Lb',F('.09'),la-lb)\nck('explicit zero EndA training','D70.25,A0,B1/8',F('70.125'),a-F(0)-gb)\nck('drawing production cut remains unknown','unresolved source label/datums',None,r['productionCutIn'])\nprint(json.dumps(dict(passed=len(cases),failed=0,cases=cases),indent=2))\n",
+        "scriptSha256": "81e3009e35a6a0ad2fe53f806fb15e05bb0cdec01f50c431bc64a5dec6cd8f21",
+        "method": "ExactPythonFraction conversion/subtraction,independent predeclared expected values,CounterISO/BOM tally,inverseclosure and display-vs-exact checks. All synthetic assumptions labeled.",
+        "tolerance": "Exact equality for arithmetic/counts;no job tolerance supplied.",
+        "passed": 27,
+        "failed": 0
+      },
+      "readiness": "Source-linked training handoff only;productionCutInunknown. Integration owns any Formulas&Reference/fittingtakeoff/spoolcutsheet consumer,source-review and exact-headrelease;this occurrence changes no app or saved records.",
+      "preservation": {
+        "freshMain": "565321e6699e7b1cd7d339fd8a875cc7cdf58f7d",
+        "baseFabricationBlob": "3213bf0efc6fb2f43b0e620b2e94d2ed0d4e668a",
+        "result": "All17currentfabricationrecords/backlog preserved;newdistinctB16record only. ExistingB12/B15datums/conflicts and completedelbow/miter/stock work unchanged."
+      },
+      "nextAction": "Integration reviews this record for a read-only training example with bothsourcevalues,exact/tapedisplay and unresolvedcut. Require phoneoffline/save tests preserving intendedpiece/endidentity before any apppublication;drawingowner resolves productiondimensions.",
+      "workedTests": [
+        {
+          "input": {
+            "location": "PlanView middle horizontal span associated with item02",
+            "feet": 5,
+            "remainingIn": "10.25",
+            "decimalIn": "70.16",
+            "mixedLabel": "5ft10-1/4in"
+          },
+          "check": "PlanView middle horizontal span associated with item02 fractional conversion",
+          "expected": "281/4",
+          "actual": "281/4",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "PlanView middle horizontal span associated with item02",
+            "feet": 5,
+            "remainingIn": "10.25",
+            "decimalIn": "70.16",
+            "mixedLabel": "5ft10-1/4in"
+          },
+          "check": "PlanView middle horizontal span associated with item02 signed label difference",
+          "expected": "9/100",
+          "actual": "9/100",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "PlanView middle horizontal span associated with item02",
+            "feet": 5,
+            "remainingIn": "10.25",
+            "decimalIn": "70.16",
+            "mixedLabel": "5ft10-1/4in"
+          },
+          "check": "PlanView middle horizontal span associated with item02 signed difference millimetres",
+          "expected": "1143/500",
+          "actual": "1143/500",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "PlanView middle horizontal span associated with item02",
+            "feet": 5,
+            "remainingIn": "10.25",
+            "decimalIn": "70.16",
+            "mixedLabel": "5ft10-1/4in"
+          },
+          "check": "PlanView middle horizontal span associated with item02 labels disagree",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "PlanView vertical span associated with item03/flange end",
+            "feet": 4,
+            "remainingIn": "5.25",
+            "decimalIn": "53.26",
+            "mixedLabel": "4ft5-1/4in"
+          },
+          "check": "PlanView vertical span associated with item03/flange end fractional conversion",
+          "expected": "213/4",
+          "actual": "213/4",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "PlanView vertical span associated with item03/flange end",
+            "feet": 4,
+            "remainingIn": "5.25",
+            "decimalIn": "53.26",
+            "mixedLabel": "4ft5-1/4in"
+          },
+          "check": "PlanView vertical span associated with item03/flange end signed label difference",
+          "expected": "-1/100",
+          "actual": "-1/100",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "PlanView vertical span associated with item03/flange end",
+            "feet": 4,
+            "remainingIn": "5.25",
+            "decimalIn": "53.26",
+            "mixedLabel": "4ft5-1/4in"
+          },
+          "check": "PlanView vertical span associated with item03/flange end signed difference millimetres",
+          "expected": "-127/500",
+          "actual": "-127/500",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "PlanView vertical span associated with item03/flange end",
+            "feet": 4,
+            "remainingIn": "5.25",
+            "decimalIn": "53.26",
+            "mixedLabel": "4ft5-1/4in"
+          },
+          "check": "PlanView vertical span associated with item03/flange end labels disagree",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "SectionA-A upright span associated with item01",
+            "feet": 2,
+            "remainingIn": "1.5",
+            "decimalIn": "25.52",
+            "mixedLabel": "2ft1-1/2in"
+          },
+          "check": "SectionA-A upright span associated with item01 fractional conversion",
+          "expected": "51/2",
+          "actual": "51/2",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "SectionA-A upright span associated with item01",
+            "feet": 2,
+            "remainingIn": "1.5",
+            "decimalIn": "25.52",
+            "mixedLabel": "2ft1-1/2in"
+          },
+          "check": "SectionA-A upright span associated with item01 signed label difference",
+          "expected": "-1/50",
+          "actual": "-1/50",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "SectionA-A upright span associated with item01",
+            "feet": 2,
+            "remainingIn": "1.5",
+            "decimalIn": "25.52",
+            "mixedLabel": "2ft1-1/2in"
+          },
+          "check": "SectionA-A upright span associated with item01 signed difference millimetres",
+          "expected": "-127/250",
+          "actual": "-127/250",
+          "passed": true
+        },
+        {
+          "input": {
+            "location": "SectionA-A upright span associated with item01",
+            "feet": 2,
+            "remainingIn": "1.5",
+            "decimalIn": "25.52",
+            "mixedLabel": "2ft1-1/2in"
+          },
+          "check": "SectionA-A upright span associated with item01 labels disagree",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": [
+            "01",
+            "04",
+            "02",
+            "04",
+            "03",
+            "05"
+          ],
+          "check": "ISO trace vs BOM",
+          "expected": "Counter({'04': 2, '01': 1, '02': 1, '03': 1, '05': 1})",
+          "actual": "Counter({'04': 2, '01': 1, '02': 1, '03': 1, '05': 1})",
+          "passed": true
+        },
+        {
+          "input": "B-16-01/02/03",
+          "check": "pipe piece count",
+          "expected": "3",
+          "actual": "3",
+          "passed": true
+        },
+        {
+          "input": "3pipe+2elbows+1flange",
+          "check": "total physical pieces",
+          "expected": "6",
+          "actual": "6",
+          "passed": true
+        },
+        {
+          "input": "ISO item02 neighbours",
+          "check": "middle pipe neighbours",
+          "expected": "('04', '04')",
+          "actual": "('04', '04')",
+          "passed": true
+        },
+        {
+          "input": "70.25in -> nearest1/16",
+          "check": "fraction label tape display",
+          "expected": "281/4",
+          "actual": "281/4",
+          "passed": true
+        },
+        {
+          "input": "70.16in -> nearest1/16",
+          "check": "decimal label tape display",
+          "expected": "1123/16",
+          "actual": "1123/16",
+          "passed": true
+        },
+        {
+          "input": "display minus exact",
+          "check": "decimal tape display error",
+          "expected": "11/400",
+          "actual": "11/400",
+          "passed": true
+        },
+        {
+          "input": "numeric comparison only,no tolerance",
+          "check": "disagreement exceeds1/16",
+          "expected": "True",
+          "actual": "True",
+          "passed": true
+        },
+        {
+          "input": "D70.25,A1/16,B1/8",
+          "check": "fraction-label training length",
+          "expected": "1121/16",
+          "actual": "1121/16",
+          "passed": true
+        },
+        {
+          "input": "D70.16,A1/16,B1/8",
+          "check": "decimal-label training length",
+          "expected": "27989/400",
+          "actual": "27989/400",
+          "passed": true
+        },
+        {
+          "input": "L+A+B",
+          "check": "fraction-label inverse closure",
+          "expected": "281/4",
+          "actual": "281/4",
+          "passed": true
+        },
+        {
+          "input": "L+A+B",
+          "check": "decimal-label inverse closure",
+          "expected": "1754/25",
+          "actual": "1754/25",
+          "passed": true
+        },
+        {
+          "input": "La-Lb",
+          "check": "conflict survives same gap deductions",
+          "expected": "9/100",
+          "actual": "9/100",
+          "passed": true
+        },
+        {
+          "input": "D70.25,A0,B1/8",
+          "check": "explicit zero EndA training",
+          "expected": "561/8",
+          "actual": "561/8",
+          "passed": true
+        },
+        {
+          "input": "unresolved source label/datums",
+          "check": "drawing production cut remains unknown",
+          "expected": "None",
+          "actual": "None",
+          "passed": true
+        }
+      ],
+      "connectionQuantityReview20261225": {
+        "roadmapId": "P4-F-08",
+        "relatedRoadmapId": "P3-F-07",
+        "verifiedOn": "2026-12-25",
+        "accessedOn": "2026-12-25",
+        "depthBreadth": "breadth",
+        "topicFamily": "Material quantities / physical components and connection tally",
+        "fieldQuestion": "Does the six-part B-16 inventory establish six welds, or can its drawn connections be classified separately?",
+        "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=16",
+        "edition": "Marine Institute PS-036-B-16 revision0,title-block11/05/07 as printed; date order not inferred,JobB401",
+        "section": "Actual PDF16of19,PS-036-B-16 revision0,sheet1of1,ISO and BOM; original publisher sheet rendered/visually inspected again December25.",
+        "drawingMetadata": {
+          "publisher": "Fisheries and Marine Institute of Memorial University of Newfoundland",
+          "drawingNumber": "PS-036-B-16",
+          "revision": "0",
+          "dateAsPrinted": "11/05/07",
+          "sheet": "1of1",
+          "pdfPage": 16,
+          "pdfPages": 19,
+          "job": "B401",
+          "scale": "N.T.S.",
+          "approval": "Blank approval field as inspected",
+          "actualAccess": "Original publisher PDF opened successfully. No readable text layer returned; actualPDF16 rendered and visually inspected for all cited content. Adjacent14 inspected during selection,not promoted as checked coverage.",
+          "reuse": "No reproduction license established; source link only,no sheet artwork copied."
+        },
+        "finding": "Six physical parts form five drawn adjacent-component connections: four pipe/elbow BW interfaces and one pipe/slip-on-flange interface. These are a training topology tally, not completed welds, passes, fillet locations or external mating joints.",
+        "instances": [
+          {
+            "id": "P01",
+            "item": "01",
+            "kind": "pipe"
+          },
+          {
+            "id": "E04a",
+            "item": "04",
+            "kind": "elbow"
+          },
+          {
+            "id": "P02",
+            "item": "02",
+            "kind": "pipe"
+          },
+          {
+            "id": "E04b",
+            "item": "04",
+            "kind": "elbow"
+          },
+          {
+            "id": "P03",
+            "item": "03",
+            "kind": "pipe"
+          },
+          {
+            "id": "F05",
+            "item": "05",
+            "kind": "flange"
+          }
+        ],
+        "connections": [
+          {
+            "id": "C1",
+            "a": "P01",
+            "b": "E04a",
+            "kind": "BW-interface"
+          },
+          {
+            "id": "C2",
+            "a": "E04a",
+            "b": "P02",
+            "kind": "BW-interface"
+          },
+          {
+            "id": "C3",
+            "a": "P02",
+            "b": "E04b",
+            "kind": "BW-interface"
+          },
+          {
+            "id": "C4",
+            "a": "E04b",
+            "b": "P03",
+            "kind": "BW-interface"
+          },
+          {
+            "id": "C5",
+            "a": "P03",
+            "b": "F05",
+            "kind": "slip-on-interface"
+          }
+        ],
+        "instanceIdentity": "P01/P02/P03 preserve the corresponding printed pipe marks B-16-01/02/03; E04a/E04b/F05 and C1..C5 are original training identifiers only. Repeated BOM item04 is a type, not one physical elbow. Synthetic instance orientation is not a cutting EndA/EndB assignment.",
+        "independentMethod": "Count source trace adjacency separately from BOM quantities; compare graph n-1 and sum(degrees)=2E. Independently count two ends on each of two elbows. Reject missing or repeated physical instances, repeated/reversed connections, wrong interface type and topology differing from the reviewed trace.",
+        "results": {
+          "status": "training-tally",
+          "parts": 6,
+          "connections": 5,
+          "BWInterfaces": 4,
+          "slipOnInterfaces": 1,
+          "degreeSum": 10,
+          "completedWelds": null,
+          "filletWeldLocations": null,
+          "externalMatingJoints": null,
+          "productionCutIn": null
+        },
+        "community": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=8362",
+          "contributor": "pipe1105",
+          "displayedDate": "01-10-2006 00:41; January10,2006 thread context,timezoneunknown",
+          "reported": "Opening contributor reports welding inside and outside one slip-on-flange attachment. This describes two reported locations for one interface, not a universal weld requirement.",
+          "independentCheck": "One reported flange attachment and two described weld locations are different counting categories (1versus2). The B-16 BOM says RFSO, but its reviewed sheet does not supply enough unambiguous weld detail here to promote that field report into a mandatory weld-location count. No process, setback, electrode, code or qualification recommendation adopted."
+        },
+        "limits": "Training only. No completed-weld count, weld-pass count, electrode/gas usage, filler mass, time or cost follows from connections. External mating parts/gaskets/bolts are not supplied in this spool inventory. Existing dimension conflicts, missing approved datums/gaps/tolerances and productionCutIn null remain. No new pressure rating or certification claim.",
+        "sourceAccess": "Publisher PDF first open successful but no readable text layer; actual sheet rendered. AWS public thread first open successful. No source access failures/retries this occurrence. Original artwork linked only; reproduction permission not established.",
+        "originalChecklist": [
+          "Count physical pieces by instance; keep repeated item types separate from piece identity.",
+          "Trace every connection once and label interface type from the source.",
+          "Keep required weld locations, passes, completed status and external mating joints separate and unknown until documented.",
+          "Record source/revision and pipe marks; keep unresolved cut lengths and end allowances held."
+        ],
+        "consumerHandoff": "Integration may add a read-only B16 training material/connection card after review. Do not auto-populate production weld counts or saved piece statuses. Test repeated-view deduplication, missing/duplicate components, connection classification and offline reopening under intended job/spool with prior records and EndA/EndB unchanged. Current spool-material-pull.js inspected; no B16-specific connection consumer established.",
+        "workedTests": [
+          {
+            "input": "Source traced topology parts",
+            "expected": "6",
+            "actual": "6",
+            "passed": true
+          },
+          {
+            "input": "Source traced topology connections",
+            "expected": "5",
+            "actual": "5",
+            "passed": true
+          },
+          {
+            "input": "Source traced topology BWInterfaces",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "input": "Source traced topology slipOnInterfaces",
+            "expected": "1",
+            "actual": "1",
+            "passed": true
+          },
+          {
+            "input": "Source traced topology degreeSum",
+            "expected": "10",
+            "actual": "10",
+            "passed": true
+          },
+          {
+            "input": "Independent tree identity n-1",
+            "expected": "5",
+            "actual": "5",
+            "passed": true
+          },
+          {
+            "input": "Independent elbow-end incidence 2 elbows times2",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "input": "Graph handshake degree sum=2edges",
+            "expected": "10",
+            "actual": "10",
+            "passed": true
+          },
+          {
+            "input": "Reverse source trace counts unchanged",
+            "expected": "{'status': 'training-tally', 'parts': 6, 'connections': 5, 'BWInterfaces': 4, 'slipOnInterfaces': 1, 'degreeSum': 10, 'completedWelds': None, 'filletWeldLocations': None, 'externalMatingJoints': None, 'productionCutIn': None}",
+            "actual": "{'status': 'training-tally', 'parts': 6, 'connections': 5, 'BWInterfaces': 4, 'slipOnInterfaces': 1, 'degreeSum': 10, 'completedWelds': None, 'filletWeldLocations': None, 'externalMatingJoints': None, 'productionCutIn': None}",
+            "passed": true
+          },
+          {
+            "input": "Unknown remains completedWelds",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "Unknown remains filletWeldLocations",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "Unknown remains externalMatingJoints",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "Unknown remains productionCutIn",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "BOM item04 reused as physical ID holds",
+            "expected": "hold-instance-identity",
+            "actual": "hold-instance-identity",
+            "passed": true
+          },
+          {
+            "input": "Missing second elbow holds",
+            "expected": "hold-BOM",
+            "actual": "hold-BOM",
+            "passed": true
+          },
+          {
+            "input": "Repeated connection holds",
+            "expected": "hold-connection-identity",
+            "actual": "hold-connection-identity",
+            "passed": true
+          },
+          {
+            "input": "Reversed duplicate connection holds",
+            "expected": "hold-connection-identity",
+            "actual": "hold-connection-identity",
+            "passed": true
+          },
+          {
+            "input": "Slip-on interface cannot be counted as BW",
+            "expected": "hold-interface-kind",
+            "actual": "hold-interface-kind",
+            "passed": true
+          },
+          {
+            "input": "Unshown external connection holds",
+            "expected": "hold-endpoint",
+            "actual": "hold-endpoint",
+            "passed": true
+          },
+          {
+            "input": "Missing connection holds despite complete BOM",
+            "expected": "hold-source-topology",
+            "actual": "hold-source-topology",
+            "passed": true
+          },
+          {
+            "input": "Repeated source view does not create stock pieces",
+            "expected": "6",
+            "actual": "6",
+            "passed": true
+          },
+          {
+            "input": "Reported inside/outside locations are not flange quantity",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          }
+        ],
+        "executedChecks": {
+          "command": "python3 /tmp/b16-quantity.py",
+          "count": 22,
+          "passed": 22,
+          "failed": 0,
+          "method": "Independent source-trace graph/count identities plus explicit rejection controls; reference exercise, not live app tests."
+        },
+        "readiness": "Research extension in existing219 only,not integrated/live. Review source/topology and both exact-head CI before merge; integration owns app/offline tests."
+      }
     }
   ],
   "backlog": []
