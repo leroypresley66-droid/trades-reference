@@ -2339,7 +2339,610 @@
         }
       ],
       "limitations": "Use published ranges for planning. ESAB does not furnish paired C25 setpoints or the applicable thickness, joint or position in these rows. Retain the TTW label from ESAB's table. Keep Select-Arc's values and gas note attached to Select 710. No universal gas correction, inferred amperage or qualified procedure is supported.",
-      "readiness": "Eligible for source-linked calculator range comparison after integration review. Preserve the three C25 bands, their repeat note and their gas label. A 1/2-5/8 in planning CTWD may be used as an editable input, with the exact wire chart and job WPS taking precedence."
+      "readiness": "Eligible for source-linked calculator range comparison after integration review. Preserve the three C25 bands, their repeat note and their gas label. A 1/2-5/8 in planning CTWD may be used as an editable input, with the exact wire chart and job WPS taking precedence.",
+      "ttwUnitBasisReview20261226": {
+        "roadmapId": "P2-S-01",
+        "relatedRoadmapId": "P2-S-12",
+        "verifiedOn": "2026-12-26",
+        "purpose": "depth",
+        "topicFamily": "FCAW-G exact-product measurement applicability and units",
+        "fieldQuestion": "Which .035in ESAB bands match a measured TTW when printed inch/mm labels are not exact equivalents?",
+        "source": {
+          "url": "https://www.weldershelper.com/weldershelper.com/powerware2/spec-sheets/248001141.pdf#page=3",
+          "publisher": "ESAB, distributor-hosted original manufacturer-authored sheet",
+          "edition": "237-en_US-FactSheet_Main-01.pdf10/26/16",
+          "pages": 3,
+          "actualSheet": "3,C25 Recommended Welding Parameters firstthree.035rows; gas heading,TTWlabels and footerdate visually inspected December26",
+          "sourceKind": "Primary manufacturer publication hosted by distributor, not a new independent edition",
+          "originalPublisherPage": "https://esab.com/ca/nam_en/products-solutions/product/filler-metals/mild-steel/gas-shielded-flux-cored-wires-fcaw-mcaw/dual-shield-7100-ultra/",
+          "webEdition": "undated accessedDecember26; rendered text repeats both row sets beneath bothgas headings, so PDFcontrols selected historical C25 mapping; livepage not claimed a distinct validated edition"
+        },
+        "applicability": {
+          "manufacturer": "ESAB",
+          "product": "Dual Shield7100Ultra",
+          "process": "FCAW-G",
+          "diameterIn": ".035",
+          "publishedNominalDiameterMm": ".9",
+          "gas": "75%Ar25%CO2",
+          "polarity": "DCEP product-wide DC+; not measured test setup",
+          "quantity": "tip-to-work distance, retain TTW label",
+          "sourceMetricMm": [
+            [
+              "9.5",
+              "12.7"
+            ],
+            [
+              "12.7",
+              "16"
+            ],
+            [
+              "16",
+              "19"
+            ]
+          ],
+          "sourceIn": [
+            [
+              "3/8",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "5/8"
+            ],
+            [
+              "5/8",
+              "3/4"
+            ]
+          ],
+          "currentRangesA": [
+            [
+              115,
+              145
+            ],
+            [
+              145,
+              165
+            ],
+            [
+              165,
+              190
+            ]
+          ],
+          "voltageRangesV": [
+            [
+              23,
+              25
+            ],
+            [
+              24,
+              27
+            ],
+            [
+              25,
+              30
+            ]
+          ],
+          "wfsRangesIpm": [
+            [
+              440,
+              550
+            ],
+            [
+              440,
+              550
+            ],
+            [
+              440,
+              550
+            ]
+          ],
+          "kind": "unpaired recommended intervals; repeatedWFS not current/WFS curve",
+          "rowPosition": null,
+          "joint": null,
+          "thickness": null,
+          "machine": null,
+          "measuredCurrent": null,
+          "travel": null,
+          "qualification": null
+        },
+        "finding": "Exactinch endpoints9.525/12.7/15.875/19.05mm differ from printed9.5/12.7/16/19mm.15.875mm matches inchrows2+3 but printed-mm row2only;16mm matches inchrow3 but printed-mm rows2+3. No tolerance or measurement uncertainty is supplied. Preserve both provenance bases; do not average or silently substitute. Reference rows only, not equipment authorization.",
+        "consumerPrecedence": "This scopedreview qualifies earlier readiness/TTW filtering. Require an explicit measurement quantity, actual entered value/unit and declared source reference basis. If bases disagree, display original intervals and unresolved applicability; no numerical recommendation until responsible source/WPS review selects an applicable basis. Do not turn the historic generic1/2–5/8planning statement into a prefilled source-matched TTW. No silent CTWD/electrical-extension/plate-thickness substitution. Source/current/polarity/gas/product guards and saved-input protection still required.",
+        "methodScope": "Original exact Fraction documentary membership oracle; basis selection only compares published references, never decides safe welding settings. No physical tolerance or precision claim. Inclusive shared-endpoint matches retained. Compare fullprecision before rounding.",
+        "community": {
+          "url": "https://www.heavyequipmentforums.com/threads/75-25-or-90-10-for-welding-loader-arm.74915/page-4",
+          "contributor": "SteveBowman",
+          "post": "61,January10,2019;timezoneunknown",
+          "reported": "Contributor describes a woodmockup and3/8inplate for a loader attachment; also mentions about.300inbrackets.",
+          "independentCheck": "3/8in=9.525mm is exact unit arithmetic, not an observed TTW. Original quantity refusal fixture rejects plate-thickness even when its number equals a table endpoint. No structural adequacy, weldsettings, photograph or qualification claim promoted. Target cross-manufacturer passage could not be freshly narrowed; not adopted."
+        },
+        "originalFieldChecklist": [
+          "Identify exact product,diameter,gas,process andpolarity with actual source/edition.",
+          "Record where the distance was measured: sourceTTW, not plate thickness or assumed wire extension. Retain original value/unit.",
+          "Show both printed unit labels and selected reference basis. Hold discrepancies at boundaries; do not round before matching.",
+          "Keep all matching rows at inclusive endpoints; no unpaired ranges converted to simultaneous setpoints, automatic current,gas correction or WPS claim."
+        ],
+        "execution": {
+          "command": "python3 /tmp/esab05.py",
+          "passed": 33,
+          "failed": 0,
+          "cases": [
+            {
+              "name": "exact inch to mm 3/8",
+              "input": "3/8in *25.4",
+              "expected": "381/40",
+              "actual": "381/40",
+              "passed": true
+            },
+            {
+              "name": "exact inch to mm 1/2",
+              "input": "1/2in *25.4",
+              "expected": "127/10",
+              "actual": "127/10",
+              "passed": true
+            },
+            {
+              "name": "exact inch to mm 5/8",
+              "input": "5/8in *25.4",
+              "expected": "127/8",
+              "actual": "127/8",
+              "passed": true
+            },
+            {
+              "name": "exact inch to mm 3/4",
+              "input": "3/4in *25.4",
+              "expected": "381/20",
+              "actual": "381/20",
+              "passed": true
+            },
+            {
+              "name": "9.5mm published-inch",
+              "input": {
+                "value": "9.5",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-inch"
+              },
+              "expected": [],
+              "actual": [],
+              "passed": true
+            },
+            {
+              "name": "9.5mm published-mm",
+              "input": {
+                "value": "9.5",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-mm"
+              },
+              "expected": [
+                1
+              ],
+              "actual": [
+                1
+              ],
+              "passed": true
+            },
+            {
+              "name": "9.525mm published-inch",
+              "input": {
+                "value": "9.525",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-inch"
+              },
+              "expected": [
+                1
+              ],
+              "actual": [
+                1
+              ],
+              "passed": true
+            },
+            {
+              "name": "9.525mm published-mm",
+              "input": {
+                "value": "9.525",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-mm"
+              },
+              "expected": [
+                1
+              ],
+              "actual": [
+                1
+              ],
+              "passed": true
+            },
+            {
+              "name": "12.7mm published-inch",
+              "input": {
+                "value": "12.7",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-inch"
+              },
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "12.7mm published-mm",
+              "input": {
+                "value": "12.7",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-mm"
+              },
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "15.875mm published-inch",
+              "input": {
+                "value": "15.875",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-inch"
+              },
+              "expected": [
+                2,
+                3
+              ],
+              "actual": [
+                2,
+                3
+              ],
+              "passed": true
+            },
+            {
+              "name": "15.875mm published-mm",
+              "input": {
+                "value": "15.875",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-mm"
+              },
+              "expected": [
+                2
+              ],
+              "actual": [
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "15.9mm published-inch",
+              "input": {
+                "value": "15.9",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-inch"
+              },
+              "expected": [
+                3
+              ],
+              "actual": [
+                3
+              ],
+              "passed": true
+            },
+            {
+              "name": "15.9mm published-mm",
+              "input": {
+                "value": "15.9",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-mm"
+              },
+              "expected": [
+                2
+              ],
+              "actual": [
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "16mm published-inch",
+              "input": {
+                "value": "16",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-inch"
+              },
+              "expected": [
+                3
+              ],
+              "actual": [
+                3
+              ],
+              "passed": true
+            },
+            {
+              "name": "16mm published-mm",
+              "input": {
+                "value": "16",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-mm"
+              },
+              "expected": [
+                2,
+                3
+              ],
+              "actual": [
+                2,
+                3
+              ],
+              "passed": true
+            },
+            {
+              "name": "19mm published-inch",
+              "input": {
+                "value": "19",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-inch"
+              },
+              "expected": [
+                3
+              ],
+              "actual": [
+                3
+              ],
+              "passed": true
+            },
+            {
+              "name": "19mm published-mm",
+              "input": {
+                "value": "19",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-mm"
+              },
+              "expected": [
+                3
+              ],
+              "actual": [
+                3
+              ],
+              "passed": true
+            },
+            {
+              "name": "19.02mm published-inch",
+              "input": {
+                "value": "19.02",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-inch"
+              },
+              "expected": [
+                3
+              ],
+              "actual": [
+                3
+              ],
+              "passed": true
+            },
+            {
+              "name": "19.02mm published-mm",
+              "input": {
+                "value": "19.02",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-mm"
+              },
+              "expected": [],
+              "actual": [],
+              "passed": true
+            },
+            {
+              "name": "19.05mm published-inch",
+              "input": {
+                "value": "19.05",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-inch"
+              },
+              "expected": [
+                3
+              ],
+              "actual": [
+                3
+              ],
+              "passed": true
+            },
+            {
+              "name": "19.05mm published-mm",
+              "input": {
+                "value": "19.05",
+                "unit": "mm",
+                "quantity": "tip-to-work",
+                "basis": "published-mm"
+              },
+              "expected": [],
+              "actual": [],
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['1/2', 'in', 'tip-to-work', 'published-inch']",
+              "input": [
+                "1/2",
+                "in",
+                "tip-to-work",
+                "published-inch"
+              ],
+              "expected": [
+                1,
+                2
+              ],
+              "actual": [
+                1,
+                2
+              ],
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['5/8', 'in', 'tip-to-work', 'published-inch']",
+              "input": [
+                "5/8",
+                "in",
+                "tip-to-work",
+                "published-inch"
+              ],
+              "expected": [
+                2,
+                3
+              ],
+              "actual": [
+                2,
+                3
+              ],
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['15.875', 'mm', 'tip-to-work', None]",
+              "input": [
+                "15.875",
+                "mm",
+                "tip-to-work",
+                null
+              ],
+              "expected": "source basis unresolved",
+              "actual": "source basis unresolved",
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['15.875', 'MM', 'tip-to-work', 'published-inch']",
+              "input": [
+                "15.875",
+                "MM",
+                "tip-to-work",
+                "published-inch"
+              ],
+              "expected": "unit unresolved",
+              "actual": "unit unresolved",
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['3/8', 'in', 'plate-thickness', 'published-inch']",
+              "input": [
+                "3/8",
+                "in",
+                "plate-thickness",
+                "published-inch"
+              ],
+              "expected": "measurement quantity unresolved",
+              "actual": "measurement quantity unresolved",
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['3/8', 'in', 'electrical-extension', 'published-inch']",
+              "input": [
+                "3/8",
+                "in",
+                "electrical-extension",
+                "published-inch"
+              ],
+              "expected": "measurement quantity unresolved",
+              "actual": "measurement quantity unresolved",
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['0', 'in', 'tip-to-work', 'published-inch']",
+              "input": [
+                "0",
+                "in",
+                "tip-to-work",
+                "published-inch"
+              ],
+              "expected": "invalid distance",
+              "actual": "invalid distance",
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['-1', 'in', 'tip-to-work', 'published-inch']",
+              "input": [
+                "-1",
+                "in",
+                "tip-to-work",
+                "published-inch"
+              ],
+              "expected": "invalid distance",
+              "actual": "invalid distance",
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['NaN', 'mm', 'tip-to-work', 'published-mm']",
+              "input": [
+                "NaN",
+                "mm",
+                "tip-to-work",
+                "published-mm"
+              ],
+              "expected": "invalid distance",
+              "actual": "invalid distance",
+              "passed": true
+            },
+            {
+              "name": "refusal/boundary ['', 'mm', 'tip-to-work', 'published-mm']",
+              "input": [
+                "",
+                "mm",
+                "tip-to-work",
+                "published-mm"
+              ],
+              "expected": "invalid distance",
+              "actual": "invalid distance",
+              "passed": true
+            },
+            {
+              "name": "display rounding cannot select before exact comparison",
+              "input": "15.875mm shown as16mm must retain original distance for comparison",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            }
+          ],
+          "historicalFixtures": "Original4worked tests retained as history, not freshly replayed"
+        },
+        "proposedOraclePython": "from fractions import Fraction\ndef ttw_bands(value, unit, quantity, basis):\n    if quantity != 'tip-to-work': return 'measurement quantity unresolved'\n    if unit not in ('in', 'mm'): return 'unit unresolved'\n    if basis not in ('published-inch', 'published-mm'): return 'source basis unresolved'\n    try: q=Fraction(str(value))\n    except (ValueError,ZeroDivisionError): return 'invalid distance'\n    if q<=0:return 'invalid distance'\n    scale=Fraction('25.4')\n    if basis=='published-inch':\n        ranges=[(Fraction(3,8),Fraction(1,2)),(Fraction(1,2),Fraction(5,8)),(Fraction(5,8),Fraction(3,4))]\n        if unit=='mm':q/=scale\n    else:\n        ranges=[(Fraction('9.5'),Fraction('12.7')),(Fraction('12.7'),Fraction(16)),(Fraction(16),Fraction(19))]\n        if unit=='in':q*=scale\n    return [i+1 for i,(lo,hi) in enumerate(ranges) if lo<=q<=hi]\n",
+        "proposedOracleSha256": "ae7da6afadb4a6cb6a472cf2e6306a45137b1c8c8faa7ddea1e1390dfe5e47ed",
+        "sourceAccess": {
+          "pdiUrl": "https://pdiimages.praxair.com/PDIB2CImages/product-pdf/ESA_Dual_Shield_7100_Ultra.pdf",
+          "pdiAttempts": [
+            "webopen:URLnotaccessible",
+            "verifiedTLSurllib:HTTP503",
+            "oneurllibretry:HTTP503"
+          ],
+          "tollUrl": "https://tollweldingsupply.com/wp-content/uploads/2018/03/ESC248000044.pdf",
+          "tollResult": "Readable one-page identity/classification/date only; not operating table coverage",
+          "forumAttempts": [
+            "originalopen successful post61read",
+            "find cross reference:URLnotaccessible",
+            "one narrowedopen retry:URLnotaccessible"
+          ],
+          "nextStep": "Use verified readable manufacturer-authored3pages above for this edition; obtain publisher clarification before treating nonidentical source-unit labels as exactequivalents. Reopen original forum before adopting additional passage. After third actual failed source request, executed bounded in-stream Fraction conversions and four dual-basis membership witnesses; successful source table still supports this repair."
+        },
+        "averaging": "One selected publication; duplicatehostcopies not additional evidence. Three differentTTW rows are not comparable same-condition publications; no average or fabricated pair.",
+        "preservation": "All42mainsettingsrecords/backlog preserved,all41otherrecords exactlyunchanged,alloriginaltargetfields retained. Additive review only; no app/control/cache/userstorage edit. This review takes precedence for futureconsumereligibility without deleting historicalreadiness.",
+        "readiness": "Submittedsource-backedrepair only. Integrationindependentlyreopens exactedition/table, reviewsunits/referencebasisguards andrequiresfullfinalheadCI/expected-headrelease. Futureindex/Settingsconsumerneedsphoneoffline/save/rejectiontests. Existingappbehaviornotclaimedtested orchanged.",
+        "reuse": "Original explanation/math/checklist/code; manufacturer table/graphics and forumphotos linkedonly. No relevant dimensioned spool/BOM in selected producttable; no fabricationdrawing claim."
+      }
     },
     {
       "id": "lincoln-l56-035-short-co2-current",
