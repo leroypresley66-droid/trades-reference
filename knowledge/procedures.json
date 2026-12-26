@@ -10632,6 +10632,4266 @@
         "preservation": "All11current procedures records/backlog retained verbatim and every prior161field/conflict/test retained. Current appv2.191/cache2191 and all other register/user storage unchanged. Source links/original prose only; no forms/signatures/drawing redistributed.",
         "releaseGate": "Old161desktop run51782634488 failed B12 fitTB fill timeout; Android178passed. Reconcile from fresh main, focused failing case and complete-tree/Python then require both full successful final-head PR logs. Final merge/push/publication state belongs issue20, not assumed. No app consumer/offline WPS comparison claim."
       }
+    },
+    {
+      "id": "thermal-reading-context-iso13916-2025",
+      "roadmapId": "P2-W-08",
+      "sourceUrl": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-13916-2025-en.html",
+      "edition": "ISO 13916:2025(en), edition 3, 2025-08; public preview only",
+      "section": "Scope §1, definitions §§3.1–3.3 and Foreword; clauses 4–6 listed but their text is absent from the accessed preview.",
+      "accessedOn": "2026-12-14",
+      "verifiedOn": "2026-12-14",
+      "verificationStatus": "source-checked",
+      "topicFamily": "Thermal control and measurement evidence",
+      "fieldQuestion": "What context should accompany a temperature reading before treating it as preheat or interpass evidence?",
+      "applicability": "Original evidence-retention checklist for fusion-welding procedure records. Governing job edition and approved WPS determine limits and measurement method; neither is established by this record.",
+      "units": {
+        "temperature": [
+          "°C",
+          "°F"
+        ],
+        "position": "job-defined distance and side with units",
+        "time": "timestamp / pass identifier"
+      },
+      "verifiedFacts": [
+        "The preview distinguishes temperature before welding, temperature before the next run, and maintenance temperature during interruption.",
+        "Its scope excludes PWHT temperature measurement.",
+        "The Foreword identifies a change to measurement-location provisions in §4.1. The accessed preview does not provide that clause; no current numeric distance rule is verified."
+      ],
+      "editionCorroboration": {
+        "sourceUrl": "https://www.iso.org/standard/88397.html",
+        "section": "General information and life cycle",
+        "finding": "Publisher lists edition 3, August 2025; the preceding 2017 edition is withdrawn. Publication status does not establish the contract edition or legal adoption."
+      },
+      "technicalCorroboration": {
+        "sourceUrl": "https://www.twi-global.com/technical-knowledge/faqs/faq-which-is-important-preheat-or-interpass",
+        "edition": "Undated FAQ, accessed 2026-12-14",
+        "section": "FAQ body, paragraphs 1–4 and final paragraph",
+        "finding": "Minimum interpass and preheat are often similar, but root requirements and interruption control can differ. Keep the actual approved requirements separate rather than copying one field into another."
+      },
+      "historicalMethodLead": {
+        "sourceUrl": "https://www.twi-global.com/technical-knowledge/faqs/faq-why-is-preheat-used-when-arc-welding-steel-and-how-is-it-applied",
+        "edition": "Undated FAQ citing BS EN ISO 13916:1997 and BS EN 1011-2:2001",
+        "section": "Monitoring paragraph and references 1–2",
+        "finding": "Describes contact thermometers, thermocouples and indicating crayons, and edition-specific placement guidance. Placement numbers are not promoted as verified 2025 rules."
+      },
+      "fieldLead": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=5546",
+        "date": "2004-07-19",
+        "contributor": "TolgaKantaroglu; reply by andy",
+        "reported": "Asked where to measure interpass temperature on stainless pipe; the reply cited the 1997 standard.",
+        "treatment": "Public forum lead only, not an AWS interpretation. Current preview independently supports the before-next-run definition; the reply's placement claim remains unverified against the governing current clause."
+      },
+      "originalChecklist": [
+        "Identify job, joint, pass, operator and approved WPS number/revision; retain the source of each thermal limit.",
+        "Keep minimum preheat, minimum and maximum interpass, interruption-maintenance requirements and PWHT as separate entries; leave unspecified values unknown.",
+        "Record whether the reading was before initial welding, before the next run, or during an interruption, with time and pass ID.",
+        "Record the actual measurement point, side, distance, units and heating-source position against the job's verified method; do not invent a universal distance.",
+        "Retain instrument/method identification and relevant calibration or verification evidence, raw reading and original units.",
+        "Convert units without rounding before comparison. Preserve both raw and converted values; unresolved method, limit or location means hold for review.",
+        "After a pause, use the applicable restart/maintenance instruction and a new contextual reading; a prior reading alone is insufficient documentary evidence."
+      ],
+      "trainingExample": {
+        "label": "Synthetic arithmetic and documentary screening only; not a WPS or recommended steel limits",
+        "assumedMinimumC": 100,
+        "assumedMaximumC": 150,
+        "assumedComparison": "Inclusive endpoints for this training exercise only; approved document wording controls real acceptance.",
+        "formula": "F = C × 9/5 + 32; C = (F − 32) × 5/9. With complete context, compare unrounded C to the assumed interval.",
+        "contextGate": "Missing WPS limits, reading timing or measurement location returns hold/unknown; a number in the interval does not establish compliance."
+      },
+      "readiness": "Candidate procedure-record checklist and contextual temperature log for integration review. Main has preheat/max-interpass draft fields but this handoff does not add a measurement log. Verify the exact job measurement clause and offline saved-record behavior before app publication.",
+      "limitations": "No prescribed temperature, distance, heating duration, preheat selection, WPS/PQR/WPQ qualification or code compliance. No universal equivalence of minimum preheat and minimum interpass. Preview is partial; exact §4.1 point, §4.2 timing, §4.3 equipment and §5 record requirements remain access gaps. No licensed text or third-party diagram is reproduced.",
+      "workedTests": [
+        {
+          "input": "Synthetic minimum 100°C to °F",
+          "expected": 212,
+          "actual": 212,
+          "passed": true
+        },
+        {
+          "input": "Synthetic maximum 150°C to °F",
+          "expected": 302,
+          "actual": 302,
+          "passed": true
+        },
+        {
+          "input": "200°F; assumed 100–150°C inclusive interval",
+          "expected": "93.333333°C rounded for reporting; below minimum",
+          "actual": "93.333333°C rounded for reporting; below minimum",
+          "passed": true
+        },
+        {
+          "input": "250°F; assumed interval, complete context",
+          "expected": "121.111111°C rounded for reporting; within numeric interval only",
+          "actual": "121.111111°C rounded for reporting; within numeric interval only",
+          "passed": true
+        },
+        {
+          "input": "320°F; assumed interval",
+          "expected": "160°C; above maximum",
+          "actual": "160°C; above maximum",
+          "passed": true
+        },
+        {
+          "input": "302°F; assumed interval, complete context",
+          "expected": "150°C; at assumed upper endpoint",
+          "actual": "150°C; at assumed upper endpoint",
+          "passed": true
+        },
+        {
+          "input": "250°F with missing WPS maximum",
+          "expected": "hold: limit unknown",
+          "actual": "hold: limit unknown",
+          "passed": true
+        },
+        {
+          "input": "250°F with limits but missing measurement location",
+          "expected": "hold: context incomplete",
+          "actual": "hold: context incomplete",
+          "passed": true
+        }
+      ],
+      "readingIdentityReview20261220": {
+        "roadmapId": "P2-W-08",
+        "verifiedOn": "2026-12-20",
+        "objective": "Breadth: thermal measurement identity and before-next-run context; repair the existing183handoff, not morning161document packet/index work.",
+        "fieldQuestion": "Can a numerically in-range reading clear an interpass documentary screen when it belongs to initial preheat, interruption maintenance, another joint, another WPS revision or another target run?",
+        "sources": [
+          {
+            "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-13916-2025-en.html",
+            "edition": "ISO13916:2025(en),edition3,2025-08; partial preview",
+            "section": "Scope1,definitions3.1-3.3,Foreword; contents4-6 only",
+            "accessedOn": "2026-12-20",
+            "access": "PublicHTMLpreview read, scope/definitions/Foreword inspected. Requirements4-6 remain absent; no current measurement distance/equipment/record clause verified.",
+            "verified": "Preview differentiates preheat/interpass/interruption-maintenance contexts and excludes PWHT measurement. Original identity screen below is not prescribed by that standard."
+          },
+          {
+            "url": "https://www.iso.org/standard/88397.html",
+            "edition": "Publisher metadata viewedDecember20",
+            "section": "Generalinformation/lifecycle",
+            "verified": "Edition3,publication2025-08,2017withdrawn; metadata does not establish governing job/contract/legal adoption or supply missing clauses."
+          },
+          {
+            "url": "https://www.twi-global.com/technical-knowledge/faqs/faq-which-is-important-preheat-or-interpass",
+            "edition": "UndatedTWIFAQ accessedDecember20",
+            "section": "FAQbody paragraphs1-4 andfinalparagraph",
+            "verified": "Initial preheat/subsequent-run and interruption control are distinct; do not automatically copy limits. No temperature/duration recommended here."
+          },
+          {
+            "url": "https://www.nist.gov/pml/owm/si-units-temperature",
+            "edition": "NISTSIUnitsTemperature webpage accessedDecember20",
+            "section": "Temperatureunitconversion formulas",
+            "verified": "Celsius/Fahrenheit affine conversion; C=(F-32)*5/9. Formula has no authority to choose WPS limits or measurement context."
+          }
+        ],
+        "reportedFieldLead": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=5546",
+          "accessedOn": "2026-12-20",
+          "contributor": "TolgaKantaroglu and andy,July19,2004",
+          "reported": "Question asks where to measure stainless-pipe interpass temperature; reply cites1997standard. Contributor question/reply only, not an AWS interpretation.",
+          "independentCheck": "2025preview definition independently supports before-next-run distinction; exact2025location clause remains inaccessible. Executed wrong-stage/location-evidence controls; no historical distance promoted.",
+          "reuse": "Link only; no attachment/photo/drawing/forum passage reproduced."
+        },
+        "originalEvidenceContract": {
+          "kind": "Training-only documentary comparison and arithmetic; not production parser, code compliance or qualification logic",
+          "variablesAndUnits": "Raw temperature in explicitC orF; selected synthetic minimum/maximum inC. Expectedjoint/WPSrevision/targetrun and suppliedreadingidentity strings. Method/location/time evidence are nonblank fixture references, not validated measurements.",
+          "formula": "C=(F-32)*5/9. Compare exact rationalC to the assumed100-150C inclusive interval before reporting rounding. These are invented TRAIN limits, never recommended values.",
+          "identity": "Retain separate numeric below/within/above/unknown result and documentary holds. Require supplied joint, WPSrevision and targetrun to match the expected controlled identifiers. For this interpass exercise only, require before-next-run; initial preheat, interruption maintenance and PWHT contexts cannot substitute.",
+          "evidence": "Missing method/location/time references hold. Multiple independent holds accumulate without erasing a known numeric shortfall/excess. Supplied references and phase declarations cannot prove truthful identity, correct measurement location, actual immediacy or calibration. No age/time-gap tolerance is invented.",
+          "qualified": false,
+          "limits": "A comparison-only outcome means only these fixture fields and numeric comparison cleared. Actual approved limits, scope, required method/location/timing, edition and qualification/acceptance remain independently unresolved. Payloadshapes outside the bounded fixture contract need production validation before any app consumer."
+        },
+        "workedExample": {
+          "trainingOnly": true,
+          "input": "TRAIN-J1/W1-R2/R3;250F;assumed100-150C;readingPhase=before-initial-weld",
+          "expected": "1090/9C=121.111...C;numericwithin,documentaryhold:reading-phase;qualifiedfalse",
+          "actual": "1090/9C;numericwithin;holdreading-phase;qualifiedfalse",
+          "passed": true
+        },
+        "originalChecklist": [
+          "Keep raw reading/unit and exact converted result with the joint,WPSrevision,targetrun and declared measurement stage.",
+          "Before using a reading for a next run, review its actual time and the governing method. A phase tag or nonblank reference alone does not prove immediacy.",
+          "Keep numeric deviations visible alongside identity/method/location/time holds; do not replace the reading with a convenient value.",
+          "After interruption, obtain the job-specific restart/maintenance disposition and appropriately contextualized reading; this record sets no automatic expiry or universal interval."
+        ],
+        "independentCheck": {
+          "command": "python3 /tmp/procedures18-check.py",
+          "passed": 32,
+          "failed": 0,
+          "method": "Fractionexact temperature/boundary checks and documentary identity/stage/evidence holds; independent70digitDecimal oracle for200,250,302.0001F, tolerance1e-65C. Original syntheticTRAINfixtures, not app or physicalmeasurementtests.",
+          "checks": [
+            {
+              "name": "unit-boundary-212F",
+              "input": {
+                "value": "212",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "100",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-302F",
+              "input": {
+                "value": "302",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "150",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-200F",
+              "input": {
+                "value": "200",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "280/3",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-250F",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-320F",
+              "input": {
+                "value": "320",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "160",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-301.9999F",
+              "input": {
+                "value": "301.9999",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "2699999/18000",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-302.0001F",
+              "input": {
+                "value": "302.0001",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "2700001/18000",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-99.9999C",
+              "input": {
+                "value": "99.9999",
+                "unit": "C",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "999999/10000",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-150.0001C",
+              "input": {
+                "value": "150.0001",
+                "unit": "C",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "1500001/10000",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reject-phase-before-initial-weld",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-initial-weld",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reject-phase-during-interruption",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "during-interruption",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reject-phase-PWHT",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "PWHT",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reject-phase-None",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": null,
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "identity-joint",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "OTHER",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "joint"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "joint"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "identity-wpsRevision",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "OTHER",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "wpsRevision"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "wpsRevision"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "identity-targetRun",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "OTHER",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-locationEvidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-methodEvidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "methodEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "methodEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-timeEvidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": ""
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "numeric-high-and-wrong-phase",
+              "input": {
+                "value": "320",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-initial-weld",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "160",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "numeric-low-and-location-missing",
+              "input": {
+                "value": "200",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "280/3",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "simultaneous-evidence-holds",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "OTHER",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": null,
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": ""
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "joint",
+                  "reading-phase",
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "joint",
+                  "reading-phase",
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-limit",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reversed-limits",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "151",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unknown-unit",
+              "input": {
+                "value": "250",
+                "unit": "K",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-unit",
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-unit",
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-reading-NaN",
+              "input": {
+                "value": "NaN",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-reading-Infinity",
+              "input": {
+                "value": "Infinity",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-reading-",
+              "input": {
+                "value": "",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-reading-True",
+              "input": {
+                "value": true,
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "independent-Decimal-200",
+              "input": "200F",
+              "expected": "93.33333333333333333333333333333333333333333333333333333333333333333333",
+              "actual": "93.33333333333333333333333333333333333333333333333333333333333333333333",
+              "toleranceC": "1e-65",
+              "passed": true
+            },
+            {
+              "name": "independent-Decimal-250",
+              "input": "250F",
+              "expected": "121.1111111111111111111111111111111111111111111111111111111111111111111",
+              "actual": "121.1111111111111111111111111111111111111111111111111111111111111111111",
+              "toleranceC": "1e-65",
+              "passed": true
+            },
+            {
+              "name": "independent-Decimal-302.0001",
+              "input": "302.0001F",
+              "expected": "150.0000555555555555555555555555555555555555555555555555555555555555556",
+              "actual": "150.0000555555555555555555555555555555555555555555555555555555555555556",
+              "toleranceC": "1e-65",
+              "passed": true
+            }
+          ],
+          "script": "from fractions import Fraction as F\nfrom decimal import Decimal,localcontext\nfrom pathlib import Path\nimport json,copy\ndef number(v):\n if isinstance(v,bool) or not isinstance(v,(str,int)):return None\n try:return F(v)\n except (ValueError,ZeroDivisionError):return None\ndef screen(q):\n holds=[];reading=number(q.get('value'));lo=number(q.get('minimumC'));hi=number(q.get('maximumC'))\n if q.get('unit') not in ['C','F']:reading=None;holds.append('reading-unit')\n if reading is not None and q.get('unit')=='F':reading=(reading-32)*F(5,9)\n numeric='unknown'\n if lo is None or hi is None or lo>hi:holds.append('limits')\n elif reading is None:holds.append('reading-value')\n else:numeric='below' if reading<lo else 'above' if reading>hi else 'within'\n # Original documentary gates, not a claim that ISO prescribes these field names.\n for k in ['joint','wpsRevision','targetRun']:\n  expected=q.get('expected',{}).get(k);actual=q.get(k)\n  if not isinstance(expected,str) or not expected.strip() or actual!=expected:holds.append(k)\n if q.get('readingPhase')!='before-next-run':holds.append('reading-phase')\n for k in ['locationEvidence','methodEvidence','timeEvidence']:\n  if not isinstance(q.get(k),str) or not q[k].strip():holds.append(k)\n return {'numeric':numeric,'holds':holds,'documentaryResult':'hold' if holds else 'comparison-only','celsiusExact':str(reading) if reading is not None else None,'qualified':False}\nbase={'value':'250','unit':'F','minimumC':'100','maximumC':'150','joint':'TRAIN-J1','wpsRevision':'TRAIN-W1-R2','targetRun':'TRAIN-R3','expected':{'joint':'TRAIN-J1','wpsRevision':'TRAIN-W1-R2','targetRun':'TRAIN-R3'},'readingPhase':'before-next-run','locationEvidence':'TRAIN-location-A','methodEvidence':'TRAIN-method-A','timeEvidence':'TRAIN-immediate-reading-record-A'}\ntests=[]\ndef check(name,q,numeric,holds,exact=None):\n actual=screen(q);expected={'numeric':numeric,'holds':holds,'documentaryResult':'hold' if holds else 'comparison-only','qualified':False}\n for k,v in expected.items():assert actual[k]==v,(name,k,v,actual)\n if exact is not None:assert actual['celsiusExact']==exact,(name,exact,actual)\n tests.append({'name':name,'input':q,'expected':expected,'actual':actual,'passed':True})\nfor value,unit,numeric,exact in [('212','F','within','100'),('302','F','within','150'),('200','F','below','280/3'),('250','F','within','1090/9'),('320','F','above','160'),('301.9999','F','within','2699999/18000'),('302.0001','F','above','2700001/18000'),('99.9999','C','below','999999/10000'),('150.0001','C','above','1500001/10000')]:\n check('unit-boundary-'+value+unit,dict(base,value=value,unit=unit),numeric,[],exact)\nfor phase in ['before-initial-weld','during-interruption','PWHT',None]:check('reject-phase-'+str(phase),dict(base,readingPhase=phase),'within',['reading-phase'])\nfor k in ['joint','wpsRevision','targetRun']:check('identity-'+k,dict(base,**{k:'OTHER'}),'within',[k])\nfor k in ['locationEvidence','methodEvidence','timeEvidence']:check('missing-'+k,dict(base,**{k:''}),'within',[k])\ncheck('numeric-high-and-wrong-phase',dict(base,value='320',readingPhase='before-initial-weld'),'above',['reading-phase'],'160')\ncheck('numeric-low-and-location-missing',dict(base,value='200',locationEvidence=''),'below',['locationEvidence'],'280/3')\ncheck('simultaneous-evidence-holds',dict(base,readingPhase=None,joint='OTHER',timeEvidence=''),'within',['joint','reading-phase','timeEvidence'])\ncheck('missing-limit',dict(base,maximumC=None),'unknown',['limits'])\ncheck('reversed-limits',dict(base,minimumC='151'),'unknown',['limits'])\ncheck('unknown-unit',dict(base,unit='K'),'unknown',['reading-unit','reading-value'])\nfor value in ['NaN','Infinity','',True]:check('invalid-reading-'+str(value),dict(base,value=value),'unknown',['reading-value'])\nwith localcontext() as ctx:\n ctx.prec=70\n for value in ['200','250','302.0001']:\n  actual=(F(value)-32)*F(5,9);decimal=(Decimal(value)-Decimal(32))*Decimal(5)/Decimal(9)\n  rendered=Decimal(actual.numerator)/Decimal(actual.denominator)\n  assert abs(rendered-decimal)<Decimal('1e-65')\n  tests.append({'name':'independent-Decimal-'+value,'input':value+'F','expected':str(decimal),'actual':str(rendered),'toleranceC':'1e-65','passed':True})\nPath('/tmp/procedures18-results.json').write_text(json.dumps(tests,indent=2)+'\\n')\nprint(str(len(tests))+'/'+str(len(tests))+' PASS')\n",
+          "scriptSha256": "ce93af2b97a2340d84f87a2218934851556453c50b3a9195b3d309a3c7bd994c"
+        },
+        "coverageAndPreservation": {
+          "baseMain": "053c44d178dfaf138faecdc70149c9e089fb8886",
+          "priorHead": "33fe45f2600d3fb035374561ffd95c28ef70d60f",
+          "baseBlob": "8ca307036149055adf469fa8760aca7f1d43fa64",
+          "selection": "Seven-day ledger compared with roadmap/actualapp:183lastDecember14,190December15,NASA/FNALthermal evidence19,149deposit18,161documentaryworkthismorning. Selected least-recent measurement-context handoff distinct from morning family.",
+          "preservation": "All9main procedure records/backlog and all original183fields/eightworkedtests retained unchanged. Only datedscopedreview added. No dependency on pending172/190 or application forms193.",
+          "app": "Mainindex/procedure-quick has no target measurement-log consumer or readingPhase/locationEvidence controls. Existing preheat/interpass draft fields do not establish this screen. No new Formulas card or app/offline behavior claimed."
+        },
+        "reuse": "Original paraphrases/checklist/synthetic arithmetic/code; links to preview and original sources. No ISOlicensed full text, forumattachment or third-partydrawing reproduced. A dimensional fabrication drawing is not needed for measurement-identity validation.",
+        "state": "Submitted research only; not merged,live oroffline-tested. No code acceptance, qualification, prescribedheatlimits or measurementdistance.",
+        "nextAction": "Integration verifies currenthead/sourcegap and both exactheadCIlogs before any reference publication. Future temperaturelog needs genuine readingidentity, source-limit provenance, explicitphase/unknowns and phoneoffline/save rejection checks; actual method/timing clauses remain held."
+      },
+      "payloadShapeReview20261224": {
+        "roadmapId": "P2-W-08",
+        "verifiedOn": "2026-12-24",
+        "topicFamily": "Thermal measurement evidence / documentary validation",
+        "objective": "Repair existing PR183 training comparison when JSON payload or expected-identity container is malformed. Different from morning WPS packet provenance; no production app defect claimed.",
+        "fieldQuestion": "Can malformed expected joint/WPS/run identity erase a known temperature deviation or crash the original interpass evidence exercise?",
+        "sourceReview": [
+          {
+            "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-13916-2025-en.html",
+            "edition": "ISO 13916:2025(en), third edition, August 2025; partial preview",
+            "section": "Scope 1; definitions 3.1-3.3; Foreword; contents only for clauses 4-6",
+            "accessedOn": "2026-12-24",
+            "access": "Original public HTML preview opened and definitions read. Separates preheat, next-run and interruption contexts, excludes PWHT measurement. Exact current location/time/equipment/record clauses remain unavailable; no numeric distance or expiry rule verified."
+          },
+          {
+            "url": "https://www.twi-global.com/technical-knowledge/faqs/faq-which-is-important-preheat-or-interpass",
+            "edition": "Undated FAQ, accessed 2026-12-24",
+            "section": "FAQ paragraphs 1-4 and final paragraph",
+            "access": "Original institutional technical FAQ read. Initial/root/subsequent-run control may differ. No source temperature limit is imported."
+          },
+          {
+            "url": "https://www.nist.gov/pml/owm/si-units-temperature",
+            "edition": "Live NIST page accessed 2026-12-24",
+            "section": "Temperature Conversion (Exact) table",
+            "access": "Original government table read; C=(F-32)/1.8. Arithmetic only; cannot select procedure limits, stage or measurement evidence."
+          }
+        ],
+        "priorReproduction": {
+          "input": "Original script with expected=null, [], or TRAIN string, otherwise valid250F fixture",
+          "expected": "No positive clearance or crash; numeric121.111...C retained with documentary identity hold",
+          "actual": "Each of three malformed expected containers raised AttributeError on .get; reproduced against retained original script",
+          "disposition": "Historical script/results retained unchanged; new bounded revision below supersedes only its unsupported payload-container behavior."
+        },
+        "originalMethod": {
+          "scope": "Original training-only JSON comparison; not code-mandated record schema, approved WPS checker or production parser. Root must be JSON object; expected identity must be object. Other container shapes hold. Valid numeric comparison remains separate from identity/stage/evidence holds.",
+          "inputsAndUnits": "Explicit C/F raw reading; synthetic TRAIN limits100-150C inclusive; expected and supplied joint/WPSrevision/targetrun; declared phase and documentary references. No production temperatures recommended.",
+          "formula": "C=(F-32)*5/9, exact rational; compare before rounding. Non-object root: unknown numeric/payload-container hold. Non-object expected identity: expected-container and identity holds, numeric retained.",
+          "workedExample": {
+            "trainingOnly": true,
+            "input": {
+              "value": "200",
+              "unit": "F",
+              "minimumC": "100",
+              "maximumC": "150",
+              "expected": []
+            },
+            "expected": "280/3C (93.333...); numeric below, expected-container/joint/wpsRevision/targetRun holds; qualified false",
+            "actual": "280/3C; below and all four holds; qualified false",
+            "passed": true
+          },
+          "limits": "No production data parsed or user records changed. Arbitrary custom Python objects, units beyond C/F, measurement truthfulness, timing/calibration/location, control authenticity, applicable edition, approval and qualification remain outside this exercise. Nonblank evidence is not proof."
+        },
+        "originalChecklist": [
+          "Retain raw value and explicit unit plus unrounded comparison; keep below/above visible when documentary identity is missing.",
+          "Treat malformed identity containers as held evidence; do not stringify them into controlled identifiers or silently replace with a matching identity.",
+          "Keep phase and method/location/time holds alongside numeric result. Resolve actual approved requirements and reading provenance before any job decision."
+        ],
+        "independentCheck": {
+          "command": "python3 /tmp/thermal18-fixed.py",
+          "passed": 54,
+          "failed": 0,
+          "retainedChecks": 32,
+          "newChecks": 22,
+          "method": "Exact Fraction comparison, 70-digit Decimal oracle retained; new root/expected container controls, combined holds and preserved numeric below/above cases. Script replayed against final record. Tests are research fixtures, not app/offline tests.",
+          "checks": [
+            {
+              "name": "unit-boundary-212F",
+              "input": {
+                "value": "212",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "100",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-302F",
+              "input": {
+                "value": "302",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "150",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-200F",
+              "input": {
+                "value": "200",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "280/3",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-250F",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-320F",
+              "input": {
+                "value": "320",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "160",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-301.9999F",
+              "input": {
+                "value": "301.9999",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "2699999/18000",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-302.0001F",
+              "input": {
+                "value": "302.0001",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "2700001/18000",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-99.9999C",
+              "input": {
+                "value": "99.9999",
+                "unit": "C",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "999999/10000",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unit-boundary-150.0001C",
+              "input": {
+                "value": "150.0001",
+                "unit": "C",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "1500001/10000",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reject-phase-before-initial-weld",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-initial-weld",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reject-phase-during-interruption",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "during-interruption",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reject-phase-PWHT",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "PWHT",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reject-phase-None",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": null,
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "identity-joint",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "OTHER",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "joint"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "joint"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "identity-wpsRevision",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "OTHER",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "wpsRevision"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "wpsRevision"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "identity-targetRun",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "OTHER",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-locationEvidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-methodEvidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "methodEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "methodEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-timeEvidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": ""
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "numeric-high-and-wrong-phase",
+              "input": {
+                "value": "320",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-initial-weld",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "160",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "numeric-low-and-location-missing",
+              "input": {
+                "value": "200",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "280/3",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "simultaneous-evidence-holds",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "OTHER",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": null,
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": ""
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "joint",
+                  "reading-phase",
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "joint",
+                  "reading-phase",
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-limit",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "reversed-limits",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "151",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "unknown-unit",
+              "input": {
+                "value": "250",
+                "unit": "K",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-unit",
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-unit",
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-reading-NaN",
+              "input": {
+                "value": "NaN",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-reading-Infinity",
+              "input": {
+                "value": "Infinity",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-reading-",
+              "input": {
+                "value": "",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid-reading-True",
+              "input": {
+                "value": true,
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-value"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "independent-Decimal-200",
+              "input": "200F",
+              "expected": "93.33333333333333333333333333333333333333333333333333333333333333333333",
+              "actual": "93.33333333333333333333333333333333333333333333333333333333333333333333",
+              "toleranceC": "1e-65",
+              "passed": true
+            },
+            {
+              "name": "independent-Decimal-250",
+              "input": "250F",
+              "expected": "121.1111111111111111111111111111111111111111111111111111111111111111111",
+              "actual": "121.1111111111111111111111111111111111111111111111111111111111111111111",
+              "toleranceC": "1e-65",
+              "passed": true
+            },
+            {
+              "name": "independent-Decimal-302.0001",
+              "input": "302.0001F",
+              "expected": "150.0000555555555555555555555555555555555555555555555555555555555555556",
+              "actual": "150.0000555555555555555555555555555555555555555555555555555555555555556",
+              "toleranceC": "1e-65",
+              "passed": true
+            },
+            {
+              "name": "root-container-None",
+              "input": null,
+              "expected": "unknown with payload-container hold",
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "payload-container"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "root-container-[]",
+              "input": [],
+              "expected": "unknown with payload-container hold",
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "payload-container"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "root-container-'TRAIN'",
+              "input": "TRAIN",
+              "expected": "unknown with payload-container hold",
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "payload-container"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "root-container-42",
+              "input": 42,
+              "expected": "unknown with payload-container hold",
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "payload-container"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "root-container-True",
+              "input": true,
+              "expected": "unknown with payload-container hold",
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "payload-container"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "root-container-False",
+              "input": false,
+              "expected": "unknown with payload-container hold",
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "payload-container"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "root-container-0",
+              "input": 0,
+              "expected": "unknown with payload-container hold",
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "payload-container"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "expected-container-None",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": null,
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "expected-container-[]",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": [],
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "expected-container-'TRAIN'",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": "TRAIN",
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "expected-container-42",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": 42,
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "expected-container-True",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": true,
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "expected-container-False",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": false,
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "expected-container-0",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": 0,
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "expected-empty-object",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {},
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "missing-expected",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "malformed-identity-retains-below",
+              "input": {
+                "value": "200",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": [],
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "280/3",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "malformed-identity-retains-above",
+              "input": {
+                "value": "320",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": [],
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "160",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "wrong-type-locationEvidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": true,
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "wrong-type-methodEvidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": true,
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "methodEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "methodEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "wrong-type-timeEvidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": true
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "timeEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            },
+            {
+              "name": "combined-container-stage-evidence",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": [],
+                "readingPhase": "during-interruption",
+                "locationEvidence": null,
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun",
+                  "reading-phase",
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [
+                  "expected-container",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun",
+                  "reading-phase",
+                  "locationEvidence"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false
+              },
+              "passed": true
+            }
+          ],
+          "script": "from fractions import Fraction as F\nfrom decimal import Decimal,localcontext\nfrom pathlib import Path\nimport json,copy\ndef number(v):\n if isinstance(v,bool) or not isinstance(v,(str,int)):return None\n try:return F(v)\n except (ValueError,ZeroDivisionError):return None\ndef screen(q):\n if not isinstance(q,dict):return {'numeric':'unknown','holds':['payload-container'],'documentaryResult':'hold','celsiusExact':None,'qualified':False}\n expected_container=q.get('expected'); invalid_expected=not isinstance(expected_container,dict)\n if invalid_expected:q=dict(q,expected={})\n holds=['expected-container'] if invalid_expected else []\n reading=number(q.get('value'));lo=number(q.get('minimumC'));hi=number(q.get('maximumC'))\n if q.get('unit') not in ['C','F']:reading=None;holds.append('reading-unit')\n if reading is not None and q.get('unit')=='F':reading=(reading-32)*F(5,9)\n numeric='unknown'\n if lo is None or hi is None or lo>hi:holds.append('limits')\n elif reading is None:holds.append('reading-value')\n else:numeric='below' if reading<lo else 'above' if reading>hi else 'within'\n # Original documentary gates, not a claim that ISO prescribes these field names.\n for k in ['joint','wpsRevision','targetRun']:\n  expected=q.get('expected',{}).get(k);actual=q.get(k)\n  if not isinstance(expected,str) or not expected.strip() or actual!=expected:holds.append(k)\n if q.get('readingPhase')!='before-next-run':holds.append('reading-phase')\n for k in ['locationEvidence','methodEvidence','timeEvidence']:\n  if not isinstance(q.get(k),str) or not q[k].strip():holds.append(k)\n return {'numeric':numeric,'holds':holds,'documentaryResult':'hold' if holds else 'comparison-only','celsiusExact':str(reading) if reading is not None else None,'qualified':False}\nbase={'value':'250','unit':'F','minimumC':'100','maximumC':'150','joint':'TRAIN-J1','wpsRevision':'TRAIN-W1-R2','targetRun':'TRAIN-R3','expected':{'joint':'TRAIN-J1','wpsRevision':'TRAIN-W1-R2','targetRun':'TRAIN-R3'},'readingPhase':'before-next-run','locationEvidence':'TRAIN-location-A','methodEvidence':'TRAIN-method-A','timeEvidence':'TRAIN-immediate-reading-record-A'}\ntests=[]\ndef check(name,q,numeric,holds,exact=None):\n actual=screen(q);expected={'numeric':numeric,'holds':holds,'documentaryResult':'hold' if holds else 'comparison-only','qualified':False}\n for k,v in expected.items():assert actual[k]==v,(name,k,v,actual)\n if exact is not None:assert actual['celsiusExact']==exact,(name,exact,actual)\n tests.append({'name':name,'input':q,'expected':expected,'actual':actual,'passed':True})\nfor value,unit,numeric,exact in [('212','F','within','100'),('302','F','within','150'),('200','F','below','280/3'),('250','F','within','1090/9'),('320','F','above','160'),('301.9999','F','within','2699999/18000'),('302.0001','F','above','2700001/18000'),('99.9999','C','below','999999/10000'),('150.0001','C','above','1500001/10000')]:\n check('unit-boundary-'+value+unit,dict(base,value=value,unit=unit),numeric,[],exact)\nfor phase in ['before-initial-weld','during-interruption','PWHT',None]:check('reject-phase-'+str(phase),dict(base,readingPhase=phase),'within',['reading-phase'])\nfor k in ['joint','wpsRevision','targetRun']:check('identity-'+k,dict(base,**{k:'OTHER'}),'within',[k])\nfor k in ['locationEvidence','methodEvidence','timeEvidence']:check('missing-'+k,dict(base,**{k:''}),'within',[k])\ncheck('numeric-high-and-wrong-phase',dict(base,value='320',readingPhase='before-initial-weld'),'above',['reading-phase'],'160')\ncheck('numeric-low-and-location-missing',dict(base,value='200',locationEvidence=''),'below',['locationEvidence'],'280/3')\ncheck('simultaneous-evidence-holds',dict(base,readingPhase=None,joint='OTHER',timeEvidence=''),'within',['joint','reading-phase','timeEvidence'])\ncheck('missing-limit',dict(base,maximumC=None),'unknown',['limits'])\ncheck('reversed-limits',dict(base,minimumC='151'),'unknown',['limits'])\ncheck('unknown-unit',dict(base,unit='K'),'unknown',['reading-unit','reading-value'])\nfor value in ['NaN','Infinity','',True]:check('invalid-reading-'+str(value),dict(base,value=value),'unknown',['reading-value'])\nwith localcontext() as ctx:\n ctx.prec=70\n for value in ['200','250','302.0001']:\n  actual=(F(value)-32)*F(5,9);decimal=(Decimal(value)-Decimal(32))*Decimal(5)/Decimal(9)\n  rendered=Decimal(actual.numerator)/Decimal(actual.denominator)\n  assert abs(rendered-decimal)<Decimal('1e-65')\n  tests.append({'name':'independent-Decimal-'+value,'input':value+'F','expected':str(decimal),'actual':str(rendered),'toleranceC':'1e-65','passed':True})\nPath('/tmp/thermal18-results.json').write_text(json.dumps(tests,indent=2)+'\\n')\nprint(str(len(tests))+'/'+str(len(tests))+' PASS')\n\n# New controls: malformed JSON containers cannot clear or crash the documentary example.\nfor payload in [None,[],\"TRAIN\",42,True,False,0]:\n a=screen(payload); assert a['numeric']=='unknown' and a['holds']==['payload-container'] and not a['qualified']\n tests.append({'name':'root-container-'+repr(payload),'input':payload,'expected':'unknown with payload-container hold','actual':a,'passed':True})\nfor expected in [None,[],\"TRAIN\",42,True,False,0]:\n check('expected-container-'+repr(expected),dict(base,expected=expected),'within',['expected-container','joint','wpsRevision','targetRun'],'1090/9')\ncheck('expected-empty-object',dict(base,expected={}),'within',['joint','wpsRevision','targetRun'],'1090/9')\ncheck('missing-expected', {k:v for k,v in base.items() if k!='expected'},'within',['expected-container','joint','wpsRevision','targetRun'],'1090/9')\nfor v,numeric,exact in [('200','below','280/3'),('320','above','160')]:\n check('malformed-identity-retains-'+numeric,dict(base,value=v,expected=[]),numeric,['expected-container','joint','wpsRevision','targetRun'],exact)\nfor k in ['locationEvidence','methodEvidence','timeEvidence']:\n check('wrong-type-'+k,dict(base,**{k:True}),'within',[k],'1090/9')\ncheck('combined-container-stage-evidence',dict(base,expected=[],readingPhase='during-interruption',locationEvidence=None),'within',['expected-container','joint','wpsRevision','targetRun','reading-phase','locationEvidence'],'1090/9')\nPath('/tmp/thermal18-results.json').write_text(json.dumps(tests,indent=2)+'\\n')\nprint(str(len(tests))+'/'+str(len(tests))+' total PASS (32 retained + 22 new)')\n",
+          "scriptSha256": "9326e01e39a7e82dbc5f27427dbf28c5bf624fa219562d9242d32930513ad8e5"
+        },
+        "communityAccess": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=5546",
+          "accessedOn": "2026-12-24",
+          "attempts": 2,
+          "error": "Web open: Internal Error / URL is not accessible via this tool, on both attempts. Earlier contributor/date/report retained as dated evidence, not claimed freshly read. No reply location advice promoted.",
+          "nextAction": "Reopen original forum in an available public viewer if needed; exact governing ISO clause must still be independently read. Two failures, not three targeted-source failures."
+        },
+        "preservation": "All earlier PR183 fields, tests, scripts, dates, limits and conflicts retained. Added one dated review to same stable record; all11current-main procedure records/backlog retained. No dependency on unmerged161/190/193.",
+        "readiness": "Research-only repaired evidence exercise. Future procedure thermal-log/reference consumer requires integration source/access review, exact-head CI and focused unknown/mismatch/offline/saved-record tests. No numeric limit, timing/distance, equipment setting or qualification acceptance promoted.",
+        "reuse": "Original paraphrase/checklist/synthetic fixtures/code; source links only. No licensed standard text, forum passage or sheet reproduced. No dimensional spool or BOM drawing relevant to this payload-validation objective."
+      },
+      "partialLimitReview20261226": {
+        "roadmapId": "P2-W-08",
+        "verifiedOn": "2026-12-26",
+        "purpose": "depth",
+        "topicFamily": "procedure temperature-record accuracy with partial evidence",
+        "fieldQuestion": "Can a known below-minimum or above-maximum reading remain visible when the opposite limit is missing?",
+        "finding": "Prior research screen reports numericunknown whenever either bound is unavailable. This additive research display compares each known synthetic bound independently while retaining every existing documentary hold. Missing bound is never not-applicable; an unknown opposite bound prevents an overall within/acceptance finding.",
+        "sourceReview": [
+          {
+            "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-13916-2025-en.html",
+            "edition": "ISO13916:2025(en),thirdedition2025-08,partialpublicpreview",
+            "section": "1scope,3.1-3.3definitions;contents4-6only",
+            "access": "OriginalpreviewreadDecember26. Separatesinitial,next-run andinterruptioncontexts,excludesPWHTmeasurement. Exactcurrentlocation/time/equipment/recordsclauses remain inaccessible. Numericlimits not established by preview. HTMLlayoutmarginlabels are not adopted as measurementdistances."
+          },
+          {
+            "url": "https://www.twi-global.com/technical-knowledge/faqs/faq-which-is-important-preheat-or-interpass",
+            "edition": "undatedinstitutionalFAQ,accessedDecember26",
+            "section": "FAQsubstantiveparagraphs1-4andfinalparagraph",
+            "access": "OriginalFAQread: initial/root/subsequent-run and interruption controls may differ; do not copy one requirement into another. No numericjoblimit imported."
+          },
+          {
+            "url": "https://www.nist.gov/pml/owm/si-units-temperature",
+            "edition": "PageupdatedJune17,2026;accessedDecember26",
+            "section": "TemperatureConversion(Exact)table",
+            "access": "Originaltableindependentlyread.C=(F-32)/1.8. Exact arithmeticonly,notprocedurelimitselection."
+          }
+        ],
+        "community": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=5546",
+          "contributor": "TolgaKantaroglu;replyandy",
+          "displayedDate": "July19,2004at09:58/10:29;timezoneunknown",
+          "reported": "Asked measurementmethod/location forstainlesspipe;replycites1997ISOanddescribesnext-runmaximum context.",
+          "actualAccess": "Originalpostfreshlyopened/readDecember26, resolving earlieraccesshold only forthispostread; previousfailedattemptsretainhistoricalprovenance.",
+          "independentCheck": "Current2025previewcorroborates next-run/max-temperaturedefinition context; exactcurrentplacement/timeclausesnotaccessible,so1997replydoesnotestablish2025method. No contributor numericdistance,limit orqualification claimpromoted."
+        },
+        "trainingOnly": "All100/150C bounds,TRAINidentities and readings are declared synthetic fixtures, not material/WPSrecommendations. MinimumC/maximumC are Celsius values for the same declared comparison stage; actualjobsource/edition/phase must be established separately. This repair cannot authenticate bound provenance.",
+        "knownLimitWitnesses": [
+          {
+            "input": {
+              "value": "200",
+              "unit": "F",
+              "minimumC": "100",
+              "maximumC": null,
+              "joint": "TRAIN-J1",
+              "wpsRevision": "TRAIN-W1-R2",
+              "targetRun": "TRAIN-R3",
+              "expected": {
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3"
+              },
+              "readingPhase": "before-next-run",
+              "locationEvidence": "TRAIN-location-A",
+              "methodEvidence": "TRAIN-method-A",
+              "timeEvidence": "TRAIN-immediate-reading-record-A"
+            },
+            "priorNumeric": "unknown",
+            "newNumeric": "below-known-minimum",
+            "exactCelsius": "280/3",
+            "holds": [
+              "limits"
+            ],
+            "scope": "research-contract witness, not a deployed-app defect"
+          },
+          {
+            "input": {
+              "value": "320",
+              "unit": "F",
+              "minimumC": null,
+              "maximumC": "150",
+              "joint": "TRAIN-J1",
+              "wpsRevision": "TRAIN-W1-R2",
+              "targetRun": "TRAIN-R3",
+              "expected": {
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3"
+              },
+              "readingPhase": "before-next-run",
+              "locationEvidence": "TRAIN-location-A",
+              "methodEvidence": "TRAIN-method-A",
+              "timeEvidence": "TRAIN-immediate-reading-record-A"
+            },
+            "priorNumeric": "unknown",
+            "newNumeric": "above-known-maximum",
+            "exactCelsius": "160",
+            "holds": [
+              "limits"
+            ],
+            "scope": "research-contract witness, not a deployed-app defect"
+          }
+        ],
+        "workedExample": {
+          "input": "TRAIN reading200F,knownminimum100C,maximumunknown",
+          "formula": "C=(F-32)*5/9",
+          "expected": "280/3C belowknownminimum;limits holdretained;maximumunknown;qualifiedfalse",
+          "actual": "280/3C belowknownminimum;limits holdretained;maximumunknown;qualifiedfalse",
+          "passed": true
+        },
+        "method": "Retain original malformed-payload/identity/phase/location/method/timeholds and exactconvertedreading. Add per-boundcomparisons and completeness. If one boundknown,displayknownlow/highdeviationorcomparison-incomplete;neverwithin. Contradictoryboundsstayheld,inconsistent,notcompared. No automaticprocedureacceptance.",
+        "dependency": "FirstexecuteretainedpayloadShapeReview20261224.independentCheck.script todefinescreen,number,F;thenadditivefunction. All54earlierdeclaredfixturesexecuted54PASS before20newcases. Originalrecord/scripts/conflictsretained.",
+        "executablePython": "def screen_partial(q):\n    # Original synthetic evidence display; no procedure acceptance.\n    result=screen(q).copy()\n    result['knownComparisons']={'minimum':'unknown','maximum':'unknown'}\n    result['limitCompleteness']='unknown'\n    if not isinstance(q,dict):return result\n    lo=number(q.get('minimumC'));hi=number(q.get('maximumC'))\n    reading=number(q.get('value'))\n    if q.get('unit') not in ('C','F'):reading=None\n    elif reading is not None and q['unit']=='F':reading=(reading-32)*F(5,9)\n    if lo is not None and hi is not None and lo>hi:\n        result['numeric']='inconsistent-limits'\n        result['limitCompleteness']='inconsistent'\n        return result\n    result['limitCompleteness']='complete' if lo is not None and hi is not None else 'minimum-only' if lo is not None else 'maximum-only' if hi is not None else 'none'\n    if reading is None:return result\n    if lo is not None:result['knownComparisons']['minimum']='below' if reading<lo else 'at-or-above'\n    if hi is not None:result['knownComparisons']['maximum']='above' if reading>hi else 'at-or-below'\n    if lo is None or hi is None:\n        result['numeric']='below-known-minimum' if lo is not None and reading<lo else 'above-known-maximum' if hi is not None and reading>hi else 'comparison-incomplete' if lo is not None or hi is not None else 'unknown'\n    return result\n",
+        "scriptSha256": "063fcbd728dbe44b154e94a835831cf10513eb80f11b3789b3f103766c535141",
+        "execution": {
+          "command": "python3 /tmp/thermal06.py",
+          "priorFixturesReplayed": 54,
+          "newCases": 20,
+          "newPassed": 20,
+          "failed": 0,
+          "inputObjectsUnchanged": true,
+          "cases": [
+            {
+              "name": "missing maximum 200F",
+              "input": {
+                "value": "200",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below-known-minimum",
+                "limitCompleteness": "minimum-only",
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below-known-minimum",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "280/3",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "minimum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "missing maximum 212F",
+              "input": {
+                "value": "212",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "comparison-incomplete",
+                "limitCompleteness": "minimum-only",
+                "knownComparisons": {
+                  "minimum": "at-or-above",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "comparison-incomplete",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "100",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "at-or-above",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "minimum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "missing maximum 250F",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "comparison-incomplete",
+                "limitCompleteness": "minimum-only",
+                "knownComparisons": {
+                  "minimum": "at-or-above",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "comparison-incomplete",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "at-or-above",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "minimum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "missing minimum 320F",
+              "input": {
+                "value": "320",
+                "unit": "F",
+                "minimumC": null,
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above-known-maximum",
+                "limitCompleteness": "maximum-only",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "above"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above-known-maximum",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "160",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "above"
+                },
+                "limitCompleteness": "maximum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "missing minimum 302F",
+              "input": {
+                "value": "302",
+                "unit": "F",
+                "minimumC": null,
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "comparison-incomplete",
+                "limitCompleteness": "maximum-only",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "at-or-below"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "comparison-incomplete",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "150",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "at-or-below"
+                },
+                "limitCompleteness": "maximum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "missing minimum 250F",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": null,
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "comparison-incomplete",
+                "limitCompleteness": "maximum-only",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "at-or-below"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "comparison-incomplete",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "at-or-below"
+                },
+                "limitCompleteness": "maximum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "missing minimum 302.0001F",
+              "input": {
+                "value": "302.0001",
+                "unit": "F",
+                "minimumC": null,
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above-known-maximum",
+                "limitCompleteness": "maximum-only",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "above"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above-known-maximum",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "2700001/18000",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "above"
+                },
+                "limitCompleteness": "maximum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "both bounds unknown",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": null,
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "limitCompleteness": "none",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "none"
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid maximum retains known low",
+              "input": {
+                "value": "200",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": true,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below-known-minimum",
+                "limitCompleteness": "minimum-only",
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below-known-minimum",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "280/3",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "minimum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid minimum retains known high",
+              "input": {
+                "value": "320",
+                "unit": "F",
+                "minimumC": "NaN",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above-known-maximum",
+                "limitCompleteness": "maximum-only",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "above"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above-known-maximum",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "160",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "above"
+                },
+                "limitCompleteness": "maximum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "partial low plus malformed identity",
+              "input": {
+                "value": "200",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": [],
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below-known-minimum",
+                "limitCompleteness": "minimum-only",
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below-known-minimum",
+                "holds": [
+                  "expected-container",
+                  "limits",
+                  "joint",
+                  "wpsRevision",
+                  "targetRun"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "280/3",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "minimum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "partial high plus wrong phase",
+              "input": {
+                "value": "320",
+                "unit": "F",
+                "minimumC": null,
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "PWHT",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above-known-maximum",
+                "limitCompleteness": "maximum-only",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "above"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above-known-maximum",
+                "holds": [
+                  "limits",
+                  "reading-phase"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "160",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "above"
+                },
+                "limitCompleteness": "maximum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "Celsius partial low",
+              "input": {
+                "value": "99.9999",
+                "unit": "C",
+                "minimumC": "100",
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below-known-minimum",
+                "limitCompleteness": "minimum-only",
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below-known-minimum",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "999999/10000",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "minimum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "invalid reading",
+              "input": {
+                "value": "NaN",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "limitCompleteness": "minimum-only",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "minimum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "unknown unit",
+              "input": {
+                "value": "250",
+                "unit": "K",
+                "minimumC": "100",
+                "maximumC": null,
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "unknown",
+                "limitCompleteness": "minimum-only",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "reading-unit",
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "minimum-only"
+              },
+              "passed": true
+            },
+            {
+              "name": "complete low unchanged",
+              "input": {
+                "value": "200",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "below",
+                "limitCompleteness": "complete",
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "at-or-below"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "below",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "280/3",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "below",
+                  "maximum": "at-or-below"
+                },
+                "limitCompleteness": "complete"
+              },
+              "passed": true
+            },
+            {
+              "name": "complete high unchanged",
+              "input": {
+                "value": "320",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "above",
+                "limitCompleteness": "complete",
+                "knownComparisons": {
+                  "minimum": "at-or-above",
+                  "maximum": "above"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "above",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "160",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "at-or-above",
+                  "maximum": "above"
+                },
+                "limitCompleteness": "complete"
+              },
+              "passed": true
+            },
+            {
+              "name": "complete within unchanged",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "100",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "within",
+                "limitCompleteness": "complete",
+                "knownComparisons": {
+                  "minimum": "at-or-above",
+                  "maximum": "at-or-below"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "within",
+                "holds": [],
+                "documentaryResult": "comparison-only",
+                "celsiusExact": "1090/9",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "at-or-above",
+                  "maximum": "at-or-below"
+                },
+                "limitCompleteness": "complete"
+              },
+              "passed": true
+            },
+            {
+              "name": "reversed limits held",
+              "input": {
+                "value": "250",
+                "unit": "F",
+                "minimumC": "151",
+                "maximumC": "150",
+                "joint": "TRAIN-J1",
+                "wpsRevision": "TRAIN-W1-R2",
+                "targetRun": "TRAIN-R3",
+                "expected": {
+                  "joint": "TRAIN-J1",
+                  "wpsRevision": "TRAIN-W1-R2",
+                  "targetRun": "TRAIN-R3"
+                },
+                "readingPhase": "before-next-run",
+                "locationEvidence": "TRAIN-location-A",
+                "methodEvidence": "TRAIN-method-A",
+                "timeEvidence": "TRAIN-immediate-reading-record-A"
+              },
+              "expected": {
+                "numeric": "inconsistent-limits",
+                "limitCompleteness": "inconsistent",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "inconsistent-limits",
+                "holds": [
+                  "limits"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": "1090/9",
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "inconsistent"
+              },
+              "passed": true
+            },
+            {
+              "name": "malformed root",
+              "input": null,
+              "expected": {
+                "numeric": "unknown",
+                "limitCompleteness": "unknown",
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "qualified": false
+              },
+              "actual": {
+                "numeric": "unknown",
+                "holds": [
+                  "payload-container"
+                ],
+                "documentaryResult": "hold",
+                "celsiusExact": null,
+                "qualified": false,
+                "knownComparisons": {
+                  "minimum": "unknown",
+                  "maximum": "unknown"
+                },
+                "limitCompleteness": "unknown"
+              },
+              "passed": true
+            }
+          ],
+          "arithmeticChecks": "Exact200F280/3C and320F160C assertions executed;no rounding beforecomparison"
+        },
+        "originalChecklist": [
+          "Retain measuredvalue/unit and exactconvertedvalue,actualjoint/WPSrevision/run/phase and measurement evidence.",
+          "Record each applicable limit with controlledsource/edition/units; distinguishmissing fromexpresslynotapplicable. Do not copy initial-preheat,interpass,maintenance orPWHTlimits acrossphases.",
+          "Show a deviationagainst anyverifiedknownbound beside missing-opposite-bound and otherdocumentaryholds. No knownviolation is not within/approval.",
+          "Resolve missing/conflictinglimits andidentity/context throughresponsiblereview;thisdisplaycannotreleasework orqualifyprocedure."
+        ],
+        "limits": "ISOpreviewnotfullstandard;currentjobmeasurementclauses,methods,distances,timing,equipment,materialgrade,joint-specificlimits andqualification remainunknown. No fixedexpiry,sourceoperatingsetting,WPS/PQR/qualificationorlegaladoptionclaim. Source links/paraphrasesonly;no licensedtext/artworkcopied. No relevantdimensionedspool/BOM for partialtemperature-evidenceobjective.",
+        "accessErrors": [
+          {
+            "url": "https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-the-difference-between-preheat-and-interpass-temperature",
+            "attempts": 1,
+            "error": "webopen:URLnotaccessible",
+            "nextAction": "CorrectexistingregisterFAQURLopened successfully; do notderiveevidencefromfailedguessedslug."
+          }
+        ],
+        "preservation": "All12fresh-mainprocedurerecords/backlog andcompleteprior183recordretained.AddonlypartialLimitReview20261226.Nocode/app/control/cache/userstorageedit.Appv2.192/cache2192unchanged.",
+        "readiness": "Researchcontractrepairsubmittedinexisting183,notmerged/live/app-offline-tested.Futuretemperaturelogneedscontrolledlimitprovenance,partial-bound/mismatch/phoneoffline/savechecks;integrationindependentlyreviewssourcesandbothsuccessfulfullfinalheadCIlogsbeforeexpected-headrelease."
+      }
     }
   ],
   "backlog": []
