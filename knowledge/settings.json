@@ -45974,6 +45974,273 @@
           "pending": "Shared searchable consumables index and exact Settings matcher remain 08/12 development handoffs."
         }
       }
+    },
+    {
+      "id": "kemppi-x8-waveform-arc-energy-20200728",
+      "roadmapId": "P2-S-08 / P2-S-12",
+      "sourceUrl": "https://www.kemppi.com/en/blogs/calculation-of-heat-input-in-mig-mag-welding",
+      "section": "How are the formulae applied?; Performing practical welding tests to measure the effective and calculated power, Table 7 (visually inspected); How new MIG/MAG machines make heat input calculations easier",
+      "edition": "Jani Kumpulainen, Kemppi, July 28, 2020; online article, no page numbering; original table 7",
+      "accessedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "verificationStatus": "independently validated",
+      "applicability": {
+        "topicFamily": "process / waveform-controlled MAG measurement (breadth)",
+        "fieldQuestion": "Can a welding calculator multiply independently averaged current and voltage for pulsed MAG, and what should it do when actual power is unavailable?",
+        "manufacturerTest": {
+          "manufacturer": "Kemppi",
+          "model": "X8 MIG Welder",
+          "process": "pulsed MAG",
+          "classification": "ER70S-6",
+          "diameterMm": 1.2,
+          "gas": "Ar + 18% CO2",
+          "polarity": null,
+          "position": null,
+          "ctwd": null,
+          "wfs": null,
+          "travel": null
+        },
+        "mode": "Measured electrical energy per weld length; not a product parameter window, machine rating, or WPS."
+      },
+      "units": [
+        "V",
+        "A",
+        "W",
+        "J",
+        "s",
+        "in/min",
+        "mm/min",
+        "kJ/in",
+        "kJ/mm"
+      ],
+      "limitations": "A 2020 manufacturer experiment under its stated conditions; not universal pulse values, approved settings, qualification or equipment limits. ISO/TR 18491:2015 cited by the article is withdrawn; ISO 18491:2026 published June 2026, exact normative methods/job adoption not verified. Unknown polarity, CTWD, travel and other conditions remain unknown. Do not infer current, efficiency, heat input or WPS compliance. Arc energy is electrical energy per length; efficiency-adjusted heat input is distinct and needs a separately substantiated efficiency. This is not a consumable operating-range or paired-settings record.",
+      "readiness": "Research reference only. Integration: give Settings, Automation and Formulas & Reference an explicit measurement basis and matching unit labels; retain incomplete inputs and calculated outputs separately. No automated parameter or qualification transfer. Existing Automation meanPower behavior for listed pulse processes is a starting point; do not broaden by guessing process conditions. Stand-alone heat() currently uses V*A and efficiency; add a waveform-aware basis before presenting pulse arc energy. Preserve saved data; confirm offline on phone and exact-head CI.",
+      "evidence": {
+        "table7Url": "https://cdn-kemppi.contenthub.fi/cdn-cgi/image/format=webp,fit=scale-down,width=1440,height=auto,quality=60/api/v1/cdn/4504592",
+        "table7Reuse": "Link only; redistribution permission not established. One factual row checked, original table not reproduced.",
+        "onePublishedTest": {
+          "averageA": 226,
+          "averageV": 27,
+          "calculatedW": 6102,
+          "effectiveW": 6784,
+          "differenceW": 682,
+          "reportedErrorPercent": 10.1
+        },
+        "observation": "Manufacturer found discrepancies throughout its pulsed-power test range; its X8 reports effective power from high-rate measurement. No extrapolation to other machines."
+      },
+      "relatedSources": [
+        {
+          "url": "https://www.iso.org/standard/88807.html",
+          "edition": "ISO 18491:2026 edition 1 June 2026",
+          "locator": "publisher metadata, abstract and lifecycle",
+          "status": "scope and replacement verified; exact current clauses/access/adoption not established"
+        },
+        {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=24587",
+          "edition": "ssbn727, March 19 2010, opening post",
+          "locator": "Assessing the effects of GMAW-pulse parameters on arc power",
+          "status": "Contributor reported distinct results for separate means, RMS products and average instantaneous power; study original not verified, no numerical claim promoted. Independently checked mathematical mechanism with synthetic example."
+        }
+      ],
+      "formula": {
+        "meanPowerW": "sum(V_i * I_i * duration_i) / sum(duration_i), synchronized samples, representative arc-on interval",
+        "arcEnergyKJPerLength": "60 * meanPowerW / (1000 * speedLengthPerMinute), or totalArcEnergyJ / (1000 * weldedLength)",
+        "inverseSpeedLengthPerMinute": "60 * meanPowerW / (1000 * explicitArcEnergyTargetKJPerLength)",
+        "conversion": "kJ/mm = kJ/in / 25.4",
+        "restrictions": "For waveform control, use measured synchronized mean power or measured total energy and matching length. No Vavg*Iavg shortcut or arbitrary RMS product. Reject nonpositive length/speed for division; missing data stays unknown; if independent methods disagree, flag conflict without invented tolerance. No efficiency by default for electrical arc energy."
+      },
+      "fieldChecklist": [
+        "Identify conventional or waveform-controlled mode and the actual power/energy measurement basis; retain machine and method.",
+        "Capture synchronized effective power or total electrical arc energy over the same arc-on interval as actual weld length; note voltage measurement point, units and source.",
+        "If only independent display averages exist in pulse mode, retain those inputs but leave arc energy unresolved; consult machine manual or appropriate instrument.",
+        "Enter actual travel or length/time; label electrical arc energy separately from efficiency-adjusted heat input; retain source and raw inputs. Do not substitute a calculated target for an approved procedure."
+      ],
+      "workedTests": [
+        {
+          "description": "Table 7 separately averaged current and voltage product (W)",
+          "input": {
+            "A": 226,
+            "V": 27
+          },
+          "expected": 6102,
+          "actual": 6102,
+          "passed": true
+        },
+        {
+          "description": "Table 7 measured effective versus calculated power difference (W)",
+          "input": {
+            "effectiveW": 6784,
+            "productW": 6102
+          },
+          "expected": 682,
+          "actual": 682,
+          "passed": true
+        },
+        {
+          "description": "Table 7 relative shortfall, rounded only for table precision (%)",
+          "input": {
+            "effectiveW": 6784,
+            "productW": 6102
+          },
+          "expected": 10.1,
+          "actual": 10.1,
+          "passed": true
+        },
+        {
+          "description": "Training only: synchronized mean power (W)",
+          "input": {
+            "segmentsSecondsVoltAmp": [
+              [
+                0.5,
+                30,
+                300
+              ],
+              [
+                0.5,
+                15,
+                100
+              ]
+            ]
+          },
+          "expected": 5250,
+          "actual": 5250.0,
+          "passed": true
+        },
+        {
+          "description": "Training only: product of separate means (W)",
+          "input": {
+            "meanV": 22.5,
+            "meanA": 200
+          },
+          "expected": 4500,
+          "actual": 4500.0,
+          "passed": true
+        },
+        {
+          "description": "Training only: arc energy (kJ/in)",
+          "input": {
+            "meanPowerW": 5250,
+            "speedIpm": 12
+          },
+          "expected": 26.25,
+          "actual": 26.25,
+          "passed": true
+        },
+        {
+          "description": "Training only: arc energy (kJ/mm, exact 25.4 mm per in)",
+          "input": {
+            "arcEnergyKJPerIn": 26.25
+          },
+          "expected": 1.0334645669291338,
+          "actual": 1.0334645669291338,
+          "passed": true
+        },
+        {
+          "description": "Training only: independent means understate energy (kJ/in)",
+          "input": {
+            "productW": 4500,
+            "speedIpm": 12
+          },
+          "expected": 22.5,
+          "actual": 22.5,
+          "passed": true
+        },
+        {
+          "description": "Training only: uneven interval weighted mean power (W)",
+          "input": {
+            "segmentsSecondsVoltAmp": [
+              [
+                0.25,
+                30,
+                300
+              ],
+              [
+                0.75,
+                15,
+                100
+              ]
+            ]
+          },
+          "expected": 3375,
+          "actual": 3375.0,
+          "passed": true
+        },
+        {
+          "description": "Constant-power control case (kJ/in)",
+          "input": {
+            "V": 24,
+            "A": 200,
+            "speedIpm": 12
+          },
+          "expected": 24,
+          "actual": 24.0,
+          "passed": true
+        },
+        {
+          "description": "Training only: inverse travel rate (in/min, not a recommendation)",
+          "input": {
+            "powerW": 5250,
+            "enteredEnergyKJPerIn": 26.25
+          },
+          "expected": 12,
+          "actual": 12.0,
+          "passed": true
+        },
+        {
+          "description": "Independent total energy/length (kJ/in)",
+          "input": {
+            "totalJ": 5250,
+            "lengthIn": 0.2
+          },
+          "expected": 26.25,
+          "actual": 26.25,
+          "passed": true
+        },
+        {
+          "description": "Missing measured power does not supply arc energy",
+          "input": {
+            "meanPowerW": null,
+            "speedIpm": 12
+          },
+          "expected": "unknown",
+          "actual": "unknown",
+          "passed": true
+        },
+        {
+          "description": "Reject zero or negative travel",
+          "input": {
+            "meanPowerW": 5250,
+            "speedIpm": [
+              0,
+              -1
+            ]
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Reject invalid sample interval",
+          "input": {
+            "segmentsSecondsVoltAmp": [
+              [
+                0,
+                30,
+                300
+              ]
+            ]
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        }
+      ],
+      "independentCheck": {
+        "command": "python3 /tmp/w17-waveform.py",
+        "method": "Fraction-based weighted power, unit arithmetic, measured-row table comparison, inverse case and rejection fixtures; no app test",
+        "count": 15,
+        "result": "PASS"
+      }
     }
   ],
   "backlog": [
