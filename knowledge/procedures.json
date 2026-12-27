@@ -17790,6 +17790,118 @@
         ],
         "limits": "No exact job measurement or decision-rule clause, instrument suitability, actual uncertainty evaluation, approved WPS or welding qualification established. No relevant dimensioned assembly drawing for this uncertainty-only objective (manufacturer actual specification sheet inspected). ISO partial access and prior holds preserved. No source artwork reproduced.",
         "readiness": "Existing research contract only. Future integration consumer requires independent exact-head source/review, controlled job rule, device/evaluation provenance, point/interval and missing/partial identity tests, offline phone-size and saved record preservation. App not changed."
+      },
+      "integrationReview20261227T09": {
+        "reviewedOn": "2026-12-27",
+        "roadmapId": "P2-W-08",
+        "handoffPr": 183,
+        "reviewedHead": "feda3b2b14474ad99bca3cc79969d71c193826ae",
+        "reviewedBlob": "65c9c755db6bc416398c91ec3621334a9b074ee9",
+        "baseMain": "71c48c16c1b85435168b93f6c5313f38996ecaab",
+        "baseBlob": "507e0e4d2031fa9b5fd689dac8081ccf19d67ed2",
+        "disposition": "Verified documentary and synthetic training reference only, no app consumer or prescribed acceptance rule. All nested prior evidence/limits and exact historical scripts preserved; qualifications never inferred.",
+        "sourceChecks": [
+          {
+            "url": "https://www.iso.org/standard/88397.html",
+            "edition": "ISO 13916:2025 edition 3, 2025-08",
+            "section": "Lifecycle and abstract",
+            "result": "Publisher lists 2017 withdrawn; 4 pages publisher metadata; contractual/adopted edition unknown."
+          },
+          {
+            "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/iso-13916-2025-en.html",
+            "edition": "ISO 13916:2025, August third edition",
+            "section": "Foreword, 1, 3.1–3.3; 4–6 contents only",
+            "result": "Opened actual preview; initial, next-run and interruption contexts distinct and PWHT excluded. Changed 4.1 placement requirements noted but exact requirement/decision-rule unavailable; no numeric placement/time/limits asserted."
+          },
+          {
+            "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty",
+            "edition": "NIST TN 1297 September 1994",
+            "section": "6.1–6.6; printed p4/PDF p9 actual visual original edition corroboration",
+            "result": "Official PDF https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1297.pdf#page=9 . U=k*u_c, interval estimate plus/minus U. Confidence interpretation depends on applicable distribution and evaluation; k=2 alone not a guarantee."
+          },
+          {
+            "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-7-reporting-uncertainty",
+            "edition": "NIST TN 1297 September 1994",
+            "section": "7.1, 7.3, 7.5–7.6",
+            "result": "Record U and k plus evaluation basis; calibration-only uncertainty does not automatically transfer to field measurement."
+          },
+          {
+            "url": "https://www.nist.gov/pml/owm/si-units-temperature",
+            "edition": "NIST web page accessed 2026-12-27",
+            "section": "Scale paragraph and exact conversion table",
+            "result": "Absolute conversion C=(F−32)/1.8; differences deltaC=deltaF/1.8, never subtract 32 from a span."
+          },
+          {
+            "url": "https://www.twi-global.com/technical-knowledge/faqs/faq-which-is-important-preheat-or-interpass",
+            "edition": "Undated FAQ",
+            "section": "Main paragraphs 1–4 and last",
+            "result": "Root, continuing passes and interruption may require separate limits; no numerical limit imported."
+          },
+          {
+            "url": "https://www.twi-global.com/technical-knowledge/faqs/faq-why-is-preheat-used-when-arc-welding-steel-and-how-is-it-applied",
+            "edition": "Undated FAQ historical method references",
+            "section": "Monitoring and references",
+            "result": "Historical edition lead only; does not establish 2025 point-of-measurement rules."
+          },
+          {
+            "url": "https://media.fluke.com/c3b5c2f5-ad08-406d-8962-b10800c1d8ea_original%20file.pdf#page=12",
+            "edition": "Fluke 51–54 Series II Product Overview PN 1276114 Sept 1999 Rev 2 March 2011",
+            "section": "Printed p1 model table; printed p10/PDF p12 actual visual sheet Electrical table",
+            "result": "Model 52 K-type; 300°F hypothetical reading, 64–82°F printed ambient, one-year accuracy condition; 0.1°F resolution; electrical half-width 0.65°F, excludes thermocouple error. Separate printed 0.3°C fixed term retained. Not field U or instrument-system accuracy."
+          }
+        ],
+        "forumChecks": [
+          {
+            "url": "https://app.aws.org/forum/topic_show.pl?tid=5546",
+            "date": "2004-07-19",
+            "reported": "Stainless pipe measurement location question; reply cites 1997 standard.",
+            "disposition": "Forum lead only; 2025 preview lacks placement clause."
+          },
+          {
+            "url": "https://app.aws.org/forum/topic_show.pl?tid=4607",
+            "date": "2003-12-16",
+            "reported": "chall reported using an IR unit and discussed temperature-indicating crayons.",
+            "disposition": "Method-specific evidence needed; not a source for limits, equivalence or uncertainty."
+          }
+        ],
+        "independentCheck": {
+          "method": "AST extracted reviewed functions only; reran all 32 identity, 54 payload, 20 partial-limit and 46 uncertainty fixtures against saved actuals (152). Independently used 90-digit Decimal on Fahrenheit axis to check the 42 structured uncertainty cases, with interval endpoint equivalence in Celsius checked to 1e-68; no copying review oracle. Two extra span calculations and three preservation checks. Qualified false, pre-existing holds remain visible, all test inputs unchanged. Decimal tolerances are arithmetic comparison tolerances, not temperature acceptance tolerances.",
+          "passed": 199,
+          "failed": 0,
+          "replayedCases": 152,
+          "freshIndependentStructuredCases": 42,
+          "additionalSpanChecks": 2,
+          "preservationChecks": 3,
+          "workedExamples": [
+            {
+              "input": "TRAIN estimate 300°F, hypothetical +/−4°F expanded half-width, k=2, bounds 212–302°F",
+              "expected": "296–304°F, point within and interval overlaps maximum; hold, no confidence or qualification claim",
+              "actual": "296–304°F = [440/3,1360/9]°C; point within, overlaps maximum and documentary hold; qualified=false",
+              "pass": true
+            },
+            {
+              "input": "TRAIN estimate 214°F +/−4°F, same synthetic bounds",
+              "expected": "210–218°F crosses lower limit",
+              "actual": "[890/9,310/3]°C, overlaps lower limit; hold",
+              "pass": true
+            },
+            {
+              "input": "TRAIN 200°F with only known 100°C minimum",
+              "expected": "below known minimum, limits incomplete",
+              "actual": "280/3°C, below-known-minimum, limits hold",
+              "pass": true
+            },
+            {
+              "input": "Fluke published electrical-only accuracy expression at assumed 300°F, conditions above",
+              "expected": "±0.65°F = ±13/36°C; full span 1.30°F = 13/18°C",
+              "actual": "0.6500°F half-width, 1.3000°F span, converted exact 13/36 and 13/18 Celsius-degree differences",
+              "pass": true
+            }
+          ],
+          "terminologyClarification": "The prior fixture label 'Convert meter-only Fahrenheit interval width' used 13/20°F as the plus/minus magnitude (half-width). Full two-sided span is twice that amount; both calculations are arithmetic, not a field expanded uncertainty or a claim of measurement suitability. Historical labels/values retained.",
+          "sourceGap": "No job WPS revision/thermal limit evidence, field uncertainty budget, measurement device/setup, current normative placement/time/equipment/decision clause or actual approval. Future field consumer must require these, distinguish nominal and interval results, show known partial deviations and unknowns, and test exact/offline/save/rejection. Existing draft fields are not a measurement-log consumer."
+        },
+        "reuse": "Links and original explanation only; no source image/table/text reproduced."
       }
     }
   ],
