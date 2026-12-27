@@ -155,7 +155,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.194</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.195</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -221,7 +221,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.194</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.195</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -248,6 +248,17 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <p>For an arc-energy comparison, enter the voltage, current and travel from one row and set efficiency to 1. Use the job's own travel and measured weld-path diameter for rotary speed.</p>
 <p>Reference only. These coupon results do not establish production settings, duty cycle or deposition rate.</p>
 <p><a href="https://ch-delivery.lincolnelectric.com/api/public/content/c0bcaa8c6abc4ab8aff9759fad056c34?v=6966ef53#page=1" target="_blank" rel="noopener noreferrer">Lincoln Electric certificate 56350-6, February 27, 2025, p. 1</a></p>
+</details>
+<details id="sawL56HeatExamples" data-record-id="lincoln-l56-960-332-saw-cert-20250227">
+<summary>L-56 / 960 SAW certificate examples — 3/32 in</summary>
+<p>Lincolnweld L-56 EH11K electrode with Lincolnweld 960 flux; DCEP, 1G, 1 in nominal ASTM A36 plate, as-welded. Arc configuration and wire count are not stated. These are two separate coupon observations; do not transfer the L-61 twin-arc example above.</p>
+<ul>
+<li data-certificate-row="high">High result: 36 V, 450 A, 13 in/min travel, 111 in/min wire feed, 1.25 in CTWD. Certificate average: 74.8 kJ/in.</li>
+<li data-certificate-row="low">Low result: 27 V, 350 A, 16 in/min travel, 85 in/min wire feed, 1 in CTWD. Certificate average: 35.4 kJ/in.</li>
+</ul>
+<p>Enter voltage, current and travel from one row manually with efficiency 1 for nominal electrical arc energy. Do not mix columns, average or interpolate them. The certificate values are not equipment settings, operating limits, a WPS, measured process efficiency or rotary/duty guidance.</p>
+<p>Separate classification evidence: the 2023 US catalog reports F7A2-EH11K-H4; the 2012 manual records F7A2-EH11K-H8 for a historical 1/8 in mixed-deposit substrate test. Neither suffix is printed for the 2025 certificate lot. A5.01 lot classes F2/S4 are not pair hydrogen classifications.</p>
+<p><a href="https://ch-delivery.lincolnelectric.com/api/public/content/27933103962d446b806d97b40ac1c078?v=9b41e79d#page=1" target="_blank" rel="noopener noreferrer">Lincoln Electric certificate 56320-5, February 27, 2025, p. 1</a> · <a href="https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=223" target="_blank" rel="noopener noreferrer">US catalog C1.10, October 2023, E-14</a> · <a href="https://ch-delivery.lincolnelectric.com/api/public/content/d1b1987c68d043bab385296102443ceb?v=4f9703df#page=41" target="_blank" rel="noopener noreferrer">Historical C1.65, June 2012, p. 41</a></p>
 </details>
 </details>
 
