@@ -733,10 +733,101 @@ const consumableIndex = (() => {
     return true;
   }
 
+  // A reviewed documentary profile is intentionally separate from paired operating points.
+  const ttwProfiles = new Map([['esab-ds7100ultra-035-gas-ranges-conflict', {
+    filler: 'E71T-1 .035 in · ESAB Dual Shield 7100 Ultra',
+    product: 'Dual Shield 7100 Ultra', process: 'FCAW-G', diameter: '0.035 in',
+    gas: '75% Ar / 25% CO2', sourceGas: '75% Ar - 25% CO2', polarity: 'DCEP',
+    sourceUrl: 'https://www.weldershelper.com/weldershelper.com/powerware2/spec-sheets/248001141.pdf#page=3',
+    productUrl: 'https://esab.com/ca/nam_en/products-solutions/product/filler-metals/mild-steel/gas-shielded-flux-cored-wires-fcaw-mcaw/dual-shield-7100-ultra/',
+    edition: '237-en_US-FactSheet_Main-01.pdf 10/26/16',
+    // Eighth-inch integers make conversion of boundaries exact at displayed decimal precision.
+    eighths: [[3,4],[4,5],[5,6]], inchLabels: ['3/8–1/2','1/2–5/8','5/8–3/4'],
+    metricLabels: [['9.5','12.7'],['12.7','16'],['16','19']],
+    current: [[115,145],[145,165],[165,190]],
+    voltage: [[23,25],[24,27],[25,30]], wfs: [[440,550],[440,550],[440,550]]
+  }]]);
+  const ttwReferences = new Map();
+  const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+  function reviewedTtwRows(record, profile) {
+    const review = record.integrationReview20261226T08;
+    const decision = record.imperialReferenceConsumer20261226T12;
+    if (record.verificationStatus !== 'source-checked' || record.sourceUrl !== profile.productUrl ||
+        record.process !== profile.process || record.product !== profile.product ||
+        record.polarity !== profile.polarity || review?.source?.url !== profile.sourceUrl ||
+        review?.source?.edition !== profile.edition ||
+        review?.applicability?.quantity !== 'TTW / tip-to-work; not plate thickness or electrical extension' ||
+        review?.applicability?.gas !== profile.gas ||
+        decision?.basis !== 'published-inch' || decision?.scope !== 'documentary comparison only' ||
+        decision?.source !== profile.sourceUrl || decision?.polaritySource !== profile.productUrl ||
+        !same(record.ttwUnitBasisReview20261226?.applicability?.sourceMetricMm,profile.metricLabels) ||
+        !Array.isArray(record.publishedConflictRows) || record.publishedConflictRows.length !== profile.eighths.length) return null;
+    const rows=record.publishedConflictRows;
+    if (!rows.every((row,i) => row && row.diameter === profile.diameter && row.gas === profile.sourceGas &&
+        row.readiness === 'published-range-only' && same(row.ttwIn,profile.eighths[i].map(n=>n/8)) &&
+        same(row.currentA,profile.current[i]) && same(row.voltageV,profile.voltage[i]) &&
+        same(row.wfsIpm,profile.wfs[i]))) return null;
+    return rows;
+  }
+
+  function showTtwReference(wire, process, material) {
+    const profile=[...ttwProfiles.values()].find(p=>p.filler===wire);
+    if (!profile) return false;
+    const out=$('recResult'), rows=ttwReferences.get(wire);
+    if (!rows) {
+      out.textContent='The reviewed ESAB TTW record is unavailable. Reconnect and reload the settings register.';
+      return true;
+    }
+    if (process!==profile.process || material!=='Carbon steel' ||
+        $('indGas').value!==profile.gas || $('indPol').value!==profile.polarity ||
+        $('indTableUse').value!=='reference' || $('indCTWD').value!=='' || $('indTableFlow').value!=='') {
+      out.textContent='Match exact .035 in ESAB product, FCAW-G, carbon steel, 75% Ar / 25% CO2, DCEP and Published table reference; leave generic CTWD and gas flow unset. Other conditions are not verified by these rows.';
+      return true;
+    }
+    const raw=$('indTtw').value, unit=$('indTtwUnit').value;
+    const value=['in','mm'].includes(unit)?parseLayoutLength(raw,unit):NaN;
+    if (!Number.isFinite(value)||value<=0) {
+      out.textContent='Enter a positive measured source tip-to-work distance (TTW) in inches or millimeters.';
+      return true;
+    }
+    // Compare in the entered unit against exact inch-derived boundaries; display rounding never selects a row.
+    const matches=profile.eighths.map((bounds,i)=>({i,bounds:bounds.map(n=>unit==='in'?n/8:n*254/80)}))
+      .filter(({bounds:[lo,hi]})=>value>=lo&&value<=hi).map(({i})=>i);
+    // Compare printed-mm labels in the entered unit, retaining both endpoints.
+    const printed=profile.metricLabels.flatMap(([lo,hi],i)=>
+      value>=(unit==='mm'?Number(lo):Number(lo)/25.4)&&value<=(unit==='mm'?Number(hi):Number(hi)/25.4)?[i]:[]);
+    const reference=element('section',''); reference.dataset.publishedTtw='true';
+    const list=indices=>indices.length?indices.map(i=>'Band '+(i+1)).join(' + '):'None';
+    reference.append(element('strong','ESAB Dual Shield 7100 Ultra · .035 in · C25 · DCEP'),
+      element('p','Published inch basis · TTW entered: '+raw+' ('+unit+'). '+(unit==='mm'?'Exact conversion to inch boundaries before display rounding.':'Inch boundaries used directly.')),
+      element('p', 'Inch match: '+list(matches)+'. Printed metric-label comparison: '+list(printed)+'.'+
+        (!same(matches,printed)?' Unit labels differ; inch basis controls this documentary comparison.':' Both labels identify the same band(s).')),
+      element('p','Printed metric TTW bands (mm): '+profile.metricLabels.map((pair,i)=>'Band '+(i+1)+' '+pair.join('–')).join('; ')+'. These are source labels, not exact inch conversions.'),
+      element('p', 'One publication · '+profile.edition+' · PDF page 3, first three C25 bands. AWS A5.20 E71T-1M-DH8 / E71T-9M-DH8; product-wide DCEP from publisher.'));
+    if (matches.length) {
+      const table=document.createElement('table');table.className='quick-settings';
+      const head=table.createTHead().insertRow();
+      for (const label of ['Band / TTW (in)','Printed TTW (mm)','Current (A)','Voltage (V)','WFS (IPM)']) head.append(element('th',label));
+      const body=table.createTBody();
+      for (const i of matches) {
+        const row=rows[i], tr=body.insertRow();tr.dataset.ttwBand=String(i+1);
+        for (const value of ['Band '+(i+1)+' · '+profile.inchLabels[i],profile.metricLabels[i].join('–'),
+          row.currentA.join('–'),row.voltageV.join('–'),row.wfsIpm.join('–')]) tr.insertCell().textContent=value;
+      }
+      reference.append(table);
+    } else reference.append(element('p','No published inch band includes the entered TTW. No extrapolation or substitute settings.'));
+    reference.append(element('p','ESAB prints 440–550 IPM in all three bands. Independent ranges, not paired setpoints or a current/WFS curve. Shared endpoints retain both bands. No calculated average, tolerance, interpolation or automatic equipment setting.'),
+      element('p','Position, joint, thickness, machine, gas flow, travel speed and measured current are unreported for these bands. The selected job position/thickness do not establish applicability. No CTWD or electrical-extension substitution, rotary/duty estimate, or WPS import. Verify the applicable manufacturer data and WPS.'),
+      sourceLink(profile.sourceUrl), element('p','Original artwork is linked, not reproduced.'));
+    const link=sourceLink(profile.productUrl);link.textContent='ESAB product / polarity source';reference.append(link);
+    out.replaceChildren(reference);return true;
+  }
+
   function showStickRange() {
     const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
+    if (showTtwReference(wire, process, material)) return true;
     const averaged = [...averagedStickProfiles.values(), ...polarityRangeProfiles.values()].find(p => wire.endsWith(' · ' + p.product));
     if (averaged) {
       const out = $('recResult');
@@ -839,6 +930,10 @@ const consumableIndex = (() => {
       return;
     }
     for (const record of records) {
+      if (ttwProfiles.has(record.id)) {
+        const profile=ttwProfiles.get(record.id), rows=reviewedTtwRows(record,profile);
+        if (rows) ttwReferences.set(profile.filler,rows);
+      }
       if (documentaryProfiles.has(record.id)) addDocumentaryReference(record, documentaryProfiles.get(record.id));
       if (polarityRangeProfiles.has(record.id)) {
         const reviewed=reviewedPolarityRanges(record,polarityRangeProfiles.get(record.id));

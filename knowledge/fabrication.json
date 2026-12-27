@@ -2317,6 +2317,86 @@
         "intendedConsumer": "Read-only fabrication training/reference and future per-end evidence review. Existing app has cut-end save tests, but this research does not claim implementation of record binding or test those flows. Integration must verify job/spool/piece/end/source mapping and exact-vs-tape values offline with saved-record preservation.",
         "state": "Submitted research correction; not merged/live/offline-tested."
       },
+      "integrationReview20261226T23": {
+        "verifiedOn": "2026-12-26",
+        "objective": "P3-F-07 / P8-002b: independently verify and release the B-12 drawing-conflict record, without treating tape display equality as approval of a finished cut.",
+        "reviewedPR": 225,
+        "reviewedHead": "22e80d4927c7fcce664d32667fc6432be23c6c65",
+        "mainAtReview": "761940c9738fed77864b9d46f2b86cf07d10ff70",
+        "mainRegisterBlob": "c62de35704fe3b285eaa54af8a6f6caf9c3ebe78",
+        "reviewedRegisterBlob": "42bd32059ead82adf0e7cfdc459a20cb7220f066",
+        "source": {
+          "url": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=12",
+          "publisher": "Fisheries and Marine Institute, Memorial University of Newfoundland",
+          "drawing": "PS-036-B-12 Rev 0, B401, sheet 1 of 1, printed 11/05/07 (date order unknown)",
+          "access": "Original PDF HTTP 200, visually inspected page 12 of 19: isometric, plan, sections A-A/B-B, BOM and title block. 1112966 bytes; SHA256 21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3. N.T.S., blank approval. No redistribution permission established; original source linked only."
+        },
+        "unitSource": {
+          "url": "https://www.nist.gov/pml/owm/si-units-length",
+          "section": "FAQ: When did the metric redefinition of the inch occur? Updated September 19, 2025",
+          "finding": "Exact 25.4 mm/in; unit conversion does not establish measuring tolerance."
+        },
+        "independentCheck": {
+          "method": "Python Decimal independent of the prior Fraction oracle. Convert printed mixed labels as 12*feet + inches + numerator/denominator; signed delta = bracketed decimal minus exact fractional label; nearest positive tape tick = round-half-up(value*n)/n, n ticks per inch. Evaluate original labels before rounding; never substitute a rounded tape value for a source datum.",
+          "actualRows": [
+            {
+              "location": "plan long span/item03",
+              "fractionLabelIn": "119.75",
+              "decimalLabelIn": "119.77",
+              "exactDifferenceIn": "0.02",
+              "fractionTapeIn": "119.75",
+              "decimalTapeIn": "119.75",
+              "sameAt1_16": true,
+              "productionCutIn": null
+            },
+            {
+              "location": "plan upper horizontal",
+              "fractionLabelIn": "22.5",
+              "decimalLabelIn": "22.60",
+              "exactDifferenceIn": "0.10",
+              "fractionTapeIn": "22.5",
+              "decimalTapeIn": "22.625",
+              "sameAt1_16": false,
+              "productionCutIn": null
+            },
+            {
+              "location": "plan lower horizontal",
+              "fractionLabelIn": "23.5",
+              "decimalLabelIn": "23.61",
+              "exactDifferenceIn": "0.11",
+              "fractionTapeIn": "23.5",
+              "decimalTapeIn": "23.625",
+              "sameAt1_16": false,
+              "productionCutIn": null
+            },
+            {
+              "location": "section B-B vertical",
+              "fractionLabelIn": "44.75",
+              "decimalLabelIn": "44.76",
+              "exactDifferenceIn": "0.01",
+              "fractionTapeIn": "44.75",
+              "decimalTapeIn": "44.75",
+              "sameAt1_16": true,
+              "productionCutIn": null
+            }
+          ],
+          "boundaryChecks": "1/16 in: two same-display pairs; 1/32 in: one; 1/64 in: zero. At 1/16, 12.03124 -> 12, 12.03125 -> 12.0625, 12.03126 -> 12.0625; reversed long labels -> -0.02 in; identical exact labels alone provide no production release.",
+          "materialCheck": "Independent ISO trace 06–01–05–02–05–03–05–04–06 and BOM: four 3-in SCH80 pipe pieces B-12-01 through 04, three 90-degree BW elbows and two raised-face slip-on flanges, 9 physical components. No completed weld count or purchase approval inferred.",
+          "executed": 77,
+          "passed": 77,
+          "failed": 0,
+          "priorResearch": "Original 45 cases retained as historical evidence, not represented as fresh replay."
+        },
+        "communityAccess": {
+          "url": "https://www.reddit.com/r/pipefitter/comments/1ov8qgq",
+          "attempts": 2,
+          "error": "Web open URL not accessible via this tool on initial attempt and retry.",
+          "disposition": "Retained earlier lead as historical only, no new claim; primary drawing and independent math suffice for this limited training reference. Reopen original before adopting further details."
+        },
+        "applicability": "Training drawing evidence only. All four pairs disagree at full precision, all four production cut values remain null. Controlling extension-plane datum/labels, takeoffs, gaps, allowances, job tolerances and controlled approval remain unknown. No drawing-owner release, weld procedure, pressure suitability or final cutting dimension established.",
+        "preservation": "All 18 current records and backlog, all prior B-12 fields/checks and exact original PR review retained. App, cache v2195, workflow, other registers and user storage unchanged.",
+        "releaseScope": "Reference-only handoff; no record-specific app consumer or offline drawing-conflict workflow implemented. Future consumer must retain both exact values, their delta and rounded tape displays independently, with source-hold state and job/spool/piece/End A/B identity, and prove offline save/rejection. Final merge/live evidence in issue #20 scheduled key 2026-12-26T23:00-06:00."
+      },
       "tapeConflictReview20261226": {
         "roadmapId": "P3-F-07",
         "relatedRoadmapId": "P4-F-08",
