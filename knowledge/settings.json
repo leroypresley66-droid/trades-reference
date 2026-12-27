@@ -43107,6 +43107,2873 @@
         "consumer": "Existing Welding Heat Input manual tool: separate read-only certificate example, no automatic input changes. 08/12 shared index and settings exact documentary adapter remains pending; no production guidance, averaged range, inferred polarity/configuration/deposition/rotation/duty or qualification.",
         "limits": "No source table or certificate image reproduced; original explanation and selected factual result units only. Historical source values and mismatched nominal conversions preserved, no classified H4/H8 for certificate. Efficiency=1 is nominal electrical comparison, not measured heat delivered. No actual pipe geometry, equipment thermal ratings or qualified production limits."
       }
+    },
+    {
+      "id": "hobart-fabco316lt1-045-co2-fcawg-20261215",
+      "roadmapId": "P2-S-12",
+      "type": "Manufacturer stainless FCAW-G paired operating points with edition hold",
+      "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/FabCO_316LT1.pdf#page=2",
+      "edition": "Hobart FabCO 316LT1 datasheet Revision Date 261215 (2026-12-15), replaces 260401 (2026-04-01, not accessed); 2 pages",
+      "section": "PDF p1 exact product, AWS designation, process/gases/current and position graphics; p2 operating table (three .045 in rows), gas/position notes, packaging and revision footer.",
+      "accessedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Hobart Brothers LLC",
+      "product": "FabCO 316LT1",
+      "process": "FCAW-G",
+      "classification": "AWS A5.22 E316LT1-1/4 (as printed)",
+      "specificationEdition": null,
+      "diameterIn": 0.045,
+      "diameterMmNominal": 1.2,
+      "polarity": "DCEP",
+      "gas": {
+        "argonPercent": 0,
+        "carbonDioxidePercent": 100,
+        "flowCfh": {
+          "min": 35,
+          "max": 50
+        },
+        "flowLMinPublished": {
+          "min": 17,
+          "max": 24
+        }
+      },
+      "flux": null,
+      "positions": [
+        "flat",
+        "horizontal",
+        "vertical-up",
+        "overhead"
+      ],
+      "ctwdIn": 0.625,
+      "ctwdMmPublished": 16,
+      "transferMode": null,
+      "applicability": "Specific Hobart FabCO 316LT1 .045 in, 100% CO2, DCEP, 35–50 CFH, 5/8 in CTWD and row-specific position. P1 lists 316/316L/CF-3M/CF-8M joining/cladding; no qualified process range or exact joint/base thickness established. P1 describes spray-like behavior, not a setting for GMAW spray or a defined pulse program.",
+      "units": {
+        "current": "A",
+        "voltage": "V",
+        "wireFeed": "in/min (published m/min separately)",
+        "deposition": "lb/h (published kg/h separately)",
+        "ctwd": "in (rounded published mm separately)",
+        "gasFlow": "ft3/h (published L/min separately)"
+      },
+      "operatingPoints": [
+        {
+          "id": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "currentA": 140,
+          "voltageV": 24,
+          "wireFeedIpm": 210,
+          "wireFeedMMinPublished": 5.3,
+          "depositionLbHr": 5.0,
+          "depositionKgHrPublished": 2.3,
+          "positionLabelPublished": "All Position",
+          "positions": [
+            "flat",
+            "horizontal",
+            "vertical-up",
+            "overhead"
+          ],
+          "ctwdIn": 0.625,
+          "ctwdMmPublished": 16,
+          "sourcePage": 2,
+          "valueType": "published typical paired operating point"
+        },
+        {
+          "id": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "currentA": 160,
+          "voltageV": 25,
+          "wireFeedIpm": 275,
+          "wireFeedMMinPublished": 7.0,
+          "depositionLbHr": 6.0,
+          "depositionKgHrPublished": 2.7,
+          "positionLabelPublished": "All Position",
+          "positions": [
+            "flat",
+            "horizontal",
+            "vertical-up",
+            "overhead"
+          ],
+          "ctwdIn": 0.625,
+          "ctwdMmPublished": 16,
+          "sourcePage": 2,
+          "valueType": "published typical paired operating point"
+        },
+        {
+          "id": "hobart-fabco316lt1-045-co2-fcawg-20261215-200a",
+          "currentA": 200,
+          "voltageV": 29,
+          "wireFeedIpm": 380,
+          "wireFeedMMinPublished": 9.7,
+          "depositionLbHr": 8.0,
+          "depositionKgHrPublished": 3.6,
+          "positionLabelPublished": "Flat & Horizontal",
+          "positions": [
+            "flat",
+            "horizontal"
+          ],
+          "ctwdIn": 0.625,
+          "ctwdMmPublished": 16,
+          "sourcePage": 2,
+          "valueType": "published typical paired operating point"
+        }
+      ],
+      "sourceAccess": {
+        "method": "HTTP 200 fresh direct TLS-verified download, text extracted and both actual sheets rendered and visually checked on 2026-12-27; canonical URL and query-string URL return identical fresh bytes. Web retrieval separately showed cached 241227 edition; direct file governs current rows.",
+        "pageCount": 2,
+        "bytes": 266734,
+        "sha256": "f7fee28b98c124b586083ba55ddc3b811e7b7befd84274f547f5ec7fdb257809",
+        "httpStatus": 200,
+        "queryUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/FabCO_316LT1.pdf?v=1719044441",
+        "querySha256": "f7fee28b98c124b586083ba55ddc3b811e7b7befd84274f547f5ec7fdb257809"
+      },
+      "publications": [
+        {
+          "key": "hobart-fabco316lt1-261215",
+          "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/FabCO_316LT1.pdf#page=2",
+          "edition": "261215 replaces 260401",
+          "locator": "PDF p2 operating table and footer; p1 identity and gas",
+          "status": "current direct PDF",
+          "pairedPointCount": 3,
+          "sha256": "f7fee28b98c124b586083ba55ddc3b811e7b7befd84274f547f5ec7fdb257809"
+        },
+        {
+          "key": "hobart-fabco316lt1-241227",
+          "sourceUrl": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/FabCO_316LT1.pdf?v=1719044441#page=2",
+          "edition": "241227 (2024-12-27) replaces 230503 (2023-05-03)",
+          "locator": "web-indexed original publisher PDF p1/p2 screenshots visually read; footer and four rows observed, direct URL now returns 261215; historical bytes unavailable",
+          "status": "historical indexed evidence only; not current",
+          "pairedPointCount": 4,
+          "sha256": null
+        }
+      ],
+      "historicalEvidence": {
+        "publicationKey": "hobart-fabco316lt1-241227",
+        "gas": {
+          "argonPercent": 0,
+          "carbonDioxidePercent": 100,
+          "flowCfh": {
+            "min": 35,
+            "max": 50
+          }
+        },
+        "polarity": "DCEP",
+        "diameterIn": 0.045,
+        "ctwdIn": 0.625,
+        "operatingPoints": [
+          {
+            "id": "hobart-fabco316lt1-045-co2-20241227-140a",
+            "currentA": 140,
+            "voltageV": 24,
+            "wireFeedIpm": 210,
+            "wireFeedMMinPublished": 5.3,
+            "depositionLbHr": 5.0,
+            "depositionKgHrPublished": 2.3,
+            "positionLabelPublished": "All Position",
+            "positions": [
+              "flat",
+              "horizontal",
+              "vertical-up",
+              "overhead"
+            ],
+            "ctwdIn": 0.625,
+            "ctwdMmPublished": 16,
+            "sourcePage": 2,
+            "valueType": "historical indexed publication point only",
+            "eligibleForCurrentNumericGuidance": false
+          },
+          {
+            "id": "hobart-fabco316lt1-045-co2-20241227-160a",
+            "currentA": 160,
+            "voltageV": 25,
+            "wireFeedIpm": 275,
+            "wireFeedMMinPublished": 7.0,
+            "depositionLbHr": 6.0,
+            "depositionKgHrPublished": 2.7,
+            "positionLabelPublished": "All Position",
+            "positions": [
+              "flat",
+              "horizontal",
+              "vertical-up",
+              "overhead"
+            ],
+            "ctwdIn": 0.625,
+            "ctwdMmPublished": 16,
+            "sourcePage": 2,
+            "valueType": "historical indexed publication point only",
+            "eligibleForCurrentNumericGuidance": false
+          },
+          {
+            "id": "hobart-fabco316lt1-045-co2-20241227-200a",
+            "currentA": 200,
+            "voltageV": 29,
+            "wireFeedIpm": 380,
+            "wireFeedMMinPublished": 9.7,
+            "depositionLbHr": 8.0,
+            "depositionKgHrPublished": 3.6,
+            "positionLabelPublished": "Flat & Horizontal",
+            "positions": [
+              "flat",
+              "horizontal"
+            ],
+            "ctwdIn": 0.625,
+            "ctwdMmPublished": 16,
+            "sourcePage": 2,
+            "valueType": "historical indexed publication point only",
+            "eligibleForCurrentNumericGuidance": false
+          },
+          {
+            "id": "hobart-fabco316lt1-045-co2-20241227-300a",
+            "currentA": 300,
+            "voltageV": 33,
+            "wireFeedIpm": 680,
+            "wireFeedMMinPublished": 17.3,
+            "depositionLbHr": 15.0,
+            "depositionKgHrPublished": 6.8,
+            "positionLabelPublished": "Flat & Horizontal",
+            "positions": [
+              "flat",
+              "horizontal"
+            ],
+            "ctwdIn": 0.625,
+            "ctwdMmPublished": 16,
+            "sourcePage": 2,
+            "valueType": "historical indexed publication point only",
+            "eligibleForCurrentNumericGuidance": false
+          }
+        ],
+        "disposition": "First three historical tuples agree with fresh sheet; fourth 300 A / 33 V / 680 IPM / 15 lb/h flat/horizontal tuple is absent from the 261215 direct publication. Keep historical values and both editions visible, but exclude 300 A from current guidance. Reason for omission unknown; 260401 intermediate revision not accessed. Do not infer a universal maximum or ban from omission."
+      },
+      "publisherGasChangeNote": {
+        "from": "100% CO2",
+        "to": "75% Ar / 25% CO2",
+        "voltageDecreaseMinV": 1,
+        "voltageDecreaseMaxV": 2,
+        "status": "Separate published product-specific adjustment note. No measured C25 paired operating table; do not apply or generate a C25 tuple, assume identical deposition/current, or transfer to other products."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.hobartbrothers.com/product/product-details/fabco-316lt1/",
+          "edition": "Undated manufacturer product page, accessed 2026-12-27",
+          "section": "Product identity, AWS designation, position icons, S689312-078 package row, applications",
+          "scope": "Identity/gas type/polarity only, not additional independent table. Web page contains vertical-down icon; printed row footnote restricts all position to flat/horizontal/vertical-up/overhead. SKU mass 30 lb (13.6 kg)."
+        },
+        {
+          "sourceUrl": "https://www.hobartbrothers.com/downloads/hobart_catalog_nAXt.pdf#page=100",
+          "edition": "Historic catalog; exact issue date not established",
+          "section": "PDF p100 Technical Section, Operating Ranges and Deposition Rates for FabCO Wires",
+          "scope": "Family-level generic table shows similar numerics but electrical stick-out rather than CTWD and CO2 increase note; not a product-specific comparable source nor a current row."
+        },
+        {
+          "sourceUrl": "https://www.nist.gov/system/files/documents/2019/12/17/2020-NIST-HB130-Final.pdf#page=104",
+          "edition": "NIST Handbook 130 (2020)",
+          "section": "UPLR Appendix A p89 printed / PDF p104",
+          "scope": "Exact inch/foot/pound conversion constants; 1 in=.0254 m, 1 ft=.3048 m, 1 lb=.45359237 kg."
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "edition-specific upper listed point",
+          "source1": "241227 indexed p2 contains 300 A / 33 V / 680 IPM / 15 lb/h, flat/horizontal.",
+          "source2": "261215 fresh p2 table ends with 200 A / 29 V / 380 IPM / 8 lb/h flat/horizontal.",
+          "disposition": "Historical row held; no automatic current 300 A guidance, no interpolation or conclusion concerning product absolute maximum."
+        },
+        {
+          "field": "position",
+          "source1": "Undated product page position icons include vertical-down.",
+          "source2": "Both PDF p2 operating-table notes explicitly list flat/horizontal/vertical-up/overhead, with 200 A only flat/horizontal in current edition.",
+          "disposition": "No direct numeric match for vertical-down, unknown direction, or 200 A in vertical/overhead."
+        },
+        {
+          "field": "package mass for S689312-078",
+          "source1": "241227 p2 27.5 lb (12.5 kg).",
+          "source2": "261215 p2 30 lb (14 kg); product web 30 lb (13.6 kg).",
+          "disposition": "Current metric differences consistent with rounding 30 lb, older mass differs; retain both editions. Confirm actual spool label before inventory/mass estimate; no spool runtime estimate."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=12439",
+        "section": "reddoggoose 2007-07-19 20:39, edited 21:02; opened direct",
+        "reported": "Contributor recommended C25 with a named E309T1 gas-shielded wire for stainless-to-carbon out-of-position work.",
+        "independentCheck": "Hobart p1/p2 independently confirms C25 availability for this specific E316LT1-1/4 product, but not the other product, dissimilar joint, fusion/preheat claims or a C25 measured numeric table. Never infer cross-product settings. Link only."
+      },
+      "indexedFieldLead": {
+        "sourceUrl": "https://www.reddit.com/r/Welders/comments/1wi9bcc",
+        "section": "2026-09-16 indexed opening post, direct open unavailable",
+        "reported": "Search index reports .045 316L flux core, 24.5 V, wire speed 400 (IPM assumed solely for arithmetic), 37 CFH and slag anomalies. Brand, gas composition, current and exact position unknown.",
+        "check": "If IPM, 400 x .0254=10.16 m/min; 37 CFH=17.46 L/min, within the printed 35–50 CFH flow envelope only. Does not identify product or gas, is not any current FabCO exact paired point, and cannot establish cause, quality or corrective settings. Duplicate indexed cross-post not counted as a second observation. No photos or quote copied."
+      },
+      "unreported": {
+        "joint": null,
+        "baseMetalThicknessIn": null,
+        "travelSpeedIpm": null,
+        "heatInputKjIn": null,
+        "rotaryRPM": null,
+        "meltOffLbHr": null,
+        "depositionEfficiencyPercent": null,
+        "machineDutyCycle": null,
+        "preheatF": null,
+        "interpassF": null,
+        "equipmentMode": null,
+        "waveform": null
+      },
+      "dataStatus": {
+        "character": "Current three discrete paired typical source points, not continuous range; historical four discrete points retained separately. No measured field values or C25 measured tuples.",
+        "currentPublicationCount": 1,
+        "historicalPublicationCount": 1,
+        "comparablePublishedEndpointRangesCount": 0,
+        "averagedRange": null,
+        "interpolation": null,
+        "unitPolicy": "Nominal .045 in / 1.2 mm product size designation is not exact conversion: .045 in=1.143 mm. CTWD .625 in=15.875 mm; published 16 mm rounded. Metric WFS and deposition labels are rounded, do not treat literal rounded values as exact physical equality. Imperial source basis retained."
+      },
+      "independentExample": {
+        "type": "Original arithmetic illustration",
+        "input": "Current 160 A / 25 V / 275 IPM / 6 lb/h point; hypothetical 2 min ARC-ON only",
+        "formula": "Wire ft=WFS*minutes/12; deposited lb=deposition lb/h*minutes/60; nominal arc kW=V*A/1000",
+        "result": "45.833333 ft wire; 0.2 lb deposited; 4 kW nominal arc power",
+        "limits": "No extra deposition-efficiency deduction; source mass already deposited. Assumed duration not duty-cycle rating. No weld geometry/travel speed or energy per length inferred."
+      },
+      "readiness": "Submit new source-reviewed documentary index, exact-current Welding Settings points and conditional manual wire/deposited-mass arithmetic for integration source/CI review. Require explicit exact product/classification, process, size source label, gas, DCEP, flow, CTWD distance type/value, explicit supported position and one intact current-edition tuple. No C25 numeric pairs, historical row, automatic input changes, interpolation, generalized voltage correction, travel/reverse/rotary/duty or WPS guidance. Need matching/rejection, source-version and offline phone/save tests; app work left to integration.",
+      "limitations": "Typical published data; not a WPS, qualification, guaranteed settings, or universal process limits. Current row position controls rather than generic all-position icon. Retain historical 300 A point separately as hold. Gas-note arithmetic only; no C25 row created. No comparable range endpoints to average. No code edition or qualification claim; no technical claim from forum or unverified chemistry/strength spec minima.",
+      "rights": "Original explanation and factual values only, source links. No source artwork, copyrighted tables as images, post text or forum attachments reproduced.",
+      "workedTests": [
+        {
+          "description": "Direct PDF row count; historical 300 A row not in fresh revision",
+          "input": {
+            "revision": "261215"
+          },
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        {
+          "description": "Fresh PDF text tuple vs actual sheet transcription",
+          "input": {
+            "sourcePage": 2,
+            "currentA": 140
+          },
+          "expected": "[140, 24, 210, \"5.3\", \"5.0\", \"2.3\", \"all\"]",
+          "actual": "[140, 24, 210, \"5.3\", \"5.0\", \"2.3\", \"all\"]",
+          "passed": true
+        },
+        {
+          "description": "Fresh PDF text tuple vs actual sheet transcription",
+          "input": {
+            "sourcePage": 2,
+            "currentA": 160
+          },
+          "expected": "[160, 25, 275, \"7.0\", \"6.0\", \"2.7\", \"all\"]",
+          "actual": "[160, 25, 275, \"7.0\", \"6.0\", \"2.7\", \"all\"]",
+          "passed": true
+        },
+        {
+          "description": "Fresh PDF text tuple vs actual sheet transcription",
+          "input": {
+            "sourcePage": 2,
+            "currentA": 200
+          },
+          "expected": "[200, 29, 380, \"9.7\", \"8.0\", \"3.6\", \"flat-horizontal\"]",
+          "actual": "[200, 29, 380, \"9.7\", \"8.0\", \"3.6\", \"flat-horizontal\"]",
+          "passed": true
+        },
+        {
+          "description": "Fresh footer",
+          "input": {
+            "sourcePage": 2
+          },
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "Historical 300A absent from current source",
+          "input": {
+            "currentA": 300
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Distinct current and historical source-row sets",
+          "input": {
+            "sourcePage": 2
+          },
+          "expected": "[300]",
+          "actual": "[300]",
+          "passed": true
+        },
+        {
+          "description": "Wire feed conversion at source printed precision",
+          "input": {
+            "revision": "261215",
+            "ipm": 210
+          },
+          "expected": "5.3",
+          "actual": "5.3",
+          "passed": true
+        },
+        {
+          "description": "Deposition-rate conversion at source printed precision",
+          "input": {
+            "revision": "261215",
+            "lbHr": "5.0"
+          },
+          "expected": "2.3",
+          "actual": "2.3",
+          "passed": true
+        },
+        {
+          "description": "Wire feed conversion at source printed precision",
+          "input": {
+            "revision": "261215",
+            "ipm": 275
+          },
+          "expected": "7.0",
+          "actual": "7.0",
+          "passed": true
+        },
+        {
+          "description": "Deposition-rate conversion at source printed precision",
+          "input": {
+            "revision": "261215",
+            "lbHr": "6.0"
+          },
+          "expected": "2.7",
+          "actual": "2.7",
+          "passed": true
+        },
+        {
+          "description": "Wire feed conversion at source printed precision",
+          "input": {
+            "revision": "261215",
+            "ipm": 380
+          },
+          "expected": "9.7",
+          "actual": "9.7",
+          "passed": true
+        },
+        {
+          "description": "Deposition-rate conversion at source printed precision",
+          "input": {
+            "revision": "261215",
+            "lbHr": "8.0"
+          },
+          "expected": "3.6",
+          "actual": "3.6",
+          "passed": true
+        },
+        {
+          "description": "Wire feed conversion at source printed precision",
+          "input": {
+            "revision": "241227",
+            "ipm": 210
+          },
+          "expected": "5.3",
+          "actual": "5.3",
+          "passed": true
+        },
+        {
+          "description": "Deposition-rate conversion at source printed precision",
+          "input": {
+            "revision": "241227",
+            "lbHr": "5.0"
+          },
+          "expected": "2.3",
+          "actual": "2.3",
+          "passed": true
+        },
+        {
+          "description": "Wire feed conversion at source printed precision",
+          "input": {
+            "revision": "241227",
+            "ipm": 275
+          },
+          "expected": "7.0",
+          "actual": "7.0",
+          "passed": true
+        },
+        {
+          "description": "Deposition-rate conversion at source printed precision",
+          "input": {
+            "revision": "241227",
+            "lbHr": "6.0"
+          },
+          "expected": "2.7",
+          "actual": "2.7",
+          "passed": true
+        },
+        {
+          "description": "Wire feed conversion at source printed precision",
+          "input": {
+            "revision": "241227",
+            "ipm": 380
+          },
+          "expected": "9.7",
+          "actual": "9.7",
+          "passed": true
+        },
+        {
+          "description": "Deposition-rate conversion at source printed precision",
+          "input": {
+            "revision": "241227",
+            "lbHr": "8.0"
+          },
+          "expected": "3.6",
+          "actual": "3.6",
+          "passed": true
+        },
+        {
+          "description": "Wire feed conversion at source printed precision",
+          "input": {
+            "revision": "241227",
+            "ipm": 680
+          },
+          "expected": "17.3",
+          "actual": "17.3",
+          "passed": true
+        },
+        {
+          "description": "Deposition-rate conversion at source printed precision",
+          "input": {
+            "revision": "241227",
+            "lbHr": "15.0"
+          },
+          "expected": "6.8",
+          "actual": "6.8",
+          "passed": true
+        },
+        {
+          "description": "CTWD in to mm at publisher precision",
+          "input": {
+            "in": 0.625
+          },
+          "expected": "16",
+          "actual": "16",
+          "passed": true
+        },
+        {
+          "description": "Actual dimensional conversion (NOT nominal label)",
+          "input": {
+            "in": 0.045
+          },
+          "expected": "1.1430",
+          "actual": "1.1430",
+          "passed": true
+        },
+        {
+          "description": "Gas flow conversion at source whole L/min precision",
+          "input": {
+            "cfh": 35
+          },
+          "expected": "17",
+          "actual": "17",
+          "passed": true
+        },
+        {
+          "description": "Gas flow conversion at source whole L/min precision",
+          "input": {
+            "cfh": 50
+          },
+          "expected": "24",
+          "actual": "24",
+          "passed": true
+        },
+        {
+          "description": "Current 30 lb metric label at whole kg precision",
+          "input": {
+            "lb": 30
+          },
+          "expected": "14",
+          "actual": "14",
+          "passed": true
+        },
+        {
+          "description": "Current product page 30 lb metric label at 0.1 kg precision",
+          "input": {
+            "lb": 30
+          },
+          "expected": "13.6",
+          "actual": "13.6",
+          "passed": true
+        },
+        {
+          "description": "Historical 27.5 lb metric label",
+          "input": {
+            "lb": 27.5
+          },
+          "expected": "12.5",
+          "actual": "12.5",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "tuple": [
+              140,
+              24,
+              210,
+              5.0
+            ]
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "tuple": [
+              140,
+              24,
+              210,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "tuple": [
+              140,
+              24,
+              210,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "tuple": [
+              140,
+              24,
+              275,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "tuple": [
+              140,
+              24,
+              275,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              0,
+              1,
+              2
+            ],
+            "tuple": [
+              140,
+              24,
+              275,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "tuple": [
+              140,
+              24,
+              380,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              0,
+              2,
+              1
+            ],
+            "tuple": [
+              140,
+              24,
+              380,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              0,
+              2,
+              2
+            ],
+            "tuple": [
+              140,
+              24,
+              380,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "tuple": [
+              140,
+              25,
+              210,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "tuple": [
+              140,
+              25,
+              210,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              1,
+              0,
+              2
+            ],
+            "tuple": [
+              140,
+              25,
+              210,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "tuple": [
+              140,
+              25,
+              275,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "tuple": [
+              140,
+              25,
+              275,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "tuple": [
+              140,
+              25,
+              275,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              1,
+              2,
+              0
+            ],
+            "tuple": [
+              140,
+              25,
+              380,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              1,
+              2,
+              1
+            ],
+            "tuple": [
+              140,
+              25,
+              380,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              1,
+              2,
+              2
+            ],
+            "tuple": [
+              140,
+              25,
+              380,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "tuple": [
+              140,
+              29,
+              210,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              2,
+              0,
+              1
+            ],
+            "tuple": [
+              140,
+              29,
+              210,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              2,
+              0,
+              2
+            ],
+            "tuple": [
+              140,
+              29,
+              210,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              2,
+              1,
+              0
+            ],
+            "tuple": [
+              140,
+              29,
+              275,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "tuple": [
+              140,
+              29,
+              275,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              2,
+              1,
+              2
+            ],
+            "tuple": [
+              140,
+              29,
+              275,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              2,
+              2,
+              0
+            ],
+            "tuple": [
+              140,
+              29,
+              380,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              2,
+              2,
+              1
+            ],
+            "tuple": [
+              140,
+              29,
+              380,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              0,
+              2,
+              2,
+              2
+            ],
+            "tuple": [
+              140,
+              29,
+              380,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "tuple": [
+              160,
+              24,
+              210,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "tuple": [
+              160,
+              24,
+              210,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              0,
+              0,
+              2
+            ],
+            "tuple": [
+              160,
+              24,
+              210,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "tuple": [
+              160,
+              24,
+              275,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "tuple": [
+              160,
+              24,
+              275,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              0,
+              1,
+              2
+            ],
+            "tuple": [
+              160,
+              24,
+              275,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "tuple": [
+              160,
+              24,
+              380,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              0,
+              2,
+              1
+            ],
+            "tuple": [
+              160,
+              24,
+              380,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              0,
+              2,
+              2
+            ],
+            "tuple": [
+              160,
+              24,
+              380,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "tuple": [
+              160,
+              25,
+              210,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "tuple": [
+              160,
+              25,
+              210,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              1,
+              0,
+              2
+            ],
+            "tuple": [
+              160,
+              25,
+              210,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "tuple": [
+              160,
+              25,
+              275,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "tuple": [
+              160,
+              25,
+              275,
+              6.0
+            ]
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              1,
+              1,
+              2
+            ],
+            "tuple": [
+              160,
+              25,
+              275,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              1,
+              2,
+              0
+            ],
+            "tuple": [
+              160,
+              25,
+              380,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "tuple": [
+              160,
+              25,
+              380,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "tuple": [
+              160,
+              25,
+              380,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              2,
+              0,
+              0
+            ],
+            "tuple": [
+              160,
+              29,
+              210,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              2,
+              0,
+              1
+            ],
+            "tuple": [
+              160,
+              29,
+              210,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              2,
+              0,
+              2
+            ],
+            "tuple": [
+              160,
+              29,
+              210,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              2,
+              1,
+              0
+            ],
+            "tuple": [
+              160,
+              29,
+              275,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "tuple": [
+              160,
+              29,
+              275,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              2,
+              1,
+              2
+            ],
+            "tuple": [
+              160,
+              29,
+              275,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              2,
+              2,
+              0
+            ],
+            "tuple": [
+              160,
+              29,
+              380,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "tuple": [
+              160,
+              29,
+              380,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "tuple": [
+              160,
+              29,
+              380,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "tuple": [
+              200,
+              24,
+              210,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              0,
+              0,
+              1
+            ],
+            "tuple": [
+              200,
+              24,
+              210,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              0,
+              0,
+              2
+            ],
+            "tuple": [
+              200,
+              24,
+              210,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              0,
+              1,
+              0
+            ],
+            "tuple": [
+              200,
+              24,
+              275,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "tuple": [
+              200,
+              24,
+              275,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              0,
+              1,
+              2
+            ],
+            "tuple": [
+              200,
+              24,
+              275,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              0,
+              2,
+              0
+            ],
+            "tuple": [
+              200,
+              24,
+              380,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              0,
+              2,
+              1
+            ],
+            "tuple": [
+              200,
+              24,
+              380,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              0,
+              2,
+              2
+            ],
+            "tuple": [
+              200,
+              24,
+              380,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              1,
+              0,
+              0
+            ],
+            "tuple": [
+              200,
+              25,
+              210,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              1,
+              0,
+              1
+            ],
+            "tuple": [
+              200,
+              25,
+              210,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              1,
+              0,
+              2
+            ],
+            "tuple": [
+              200,
+              25,
+              210,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              1,
+              1,
+              0
+            ],
+            "tuple": [
+              200,
+              25,
+              275,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "tuple": [
+              200,
+              25,
+              275,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              1,
+              1,
+              2
+            ],
+            "tuple": [
+              200,
+              25,
+              275,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              1,
+              2,
+              0
+            ],
+            "tuple": [
+              200,
+              25,
+              380,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "tuple": [
+              200,
+              25,
+              380,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "tuple": [
+              200,
+              25,
+              380,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              2,
+              0,
+              0
+            ],
+            "tuple": [
+              200,
+              29,
+              210,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              2,
+              0,
+              1
+            ],
+            "tuple": [
+              200,
+              29,
+              210,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              2,
+              0,
+              2
+            ],
+            "tuple": [
+              200,
+              29,
+              210,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              2,
+              1,
+              0
+            ],
+            "tuple": [
+              200,
+              29,
+              275,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "tuple": [
+              200,
+              29,
+              275,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "tuple": [
+              200,
+              29,
+              275,
+              8.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              2,
+              2,
+              0
+            ],
+            "tuple": [
+              200,
+              29,
+              380,
+              5.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "tuple": [
+              200,
+              29,
+              380,
+              6.0
+            ]
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Current/voltage/WFS/deposition cross-row guard",
+          "input": {
+            "sourceRowIndices": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "tuple": [
+              200,
+              29,
+              380,
+              8.0
+            ]
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-200a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-200a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 140,
+            "position": "flat"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 140,
+            "position": "horizontal"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 140,
+            "position": "vertical-up"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 140,
+            "position": "overhead"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-140a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 140,
+            "position": "vertical-down"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 140,
+            "position": "all"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 140,
+            "position": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 160,
+            "position": "flat"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 160,
+            "position": "horizontal"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 160,
+            "position": "vertical-up"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 160,
+            "position": "overhead"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 160,
+            "position": "vertical-down"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 160,
+            "position": "all"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 160,
+            "position": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 200,
+            "position": "flat"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-200a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-200a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 200,
+            "position": "horizontal"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-200a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-200a",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 200,
+            "position": "vertical-up"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 200,
+            "position": "overhead"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 200,
+            "position": "vertical-down"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 200,
+            "position": "all"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Row-specific position applicability",
+          "input": {
+            "row": 200,
+            "position": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "manufacturer",
+            "value": "Other"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "product",
+            "value": "FabCO 308LT1"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "classification",
+            "value": "E316LT1-4"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "classification",
+            "value": "E316LT1"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "process",
+            "value": "GMAW"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "process",
+            "value": "FCAW-S"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "nominalSize",
+            "value": "0.035 in"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "nominalSize",
+            "value": "1.2 mm measured"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "polarity",
+            "value": "DCEN"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "polarity",
+            "value": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "gas",
+            "value": "75% Ar / 25% CO2"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "gas",
+            "value": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "gas",
+            "value": "None"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "flowCfh",
+            "value": 34.9
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "flowCfh",
+            "value": 50.1
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "flowCfh",
+            "value": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "distanceKind",
+            "value": "stickout"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "ctwdBasis",
+            "value": "mm"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "ctwd",
+            "value": 0.75
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "ctwd",
+            "value": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "requestedMode",
+            "value": "GMAW spray"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "requestedMode",
+            "value": "pulse"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "publication",
+            "value": "241227"
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Hold mismatched or unknown condition",
+          "input": {
+            "field": "publication",
+            "value": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Gas flow boundary accepted within source envelope",
+          "input": {
+            "cfh": 35
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "passed": true
+        },
+        {
+          "description": "Gas flow boundary accepted within source envelope",
+          "input": {
+            "cfh": 50
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "passed": true
+        },
+        {
+          "description": "CO2 classification alias only",
+          "input": {
+            "classification": "E316LT1-1"
+          },
+          "expected": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "actual": "hobart-fabco316lt1-045-co2-fcawg-20261215-160a",
+          "passed": true
+        },
+        {
+          "description": "Removed historical 300 A point excluded from current matches",
+          "input": {
+            "currentA": 300,
+            "V": 33,
+            "ipm": 680,
+            "lbHr": 15
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Indexed forum example cannot become a source tuple",
+          "input": {
+            "wireFeedIpm": 400,
+            "voltageV": 24.5,
+            "flowCfh": 37,
+            "brand": null,
+            "gas": null,
+            "currentA": null
+          },
+          "expected": "hold",
+          "actual": "hold",
+          "passed": true
+        },
+        {
+          "description": "Forum gas flow independent unit conversion, not a setting",
+          "input": {
+            "cfh": 37
+          },
+          "expected": "17.46",
+          "actual": "17.46",
+          "passed": true
+        },
+        {
+          "description": "Forum WFS assumed IPM conversion only",
+          "input": {
+            "ipm": 400
+          },
+          "expected": "10.1600",
+          "actual": "10.1600",
+          "passed": true
+        },
+        {
+          "description": "Training: wire used ft",
+          "input": {
+            "ipm": 275,
+            "arcMinutes": 2
+          },
+          "expected": "275/6",
+          "actual": "275/6",
+          "passed": true
+        },
+        {
+          "description": "Training: deposited mass lb",
+          "input": {
+            "lbHr": 6,
+            "arcMinutes": 2
+          },
+          "expected": "1/5",
+          "actual": "1/5",
+          "passed": true
+        },
+        {
+          "description": "Training: nominal electrical arc power kW",
+          "input": {
+            "A": 160,
+            "V": 25
+          },
+          "expected": "4",
+          "actual": "4",
+          "passed": true
+        },
+        {
+          "description": "Gas-change arithmetic ONLY; not measured C25 points",
+          "input": {
+            "CO2Volts": 25,
+            "publishedDecreaseV": [
+              1,
+              2
+            ]
+          },
+          "expected": "[23, 24]",
+          "actual": "[23, 24]",
+          "passed": true
+        },
+        {
+          "description": "No averaging of points or superseded source",
+          "input": {
+            "comparableEndpointRangePublications": 0
+          },
+          "expected": "no average",
+          "actual": "no average",
+          "passed": true
+        },
+        {
+          "description": "Query URL returns same current PDF bytes, not old edition",
+          "input": {
+            "source": "query v=1719044441"
+          },
+          "expected": "f7fee28b98c124b586083ba55ddc3b811e7b7befd84274f547f5ec7fdb257809",
+          "actual": "f7fee28b98c124b586083ba55ddc3b811e7b7befd84274f547f5ec7fdb257809",
+          "passed": true
+        },
+        {
+          "description": "Stable record not already in main",
+          "input": {
+            "id": "hobart-fabco316lt1-045-co2-fcawg-20261215"
+          },
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "description": "No existing exact FabCO 316LT1 product ID",
+          "input": {
+            "product": "FabCO 316LT1"
+          },
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "description": "All prior records unchanged",
+          "input": {
+            "count": 44
+          },
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "Original backlog unchanged",
+          "input": {
+            "count": 4
+          },
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        }
+      ],
+      "independentCheck": {
+        "command": "python3 /tmp/research02-1227/build.py",
+        "method": "Direct PDF text parsed separately from literal visual transcription; Decimal NIST unit arithmetic, Fraction training calculation, current-edition tuple Cartesian guard and explicit context rejection; reference-only evidence model, not app code.",
+        "count": 171,
+        "result": "PASS"
+      },
+      "integrationReview20261227T03": {
+        "date": "2026-12-27",
+        "scheduledKey": "2026-12-27T03:00-06:00",
+        "sourceReview": {
+          "url": "https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/FabCO_316LT1.pdf#page=2",
+          "edition": "261215 replaces 260401",
+          "locator": "PDF pp. 1–2 visual inspection, operating table and footer",
+          "sha256": "f7fee28b98c124b586083ba55ddc3b811e7b7befd84274f547f5ec7fdb257809",
+          "directHttpStatus": 200,
+          "bytes": 266734,
+          "historicalReaccess": "The historical query URL now renders 261215; prior indexed 241227 evidence retained, not independently reacquired as historical bytes. No 300 A current row."
+        },
+        "independentChecks": {
+          "count": 85,
+          "result": "PASS",
+          "scope": "Fraction/Decimal source identity, current and historic row comparison, position/gas/polarity limits, NIST units and preserved records; 171 previous checks retained as research history.",
+          "example": "Hypothetical .25 in x .25 in ideal 90-degree fillet, 24 in length, assumed .28 lb/in3 density: 0.03125 in2, 0.75 in3, .21 lb; 5,6,8 lb/h imply 2.52,2.10,1.575 min arc-on only."
+        },
+        "consumer": {
+          "location": "Automation > Stationary gun / rotary positioner > Joint preparation and weld volume",
+          "scope": "Read-only current-edition typical paired deposited-metal rate reference; manual entry only. No auto pair transfer, interpolation, C25 rows, historic row, equipment, WPS, travel, reverse, rotary or duty guidance.",
+          "pending": "Shared searchable consumables index and exact Settings matcher remain 08/12 development handoffs."
+        }
+      }
     }
   ],
   "backlog": [
