@@ -17615,7 +17615,152 @@
           "passed": true
         }
       ],
-      "independentCheck": "Executed Python reference-screen fixture and actual fresh-main metadata inspection; 32 checks including exact designation rejection, source-year arithmetic, reader/contract holds, existing six reader metadata keys. Fixture is not the app or a compliance decision."
+      "independentCheck": "Executed Python reference-screen fixture and actual fresh-main metadata inspection; 32 checks including exact designation rejection, source-year arithmetic, reader/contract holds, existing six reader metadata keys. Fixture is not the app or a compliance decision.",
+      "integrationReview20261226T21": {
+        "reviewedOn": "2026-12-26",
+        "originPR": 231,
+        "reviewedHead": "3a23265f5fb03a5d05971295725d1421e3436d46",
+        "reviewedBlob": "f43eea61af26114d33c7570d01d2c59569e6e2ef",
+        "question": "What is a historical B31.2, B31.6 or B31.7 callout, and what job evidence is still missing?",
+        "sourceRechecks": [
+          {
+            "sourceUrl": "https://webstore.ansi.org/standards/asme/asmeb311968",
+            "section": "ASME B31.2-1968 (catalog only)",
+            "result": "Title and known edition confirmed, not last edition or text."
+          },
+          {
+            "sourceUrl": "https://www.energy.ca.gov/sites/default/files/2024-05/11_RFQ-23-701_DCBO%20Best%20Management%20Guide_ada.pdf#page=18",
+            "section": "CEC 2024 DCBO guide §3.2 D, printed 12, PDF leaf 18/67",
+            "result": "Actual sheet visually confirmed February 19, 1988 withdrawal; CEC project context only."
+          },
+          {
+            "sourceUrl": "https://engstandards.lanl.gov/esm/pressure_safety/ESM-Ch17-entire-chapter-combined.pdf#page=91",
+            "section": "STD-342-100 Ch17 REQ-4 Rev2 2025-06-11 p2/4 PDF91",
+            "result": "NFPA 54 successor lead in LANL context only."
+          },
+          {
+            "sourceUrl": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.03.2020.pdf#page=15",
+            "section": "ASME B31.3-2020 published foreword p xiv, online PDF leaf 15",
+            "result": "Actual publisher-authored foreword text read from the same public IBR copy already linked in app; 1974 draft and 1976 merged edition. No separate B31.6 publication. Direct Oklahoma 1996 foreword copy inaccessible in this review; preserved original citation and independently corroborated with 2020 foreword. Only historical facts used; no standard text copied."
+          },
+          {
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/GOVPUB-Y3_N88-PURL-gpo70028/pdf/GOVPUB-Y3_N88-PURL-gpo70028.pdf#page=37",
+            "section": "NUREG-1412 December 1991 §3.9.2 p3-10 PDF37",
+            "result": "Direct URL open failed; recovered actual anchored text through indexed result; B31.7 1969 publication and 1971 incorporation into III."
+          },
+          {
+            "sourceUrl": "https://www.nrc.gov/reactors/operating/licensing/renewal/applications/hatch/lra.pdf#page=300",
+            "section": "February 2000 Hatch License Renewal Application §4.2.2 Table 4.2.2-1 printed 4.2-3 PDF300",
+            "result": "Actual applicant table in NRC-hosted record identifies Unit 1 B31.7 Class 1 (1969) vs Unit 2 III NB (1971). Facility-specific original basis illustrates why a successor is not an automatic substitution; no authorization for this or any other job."
+          },
+          {
+            "sourceUrl": "https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR2f76ac8b7f9e21e/section-50.55a",
+            "section": "10 CFR 50.55a(a)(1)(i)(B)(1), live retrieved through 2026-12-22; 2025 annual CFR PDF2/printed917 independently visually compared",
+            "result": "1971 Section III in incorporation list; scope, conditions and actual plant licensing basis separate."
+          }
+        ],
+        "publisherTracks": "ASME catalog B31.3-2024 and Section III NCA-2025 titles reread; no full normative coverage claimed. B31.2-1968 known catalog only, B31.6 no edition, B31.7-1969 known; contract/adoption dates remain job-specific. No automatic transfer.",
+        "forumRecheck": "Eng-Tips JohnBreen March 26 2007 posts #3–4 re-read; similar SPED language is not independent corroboration. Historical facts checked against primary publications above; edition count/technical equivalence not promoted.",
+        "checks": [
+          {
+            "input": "ANSI catalog historical edition B31.2",
+            "expected": "1968",
+            "actual": "1968",
+            "passed": true
+          },
+          {
+            "input": "CEC 2024 guide page 12 withdrawal date",
+            "expected": "1988-02-19",
+            "actual": "1988-02-19",
+            "passed": true
+          },
+          {
+            "input": "ASME 2020 foreword 1974 draft milestone",
+            "expected": 1974,
+            "actual": 1974,
+            "passed": true
+          },
+          {
+            "input": "ASME 2020 foreword merged B31.3 publication year",
+            "expected": 1976,
+            "actual": 1976,
+            "passed": true
+          },
+          {
+            "input": "Separate B31.6 published edition",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "NRC NUREG 1412 publication year for B31.7",
+            "expected": "1969",
+            "actual": "1969",
+            "passed": true
+          },
+          {
+            "input": "NRC NUREG 1412 Section III transition",
+            "expected": 1971,
+            "actual": 1971,
+            "passed": true
+          },
+          {
+            "input": "Hatch 2000 Table 4.2.2-1 distinct original Unit 1 and Unit 2 design-code calendar-year gap",
+            "expected": 2,
+            "actual": 2,
+            "passed": true
+          },
+          {
+            "input": "Years after 1974 B31.6 draft until 1976 joint code",
+            "expected": 2,
+            "actual": 2,
+            "passed": true
+          },
+          {
+            "input": "Number of confirmed full reader claims among the legacy entries",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "input": "Number of known contract editions among legacy entries",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "input": "Number of known complete page counts among legacy entries",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "input": "NRC listing is not a task-specific governing edition",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "No duplicate stable record ID",
+            "expected": 1,
+            "actual": 1,
+            "passed": true
+          },
+          {
+            "input": "All main Codes records unchanged",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "input": "All main Codes backlog unchanged",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          }
+        ],
+        "consumer": "Stand-alone Codes > Piping > ASME B31 piping codes. Three exact designation identification cards and source links, with an original evidence checklist; reference-only flag prevents any false reader/file picker on these entries. No job required. Existing six complete-PDF links and reader metadata unchanged. No calculation, qualification, materials, acceptance or code-selection engine. No new normative limits."
+      }
     }
   ],
   "backlog": [
