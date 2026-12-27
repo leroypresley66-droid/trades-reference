@@ -604,8 +604,10 @@ const consumableIndex = (() => {
       gasComposition:{argonPercent:90,carbonDioxidePercent:10}
     }],
     ['hobart-fabco316lt1-045-co2-fcawg-20261215', {
-      indexOnly:true, product:'FabCO 316LT1', process:'FCAW-G',
-      gas:'100% CO2', diameter:0.045, ctwd:0.625, count:3,
+      filler:'E316LT1-1/4 .045 in · FabCO 316LT1', product:'FabCO 316LT1', process:'FCAW-G',
+      settingsMaterial:'Stainless steel 316/316L',
+      positionSelection:{Flat:'flat',Horizontal:'horizontal','Vertical uphill':'vertical-up',Overhead:'overhead'},
+      gas:'100% CO2', diameter:0.045, ctwd:0.625, ctwdText:'5/8 in', count:3,
       title:'Hobart FabCO 316LT1 · E316LT1-1/4 · .045 in',
       context:'FCAW-G · DCEP · 100% CO2 · 35–50 cfh · 5/8 in CTWD · nominal 1.2 mm source label',
       note:'Product literature lists joining/cladding 316/316L and CF-3M/CF-8M. Current revision 261215. The separate C25 voltage note does not supply measured C25 paired rows. Historical revision 241227 included a 300 A point; it is absent from the current table and held, not a universal maximum. Transfer mode, joint, thickness, travel and machine duty unknown. One current publication; no comparable range endpoints to average. Follow the applicable WPS.',
@@ -631,8 +633,8 @@ const consumableIndex = (() => {
     }]
   ]);
 
-  // Stand-alone index consumers use the same reviewed paired-row contract, but never
-  // register a Settings filler or apply the values to the user's inputs.
+  // Source-reviewed, position-specific pairs serve both index and read-only Settings.
+  // The source/row gate below is common to both; neither applies values to user inputs.
   function addIndexedPairedRows(record, profile, raw, points) {
     const source = profile.reviewedSource;
     if (!source || record.sourceAccess?.sha256 !== source.sha256 ||
@@ -674,6 +676,7 @@ const consumableIndex = (() => {
     const lines=points.map((values,i)=>{
       const row=body.insertRow();
       row.dataset.sourceRowId=raw[i].id;
+      row.dataset.sourcePositions=raw[i].positions.join(',');
       for(const value of [...values, raw[i].positions.map(p=>positionLabels[p]).join(' / ')])
         row.insertCell().textContent=value;
       return row;
@@ -684,6 +687,16 @@ const consumableIndex = (() => {
     for(const [label,url] of profile.links || []){
       const link=sourceLink(url);link.textContent=label;
       const line=element('p','');line.append(link);panel.append(line);
+    }
+    // Snapshot the exact same verified rows before search mutates visibility.
+    if (profile.filler && profile.positionSelection) {
+      const reference=element('section','');
+      reference.dataset.recordId=record.id;
+      reference.dataset.publishedPaired='true';
+      reference.append(element('strong',profile.title),
+        ...Array.from(panel.children).slice(1).map(node=>node.cloneNode(true)));
+      reference.append(element('p','Read-only published table reference, not thickness-calibrated or a qualified WPS. Selected thickness and machine do not establish suitability. Travel, rotary speed, duty, and automatic procedure import are unavailable.'));
+      pairedWireReferences.set(profile.filler,reference);
     }
     const matches=(rawToken,token,next,previous)=>{
       const position=positionAt(rawToken,next,previous);
@@ -736,7 +749,7 @@ const consumableIndex = (() => {
     const points = raw.map(point => profile.fields.map(key => point[key]));
     if (points.some(row => row.some(v => typeof v !== 'number' || !Number.isFinite(v) || v <= 0))) return;
     if (new Set(points.map(row => row[0])).size !== points.length) return;
-    if (profile.indexOnly) {
+    if (profile.reviewedSource) {
       addIndexedPairedRows(record,profile,raw,points);
       return;
     }
@@ -959,20 +972,24 @@ const consumableIndex = (() => {
       return true;
     }
     if (showPublishedStickTable(wire, process, material)) return true;
-    const profile = [...pairedProfiles.values()].find(p => !p.indexOnly && p.filler === wire);
+    const profile = [...pairedProfiles.values()].find(p => p.filler === wire);
     if (profile) {
       const out = $('recResult');
-      if (process !== profile.process || material !== 'Carbon steel' ||
+      const expectedMaterial=profile.settingsMaterial || 'Carbon steel';
+      if (process !== profile.process || material !== expectedMaterial ||
           $('indGas').value !== profile.gas || $('indPol').value !== 'DCEP') {
-        out.textContent = 'Match ' + profile.product + ' ' + profile.diameter + ' in with carbon steel, ' + profile.gas + ' and DCEP to view the reviewed publication.';
+        out.textContent = 'Match ' + profile.product + ' ' + profile.diameter + ' in with ' + expectedMaterial.toLowerCase() + ', ' + profile.gas + ' and DCEP to view the reviewed publication.';
         return true;
       }
       if ($('indCTWD').value !== profile.ctwdText) {
         out.textContent = 'The reviewed ' + profile.product + ' ' + profile.diameter + ' in rows require ' + profile.ctwdText + ' CTWD. Change the selected actual CTWD or use another verified source.';
         return true;
       }
-      if (profile.positions && !profile.positions.includes($('indPos').value)) {
-        out.textContent = 'Match ' + profile.positions.join(' or ') + ' to view these ' + profile.product + ' rows.';
+      const position = $('indPos').value;
+      const sourcePosition = profile.positionSelection && Object.hasOwn(profile.positionSelection, position) ? profile.positionSelection[position] : null;
+      const allowedPositions = profile.positionSelection ? Object.keys(profile.positionSelection) : profile.positions;
+      if (allowedPositions && !allowedPositions.includes(position)) {
+        out.textContent = 'Match ' + allowedPositions.join(' or ') + ' to view these ' + profile.product + ' rows.';
         return true;
       }
       if (profile.flow && ($('indTableUse').value !== 'reference' ||
@@ -983,8 +1000,20 @@ const consumableIndex = (() => {
         return true;
       }
       const reference = pairedWireReferences.get(wire);
-      if (reference) out.replaceChildren(reference.cloneNode(true));
-      else out.textContent = 'The reviewed ' + profile.product + ' ' + profile.diameter + ' in record is unavailable. Reconnect and reload the settings register.';
+      if (reference) {
+        const view=reference.cloneNode(true);
+        if (profile.positionSelection) {
+          for (const row of view.querySelectorAll('tbody tr')) {
+            if (!row.dataset.sourcePositions?.split(',').includes(sourcePosition)) row.remove();
+          }
+          if (!view.querySelector('tbody tr')) {
+            out.textContent='No reviewed rows for the selected position.';
+            return true;
+          }
+          view.prepend(element('p',view.querySelectorAll('tbody tr').length+' of '+profile.count+' current published rows for '+position+'.'));
+        }
+        out.replaceChildren(view);
+      } else out.textContent = 'The reviewed ' + profile.product + ' ' + profile.diameter + ' in record is unavailable. Reconnect and reload the settings register.';
       return true;
     }
     if (process !== 'SMAW') return false;

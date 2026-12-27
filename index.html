@@ -155,7 +155,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.197</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.198</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -221,7 +221,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.197</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.198</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -1539,7 +1539,7 @@ function pgReadCalculatorRow(table,index){
 function pgImport(){
  const v=id=>document.getElementById(id).value;calculateWeldSettings();
  const out=document.getElementById('recResult'),status=document.getElementById('pg_status'),table=Array.from(out.querySelectorAll('table')).find(t=>!t.closest('details')&&Array.from(t.tHead?.rows[0]?.cells||[]).some(c=>c.textContent.trim()==='Amps'));
- if(out.querySelector('[data-published-ttw]')||!table||!table.tBodies[0]?.rows.length){status.textContent='No matching calculator settings available. Existing pass retained.';return;}
+ if(out.querySelector('[data-published-ttw],[data-published-paired]')||!table||!table.tBodies[0]?.rows.length){status.textContent='No matching calculator settings available. Existing pass retained.';return;}
  for(const [k,id] of [['mat','industrialMaterial'],['thick','industrialThickness'],['pos','indPos']]){const el=document.getElementById('pg_'+k);if(el.value&&el.value!==v(id)){status.textContent='Calculator '+k+' differs from procedure. Match selections before importing.';return;}}
  const apply=index=>{
  const p={process:v('industrialProcess'),wire:v('indWire'),gas:v('indGas'),pol:v('indPol'),...pgReadCalculatorRow(table,index),basis:'App calculator reference — preliminary; ranges are not paired endpoints; ~ indicates estimate.'};
@@ -2150,6 +2150,7 @@ function filterIndustrialFillers(){
  if(!sel.dataset.allOptions){
   const options=Array.from(sel.options).map(o=>o.value), exact='E71T-1 .052 in · Lincoln 71';
   if(!options.includes('E70C-6M H4 .045 in · FabCOR 86R'))options.push('E70C-6M H4 .045 in · FabCOR 86R');
+  if(!options.includes('E316LT1-1/4 .045 in · FabCO 316LT1'))options.push('E316LT1-1/4 .045 in · FabCO 316LT1');
   if(!options.includes('E71T-1 .035 in · ESAB Dual Shield 7100 Ultra'))options.splice(options.indexOf('E71T-1 .045 in'),0,'E71T-1 .035 in · ESAB Dual Shield 7100 Ultra');
   if(!options.includes(exact))options.splice(options.indexOf('E71T-1 .052 in')+1,0,exact);
   sel.dataset.allOptions=JSON.stringify(options);
@@ -2159,7 +2160,7 @@ function filterIndustrialFillers(){
  if(m==='Carbon steel')prefixes=p==='GTAW'?['ER70S-2','ER70S-6']:p==='SMAW'?['E6010','E7018','E7018-1']:p==='FCAW-G'?['E71T-1','Generic FCAW-G']:p==='FCAW-S'?['E71T-8','E71T-11']:p==='MCAW'?['E70C-6M']:p.startsWith('GMAW')?['ER70S-2','ER70S-6']:[];
  if(m==='Low alloy steel')prefixes=p==='FCAW-G'?['E81T1-Ni1M']:[]; 
  if(m==='Stainless steel 304/304L')prefixes=p.startsWith('GMAW')||p==='GTAW'?['ER308L']:p==='FCAW-G'?['E308LT1']:p==='SMAW'?['E308L-16']:[];
- if(m==='Stainless steel 316/316L')prefixes=p.startsWith('GMAW')||p==='GTAW'?['ER316L']:p==='FCAW-G'?['E316LT1']:p==='SMAW'?['E316L-16']:[];
+ if(m==='Stainless steel 316/316L')prefixes=p.startsWith('GMAW')||p==='GTAW'?['ER316L']:p==='FCAW-G'?['E316LT1','E316LT1-1/4']:p==='SMAW'?['E316L-16']:[];
  if(m==='Aluminum 5xxx')prefixes=p.startsWith('GMAW')||p==='GTAW'?['ER5356','ER5183']:[]; 
  if(m==='Aluminum 6xxx')prefixes=p.startsWith('GMAW')||p==='GTAW'?['ER4043','ER4943','ER5356']:[]; 
  sel.replaceChildren(new Option('Select filler...',''));
@@ -2246,7 +2247,7 @@ function standardCTWD(p,w=''){
 }
 function calculateWeldSettings(){
  const out=$('recResult');calculateWeldSettingsCore();appendRotaryFieldReference();
- if(!out.querySelector('table')||out.querySelector('[data-published-stick],[data-published-ttw]'))return;
+ if(!out.querySelector('table')||out.querySelector('[data-published-stick],[data-published-ttw],[data-published-paired]'))return;
  const p=$('industrialProcess').value,w=$('indWire').value;
  const match=out.textContent.match(/CTWD:\s*([^;\n]+? in)(?=[.;\s]|$)/i);
  const basis=match?match[1]:standardCTWD(p,w);
