@@ -41832,6 +41832,1280 @@
           }
         ],
         "validationMethod": "Executed Python Fraction, Decimal ROUND_HALF_UP, interval intersection and documentary matching fixtures; not app behavior or a new code compliance determination."
+      },
+      "integrationReview20261226T22": {
+        "reviewedOn": "2026-12-26",
+        "originPR": 228,
+        "reviewedHead": "a2a4cdeb9a8dc3e2b1b95f33c377796d106df2f7",
+        "reviewedBlob": "a57a83ee37826e3f5472b16d2d0fb6998f5bf024",
+        "objective": "Publish exact 3/32-in Lincolnweld L-56/960 SAW coupon evidence and manually entered arc-energy examples; not an operating window.",
+        "sourceRechecks": [
+          {
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/27933103962d446b806d97b40ac1c078?v=9b41e79d#page=1",
+            "section": "56320-5 dated Feb 27 2025, p1/1 actual screenshot and fresh PDF; result columns, note 3 and lot classes",
+            "result": "Exact two DCEP 1G results on 1 in nominal A36 as-welded; no configuration or H suffix printed. F2/S4 are reported lot classes. Both source values are results, not the separate requirement columns."
+          },
+          {
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=223",
+            "section": "C1.10 issue 10/23, E-14 PDF223 / E-26 PDF235 / PDF658 actual screenshots",
+            "result": "US flux S A AB 1; as-welded L-56/960 H4 pair result at -20 F, 48 ft-lbf; electrode EH11K. E-26 recommended list omits 960 but E-14 and exact certificate identify pair. No blanket prohibition/recommendation and no 56320-5 lot suffix. Download PDF metadata dated Apr 13 2026 separate from printed 10/23 issue."
+          },
+          {
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/d1b1987c68d043bab385296102443ceb?v=4f9703df#page=41",
+            "section": "C1.65 issue 06/12 printed/PDF p41 lower table and p48 footer; 2010 dated approvals, historical D1.8/D1.8M:2005 reference",
+            "result": "Actual 220 dpi page crop read: root/substrate 1/8 in L-56/960 H8 and two distinct 5/64 in NR-233/NR-232 mixed-deposit fill rows; 0 F and 70 F printed temperature labels. Source footnote states root/substrate diameter not essential in that historical test context; documentary identity remains 1/8 in, not a new general qualification rule nor a 3/32-in operating result. No current code decision."
+          },
+          {
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/9cdaf381057d4a2f946190181ac940c7?v=9f9a2ee7#page=1",
+            "section": "960-EN-15/03/24 p1/2 actual screenshot",
+            "result": "Flux-only extended classification and DC/AC capability, no L-56 pair listed. Do not assign EU H5 to this certificate."
+          }
+        ],
+        "downloadEvidence": {
+          "catalog.pdf": {
+            "bytes": 10082952,
+            "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557"
+          },
+          "historic.pdf": {
+            "bytes": 3382486,
+            "sha256": "178be8d05965c15951b8822561b06d213efc07e7fd11070723cd92ffdc517811"
+          },
+          "cert.pdf": {
+            "bytes": 215758,
+            "sha256": "a6cc6140c57fa6de4f18a7ea5a89dad3ea4897f7537832722fab6b58b12e0006"
+          },
+          "eu.pdf": {
+            "bytes": 45139,
+            "sha256": "9e7d3e80b49a07247588bc5dec4ede3bb3f8b73b11a9f12648f93afa72305397"
+          }
+        },
+        "corroboration": "Reopened TWI arc energy FAQ, NIST exact inch definition and SP811 App B.9 ft-lbf conversion. Reopened independent community lead Manisch Kumar 2013-10-22; source is missing complete units and efficiency, electrical dimensional check requires times 60/1000 for kJ/in with ipm. No community settings adopted.",
+        "crossReferences": [
+          "lincoln-l61-960-332-twin-arc-cert-20250227: 56350-6 twin arc, different electrode and distinct A36/A572 coupon results; no transfer of named configuration or values.",
+          "lincoln-860-l61-saw-pair-20250604: separate wire and flux, no comparable operating ranges.",
+          "hobart-sdx-s2si-em12k-125-saw-20240205: different product, unbound flux/polarity conditions; not comparable.",
+          "lincoln-l56-035-short-co2-current: SuperArc GMAW ER70S-6 .035 in is not Lincolnweld SAW EH11K 3/32 in."
+        ],
+        "checks": [
+          {
+            "description": "Exact documentary manufacturer",
+            "input": {
+              "page": 1,
+              "field": "manufacturer"
+            },
+            "expected": "Lincoln Electric",
+            "actual": "Lincoln Electric",
+            "passed": true
+          },
+          {
+            "description": "Exact documentary process",
+            "input": {
+              "page": 1,
+              "field": "process"
+            },
+            "expected": "SAW",
+            "actual": "SAW",
+            "passed": true
+          },
+          {
+            "description": "Exact documentary electrode",
+            "input": {
+              "page": 1,
+              "field": "electrode"
+            },
+            "expected": "Lincolnweld L-56",
+            "actual": "Lincolnweld L-56",
+            "passed": true
+          },
+          {
+            "description": "Exact documentary electrodeClassification",
+            "input": {
+              "page": 1,
+              "field": "electrodeClassification"
+            },
+            "expected": "EH11K",
+            "actual": "EH11K",
+            "passed": true
+          },
+          {
+            "description": "Exact documentary diameterIn",
+            "input": {
+              "page": 1,
+              "field": "diameterIn"
+            },
+            "expected": 0.09375,
+            "actual": 0.09375,
+            "passed": true
+          },
+          {
+            "description": "Exact documentary flux",
+            "input": {
+              "page": 1,
+              "field": "flux"
+            },
+            "expected": "Lincolnweld 960",
+            "actual": "Lincolnweld 960",
+            "passed": true
+          },
+          {
+            "description": "Exact documentary polarity",
+            "input": {
+              "page": 1,
+              "field": "polarity"
+            },
+            "expected": "DCEP",
+            "actual": "DCEP",
+            "passed": true
+          },
+          {
+            "description": "Exact documentary position",
+            "input": {
+              "page": 1,
+              "field": "position"
+            },
+            "expected": "1G",
+            "actual": "1G",
+            "passed": true
+          },
+          {
+            "description": "Exact documentary baseMaterial",
+            "input": {
+              "page": 1,
+              "field": "baseMaterial"
+            },
+            "expected": "ASTM A36",
+            "actual": "ASTM A36",
+            "passed": true
+          },
+          {
+            "description": "Exact documentary plateThicknessIn",
+            "input": {
+              "page": 1,
+              "field": "plateThicknessIn"
+            },
+            "expected": 1,
+            "actual": 1,
+            "passed": true
+          },
+          {
+            "description": "Exact documentary condition",
+            "input": {
+              "page": 1,
+              "field": "condition"
+            },
+            "expected": "As-welded",
+            "actual": "As-welded",
+            "passed": true
+          },
+          {
+            "description": "Exact documentary certificate",
+            "input": {
+              "page": 1,
+              "field": "certificate"
+            },
+            "expected": "56320-5",
+            "actual": "56320-5",
+            "passed": true
+          },
+          {
+            "description": "Certificate electrode/flux lot and nominal metric labels",
+            "input": {
+              "page": 1
+            },
+            "expected": "[\"19312965\",\"19322773\",2.4,25]",
+            "actual": "[\"19312965\",\"19322773\",2.4,25]",
+            "passed": true
+          },
+          {
+            "description": "No reported configuration",
+            "input": {
+              "certificate": "56320-5"
+            },
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "High heat input result source tuple",
+            "input": {
+              "certificate": "56320-5",
+              "column": "High heat input result",
+              "fields": [
+                "nominalCurrentA",
+                "nominalVoltageV",
+                "wireFeedInMin",
+                "travelInMin",
+                "ctwdIn",
+                "reportedAverageHeatInputKjIn",
+                "wireFeedCmMin",
+                "travelCmMin",
+                "ctwdMm",
+                "reportedAverageHeatInputKjMm",
+                "passes",
+                "layers",
+                "reportedPreheatF",
+                "reportedInterpassF",
+                "reportedPreheatC",
+                "reportedInterpassC"
+              ]
+            },
+            "expected": "[450,36,111,13,1.25,74.8,282,33,32,2.9,16,8,250,450,120,230]",
+            "actual": "[450,36.0,111,13.0,1.25,74.8,282,33,32,2.9,16,8,250,450,120,230]",
+            "passed": true
+          },
+          {
+            "description": "High heat input result electrical energy source precision kJ/in",
+            "input": {
+              "A": 450,
+              "V": 36,
+              "ipm": 13
+            },
+            "expected": 74.8,
+            "actual": 74.8,
+            "passed": true
+          },
+          {
+            "description": "High heat input result three-decimal app comparison kJ/in",
+            "input": {
+              "A": 450,
+              "V": 36,
+              "ipm": 13
+            },
+            "expected": 74.769,
+            "actual": 74.769,
+            "passed": true
+          },
+          {
+            "description": "High heat input result energy from imperial travel to kJ/mm",
+            "input": {
+              "A": 450,
+              "V": 36,
+              "ipm": 13
+            },
+            "expected": 2.9,
+            "actual": 2.9,
+            "passed": true
+          },
+          {
+            "description": "High heat input result energy using printed cm/min",
+            "input": {
+              "A": 450,
+              "V": 36,
+              "cm/min": 33
+            },
+            "expected": 2.9,
+            "actual": 2.9,
+            "passed": true
+          },
+          {
+            "description": "High heat input result inverse travel",
+            "input": {
+              "A": 450,
+              "V": 36,
+              "exactEnergy": "972/13"
+            },
+            "expected": 13,
+            "actual": 13.0,
+            "passed": true
+          },
+          {
+            "description": "High heat input result feed cm/min",
+            "input": {
+              "imperial": 111,
+              "factor": 2.54
+            },
+            "expected": 282,
+            "actual": 282.0,
+            "passed": true
+          },
+          {
+            "description": "High heat input result travel cm/min",
+            "input": {
+              "imperial": 13,
+              "factor": 2.54
+            },
+            "expected": 33,
+            "actual": 33.0,
+            "passed": true
+          },
+          {
+            "description": "High heat input result CTWD mm",
+            "input": {
+              "imperial": 1.25,
+              "factor": 25.4
+            },
+            "expected": 32,
+            "actual": 32.0,
+            "passed": true
+          },
+          {
+            "description": "High heat input result preheat to nearest 5 C",
+            "input": {
+              "F": 250
+            },
+            "expected": 120,
+            "actual": 120.0,
+            "passed": true
+          },
+          {
+            "description": "High heat input result interpass to nearest 5 C",
+            "input": {
+              "F": 450
+            },
+            "expected": 230,
+            "actual": 230.0,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result source tuple",
+            "input": {
+              "certificate": "56320-5",
+              "column": "Low heat input result",
+              "fields": [
+                "nominalCurrentA",
+                "nominalVoltageV",
+                "wireFeedInMin",
+                "travelInMin",
+                "ctwdIn",
+                "reportedAverageHeatInputKjIn",
+                "wireFeedCmMin",
+                "travelCmMin",
+                "ctwdMm",
+                "reportedAverageHeatInputKjMm",
+                "passes",
+                "layers",
+                "reportedPreheatF",
+                "reportedInterpassF",
+                "reportedPreheatC",
+                "reportedInterpassC"
+              ]
+            },
+            "expected": "[350,27,85,16,1,35.4,216,41,25,1.4,25,12,69,250,20,120]",
+            "actual": "[350,27.0,85,16.0,1.0,35.4,216,41,25,1.4,25,12,69,250,20,120]",
+            "passed": true
+          },
+          {
+            "description": "Low heat input result electrical energy source precision kJ/in",
+            "input": {
+              "A": 350,
+              "V": 27,
+              "ipm": 16
+            },
+            "expected": 35.4,
+            "actual": 35.4,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result three-decimal app comparison kJ/in",
+            "input": {
+              "A": 350,
+              "V": 27,
+              "ipm": 16
+            },
+            "expected": 35.438,
+            "actual": 35.438,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result energy from imperial travel to kJ/mm",
+            "input": {
+              "A": 350,
+              "V": 27,
+              "ipm": 16
+            },
+            "expected": 1.4,
+            "actual": 1.4,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result energy using printed cm/min",
+            "input": {
+              "A": 350,
+              "V": 27,
+              "cm/min": 41
+            },
+            "expected": 1.4,
+            "actual": 1.4,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result inverse travel",
+            "input": {
+              "A": 350,
+              "V": 27,
+              "exactEnergy": "567/16"
+            },
+            "expected": 16,
+            "actual": 16.0,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result feed cm/min",
+            "input": {
+              "imperial": 85,
+              "factor": 2.54
+            },
+            "expected": 216,
+            "actual": 216.0,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result travel cm/min",
+            "input": {
+              "imperial": 16,
+              "factor": 2.54
+            },
+            "expected": 41,
+            "actual": 41.0,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result CTWD mm",
+            "input": {
+              "imperial": 1,
+              "factor": 25.4
+            },
+            "expected": 25,
+            "actual": 25.0,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result preheat to nearest 5 C",
+            "input": {
+              "F": 69
+            },
+            "expected": 20,
+            "actual": 20.0,
+            "passed": true
+          },
+          {
+            "description": "Low heat input result interpass to nearest 5 C",
+            "input": {
+              "F": 250
+            },
+            "expected": 120,
+            "actual": 120.0,
+            "passed": true
+          },
+          {
+            "description": "Imperial nominal 3/32 exact mm (not printed size equality)",
+            "input": {
+              "in": "3/32"
+            },
+            "expected": 2.38125,
+            "actual": 2.38125,
+            "passed": true
+          },
+          {
+            "description": "Historical root/substrate identity",
+            "input": {
+              "p": 41
+            },
+            "expected": "[\"Lincolnweld L-56\",\"Lincolnweld 960\",0.125,\"F7A2-EH11K-H8\"]",
+            "actual": "[\"Lincolnweld L-56\",\"Lincolnweld 960\",0.125,\"F7A2-EH11K-H8\"]",
+            "passed": true
+          },
+          {
+            "description": "Historical filler identity",
+            "input": {
+              "p": 41
+            },
+            "expected": "[[\"Innershield NR-233\",\"Innershield NR-232\"],0.078125,\"E71T-8-H16\"]",
+            "actual": "[[\"Innershield NR-233\",\"Innershield NR-232\"],0.078125,\"E71T-8-H16\"]",
+            "passed": true
+          },
+          {
+            "description": "Historical unreported operating fields",
+            "input": {
+              "p": 41
+            },
+            "expected": "[null,null,null,null,null,null,null,null]",
+            "actual": "[null,null,null,null,null,null,null,null]",
+            "passed": true
+          },
+          {
+            "description": "Historical source tuples",
+            "input": {
+              "fill": "NR-233",
+              "F": 0
+            },
+            "expected": "[\"NR-233\",0,[47,48,49],48,[64,65,66],65]",
+            "actual": "[\"NR-233\",0,[47,48,49],48,[64,65,66],65]",
+            "passed": true
+          },
+          {
+            "description": "Historical printed imperial mean",
+            "input": {
+              "specimens": [
+                47,
+                48,
+                49
+              ]
+            },
+            "expected": 48,
+            "actual": 48.0,
+            "passed": true
+          },
+          {
+            "description": "Historical printed metric mean",
+            "input": {
+              "specimens": [
+                64,
+                65,
+                66
+              ]
+            },
+            "expected": 65,
+            "actual": 65.0,
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 47,
+              "J": 64
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 48,
+              "J": 65
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 49,
+              "J": 66
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 48,
+              "J": 65
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical source tuples",
+            "input": {
+              "fill": "NR-233",
+              "F": 70
+            },
+            "expected": "[\"NR-233\",70,[73,78,79],77,[99,106,107],104]",
+            "actual": "[\"NR-233\",70,[73,78,79],77,[99,106,107],104]",
+            "passed": true
+          },
+          {
+            "description": "Historical printed imperial mean",
+            "input": {
+              "specimens": [
+                73,
+                78,
+                79
+              ]
+            },
+            "expected": 77,
+            "actual": 77.0,
+            "passed": true
+          },
+          {
+            "description": "Historical printed metric mean",
+            "input": {
+              "specimens": [
+                99,
+                106,
+                107
+              ]
+            },
+            "expected": 104,
+            "actual": 104.0,
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 73,
+              "J": 99
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 78,
+              "J": 106
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 79,
+              "J": 107
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 77,
+              "J": 104
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical source tuples",
+            "input": {
+              "fill": "NR-232",
+              "F": 0
+            },
+            "expected": "[\"NR-232\",0,[53,57,61],57,[72,77,83],77]",
+            "actual": "[\"NR-232\",0,[53,57,61],57,[72,77,83],77]",
+            "passed": true
+          },
+          {
+            "description": "Historical printed imperial mean",
+            "input": {
+              "specimens": [
+                53,
+                57,
+                61
+              ]
+            },
+            "expected": 57,
+            "actual": 57.0,
+            "passed": true
+          },
+          {
+            "description": "Historical printed metric mean",
+            "input": {
+              "specimens": [
+                72,
+                77,
+                83
+              ]
+            },
+            "expected": 77,
+            "actual": 77.0,
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 53,
+              "J": 72
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 57,
+              "J": 77
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 61,
+              "J": 83
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 57,
+              "J": 77
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical source tuples",
+            "input": {
+              "fill": "NR-232",
+              "F": 70
+            },
+            "expected": "[\"NR-232\",70,[89,95,100],95,[121,129,136],129]",
+            "actual": "[\"NR-232\",70,[89,95,100],95,[121,129,136],129]",
+            "passed": true
+          },
+          {
+            "description": "Historical printed imperial mean",
+            "input": {
+              "specimens": [
+                89,
+                95,
+                100
+              ]
+            },
+            "expected": 95,
+            "actual": 95.0,
+            "passed": true
+          },
+          {
+            "description": "Historical printed metric mean",
+            "input": {
+              "specimens": [
+                121,
+                129,
+                136
+              ]
+            },
+            "expected": 129,
+            "actual": 129.0,
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 89,
+              "J": 121
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 95,
+              "J": 129
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 100,
+              "J": 136
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Historical round-interval overlap",
+            "input": {
+              "ftlbf": 95,
+              "J": 129
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Catalog classification and impact identity",
+            "input": {
+              "C1.10": "E-14"
+            },
+            "expected": "[\"F7A2-EH11K-H4\",48,-20,65,-29,null,null]",
+            "actual": "[\"F7A2-EH11K-H4\",48,-20,65,-29,null,null]",
+            "passed": true
+          },
+          {
+            "description": "Catalog paired impact round-interval overlap",
+            "input": {
+              "ftlbf": 48,
+              "J": 65
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "H suffix absent from 2025 certificate",
+            "input": {
+              "certificate": "56320-5"
+            },
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "Historical temp and catalog repeated 48 value not same context",
+            "input": {
+              "histF": 0,
+              "catalogF": -20
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "No unknown field promoted",
+            "input": {
+              "record": "lincoln-l56-960-332-saw-cert-20250227"
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Exact certificate identity reference",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "Unknown manufacturer rejects documentary match",
+            "input": {
+              "manufacturer": null,
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown process rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": null,
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown electrode rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": null,
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown electrodeClassification rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": null,
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown diameterIn rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": null,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown flux rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": null,
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown polarity rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": null,
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown position rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": null,
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown baseMaterial rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": null,
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown plateThicknessIn rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": null,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown condition rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": null,
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Unknown certificate rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": null
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Nonmatching electrode rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-61",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Nonmatching process rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "GMAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Nonmatching flux rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 860",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Nonmatching diameterIn rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.125,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Nonmatching polarity rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "AC",
+              "position": "1G",
+              "baseMaterial": "ASTM A36",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "Nonmatching baseMaterial rejects documentary match",
+            "input": {
+              "manufacturer": "Lincoln Electric",
+              "process": "SAW",
+              "electrode": "Lincolnweld L-56",
+              "electrodeClassification": "EH11K",
+              "diameterIn": 0.09375,
+              "flux": "Lincolnweld 960",
+              "polarity": "DCEP",
+              "position": "1G",
+              "baseMaterial": "ASTM A572 Grade 50",
+              "plateThicknessIn": 1,
+              "condition": "As-welded",
+              "certificate": "56320-5"
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "No cross-column mix",
+            "input": {
+              "tuple": [
+                450,
+                27,
+                111,
+                13,
+                1.25
+              ]
+            },
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "No comparable published range endpoints",
+            "input": {
+              "reportedPoints": 2
+            },
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "description": "No duplicate ID",
+            "input": {
+              "id": "lincoln-l56-960-332-saw-cert-20250227"
+            },
+            "expected": 1,
+            "actual": 1,
+            "passed": true
+          },
+          {
+            "description": "All 43 main records identical",
+            "input": {
+              "mainCount": 43
+            },
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "All prior backlog identical",
+            "input": {},
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          }
+        ],
+        "consumer": "Existing Welding Heat Input manual tool: separate read-only certificate example, no automatic input changes. 08/12 shared index and settings exact documentary adapter remains pending; no production guidance, averaged range, inferred polarity/configuration/deposition/rotation/duty or qualification.",
+        "limits": "No source table or certificate image reproduced; original explanation and selected factual result units only. Historical source values and mismatched nominal conversions preserved, no classified H4/H8 for certificate. Efficiency=1 is nominal electrical comparison, not measured heat delivered. No actual pipe geometry, equipment thermal ratings or qualified production limits."
       }
     }
   ],

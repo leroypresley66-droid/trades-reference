@@ -128,7 +128,8 @@
   }
 
   function attachReader(container, entry, search, first) {
-    if (!entry.identifier) return;
+    // Reference-only designations do not promise a downloadable or device reader.
+    if (!entry.identifier || entry.node.hasAttribute('data-reference-only')) return;
     const info = entry.node.dataset;
     const doc = codeEditions[info.archive];
     const years = search.match(/\b(?:19|20)\d{2}\b/g) || [];

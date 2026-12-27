@@ -155,7 +155,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.193</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.195</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -221,7 +221,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.193</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.195</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -248,6 +248,17 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <p>For an arc-energy comparison, enter the voltage, current and travel from one row and set efficiency to 1. Use the job's own travel and measured weld-path diameter for rotary speed.</p>
 <p>Reference only. These coupon results do not establish production settings, duty cycle or deposition rate.</p>
 <p><a href="https://ch-delivery.lincolnelectric.com/api/public/content/c0bcaa8c6abc4ab8aff9759fad056c34?v=6966ef53#page=1" target="_blank" rel="noopener noreferrer">Lincoln Electric certificate 56350-6, February 27, 2025, p. 1</a></p>
+</details>
+<details id="sawL56HeatExamples" data-record-id="lincoln-l56-960-332-saw-cert-20250227">
+<summary>L-56 / 960 SAW certificate examples — 3/32 in</summary>
+<p>Lincolnweld L-56 EH11K electrode with Lincolnweld 960 flux; DCEP, 1G, 1 in nominal ASTM A36 plate, as-welded. Arc configuration and wire count are not stated. These are two separate coupon observations; do not transfer the L-61 twin-arc example above.</p>
+<ul>
+<li data-certificate-row="high">High result: 36 V, 450 A, 13 in/min travel, 111 in/min wire feed, 1.25 in CTWD. Certificate average: 74.8 kJ/in.</li>
+<li data-certificate-row="low">Low result: 27 V, 350 A, 16 in/min travel, 85 in/min wire feed, 1 in CTWD. Certificate average: 35.4 kJ/in.</li>
+</ul>
+<p>Enter voltage, current and travel from one row manually with efficiency 1 for nominal electrical arc energy. Do not mix columns, average or interpolate them. The certificate values are not equipment settings, operating limits, a WPS, measured process efficiency or rotary/duty guidance.</p>
+<p>Separate classification evidence: the 2023 US catalog reports F7A2-EH11K-H4; the 2012 manual records F7A2-EH11K-H8 for a historical 1/8 in mixed-deposit substrate test. Neither suffix is printed for the 2025 certificate lot. A5.01 lot classes F2/S4 are not pair hydrogen classifications.</p>
+<p><a href="https://ch-delivery.lincolnelectric.com/api/public/content/27933103962d446b806d97b40ac1c078?v=9b41e79d#page=1" target="_blank" rel="noopener noreferrer">Lincoln Electric certificate 56320-5, February 27, 2025, p. 1</a> · <a href="https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=223" target="_blank" rel="noopener noreferrer">US catalog C1.10, October 2023, E-14</a> · <a href="https://ch-delivery.lincolnelectric.com/api/public/content/d1b1987c68d043bab385296102443ceb?v=4f9703df#page=41" target="_blank" rel="noopener noreferrer">Historical C1.65, June 2012, p. 41</a></p>
 </details>
 </details>
 
@@ -741,7 +752,53 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
     <div class="codeLibraryEntry" data-standard="ASME B31.5" data-archive="ASME B31.5"><p>B31.5 — Refrigeration piping (2016)</p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.8" data-archive="ASME B31.8"><p>B31.8 — Gas transmission and distribution (2016)</p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.9" data-archive="ASME B31.9" data-keywords="code pdf b31 scope design welding examination leak testing"><p><strong>ASME B31.9-2014 — Building Services Piping</strong><br>Read the archived code, starting at §900. Use the contents to locate design, fabrication, assembly, inspection and testing. Check the edition adopted for your project before applying a requirement.<br><small>Historical edition · Public.Resource.Org scan via Internet Archive</small></p></div>
-    <div class="codeLibraryEntry" data-standard="ASME B31.2"><p>B31.2 — Withdrawn fuel gas piping</p></div>
+    <div class="codeLibraryEntry" data-standard="ASME B31.2" data-reference-only data-keywords="1968 1988 withdrawn historical fuel gas piping">
+      <p><strong>ASME B31.2 — Fuel Gas Piping</strong><br>Historical publication: 1968 edition identified; withdrawn February 19, 1988. Public full text not verified. No job edition selected.</p>
+      <details class="code-field-guide" data-record="asme-b31-legacy-designation-2-6-7-20261226" data-designation="B31.2">
+        <summary>Check a legacy fuel-gas callout</summary>
+        <ol>
+          <li>Keep the drawing designation, year, addenda and revision as written. A withdrawal date is not a code edition.</li>
+          <li>Identify the fuel-gas system, jurisdiction, contract edition and job scope. NFPA 54 / ANSI Z223.1 is a possible successor reference, not an automatic substitution.</li>
+          <li>Request controlled governing documents and retain the responsible review, line tag and drawing revision before relying on any requirements.</li>
+        </ol>
+        <p>ANSI lists the 1968 edition. The CEC 2024 guide records the withdrawal for its project context; LANL's 2025 manual identifies the NFPA successor in its own context. No exact job-adopted edition, technical limit or qualification is established. No verified complete reader.</p>
+        <ul>
+          <li><a href="https://webstore.ansi.org/standards/asme/asmeb311968" target="_blank" rel="noopener noreferrer">ANSI catalog · B31.2-1968</a> (catalog only)</li>
+          <li><a href="https://www.energy.ca.gov/sites/default/files/2024-05/11_RFQ-23-701_DCBO%20Best%20Management%20Guide_ada.pdf#page=18" target="_blank" rel="noopener noreferrer">CEC 2024 DCBO guide · p. 12, §3.2 D</a></li>
+          <li><a href="https://engstandards.lanl.gov/esm/pressure_safety/ESM-Ch17-entire-chapter-combined.pdf#page=91" target="_blank" rel="noopener noreferrer">LANL 2025 REQ-4 · p. 2</a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="codeLibraryEntry" data-standard="ASME B31.6" data-reference-only data-keywords="1974 1976 unpublished historical chemical plant piping draft">
+      <p><strong>ASME B31.6 — Chemical Plant Piping</strong><br>Unpublished draft designation. 1974 marks the draft, not an edition. No separate standard or reader.</p>
+      <details class="code-field-guide" data-record="asme-b31-legacy-designation-2-6-7-20261226" data-designation="B31.6">
+        <summary>Check an unpublished designation</summary>
+        <ol>
+          <li>Record the exact callout and approved drawing revision. Do not treat the draft year as a published edition.</li>
+          <li>Ask engineering to establish the actual governing code. The committees combined their work into ANSI B31.3-1976; that history does not select an edition for this job.</li>
+          <li>Retain the controlled code-basis decision before reviewing materials, welding qualification, examination, acceptance or testing requirements.</li>
+        </ol>
+        <p>Publisher history checked in the ASME B31.3-2020 foreword, p. xiv. No separately issued B31.6 edition; no job contract or jurisdiction selected.</p>
+        <ul><li><a href="https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.03.2020.pdf#page=15" target="_blank" rel="noopener noreferrer">ASME B31.3-2020 · foreword (historical context)</a></li></ul>
+      </details>
+    </div>
+    <div class="codeLibraryEntry" data-standard="ASME B31.7" data-reference-only data-keywords="1969 1971 historical nuclear power piping">
+      <p><strong>ASME B31.7 — Nuclear Power Piping</strong><br>Historical 1969 publication; incorporated into Section III in 1971. Public full text not verified. No job edition selected.</p>
+      <details class="code-field-guide" data-record="asme-b31-legacy-designation-2-6-7-20261226" data-designation="B31.7">
+        <summary>Check a legacy nuclear-piping callout</summary>
+        <ol>
+          <li>Keep the exact code, edition, addenda, facility and component identity in the drawing record.</li>
+          <li>Confirm the licensing and controlled design basis with responsible nuclear engineering. The historical transition into Section III does not establish equivalence or replace the original basis automatically.</li>
+          <li>Obtain the applicable controlled construction/repair documentation and retain the approved disposition before any qualification, examination, acceptance or testing decision.</li>
+        </ol>
+        <p>NRC's 1991 historical report describes the 1969 publication and 1971 transition. The 1971 date is a Section III edition, not a verified new B31.7 edition. 10 CFR 50.55a lists Section III editions subject to conditions; the actual job basis is unresolved. No verified complete reader.</p>
+        <ul>
+          <li><a href="https://www.govinfo.gov/content/pkg/GOVPUB-Y3_N88-PURL-gpo70028/pdf/GOVPUB-Y3_N88-PURL-gpo70028.pdf#page=37" target="_blank" rel="noopener noreferrer">NRC NUREG-1412 · Dec 1991, §3.9.2</a></li>
+          <li><a href="https://www.nrc.gov/reactors/operating/licensing/renewal/applications/hatch/lra.pdf#page=300" target="_blank" rel="noopener noreferrer">Hatch license-renewal application · Feb 2000, Table 4.2.2-1 (facility example)</a></li>
+          <li><a href="https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR2f76ac8b7f9e21e/section-50.55a" target="_blank" rel="noopener noreferrer">10 CFR 50.55a · edition list and conditions</a></li>
+        </ul>
+      </details>
+    </div>
     <div class="codeLibraryEntry" data-standard="ASME B31.11"><p>B31.11 — Historical slurry piping</p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.12"><p>B31.12 — Hydrogen piping; edition pending</p></div>
   </details>
