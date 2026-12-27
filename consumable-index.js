@@ -103,9 +103,10 @@ const consumableIndex = (() => {
     // A dual gas classification search returns the family for comparison.
     const queryTerms = tokens.map(token => /^(e)?71t1cm$/.test(token) ? '71t1' : token);
     let count = 0;
-    for (const {panel, terms, matches} of entries) {
+    for (const {panel, terms, matches, updateRows} of entries) {
       panel.hidden = !queryTerms.every((token, index) =>
         matches ? matches(rawTokens[index], token, rawTokens[index + 1], rawTokens[index - 1], rawTokens) : terms.includes(token));
+      if (!panel.hidden && updateRows) panel.hidden = !updateRows(rawTokens);
       if (!panel.hidden) count++;
     }
     $('consumableCount').textContent = count ? count + (count === 1 ? ' matching chart' : ' matching charts') : 'No matching charts. Try a shorter name or another size.';
@@ -601,8 +602,118 @@ const consumableIndex = (() => {
       conditions:{transferMode:null},
       rowConditions:{valueType:'published paired operating point',sourcePage:2},
       gasComposition:{argonPercent:90,carbonDioxidePercent:10}
+    }],
+    ['hobart-fabco316lt1-045-co2-fcawg-20261215', {
+      indexOnly:true, product:'FabCO 316LT1', process:'FCAW-G',
+      gas:'100% CO2', diameter:0.045, ctwd:0.625, count:3,
+      title:'Hobart FabCO 316LT1 · E316LT1-1/4 · .045 in',
+      context:'FCAW-G · DCEP · 100% CO2 · 35–50 cfh · 5/8 in CTWD · nominal 1.2 mm source label',
+      note:'Product literature lists joining/cladding 316/316L and CF-3M/CF-8M. Current revision 261215. The separate C25 voltage note does not supply measured C25 paired rows. Historical revision 241227 included a 300 A point; it is absent from the current table and held, not a universal maximum. Transfer mode, joint, thickness, travel and machine duty unknown. One current publication; no comparable range endpoints to average. Follow the applicable WPS.',
+      rows:'operatingPoints', fields:['wireFeedIpm','currentA','voltageV','depositionLbHr'],
+      status:'independently validated', positions:['flat','horizontal','vertical-up','overhead'], flow:[35,50],
+      classification:'AWS A5.22 E316LT1-1/4 (as printed)', manufacturer:'Hobart Brothers LLC',
+      conditions:{transferMode:null,flux:null,diameterMmNominal:1.2,
+        sourceUrl:'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/FabCO_316LT1.pdf#page=2',
+        edition:'Hobart FabCO 316LT1 datasheet Revision Date 261215 (2026-12-15), replaces 260401 (2026-04-01, not accessed); 2 pages'},
+      rowConditions:{valueType:'published typical paired operating point',sourcePage:2,ctwdIn:0.625,ctwdMmPublished:16},
+      gasComposition:{argonPercent:0,carbonDioxidePercent:100},
+      reviewedSource:{key:'hobart-fabco316lt1-261215',edition:'261215 replaces 260401',
+        sha256:'f7fee28b98c124b586083ba55ddc3b811e7b7befd84274f547f5ec7fdb257809'},
+      reviewedRows:[
+        [210,140,24,5,['flat','horizontal','vertical-up','overhead'],'140a'],
+        [275,160,25,6,['flat','horizontal','vertical-up','overhead'],'160a'],
+        [380,200,29,8,['flat','horizontal'],'200a']
+      ],
+      keywords:['FabCO','316LT1','316L','stainless','FCAW','FCAW-G','fluxcore','DCEP'],
+      classificationAliases:['E316LT1-1/4','E316LT1','E316LT1-1','316LT1-1/4','316LT1-1'],
+      gasAliases:['CO2','C100','100%CO2','0/100'],
+      links:[['Manufacturer product identity','https://www.hobartbrothers.com/product/product-details/fabco-316lt1/']]
     }]
   ]);
+
+  // Stand-alone index consumers use the same reviewed paired-row contract, but never
+  // register a Settings filler or apply the values to the user's inputs.
+  function addIndexedPairedRows(record, profile, raw, points) {
+    const source = profile.reviewedSource;
+    if (!source || record.sourceAccess?.sha256 !== source.sha256 ||
+        !Array.isArray(record.publications) ||
+        record.publications.filter(p => p?.status === 'current direct PDF').length !== 1 ||
+        !record.publications.some(p => p?.key === source.key && p.edition === source.edition &&
+          p.sha256 === source.sha256 && p.sourceUrl === record.sourceUrl &&
+          p.status === 'current direct PDF' && p.pairedPointCount === profile.count) ||
+        record.dataStatus?.currentPublicationCount !== 1 ||
+        record.dataStatus?.comparablePublishedEndpointRangesCount !== 0 ||
+        record.dataStatus?.averagedRange !== null || record.dataStatus?.interpolation !== null ||
+        JSON.stringify(points.map((row,i) => [...row,raw[i].positions,typeof raw[i].id==='string' && raw[i].id.startsWith(record.id+'-') ? raw[i].id.slice(record.id.length+1) : null])) !== JSON.stringify(profile.reviewedRows)) return;
+    const terms = [...new Set([record.product, ...record.product.split(/\s+/), ...record.manufacturer.split(/\s+/),
+      ...profile.keywords].map(normalize))];
+    const sizeMatch = electrodeSizeMatcher({diameterIn:record.diameterIn,
+      nominalDiameterMm:record.diameterMmNominal},[record.polarity],terms);
+    // Do not strip punctuation from gas compositions or classification suffixes.
+    // In particular, "0/100" is a gas alias, not a .100-inch wire.
+    const gasTerms = new Set(profile.gasAliases.map(value=>value.toLowerCase().replaceAll('₂', '2')));
+    const classificationTerms = new Set(profile.classificationAliases.map(value=>value.toLowerCase()));
+    const positionLabels = {flat:'Flat',horizontal:'Horizontal','vertical-up':'Vertical up',overhead:'Overhead'};
+    // A bare "vertical" has no verified progression. Recognize only explicit upward terms.
+    function positionAt(token, next, previous) {
+      if (['flat','horizontal','overhead'].includes(token)) return token;
+      if (['vertical-up','vertical-uphill','verticalup','verticaluphill'].includes(token) ||
+          (token === 'vertical' && ['up','uphill'].includes(next)) ||
+          (['up','uphill'].includes(token) && previous === 'vertical')) return 'vertical-up';
+      return null;
+    }
+    const panel = element('details','');
+    panel.dataset.recordId = record.id;
+    panel.append(element('summary',profile.title),element('p',profile.context),
+      element('p','Published typical pairs, not a continuous operating range. Position-specific rows are retained; no interpolation or automatic equipment settings.'));
+    const table = document.createElement('table');
+    table.className='quick-settings';
+    const header=table.createTHead().insertRow();
+    for(const label of ['IPM','A','V','lb/h','Position']) header.append(element('th',label));
+    const body=table.createTBody();
+    const lines=points.map((values,i)=>{
+      const row=body.insertRow();
+      row.dataset.sourceRowId=raw[i].id;
+      for(const value of [...values, raw[i].positions.map(p=>positionLabels[p]).join(' / ')])
+        row.insertCell().textContent=value;
+      return row;
+    });
+    const sourceLinkNode=sourceLink(record.sourceUrl);
+    sourceLinkNode.textContent=record.edition+' · p. 2';
+    panel.append(table,element('p',profile.note),sourceLinkNode);
+    for(const [label,url] of profile.links || []){
+      const link=sourceLink(url);link.textContent=label;
+      const line=element('p','');line.append(link);panel.append(line);
+    }
+    const matches=(rawToken,token,next,previous)=>{
+      const position=positionAt(rawToken,next,previous);
+      if(position) return record.positions.includes(position);
+      if(classificationTerms.has(rawToken)) return true;
+      if(gasTerms.has(rawToken.replaceAll('₂', '2'))) {
+        // CO2 identifier or explicit pure-gas alias, not a fractional composition.
+        if(['in','mm','"'].includes(next)) return false;
+        if(token==='co2' && previous?.endsWith('%') && previous!=='100%') return false;
+        return true;
+      }
+      if(rawToken==='100%') return normalize(next || '')==='co2' || normalize(previous || '')==='co2';
+      return sizeMatch(rawToken,token,next,previous);
+    };
+    const rowNotice=element('p','');
+    rowNotice.setAttribute('role','status');
+    table.before(rowNotice);
+    const updateRows=tokens=>{
+      const positions=tokens.map((token,i)=>positionAt(token,tokens[i+1],tokens[i-1])).filter(Boolean);
+      let count=0;
+      lines.forEach((line,i)=>{
+        line.hidden=!positions.every(position=>raw[i].positions.includes(position));
+        if(!line.hidden) count++;
+      });
+      rowNotice.textContent=count+' of '+lines.length+' current published rows'+(positions.length?' for selected position(s).':'. Select position in search to narrow.');
+      return count>0;
+    };
+    entries.push({panel,matches,updateRows});
+    results.append(panel);
+  }
 
   function addReviewedPairedPoints(record) {
     const profile = pairedProfiles.get(record.id);
@@ -625,6 +736,10 @@ const consumableIndex = (() => {
     const points = raw.map(point => profile.fields.map(key => point[key]));
     if (points.some(row => row.some(v => typeof v !== 'number' || !Number.isFinite(v) || v <= 0))) return;
     if (new Set(points.map(row => row[0])).size !== points.length) return;
+    if (profile.indexOnly) {
+      addIndexedPairedRows(record,profile,raw,points);
+      return;
+    }
     const reference = element('section', '');
     reference.dataset.recordId = record.id;
     reference.append(element('strong', profile.title), element('p', profile.context));
@@ -844,7 +959,7 @@ const consumableIndex = (() => {
       return true;
     }
     if (showPublishedStickTable(wire, process, material)) return true;
-    const profile = [...pairedProfiles.values()].find(p => p.filler === wire);
+    const profile = [...pairedProfiles.values()].find(p => !p.indexOnly && p.filler === wire);
     if (profile) {
       const out = $('recResult');
       if (process !== profile.process || material !== 'Carbon steel' ||
