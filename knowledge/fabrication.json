@@ -11487,6 +11487,325 @@
         "consumerHold": "Reference-register only; no B16app/card/productioncut/weldcount/save-state changes. Future read-only training consumer needs source labels,exact/tape distinction,intendedjob/spool/piece/EndA/EndB preservation and offline/reopen/rejection tests. Drawing owner controls dimension/datums/gaps/tolerance/release. No assumed takeoffs,pressure rating or qualification.",
         "preservation": "All17mainfabricationrecords/backlog and complete prior219record retained,including both source reviews/conflicts/tests. Reconcile only new record on current main; inherited/stale app/settings/procedures/control copies excluded. App/cachev2.192/2192 unchanged; all other registers/userrecords unchanged. Final CI/release/public proof belongs issue20key2026-12-25T23:00-06:00."
       }
+    },
+    {
+      "id": "flange-wizard-53077d-53087d-relative-angle-wrap-layout",
+      "roadmapId": "P3-F-09",
+      "sourceUrl": "https://flangewizard.com/wp-content/uploads/2025/02/Digital-Centering-Heads-Instruction-Guide.pdf",
+      "edition": "Flange Wizard Inc., Digital Centering Heads Instruction Guide, models 53077-D / 53087-D; issue date and revision not printed (URL directory 2025/02 is not an edition)",
+      "section": "PDF sheet 1/1, Technical Parameters, Absolute Measuring Mode, Relative Measuring Mode and diagram at lower right",
+      "accessedOn": "2026-12-26",
+      "verifiedOn": "2026-12-26",
+      "verificationStatus": "independently validated",
+      "topicFamily": "Layout / fit-up tool selection and circumferential clocking",
+      "fieldQuestion": "Which digital centering head fits the measured pipe diameter, and where should the tape mark land when the angle is referenced from a nonzero starting line?",
+      "applicability": "Original training calculation for round, accessible pipe or cylindrical stock, using a measured outside circumference at one perpendicular cross section. Model specifications refer only to the named Flange Wizard digital heads, not weld or pipe alignment acceptance. Use a controlled job datum and direction; do not infer circumferential position from a slope display without confirming tool setup and orientation. Secure stock, follow site marking, permit and equipment instructions; do not center-punch pressure-retaining or finished material unless the job permits.",
+      "units": {
+        "circumference": "in",
+        "diameter": "in",
+        "angular displacement": "degrees",
+        "surface arc": "in",
+        "temperature": "deg F (converted from publisher deg C)"
+      },
+      "drawing": {
+        "publisher": "Flange Wizard Inc.",
+        "document": "Digital Centering Heads Instruction Guide",
+        "drawingNumber": null,
+        "registrationNumberAsPrinted": "1,015,681 (registration number, not drawing number)",
+        "revision": null,
+        "date": null,
+        "sheet": "PDF 1 of 1, lower-right relative measurement diagram",
+        "dimensionedAnglesDeg": [
+          20,
+          45,
+          25
+        ],
+        "scale": "not dimensioned for linear distances; do not scale artwork",
+        "actualAccess": "Publisher direct linked PDF, one-page full sheet visually inspected via web screenshot 2026-12-26; relative mode illustrations show 20-degree reference zeroed and 45-degree surface yielding 25 degrees. No actual pipe OD, clocking or dimensional accuracy of complete setup shown.",
+        "reuse": "All rights reserved on product site; no artwork redistribution permission established; link only."
+      },
+      "additionalSources": [
+        {
+          "url": "https://flangewizard.com/digital-magnetic-centering-heads/",
+          "publisher": "Flange Wizard Inc.",
+          "edition": "Undated product page (site footer 2021 is not product edition)",
+          "section": "53077-D, 53087-D specifications and magnet warning; accessed 2026-12-26",
+          "evidence": "Medium recommended 3 to 24 in pipe; outside this range may need assistance. Large recommended 12 in and larger; upper bound not stated. Both list angular accuracy ±0.2 degree. Published pipe-diameter convention not explicitly distinguished as NPS vs OD; confirm fit on actual pipe with supplier, especially boundaries."
+        },
+        {
+          "url": "https://ntrs.nasa.gov/api/citations/19710016467/downloads/19710016467.pdf#page=19",
+          "metadataUrl": "https://ntrs.nasa.gov/citations/19710016467",
+          "publisher": "NASA Technical Reports Server",
+          "edition": "NASA-CR-114272, Databook for human factors engineers, Vol. 2, November 1, 1969",
+          "section": "PDF p.19, printed 1-8, Mensuration Formulae, Fig. 1; formula text opened 2026-12-26; screenshot was unavailable and unanchored direct PDF access returned not accessible; metadata independently opened.",
+          "evidence": "Circle circumference and circular arc equations; primary geometry corroboration, not pipefit acceptance or tool calibration. NTRS metadata records public use permitted."
+        },
+        {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=10348",
+          "publisher": "American Welding Society public discussion forum",
+          "edition": "Thread 10348, Nov 26–27, 2006",
+          "section": "aevald 11/26/2006 21:45; MNSTRBLDR 11/27/2006 13:05; aevald 11/27/2006 14:40; accessed 2026-12-26",
+          "evidence": "Contributors reported laying out an angle with a flat tape around the pipe, using circumference per degree; a second contributor described the equivalent OD times pi expression, and the original poster noted nonround ends can affect OD-based layout. Independently checked circular math below; field observations are not manufacturer limits or job acceptance evidence."
+        }
+      ],
+      "publishedParameters": {
+        "models": [
+          {
+            "model": "53077-D",
+            "recommendedPipeDiameterIn": {
+              "low": 3,
+              "high": 24
+            },
+            "outsideRecommendation": "May need assistance; verify fit, not a hard prohibition."
+          },
+          {
+            "model": "53087-D",
+            "recommendedPipeDiameterIn": {
+              "low": 12,
+              "high": null
+            },
+            "outsideRecommendation": "No upper bound published; verify physical fit and conditions."
+          }
+        ],
+        "measuringRangeDeg": {
+          "quadrants": 4,
+          "each": 90
+        },
+        "resolutionDeg": 0.05,
+        "accuracyPlusMinusDeg": 0.2,
+        "repeatabilityDeg": 0.1,
+        "workingTemperatureF": {
+          "low": 14,
+          "high": 122
+        },
+        "sourceWorkingTemperatureC": {
+          "low": -10,
+          "high": 50
+        },
+        "battery": "2 AAA",
+        "unknown": [
+          "pipe nominal versus actual diameter convention",
+          "complete setup clocking accuracy",
+          "pipe allowable ovality and layout tolerances",
+          "magnet holding force and suitability for nonmagnetic surfaces",
+          "calibration certificate or current calibration of actual tool"
+        ]
+      },
+      "calculation": "For round pipe, s = C × theta / 360 = pi × D × theta / 360 = r × thetaRadians. C is measured outside circumference in inches; D actual OD, r=D/2, theta nonnegative directed angular sweep in degrees from the agreed reference line, 0–360 inclusive. s is surface arc in inches, NOT straight chord. Relative-angle example 45 minus 20 = 25 degrees applies for those same illustrated orientations. Set viewing direction from End A toward End B; decide clockwise or counterclockwise before marking, not after. On a circular cross section opposite-direction complement is C − s. Do not use nominal pipe size as OD or presume arc-length fraction equals polar angle for out-of-round material.",
+      "originalFieldChecklist": [
+        "Confirm job drawing revision, intended angular datum and End A to End B viewing direction before marking. Preserve the intended radial direction even if viewing the opposite end.",
+        "Check tool model and actual pipe fit; confirm magnet compatibility and stable seating. Keep the tool within its stated operating temperature and away from excessive heat/sensitive electronics; manufacturer guide controls recalibration. Do not treat a zeroed readout as absolute level.",
+        "On a verified round section, wrap a flat tape square to the axis, no helical path, measure the actual circumference. Mark the starting line and the selected surface distance in the directed sense. Independently check another section if carrying the line along the spool; do not assume pipe roundness or repeatability.",
+        "Record the raw reference and target readings, selected direction, circumference, actual OD if independently measured, exact calculated arc, tape rounding and tool ID. Resolve disagreements with the drawing/approved layout method before fabricating. Use a permitted marking method."
+      ],
+      "workedExample": {
+        "type": "Training only; fabricated numerical example, no field measurement or tool trial",
+        "measuredCircumferenceIn": "50 1/4 (hypothetical tape reading)",
+        "idealActualOdIn": 16,
+        "angleDeg": 25,
+        "exactArcIn": "335/96 = 3.489583333…",
+        "tapeReadingIn": "3 1/2 to nearest 1/16",
+        "idealOdArcIn": 3.490658504,
+        "idealChordIn": 3.463033823,
+        "forum35DegreeCheckIn": "469/96 = 4.885416666…; nearest 1/16 = 4 7/8",
+        "angularContribution": "For a perfect 16 in OD, 0.2° corresponds to about 0.027925 in of arc; 0.05° resolution to 0.006981 in. If two independent absolute readings each had a ±0.2° bound, worst-case arithmetic difference could be ±0.4° or about ±0.055851 in; not a published relative-mode or total-layout accuracy, and not a fabrication tolerance."
+      },
+      "limitations": "This is tool selection and original circular geometry, not a calibrated performance trial or code tolerance. The source sheet shows measuring mode angles, no pipe spool drawing, actual pipe dimensions, diameter convention, mark tolerance, calibration certificate, or system uncertainty. Resolution, repeatability and accuracy are distinct. A gravity reference needs appropriate tool plane and setup; a tilted/nonhorizontal or nonround pipe, wrong datum, setup shift, seating/magnet problems or misread direction can invalidate the check. Use the job's approved method; no cut/hole/pressure qualification guidance. Do not extrapolate model ranges or assume a large head has unlimited capacity. Reproduction limited to source links and original factual explanation.",
+      "readiness": "Verified reference-register handoff only; 32 independent Python Fraction/radian/rounding/temperature/model/boundary checks, not apparatus tests. Future integration: Formulas & Reference > Circumference and area, linked Pipe Circumference or stand-alone field reference card. Current calculator displays circumference, not directed angle-to-arc or centering-head specifications; avoid duplicating the existing branch ordinate station workflow. If implemented require exact-vs-tape output, End A/B direction, zero/full-circle and invalid input tests, measured vs nominal OD, model/zero-mode caveats, offline phone availability and saved-record preservation. No app edit.",
+      "workedTests": [
+        {
+          "input": "guide relative angles 45 minus 20 degrees",
+          "expected": "25",
+          "actual": "25",
+          "passed": true
+        },
+        {
+          "input": "AWS forum 35-degree wrap, measured C=50 1/4 in",
+          "expected": "469/96",
+          "actual": "469/96",
+          "passed": true
+        },
+        {
+          "input": "25-degree wrap, measured C=50 1/4 in",
+          "expected": "335/96",
+          "actual": "335/96",
+          "passed": true
+        },
+        {
+          "input": "25-degree nearest 1/16 in",
+          "expected": "7/2",
+          "actual": "7/2",
+          "passed": true
+        },
+        {
+          "input": "35-degree nearest 1/16 in",
+          "expected": "39/8",
+          "actual": "39/8",
+          "passed": true
+        },
+        {
+          "input": "quarter circle 90 degrees",
+          "expected": "201/16",
+          "actual": "201/16",
+          "passed": true
+        },
+        {
+          "input": "half circle",
+          "expected": "201/8",
+          "actual": "201/8",
+          "passed": true
+        },
+        {
+          "input": "zero angle",
+          "expected": "0",
+          "actual": "0",
+          "passed": true
+        },
+        {
+          "input": "360 degrees closure",
+          "expected": "201/4",
+          "actual": "201/4",
+          "passed": true
+        },
+        {
+          "input": "25-degree opposite direction complement",
+          "expected": "201/4",
+          "actual": "201/4",
+          "passed": true
+        },
+        {
+          "input": "16-inch OD ideal arc at 25 degrees in",
+          "expected": 3.490658504,
+          "actual": 3.490658503988659,
+          "passed": true
+        },
+        {
+          "input": "independent radius times radians formula, 16 OD",
+          "expected": "3.490658503988659",
+          "actual": "3.490658503988659",
+          "passed": true
+        },
+        {
+          "input": "25-degree straight chord in, not surface arc",
+          "expected": 3.463033823,
+          "actual": 3.463033823009646,
+          "passed": true
+        },
+        {
+          "input": "single +/-0.2deg angular contribution at 16in OD",
+          "expected": 0.027925268,
+          "actual": 0.027925268031909273,
+          "passed": true
+        },
+        {
+          "input": "two independent reading absolute-bound assumption, 0.4deg",
+          "expected": 0.055850536,
+          "actual": 0.05585053606381855,
+          "passed": true
+        },
+        {
+          "input": "manufacturer resolution 0.05deg ideal arc equivalent",
+          "expected": 0.006981317,
+          "actual": 0.006981317007977318,
+          "passed": true
+        },
+        {
+          "input": "guide -10 C temperature in F",
+          "expected": "14",
+          "actual": "14",
+          "passed": true
+        },
+        {
+          "input": "guide 50 C temperature in F",
+          "expected": "122",
+          "actual": "122",
+          "passed": true
+        },
+        {
+          "input": "53077-D, 3 in diameter",
+          "expected": "within published recommendation",
+          "actual": "within published recommendation",
+          "passed": true
+        },
+        {
+          "input": "53077-D, 24 in diameter",
+          "expected": "within published recommendation",
+          "actual": "within published recommendation",
+          "passed": true
+        },
+        {
+          "input": "53077-D, 2.99 in diameter",
+          "expected": "outside recommendation",
+          "actual": "outside recommendation",
+          "passed": true
+        },
+        {
+          "input": "53077-D, 24.01 in diameter",
+          "expected": "outside recommendation",
+          "actual": "outside recommendation",
+          "passed": true
+        },
+        {
+          "input": "53087-D, 12 in diameter",
+          "expected": "within published recommendation",
+          "actual": "within published recommendation",
+          "passed": true
+        },
+        {
+          "input": "53087-D, 11.99 in diameter",
+          "expected": "outside recommendation",
+          "actual": "outside recommendation",
+          "passed": true
+        },
+        {
+          "input": "53087-D, 16 in diameter",
+          "expected": "within published recommendation",
+          "actual": "within published recommendation",
+          "passed": true
+        },
+        {
+          "input": "other, 16 in diameter",
+          "expected": "unknown model",
+          "actual": "unknown model",
+          "passed": true
+        },
+        {
+          "input": "0 in, 25 deg invalid",
+          "expected": "hold-input",
+          "actual": "hold-input",
+          "passed": true
+        },
+        {
+          "input": "-1 in, 25 deg invalid",
+          "expected": "hold-input",
+          "actual": "hold-input",
+          "passed": true
+        },
+        {
+          "input": "50 in, -1 deg invalid",
+          "expected": "hold-input",
+          "actual": "hold-input",
+          "passed": true
+        },
+        {
+          "input": "50 in, 361 deg invalid",
+          "expected": "hold-input",
+          "actual": "hold-input",
+          "passed": true
+        },
+        {
+          "input": "nan in, 30 deg invalid",
+          "expected": "hold-input",
+          "actual": "hold-input",
+          "passed": true
+        },
+        {
+          "input": "50 in, inf deg invalid",
+          "expected": "hold-input",
+          "actual": "hold-input",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
