@@ -45974,6 +45974,1000 @@
           "pending": "Shared searchable consumables index and exact Settings matcher remain 08/12 development handoffs."
         }
       }
+    },
+    {
+      "id": "midalloy-er70s2-gtaw-20131113",
+      "roadmapId": "P2-S-12",
+      "type": "GTAW carbon-steel filler diameter-specific unpaired current and voltage reference",
+      "sourceUrl": "https://www.midalloy.com/wp-content/uploads/2016/08/Midalloy-ER70S-2.pdf#page=1",
+      "edition": "Midalloy ER70S-2 Welding Wire Technical Bulletin, printed 11/13/13 (2013-11-13), one page; no separate revision number shown",
+      "section": "Single PDF sheet, classification, description, application, recommended welding parameters (GTAW first three rows only), standard package and printed date",
+      "accessedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Midalloy",
+      "product": "Midalloy ER70S-2",
+      "classification": "ER70S-2",
+      "classificationBasis": "Manufacturer bulletin and product matrix agree on ER70S-2 / A5.18; exact AWS/ASME edition and lot conformance not established. UNS conflict below.",
+      "process": "GTAW",
+      "materialFamily": "Carbon steel",
+      "fieldQuestion": "Can a welder identify the source current and voltage range by exact ER70S-2 filler-rod size without treating the rod as the tungsten electrode or treating independent endpoints as settings pairs?",
+      "applicability": "Midalloy ER70S-2 only. Bulletin specifies GTAW and gas label Ar for three filler diameter rows. Application text names carbon-steel pipe and SA-106 Gr B/C root work, not approval or a joint-specific WPS. Row polarity, thickness, joint, position, progression, cup, tungsten type/diameter, electrode extension and test conditions not stated. No GMAW settings selected here.",
+      "units": {
+        "fillerDiameter": "in, exact calculated mm separately; no nominal mm from source",
+        "current": "A",
+        "voltage": "V",
+        "comparison": "A or V range intervals, dimensionless nominal cross-section ratio"
+      },
+      "publishedRangeSets": [
+        {
+          "sourceId": "midalloy-er70s2-tb-20131113-p1",
+          "publicationKey": "midalloy:ER70S-2:2013-11-13",
+          "sourceUrl": "https://www.midalloy.com/wp-content/uploads/2016/08/Midalloy-ER70S-2.pdf#page=1",
+          "edition": "Printed 11/13/13",
+          "section": "p1 recommended welding parameters GTAW three rows, DIA. OF WIRE",
+          "sourcePageCount": 1,
+          "sha256": "7b2dcc253f0dd5f190abadb5678c1de69d3b110965d6ce12fbfd17dde0c947b6",
+          "ranges": [
+            {
+              "rowId": "midalloy-20131113-gtaw-1_16",
+              "diameterIn": "1/16",
+              "diameterDecimalIn": 0.0625,
+              "diameterMmExact": 1.5875,
+              "diameterMmNominal": null,
+              "diameterRole": "filler rod",
+              "gasSourceLabel": "Ar",
+              "polarity": null,
+              "position": null,
+              "minA": 50,
+              "maxA": 120,
+              "minV": 7,
+              "maxV": 13,
+              "evidenceType": "published unpaired parameter ranges",
+              "pairedPoints": [],
+              "currentPublicationCount": 1,
+              "voltagePublicationCount": 1
+            },
+            {
+              "rowId": "midalloy-20131113-gtaw-3_32",
+              "diameterIn": "3/32",
+              "diameterDecimalIn": 0.09375,
+              "diameterMmExact": 2.38125,
+              "diameterMmNominal": null,
+              "diameterRole": "filler rod",
+              "gasSourceLabel": "Ar",
+              "polarity": null,
+              "position": null,
+              "minA": 120,
+              "maxA": 200,
+              "minV": 10,
+              "maxV": 16,
+              "evidenceType": "published unpaired parameter ranges",
+              "pairedPoints": [],
+              "currentPublicationCount": 1,
+              "voltagePublicationCount": 1
+            },
+            {
+              "rowId": "midalloy-20131113-gtaw-1_8",
+              "diameterIn": "1/8",
+              "diameterDecimalIn": 0.125,
+              "diameterMmExact": 3.175,
+              "diameterMmNominal": null,
+              "diameterRole": "filler rod",
+              "gasSourceLabel": "Ar",
+              "polarity": null,
+              "position": null,
+              "minA": 150,
+              "maxA": 220,
+              "minV": 12,
+              "maxV": 18,
+              "evidenceType": "published unpaired parameter ranges",
+              "pairedPoints": [],
+              "currentPublicationCount": 1,
+              "voltagePublicationCount": 1
+            }
+          ]
+        }
+      ],
+      "unknownOperatingFields": {
+        "polarity": null,
+        "argonPurityThreshold": null,
+        "gasFlowCfh": null,
+        "tungstenFamily": null,
+        "tungstenDiameterIn": null,
+        "electrodeExtensionIn": null,
+        "arcLengthIn": null,
+        "baseThicknessIn": null,
+        "position": null,
+        "progression": null,
+        "joint": null,
+        "transferOrPulseMode": null,
+        "wireFeedIpm": null,
+        "travelIpm": null,
+        "depositionLbPerHour": null,
+        "dutyCycle": null,
+        "equipment": null,
+        "testConditions": null
+      },
+      "publicationAccounting": {
+        "distinctParameterPublications": 1,
+        "reason": "Current undated Midalloy product matrix links this exact dated bulletin; link, visual and direct bytes are one publication. One endpoint range per parameter per exact size. Different size rows, other manufacturer ranges, indexed community reports and generic app ranges are not comparable publications.",
+        "averageCurrentA": null,
+        "averageVoltageV": null,
+        "commonOverlapAcrossPublications": null,
+        "pairedPoints": []
+      },
+      "identityConflict": {
+        "field": "UNS",
+        "bulletinValue": "K10726",
+        "bulletinSource": "https://www.midalloy.com/wp-content/uploads/2016/08/Midalloy-ER70S-2.pdf#page=1",
+        "directoryValue": "K10276",
+        "directorySource": "https://www.midalloy.com/products/mild-low-alloy/",
+        "resolvedValue": null,
+        "disposition": "Retain both as printed; no UNS-based material mapping, qualification or substitution until manufacturer clarification and controlled standard/lot evidence."
+      },
+      "corroboration": [
+        {
+          "url": "https://www.midalloy.com/products/mild-low-alloy/",
+          "edition": "Undated manufacturer web product matrix checked 2026-12-27",
+          "locator": "Bare Wire, MIDALLOY 70S-2 row and linked Data Sheet",
+          "scope": "Same manufacturer, product and classifications, listed GTAW/GMAW, exact bulletin link. Conflicting UNS, no second parameter table."
+        },
+        {
+          "url": "https://crownalloys.com/wp-content/uploads/2021/12/STEEL_TIG_ALLOYS_CROWN_2_3_and_7_and_TIG_PARAMETERS_WITH_New_Warning_White_PWP.pdf#page=2",
+          "edition": "Undated Crown Alloys Carbon Steel TIG Welding Procedure (URL directory 2021/12 not publication date)",
+          "locator": "PDF2 actual sheet, column headings for metal thickness, joint, tungsten diameter and filler rod diameter; DCEN/argon manual table for Crown 2,3,7",
+          "scope": "Independent manufacturer explicitly distinguishes tungsten diameter from filler rod, and thickness/joint conditions. Different brand/shared table: never borrow or average numeric settings into Midalloy."
+        },
+        {
+          "url": "https://www.nist.gov/pml/owm/si-units-length",
+          "edition": "NIST SI Units – Length, updated September 19, 2025",
+          "locator": "FAQ metric redefinition of inch",
+          "scope": "1 inch = exactly 25.4 mm, not a fabricated nominal source label."
+        }
+      ],
+      "communityLead": {
+        "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=6872#p49406",
+        "forum": "Welding Tips and Tricks, Tig Practice, Feedback wanted",
+        "postId": 49406,
+        "contributor": "FitNPipe",
+        "date": "2015-02-02",
+        "reported": "Contributor reports practice T-joints in scrap steel of approximately 1/4 in thickness (uncertain), 110–120 A with 1/16 in 70S-2 first pass without weave, then 125–130 A with 3/32 in 70S-2 weave pass. Everlast 160sth named. No verified brand, voltage, polarity, tungsten or inspection result.",
+        "access": "Web open initially unavailable; direct HTTPS HTTP200 41792 bytes, original opening post checked from HTML.",
+        "independentCheck": "Both reported A intervals are numerically contained in the respective Midalloy published A interval, but no product/condition match or qualification. Equal lengths of 3/32 and 1/16 nominal round filler have cross-section ratio 9/4 = 2.25; this is just ideal geometry, not actual filler consumed, melt-off or deposited rate. No community values included in source means or settings."
+      },
+      "applicabilityComparison": {
+        "appBase": "78a05835f70c1696d08e96e9b932e03daa04e32a",
+        "appFunction": "er70s2Settings() in index.html",
+        "genericScope": "Carbon steel / GTAW / flat / DCEN / 100% Argon with nonempty thickness; explicitly generic independent ranges, no specific manufacturer or calibrated thickness",
+        "scope": "Numerical overlap only to establish why same AWS/size is insufficient. Existing app unchanged; Midalloy polarity, position, exact gas purity, joint and thickness unknown. Do not average, replace, interpolate or map to generic settings.",
+        "comparisonRows": [
+          {
+            "fillerDiameterIn": "1/16",
+            "genericA": [
+              100,
+              125
+            ],
+            "genericV": [
+              12,
+              15
+            ],
+            "numericIntersectionA": [
+              100,
+              120
+            ],
+            "numericIntersectionV": [
+              12,
+              13
+            ],
+            "comparable": false
+          },
+          {
+            "fillerDiameterIn": "3/32",
+            "genericA": [
+              125,
+              175
+            ],
+            "genericV": [
+              15,
+              20
+            ],
+            "numericIntersectionA": [
+              125,
+              175
+            ],
+            "numericIntersectionV": [
+              15,
+              16
+            ],
+            "comparable": false
+          },
+          {
+            "fillerDiameterIn": "1/8",
+            "genericA": [
+              175,
+              250
+            ],
+            "genericV": [
+              15,
+              20
+            ],
+            "numericIntersectionA": [
+              175,
+              220
+            ],
+            "numericIntersectionV": [
+              15,
+              18
+            ],
+            "comparable": false
+          }
+        ]
+      },
+      "originalFieldChecklist": [
+        "Check manufacturer/product, packaging and lot against controlled job procedure.",
+        "Record filler diameter separately from tungsten diameter, and source gas label separately from exact shielding/purge specification.",
+        "Use the original current/voltage intervals only as documentary source references; obtain missing polarity, position, joint, thickness, arc length, gas flow, tungsten and controlled WPS before welding.",
+        "Keep the two UNS labels separate until resolved; retain lot certification. No inference of actual inspection result or qualification from marketing claims."
+      ],
+      "sourceInspection": "Primary Midalloy PDF page 1 visually inspected and separately fetched over verified HTTPS (HTTP200, 40136 bytes), pdftotext layout independently parsed. Printed date 11/13/13, not website upload directory. Current publisher product table and its Data Sheet link re-opened. Crown PDF2 actual image and NIST official section checked. Direct forum post inspected as above. No manufacturer operating tests replicated.",
+      "accessGaps": [
+        {
+          "url": "https://www.reddit.com/r/Welding/comments/1wicbdt",
+          "attempts": 2,
+          "error": "Internal Error — URL https://www.reddit.com/r/Welding/comments/1wicbdt is not accessible via this tool.",
+          "nextAction": "Do not use indexed-only report as verified field evidence; revisit direct accessible post if material."
+        },
+        {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=6872",
+          "attempts": 1,
+          "error": "Internal Error — URL https://forum.weldingtipsandtricks.com/viewtopic.php?t=6872 is not accessible via this tool.",
+          "nextAction": "Direct verified HTTPS fetch succeeded; original post parsed locally; no need to repeat failed web open."
+        }
+      ],
+      "limitations": "Read-only dated manufacturer reference, not current factory limit or qualified WPS. A,V endpoints not paired; no feed, travel, energy, deposition, rotary, duty or reverse settings derived. No automatic tungsten or filler selection; no interpolation. Mechanical-property test footnotes and F/A claims on source are not operating targets or verified code requirements and are excluded. GMAW table not imported; different process. Not a claim of universal ER70S-2 parameters.",
+      "readiness": "Submit source evidence only for integration. Wire & Electrode Index: searchable exact Midalloy product, ER70S-2, GTAW, 1/16, 3/32 or 1/8 in filler sizes, documentary Ar label and unknown polarity/position. Exact or optional manufacturer discovery must keep same product context. Future source-linked Welding Settings reference card may display both independent ranges and unknowns; no auto-fill or quantitative setting guidance until missing conditions supported; no automatic average. Test mismatch process/size role, known polarity/position hold, gas mix rejection, same classification other brand, exact source link, unchanged inputs/saves and phone offline. No app code in research.",
+      "reuseTerms": "Normalized factual values and original explanation/checklist only; source links, no graphic, PDF, photo, full table or forum attachment redistributed.",
+      "preservation": {
+        "baseCommit": "78a05835f70c1696d08e96e9b932e03daa04e32a",
+        "baseSettingsBlob": "425e5c21fcea4b0b9fb197a2232e77a374ff66fb",
+        "priorRecords": 45,
+        "backlogEntries": 4,
+        "scope": "Append one new stable ID; leave earlier settings records, pending #229 equipment and #233 FCAW index intact."
+      },
+      "workedTests": [
+        {
+          "description": "all three GTAW PDF row identities",
+          "expected": "[\"1/16\", \"3/32\", \"1/8\"]",
+          "actual": "[\"1/16\", \"3/32\", \"1/8\"]",
+          "passed": true
+        },
+        {
+          "description": "PDF current endpoints 1/16",
+          "expected": "[50, 120]",
+          "actual": "[50, 120]",
+          "passed": true
+        },
+        {
+          "description": "PDF voltage endpoints 1/16",
+          "expected": "[7, 13]",
+          "actual": "[7, 13]",
+          "passed": true
+        },
+        {
+          "description": "PDF gas label 1/16",
+          "expected": "Ar",
+          "actual": "Ar",
+          "passed": true
+        },
+        {
+          "description": "exact nominal inch decimal 1/16",
+          "expected": "1/16",
+          "actual": "1/16",
+          "passed": true
+        },
+        {
+          "description": "exact converted mm 1/16",
+          "expected": "127/80",
+          "actual": "127/80",
+          "passed": true
+        },
+        {
+          "description": "one published current/voltage source 1/16",
+          "expected": "[1, 1]",
+          "actual": "[1, 1]",
+          "passed": true
+        },
+        {
+          "description": "no paired endpoints 1/16",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "description": "numeric range boundary 1/16 A",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "50",
+            "range": [
+              50,
+              120
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/16 A",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "120",
+            "range": [
+              50,
+              120
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/16 A",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "4999/100",
+            "range": [
+              50,
+              120
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/16 A",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "12001/100",
+            "range": [
+              50,
+              120
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/16 V",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "7",
+            "range": [
+              7,
+              13
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/16 V",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "13",
+            "range": [
+              7,
+              13
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/16 V",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "699/100",
+            "range": [
+              7,
+              13
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/16 V",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "1301/100",
+            "range": [
+              7,
+              13
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "PDF current endpoints 3/32",
+          "expected": "[120, 200]",
+          "actual": "[120, 200]",
+          "passed": true
+        },
+        {
+          "description": "PDF voltage endpoints 3/32",
+          "expected": "[10, 16]",
+          "actual": "[10, 16]",
+          "passed": true
+        },
+        {
+          "description": "PDF gas label 3/32",
+          "expected": "Ar",
+          "actual": "Ar",
+          "passed": true
+        },
+        {
+          "description": "exact nominal inch decimal 3/32",
+          "expected": "3/32",
+          "actual": "3/32",
+          "passed": true
+        },
+        {
+          "description": "exact converted mm 3/32",
+          "expected": "381/160",
+          "actual": "381/160",
+          "passed": true
+        },
+        {
+          "description": "one published current/voltage source 3/32",
+          "expected": "[1, 1]",
+          "actual": "[1, 1]",
+          "passed": true
+        },
+        {
+          "description": "no paired endpoints 3/32",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "description": "numeric range boundary 3/32 A",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "120",
+            "range": [
+              120,
+              200
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 3/32 A",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "200",
+            "range": [
+              120,
+              200
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 3/32 A",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "11999/100",
+            "range": [
+              120,
+              200
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 3/32 A",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "20001/100",
+            "range": [
+              120,
+              200
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 3/32 V",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "10",
+            "range": [
+              10,
+              16
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 3/32 V",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "16",
+            "range": [
+              10,
+              16
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 3/32 V",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "999/100",
+            "range": [
+              10,
+              16
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 3/32 V",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "1601/100",
+            "range": [
+              10,
+              16
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "PDF current endpoints 1/8",
+          "expected": "[150, 220]",
+          "actual": "[150, 220]",
+          "passed": true
+        },
+        {
+          "description": "PDF voltage endpoints 1/8",
+          "expected": "[12, 18]",
+          "actual": "[12, 18]",
+          "passed": true
+        },
+        {
+          "description": "PDF gas label 1/8",
+          "expected": "Ar",
+          "actual": "Ar",
+          "passed": true
+        },
+        {
+          "description": "exact nominal inch decimal 1/8",
+          "expected": "1/8",
+          "actual": "1/8",
+          "passed": true
+        },
+        {
+          "description": "exact converted mm 1/8",
+          "expected": "127/40",
+          "actual": "127/40",
+          "passed": true
+        },
+        {
+          "description": "one published current/voltage source 1/8",
+          "expected": "[1, 1]",
+          "actual": "[1, 1]",
+          "passed": true
+        },
+        {
+          "description": "no paired endpoints 1/8",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "description": "numeric range boundary 1/8 A",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "150",
+            "range": [
+              150,
+              220
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/8 A",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "220",
+            "range": [
+              150,
+              220
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/8 A",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "14999/100",
+            "range": [
+              150,
+              220
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/8 A",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "22001/100",
+            "range": [
+              150,
+              220
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/8 V",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "12",
+            "range": [
+              12,
+              18
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/8 V",
+          "expected": "true",
+          "actual": "true",
+          "passed": true,
+          "input": {
+            "point": "18",
+            "range": [
+              12,
+              18
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/8 V",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "1199/100",
+            "range": [
+              12,
+              18
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "numeric range boundary 1/8 V",
+          "expected": "false",
+          "actual": "false",
+          "passed": true,
+          "input": {
+            "point": "1801/100",
+            "range": [
+              12,
+              18
+            ],
+            "scope": "numeric containment only"
+          }
+        },
+        {
+          "description": "exact documentary identity",
+          "expected": "midalloy-20131113-gtaw-3_32",
+          "actual": "midalloy-20131113-gtaw-3_32",
+          "passed": true
+        },
+        {
+          "description": "wrong identity field 0",
+          "expected": "null",
+          "actual": "null",
+          "passed": true,
+          "input": [
+            "Other manufacturer",
+            "Midalloy ER70S-2",
+            "ER70S-2",
+            "GTAW",
+            "filler rod",
+            "3/32",
+            "Ar"
+          ]
+        },
+        {
+          "description": "wrong identity field 1",
+          "expected": "null",
+          "actual": "null",
+          "passed": true,
+          "input": [
+            "Midalloy",
+            "Other ER70S-2",
+            "ER70S-2",
+            "GTAW",
+            "filler rod",
+            "3/32",
+            "Ar"
+          ]
+        },
+        {
+          "description": "wrong identity field 2",
+          "expected": "null",
+          "actual": "null",
+          "passed": true,
+          "input": [
+            "Midalloy",
+            "Midalloy ER70S-2",
+            "ER70S-6",
+            "GTAW",
+            "filler rod",
+            "3/32",
+            "Ar"
+          ]
+        },
+        {
+          "description": "wrong identity field 3",
+          "expected": "null",
+          "actual": "null",
+          "passed": true,
+          "input": [
+            "Midalloy",
+            "Midalloy ER70S-2",
+            "ER70S-2",
+            "GMAW short circuit",
+            "filler rod",
+            "3/32",
+            "Ar"
+          ]
+        },
+        {
+          "description": "wrong identity field 4",
+          "expected": "null",
+          "actual": "null",
+          "passed": true,
+          "input": [
+            "Midalloy",
+            "Midalloy ER70S-2",
+            "ER70S-2",
+            "GTAW",
+            "tungsten electrode",
+            "3/32",
+            "Ar"
+          ]
+        },
+        {
+          "description": "wrong identity field 5",
+          "expected": "null",
+          "actual": "null",
+          "passed": true,
+          "input": [
+            "Midalloy",
+            "Midalloy ER70S-2",
+            "ER70S-2",
+            "GTAW",
+            "filler rod",
+            "5/32",
+            "Ar"
+          ]
+        },
+        {
+          "description": "wrong identity field 6",
+          "expected": "null",
+          "actual": "null",
+          "passed": true,
+          "input": [
+            "Midalloy",
+            "Midalloy ER70S-2",
+            "ER70S-2",
+            "GTAW",
+            "filler rod",
+            "3/32",
+            "75% Ar / 25% CO2"
+          ]
+        },
+        {
+          "description": "specific-setting holds count",
+          "expected": 7,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "description": "no resolved UNS",
+          "expected": "null",
+          "actual": "null",
+          "passed": true
+        },
+        {
+          "description": "bulletin UNS actual",
+          "expected": "K10726",
+          "actual": "K10726",
+          "passed": true
+        },
+        {
+          "description": "no average one publication",
+          "expected": "null",
+          "actual": "null",
+          "passed": true
+        },
+        {
+          "description": "no voltage average one publication",
+          "expected": "null",
+          "actual": "null",
+          "passed": true
+        },
+        {
+          "description": "no paired settings points",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "description": "generic numeric A overlap 1/16",
+          "expected": "[100, 120]",
+          "actual": "[100, 120]",
+          "passed": true
+        },
+        {
+          "description": "generic numeric V overlap 1/16",
+          "expected": "[12, 13]",
+          "actual": "[12, 13]",
+          "passed": true
+        },
+        {
+          "description": "generic numeric A overlap 3/32",
+          "expected": "[125, 175]",
+          "actual": "[125, 175]",
+          "passed": true
+        },
+        {
+          "description": "generic numeric V overlap 3/32",
+          "expected": "[15, 16]",
+          "actual": "[15, 16]",
+          "passed": true
+        },
+        {
+          "description": "generic numeric A overlap 1/8",
+          "expected": "[175, 220]",
+          "actual": "[175, 220]",
+          "passed": true
+        },
+        {
+          "description": "generic numeric V overlap 1/8",
+          "expected": "[15, 18]",
+          "actual": "[15, 18]",
+          "passed": true
+        },
+        {
+          "description": "generic source scope present",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "reported forum amperage transcription 1/16",
+          "expected": "[110, 120]",
+          "actual": "[110, 120]",
+          "passed": true
+        },
+        {
+          "description": "numeric containment only 1/16",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "reported forum amperage transcription 3/32",
+          "expected": "[125, 130]",
+          "actual": "[125, 130]",
+          "passed": true
+        },
+        {
+          "description": "numeric containment only 3/32",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "equal-length ideal filler volume ratio",
+          "expected": "9/4",
+          "actual": "9/4",
+          "passed": true,
+          "input": {
+            "formula": "pi*d^2*L/4; common pi,4,L cancel",
+            "diametersIn": [
+              "3/32",
+              "1/16"
+            ],
+            "assumption": "same nominal round cross-section length; no consumption or deposition inference"
+          }
+        },
+        {
+          "description": "PDF bytes hash",
+          "expected": "7b2dcc253f0dd5f190abadb5678c1de69d3b110965d6ce12fbfd17dde0c947b6",
+          "actual": "7b2dcc253f0dd5f190abadb5678c1de69d3b110965d6ce12fbfd17dde0c947b6",
+          "passed": true
+        },
+        {
+          "description": "source printed date present",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "all prior 45 settings records unchanged",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "all existing backlog unchanged",
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "unique appended stable ID",
+          "expected": 46,
+          "actual": 46,
+          "passed": true
+        }
+      ],
+      "execution": {
+        "command": "python3 /tmp/midalloy10.py (locally fetched original PDF/text and forum HTML, exact main checkout)",
+        "passed": 77,
+        "failed": 0,
+        "scope": "Independent PDF text extraction vs visual normalization, Fraction dimensional/interval math, documentary matching and app generic-source comparisons; no app execution or field validation."
+      }
     }
   ],
   "backlog": [
