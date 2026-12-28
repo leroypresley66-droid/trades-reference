@@ -17,7 +17,7 @@ test('Tech-Rod offline current ranges match one product, nominal size and polari
   test.setTimeout(180000);
   await page.setViewportSize({width:360,height:800});
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('42 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('52 matching charts');
   const notes=[{text:'Existing stainless work note'}];
   await page.evaluate(n=>localStorage.setItem('notes',JSON.stringify(n)),notes);
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
@@ -77,7 +77,7 @@ for(const mutation of ['source','catalogRow','duplicatePublication','polarity','
       await route.fulfill({response,json:doc});
     });
     await page.goto('/index.html');
-    await expect(page.locator('#consumableCount')).toHaveText('41 matching charts');
+    await expect(page.locator('#consumableCount')).toHaveText('51 matching charts');
     await openIndex(page);
     await page.locator('#consumableQuery').fill('E316L-16 1/8 DCEP');
     await expect(page.locator('[data-record-id="'+ids[1]+'"]')).toHaveCount(0);
