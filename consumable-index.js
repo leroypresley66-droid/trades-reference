@@ -8,21 +8,21 @@ const consumableIndex = (() => {
   const reviewedRods = new Map([
     ['lincoln-techrod-308-308l-16-smaw-202508', {
       product:'Lincoln Electric Tech-Rod 308/308L-16', classes:['E308-16','E308L-16'],
-      grades:['302','304','304L'], sheet:'C14.10.112',
+      grades:['302','304','304L'], settingsMaterial:'Stainless steel 304/304L', sheet:'C14.10.112',
       sheetUrl:'https://ch-delivery.lincolnelectric.com/api/public/content/47ad80ca660543058a6387ee6d0d866e?v=a5963e22#page=1',
       catalogUrl:'https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=257',
       page:'F-2', leaf:257
     }],
     ['lincoln-techrod-316-316l-16-smaw-202508', {
       product:'Lincoln Electric Tech-Rod 316/316L-16', classes:['E316-16','E316L-16'],
-      grades:['316','316L'], sheet:'C14.10.110',
+      grades:['316','316L'], settingsMaterial:'Stainless steel 316/316L', sheet:'C14.10.110',
       sheetUrl:'https://ch-delivery.lincolnelectric.com/api/public/content/10c7170642a84b5daf9dbefb844754c0?v=6ca6ba80#page=1',
       catalogUrl:'https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=8b8b9e0c#page=266',
       page:'F-11', leaf:266
     }]
   ]);
   const reviewedRodSizes = [[.09375,2.4,40,70],[.125,3.2,60,100],[.15625,4,90,140],[.1875,4.8,120,185]];
-  const rods = [];
+  const rodReferences = new Map();
   const entries = [];
   const pairedWireReferences = new Map();
   const normalize = text => text.toLowerCase().replaceAll('₂', '2').replace(/[^a-z0-9]/g, '');
@@ -190,9 +190,8 @@ const consumableIndex = (() => {
     const reviewed=reviewedRodRows(record,profile);
     if (!reviewed) return;
     const {rows,sets}=reviewed;
-    // Retain the old Settings consumer's identity and selection. This occurrence
-    // narrows the index results only; follow-up Settings can use these same rows.
-    rods.push(record);
+    // Both discovery and Settings consume the same verified publication rows.
+    rodReferences.set(record.id, {record,...reviewed});
     const title=record.product+' · '+record.classification.join(' / ');
     const context='SMAW · DCEP preferred; AC also published · No external shielding gas · Flat, horizontal, vertical-up or overhead. Vertical-down excluded. '+record.applicability;
     const panel=addEntry(title,context,'',
@@ -1359,10 +1358,60 @@ const consumableIndex = (() => {
     out.replaceChildren(reference);return true;
   }
 
+  // Retain legacy saved filler values; the display label identifies the exact
+  // product, and neither a missing record nor a mismatched condition may fall
+  // through to a generic setting. This is a current-only documentary reference.
+  function showRodReference(wire, process, material) {
+    const selection = [...reviewedRods].flatMap(([id,profile]) =>
+      reviewedRodSizes.map(([diameterIn]) => ({id,profile,diameterIn,
+        key:profile.classes[1]+' '+electrodeSize({diameterIn})}))).find(item=>item.key===wire);
+    if (!selection) return false;
+    const {id,profile,diameterIn}=selection, out=$('recResult');
+    const polarity=$('indPol').value, position=$('indPos').value;
+    if (!['Flat','Horizontal','Vertical uphill','Overhead'].includes(position)) {
+      out.textContent='Confirm progression and position. Tech-Rod excludes vertical down; unspecified vertical or pipe progression is not a match.';
+      return true;
+    }
+    if (process!=='SMAW' || material!==profile.settingsMaterial ||
+        $('indGas').value!=='None' || !['DCEP','AC'].includes(polarity) ||
+        $('indCTWD').value!=='' || $('indTableUse').value!=='reference' ||
+        $('indTableFlow').value!=='') {
+      out.textContent='Match '+profile.product+', '+profile.settingsMaterial+
+        ', SMAW, None for gas, DCEP or AC and Published table reference. Leave CTWD and gas flow unset. No paired settings are available for a mismatch.';
+      return true;
+    }
+    const reviewed=rodReferences.get(id), row=reviewed?.rows.find(r=>r.diameterIn===diameterIn && r.polarity===polarity);
+    if (!row) {
+      out.textContent='Reviewed '+profile.product+' current reference unavailable. Reconnect and reload the verified register; no substitute range is supplied.';
+      return true;
+    }
+    const {record,sets}=reviewed, section=element('section','');
+    section.dataset.publishedStick='true';
+    section.append(
+      element('strong',record.product+' · '+electrodeSize(row)+' · '+row.nominalDiameterMm+' mm nominal · '+polarity),
+      element('p','SMAW · No external shielding gas · '+position+' · DCEP preferred; AC also published.'),
+      element('p','Calculated average '+row.meanMinA+'–'+row.meanMaxA+' A · '+row.sourceCount+' publications'),
+      element('p',(row.conflict?'Published ranges differ. ':'Published ranges agree. ')+
+        (row.commonOverlap[0]>row.commonOverlap[1]?'No common range.':'Common overlap '+row.commonOverlap.join('–')+' A')));
+    appendAverageCalculation(section,row.sources.map(r=>r.minA),row.sources.map(r=>r.maxA),'A');
+    for (const [i,source] of sets.entries()) {
+      const line=element('div','Published '+row.sources[i].minA+'–'+row.sources[i].maxA+' A · ');
+      const link=sourceLink(source.sourceUrl);
+      link.textContent=source.edition+' · '+source.section;
+      line.append(link);
+      section.append(line);
+    }
+    section.append(element('p',record.applicability+' '+record.limitations),
+      element('p','General current range, not adjusted for selected position, machine or thickness. Nominal metric size is a published alias, not an exact conversion. No voltage, travel, deposition or electrode-extension value is supplied. Reference only; no automatic setup or WPS transfer.'));
+    out.replaceChildren(section);
+    return true;
+  }
+
   function showStickRange() {
     const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
+    if (showRodReference(wire, process, material)) return true;
     if (showIntervalReference(wire, process, material)) return true;
     if (showTtwReference(wire, process, material)) return true;
     const averaged = [...averagedStickProfiles.values(), ...polarityRangeProfiles.values()].find(p => wire.endsWith(' · ' + p.product));
@@ -1448,23 +1497,6 @@ const consumableIndex = (() => {
       const out = $('recResult');
       if (section) out.replaceChildren(element('strong', entry.title), section.cloneNode(true), entry.note.cloneNode(true));
       else out.textContent = 'No reviewed Fleetweld 5P+ range available for this size and polarity.';
-      return true;
-    }
-    if (!material.startsWith('Stainless steel ')) return false;
-    const grades = material.slice('Stainless steel '.length).split('/');
-    const [classification, size] = $('indWire').value.split(' ');
-    for (const record of rods) {
-      if (!record.classification.includes(classification) || !grades.every(g => record.materialGrades.includes(g))) continue;
-      const row = record.currentRanges.find(r => electrodeSize(r) === size + ' in');
-      if (!row || !record.polarities.includes($('indPol').value)) continue;
-      const out = $('recResult');
-      if (!['Flat', 'Horizontal', 'Overhead'].includes($('indPos').value)) {
-        out.textContent = 'Confirm progression and position. Tech-Rod excludes vertical down.';
-        return true;
-      }
-      out.replaceChildren(element('strong', record.product + ' · ' + electrodeSize(row)),
-        element('p', row.minA + '–' + row.maxA + ' A · ' + $('indPol').value + ' · Published range for this product only.'),
-        element('p', record.applicability + ' ' + record.limitations), sourceLink(record.sourceUrl));
       return true;
     }
     return false;
