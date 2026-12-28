@@ -526,6 +526,65 @@ const consumableIndex = (() => {
 
   // Reviewed manifests with separate polarity rows share the range renderer and settings view.
   const polarityRangeProfiles = new Map([['lincoln-excalibur7018-1mr-125-smaw-201506-202310', {"manufacturer": "Lincoln Electric", "product": "Excalibur 7018-1 MR", "classification": "E7018-1 H4R", "process": "SMAW", "diameterIn": 0.125, "diameterMmNominal": 3.2, "flux": "integral electrode coating", "positionScope": "general published current range; not position-specific", "polarities": ["DCEP", "AC"], "positions": ["Flat", "Horizontal", "Vertical-up", "Overhead"], "excludedPositions": ["Vertical-down"], "rows": [{"diameterIn": 0.125, "diameterMmNominal": 3.2, "polarity": "DCEP", "minA": 90, "maxA": 160}, {"diameterIn": 0.125, "diameterMmNominal": 3.2, "polarity": "AC", "minA": 100, "maxA": 160}], "sources": [{"sourceId": "lincoln-c21010b-201506-p7", "publicationKey": "lincoln:C2.10.10b:201506", "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/653ac89ef3e94fe28272091c8856cc43#page=7", "edition": "Lincoln Electric C2.10.10b, Issue Date06/15", "section": "PDF/printed7 of8, Excalibur7018-1MR heading, packaging, Typical Operating Procedures and footnote4; actual8 publication date/disclaimers"}, {"sourceId": "lincoln-c110-202310-a4", "publicationKey": "lincoln:C1.10:202310", "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=21", "edition": "Lincoln Electric C1.10, Issue Date10/23", "section": "ActualPDF21/printedA-4, product/classification/positions/packaging and Typical Operating Procedures/footnote4; actualPDF658 issue date"}], "note": "General current reference, not position-adjusted settings. Machine selection does not change this published range. Voltage, travel, deposition and electrode extension are unknown. No thickness scaling, automatic equipment setting or procedure import. Match the approved WPS and manufacturer limits."}]]);
+  // A reviewed extension can add exact nominal sizes to a previously shipped record.
+  // Keep the original size available if extension evidence is missing or inconsistent.
+  const polarityRangeExtensions = new Map([
+    ['lincoln-excalibur7018-1mr-125-smaw-201506-202310', {
+      materialFamily:'Mild steel, low hydrogen',
+      rows:[['3_32',3/32,2.4,70,110,80,120], ['5_32',5/32,4,130,210,140,210],
+        ['3_16',3/16,4.8,180,300,200,300], ['7_32',7/32,5.6,250,330,270,370],
+        ['1_4',1/4,6.4,300,400,325,420]],
+      calculatedIdPrefix:'excalibur-7018-1mr',
+      sourcePages:[[8,7,'14d7fdb4bd4582aeb5a08e2be73c93e089321237324e1090cc45c8dd9a3e382e'],
+        [658,21,'385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557']]
+    }]
+  ]);
+  function reviewedPolarityExtension(record, parent, profile, extension) {
+    const e=record.additionalDiameterEvidence, same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if (!e || e.schema!=='published-current-range-extension-v1' ||
+        e.verificationStatus!=='independently validated' || e.parentRecordId!==record.id ||
+        !['manufacturer','product','classification','process','flux','positionScope'].every(k=>e[k]===profile[k]) ||
+        e.materialFamily!==extension.materialFamily || e.gas!==null || e.preferredPolarity!==profile.polarities[0] ||
+        !same(e.publishedPolarities,profile.polarities) || !same(e.positions,profile.positions) ||
+        !same(e.excludedPositions,profile.excludedPositions) ||
+        !e.unknowns || !same(Object.keys(e.unknowns).sort(),Object.keys(record.unknowns).sort()) ||
+        Object.values(e.unknowns).some(v=>v!==null) ||
+        e.units?.current!=='A' || e.units?.diameterIn!=='in' ||
+        e.units?.diameterMmNominal!=='mm (manufacturer nominal size, not an exact conversion)' ||
+        !Array.isArray(e.publishedRangeSets) || e.publishedRangeSets.length!==profile.sources.length ||
+        !Array.isArray(e.calculatedRanges)) return null;
+    const rows=extension.rows.flatMap(([size,diameterIn,diameterMmNominal,dcLow,dcHigh,acLow,acHigh])=>
+      profile.polarities.map((polarity,i)=>({size,diameterIn,diameterMmNominal,polarity,
+        minA:i===0?dcLow:acLow,maxA:i===0?dcHigh:acHigh})));
+    const keys=rows.map(r=>r.diameterIn+'|'+r.polarity);
+    if (new Set(keys).size!==keys.length || rows.some(row=>parent.currentRanges.some(p=>
+      p.diameterIn===row.diameterIn && p.polarity===row.polarity)) ||
+      e.calculatedRanges.length!==rows.length) return null;
+    const sets=e.publishedRangeSets;
+    if (!sets.every((set,i)=>set && Object.entries(profile.sources[i]).every(([k,v])=>set[k]===v) &&
+        ['pageCount','actualTablePage','sha256'].every((k,j)=>set[k]===extension.sourcePages[i][j]) &&
+        Array.isArray(set.ranges) && set.ranges.length===rows.length)) return null;
+    const currentRanges=[];
+    for (const [i,{size,...row}] of rows.entries()) {
+      const values=sets.map(s=>s.ranges[i]);
+      if (!values.every((v,j)=>v && Object.entries(row).every(([k,val])=>v[k]===val) &&
+          v.rowId===sets[j].sourceId+'-'+size+'-'+row.polarity.toLowerCase())) return null;
+      const n=values.length, lows=values.map(r=>r.minA), highs=values.map(r=>r.maxA);
+      const lowSumA=lows.reduce((a,b)=>a+b,0), highSumA=highs.reduce((a,b)=>a+b,0);
+      const minA=lowSumA/n,maxA=highSumA/n,start=Math.max(...lows),end=Math.min(...highs);
+      const ref=e.calculatedRanges[i], conflict=values.some(v=>v.minA!==start || v.maxA!==end);
+      if (!ref || ref.rowId!==extension.calculatedIdPrefix+'-'+size+'-'+row.polarity.toLowerCase() ||
+          !['diameterIn','diameterMmNominal','polarity'].every(k=>ref[k]===row[k]) ||
+          ref.parameter!=='current' || ref.unit!=='A' || ref.rangeType!=='calculated average' ||
+          ref.sourceCount!==n || !same(ref.sourceIds,sets.map(s=>s.sourceId)) ||
+          !same(ref.sourceRowIds,values.map(v=>v.rowId)) ||
+          ref.lowSumA!==lowSumA || ref.highSumA!==highSumA || ref.meanMinA!==minA || ref.meanMaxA!==maxA ||
+          ref.commonOverlap?.minA!==start || ref.commonOverlap?.maxA!==end || ref.conflict!==conflict) return null;
+      currentRanges.push({...row,minA,maxA,sourceCount:n,commonOverlap:{minA:start,maxA:end}});
+    }
+    return {...parent,currentRanges,publishedRangeSets:sets.map(s=>({...s,pageSection:s.section}))};
+  }
+
   function reviewedPolarityRanges(record, profile) {
     const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
     if (!record || record.verificationStatus !== 'independently validated' ||
@@ -1432,7 +1491,12 @@ const consumableIndex = (() => {
       if (documentaryRangeProfiles.has(record.id)) addDocumentaryRanges(record, documentaryRangeProfiles.get(record.id));
       if (polarityRangeProfiles.has(record.id)) {
         const reviewed=reviewedPolarityRanges(record,polarityRangeProfiles.get(record.id));
-        if (reviewed) addPublishedStickRanges(reviewed);
+        if (reviewed) {
+          addPublishedStickRanges(reviewed);
+          const extension=polarityRangeExtensions.get(record.id);
+          const extra=extension && reviewedPolarityExtension(record,reviewed,polarityRangeProfiles.get(record.id),extension);
+          if (extra) addPublishedStickRanges(extra);
+        }
       }
       if (averagedStickProfiles.has(record.id)) {
         const reviewed = reviewedAveragedStick(record,averagedStickProfiles.get(record.id));
