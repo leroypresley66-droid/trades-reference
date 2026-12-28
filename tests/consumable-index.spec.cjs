@@ -232,6 +232,8 @@ test('SMAW ranges match product, material, diameter, gas, polarity and position'
   await select('industrialProcess', 'SMAW');
   await select('industrialThickness', '3/8 in');
   await select('indPos', 'Flat');
+  await page.locator('#indTableUse').evaluate(el=>el.closest('details').open=true);
+  await select('indTableUse','reference');
   for (const [material, grade] of [['304','308'], ['316','316']]) {
     await select('industrialMaterial', 'Stainless steel ' + material + '/' + material + 'L');
     for (const polarity of ['AC','DCEP']) {
@@ -241,7 +243,9 @@ test('SMAW ranges match product, material, diameter, gas, polarity and position'
         await select('indPol', polarity);
         await calculate.click();
         await expect(output).toContainText('Tech-Rod ' + grade + '/');
-        await expect(output).toContainText(amps + ' A · ' + polarity);
+        await expect(output).toContainText('Calculated average ' + amps + ' A · 2 publications');
+        await expect(output.locator('strong')).toContainText(polarity);
+        await expect(output.locator('a')).toHaveCount(2);
       }
     }
   }
