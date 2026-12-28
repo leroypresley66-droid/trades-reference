@@ -54165,6 +54165,725 @@
         ],
         "nextAction": "03/22 reviewer: reopen both dated p1/2 sources, retain original record + historical conflict evidence, preserve Midalloy and other main records; surface one current paired-row identity per tuple and conflicting 2022 source separately; never pass historical CFM to gas flow or automation calculator. Confirm manufacturer correction before changing hold. Index and Settings exact conditions/partial refusals and phone offline tests only through integration."
       }
+    },
+    {
+      "id": "kemppi-x8-waveform-arc-energy-20200728",
+      "roadmapId": "P2-S-08 / P2-S-12",
+      "sourceUrl": "https://www.kemppi.com/en/blogs/calculation-of-heat-input-in-mig-mag-welding",
+      "section": "How are the formulae applied?; Performing practical welding tests to measure the effective and calculated power, Table 7 (visually inspected); How new MIG/MAG machines make heat input calculations easier",
+      "edition": "Jani Kumpulainen, Kemppi, July 28, 2020; online article, no page numbering; original table 7",
+      "accessedOn": "2026-12-27",
+      "verifiedOn": "2026-12-27",
+      "verificationStatus": "independently validated",
+      "applicability": {
+        "topicFamily": "process / waveform-controlled MAG measurement (breadth)",
+        "fieldQuestion": "Can a welding calculator multiply independently averaged current and voltage for pulsed MAG, and what should it do when actual power is unavailable?",
+        "manufacturerTest": {
+          "manufacturer": "Kemppi",
+          "model": "X8 MIG Welder",
+          "process": "pulsed MAG",
+          "classification": "ER70S-6",
+          "diameterMm": 1.2,
+          "gas": "Ar + 18% CO2",
+          "polarity": null,
+          "position": null,
+          "ctwd": null,
+          "wfs": null,
+          "travel": null
+        },
+        "mode": "Measured electrical energy per weld length; not a product parameter window, machine rating, or WPS."
+      },
+      "units": [
+        "V",
+        "A",
+        "W",
+        "J",
+        "s",
+        "in/min",
+        "mm/min",
+        "kJ/in",
+        "kJ/mm"
+      ],
+      "limitations": "A 2020 manufacturer experiment under its stated conditions; not universal pulse values, approved settings, qualification or equipment limits. ISO/TR 18491:2015 cited by the article is withdrawn; ISO 18491:2026 published June 2026, exact normative methods/job adoption not verified. Unknown polarity, CTWD, travel and other conditions remain unknown. Do not infer current, efficiency, heat input or WPS compliance. Arc energy is electrical energy per length; efficiency-adjusted heat input is distinct and needs a separately substantiated efficiency. This is not a consumable operating-range or paired-settings record.",
+      "readiness": "Research reference only. Integration: give Settings, Automation and Formulas & Reference an explicit measurement basis and matching unit labels; retain incomplete inputs and calculated outputs separately. No automated parameter or qualification transfer. Existing Automation meanPower behavior for listed pulse processes is a starting point; do not broaden by guessing process conditions. Stand-alone heat() currently uses V*A and efficiency; add a waveform-aware basis before presenting pulse arc energy. Preserve saved data; confirm offline on phone and exact-head CI.",
+      "evidence": {
+        "table7Url": "https://cdn-kemppi.contenthub.fi/cdn-cgi/image/format=webp,fit=scale-down,width=1440,height=auto,quality=60/api/v1/cdn/4504592",
+        "table7Reuse": "Link only; redistribution permission not established. One factual row checked, original table not reproduced.",
+        "onePublishedTest": {
+          "averageA": 226,
+          "averageV": 27,
+          "calculatedW": 6102,
+          "effectiveW": 6784,
+          "differenceW": 682,
+          "reportedErrorPercent": 10.1
+        },
+        "observation": "Manufacturer found discrepancies throughout its pulsed-power test range; its X8 reports effective power from high-rate measurement. No extrapolation to other machines."
+      },
+      "relatedSources": [
+        {
+          "url": "https://www.iso.org/standard/88807.html",
+          "edition": "ISO 18491:2026 edition 1 June 2026",
+          "locator": "publisher metadata, abstract and lifecycle",
+          "status": "scope and replacement verified; exact current clauses/access/adoption not established"
+        },
+        {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=24587",
+          "edition": "ssbn727, March 19 2010, opening post",
+          "locator": "Assessing the effects of GMAW-pulse parameters on arc power",
+          "status": "Contributor reported distinct results for separate means, RMS products and average instantaneous power; study original not verified, no numerical claim promoted. Independently checked mathematical mechanism with synthetic example."
+        }
+      ],
+      "formula": {
+        "meanPowerW": "sum(V_i * I_i * duration_i) / sum(duration_i), synchronized samples, representative arc-on interval",
+        "arcEnergyKJPerLength": "60 * meanPowerW / (1000 * speedLengthPerMinute), or totalArcEnergyJ / (1000 * weldedLength)",
+        "inverseSpeedLengthPerMinute": "60 * meanPowerW / (1000 * explicitArcEnergyTargetKJPerLength)",
+        "conversion": "kJ/mm = kJ/in / 25.4",
+        "restrictions": "For waveform control, use measured synchronized mean power or measured total energy and matching length. No Vavg*Iavg shortcut or arbitrary RMS product. Reject nonpositive length/speed for division; missing data stays unknown; if independent methods disagree, flag conflict without invented tolerance. No efficiency by default for electrical arc energy."
+      },
+      "fieldChecklist": [
+        "Identify conventional or waveform-controlled mode and the actual power/energy measurement basis; retain machine and method.",
+        "Capture synchronized effective power or total electrical arc energy over the same arc-on interval as actual weld length; note voltage measurement point, units and source.",
+        "If only independent display averages exist in pulse mode, retain those inputs but leave arc energy unresolved; consult machine manual or appropriate instrument.",
+        "Enter actual travel or length/time; label electrical arc energy separately from efficiency-adjusted heat input; retain source and raw inputs. Do not substitute a calculated target for an approved procedure."
+      ],
+      "workedTests": [
+        {
+          "description": "Table 7 separately averaged current and voltage product (W)",
+          "input": {
+            "A": 226,
+            "V": 27
+          },
+          "expected": 6102,
+          "actual": 6102,
+          "passed": true
+        },
+        {
+          "description": "Table 7 measured effective versus calculated power difference (W)",
+          "input": {
+            "effectiveW": 6784,
+            "productW": 6102
+          },
+          "expected": 682,
+          "actual": 682,
+          "passed": true
+        },
+        {
+          "description": "Table 7 relative shortfall, rounded only for table precision (%)",
+          "input": {
+            "effectiveW": 6784,
+            "productW": 6102
+          },
+          "expected": 10.1,
+          "actual": 10.1,
+          "passed": true
+        },
+        {
+          "description": "Training only: synchronized mean power (W)",
+          "input": {
+            "segmentsSecondsVoltAmp": [
+              [
+                0.5,
+                30,
+                300
+              ],
+              [
+                0.5,
+                15,
+                100
+              ]
+            ]
+          },
+          "expected": 5250,
+          "actual": 5250.0,
+          "passed": true
+        },
+        {
+          "description": "Training only: product of separate means (W)",
+          "input": {
+            "meanV": 22.5,
+            "meanA": 200
+          },
+          "expected": 4500,
+          "actual": 4500.0,
+          "passed": true
+        },
+        {
+          "description": "Training only: arc energy (kJ/in)",
+          "input": {
+            "meanPowerW": 5250,
+            "speedIpm": 12
+          },
+          "expected": 26.25,
+          "actual": 26.25,
+          "passed": true
+        },
+        {
+          "description": "Training only: arc energy (kJ/mm, exact 25.4 mm per in)",
+          "input": {
+            "arcEnergyKJPerIn": 26.25
+          },
+          "expected": 1.0334645669291338,
+          "actual": 1.0334645669291338,
+          "passed": true
+        },
+        {
+          "description": "Training only: independent means understate energy (kJ/in)",
+          "input": {
+            "productW": 4500,
+            "speedIpm": 12
+          },
+          "expected": 22.5,
+          "actual": 22.5,
+          "passed": true
+        },
+        {
+          "description": "Training only: uneven interval weighted mean power (W)",
+          "input": {
+            "segmentsSecondsVoltAmp": [
+              [
+                0.25,
+                30,
+                300
+              ],
+              [
+                0.75,
+                15,
+                100
+              ]
+            ]
+          },
+          "expected": 3375,
+          "actual": 3375.0,
+          "passed": true
+        },
+        {
+          "description": "Constant-power control case (kJ/in)",
+          "input": {
+            "V": 24,
+            "A": 200,
+            "speedIpm": 12
+          },
+          "expected": 24,
+          "actual": 24.0,
+          "passed": true
+        },
+        {
+          "description": "Training only: inverse travel rate (in/min, not a recommendation)",
+          "input": {
+            "powerW": 5250,
+            "enteredEnergyKJPerIn": 26.25
+          },
+          "expected": 12,
+          "actual": 12.0,
+          "passed": true
+        },
+        {
+          "description": "Independent total energy/length (kJ/in)",
+          "input": {
+            "totalJ": 5250,
+            "lengthIn": 0.2
+          },
+          "expected": 26.25,
+          "actual": 26.25,
+          "passed": true
+        },
+        {
+          "description": "Missing measured power does not supply arc energy",
+          "input": {
+            "meanPowerW": null,
+            "speedIpm": 12
+          },
+          "expected": "unknown",
+          "actual": "unknown",
+          "passed": true
+        },
+        {
+          "description": "Reject zero or negative travel",
+          "input": {
+            "meanPowerW": 5250,
+            "speedIpm": [
+              0,
+              -1
+            ]
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Reject invalid sample interval",
+          "input": {
+            "segmentsSecondsVoltAmp": [
+              [
+                0,
+                30,
+                300
+              ]
+            ]
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        }
+      ],
+      "independentCheck": {
+        "command": "python3 /tmp/w17-waveform.py",
+        "method": "Fraction-based weighted power, unit arithmetic, measured-row table comparison, inverse case and rejection fixtures; no app test",
+        "count": 15,
+        "result": "PASS"
+      },
+      "perArcEnergyReview20261228": {
+        "fieldQuestion": "How should a welder capture a machine-reported total energy for interrupted pulsed GMAW without confusing the most recent arc with the entire joint, power with energy, or joules with kilojoules?",
+        "topicFamily": "Breadth: process waveform / manual or mechanized per-arc measurement and recording; different from morning A-150 installed torch head duty.",
+        "source": {
+          "publisher": "Lincoln Electric",
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/a4c2b4e9f4584d83aa27d8984ecc9c1f?v=32d162dd",
+          "edition": "True Energy, NX-1.40, 06/09 (June 2009); tests February 2009",
+          "locator": "Printed pp. 1–3: How Does True Energy Work; Welding Scenarios, Pulse and test conditions; Using True Energy; p. 4 model list reviewed for historical scope only.",
+          "accessedOn": "2026-12-28",
+          "verifiedOn": "2026-12-28",
+          "access": "Original publisher PDF text and actual four rendered pages inspected. Link only; no document, table, photo or waveform graphic reproduced.",
+          "publishedFacts": {
+            "sampleRateHz": 10000,
+            "process": "Pulse (GMAW-P)",
+            "wireType": "solid",
+            "nominalWireDiameterIn": 0.035,
+            "wireFeedInPerMin": 350,
+            "testDate": "2009-02",
+            "testAggregation": "averaged multiple tests",
+            "traditionalPowerKW": 3.5,
+            "thirdPartyMeter": "Fluke 345",
+            "thirdPartyPowerKW": 3.98,
+            "trueEnergyPowerKW": 4.05,
+            "publishedTraditionalDifferencePercent": -13.58,
+            "publishedThirdPartyDifferencePercent": -1.73,
+            "wireClassification": null,
+            "shieldingGas": null,
+            "polarity": null,
+            "position": null,
+            "ctwd": null,
+            "travelSpeed": null,
+            "trialWeldLength": null,
+            "trialArcDuration": null,
+            "exactTrialMachineModel": null
+          },
+          "measurementScope": "Historical supported Power Wave models and software; p.3 reports duration and energy increment with the active arc, remain available afterward and reset at next arc start. Product/firmware compatibility today requires exact manual verification. Machine-output indication may differ from arc-location measurement due to circuit resistance and efficiency; verify independently. Sampling rate is a manufacturer implementation fact, not a universal requirement.",
+          "terminology": "Manufacturer calls its ratio heat input. This reference labels electrical energy per length; do not assert net heat absorbed or WPS conformity. Preserve procedure measurement basis and consult governing job documents before changing a qualification/production comparison."
+        },
+        "corroboration": [
+          {
+            "url": "https://www.kemppi.com/en/blogs/calculation-of-heat-input-in-mig-mag-welding",
+            "locator": "July 28 2020, How are the formulae applied? and practical tests; reopened 2026-12-28",
+            "finding": "Independent manufacturer corroborates waveform mean-power basis and distinction between electrical energy and heat input; different machine, condition and publication; do not average across products."
+          },
+          {
+            "url": "https://www.twi-global.com/technical-knowledge/job-knowledge/measurement-of-arc-welding-parameters-139",
+            "locator": "Job Knowledge 139, measurement paragraphs and Fig. 2 discussion; accessed 2026-12-28; date not shown",
+            "finding": "Independent measurement guidance distinguishes terminal and near-arc voltage and waveform-capable instruments; no numerical settings or code requirement promoted."
+          },
+          {
+            "url": "https://app.aws.org/forum/topic_show.pl?tid=24587",
+            "locator": "Tom Cooper, April 5 2010 reply; accessed 2026-12-28",
+            "finding": "Contributor reported difficulty obtaining suitable instantaneous power for PQR documentation from average/RMS displays; report only, not a qualification decision. Manufacturer PDF supports distinction, independent arithmetic demonstrates non-equivalent power bases."
+          }
+        ],
+        "dataCharacter": "One historical published test comparison, plus explicitly synthetic time/length training fixtures derived from the published mean power. No new measured weld conditions, efficiency, operating range, consumables match or WPS.",
+        "calculationContract": {
+          "totalEnergy": "kJ = input J / 1000 or input kJ as entered; mean kW × verified same-arc seconds = kJ. Never pass kW into energy field.",
+          "perRun": "A = kJ / actual corresponding welded length. 1 in = 25.4 mm exactly; kJ/mm = kJ/in / 25.4. Same unique arc capture ID must identify energy and measured bead length. Do not use full joint circumference, planned travel, cleanup or elapsed setup as the matching interval unless they genuinely represent the measurement.",
+          "partialConflict": "Missing quantity/unit/arc scope -> unknown; conflicting interval IDs or duplicated captures -> conflict; zero/negative energy or length for completed run -> rejected. If both mean power and total energy are entered, compare same interval, preserve both and flag discrepancy; no inferred tolerance.",
+          "multipleRuns": "Log each start/stop separately before reset; no automatic carry-forward. An optional explicit summary may use summed unique energy / summed corresponding lengths, labeled length-weighted, never a per-run compliance decision. Preserve overlapping pass lengths and do not use an overall joint geometric length."
+        },
+        "fieldChecklist": [
+          "Identify exact machine/software and measurement label (power or energy).",
+          "Capture displayed total, stated unit, arc ID and arc-on duration before starting the next arc. Measure corresponding deposited run length and units. Record voltage sensing basis when available.",
+          "Keep interrupted runs separate; if a capture is missing, show unknown instead of borrowing the last reading. For comparison preserve the measurement basis used for the job; no automatic compliance inference."
+        ],
+        "intendedConsumer": "Integration-owned Settings and Formulas & Reference arc-energy basis, plus Automation rotary planning only if same measured basis applies. Existing main index.html planPower uses measured mean kW for listed waveform processes; heat() uses V*A*efficiency. No per-arc total energy input found; no UI change here. Require J/kJ, in/mm, partial, mismatched, duplicate and phone offline save/reopen cases. Confirm no overwriting of existing saved inputs. No automatic travel/equipment or WPS setting.",
+        "independentCheck": {
+          "command": "python3 /tmp/lincoln-energy-17.py",
+          "method": "Exact rational calculations; 4 published-table checks, remaining original training or measurement-contract checks. Arithmetic verified, not application tests or actual shop measurements.",
+          "count": 30,
+          "result": "PASS"
+        },
+        "workedTests": [
+          {
+            "description": "Lincoln NX-1.40 p2 Pulse traditional vs True Energy difference (kW)",
+            "input": {
+              "traditionalKW": 3.5,
+              "trueKW": 4.05
+            },
+            "expected": "-11/20",
+            "actual": "-11/20",
+            "passed": true
+          },
+          {
+            "description": "Lincoln Pulse signed relative difference, percent rounded to source precision",
+            "input": {
+              "traditionalKW": 3.5,
+              "trueKW": 4.05
+            },
+            "expected": -13.58,
+            "actual": -13.58,
+            "passed": true
+          },
+          {
+            "description": "Lincoln Pulse independent meter difference (kW)",
+            "input": {
+              "meterKW": 3.98,
+              "trueKW": 4.05
+            },
+            "expected": "-7/100",
+            "actual": "-7/100",
+            "passed": true
+          },
+          {
+            "description": "Lincoln Pulse independent meter relative difference (%); rounded for printed precision",
+            "input": {
+              "meterKW": 3.98,
+              "trueKW": 4.05
+            },
+            "expected": -1.73,
+            "actual": -1.73,
+            "passed": true
+          },
+          {
+            "description": "Training only: 4.05 kW x 30 arc-on seconds gives cumulative kJ",
+            "input": {
+              "powerKW": 4.05,
+              "arcOnS": 30
+            },
+            "expected": "243/2",
+            "actual": "243/2",
+            "passed": true
+          },
+          {
+            "description": "Training only: total energy in joules",
+            "input": {
+              "energyKJ": "121.5"
+            },
+            "expected": "121500",
+            "actual": "121500",
+            "passed": true
+          },
+          {
+            "description": "Training: same-run J and in normalize to kJ/in",
+            "input": {
+              "value": 121500,
+              "unit": "J",
+              "length": 6,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "81/4",
+            "actual": "81/4",
+            "passed": true
+          },
+          {
+            "description": "Training: same-run J and mm normalize to kJ/in",
+            "input": {
+              "value": 121500,
+              "unit": "J",
+              "length": 152.4,
+              "lengthUnit": "mm",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "81/4",
+            "actual": "81/4",
+            "passed": true
+          },
+          {
+            "description": "Training: same-run kJ and in normalize to kJ/in",
+            "input": {
+              "value": 121.5,
+              "unit": "kJ",
+              "length": 6,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "81/4",
+            "actual": "81/4",
+            "passed": true
+          },
+          {
+            "description": "Training: same-run kJ and mm normalize to kJ/in",
+            "input": {
+              "value": 121.5,
+              "unit": "kJ",
+              "length": 152.4,
+              "lengthUnit": "mm",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "81/4",
+            "actual": "81/4",
+            "passed": true
+          },
+          {
+            "description": "Training: metric result kJ/mm, exact rational",
+            "input": {
+              "energyKJ": 121.5,
+              "lengthMm": 152.4
+            },
+            "expected": "405/508",
+            "actual": "405/508",
+            "passed": true
+          },
+          {
+            "description": "Training: same-run 12 in/min mean power method matches total energy",
+            "input": {
+              "meanPowerKW": 4.05,
+              "speedInMin": 12
+            },
+            "expected": "81/4",
+            "actual": "81/4",
+            "passed": true
+          },
+          {
+            "description": "Training: separate conventional product gives different result, not an alternative for waveform mode",
+            "input": {
+              "traditionalKW": 3.5,
+              "speedInMin": 12
+            },
+            "expected": "35/2",
+            "actual": "35/2",
+            "passed": true
+          },
+          {
+            "description": "Training: arc-on interval 30 seconds; adding 15 seconds of cleaning would misstate the reconstructed energy",
+            "input": {
+              "powerKW": 4.05,
+              "elapsedS": 45
+            },
+            "expected": "729/4",
+            "actual": "729/4",
+            "passed": true
+          },
+          {
+            "description": "Training: second separate arc displays reset result (not cumulative across two welds)",
+            "input": {
+              "secondMeanPowerKW": 4.05,
+              "secondArcOnS": 8
+            },
+            "expected": "162/5",
+            "actual": "162/5",
+            "passed": true
+          },
+          {
+            "description": "Training: separate arc B energy belongs only to B length",
+            "input": {
+              "totalEnergyKJ": 32.4,
+              "lengthIn": 2
+            },
+            "expected": "81/5",
+            "actual": "81/5",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: last displayed arc B cannot be divided by whole joint A+B length",
+            "input": {
+              "value": 32.4,
+              "energyUnit": "kJ",
+              "length": 8,
+              "lengthUnit": "in",
+              "energyArc": "B",
+              "lengthArc": "A+B"
+            },
+            "expected": "conflict",
+            "actual": "conflict",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: length from other arc A rejected",
+            "input": {
+              "value": 32.4,
+              "energyUnit": "kJ",
+              "length": 6,
+              "lengthUnit": "in",
+              "energyArc": "B",
+              "lengthArc": "A"
+            },
+            "expected": "conflict",
+            "actual": "conflict",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: energy interval identity missing",
+            "input": {
+              "value": 121.5,
+              "energyUnit": "kJ",
+              "length": 6,
+              "lengthUnit": "in",
+              "energyArc": null,
+              "lengthArc": "A"
+            },
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: energy unit not reported",
+            "input": {
+              "value": 121.5,
+              "energyUnit": null,
+              "length": 6,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: length unit not reported",
+            "input": {
+              "value": 121.5,
+              "energyUnit": "kJ",
+              "length": 6,
+              "lengthUnit": null,
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: missing arc length",
+            "input": {
+              "value": 121.5,
+              "energyUnit": "kJ",
+              "length": null,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: missing measured total energy",
+            "input": {
+              "value": null,
+              "energyUnit": "kJ",
+              "length": 6,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: zero length",
+            "input": {
+              "value": 121.5,
+              "energyUnit": "kJ",
+              "length": 0,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "rejected",
+            "actual": "rejected",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: negative length",
+            "input": {
+              "value": 121.5,
+              "energyUnit": "kJ",
+              "length": -1,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "rejected",
+            "actual": "rejected",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: zero energy for purported completed weld",
+            "input": {
+              "value": 0,
+              "energyUnit": "kJ",
+              "length": 6,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "rejected",
+            "actual": "rejected",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: negative total energy",
+            "input": {
+              "value": -1,
+              "energyUnit": "kJ",
+              "length": 6,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "rejected",
+            "actual": "rejected",
+            "passed": true
+          },
+          {
+            "description": "Training/contract: power units cannot be used as energy",
+            "input": {
+              "value": 4.05,
+              "energyUnit": "kW",
+              "length": 6,
+              "lengthUnit": "in",
+              "energyArc": "A",
+              "lengthArc": "A"
+            },
+            "expected": "unknown",
+            "actual": "unknown",
+            "passed": true
+          },
+          {
+            "description": "Training: optional length-weighted two-run summary is not either run or a WPS result",
+            "input": {
+              "runs": [
+                {
+                  "id": "A",
+                  "kJ": 121.5,
+                  "in": 6
+                },
+                {
+                  "id": "B",
+                  "kJ": 32.4,
+                  "in": 2
+                }
+              ]
+            },
+            "expected": "1539/80",
+            "actual": "1539/80",
+            "passed": true
+          },
+          {
+            "description": "Training: repeated same captured arc must not be counted twice",
+            "input": {
+              "runIds": [
+                "A",
+                "A"
+              ]
+            },
+            "expected": "conflict",
+            "actual": "conflict",
+            "passed": true
+          }
+        ]
+      }
     }
   ],
   "backlog": [
