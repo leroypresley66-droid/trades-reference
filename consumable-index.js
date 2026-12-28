@@ -167,6 +167,90 @@ const consumableIndex = (() => {
     entries.at(-1).matches = (raw, token) => tokens.has(token);
   }
 
+  // A source manifest and a shared renderer for documentary, unpaired ranges.
+  // These cards are discovery only; they never enter Settings or procedure lookups.
+  const documentaryRangeProfiles = new Map([
+    ['midalloy-er70s2-gtaw-20131113', {
+      identity:{manufacturer:'Midalloy',product:'Midalloy ER70S-2',classification:'ER70S-2',
+        process:'GTAW',materialFamily:'Carbon steel',
+        sourceUrl:'https://www.midalloy.com/wp-content/uploads/2016/08/Midalloy-ER70S-2.pdf#page=1',
+        edition:'Midalloy ER70S-2 Welding Wire Technical Bulletin, printed 11/13/13 (2013-11-13), one page; no separate revision number shown'},
+      source:{sourceId:'midalloy-er70s2-tb-20131113-p1',publicationKey:'midalloy:ER70S-2:2013-11-13',
+        edition:'Printed 11/13/13',section:'p1 recommended welding parameters GTAW three rows, DIA. OF WIRE',
+        sha256:'7b2dcc253f0dd5f190abadb5678c1de69d3b110965d6ce12fbfd17dde0c947b6'},
+      rows:[
+        ['midalloy-20131113-gtaw-1_16','1/16',.0625,1.5875,50,120,7,13],
+        ['midalloy-20131113-gtaw-3_32','3/32',.09375,2.38125,120,200,10,16],
+        ['midalloy-20131113-gtaw-1_8','1/8',.125,3.175,150,220,12,18]
+      ],
+      role:'filler rod',gas:'Ar',
+      aliases:['Midalloy','ER70S-2','70S-2','GTAW','TIG','carbon','steel','filler','rod','Ar','argon'],
+      unknownFields:['polarity','argonPurityThreshold','gasFlowCfh','tungstenFamily','tungstenDiameterIn',
+        'electrodeExtensionIn','arcLengthIn','baseThicknessIn','position','progression','joint',
+        'transferOrPulseMode','wireFeedIpm','travelIpm','depositionLbPerHour','dutyCycle','equipment','testConditions'],
+      conflict:{field:'UNS',bulletinValue:'K10726',directoryValue:'K10276',
+        directorySource:'https://www.midalloy.com/products/mild-low-alloy/'}
+    }]
+  ]);
+
+  function addDocumentaryRanges(record, profile) {
+    if (record.verificationStatus !== 'independently validated' ||
+        Object.entries(profile.identity).some(([k,v])=>record[k]!==v)) return;
+    const sets=record.publishedRangeSets, unknown=record.unknownOperatingFields, accounting=record.publicationAccounting;
+    const conflict=record.identityConflict;
+    if (!Array.isArray(sets) || sets.length!==1 ||
+        !unknown || Object.keys(unknown).length!==profile.unknownFields.length ||
+        profile.unknownFields.some(k=>unknown[k]!==null) ||
+        accounting?.distinctParameterPublications!==1 || accounting.averageCurrentA!==null ||
+        accounting.averageVoltageV!==null || accounting.commonOverlapAcrossPublications!==null ||
+        !Array.isArray(accounting.pairedPoints) || accounting.pairedPoints.length ||
+        !conflict || Object.entries(profile.conflict).some(([k,v])=>conflict[k]!==v) ||
+        conflict.bulletinSource!==record.sourceUrl || conflict.resolvedValue!==null) return;
+    const source=sets[0], rows=source?.ranges;
+    if (!source || Object.entries(profile.source).some(([k,v])=>source[k]!==v) ||
+        source.sourceUrl!==record.sourceUrl || source.sourcePageCount!==1 ||
+        !Array.isArray(rows) || rows.length!==profile.rows.length ||
+        JSON.stringify(rows.map(r=>[r.rowId,r.diameterIn,r.diameterDecimalIn,r.diameterMmExact,
+          r.minA,r.maxA,r.minV,r.maxV]))!==JSON.stringify(profile.rows) ||
+        rows.some(r=>r.diameterRole!==profile.role || r.gasSourceLabel!==profile.gas ||
+          r.diameterMmNominal!==null || r.polarity!==null || r.position!==null ||
+          r.evidenceType!=='published unpaired parameter ranges' ||
+          !Array.isArray(r.pairedPoints) || r.pairedPoints.length ||
+          r.currentPublicationCount!==1 || r.voltagePublicationCount!==1)) return;
+    const panel=addEntry(record.product+' · '+record.process+' · filler rod',
+      record.manufacturer+' · '+record.classification+' · '+record.materialFamily+
+      ' · dated documentary reference; gas label '+profile.gas+' (exact purity unknown).',
+      '', ['Filler size (in)','Exact mm (calculated)','Current (A)','Voltage (V)'],
+      rows.map(r=>[r.diameterIn,r.diameterMmExact,r.minA+'–'+r.maxA,r.minV+'–'+r.maxV]),record.sourceUrl);
+    panel.dataset.recordId=record.id;
+    panel.querySelector('a').textContent=source.edition+' · p. 1';
+    panel.append(element('p','Published independent ranges, not paired operating points. One distinct publication; no calculated average. Filler rod diameter is not tungsten diameter. Exact metric conversions are not published nominal sizes.'),
+      element('p','Polarity, position, gas purity/flow, joint, thickness, tungsten, travel, duty and test conditions are unknown. No automatic settings, interpolation or qualification. Use the approved WPS and confirm the product and lot.'),
+      element('p','Unresolved '+conflict.field+' identity: bulletin '+conflict.bulletinValue+' vs product directory '+conflict.directoryValue+'. Neither is selected for material matching.'),
+      element('p','Card available offline; external source documents require a connection.'));
+    const link=sourceLink(conflict.directorySource);link.textContent='Manufacturer product directory';panel.append(link);
+    const terms=profile.aliases.map(normalize);
+    const lines=[...panel.querySelectorAll('tbody tr')];
+    lines.forEach((line,i)=>line.dataset.sourceRowId=rows[i].rowId);
+    const matchesRow=(row,raw,token,next,previous)=>{
+      // Exact calculated metric values only with explicit mm; no nominal alias.
+      if (/^\d+(?:\.\d+)?mm$/.test(raw)) return Number(raw.slice(0,-2))===row.diameterMmExact;
+      if (next==='mm' && /^\d+(?:\.\d+)?$/.test(raw)) return Number(raw)===row.diameterMmExact;
+      if (raw==='mm') return /^\d+(?:\.\d+)?$/.test(previous||'') && Number(previous)===row.diameterMmExact;
+      return electrodeSizeMatcher({diameterIn:row.diameterDecimalIn,nominalDiameterMm:null},[],terms)(raw,token,next,previous);
+    };
+    const entry=entries.at(-1);
+    entry.matches=(raw,token,next,previous)=>rows.some(row=>matchesRow(row,raw,token,next,previous));
+    entry.updateRows=tokens=>{
+      let count=0;
+      lines.forEach((line,i)=>{
+        line.hidden=!tokens.every((raw,j)=>matchesRow(rows[i],raw,normalize(raw),tokens[j+1],tokens[j-1]));
+        if(!line.hidden)count++;
+      });
+      return count>0;
+    };
+  }
+
   // Only reviewed product/market matches may combine nominal inch and metric rows.
   const comparisonId = 'lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310';
   const comparisons = new Map();
@@ -1079,6 +1163,7 @@ const consumableIndex = (() => {
         if (rows) ttwReferences.set(profile.filler,rows);
       }
       if (documentaryProfiles.has(record.id)) addDocumentaryReference(record, documentaryProfiles.get(record.id));
+      if (documentaryRangeProfiles.has(record.id)) addDocumentaryRanges(record, documentaryRangeProfiles.get(record.id));
       if (polarityRangeProfiles.has(record.id)) {
         const reviewed=reviewedPolarityRanges(record,polarityRangeProfiles.get(record.id));
         if (reviewed) addPublishedStickRanges(reviewed);
