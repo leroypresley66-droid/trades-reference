@@ -4502,7 +4502,293 @@
           "expected": "Exclude this product",
           "actual": "Publisher excludes vertical down"
         }
-      ]
+      ],
+      "indexRangeEvidence": {
+        "reviewedOn": "2026-12-28",
+        "manufacturer": "Lincoln Electric",
+        "process": "SMAW",
+        "units": {
+          "diameter": "in",
+          "nominalDiameter": "mm",
+          "current": "A"
+        },
+        "positions": [
+          "Flat",
+          "Horizontal",
+          "Vertical-up",
+          "Overhead"
+        ],
+        "excludedPositions": [
+          "Vertical-down"
+        ],
+        "gas": null,
+        "flux": "integral electrode coating",
+        "positionScope": "general published current ranges, not position-adjusted",
+        "unknownFields": {
+          "voltage": null,
+          "travelSpeed": null,
+          "deposition": null,
+          "electrodeExtension": null,
+          "equipment": null,
+          "joint": null,
+          "pass": null,
+          "thickness": null,
+          "qualification": null
+        },
+        "sourceSets": [
+          {
+            "publicationKey": "lincoln:C14.10.112:202508",
+            "edition": "C14.10.112 · 08/25",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/47ad80ca660543058a6387ee6d0d866e?v=a5963e22#page=1",
+            "section": "PDF p. 1 operating current table; p. 2 issue date",
+            "ranges": [
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "DCEP",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "AC",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "DCEP",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "AC",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "DCEP",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "AC",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "DCEP",
+                "minA": 120,
+                "maxA": 185
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "AC",
+                "minA": 120,
+                "maxA": 185
+              }
+            ]
+          },
+          {
+            "publicationKey": "lincoln:C1.10:202310",
+            "edition": "C1.10 · 10/23",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=257",
+            "section": "Printed F-2 / PDF p. 257 operating current table; PDF p. 658 issue date",
+            "ranges": [
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "DCEP",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "AC",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "DCEP",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "AC",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "DCEP",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "AC",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "DCEP",
+                "minA": 120,
+                "maxA": 185
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "AC",
+                "minA": 120,
+                "maxA": 185
+              }
+            ]
+          }
+        ],
+        "calculatedRanges": [
+          {
+            "diameterIn": 0.09375,
+            "nominalDiameterMm": 2.4,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 80,
+            "highSumA": 140,
+            "meanMinA": 40.0,
+            "meanMaxA": 70.0,
+            "commonOverlap": [
+              40,
+              70
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.09375,
+            "nominalDiameterMm": 2.4,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 80,
+            "highSumA": 140,
+            "meanMinA": 40.0,
+            "meanMaxA": 70.0,
+            "commonOverlap": [
+              40,
+              70
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.125,
+            "nominalDiameterMm": 3.2,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 120,
+            "highSumA": 200,
+            "meanMinA": 60.0,
+            "meanMaxA": 100.0,
+            "commonOverlap": [
+              60,
+              100
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.125,
+            "nominalDiameterMm": 3.2,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 120,
+            "highSumA": 200,
+            "meanMinA": 60.0,
+            "meanMaxA": 100.0,
+            "commonOverlap": [
+              60,
+              100
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.15625,
+            "nominalDiameterMm": 4.0,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 180,
+            "highSumA": 280,
+            "meanMinA": 90.0,
+            "meanMaxA": 140.0,
+            "commonOverlap": [
+              90,
+              140
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.15625,
+            "nominalDiameterMm": 4.0,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 180,
+            "highSumA": 280,
+            "meanMinA": 90.0,
+            "meanMaxA": 140.0,
+            "commonOverlap": [
+              90,
+              140
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.1875,
+            "nominalDiameterMm": 4.8,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 240,
+            "highSumA": 370,
+            "meanMinA": 120.0,
+            "meanMaxA": 185.0,
+            "commonOverlap": [
+              120,
+              185
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.1875,
+            "nominalDiameterMm": 4.8,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 240,
+            "highSumA": 370,
+            "meanMinA": 120.0,
+            "meanMaxA": 185.0,
+            "commonOverlap": [
+              120,
+              185
+            ],
+            "conflict": false
+          }
+        ],
+        "note": "Two separately dated publications from the same manufacturer agree for this exact product, nominal diameter and polarity. Numerical equality between different Tech-Rod products does not establish interchangeability. Both publications state all positions except vertical down; the current ranges are not position-specific. Metric sizes are published nominal designations, not exact conversions. No equipment defaults or qualification."
+      }
     },
     {
       "id": "esab-ds7100ultra-2016-1over16-gas-ranges",
@@ -4776,7 +5062,293 @@
           "actual": "3.96875 mm, rounded to 4.0 mm",
           "passed": true
         }
-      ]
+      ],
+      "indexRangeEvidence": {
+        "reviewedOn": "2026-12-28",
+        "manufacturer": "Lincoln Electric",
+        "process": "SMAW",
+        "units": {
+          "diameter": "in",
+          "nominalDiameter": "mm",
+          "current": "A"
+        },
+        "positions": [
+          "Flat",
+          "Horizontal",
+          "Vertical-up",
+          "Overhead"
+        ],
+        "excludedPositions": [
+          "Vertical-down"
+        ],
+        "gas": null,
+        "flux": "integral electrode coating",
+        "positionScope": "general published current ranges, not position-adjusted",
+        "unknownFields": {
+          "voltage": null,
+          "travelSpeed": null,
+          "deposition": null,
+          "electrodeExtension": null,
+          "equipment": null,
+          "joint": null,
+          "pass": null,
+          "thickness": null,
+          "qualification": null
+        },
+        "sourceSets": [
+          {
+            "publicationKey": "lincoln:C14.10.110:202508",
+            "edition": "C14.10.110 · 08/25",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/10c7170642a84b5daf9dbefb844754c0?v=6ca6ba80#page=1",
+            "section": "PDF p. 1 operating current table; p. 2 issue date",
+            "ranges": [
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "DCEP",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "AC",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "DCEP",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "AC",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "DCEP",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "AC",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "DCEP",
+                "minA": 120,
+                "maxA": 185
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "AC",
+                "minA": 120,
+                "maxA": 185
+              }
+            ]
+          },
+          {
+            "publicationKey": "lincoln:C1.10:202310",
+            "edition": "C1.10 · 10/23",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=8b8b9e0c#page=266",
+            "section": "Printed F-11 / PDF p. 266 operating current table; PDF p. 658 issue date",
+            "ranges": [
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "DCEP",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "AC",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "DCEP",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "AC",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "DCEP",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "AC",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "DCEP",
+                "minA": 120,
+                "maxA": 185
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "AC",
+                "minA": 120,
+                "maxA": 185
+              }
+            ]
+          }
+        ],
+        "calculatedRanges": [
+          {
+            "diameterIn": 0.09375,
+            "nominalDiameterMm": 2.4,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 80,
+            "highSumA": 140,
+            "meanMinA": 40.0,
+            "meanMaxA": 70.0,
+            "commonOverlap": [
+              40,
+              70
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.09375,
+            "nominalDiameterMm": 2.4,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 80,
+            "highSumA": 140,
+            "meanMinA": 40.0,
+            "meanMaxA": 70.0,
+            "commonOverlap": [
+              40,
+              70
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.125,
+            "nominalDiameterMm": 3.2,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 120,
+            "highSumA": 200,
+            "meanMinA": 60.0,
+            "meanMaxA": 100.0,
+            "commonOverlap": [
+              60,
+              100
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.125,
+            "nominalDiameterMm": 3.2,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 120,
+            "highSumA": 200,
+            "meanMinA": 60.0,
+            "meanMaxA": 100.0,
+            "commonOverlap": [
+              60,
+              100
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.15625,
+            "nominalDiameterMm": 4.0,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 180,
+            "highSumA": 280,
+            "meanMinA": 90.0,
+            "meanMaxA": 140.0,
+            "commonOverlap": [
+              90,
+              140
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.15625,
+            "nominalDiameterMm": 4.0,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 180,
+            "highSumA": 280,
+            "meanMinA": 90.0,
+            "meanMaxA": 140.0,
+            "commonOverlap": [
+              90,
+              140
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.1875,
+            "nominalDiameterMm": 4.8,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 240,
+            "highSumA": 370,
+            "meanMinA": 120.0,
+            "meanMaxA": 185.0,
+            "commonOverlap": [
+              120,
+              185
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.1875,
+            "nominalDiameterMm": 4.8,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 240,
+            "highSumA": 370,
+            "meanMinA": 120.0,
+            "meanMaxA": 185.0,
+            "commonOverlap": [
+              120,
+              185
+            ],
+            "conflict": false
+          }
+        ],
+        "note": "Two separately dated publications from the same manufacturer agree for this exact product, nominal diameter and polarity. Numerical equality between different Tech-Rod products does not establish interchangeability. Both publications state all positions except vertical down; the current ranges are not position-specific. Metric sizes are published nominal designations, not exact conversions. No equipment defaults or qualification."
+      }
     },
     {
       "id": "esab-warrior-500i-cccv-us-gmaw-duty-20240911",
