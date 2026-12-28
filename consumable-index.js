@@ -57,7 +57,10 @@ const consumableIndex = (() => {
     return panel;
   }
 
-  for (const chart of Object.values(wireCharts)) {
+  for (const [key,chart] of Object.entries(wireCharts)) {
+    // These two legacy calculator keys remain stable for saved records; the reviewed
+    // family card is their single discovery surface.
+    if (['s70Short','s70Long'].includes(key)) continue;
     const family = families[chart.process];
     const hasRate = chart.rows.some(row => row.length > 4);
     const headers = ['Feed IPM', 'Amps', 'Volts'];
@@ -103,9 +106,10 @@ const consumableIndex = (() => {
     // A dual gas classification search returns the family for comparison.
     const queryTerms = tokens.map(token => /^(e)?71t1cm$/.test(token) ? '71t1' : token);
     let count = 0;
-    for (const {panel, terms, matches} of entries) {
+    for (const {panel, terms, matches, updateRows} of entries) {
       panel.hidden = !queryTerms.every((token, index) =>
         matches ? matches(rawTokens[index], token, rawTokens[index + 1], rawTokens[index - 1], rawTokens) : terms.includes(token));
+      if (!panel.hidden && updateRows) panel.hidden = !updateRows(rawTokens);
       if (!panel.hidden) count++;
     }
     $('consumableCount').textContent = count ? count + (count === 1 ? ' matching chart' : ' matching charts') : 'No matching charts. Try a shorter name or another size.';
@@ -164,6 +168,90 @@ const consumableIndex = (() => {
     panel.append(element('p', 'No automatic equipment settings or qualification claim. Follow the approved procedure and exact product documentation. This card is available offline; external source documents require a connection.'));
     const tokens = new Set([...profile.aliases, ...record.manufacturer.split(/\s+/)].map(normalize));
     entries.at(-1).matches = (raw, token) => tokens.has(token);
+  }
+
+  // A source manifest and a shared renderer for documentary, unpaired ranges.
+  // These cards are discovery only; they never enter Settings or procedure lookups.
+  const documentaryRangeProfiles = new Map([
+    ['midalloy-er70s2-gtaw-20131113', {
+      identity:{manufacturer:'Midalloy',product:'Midalloy ER70S-2',classification:'ER70S-2',
+        process:'GTAW',materialFamily:'Carbon steel',
+        sourceUrl:'https://www.midalloy.com/wp-content/uploads/2016/08/Midalloy-ER70S-2.pdf#page=1',
+        edition:'Midalloy ER70S-2 Welding Wire Technical Bulletin, printed 11/13/13 (2013-11-13), one page; no separate revision number shown'},
+      source:{sourceId:'midalloy-er70s2-tb-20131113-p1',publicationKey:'midalloy:ER70S-2:2013-11-13',
+        edition:'Printed 11/13/13',section:'p1 recommended welding parameters GTAW three rows, DIA. OF WIRE',
+        sha256:'7b2dcc253f0dd5f190abadb5678c1de69d3b110965d6ce12fbfd17dde0c947b6'},
+      rows:[
+        ['midalloy-20131113-gtaw-1_16','1/16',.0625,1.5875,50,120,7,13],
+        ['midalloy-20131113-gtaw-3_32','3/32',.09375,2.38125,120,200,10,16],
+        ['midalloy-20131113-gtaw-1_8','1/8',.125,3.175,150,220,12,18]
+      ],
+      role:'filler rod',gas:'Ar',
+      aliases:['Midalloy','ER70S-2','70S-2','GTAW','TIG','carbon','steel','filler','rod','Ar','argon'],
+      unknownFields:['polarity','argonPurityThreshold','gasFlowCfh','tungstenFamily','tungstenDiameterIn',
+        'electrodeExtensionIn','arcLengthIn','baseThicknessIn','position','progression','joint',
+        'transferOrPulseMode','wireFeedIpm','travelIpm','depositionLbPerHour','dutyCycle','equipment','testConditions'],
+      conflict:{field:'UNS',bulletinValue:'K10726',directoryValue:'K10276',
+        directorySource:'https://www.midalloy.com/products/mild-low-alloy/'}
+    }]
+  ]);
+
+  function addDocumentaryRanges(record, profile) {
+    if (record.verificationStatus !== 'independently validated' ||
+        Object.entries(profile.identity).some(([k,v])=>record[k]!==v)) return;
+    const sets=record.publishedRangeSets, unknown=record.unknownOperatingFields, accounting=record.publicationAccounting;
+    const conflict=record.identityConflict;
+    if (!Array.isArray(sets) || sets.length!==1 ||
+        !unknown || Object.keys(unknown).length!==profile.unknownFields.length ||
+        profile.unknownFields.some(k=>unknown[k]!==null) ||
+        accounting?.distinctParameterPublications!==1 || accounting.averageCurrentA!==null ||
+        accounting.averageVoltageV!==null || accounting.commonOverlapAcrossPublications!==null ||
+        !Array.isArray(accounting.pairedPoints) || accounting.pairedPoints.length ||
+        !conflict || Object.entries(profile.conflict).some(([k,v])=>conflict[k]!==v) ||
+        conflict.bulletinSource!==record.sourceUrl || conflict.resolvedValue!==null) return;
+    const source=sets[0], rows=source?.ranges;
+    if (!source || Object.entries(profile.source).some(([k,v])=>source[k]!==v) ||
+        source.sourceUrl!==record.sourceUrl || source.sourcePageCount!==1 ||
+        !Array.isArray(rows) || rows.length!==profile.rows.length ||
+        JSON.stringify(rows.map(r=>[r.rowId,r.diameterIn,r.diameterDecimalIn,r.diameterMmExact,
+          r.minA,r.maxA,r.minV,r.maxV]))!==JSON.stringify(profile.rows) ||
+        rows.some(r=>r.diameterRole!==profile.role || r.gasSourceLabel!==profile.gas ||
+          r.diameterMmNominal!==null || r.polarity!==null || r.position!==null ||
+          r.evidenceType!=='published unpaired parameter ranges' ||
+          !Array.isArray(r.pairedPoints) || r.pairedPoints.length ||
+          r.currentPublicationCount!==1 || r.voltagePublicationCount!==1)) return;
+    const panel=addEntry(record.product+' · '+record.process+' · filler rod',
+      record.manufacturer+' · '+record.classification+' · '+record.materialFamily+
+      ' · dated documentary reference; gas label '+profile.gas+' (exact purity unknown).',
+      '', ['Filler size (in)','Exact mm (calculated)','Current (A)','Voltage (V)'],
+      rows.map(r=>[r.diameterIn,r.diameterMmExact,r.minA+'–'+r.maxA,r.minV+'–'+r.maxV]),record.sourceUrl);
+    panel.dataset.recordId=record.id;
+    panel.querySelector('a').textContent=source.edition+' · p. 1';
+    panel.append(element('p','Published independent ranges, not paired operating points. One distinct publication; no calculated average. Filler rod diameter is not tungsten diameter. Exact metric conversions are not published nominal sizes.'),
+      element('p','Polarity, position, gas purity/flow, joint, thickness, tungsten, travel, duty and test conditions are unknown. No automatic settings, interpolation or qualification. Use the approved WPS and confirm the product and lot.'),
+      element('p','Unresolved '+conflict.field+' identity: bulletin '+conflict.bulletinValue+' vs product directory '+conflict.directoryValue+'. Neither is selected for material matching.'),
+      element('p','Card available offline; external source documents require a connection.'));
+    const link=sourceLink(conflict.directorySource);link.textContent='Manufacturer product directory';panel.append(link);
+    const terms=profile.aliases.map(normalize);
+    const lines=[...panel.querySelectorAll('tbody tr')];
+    lines.forEach((line,i)=>line.dataset.sourceRowId=rows[i].rowId);
+    const matchesRow=(row,raw,token,next,previous)=>{
+      // Exact calculated metric values only with explicit mm; no nominal alias.
+      if (/^\d+(?:\.\d+)?mm$/.test(raw)) return Number(raw.slice(0,-2))===row.diameterMmExact;
+      if (next==='mm' && /^\d+(?:\.\d+)?$/.test(raw)) return Number(raw)===row.diameterMmExact;
+      if (raw==='mm') return /^\d+(?:\.\d+)?$/.test(previous||'') && Number(previous)===row.diameterMmExact;
+      return electrodeSizeMatcher({diameterIn:row.diameterDecimalIn,nominalDiameterMm:null},[],terms)(raw,token,next,previous);
+    };
+    const entry=entries.at(-1);
+    entry.matches=(raw,token,next,previous)=>rows.some(row=>matchesRow(row,raw,token,next,previous));
+    entry.updateRows=tokens=>{
+      let count=0;
+      lines.forEach((line,i)=>{
+        line.hidden=!tokens.every((raw,j)=>matchesRow(rows[i],raw,normalize(raw),tokens[j+1],tokens[j-1]));
+        if(!line.hidden)count++;
+      });
+      return count>0;
+    };
   }
 
   // Only reviewed product/market matches may combine nominal inch and metric rows.
@@ -578,6 +666,151 @@ const consumableIndex = (() => {
     results.append(panel);
   }
 
+  // Interval-paired documentary profiles: one reviewed source with one stable row per
+  // diameter/CTWD/WFS/A/V tuple. Shared by discovery and Settings, never auto-applied.
+  const intervalProfiles = new Map([
+    ['select-arc-select70c6-c25-20250117',{
+      product:'Select 70C-6', manufacturer:'Select-Arc, Inc.', classification:'AWS A5.18 E70C-6M-H4', process:'MCAW',
+      source:'https://select-arc.com/wp-content/uploads/documents/Select%2070C-6_Datasheet_1-17-2025_Select-Arc.pdf',
+      historical:'https://select-arc.com/wp-content/uploads/documents/Select%2070C-6_Datasheet_9-14-2022_SAI.pdf',
+      sha:'c2d13dffe1e5241a99bc1b2755527d8fe394012c33330f06f1df06d9c02fd890',
+      copySha:'81d3da62ca589634b0ce0c49a6e0d4ab0bd6bbb7d308d48ec8bdf85ea6f54fad',
+      historicalSha:'11360ede98bb84feb323adfe8a1e9350400fd6545c6586bfbc1a42d37d6fb5d5',
+      sizes:[['0.035',.035,.9],['0.045',.045,1.2],['0.052',.052,1.3],['1/16',.0625,1.6],['5/64',.078125,2],['3/32',.09375,2.4]],
+      rows:[
+        [345,8.8,170,25,.5,.625,13,16],[425,10.8,190,26,.5,.625,13,16],[475,12.1,210,27.5,.625,.75,16,19],[570,14.5,225,29,.625,.75,16,19],
+        [260,6.6,200,25,.5,.625,13,16],[305,7.7,220,26,.5,.625,13,16],[360,9.1,240,27.5,.625,.75,16,19],[405,10.3,255,29,.625,.75,16,19],
+        [235,6,215,25,.625,.75,16,19],[315,8,260,26,.625,.75,16,19],[330,8.4,275,27.5,.75,1,19,25],[345,8.8,295,29,.75,1,19,25],
+        [200,5.1,250,25,.625,.75,16,19],[245,6.2,290,26,.625,.75,16,19],[275,7,310,27.5,.75,1,19,25],[285,7.2,330,29,.75,1,19,25],
+        [170,4.3,350,25,.75,1,19,25],[185,4.7,370,26,.75,1,19,25],[210,5.3,400,28,1,1.25,25,32],[255,6.5,415,29,1,1.25,25,32],
+        [125,3.2,370,25,.75,1,19,25],[140,3.6,390,26,.75,1,19,25],[160,4.1,425,28,1,1.25,25,32],[185,4.7,450,29,1,1.25,25,32]],
+      aliases:['Select','Select-Arc','70C-6','E70C-6M','E70C-6M-H4','MCAW','metal','cored','carbon','steel','DCEP','flat','horizontal'],
+      legacy:['s70Short','s70Long'], gas:'75% Ar / 25% CO2',gasAliases:['c25','75/25','75%ar/25%co2'],
+      flow:[40,50], positions:['Flat','Horizontal']
+    }]
+  ]);
+  const intervalReferences=new Map();
+  const sameArray=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const inchLabel=n=>({.5:'1/2',.625:'5/8',.75:'3/4',.875:'7/8',1:'1',1.25:'1-1/4'})[n]||String(n);
+  function profileLegacyRows(profile){return profile.legacy.flatMap(key=>wireCharts[key]?.rows||[]);}
+  function reviewedIntervalRows(record,p) {
+    const source=record.sourceIdentity, review=record.editionAndReverseReview20261228;
+    const rows=record.operatingPoints, gas=record.gas;
+    if(record.verificationStatus!=='independently validated' ||
+       ['manufacturer','product','classification','process'].some(k=>record[k]!==p[k]) ||
+       record.sourceUrl!==p.source+'#page=2' || record.polarity!=='DCEP' ||
+       record.transferMode!==null || record.flux!==null || !sameArray(record.positions,p.positions) ||
+       gas?.argonPercent!==75 || gas?.carbonDioxidePercent!==25 ||
+       !sameArray([gas?.flowCfh?.min,gas?.flowCfh?.max],p.flow) ||
+       !record.unreported || Object.keys(record.unreported).length!==9 || Object.values(record.unreported).some(v=>v!==null) ||
+       source?.publicationCount!==1 || source?.primary?.url!==p.source || source?.primary?.sha256!==p.sha ||
+       source?.samePublicationCopy?.sha256!==p.copySha || source?.primary?.pages!==3 ||
+       source?.corroboration?.url!=='https://select-arc.com/products/select-70c-6/' ||
+       record.edition!=='Select-Arc Select 70C-6 product data sheet, revision 1/17/2025, three pages.' ||
+       review?.historicalPublication?.url!==p.historical || review?.historicalPublication?.sha256!==p.historicalSha ||
+       review?.historicalPublication?.flowLiteral?.unit!=='ft³/min (printed CFM)' ||
+       !sameArray([review?.historicalPublication?.flowLiteral?.min,review?.historicalPublication?.flowLiteral?.max],[40,50]) ||
+       !sameArray(review?.gasFlowUnitConflict?.historicalNormalizedCfh,[2400,3000]) ||
+       review?.gasFlowUnitConflict?.commonOverlap!==null || review?.currentEligibleFlowPublications!==1 ||
+       review?.distinctDatedPublications!==2 || review?.uniqueOperatingPoints!==p.rows.length ||
+       !sameArray(review?.currentPublication?.flowLiteral,{min:40,max:50,unit:'ft³/h (printed CFH)'}) ||
+       !Array.isArray(rows) || rows.length!==p.rows.length) return null;
+    if(!rows.every((r,i)=>r && r.id===record.id+'-d'+(Math.floor(i/4)+1)+'-r'+(i%4+1) &&
+       r.conditionId===record.id+'-d'+(Math.floor(i/4)+1)+'-ctwd'+([.5,.625,.75,1].indexOf(p.rows[i][4])+1) &&
+       r.sourcePage===2 && r.sourceRow===i+1 && r.valueType==='published paired starting point' &&
+       sameArray([r.nominalDiameterLabelIn,r.diameterIn,r.diameterMmNominal],p.sizes[Math.floor(i/4)]) &&
+       sameArray([r.wireFeedIpm,r.wireFeedMMinPublished,r.currentA,r.voltageV,r.ctwdIn?.min,r.ctwdIn?.max,
+         r.ctwdMmPublished?.min,r.ctwdMmPublished?.max],p.rows[i]))) return null;
+    if(!sameArray(review.historicalPublication.p2RowMapping?.currentStableIds,rows.map(r=>r.id))) return null;
+    const known=profileLegacyRows(p);
+    if(!sameArray(known,rows.filter(r=>r.diameterIn===.045).map(r=>[r.wireFeedIpm,r.currentA,r.voltageV,r.voltageV])))return null;
+    return rows;
+  }
+  function intervalTable(record,rows) {
+    const table=element('table',''); table.className='quick-settings';
+    const h=table.createTHead().insertRow();
+    for(const name of ['Wire in (mm nominal)','IPM','A','V','CTWD in']) h.append(element('th',name));
+    const body=table.createTBody();
+    for(const r of rows) {
+      const line=body.insertRow();line.dataset.sourceRowId=r.id;
+      for(const value of [r.nominalDiameterLabelIn+' ('+r.diameterMmNominal+')',r.wireFeedIpm,r.currentA,r.voltageV,
+          inchLabel(r.ctwdIn.min)+'–'+inchLabel(r.ctwdIn.max)])line.insertCell().textContent=value;
+    }
+    return table;
+  }
+  function intervalNotes(record,profile) {
+    const items=[
+      element('p','C25 (75% Ar / 25% CO2) · MCAW · DCEP · Flat / Horizontal. Current January 17, 2025 page 2 published starting points; nominal mm labels, not exact inch conversions. CTWD intervals include both endpoints.'),
+      element('p','Two dated editions; 24 unique paired rows. The two 2025 branded copies count once. 2025 p. 1 product flow reference: 40–50 CFH; actual page 2 test flow and transfer mode unknown. Historical September 14, 2022 p. 1 prints 40–50 CFM: conflicting units, held, no overlap or calculated average.'),
+      element('p','Read-only reference, not a continuous range or thickness-calibrated settings. No interpolation, pulse, other-gas adjustment, automatic equipment settings, duty, deposition, travel or qualification from these rows. Follow the approved WPS.'),
+    ];
+    for(const [label,url] of [['2025 datasheet · p. 2',record.sourceUrl],['2022 historical sheet · p. 1 (flow conflict)',profile.historical+'#page=1'],['Manufacturer product page',record.sourceIdentity.corroboration.url]]){
+      const link=sourceLink(url);link.textContent=label;const line=element('p','');line.append(link);items.push(line);
+    }
+    return items;
+  }
+  function addIntervalReference(record,profile) {
+    const rows=reviewedIntervalRows(record,profile);
+    if(!rows)return;
+    intervalReferences.set(record.id,{record,profile,rows});
+    const panel=element('details','');panel.dataset.recordId=record.id;
+    const title=record.product+' · E70C-6M-H4 · six wire sizes';
+    const notice=element('p','');notice.setAttribute('role','status');
+    const table=intervalTable(record,rows);
+    panel.append(element('summary',title),notice,table,...intervalNotes(record,profile));
+    const terms=profile.aliases.map(normalize);
+    const match=(r,raw,token,next,prev)=>{
+      const gas=raw.replaceAll('₂','2');
+      if(profile.gasAliases.includes(gas))return !['in','mm'].includes(next);
+      // Explicit full gas composition, without accepting isolated CO2 as C25.
+      if(raw==='75%'&&next==='ar')return true;
+      if(raw==='ar'&&prev==='75%')return true;
+      if(raw==='25%'&&next?.replaceAll('₂','2')==='co2')return true;
+      if(gas==='co2'&&prev==='25%')return true;
+      // Exact reverse candidates rather than computed/interpolated points.
+      if(/^\d+(?:\.\d+)?$/.test(raw)&&['a','ipm'].includes(next))return Number(raw)===(next==='a'?r.currentA:r.wireFeedIpm);
+      if(['a','ipm'].includes(raw))return /^\d+(?:\.\d+)?$/.test(prev||'')&&Number(prev)===(raw==='a'?r.currentA:r.wireFeedIpm);
+      return electrodeSizeMatcher({diameterIn:r.diameterIn,nominalDiameterMm:r.diameterMmNominal},['DCEP'],terms)(raw,token,next,prev);
+    };
+    const lines=[...table.querySelectorAll('tbody tr')];
+    entries.push({panel,matches:(raw,token,next,prev)=>rows.some(r=>match(r,raw,token,next,prev)),
+      updateRows:tokens=>{
+        // Reject a fragmentary gas composition, even if every individual word could match.
+        const gasWords=tokens.some(t=>['75%','25%','ar','co2'].includes(t.replaceAll('₂','2')));
+        const seq=tokens.join(' ').replaceAll('₂','2');
+        const fullGas=/75% ar(?: \/)? 25% co2/.test(seq);
+        let count=0;
+        lines.forEach((line,i)=>{
+          line.hidden=(gasWords&&!fullGas)||!tokens.every((raw,j)=>!normalize(raw)||match(rows[i],raw,normalize(raw),tokens[j+1],tokens[j-1]));
+          if(!line.hidden)count++;
+        });
+        notice.textContent=count+' of '+rows.length+' published rows. Multiple matches are separate candidates; select size and CTWD before comparing. No inferred setting.';
+        return count>0;
+      }});
+    results.append(panel);
+  }
+  function showIntervalReference(wire,process,material) {
+    const selected=[...intervalProfiles.entries()].find(([,p])=>wire.endsWith(' · '+p.product));
+    if(!selected)return false;
+    const [id,p]=selected,out=$('recResult'),ref=intervalReferences.get(id);
+    if(!ref){out.textContent='Reviewed publication unavailable. Reconnect and reload the settings register.';return true;}
+    const size=p.sizes.find(([label])=>wire==='E70C-6M-H4 '+label+' in · '+p.product);
+    const ctwd=({'1/2 in':.5,'5/8 in':.625,'3/4 in':.75,'7/8 in':.875,'1 in':1,'1-1/4 in':1.25})[$('indCTWD').value];
+    const flow=$('indTableFlow').valueAsNumber;
+    if(!size||process!==p.process||material!=='Carbon steel'||$('indGas').value!==p.gas||
+      $('indPol').value!=='DCEP'||!p.positions.includes($('indPos').value)||$('indTableUse').value!=='reference'||
+      ctwd===undefined||!Number.isFinite(flow)||flow<p.flow[0]||flow>p.flow[1]){
+      out.textContent='Select the exact product size, MCAW carbon steel, C25, DCEP, Flat or Horizontal, Published table reference, explicit CTWD and actual flow within current 40–50 CFH product reference. Unknown or mismatched conditions are held; the manufacturer does not publish row test flow or transfer mode.';return true;
+    }
+    const rows=ref.rows.filter(r=>r.diameterIn===size[1]&&ctwd>=r.ctwdIn.min&&ctwd<=r.ctwdIn.max);
+    if(!rows.length){out.textContent='No exact published rows within the selected size and CTWD interval.';return true;}
+    const section=element('section','');section.dataset.recordId=id;section.dataset.publishedPaired='true';
+    section.append(element('strong',p.product+' · '+size[0]+' in · '+rows.length+' exact published candidates'),
+      element('p','Selected CTWD '+inchLabel(ctwd)+' in; your entered flow '+flow+' CFH is a comparison with the current product reference, not a verified page 2 test condition.'),
+      intervalTable(ref.record,rows),...intervalNotes(ref.record,p));
+    out.replaceChildren(section);return true;
+  }
+
   // Reviewed publication adapters share rendering and matching. No source values are copied to inputs.
   const pairedProfiles = new Map([
     ['lincoln-71-052-c25-fcawg-c31257-202603', {
@@ -601,8 +834,131 @@ const consumableIndex = (() => {
       conditions:{transferMode:null},
       rowConditions:{valueType:'published paired operating point',sourcePage:2},
       gasComposition:{argonPercent:90,carbonDioxidePercent:10}
+    }],
+    ['hobart-fabco316lt1-045-co2-fcawg-20261215', {
+      filler:'E316LT1-1/4 .045 in · FabCO 316LT1', product:'FabCO 316LT1', process:'FCAW-G',
+      settingsMaterial:'Stainless steel 316/316L',
+      positionSelection:{Flat:'flat',Horizontal:'horizontal','Vertical uphill':'vertical-up',Overhead:'overhead'},
+      gas:'100% CO2', diameter:0.045, ctwd:0.625, ctwdText:'5/8 in', count:3,
+      title:'Hobart FabCO 316LT1 · E316LT1-1/4 · .045 in',
+      context:'FCAW-G · DCEP · 100% CO2 · 35–50 cfh · 5/8 in CTWD · nominal 1.2 mm source label',
+      note:'Product literature lists joining/cladding 316/316L and CF-3M/CF-8M. Current revision 261215. The separate C25 voltage note does not supply measured C25 paired rows. Historical revision 241227 included a 300 A point; it is absent from the current table and held, not a universal maximum. Transfer mode, joint, thickness, travel and machine duty unknown. One current publication; no comparable range endpoints to average. Follow the applicable WPS.',
+      rows:'operatingPoints', fields:['wireFeedIpm','currentA','voltageV','depositionLbHr'],
+      status:'independently validated', positions:['flat','horizontal','vertical-up','overhead'], flow:[35,50],
+      classification:'AWS A5.22 E316LT1-1/4 (as printed)', manufacturer:'Hobart Brothers LLC',
+      conditions:{transferMode:null,flux:null,diameterMmNominal:1.2,
+        sourceUrl:'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/FabCO_316LT1.pdf#page=2',
+        edition:'Hobart FabCO 316LT1 datasheet Revision Date 261215 (2026-12-15), replaces 260401 (2026-04-01, not accessed); 2 pages'},
+      rowConditions:{valueType:'published typical paired operating point',sourcePage:2,ctwdIn:0.625,ctwdMmPublished:16},
+      gasComposition:{argonPercent:0,carbonDioxidePercent:100},
+      reviewedSource:{key:'hobart-fabco316lt1-261215',edition:'261215 replaces 260401',
+        sha256:'f7fee28b98c124b586083ba55ddc3b811e7b7befd84274f547f5ec7fdb257809'},
+      reviewedRows:[
+        [210,140,24,5,['flat','horizontal','vertical-up','overhead'],'140a'],
+        [275,160,25,6,['flat','horizontal','vertical-up','overhead'],'160a'],
+        [380,200,29,8,['flat','horizontal'],'200a']
+      ],
+      keywords:['FabCO','316LT1','316L','stainless','FCAW','FCAW-G','fluxcore','DCEP'],
+      classificationAliases:['E316LT1-1/4','E316LT1','E316LT1-1','316LT1-1/4','316LT1-1'],
+      gasAliases:['CO2','C100','100%CO2','0/100'],
+      links:[['Manufacturer product identity','https://www.hobartbrothers.com/product/product-details/fabco-316lt1/']]
     }]
   ]);
+
+  // Source-reviewed, position-specific pairs serve both index and read-only Settings.
+  // The source/row gate below is common to both; neither applies values to user inputs.
+  function addIndexedPairedRows(record, profile, raw, points) {
+    const source = profile.reviewedSource;
+    if (!source || record.sourceAccess?.sha256 !== source.sha256 ||
+        !Array.isArray(record.publications) ||
+        record.publications.filter(p => p?.status === 'current direct PDF').length !== 1 ||
+        !record.publications.some(p => p?.key === source.key && p.edition === source.edition &&
+          p.sha256 === source.sha256 && p.sourceUrl === record.sourceUrl &&
+          p.status === 'current direct PDF' && p.pairedPointCount === profile.count) ||
+        record.dataStatus?.currentPublicationCount !== 1 ||
+        record.dataStatus?.comparablePublishedEndpointRangesCount !== 0 ||
+        record.dataStatus?.averagedRange !== null || record.dataStatus?.interpolation !== null ||
+        JSON.stringify(points.map((row,i) => [...row,raw[i].positions,typeof raw[i].id==='string' && raw[i].id.startsWith(record.id+'-') ? raw[i].id.slice(record.id.length+1) : null])) !== JSON.stringify(profile.reviewedRows)) return;
+    const terms = [...new Set([record.product, ...record.product.split(/\s+/), ...record.manufacturer.split(/\s+/),
+      ...profile.keywords].map(normalize))];
+    const sizeMatch = electrodeSizeMatcher({diameterIn:record.diameterIn,
+      nominalDiameterMm:record.diameterMmNominal},[record.polarity],terms);
+    // Do not strip punctuation from gas compositions or classification suffixes.
+    // In particular, "0/100" is a gas alias, not a .100-inch wire.
+    const gasTerms = new Set(profile.gasAliases.map(value=>value.toLowerCase().replaceAll('₂', '2')));
+    const classificationTerms = new Set(profile.classificationAliases.map(value=>value.toLowerCase()));
+    const positionLabels = {flat:'Flat',horizontal:'Horizontal','vertical-up':'Vertical up',overhead:'Overhead'};
+    // A bare "vertical" has no verified progression. Recognize only explicit upward terms.
+    function positionAt(token, next, previous) {
+      if (['flat','horizontal','overhead'].includes(token)) return token;
+      if (['vertical-up','vertical-uphill','verticalup','verticaluphill'].includes(token) ||
+          (token === 'vertical' && ['up','uphill'].includes(next)) ||
+          (['up','uphill'].includes(token) && previous === 'vertical')) return 'vertical-up';
+      return null;
+    }
+    const panel = element('details','');
+    panel.dataset.recordId = record.id;
+    panel.append(element('summary',profile.title),element('p',profile.context),
+      element('p','Published typical pairs, not a continuous operating range. Position-specific rows are retained; no interpolation or automatic equipment settings.'));
+    const table = document.createElement('table');
+    table.className='quick-settings';
+    const header=table.createTHead().insertRow();
+    for(const label of ['IPM','A','V','lb/h','Position']) header.append(element('th',label));
+    const body=table.createTBody();
+    const lines=points.map((values,i)=>{
+      const row=body.insertRow();
+      row.dataset.sourceRowId=raw[i].id;
+      row.dataset.sourcePositions=raw[i].positions.join(',');
+      for(const value of [...values, raw[i].positions.map(p=>positionLabels[p]).join(' / ')])
+        row.insertCell().textContent=value;
+      return row;
+    });
+    const sourceLinkNode=sourceLink(record.sourceUrl);
+    sourceLinkNode.textContent=record.edition+' · p. 2';
+    panel.append(table,element('p',profile.note),sourceLinkNode);
+    for(const [label,url] of profile.links || []){
+      const link=sourceLink(url);link.textContent=label;
+      const line=element('p','');line.append(link);panel.append(line);
+    }
+    // Snapshot the exact same verified rows before search mutates visibility.
+    if (profile.filler && profile.positionSelection) {
+      const reference=element('section','');
+      reference.dataset.recordId=record.id;
+      reference.dataset.publishedPaired='true';
+      reference.append(element('strong',profile.title),
+        ...Array.from(panel.children).slice(1).map(node=>node.cloneNode(true)));
+      reference.append(element('p','Read-only published table reference, not thickness-calibrated or a qualified WPS. Selected thickness and machine do not establish suitability. Travel, rotary speed, duty, and automatic procedure import are unavailable.'));
+      pairedWireReferences.set(profile.filler,reference);
+    }
+    const matches=(rawToken,token,next,previous)=>{
+      const position=positionAt(rawToken,next,previous);
+      if(position) return record.positions.includes(position);
+      if(classificationTerms.has(rawToken)) return true;
+      if(gasTerms.has(rawToken.replaceAll('₂', '2'))) {
+        // CO2 identifier or explicit pure-gas alias, not a fractional composition.
+        if(['in','mm','"'].includes(next)) return false;
+        if(token==='co2' && previous?.endsWith('%') && previous!=='100%') return false;
+        return true;
+      }
+      if(rawToken==='100%') return normalize(next || '')==='co2' || normalize(previous || '')==='co2';
+      return sizeMatch(rawToken,token,next,previous);
+    };
+    const rowNotice=element('p','');
+    rowNotice.setAttribute('role','status');
+    table.before(rowNotice);
+    const updateRows=tokens=>{
+      const positions=tokens.map((token,i)=>positionAt(token,tokens[i+1],tokens[i-1])).filter(Boolean);
+      let count=0;
+      lines.forEach((line,i)=>{
+        line.hidden=!positions.every(position=>raw[i].positions.includes(position));
+        if(!line.hidden) count++;
+      });
+      rowNotice.textContent=count+' of '+lines.length+' current published rows'+(positions.length?' for selected position(s).':'. Select position in search to narrow.');
+      return count>0;
+    };
+    entries.push({panel,matches,updateRows});
+    results.append(panel);
+  }
 
   function addReviewedPairedPoints(record) {
     const profile = pairedProfiles.get(record.id);
@@ -625,6 +981,10 @@ const consumableIndex = (() => {
     const points = raw.map(point => profile.fields.map(key => point[key]));
     if (points.some(row => row.some(v => typeof v !== 'number' || !Number.isFinite(v) || v <= 0))) return;
     if (new Set(points.map(row => row[0])).size !== points.length) return;
+    if (profile.reviewedSource) {
+      addIndexedPairedRows(record,profile,raw,points);
+      return;
+    }
     const reference = element('section', '');
     reference.dataset.recordId = record.id;
     reference.append(element('strong', profile.title), element('p', profile.context));
@@ -827,6 +1187,7 @@ const consumableIndex = (() => {
     const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
+    if (showIntervalReference(wire, process, material)) return true;
     if (showTtwReference(wire, process, material)) return true;
     const averaged = [...averagedStickProfiles.values(), ...polarityRangeProfiles.values()].find(p => wire.endsWith(' · ' + p.product));
     if (averaged) {
@@ -847,17 +1208,21 @@ const consumableIndex = (() => {
     const profile = [...pairedProfiles.values()].find(p => p.filler === wire);
     if (profile) {
       const out = $('recResult');
-      if (process !== profile.process || material !== 'Carbon steel' ||
+      const expectedMaterial=profile.settingsMaterial || 'Carbon steel';
+      if (process !== profile.process || material !== expectedMaterial ||
           $('indGas').value !== profile.gas || $('indPol').value !== 'DCEP') {
-        out.textContent = 'Match ' + profile.product + ' ' + profile.diameter + ' in with carbon steel, ' + profile.gas + ' and DCEP to view the reviewed publication.';
+        out.textContent = 'Match ' + profile.product + ' ' + profile.diameter + ' in with ' + expectedMaterial.toLowerCase() + ', ' + profile.gas + ' and DCEP to view the reviewed publication.';
         return true;
       }
       if ($('indCTWD').value !== profile.ctwdText) {
         out.textContent = 'The reviewed ' + profile.product + ' ' + profile.diameter + ' in rows require ' + profile.ctwdText + ' CTWD. Change the selected actual CTWD or use another verified source.';
         return true;
       }
-      if (profile.positions && !profile.positions.includes($('indPos').value)) {
-        out.textContent = 'Match ' + profile.positions.join(' or ') + ' to view these ' + profile.product + ' rows.';
+      const position = $('indPos').value;
+      const sourcePosition = profile.positionSelection && Object.hasOwn(profile.positionSelection, position) ? profile.positionSelection[position] : null;
+      const allowedPositions = profile.positionSelection ? Object.keys(profile.positionSelection) : profile.positions;
+      if (allowedPositions && !allowedPositions.includes(position)) {
+        out.textContent = 'Match ' + allowedPositions.join(' or ') + ' to view these ' + profile.product + ' rows.';
         return true;
       }
       if (profile.flow && ($('indTableUse').value !== 'reference' ||
@@ -868,8 +1233,20 @@ const consumableIndex = (() => {
         return true;
       }
       const reference = pairedWireReferences.get(wire);
-      if (reference) out.replaceChildren(reference.cloneNode(true));
-      else out.textContent = 'The reviewed ' + profile.product + ' ' + profile.diameter + ' in record is unavailable. Reconnect and reload the settings register.';
+      if (reference) {
+        const view=reference.cloneNode(true);
+        if (profile.positionSelection) {
+          for (const row of view.querySelectorAll('tbody tr')) {
+            if (!row.dataset.sourcePositions?.split(',').includes(sourcePosition)) row.remove();
+          }
+          if (!view.querySelector('tbody tr')) {
+            out.textContent='No reviewed rows for the selected position.';
+            return true;
+          }
+          view.prepend(element('p',view.querySelectorAll('tbody tr').length+' of '+profile.count+' current published rows for '+position+'.'));
+        }
+        out.replaceChildren(view);
+      } else out.textContent = 'The reviewed ' + profile.product + ' ' + profile.diameter + ' in record is unavailable. Reconnect and reload the settings register.';
       return true;
     }
     if (process !== 'SMAW') return false;
@@ -935,6 +1312,7 @@ const consumableIndex = (() => {
         if (rows) ttwReferences.set(profile.filler,rows);
       }
       if (documentaryProfiles.has(record.id)) addDocumentaryReference(record, documentaryProfiles.get(record.id));
+      if (documentaryRangeProfiles.has(record.id)) addDocumentaryRanges(record, documentaryRangeProfiles.get(record.id));
       if (polarityRangeProfiles.has(record.id)) {
         const reviewed=reviewedPolarityRanges(record,polarityRangeProfiles.get(record.id));
         if (reviewed) addPublishedStickRanges(reviewed);
@@ -961,6 +1339,7 @@ const consumableIndex = (() => {
       if (reviewedProductIds.has(record.id) && record.verificationStatus === 'source-checked') {
         addReviewedProduct(record);
       }
+      if (intervalProfiles.has(record.id)) addIntervalReference(record,intervalProfiles.get(record.id));
       if (pairedProfiles.has(record.id)) {
         addReviewedPairedPoints(record);
       }
