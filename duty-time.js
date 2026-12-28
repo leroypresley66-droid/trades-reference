@@ -1,6 +1,6 @@
 // Each current estimate uses a specific consumable or the operator's recorded XMT setup.
 function dutyWireEstimate(profile,wfs,voltage) {
-  if(profile!=='field')return lookupWireRows(wireCharts[profile].rows,wfs,voltage);
+  if(profile!=='field')return lookupChartRows(wireCharts[profile],wfs,voltage);
   const points=[timed14Cap,...productionPoints].sort((a,b)=>a.w-b.w);
   const exact=points.filter(p=>p.w===wfs);
   if(exact.length>1)return {observations:exact};
@@ -43,6 +43,9 @@ function dutyCalculate() {
       }else if(estimate.ambiguous){
         line('Bracketing field observations disagree on current.');
         if(measured===null){line('Enter measured current to calculate a duty schedule.');return;}
+      }else if(estimate.exactOnly){
+        line('No exact published point; interpolation held. Enter measured current for the duty schedule.');
+        if(measured===null)return;
       }else if(!estimate.amps){
         line('The '+profileName()+' current data cover '+estimate.range.join('–')+' IPM. No current was estimated outside that range.');
         if(measured===null){if(d?.source)link(d.source,'Machine rating');return;}
@@ -52,6 +55,10 @@ function dutyCalculate() {
         const voltageRange=[...new Set([estimate.minV,estimate.maxV].map(n=>+n.toFixed(1)))].join('–');
         line('Estimated current: about '+estimate.amps+' A from '+profileName()+' ('+feed+', '+voltageRange+' V).');
         if(profile!=='field')link(wireCharts[profile].source,wireChartLabel(wireCharts[profile]));
+        if(profile!=='field'&&wireCharts[profile].exactReference){
+          line('Published starting-point comparison only, not a measured machine load. Enter measured current for the duty schedule.');
+          if(measured===null)return;
+        }
         if(!estimate.comparable){
           line('Entered voltage is outside the reference at this wire feed.');
           if(measured===null){line('No duty schedule from this estimate. Enter measured current.');if(d?.source)link(d.source,'Machine documentation');return;}
