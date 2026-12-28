@@ -94,8 +94,8 @@ test('offline wire search and interpolation preserve the settings form', async (
   await query.fill('316L-16 5/32');
   await expect(result).toHaveCount(1);
   await result.locator('summary').click();
-  await expect(result.locator('tbody tr')).toHaveCount(4);
-  await expect(result.locator('a')).toHaveAttribute('href', /10c7170642a84b5daf9dbefb844754c0/);
+  await expect(result.locator('tbody tr:visible')).toHaveCount(2); // one nominal size, both published polarities
+  await expect(result.locator('a').first()).toHaveAttribute('href', /10c7170642a84b5daf9dbefb844754c0/);
   await expect(page.locator('#consumableIndex')).toBeInViewport();
 });
 
