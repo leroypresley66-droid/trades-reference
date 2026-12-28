@@ -12155,6 +12155,267 @@
         "consumerHold": "Reference-register only; no B16app/card/productioncut/weldcount/save-state changes. Future read-only training consumer needs source labels,exact/tape distinction,intendedjob/spool/piece/EndA/EndB preservation and offline/reopen/rejection tests. Drawing owner controls dimension/datums/gaps/tolerance/release. No assumed takeoffs,pressure rating or qualification.",
         "preservation": "All17mainfabricationrecords/backlog and complete prior219record retained,including both source reviews/conflicts/tests. Reconcile only new record on current main; inherited/stale app/settings/procedures/control copies excluded. App/cachev2.192/2192 unchanged; all other registers/userrecords unchanged. Final CI/release/public proof belongs issue20key2026-12-25T23:00-06:00."
       }
+    },
+    {
+      "id": "velan-cryo-2019-nps2-cl800-sw-valve-tip-datum",
+      "roadmapId": "P3-F-06",
+      "type": "Manufacturer dimension drawing and original socket insertion training check",
+      "sourceUrl": "https://velan.com/wp-content/uploads/2024/09/VEL-CRYO-2001a.pdf#page=20",
+      "section": "Printed p. 19 (PDF p. 20 of 27), upper dimensioned section and table headed BOLTED COVER PISTON AND BALL CHECK DIMENSIONS AND WEIGHTS, NPS 2 / DN 50, Class 800 column B and socket depth L; printed p. 18 forged check valve identification; back cover publication mark.",
+      "edition": "Velan Inc. cryogenic valve catalog VEL-CRYO-2001a, copyright 2019; no separate drawing number, revision date or individual sheet identifier printed on inspected dimension page. Upload URL path 2024/09 is not edition date.",
+      "verifiedOn": "2026-12-27",
+      "accessedOn": "2026-12-27",
+      "verificationStatus": "independently validated",
+      "applicability": "Only the catalog-listed forged bolted-cover piston and ball check valve, NPS 2 (DN 50 nominal), Class 800, socket-weld ends. Do not substitute the separate swing-check table, butt-weld, threaded or flanged ends, other classes/sizes, or other brands. General catalog, not an order-certified drawing or as-built measurement.",
+      "units": {
+        "size": "NPS / DN nominal designations, not unit conversions",
+        "axialDimensions": "in / mm; choose one consistent basis",
+        "trainingGap": "in, axial shoulder-to-pipe-tip clearance, not diametral or radial clearance",
+        "tape": "nearest 1/16 in display only"
+      },
+      "sourceDrawing": {
+        "publisher": "Velan Inc.",
+        "catalogNumber": "VEL-CRYO-2001a",
+        "copyrightYear": 2019,
+        "drawingNumber": null,
+        "revisionDate": null,
+        "sheet": "printed 19 / PDF 20 of 27",
+        "actualAccess": "Official publisher PDF opened; rasterized actual printed pages 18 and 19 and back cover (PDF 19, 20, 27) visually inspected 2026-12-27. Dimension B spans outside end planes; L is axial distance from outer socket mouth to internal shoulder. No spool BOM shown or inferred.",
+        "reuse": "Back cover identifies proprietary copyrighted content and prohibits unauthorized reproduction; catalog general information only. Link only; no publisher artwork, table or drawing reproduced; selected original factual dimensional inputs and original geometry check only."
+      },
+      "dimensions": {
+        "nps": "2",
+        "dn": 50,
+        "pressureClass": 800,
+        "connection": "SW",
+        "nominalBodyEndToEndBIn": 8.0,
+        "publishedBmm": 203,
+        "nominalSocketDepthLIn": 0.63,
+        "publishedLmm": 16,
+        "endAPerEndMeasuredDepth": null,
+        "endBPerEndMeasuredDepth": null,
+        "approvedGapA": null,
+        "approvedGapB": null,
+        "certifiedDrawingNumber": null,
+        "tolerance": null,
+        "valveMouthStation": null
+      },
+      "fieldQuestion": "For a socket-weld check valve, is its outside end-to-end catalog length the same as the axial distance between the two pipe cut tips after insertions and independently specified root clearances?",
+      "evidence": "No. End-to-end B measures valve mouth planes; the pipe tips are inside the sockets. Measure the two socket depths separately on the accepted component; record the required axial shoulder clearances for the approved job separately. A catalog nominal socket depth is not proof of both as-built depths. The designation and dimensions are a source-linked lookup; the calculation is independent axial geometry, not a published Velan fabrication instruction.",
+      "originalMeasurementSketch": {
+        "description": "Original schematic in words: End A mouth is station 0; A cut tip is to its right by iA; A shoulder is farther right by gA. End B mouth is station B; B cut tip is to its left by iB; B shoulder is farther left by gB. Both depth measurements start at their own mouth and point inward. Tip stations are iA and B-iB. The distance between the two mouth planes is not the distance between the cut tips.",
+        "notToScale": true
+      },
+      "formula": {
+        "insertionA": "iA = dA - gA",
+        "insertionB": "iB = dB - gB",
+        "tipSeparation": "T = B - iA - iB",
+        "totalPipeCuts": "C_A + C_B = P - T, only for collinear straight arrangement with outer span P measured from the external pipe cut tips and no unaccounted components/allowances",
+        "assumptions": "Known actual mouth planes, axial depths, approved nonnegative clearances with positive insertion at each end, positive remaining tip span, same units. Individual cut lengths require known valve station and external endpoint datums."
+      },
+      "trainingExample": {
+        "classification": "Original hypothetical training dimensions, not field-measured or prescribed weld gaps.",
+        "bodyIn": 8.0,
+        "assumedIndependentDepthAIn": 0.63,
+        "assumedIndependentDepthBIn": 0.63,
+        "illustrativeClearanceAIn": 0.0625,
+        "illustrativeClearanceBIn": 0.09375,
+        "insertionAIn": 0.5675,
+        "insertionBIn": 0.53625,
+        "tipSeparationExactArithmeticIn": 6.89625,
+        "tipSeparationTapeNearestSixteenth": "6 7/8 in",
+        "outerSpanIn": 24,
+        "combinedPipeCutsIn": 17.10375,
+        "individualCutAIn": null,
+        "individualCutBIn": null,
+        "productionCutApproved": false
+      },
+      "communityLead": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=37003",
+        "section": "AWS forum, 2017-12-30 opening post and reply 803056; original poster follow-up 2018-01-03",
+        "observation": "The poster described a fit-up gap with unclear datum. A respondent asked whether it was radial/diametral clearance or the pipe-tip-to-shoulder distance. The poster later reported that incorrect-size parts had been delivered. This is a reported field scenario, not independently established hardware facts. It motivates separate axial datum and component identity checks; no forum code value is adopted."
+      },
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://www.nist.gov/document/appb-19-hb44-finalpdf#page=10",
+          "edition": "NIST Handbook 44, 2019",
+          "section": "Appendix B, section 3.1 Standards of Length",
+          "finding": "1 in = 25.4 mm exactly; source reopened and section read. Convert one consistent basis and do not treat catalog rounded metric numbers as exact equivalents."
+        }
+      ],
+      "sourceConflicts": [
+        {
+          "section": "Printed p. 19, same upper table, NPS 2 flanged face-to-face Class 1500, separate from selected SW geometry",
+          "printedIn": 14.5,
+          "printedMm": 268,
+          "calculatedMm": 368.3,
+          "status": "unresolved; retained as source conflict, excluded from calculation and any guidance; ask manufacturer for current certified dimensions"
+        }
+      ],
+      "fieldChecklist": [
+        "Confirm actual manufacturer, model, tag/size/class/end connection and approved installation drawing before using any reference dimensions.",
+        "Locate and measure both mouth planes, both axial socket depths and approved per-end shoulder clearances; distinguish axial clearance from radial/diametral fit. Confirm component and pipe dimensions separately.",
+        "Mark the two pipe tip stations using the individual end insertions. Retain the exact arithmetic separately from the rounded tape display.",
+        "If determining two pipe cuts, obtain both exterior endpoints and valve station; account separately for other joints, fit-up allowances, tolerances and any specified weld shrinkage. Hold individual cut and production release when any required datum is missing. Retain approved drawing, tag/product identity, measured end depths, marked datums, approved gap instructions and reviewed cut calculation."
+      ],
+      "limitations": "Catalog dimensional reference only; no qualification, minimum socket clearance, tolerance, material suitability, pressure-temperature approval or installation approval established. The illustrative gaps and depths are not code or manufacturer settings; verify job-specific values and current certified order drawing. No actual spool sheet/BOM, measured valve, valve location or production cut approval. Catalog adjacent flanged column conflict excluded. No thermal or weld shrinkage inference.",
+      "readiness": "Independent arithmetic training/evidence handoff only. Integration to verify source scope and matching, preserve End A/End B and user records, and require exact-head CI plus off-line phone and reopen tests if a consumer is implemented. Unknown production dimensions/clearances remain held.",
+      "workedTests": [
+        {
+          "description": "Nominal end-to-end exact unit conversion; catalog rounded separately",
+          "input": "8.00 in; catalog 203 mm",
+          "expected": "203.2",
+          "actual": "203.2",
+          "passed": true
+        },
+        {
+          "description": "Nominal socket depth exact unit conversion; catalog rounded separately",
+          "input": "0.63 in; catalog 16 mm",
+          "expected": "16.002",
+          "actual": "16.002",
+          "passed": true
+        },
+        {
+          "description": "End A insertion",
+          "input": "0.63 - 1/16 in",
+          "expected": "0.5675",
+          "actual": "0.5675",
+          "passed": true
+        },
+        {
+          "description": "End B insertion",
+          "input": "0.63 - 3/32 in",
+          "expected": "0.53625",
+          "actual": "0.53625",
+          "passed": true
+        },
+        {
+          "description": "Between inserted pipe tips (axial, not body length)",
+          "input": "8 - 0.5675 - 0.53625 in",
+          "expected": "6.89625",
+          "actual": "6.89625",
+          "passed": true
+        },
+        {
+          "description": "Independent absolute tip coordinate subtraction",
+          "input": "xA=0.5675; xB=7.46375 in",
+          "expected": "5517/800",
+          "actual": "5517/800",
+          "passed": true
+        },
+        {
+          "description": "Derived axial span converted exactly, not mixing printed metric inputs",
+          "input": "6.89625 in",
+          "expected": "175.16475",
+          "actual": "175.16475",
+          "passed": true
+        },
+        {
+          "description": "Separate nearest 1/16 tape reading (display only)",
+          "input": "6.89625 in",
+          "expected": "55/8",
+          "actual": "55/8",
+          "passed": true
+        },
+        {
+          "description": "Tape rounding delta, tape minus exact",
+          "input": "6.875 - 6.89625 in",
+          "expected": "-0.02125",
+          "actual": "-0.02125",
+          "passed": true
+        },
+        {
+          "description": "Combined two cut lengths only, 24-in outer span",
+          "input": "24 - 6.89625 in",
+          "expected": "17.10375",
+          "actual": "17.10375",
+          "passed": true
+        },
+        {
+          "description": "Coordinate closure",
+          "input": "17.10375 + 6.89625 in",
+          "expected": "24",
+          "actual": "24",
+          "passed": true
+        },
+        {
+          "description": "Unknown valve mouth station cannot produce separate piece cuts",
+          "input": "outer span 24 in, station absent",
+          "expected": "hold-valve-station",
+          "actual": "hold-valve-station",
+          "passed": true
+        },
+        {
+          "description": "Reverse physical ends: insertion labels swap, net unchanged",
+          "input": "swap both depths and clearances",
+          "expected": "(Fraction(429, 800), Fraction(227, 400), Fraction(5517, 800))",
+          "actual": "(Fraction(429, 800), Fraction(227, 400), Fraction(5517, 800))",
+          "passed": true
+        },
+        {
+          "description": "Missing End B depth",
+          "input": "B depth unknown",
+          "expected": "hold-missing-datum",
+          "actual": "hold-missing-datum",
+          "passed": true
+        },
+        {
+          "description": "Missing End A clearance",
+          "input": "A clearance unknown",
+          "expected": "hold-missing-datum",
+          "actual": "hold-missing-datum",
+          "passed": true
+        },
+        {
+          "description": "Zero insertion at A",
+          "input": "gap = depth A",
+          "expected": "hold-invalid-insertion",
+          "actual": "hold-invalid-insertion",
+          "passed": true
+        },
+        {
+          "description": "Negative axial clearance",
+          "input": "gA=-1/16",
+          "expected": "hold-invalid-insertion",
+          "actual": "hold-invalid-insertion",
+          "passed": true
+        },
+        {
+          "description": "Impossible body span",
+          "input": "body length 1 in, insertions exceed span",
+          "expected": "hold-invalid-span",
+          "actual": "hold-invalid-span",
+          "passed": true
+        },
+        {
+          "description": "Wrong pressure class",
+          "input": "Class 1500",
+          "expected": "hold-match",
+          "actual": "hold-match",
+          "passed": true
+        },
+        {
+          "description": "Wrong connection",
+          "input": "RF",
+          "expected": "hold-match",
+          "actual": "hold-match",
+          "passed": true
+        },
+        {
+          "description": "Wrong valve family",
+          "input": "swing check",
+          "expected": "hold-match",
+          "actual": "hold-match",
+          "passed": true
+        },
+        {
+          "description": "Adjacent NPS 2 Class 1500 flanged column conversion conflict (not selected SW row)",
+          "input": "14.50 in / 268 published mm",
+          "expected": "368.3",
+          "actual": "368.3",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
