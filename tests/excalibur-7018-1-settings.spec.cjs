@@ -18,7 +18,7 @@ const calculate=page=>page.getByRole('button',{name:'Calculate starting settings
 
 test('Excalibur -1 polarity references stay separate offline and preserve prior work',async({page,context})=>{
   test.setTimeout(90000);await page.setViewportSize({width:360,height:800});await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('42 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('43 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const notes=[{text:'Prior job and spool note'}];await page.evaluate(v=>localStorage.setItem('notes',JSON.stringify(v)),notes);
   await context.setOffline(true);await page.reload();await choose(page);await calculate(page);
@@ -53,7 +53,7 @@ test('Excalibur -1 polarity references stay separate offline and preserve prior 
 
 test('shared -1 index lookup rejects exact-size and product mismatches without changing selections',async({page,context})=>{
   await page.setViewportSize({width:360,height:800});await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('42 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('43 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   await context.setOffline(true);await page.reload();await choose(page);await page.locator('#browseConsumables').click();
   const query=page.locator('#consumableQuery'),cards=page.locator('#consumableResults details:visible');
