@@ -155,7 +155,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.200</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.201</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -221,7 +221,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.200</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.201</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -441,6 +441,17 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <button onclick="circ()">Calculate</button>
 <p>Circumference: <span id="circResult" class="result">—</span> in</p>
 </details>
+<details class="card fieldCalc" id="wrapLayoutCard" data-tool-key="pipe-directed-wrap" data-search-terms="centering head clocking wrap layout surface arc degrees percent slope tape circumference">
+<summary><h2>Directed pipe wrap layout</h2></summary>
+<p>On round pipe, measure the outside circumference at one square cross-section. Establish a datum and view from End A toward End B; do not substitute nominal pipe size or a straight chord.</p>
+<svg viewBox="0 0 320 148" role="img" aria-label="Illustrative pipe cross section viewed from End A toward End B. Datum at top, clockwise toward the right and counterclockwise toward the left; actual datum is set by the job." style="width:100%;max-width:420px"><circle cx="160" cy="82" r="48" fill="none" stroke="currentColor" stroke-width="2"/><path d="M160 24V40M160 82V34M172 35 A48 48 0 0 1 207 70 M204 61L207 70 213 61 M148 35 A48 48 0 0 0 113 70 M107 61L113 70 116 61" fill="none" stroke="currentColor" stroke-width="2"/><text x="160" y="18" text-anchor="middle" fill="currentColor">Example datum</text><text x="221" y="83" fill="currentColor">CW</text><text x="62" y="83" fill="currentColor">CCW</text><text x="160" y="144" text-anchor="middle" fill="currentColor">View End A → End B</text></svg>
+<div class="grid"><label>Measured outside circumference (in)<input id="wrapCirc" type="text" data-tape placeholder="e.g. 50 1/4"></label><label>Reference line / piece mark<input id="wrapDatum" type="text" placeholder="e.g. B-16 seam line"></label>
+<label>Readout unit<select id="wrapMode"><option value="">Choose unit</option><option value="deg">Degrees (°)</option><option value="percent">Percent slope (%)</option></select></label><label>Directed sweep (degrees)<input id="wrapSweep" type="number" step="any" min="0" max="360"></label>
+<label>Direction viewed A → B<select id="wrapDirection"><option value="">Choose direction</option><option value="cw">Clockwise</option><option value="ccw">Counterclockwise</option></select></label>
+<label>Geometry and reference<select id="wrapVerified"><option value="">Confirm round section and datum</option><option value="confirmed">Round; datum and direction verified</option><option value="hold">Unknown / not round / datum lost</option></select></label></div>
+<button type="button" class="calcAction" onclick="directedWrapCalc()">Calculate surface arc</button><div id="wrapResult" class="calcReadout" aria-live="polite"></div>
+<details><summary>Centering head reference and source</summary><p>Flange Wizard 53077-D: publisher recommends 3–24 in pipe; outside that range may require assistance. 53087-D: 12 in and larger; no upper limit stated. Diameter convention and actual fit must be confirmed. Both list ±0.2° instrument accuracy, 0.05° resolution, 0.1° repeatability and working temperature −10 to 50°C (14 to 122°F). These are not complete layout tolerances.</p><p>The one-page guide shows a 20° reference zeroed, then a 45° surface giving 25° relative angle. Verify the LCD degree symbol, not %. A conventional 25% slope is about 14.04° to horizontal, not a directed 25° pipe sweep. If orientation or datum is unknown, stop and re-establish it by the approved method; do not transfer slope percent to a wrap mark.</p><p class="small">Confirm seating, magnet compatibility, actual tool and permissible marking; use approved drawing and tolerance. <a href="https://flangewizard.com/wp-content/uploads/2025/02/Digital-Centering-Heads-Instruction-Guide.pdf">Manufacturer guide, sheet 1 (undated)</a> · <a href="https://flangewizard.com/digital-magnetic-centering-heads/">Model recommendations</a> · <a href="https://ntrs.nasa.gov/api/citations/19710016467/downloads/19710016467.pdf#page=19">NASA-CR-114272 (1969), p. 1-8: arc vs. chord</a> · <a href="https://www.usgs.gov/educational-resources/determine-percent-slope-and-angle-slope">USGS slope math</a> · <a href="https://app.aws.org/forum/topic_show.pl?tid=10348">AWS forum reported tape method (2006)</a>.</p></details>
+</details>
 <details class="card fieldCalc" id="rollingCard" data-search-terms="rolling offset spool cut left right roll clocking advance rise travel center to center" data-tool-key="pipe:13">
 <summary><h2>Rolling offset</h2></summary>
 <p>Look from the first elbow toward the second along the incoming pipe. Measure the vertical rise and sideways roll between the parallel pipe centerlines.</p>
@@ -579,6 +590,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <button type="button" data-formula-tool="pipeFillCard" data-fill-mode="worksheet">Planned vs. actual spool</button>
 <button type="button" data-formula-tool="rollingCard">Rolling offset</button>
 <button type="button" data-formula-tool="fitCard">Fitting takeoffs</button>
+<button type="button" data-formula-tool="wrapLayoutCard">Directed pipe wrap layout</button>
 </div>
 <section id="formulaFavoritesSection" hidden><h3>Favorites</h3><div id="formulaFavorites" class="field-list"></div></section>
 <section id="formulaRecentSection" hidden><h3>Recently opened</h3><div id="formulaRecent" class="field-list"></div></section>
@@ -1989,6 +2001,29 @@ $('weldSettingsCard').addEventListener('input', clearEditedWeldResult);
 $('weldSettingsCard').addEventListener('change', clearEditedWeldResult);
 function heat(){calc('heatResult',()=>{let e=positive('e');if(e>1)throw Error('Efficiency must be at most 1');return positive('v')*positive('a')*60*e/positive('s')/1000})}
 function circ(){calc('circResult',()=>Math.PI*positive('od'))}
+function directedWrapCalc(){
+ const out=$('wrapResult'), c=layoutLength($('wrapCirc')), a=$('wrapSweep').valueAsNumber;
+ const datum=$('wrapDatum').value.trim(), mode=$('wrapMode').value, direction=$('wrapDirection').value;
+ out.replaceChildren();
+ if(mode!=='deg'){out.textContent='Hold: verify degree mode. Percent slope or an unknown unit is not a directed pipe angle.';return;}
+ if(!datum||!['cw','ccw'].includes(direction)||$('wrapVerified').value!=='confirmed'){out.textContent='Hold: establish the reference line, viewing direction and round cross-section.';return;}
+ if(!Number.isFinite(c)||c<=0||!Number.isFinite(a)||a<0||a>360||!Number.isSafeInteger(Math.round(c*16))){out.textContent='Enter a positive measured circumference and a degree sweep from 0 to 360 within the supported range.';return;}
+ const arc=c*(a/360), complement=c-arc, display=n=>String(Number(n.toPrecision(12)));
+ const directionText=direction==='cw'?'Clockwise':'Counterclockwise';
+ const rows=[['Reference / direction',datum+' · '+directionText+' (view End A → End B)'],
+ ['Measured circumference',display(c)+' in'],['Directed sweep',display(a)+'°'],
+ ['Calculation (before tape rounding)',String(c)+' × '+String(a)+' / 360'],
+ ['Calculated surface arc (decimal approximation)',display(arc)+' in'],
+ ['Tape mark (nearest 1/16 in)',ordinateFraction(arc)+' in'],
+ ['Opposite-direction complement',display(complement)+' in']];
+ const table=document.createElement('table'),body=document.createElement('tbody');
+ for(const [label,value] of rows){const row=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value;row.append(th,td);body.append(row);}
+ table.append(body);const formula=document.createElement('p');formula.className='small';formula.textContent='s = C × θ / 360. Geometry only; not a tool calibration, cut allowance or acceptance tolerance.';
+ const source=document.createElement('p');source.className='small';source.textContent='Reference: NASA-CR-114272 Vol. 2 (1969), p. 1-8; Flange Wizard 53077-D/53087-D instruction guide, sheet 1 (undated).';
+ out.append(table,formula,source);
+}
+for(const event of ['input','change'])$('wrapLayoutCard').addEventListener(event,()=>{$('wrapResult').replaceChildren();});
+
 function hp(){calc('hpResult',()=>positive('torque')*positive('rpm')/5252)}
 function rollingGeometry(a,b,c){if(![a,b,c].every(Number.isFinite)||a<0||b<0||!(a||b)||c<=0||c>90)throw Error('Use nonnegative rise and roll, a nonzero offset and angle greater than 0 through 90 degrees.');const o=Math.hypot(a,b),rad=c*Math.PI/180;const t=o/Math.sin(rad),advance=c===90?0:o/Math.tan(rad);if(![o,t,advance].every(Number.isFinite))throw Error('Invalid result.');return [o,t,advance];}
 function saveAuto(){let x=get('automation');x.push({date:new Date().toISOString(),machine:$('machine').value,setup:$('setup').value});put('automation',x);render()}
