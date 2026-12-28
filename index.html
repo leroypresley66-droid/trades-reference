@@ -155,7 +155,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.198</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.199</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -221,7 +221,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.198</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.199</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -760,6 +760,29 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
       </details>
     </div>
     <div class="codeLibraryEntry" data-standard="ASME B31.4" data-archive="ASME B31.4"><p>B31.4 — Liquid and slurry pipelines (2016)</p></div>
+    <div class="codeLibraryEntry" data-keywords="ASME B31.5 2022 2019 2010 2021 Seattle refrigeration piping heat transfer nonammonia ammonia R-717 IIAR edition scope permit design 1109.1 1107.4 1107.5.1 1107.1 inspection test field guide">
+      <p><strong>B31.5 · Refrigeration piping scope and editions</strong><br>Seattle 2021 example: the design references and the 2010/2019 index locators do not match exactly. Governing edition unresolved; do not select by newest year.</p>
+      <details class="code-field-guide" data-record="asme-b315-seattle-2021-edition-locator-hold">
+        <summary>Check refrigerant, permit and edition before relying on requirements</summary>
+        <ol>
+          <li><strong>Establish the job basis.</strong> Confirm jurisdiction, approved permit code, refrigerant, drawing revision, line ID and equipment interfaces. Seattle ordinance 127108 adopted the locally amended 2021 code, with a transition ending November 15, 2024. This example does not establish another jurisdiction's code or the basis of an older job. Unknown permit, refrigerant or system scope: hold.</li>
+          <li><strong>Separate system paths.</strong> Seattle §1101.1.1 directs non-ammonia refrigeration to Chapter 11, ASHRAE 15 and the applicable Seattle boiler/vessel code. §1109.1 cites B31.5 design. R-717 ammonia instead follows IIAR 2–5 under §1101.1.2; do not reuse the non-ammonia test route. Verify exact applicable editions. Secondary coolant or listed-equipment-only scope needs its own determination.</li>
+          <li><strong>Resolve the edition.</strong> The retrieved Chapter 15 index assigns 2010 to §1107.5.1 and 2019 to §1107.1. The body references B31.5 at §1109.1 and Table 1107.4 note b. Neither body locator is an exact match. Retain both entries and obtain written SDCI/engineering clarification, applicable corrections and controlled code before applying an edition. Do not treat this observation as an official erratum.</li>
+          <li><strong>Collect fabrication records.</strong> Retain material identity, heat trace, approved joint method and applicable WPS/PQR/WPQ or brazing qualification records as determined by the confirmed governing documents. Use §1108 to locate the local joining provisions; establish examination and acceptance from controlled requirements, not this checklist.</li>
+          <li><strong>Prepare turnover evidence.</strong> For applicable non-ammonia field piping, review §1110 for strength/leak testing and inspection access before covering; check the listed-equipment and factory-insulated exceptions. Keep an approved test plan, boundaries, instrument records and results, and the applicable §1110.8 contractor/engineer declaration. This guide supplies no test pressure, duration or acceptance limit.</li>
+        </ol>
+        <p><strong>Edition and access limits.</strong> ASME's publisher listing identifies 2022; the separate 2016 reader is historical. Neither supplies a selected job edition. The exact 2010/2019 normative provisions, corrections, contract edition and complete authorized full text were not verified. Reviewed Dec 27, 2026 from retrieved city publication text. The checklist works offline; source links require connectivity.</p>
+        <ul>
+          <li><a href="https://clerk.seattle.gov/~archives/Ordinances/Ord_127108.pdf#page=2" target="_blank" rel="noopener noreferrer">Seattle ordinance 127108 · adoption and transition</a></li>
+          <li><a href="https://www.seattle.gov/documents/Departments/SDCI/Codes/MechanicalCode/2021SMCChapter11.pdf#page=1" target="_blank" rel="noopener noreferrer">Seattle 2021 Chapter 11 · scope, p. 11-1</a></li>
+          <li><a href="https://www.seattle.gov/documents/Departments/SDCI/Codes/MechanicalCode/2021SMCChapter11.pdf#page=14" target="_blank" rel="noopener noreferrer">Chapter 11 · materials, p. 11-14</a></li>
+          <li><a href="https://www.seattle.gov/documents/Departments/SDCI/Codes/MechanicalCode/2021SMCChapter11.pdf#page=16" target="_blank" rel="noopener noreferrer">Chapter 11 · installation, p. 11-16</a></li>
+          <li><a href="https://www.seattle.gov/documents/Departments/SDCI/Codes/MechanicalCode/2021SMCChapter11.pdf#page=18" target="_blank" rel="noopener noreferrer">Chapter 11 · testing, pp. 11-18–19</a></li>
+          <li><a href="https://www.seattle.gov/documents/Departments/SDCI/Codes/MechanicalCode/2021SMCChapter15.pdf#page=3" target="_blank" rel="noopener noreferrer">Seattle 2021 Chapter 15 · ASME index, p. 15-3</a></li>
+          <li><a href="https://www.asme.org/codes-standards/find-codes-standards/b31-5-refrigeration-piping-heat-transfer-components" target="_blank" rel="noopener noreferrer">ASME B31.5 publisher listing · 2022</a></li>
+        </ul>
+      </details>
+    </div>
     <div class="codeLibraryEntry" data-standard="ASME B31.5" data-archive="ASME B31.5"><p>B31.5 — Refrigeration piping (2016)</p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.8" data-archive="ASME B31.8"><p>B31.8 — Gas transmission and distribution (2016)</p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.9" data-archive="ASME B31.9" data-keywords="code pdf b31 scope design welding examination leak testing"><p><strong>ASME B31.9-2014 — Building Services Piping</strong><br>Read the archived code, starting at §900. Use the contents to locate design, fabrication, assembly, inspection and testing. Check the edition adopted for your project before applying a requirement.<br><small>Historical edition · Public.Resource.Org scan via Internet Archive</small></p></div>
