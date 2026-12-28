@@ -67,3 +67,60 @@ test('edition lookups keep historical scans separate from publisher, federal and
   await query.fill('B31.4 2030');
   await expect(results.locator('article')).toHaveCount(0);
 });
+
+const refrigeration = 'asme-b315-seattle-2021-edition-locator-hold';
+
+test('B31.5 Seattle field checklist is offline, stand-alone and keeps conflicting locators visible', async ({ page }) => {
+  const query = page.locator('#codeLibrarySearch');
+  const results = page.locator('#codeSearchResults');
+  // Existing device notes and all job/procedure records must not change when browsing.
+  const before = await page.evaluate(() => {
+    localStorage.setItem('notes', JSON.stringify([{text:'Prior spool note — keep 14 3/8 in'}]));
+    return Object.fromEntries(['notes','jobFolders','welds','procedures'].map(k => [k,localStorage.getItem(k)]));
+  });
+  const browse = page.locator('#codeLibraryBrowse');
+  await browse.locator('.codeCategory > summary').filter({hasText:/^Piping$/}).click();
+  await browse.locator('.codeLibraryGroup > summary').filter({hasText:/^ASME B31 piping codes$/}).click();
+  const card = browse.locator('[data-record="' + refrigeration + '"]');
+  await card.locator('summary').click();
+  await expect(card.locator('ol li')).toHaveCount(5);
+  await expect(card).toContainText('Unknown permit, refrigerant or system scope: hold');
+  await expect(card).toContainText('R-717 ammonia instead follows IIAR 2–5');
+  await expect(card).toContainText('Neither body locator is an exact match');
+  await expect(card).toContainText('§1107.5.1 and 2019 to §1107.1');
+  await expect(card).toContainText('§1109.1 and Table 1107.4 note b');
+  await expect(card).toContainText('no test pressure, duration or acceptance limit');
+  const source = records.find(r => r.id === refrigeration);
+  const known = new Set(source.sourceChecks.map(s => s.sourceUrl));
+  for (const s of ['B31.5 Seattle','B31.5 2010','B31.5 2019','B31.5 2022','B31.5 R-717']) {
+    await query.fill(s);
+    const guide = results.locator('[data-record="' + refrigeration + '"]');
+    await expect(guide).toHaveJSProperty('open', true);
+    await expect(guide.locator('ol')).toBeVisible();
+    const links = await guide.locator('a').evaluateAll(a => a.map(x => x.href));
+    expect(links).toHaveLength(7);
+    expect(links.every(href => known.has(href))).toBe(true);
+    await expect(results.locator('.code-reader,.code-full-pdf,trades-pdf-reader')).toHaveCount(0);
+    await expect(guide.locator('input,button,form')).toHaveCount(0);
+  }
+  await query.clear();
+  await expect(card).toHaveJSProperty('open',true);
+  await page.reload();
+  await page.locator('#fieldNav [data-screen=toolDirectory]').click();
+  await page.locator('#tabs [data-tab=codes]').click();
+  await page.locator('#codeLibrarySearch').fill('B31.5 Seattle');
+  await expect(page.locator('#codeSearchResults')).toContainText('Governing edition unresolved');
+  expect(await page.evaluate(() => Object.fromEntries(['notes','jobFolders','welds','procedures'].map(k => [k,localStorage.getItem(k)])))).toEqual(before);
+});
+
+test('B31.5 historical reader remains separate and incorrect code/edition queries do not match the checklist', async ({page}) => {
+  const q=page.locator('#codeLibrarySearch'), results=page.locator('#codeSearchResults');
+  await q.fill('B31.5 2016');
+  await expect(results.locator('[data-record="'+refrigeration+'"]')).toHaveCount(0);
+  await expect(results.locator('.code-full-pdf')).toHaveCount(1);
+  await expect(results.locator('.code-reader')).toContainText('historical edition');
+  for (const s of ['B31.5 2030','B31.8 Seattle','B31.50','B31.5 2018']) {
+    await q.fill(s);
+    await expect(results.locator('[data-record="'+refrigeration+'"]')).toHaveCount(0);
+  }
+});

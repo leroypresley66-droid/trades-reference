@@ -2075,6 +2075,491 @@
           "verifiedOn": "2026-12-09",
           "readiness": "Historical evidence only; do not use for automatic setpoints or qualification."
         }
+      },
+      "priorMainRecordStatus20261228T06": {
+        "verifiedOn": "2026-12-09",
+        "readiness": "Historical evidence only; do not use for automatic setpoints or qualification."
+      },
+      "passElectricalAttributionReview20261228T06": {
+        "roadmapId": "P2-W-04 / P2-W-08",
+        "verifiedOn": "2026-12-28",
+        "accessedOn": "2026-12-28",
+        "topicFamily": "Morning depth: pass-specific electrical and travel evidence in a historical linked WPS/PQR",
+        "question": "Can an aggregate 1-Cap PQR travel range or WFS establish the numeric fields of a particular root or subsequent WPS pass?",
+        "finding": "No. Historical WPS p8 gives different travel intervals by stage, while PQR p11 prints a single aggregate 1-Cap row and points to an unprovided pass attachment. A 15 in/min example is within the PQR aggregate and the later WPS row but above the published root interval. This is a documentary screen, not a qualification judgment or a production prescription.",
+        "verificationStatus": "Source-checked row identity and independently validated documentary arithmetic; source pass attachment and exact job edition unresolved.",
+        "sources": [
+          {
+            "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=8",
+            "edition": "NASA John C. Stennis Space Center SSTD-8070-0137-WELD Rev B, effective 2024-10-07, 13 PDF pages; attachment 8.1 WPS NASA-A36-FCAW-AWS Rev B dated 2024-09-26",
+            "section": "p8 Welding Procedure rows, p9 Notes C/D/F/G; p10 Appendix attachment drawing, not pass log",
+            "access": "Original publisher PDF HTTP 200, 13 pages, SHA256 c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd; actual pp8–9 rendered and visually checked. Existing p10 drawing evidence retained."
+          },
+          {
+            "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=11",
+            "edition": "Same PDF attachment 8.2 PQR NASA-A36-FCAW(A) Rev 0 dated 2014-02-03, printed AWS D1.1:2010",
+            "section": "p11 Electrical Characteristics and Welding Procedure 1-Cap row, Notes referral to test-recorded passes; pp12–13 test results/certificate, not pass log",
+            "access": "Actual pp11–13 rendered and visually checked. Source contents p3 lists attachments 8.1, 8.2, 8.3. No individual recorded-pass attachment retrieved in this 13-page PDF. Seek issuer packet/attachment, not interpolation."
+          },
+          {
+            "sourceUrl": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0137-WELD",
+            "edition": "Catalog accessed Dec 28, still lists Rev A dated 2019-07-01",
+            "section": "Document Identifiers and Scope",
+            "access": "Original catalog opened; conflicts with Rev B file/legacy scope retained. Controlled job edition and current acceptance basis unknown."
+          },
+          {
+            "sourceUrl": "https://www.nist.gov/system/files/documents/2019/12/17/2020-NIST-HB130-Final.pdf#page=104",
+            "edition": "NIST Handbook 130 (2020)",
+            "section": "UPLR Appendix A, length conversions, 1 in = 2.54 cm",
+            "access": "Official full PDF indexed table read; exact inch conversion only."
+          },
+          {
+            "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/hb/2026/NIST.HB.44-2026.pdf",
+            "edition": "NIST Handbook 44 (2026)",
+            "section": "Appendix C, Unit of Time table, 1 min = 60 s",
+            "access": "Official indexed table read; time definition only."
+          }
+        ],
+        "wpsHistoricalRows": [
+          {
+            "rowId": "nasa-a36-wps-revb-p8-root",
+            "stage": "root",
+            "type": "published WPS documentary interval, not correlated settings",
+            "volts": [
+              24.5,
+              30
+            ],
+            "travelInPerMin": [
+              5,
+              12
+            ],
+            "ampFieldPrinted": "N/A",
+            "actualAmps": null,
+            "wireFeedInPerMin": null,
+            "maximumHeatInputFieldPrinted": "N/A",
+            "actualHeatInput": null
+          },
+          {
+            "rowId": "nasa-a36-wps-revb-p8-layer2-cap",
+            "stage": "layer-2-through-cap",
+            "type": "published WPS documentary interval, not correlated settings",
+            "volts": [
+              24.5,
+              30
+            ],
+            "travelInPerMin": [
+              8,
+              20
+            ],
+            "ampFieldPrinted": "N/A",
+            "actualAmps": null,
+            "wireFeedInPerMin": null,
+            "maximumHeatInputFieldPrinted": "N/A",
+            "actualHeatInput": null
+          }
+        ],
+        "sharedWpsConditions": {
+          "process": "semi-automatic FCAW",
+          "nominalWireDiameterInPrinted": [
+            0.045,
+            0.052
+          ],
+          "wireClassPrinted": "E71T1 per Note D; exact adopted classification edition unverified",
+          "polarity": "DCEP",
+          "powerSource": "CV as Note F",
+          "gas": "75% Ar / 25% CO2",
+          "gasFlowCfh": [
+            30,
+            60
+          ],
+          "ctwdIn": [
+            0.5,
+            1
+          ],
+          "position": "only flat 1G or 1F per Note G",
+          "scope": "NASA SSC structural Group I/II carbon steel; exact job approval and applicability not established; previous backing, thermal, diameter and nonpressure holds retained."
+        },
+        "pqrAggregate": {
+          "rowId": "nasa-a36-pqr-rev0-p11-1-cap",
+          "stagesPrinted": "1-Cap",
+          "base": "ASTM A36 1.250 in coupon",
+          "position": "1G",
+          "process": "semi-automatic FCAW",
+          "wireClass": "E71T-1M",
+          "diameterIn": 0.052,
+          "polarity": "DCEP",
+          "powerSource": "CV",
+          "gas": "75% Ar / 25% CO2",
+          "gasFlowCfh": 40,
+          "ctwdIn": 0.75,
+          "wireFeedInPerMin": [
+            155,
+            275
+          ],
+          "volts": [
+            24.5,
+            30
+          ],
+          "travelInPerMin": [
+            8,
+            15
+          ],
+          "amperageA": null,
+          "pairedPassPoints": [],
+          "individualPassLog": null,
+          "note": "The current heading contains WFS units (IPM) rather than measured amperes. Do not transform these WFS endpoints to amperage, treat any combination as an actual pair, assign aggregate extrema to root/fill/cap, infer waveform or calculate actual heat input. The specific referenced pass attachment remains missing."
+        },
+        "fieldLead": {
+          "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=26799",
+          "author": "Brandon Ruot",
+          "date": "2010-12-04",
+          "reported": "Contributor described confusion about whether aggregate coupon electrical extrema could be used on any of ten passes when their employer WPS had layer-specific electrical entries. Their case was an ASME IX FCAW procedure, not this AWS structural NASA record.",
+          "use": "Motivates separate source/stage attribution only; no forum code interpretation or numerical settings transferred. Secondary discovery lead https://app.aws.org/forum/topic_show.pl?tid=25568 failed direct open (Internal Error: URL not accessible via this tool); accessible original thread used instead."
+        },
+        "independentMethod": {
+          "variables": "L = hypothetical weld-path length in inches or mm, t = positive arc-on seconds, v = calculated average travel in in/min; v=60 L_in/t; t=60 L_in/v. Exact conversion L_in=L_mm/25.4. Known stages identified from controlled document before checking independent numeric range. No time forecast across passes or actual weld length inferred.",
+          "example": "Hypothetical 12 in (304.8 mm) in 48 arc-on seconds = 15 in/min (381 mm/min). Against p8 root 5–12: above printed interval; against p8 layer 2–cap 8–20: inside this numeric field only. PQR aggregate 8–15 is not a root criterion. At 12 in and printed range endpoints root theoretical 60–144 s; later 36–90 s. PQR aggregate arithmetic 48–90 s is not actual PQR time. Direct exact endpoints before rounding. No actual current, arc energy or heat input calculated.",
+          "fixtureScope": "Synthetic field matching, no proposed operating setting. WPS source, revision, defined stage and explicit quantity/unit required. Reject aggregate-only stage, mislabeled wire-feed as travel, missing or malformed inputs, unknown/mismatched source. A known deviation is documentary only; inside interval is not acceptance or qualification."
+        },
+        "intakeChecklist": [
+          "Identify authorized WPS document/revision and specific pass stage before entering actual travel or voltage. Keep planned WPS interval and observed PQR/job values separate.",
+          "Record actual pass ID, filler identity/diameter, gas, polarity, power mode, measured voltage/current/WFS and travel with units and evidence; preserve raw and calculated averages separately with arc-on start/stop and actual path source. Missing current or attachment remains unknown; N/A printed field is not zero, unlimited, a waiver or a substitute for job review.",
+          "Record whether individual values were contemporaneous paired measurements; do not pair endpoints or fabricate amperes from WFS. If no stage-level records, show aggregate reference only and hold pass-dependent use. Retain the current edition and all existing joint, temperature, certificate and scope holds."
+        ],
+        "workedTests": [
+          {
+            "input": "recorded WPS root travel independently transcribed",
+            "expected": "(5, 12)",
+            "actual": "(5, 12)",
+            "passed": true
+          },
+          {
+            "input": "recorded WPS later travel independently transcribed",
+            "expected": "(8, 20)",
+            "actual": "(8, 20)",
+            "passed": true
+          },
+          {
+            "input": "recorded PQR aggregate travel independently transcribed",
+            "expected": "(8, 15)",
+            "actual": "(8, 15)",
+            "passed": true
+          },
+          {
+            "input": "recorded PQR aggregate WFS independently transcribed",
+            "expected": "(155, 275)",
+            "actual": "(155, 275)",
+            "passed": true
+          },
+          {
+            "input": "root printed voltage transcription",
+            "expected": "(Fraction(49, 2), Fraction(30, 1))",
+            "actual": "(Fraction(49, 2), Fraction(30, 1))",
+            "passed": true
+          },
+          {
+            "input": "PQR aggregate overlap with root in/min",
+            "expected": "(8, 12)",
+            "actual": "(Fraction(8, 1), Fraction(12, 1))",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in root at printed endpoints; fastest/slowest seconds",
+            "expected": "(60, 144)",
+            "actual": "(Fraction(60, 1), Fraction(144, 1))",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap printed voltage transcription",
+            "expected": "(Fraction(49, 2), Fraction(30, 1))",
+            "actual": "(Fraction(49, 2), Fraction(30, 1))",
+            "passed": true
+          },
+          {
+            "input": "PQR aggregate overlap with layer-2-through-cap in/min",
+            "expected": "(8, 15)",
+            "actual": "(Fraction(8, 1), Fraction(15, 1))",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in layer-2-through-cap at printed endpoints; fastest/slowest seconds",
+            "expected": "(36, 90)",
+            "actual": "(Fraction(36, 1), Fraction(90, 1))",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in PQR aggregate extremes; NOT actual pass times",
+            "expected": "(48, 90)",
+            "actual": "(Fraction(48, 1), Fraction(90, 1))",
+            "passed": true
+          },
+          {
+            "input": "exact length 12 in in mm",
+            "expected": "1524/5",
+            "actual": "1524/5",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 48 s, in/min",
+            "expected": "15",
+            "actual": "15",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 304.8 mm in 48 s, same result in/min",
+            "expected": "15",
+            "actual": "15",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 60 s",
+            "expected": "12",
+            "actual": "12",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 90 s",
+            "expected": "8",
+            "actual": "8",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 144 s",
+            "expected": "5",
+            "actual": "5",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 36 s",
+            "expected": "20",
+            "actual": "20",
+            "passed": true
+          },
+          {
+            "input": "zero time",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "negative length",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "invalid length label",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "boolean time",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "unknown actual path length",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 5 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 12 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 4.999 in/min",
+            "expected": "below printed interval",
+            "actual": "below printed interval",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 12.001 in/min",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 15 in/min",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 15 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 5 in/min",
+            "expected": "below printed interval",
+            "actual": "below printed interval",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 8 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 20 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 20.001 in/min",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "unknown synthetic 10 in/min",
+            "expected": "hold pass attribution",
+            "actual": "hold pass attribution",
+            "passed": true
+          },
+          {
+            "input": "1-Cap synthetic 10 in/min",
+            "expected": "hold pass attribution",
+            "actual": "hold pass attribution",
+            "passed": true
+          },
+          {
+            "input": "root synthetic None in/min",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 0 in/min",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "root synthetic True in/min",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "root synthetic NaN in/min",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "381 mm/min = 15 ipm root",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "304.8 mm/min = 12 ipm root exactly",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "304.81 mm/min root, no premature rounding",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "203.2 mm/min = 8 ipm later",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "unitless 10 rejected",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "PQR aggregate substituted for WPS stage",
+            "expected": "hold source basis",
+            "actual": "hold source basis",
+            "passed": true
+          },
+          {
+            "input": "unknown controlled revision",
+            "expected": "hold source basis",
+            "actual": "hold source basis",
+            "passed": true
+          },
+          {
+            "input": "root 24.5 V numeric field check",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "later 30 V numeric field check",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "root 30.01 V above printed",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "root 155 entered as travel from aggregate WFS not valid unit",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "PQR WFS not WPS amperes",
+            "expected": "hold no numerical WPS row",
+            "actual": "hold no numerical WPS row",
+            "passed": true
+          },
+          {
+            "input": "no numerical WPS WFS field",
+            "expected": "hold no numerical WPS row",
+            "actual": "hold no numerical WPS row",
+            "passed": true
+          },
+          {
+            "input": "no numeric WPS max heat input",
+            "expected": "hold no numerical WPS row",
+            "actual": "hold no numerical WPS row",
+            "passed": true
+          },
+          {
+            "input": "prior PQR record has no numeric amperage field",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "same source PDF as retained Dec 15 review",
+            "expected": "c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd",
+            "actual": "c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd",
+            "passed": true
+          }
+        ],
+        "readiness": "Research reference only. Future Welding Procedures pass editor may show two source-specific documentary rows separately and a separate PQR aggregate read-only card with unknowns; preserve pass and job identity, saved actuals and holds, reject cross-stage/range/source substitutions, phone offline verification before any live publication. Do not auto-fill settings, override authorized WPS, qualify WPS/WPQ or claim AWS/ASME code ranges.",
+        "reuse": "Source links only; original analysis and fixtures, no embedded image, drawing, signature or form reproduction."
       }
     },
     {
