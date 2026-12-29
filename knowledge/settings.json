@@ -54167,6 +54167,1365 @@
       }
     },
     {
+      "id": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2",
+      "roadmapId": "P2-S-12",
+      "type": "SAW named wire/flux manufacturer butt-weld test observations",
+      "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3",
+      "edition": "KOBELCO Welding Today Vol. 17 No. 2 (2014); AWS A5.17 edition not specified",
+      "section": "PDF page 3 (printed pp. 3–4), section 2 Table 2 and section 2-2 Figure 2/Table 5; printed p. 6 Table 17 separately held conflict.",
+      "accessedOn": "2026-12-28",
+      "verifiedOn": "2026-12-28",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Kobe Steel Ltd. (KOBELCO)",
+      "product": "FAMILIARC US-29 / AF-490E",
+      "process": "SAW",
+      "classification": "AWS A5.17 F7A2-EM12K; F6P4-EM12K (pair classifications; edition not stated)",
+      "fieldQuestion": "For this exact wire/flux combination, why can the second butt-weld run have higher gross arc energy per length even though the current is lower?",
+      "applicability": "Specific historical two-run manufacturer test on JIS G3106 SM400B plate, maximum thickness indicated 16 mm (actual measured thickness unreported), 4.0 mm wire, DCEP, room-temperature preheat/interpass. Fig. 2 depicts horizontal plate and perpendicular electrode (flat arrangement; no explicit test position designation). No general setting window or WPS.",
+      "units": "Original mm, cm/min, A, V; calculated mm/min, in/min, kJ/mm, kJ/in and inch conversions. Exact 25.4 mm/in; keep original reported metric values.",
+      "consumable": {
+        "manufacturer": "Kobe Steel Ltd. (KOBELCO)",
+        "process": "SAW",
+        "electrode": "US-29",
+        "electrodeClassification": "EM12K (as constituent of AWS A5.17 named pair classification)",
+        "flux": "AF-490E",
+        "fluxClassification": "ISO 14174 S A AB 1 (separate undated manufacturer handbook)",
+        "fluxElectrodeClassifications": [
+          "F7A2-EM12K",
+          "F6P4-EM12K"
+        ],
+        "diameterMmNominal": 4.0,
+        "polarity": "DCEP",
+        "baseMaterial": "JIS G3106 SM400B",
+        "plateMaxThicknessMm": 16,
+        "plateActualThicknessMm": null,
+        "position": "flat arrangement shown; test position designation not explicitly printed"
+      },
+      "operatingPoints": [
+        {
+          "id": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run1",
+          "run": 1,
+          "nominalCurrentA": 750,
+          "nominalVoltageV": 32,
+          "travelCmMin": 60,
+          "extensionMm": 30,
+          "wireDiameterMm": 4.0,
+          "reportedPreheat": "room temperature",
+          "reportedInterpass": "room temperature",
+          "wireFeedInMin": null,
+          "ctwdMm": null,
+          "depositionRateLbHr": null,
+          "calculated": {
+            "travelMmMin": 600,
+            "travelInMin": 23.622047,
+            "grossArcEnergyKjMm": 2.4,
+            "grossArcEnergyKjIn": 60.96,
+            "energyExactKjMm": "12/5"
+          }
+        },
+        {
+          "id": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run2",
+          "run": 2,
+          "nominalCurrentA": 700,
+          "nominalVoltageV": 32,
+          "travelCmMin": 55,
+          "extensionMm": 30,
+          "wireDiameterMm": 4.0,
+          "reportedPreheat": "room temperature",
+          "reportedInterpass": "room temperature",
+          "wireFeedInMin": null,
+          "ctwdMm": null,
+          "depositionRateLbHr": null,
+          "calculated": {
+            "travelMmMin": 550,
+            "travelInMin": 21.653543,
+            "grossArcEnergyKjMm": 2.443636,
+            "grossArcEnergyKjIn": 62.068364,
+            "energyExactKjMm": "672/275"
+          }
+        }
+      ],
+      "unreported": {
+        "wireFeedSpeed": null,
+        "depositionRate": null,
+        "ctwd": null,
+        "fluxDepth": null,
+        "gas": null,
+        "rootOpening": null,
+        "bevelAngle": null,
+        "rootFace": null,
+        "actualJointLength": null,
+        "dutyCycle": null,
+        "rotaryDiameter": null,
+        "measuredEfficiency": null,
+        "operatingRangeEndpoints": null,
+        "actualPlateThickness": null,
+        "numericPreheatInterpass": null
+      },
+      "publicationEvidence": [
+        {
+          "publicationId": "kobelco-kwt-2014-v17n2",
+          "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3",
+          "edition": "2014 Vol.17 No.2",
+          "section": "Printed pp.3–4 Tables 2,5 and Fig.2; PDF page 3",
+          "access": "Actual two-page spread rendered and visually verified.",
+          "evidenceType": "Two published test tuples; not ranges; manufacturer technical-highlight web version is the same article, not an independent vote."
+        },
+        {
+          "publicationId": "kobelco-handbook-quick-view-339-undated",
+          "sourceUrl": "https://www.kobelco-welding.jp/handbook/products/view/339/",
+          "edition": "Undated live product page; accessed 2026-12-28",
+          "section": "Product identity/classification, polarity, packaging and redrying lines",
+          "access": "Original website text inspected; 4.0 mm offered. No numeric Table 5 test values inferred.",
+          "evidenceType": "Separate product identity/classification corroboration only."
+        },
+        {
+          "publicationId": "dnv-taw000040t-rev1-20231024",
+          "sourceUrl": "https://www.kobelco-welding.jp/company/certification/DNV/US-29%2CAF-490E_FUKUCHIYAMA_DNV_202810.pdf#page=1",
+          "edition": "DNV TAW000040T rev.1, issued 2023-10-24; printed expiry 2028-10-16",
+          "section": "Page 1 of 1",
+          "access": "Manufacturer-hosted signed certificate page rendered and read.",
+          "evidenceType": "Independent issuer corroborates named pair, flat position and 16 mm maximum thickness for two-run technique, approved nominal wire size range 1.6–4.8 mm for the specific certificate. DC(±) is broader than article DCEP; no other polarity or diameter applied to the two test rows. Current certificate status/revocation not checked; no job approval claimed."
+        }
+      ],
+      "sourceConflict": {
+        "parameter": "flux redrying (separate from test points)",
+        "status": "held; no guidance or average",
+        "sources": [
+          {
+            "url": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=4",
+            "edition": "2014 Vol.17 No.2",
+            "section": "printed p.6 §5 Table 17",
+            "temperatureC": [
+              300,
+              350
+            ],
+            "timeHours": [
+              1,
+              2
+            ]
+          },
+          {
+            "url": "https://www.kobelco-welding.jp/handbook/products/view/339/",
+            "edition": "undated handbook page",
+            "section": "Redrying of flux",
+            "temperatureC": [
+              200,
+              300
+            ],
+            "timeHours": [
+              1,
+              1
+            ]
+          }
+        ],
+        "resolution": "Document dates and flux batch/condition applicability are not established as comparable. Contact Kobe Steel for current lot-specific instructions and confirm project requirements before use. Keep both values with provenance, exclude from settings advice."
+      },
+      "drawing": {
+        "publisher": "Kobe Steel Ltd.",
+        "drawingNumber": "Figure 2 (no separate drawing number printed)",
+        "revision": "KWT Vol.17 No.2, 2014; no separate revision",
+        "sheet": "printed p.4; PDF page 3",
+        "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3",
+        "units": "mm",
+        "applicability": "Illustrative two-run plate butt joint electrode setup only",
+        "dimensions": {
+          "extensionMm": 30,
+          "maxPlateThicknessMm": 16
+        },
+        "missing": [
+          "actual coupon thickness",
+          "root opening",
+          "bevel",
+          "root face",
+          "actual joint length"
+        ],
+        "reuse": "Publicly viewable manufacturer sheet; reproduction permission not established. Link only; no sheet, photos or tables copied.",
+        "check": "Independent inch conversions in workedTests; training example 1 m each run is hypothetical length, not a measured drawing dimension."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.nist.gov/pml/owm/si-units-length",
+          "edition": "Updated 2025-09-19",
+          "section": "When did the metric redefinition of the inch occur?",
+          "scope": "Exact 25.4 mm/in."
+        },
+        {
+          "sourceUrl": "https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-the-difference-between-heat-input-and-arc-energy",
+          "edition": "Undated FAQ",
+          "section": "Arc energy and Heat input",
+          "scope": "Voltage, current, travel determine gross energy per length; efficiency-adjusted energy distinct. No measured efficiency imported."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://groups.google.com/g/materials-welding/c/Bp-NOAGlbXA",
+        "date": "2013-10-22",
+        "section": "Reply by manisch .",
+        "reported": "Contributor suggested multiplying V, I and 60 then dividing by travel-speed term; time basis and kJ divisor omitted.",
+        "independentUse": "If travel is mm/min, dimensional result is J/mm; divide by 1000 for kJ/mm. Verified two named test rows independently; no forum settings or qualification claims adopted. Existing forum lead reused solely for arithmetic method."
+      },
+      "formula": {
+        "expression": "Gross AE (kJ/mm) = V*I*60/(1000*v_mm_min)",
+        "variables": {
+          "V": "nominal volts",
+          "I": "nominal amperes",
+          "v_mm_min": "positive linear travel mm/min"
+        },
+        "assumptions": "Steady nominal DC values; no measured arc efficiency; not net heat input. No cross-row mixing, interpolation or extrapolation.",
+        "rounding": "Store exact fractions, calculate before rounding to 6 decimals; numerical display precision is not measurement accuracy."
+      },
+      "limitations": "Two historical data points only. Distinct runs, not independent published range endpoints or a recommended range; no average. Extension is source-labeled Ext, not established CTWD. Room temperature not a numeric recommendation. No qualification, net heat, duty, wire feed, deposition, rotary speed or equipment recommendation. Do not substitute another flux, wire, diameter, position or polarity; no claim of DNV approval for any actual job. Redrying discrepancy withheld; link source sheets only.",
+      "readiness": "Source-verified register handoff pending integration. Index exact named pair / classifications and linked publication; Welding Settings/Automation may show separately selected documentary examples and gross arc-energy/travel conversions only. Reject incomplete and mismatched condition keys, no auto-fill, no range averaging. No rotary or duty solver guidance without path and equipment data. Integration independently verifies sources, exact match/refusal, original data preservation and offline behavior under release gates.",
+      "workedTests": [
+        {
+          "description": "Run 1 travel conversion",
+          "input": {
+            "cmMin": 60
+          },
+          "expected": 23.622047,
+          "actual": 23.622047,
+          "passed": true
+        },
+        {
+          "description": "Run 1 nominal electrical energy per mm",
+          "input": {
+            "A": 750,
+            "V": 32,
+            "cmMin": 60
+          },
+          "expected": 2.4,
+          "actual": 2.4,
+          "passed": true
+        },
+        {
+          "description": "Run 1 nominal electrical energy per inch",
+          "input": {
+            "A": 750,
+            "V": 32,
+            "cmMin": 60
+          },
+          "expected": 60.96,
+          "actual": 60.96,
+          "passed": true
+        },
+        {
+          "description": "Run 1 inverse travel closure",
+          "input": {
+            "A": 750,
+            "V": 32,
+            "energyExact": "12/5"
+          },
+          "expected": 600,
+          "actual": 600,
+          "passed": true
+        },
+        {
+          "description": "Run 2 travel conversion",
+          "input": {
+            "cmMin": 55
+          },
+          "expected": 21.653543,
+          "actual": 21.653543,
+          "passed": true
+        },
+        {
+          "description": "Run 2 nominal electrical energy per mm",
+          "input": {
+            "A": 700,
+            "V": 32,
+            "cmMin": 55
+          },
+          "expected": 2.443636,
+          "actual": 2.443636,
+          "passed": true
+        },
+        {
+          "description": "Run 2 nominal electrical energy per inch",
+          "input": {
+            "A": 700,
+            "V": 32,
+            "cmMin": 55
+          },
+          "expected": 62.068364,
+          "actual": 62.068364,
+          "passed": true
+        },
+        {
+          "description": "Run 2 inverse travel closure",
+          "input": {
+            "A": 700,
+            "V": 32,
+            "energyExact": "672/275"
+          },
+          "expected": 550,
+          "actual": 550,
+          "passed": true
+        },
+        {
+          "description": "Figure 2 extension conversion, not CTWD",
+          "input": {
+            "extensionMm": 30
+          },
+          "expected": 1.181102,
+          "actual": 1.181102,
+          "passed": true
+        },
+        {
+          "description": "Figure 2 maximum shown thickness conversion, not actual coupon thickness",
+          "input": {
+            "maxMm": 16
+          },
+          "expected": 0.629921,
+          "actual": 0.629921,
+          "passed": true
+        },
+        {
+          "description": "Nominal 4.0 mm conversion, not interchangeable fractional trade size",
+          "input": {
+            "diameterMm": 4
+          },
+          "expected": 0.15748,
+          "actual": 0.15748,
+          "passed": true
+        },
+        {
+          "description": "Training example: two 1-metre linear runs; arc-on minutes only",
+          "input": {
+            "lengthMmEach": 1000,
+            "travelMmMin": [
+              600,
+              550
+            ]
+          },
+          "expected": 3.484848,
+          "actual": 3.484848,
+          "passed": true
+        },
+        {
+          "description": "Run 2 relative nominal line energy despite lower current (%)",
+          "input": {
+            "run1": "12/5",
+            "run2": "1344/550"
+          },
+          "expected": 1.818182,
+          "actual": 1.818182,
+          "passed": true
+        },
+        {
+          "description": "Source tuple cross-check, run 1, Table 5",
+          "input": {
+            "run": 1
+          },
+          "expected": "[750,32,60,30]",
+          "actual": "[750,32,60,30]",
+          "passed": true
+        },
+        {
+          "description": "Source tuple cross-check, run 2, Table 5",
+          "input": {
+            "run": 2
+          },
+          "expected": "[700,32,55,30]",
+          "actual": "[700,32,55,30]",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run1",
+          "actual": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run1",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 2
+          },
+          "expected": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run2",
+          "actual": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run2",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-36",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490AS",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.8,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEN",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": null,
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 3
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "miller-weldcraft-a150-modular-head-duty-ay360-202309",
+      "roadmapId": "P2-S-07",
+      "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/spec-sheet/PIM/f6c6fe-ay36-0.pdf#page=3",
+      "edition": "Miller Electric Mfg. LLC, Weldcraft Modular Series, Index AY/36.0, issued September 2023; 8 PDF pages",
+      "section": "PDF p1 Quick Specs, p2 A-150 Modular Series and Torch Packages, p3 Torch Heads (A-150 Modular column, 60% footnote); rendered pages 1–3 visually inspected 2026-12-26.",
+      "accessedOn": "2026-12-26",
+      "verifiedOn": "2026-12-26",
+      "verificationStatus": "independently validated",
+      "topicFamily": "Manual GTAW accessory and installed-head duty ratings",
+      "process": "GTAW",
+      "product": "Miller Weldcraft A-150 Modular WP-150-12-R",
+      "applicability": "Exact air-cooled WP-150-12-R rubber one-piece 12.5 ft torch package, as supplied with 9-70 and 1726 heads. Only these two supplied head identities are in scope. Source specifies DC or AC, not DC polarity or AC balance/frequency/waveform. No assumption that a conventional WP-17, another package, another manufacturer, a modified assembly or a water-cooled torch is equivalent. Source rating is distinct from power source capability.",
+      "units": {
+        "current": "A",
+        "duty": "percent of 10 min",
+        "duration": "s",
+        "electrode": "nominal in; source-printed mm retained",
+        "cableLength": "ft",
+        "headAngle": "degrees",
+        "travel": "in/min (training only)"
+      },
+      "conditions": {
+        "package": "WP-150-12-R",
+        "body": "150TB",
+        "cableFt": 12.5,
+        "cableType": "one-piece rubber",
+        "cooling": "air",
+        "suppliedHeads": [
+          "1726",
+          "9-70"
+        ],
+        "suppliedElements": [
+          "150CE",
+          "150SE"
+        ],
+        "position": null,
+        "gas": null,
+        "gasFlowCfh": null,
+        "baseMaterial": null,
+        "filler": null,
+        "dcPolarity": null,
+        "acBalance": null,
+        "acFrequencyHz": null,
+        "waveform": null,
+        "ambientF": null,
+        "testProtocol": null,
+        "voltageV": null
+      },
+      "seriesSummary": {
+        "pages": [
+          1,
+          2
+        ],
+        "dcA": 150,
+        "acA": 105,
+        "dutyPct": 60,
+        "electrodeInNominal": [
+          ".020",
+          "1/8"
+        ],
+        "electrodeMmPrinted": [
+          0.5,
+          3.2
+        ]
+      },
+      "headRatings": [
+        {
+          "head": "9-70",
+          "angleDeg": 70,
+          "dcA": 125,
+          "acA": 100,
+          "dutyPct": 60,
+          "electrodeInNominal": [
+            ".020",
+            "1/8"
+          ],
+          "electrodeMmPrinted": [
+            0.5,
+            3.2
+          ]
+        },
+        {
+          "head": "1726",
+          "angleDeg": 70,
+          "dcA": 150,
+          "acA": 115,
+          "dutyPct": 60,
+          "electrodeInNominal": [
+            ".020",
+            "5/32"
+          ],
+          "electrodeMmPrinted": [
+            0.5,
+            4.0
+          ]
+        }
+      ],
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.millerwelds.com/en-US/accessories-consumables/weldcraft-tig-torches/specialty-torches/weldcraft-a-150-modular-m00499/weldcraft-a-150-modular-rubber-torch-package-12-5-ft-3-8-m-wp-150-12-r",
+          "edition": "undated current US product page, accessed 2026-12-26",
+          "section": "What’s Included; A-150 Modular Torch Heads",
+          "verified": "Exact WP-150-12-R includes 1726 and 9-70; both head rows match the 2023 sheet; web head table does not itself provide 60% footnote."
+        },
+        {
+          "sourceUrl": "https://www.millerwelds.com/en-us/resources/knowledge-hub/tig-welding/filler-metal-equipment-setup/factors-to-consider-before-making-your-purchase-of-a-mig-gun-or-tig-torch",
+          "edition": "Apr 26, 2026",
+          "section": "Duty cycle",
+          "verified": "Miller defines torch duty fraction over a ten-minute period; used for time arithmetic only. Does not provide a specific A-150 thermal model or test protocol."
+        }
+      ],
+      "conflicts": [
+        {
+          "parameter": "1726 AC rating",
+          "series105A": 105,
+          "head115A": 115,
+          "source": "AY/36.0 pp1–2 vs p3; current US product head table agrees with p3",
+          "disposition": "Keep both printed values, do not calculate/apply an AC limit or time schedule for 1726 until Miller clarifies applicability; do not average."
+        },
+        {
+          "parameter": "1726 electrode size ceiling",
+          "seriesIn": "1/8",
+          "headIn": "5/32",
+          "source": "AY/36.0 pp1–2 vs p3; US product head table agrees with p3",
+          "disposition": "Distinct nominal scope, not an inferred expanded assembly limit. Hold above 1/8 in pending manufacturer clarification."
+        }
+      ],
+      "fieldLead": {
+        "sourceUrl": "https://www.forum.weldingtipsandtricks.com/viewtopic.php?t=16878",
+        "date": "2022-02-15 and 2022-02-16",
+        "post": "vdotmatrix 11:21 pm original and 5:40 pm follow-up",
+        "reported": "Contributor described a CK17 flex torch becoming hot after roughly ten four-inch aluminum practice beads or fewer; follow-up described roughly 125–140 A, 3/32 in tungsten and 1/8 in stock. Exact arc time, cooling and AC waveform not established. Different manufacturer/model, not Miller test data.",
+        "use": "Only rough length motivates an original synthetic time exercise using 8 and 6 IPM, neither a reported nor recommended speed. Do not infer measured temperature, actual travel time or cause; do not use community ratings or cooling suggestions."
+      },
+      "calculation": "Nominal arc budget seconds = 600 × published duty percent / 100. Remainder = 600 − budget. Synthetic arc duration seconds = length in / travel IPM × 60. A comparison to a documented exact load point is arithmetic only, not safe continuous run time or thermal-reset prediction. Use the lower separately verified limit of all system components, with actual conditions confirmed; if any applicable rating is unknown do not issue an overall operating permission.",
+      "fieldQuestion": "When a welder swaps the two supplied heads on the same A-150 Modular torch, which named rating and time evidence still applies?",
+      "limitations": "Published equipment ratings, not welding setpoints, WPS/PQR, allowable pulse peak or average current, thermal prediction, general tungsten current guidance, temperature limit or production approval. DC polarity, gas, flow, ambient, waveform and test method unknown. No extrapolation above or below a published point, no transfer from power-source duty curve or other head, no calculation for conflicting 1726 AC or above-series electrode size. Timing fixtures are reference arithmetic, not an authorization to operate.",
+      "readiness": "Reference evidence only; no live app consumer. Integration may create a separate torch/head rating reference beside Continuous welding time, not overwrite power-source duty selection or auto-set equipment. Show exact package, head, DC/AC, nominal inch labels, source locations, 60% timing basis and visible holds. Exact-head/identity/size/mode/offline and user-save tests required. Require clarification before numeric 1726 AC guidance or above-series electrode-size use; do not assume DCEN or DCEP. Existing XMT/Warrior source records remain separate. No rotary inference.",
+      "workedTests": [
+        {
+          "input": "2023 p3 vs US WP-150-12-R head 9-70: DC A, AC A, upper nominal electrode, angle",
+          "expected": "(125, 100, '1/8', 70)",
+          "actual": "(125, 100, '1/8', 70)",
+          "passed": true
+        },
+        {
+          "input": "2023 p3 vs US WP-150-12-R head 1726: DC A, AC A, upper nominal electrode, angle",
+          "expected": "(150, 115, '5/32', 70)",
+          "actual": "(150, 115, '5/32', 70)",
+          "passed": true
+        },
+        {
+          "input": "60% of 600 s",
+          "expected": "(360, 240)",
+          "actual": "(360, 240)",
+          "passed": true
+        },
+        {
+          "input": "9-70 DC 150 A compared with 125 A head rating",
+          "expected": "25",
+          "actual": "25",
+          "passed": true
+        },
+        {
+          "input": "A-150 nominal 150 DC vs 9-70 125 DC reduction, percent rounded 2 dp",
+          "expected": "16.67",
+          "actual": "16.67",
+          "passed": true
+        },
+        {
+          "input": "1726 AC printed 115 A vs package 105 A difference",
+          "expected": "10",
+          "actual": "10",
+          "passed": true
+        },
+        {
+          "input": "1726 5/32 vs series 1/8 nominal inch difference",
+          "expected": "1/32",
+          "actual": "1/32",
+          "passed": true
+        },
+        {
+          "input": "1/8 in exact mm",
+          "expected": "127/40",
+          "actual": "127/40",
+          "passed": true
+        },
+        {
+          "input": "5/32 in exact mm",
+          "expected": "127/32",
+          "actual": "127/32",
+          "passed": true
+        },
+        {
+          "input": ".020 in exact mm",
+          "expected": "127/250",
+          "actual": "127/250",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 125, 360, '3/32')",
+          "expected": "within nominal arc budget only",
+          "actual": "within nominal arc budget only",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 125, 361, '3/32')",
+          "expected": "outside nominal arc budget",
+          "actual": "outside nominal arc budget",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 150, 300, '3/32')",
+          "expected": "above published head rating",
+          "actual": "above published head rating",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '1726', 'DC', 150, 360, '1/8')",
+          "expected": "within nominal arc budget only",
+          "actual": "within nominal arc budget only",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '1726', 'AC', 115, 360, '1/8')",
+          "expected": "hold series/head AC difference",
+          "actual": "hold series/head AC difference",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '1726', 'AC', 105, 360, '1/8')",
+          "expected": "hold series/head AC difference",
+          "actual": "hold series/head AC difference",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '1726', 'DC', 150, 360, '5/32')",
+          "expected": "hold series/head diameter difference",
+          "actual": "hold series/head diameter difference",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'AC', 100, 360, '1/8')",
+          "expected": "within nominal arc budget only",
+          "actual": "within nominal arc budget only",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'AC', 100, 361, '1/8')",
+          "expected": "outside nominal arc budget",
+          "actual": "outside nominal arc budget",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 120, 360, '3/32')",
+          "expected": "no exact load point; no duty extrapolation",
+          "actual": "no exact load point; no duty extrapolation",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-17', '9-70', 'DC', 125, 360, '3/32')",
+          "expected": "identity unmatched",
+          "actual": "identity unmatched",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', 'unknown', 'DC', 150, 360, '3/32')",
+          "expected": "identity unmatched",
+          "actual": "identity unmatched",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DCEN', 125, 360, '3/32')",
+          "expected": "identity unmatched",
+          "actual": "identity unmatched",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 125, 360, '3/32', 'water')",
+          "expected": "identity unmatched",
+          "actual": "identity unmatched",
+          "passed": true
+        },
+        {
+          "input": "documentary fixture ('WP-150-12-R', '9-70', 'DC', 125, 360, '5/32')",
+          "expected": "diameter outside head listing",
+          "actual": "diameter outside head listing",
+          "passed": true
+        },
+        {
+          "input": "forum scenario approximate ten beads * four inches",
+          "expected": "40",
+          "actual": "40",
+          "passed": true
+        },
+        {
+          "input": "hypothetical 40 in at 8 IPM, no inter-bead delays (s)",
+          "expected": "300",
+          "actual": "300",
+          "passed": true
+        },
+        {
+          "input": "hypothetical 40 in at 6 IPM, no inter-bead delays (s)",
+          "expected": "400",
+          "actual": "400",
+          "passed": true
+        },
+        {
+          "input": "synthetic 300 s vs 360 s nominal budget difference (s)",
+          "expected": "60",
+          "actual": "60",
+          "passed": true
+        },
+        {
+          "input": "synthetic 400 s vs 360 s nominal budget excess (s)",
+          "expected": "40",
+          "actual": "40",
+          "passed": true
+        }
+      ],
+      "access": {
+        "method": "Original publisher-linked 2023 PDF visually inspected sheets 1–3 and official current product web table; original Miller article and forum thread read. 2016 old Miller URL text accessible but screenshots of pages 1–3 inaccessible; not used as independently verified edition. Reddit discovery thread direct access also failed; accessible original forum used instead.",
+        "reuse": "Link original publications only; no source table image, photo, drawing or proprietary excerpts reproduced. Only factual values of two included heads and original arithmetic/explanations."
+      },
+      "installedHeadSourceColumnReview20261227T05": {
+        "reviewedOn": "2026-12-27",
+        "objective": "Prevent applying the installed head's rating from the wrong body/source column, even if the head name or electrode size matches. Morning depth; manual GTAW equipment.",
+        "verificationStatus": "independently validated",
+        "sources": [
+          {
+            "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/spec-sheet/PIM/f6c6fe-ay36-0.pdf#page=3",
+            "edition": "Miller Electric Mfg. LLC, AY/36.0, issued September 2023, 8 pages",
+            "section": "pp1–3, quick-spec asterisk, package and component identification on p2, torch-head matrix and duty footnotes p3",
+            "access": "Original rendered sheets 1–3 and extracted text reviewed Dec 27; comparison values from p3 only."
+          },
+          {
+            "sourceUrl": "https://www.millerwelds.com/-/media/miller-electric/import/catalog/file/2026-full-line-catalog.pdf#page=72",
+            "edition": "Miller 2026 Full-line Catalog",
+            "section": "printed p72, Weldcraft Modular Series, WP-150-12-R row and head-dependent output/electrode-range column qualifiers, AY/36.0 reference",
+            "access": "Original publisher PDF indexed text inspected; direct alternate and CDN visual captures unavailable. Not a second head-specific rating publication. Catalog confirms the dependence and repeats series numbers, not resolution of 1726 discrepancies."
+          },
+          {
+            "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/spec-sheet/PIM/f6c6fe-ay36-0.pdf#page=6",
+            "edition": "AY/36.0, September 2023",
+            "section": "printed pp6–7 exploded component illustrations, standard non-gas-lens, 3/32 in column and callouts 1–3",
+            "access": "Both actual rendered sheets visually inspected; original link only."
+          }
+        ],
+        "identityChecklist": [
+          "Read the exact package marking and cable length/construction, verify air cooling, 150TB non-valve body and supplied 150CE or 150SE component against p2; do not infer from an approximate name.",
+          "Identify installed 9-70 or 1726 by manufacturer documentation/part identification; angle, tungsten nominal size or front-end resemblance alone is insufficient.",
+          "Select p3 A-150 Modular source column and its duty footnote, not A-200 or W-225. Do not borrow the companion column even if a number happens to agree.",
+          "Keep 1726 AC 105 vs 115 A and 1/8 vs 5/32 in discrepancy on hold. Confirm actual system component limits and conditions with manufacturer; retain package label, head/component identification, manual edition/page and any manufacturer clarification. No equipment-setting or thermal approval."
+        ],
+        "comparisonOnlyRows": [
+          {
+            "head": "9-70",
+            "sourceColumn": "A-200 Modular",
+            "dcA": 125,
+            "acA": 100,
+            "dutyPct": 60,
+            "disposition": "documentary comparison; not a rating selection for this record"
+          },
+          {
+            "head": "9-70",
+            "sourceColumn": "W-225 Modular",
+            "dcA": 200,
+            "acA": 140,
+            "dutyPct": 100,
+            "disposition": "documentary comparison; not a rating selection for this record"
+          },
+          {
+            "head": "1726",
+            "sourceColumn": "A-200 Modular",
+            "dcA": 200,
+            "acA": 140,
+            "dutyPct": 60,
+            "disposition": "documentary comparison; not a rating selection for this record"
+          },
+          {
+            "head": "1726",
+            "sourceColumn": "W-225 Modular",
+            "dcA": 225,
+            "acA": 160,
+            "dutyPct": 100,
+            "disposition": "documentary comparison; not a rating selection for this record"
+          }
+        ],
+        "units": {
+          "current": "A",
+          "duty": "% of 10 min",
+          "duration": "s",
+          "electrode": "nominal inch (printed metric rounded)",
+          "cableLength": "ft"
+        },
+        "drawingCheck": {
+          "publisher": "Miller Electric Mfg. LLC",
+          "documentIndex": "AY/36.0",
+          "separateDrawingNumber": null,
+          "revisionDate": "September 2023",
+          "sheets": [
+            6,
+            7
+          ],
+          "units": "nominal electrode inch and source-rounded mm",
+          "applicability": "Standard non-gas-lens only; 3/32 in (2.4 mm printed). Callouts 1 insulator, 2 collet, 3 collet body. p6 9-70 family: 598882, 13N23, 13N28; p7 1726 family: 18CG, 10N24, 10N32. Three differing part identifiers despite same nominal electrode diameter. Not a substitute for actual head/body identity; no interchangeability claim.",
+          "missingDimensions": "Illustrations are exploded identification views, not dimensioned manufacturing drawings; no thread geometry, fit tolerances, heat transfer or verified current tests. Do not scale or infer compatibility.",
+          "reuse": "Link source PDF only; reuse license not established; no drawing, photo or full table reproduced."
+        },
+        "calculation": "Compare printed points only: transferring 100% rather than 60% would misstate a nominal ten-minute arc allowance by 240 s. In the printed 1726 row A-200 DC exceeds A-150 by 50 A; W-225 exceeds it by 75 A. These are documentary differences, not estimates of damage, safe run time, or allowable current.",
+        "limitations": "Test method, voltage, DC polarity, AC waveform/balance/frequency and ambient still unknown. Catalog text is not visually checked and does not supersede detailed rows or settle conflicts. No model selection on unmatched inputs, no extrapolation, auto-setting, WPS or operating permission. Wrong-source columns are comparison only. Prior forum report remains a different torch and not evidence for Miller.",
+        "readiness": "Research handoff only; future integration can surface exact source and identity gate with explicit holds alongside independent power source duty; no app change or release.",
+        "workedTests": [
+          {
+            "input": "9-70 p3 A-150 row vs prior verified source record",
+            "expected": "(125, 100, 60)",
+            "actual": "(125, 100, 60)",
+            "passed": true
+          },
+          {
+            "input": "1726 p3 A-150 row vs prior verified source record",
+            "expected": "(150, 115, 60)",
+            "actual": "(150, 115, 60)",
+            "passed": true
+          },
+          {
+            "input": "Catalog p72 A-150 series vs 2023 p1/p2",
+            "expected": "(150, 105, 60, '.020', '1/8')",
+            "actual": "(150, 105, 60, '.020', '1/8')",
+            "passed": true
+          },
+          {
+            "input": "9-70 W-225 vs A-150 printed DC difference, A",
+            "expected": "75",
+            "actual": "75",
+            "passed": true
+          },
+          {
+            "input": "1726 W-225 vs A-150 printed DC difference, A",
+            "expected": "75",
+            "actual": "75",
+            "passed": true
+          },
+          {
+            "input": "1726 A-200 vs A-150 printed DC difference, A",
+            "expected": "50",
+            "actual": "50",
+            "passed": true
+          },
+          {
+            "input": "Wrong W-225 vs correct A-150 nominal arc allowance difference, seconds",
+            "expected": "240",
+            "actual": "240",
+            "passed": true
+          },
+          {
+            "input": "Same 9-70 numbers in A-200 and A-150 not distinct matched identities",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "input": "3/32 in exact mm vs source rounded 2.4 mm",
+            "expected": "381/160",
+            "actual": "381/160",
+            "passed": true
+          },
+          {
+            "input": "3/32 standard non-gas-lens p6 vs p7 distinct callouts 1/2/3",
+            "expected": "3",
+            "actual": "3",
+            "passed": true
+          },
+          {
+            "input": "exact matched 9-70 DC point {}",
+            "expected": "within arithmetic budget only",
+            "actual": "within arithmetic budget only",
+            "passed": true
+          },
+          {
+            "input": "361 seconds {'seconds': 361}",
+            "expected": "outside arithmetic budget",
+            "actual": "outside arithmetic budget",
+            "passed": true
+          },
+          {
+            "input": "wrong W-225 column {'sourceColumn': 'W-225 Modular'}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "wrong A-200 column even though 9-70 numbers agree {'sourceColumn': 'A-200 Modular'}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "unidentified source column {'sourceColumn': None}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "other body {'body': '200TB'}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "body unknown {'body': None}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "valve package {'package': 'WP-150V-12-R'}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "water cooling {'cooling': 'water'}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "25 ft cable {'cableFt': 25}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "unknown cable material/construction {'cableType': None}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "other element {'element': '200CE'}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "supplied solid element {'element': '150SE'}",
+            "expected": "within arithmetic budget only",
+            "actual": "within arithmetic budget only",
+            "passed": true
+          },
+          {
+            "input": "same size unidentified head {'head': 'unknown'}",
+            "expected": "unmatched identity/source column",
+            "actual": "unmatched identity/source column",
+            "passed": true
+          },
+          {
+            "input": "1726 DC exact point {'head': '1726', 'amps': 150}",
+            "expected": "within arithmetic budget only",
+            "actual": "within arithmetic budget only",
+            "passed": true
+          },
+          {
+            "input": "1726 AC 115 held {'head': '1726', 'mode': 'AC', 'amps': 115}",
+            "expected": "held AC source discrepancy",
+            "actual": "held AC source discrepancy",
+            "passed": true
+          },
+          {
+            "input": "1726 AC 105 held {'head': '1726', 'mode': 'AC', 'amps': 105}",
+            "expected": "held AC source discrepancy",
+            "actual": "held AC source discrepancy",
+            "passed": true
+          },
+          {
+            "input": "1726 above series diameter {'head': '1726', 'amps': 150, 'diam': '5/32'}",
+            "expected": "held above series diameter",
+            "actual": "held above series diameter",
+            "passed": true
+          },
+          {
+            "input": "DCEN not stated {'mode': 'DCEN'}",
+            "expected": "unreported mode detail",
+            "actual": "unreported mode detail",
+            "passed": true
+          },
+          {
+            "input": "not exact current {'amps': 120}",
+            "expected": "no exact published load point",
+            "actual": "no exact published load point",
+            "passed": true
+          },
+          {
+            "input": "above printed 9-70 rate {'amps': 200}",
+            "expected": "above documentary rating",
+            "actual": "above documentary rating",
+            "passed": true
+          }
+        ]
+      },
+      "modelEditionBasisReview20261228T05": {
+        "reviewedOn": "2026-12-28",
+        "objective": "Morning depth; prevent name collision between ordinary A-150 (WP-17) and A-150 Modular (WP-150), or a historical family rating being promoted as exact installed-head evidence. P2-S-07 manual GTAW equipment.",
+        "fieldQuestion": "Can the A-150 label, or a newer ordinary A-150 sheet, establish the rating of an installed modular head?",
+        "verificationStatus": "Documentary model distinction independently checked; historical manual visual access and exact head test conditions unresolved.",
+        "sources": [
+          {
+            "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/spec-sheet/PIM/e329ba-ay23-0.pdf#page=1",
+            "edition": "Miller Electric Mfg. LLC AY/23.0 issued June 2026, 4 pages",
+            "section": "p1 Quick Specs and ordinary WP-17 identity; p2 Torch Packages, WP-17-12-R row",
+            "access": "Original PDF downloaded HTTP 200, PDF page count checked, text extracted and rendered pp1–2 visually inspected Dec 28. Comparison only; not an additional rating for WP-150."
+          },
+          {
+            "sourceUrl": "https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/spec-sheet/PIM/f6c6fe-ay36-0.pdf#page=2",
+            "edition": "Miller Electric Mfg. LLC AY/36.0 issued September 2023, 8 pages",
+            "section": "p2 identifies WP-150-12-R; p3 A-150 Modular head column, 60% footnote",
+            "access": "Original publisher text and rendered p3 re-inspected Dec 28; detailed head evidence, not ordinary A-150."
+          },
+          {
+            "sourceUrl": "https://www.millerwelds.com/en-US/accessories-consumables/weldcraft-tig-torches/specialty-torches/weldcraft-a-150-modular-m00499/weldcraft-a-150-modular-rubber-torch-package-12-5-ft-3-8-m-wp-150-12-r",
+            "edition": "Undated current official US product page, accessed 2026-12-28",
+            "section": "Exact package and included heads/component list; head table",
+            "access": "Reopened and matched both head identities and published numbers, does not itself provide duty footnote."
+          },
+          {
+            "sourceUrl": "https://www.millerwelds.com/files/owners-manuals/O251981D_MIL.pdf#page=8",
+            "edition": "Miller OM-251981D November 2019",
+            "section": "printed p4 §3-1 family-level specifications; p5 §3-2 generic 10-minute duty definition",
+            "access": "Publisher indexed text accessible; actual PDF not retrievable/visually verified. Screenshot attempts PDF indices 7, 8, 0 each returned Internal Error: URL https://www.millerwelds.com/files/owners-manuals/O251981D_MIL.pdf is not accessible via this tool. Direct curl redirected to /en-us/files/owners-manuals/O251981D_MIL.pdf, HTTP 404 text/html, curl error 22. No exact installed-head evidence; tentative historical comparison only. Seek manufacturer serial/revision-specific manual copy or accessible publisher archival URL."
+          },
+          {
+            "sourceUrl": "https://www.millerwelds.com/en-us/resources/knowledge-hub/tig-welding/filler-metal-equipment-setup/factors-to-consider-before-making-your-purchase-of-a-mig-gun-or-tig-torch",
+            "edition": "Apr 26 2026",
+            "section": "Duty cycle",
+            "access": "Official text re-read for ten-minute arithmetic, not thermal approval."
+          }
+        ],
+        "comparisonOnly": {
+          "ordinaryA150": {
+            "oldModel": "WP-17",
+            "package": "WP-17-12-R",
+            "cooling": "air",
+            "cableFt": 12.5,
+            "cableType": "one-piece standard rubber",
+            "dcA": 150,
+            "acA": 115,
+            "dutyPct": 60,
+            "electrodeInNominal": [
+              ".020",
+              "1/8"
+            ],
+            "electrodeMmPrinted": [
+              0.5,
+              3.2
+            ],
+            "basis": "AY/23.0 June 2026 pp1–2 ordinary series; never substitute for Modular package/head."
+          },
+          "modularA150": {
+            "oldModel": "WP-150",
+            "package": "WP-150-12-R",
+            "cooling": "air",
+            "cableFt": 12.5,
+            "cableType": "one-piece rubber",
+            "basis": "AY/36.0 September 2023 pp2–3; existing headRatings and conflicts unchanged."
+          },
+          "historicalIndexedFamilyText": {
+            "status": "Tentative indexed text; actual PDF access gap, not independently verified source rows and not calculator inputs. No inference of applicability to the installed torch or later edition.",
+            "manual": "OM-251981D Nov 2019 printed p4 §3-1",
+            "ordinaryWP17Family": {
+              "dcA": 150,
+              "acA": 105,
+              "dutyPct": 35
+            },
+            "modularWP150Family": {
+              "dcA": 150,
+              "acA": 105,
+              "dutyPct": 60
+            },
+            "dutyGasQualifierInIndexedHeading": "Argon",
+            "limitations": "Family-level rows only; qualifier cannot establish gas basis of later exact head rows. Old ordinary WP-17 35% and AC105 vs 2026 60% and AC115 are different dated publications; no averaging, no transfer, no retroactive upgrade. Serial-specific applicability unknown."
+          }
+        },
+        "identityChecklist": [
+          "Capture full manufacturer package and body markings, not just A-150 on a label. Distinguish WP-17-12-R from WP-150-12-R even when length, cooling, nominal current and front-end dimensions appear similar.",
+          "Verify exact body, installed head, cooling, cable length and construction, relevant serial/production information and manufacturer manual revision. Retain photos only as user job evidence; link publisher sheets.",
+          "Use the matching dated source and actual installed-head column. A newer publication for a different torch or an older family-level row is not a replacement even when one rating agrees.",
+          "Do not infer gas, flow, polarity, AC balance/frequency, waveform, ambient or protocol from historical family text. Confirm with manufacturer before operational use. Hold both existing 1726 AC and diameter discrepancies; do not transfer power-source limits."
+        ],
+        "fieldLead": {
+          "sourceUrl": "https://www.forum.weldingtipsandtricks.com/viewtopic.php?t=16878",
+          "date": "2022-02-15",
+          "contributor": "vdotmatrix",
+          "reported": "Contributor described heat during several short practice beads on a CK17 flex torch. Different manufacturer and configuration; actual arc time unknown.",
+          "use": "Identity question and synthetic arithmetic only; no forum value treated as a Miller rating."
+        },
+        "calculation": "For a documentary cycle percentage D and a 600 s window, nominal arc budget = 600 × D/100 s. Synthetic 300 s leaves 60 s at 60%, versus −90 s at tentative indexed 35%; these are arithmetic comparisons, not actual safe continuous running time or thermal recovery. The historical 35% row is not operational guidance. No interpolation, pulse inference or cross-edition averaging.",
+        "workedTests": [
+          {
+            "input": "Current A-150 versus A-150 Modular package strings distinct",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "input": "June 2026 ordinary series versus Sept 2023 Modular source IDs distinct",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "input": "Same numerical AC value 115 A does not imply same package",
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "input": "Modular 9-70 DC versus series DC difference in A",
+            "expected": "25",
+            "actual": "25",
+            "passed": true
+          },
+          {
+            "input": "Modular 1726 AC versus series AC difference in A",
+            "expected": "10",
+            "actual": "10",
+            "passed": true
+          },
+          {
+            "input": "2023/2026 60 percent of 600 s; documentary arithmetic",
+            "expected": "360",
+            "actual": "360",
+            "passed": true
+          },
+          {
+            "input": "2019 indexed historical 35 percent row; tentative arithmetic only",
+            "expected": "210",
+            "actual": "210",
+            "passed": true
+          },
+          {
+            "input": "Historical 35 percent to 60 percent comparison difference in seconds",
+            "expected": "150",
+            "actual": "150",
+            "passed": true
+          },
+          {
+            "input": "300 s synthetic versus 60 percent budget; signed remainder",
+            "expected": "60",
+            "actual": "60",
+            "passed": true
+          },
+          {
+            "input": "300 s synthetic versus tentative 35 percent historical budget; signed remainder",
+            "expected": "-90",
+            "actual": "-90",
+            "passed": true
+          },
+          {
+            "input": "300 s synthetic fraction of 600 s in percent",
+            "expected": "50",
+            "actual": "50",
+            "passed": true
+          },
+          {
+            "input": "exact 12.5 ft to m (source rounded 3.8 m)",
+            "expected": "381/100",
+            "actual": "381/100",
+            "passed": true
+          },
+          {
+            "input": "exact 1/8 in to mm (source rounded 3.2 mm)",
+            "expected": "127/40",
+            "actual": "127/40",
+            "passed": true
+          },
+          {
+            "input": "exact Modular documentary check",
+            "expected": "documentary point only; gas and other test conditions unknown",
+            "actual": "documentary point only; gas and other test conditions unknown",
+            "passed": true
+          },
+          {
+            "input": "user reports argon but 2023 head test gas unknown",
+            "expected": "documentary point only; gas and other test conditions unknown",
+            "actual": "documentary point only; gas and other test conditions unknown",
+            "passed": true
+          },
+          {
+            "input": "standard WP-17-12-R rejected despite same cable",
+            "expected": "identity unmatched",
+            "actual": "identity unmatched",
+            "passed": true
+          },
+          {
+            "input": "ambiguous name A-150 only rejected",
+            "expected": "identity unmatched",
+            "actual": "identity unmatched",
+            "passed": true
+          },
+          {
+            "input": "incorrect valve body",
+            "expected": "identity unmatched",
+            "actual": "identity unmatched",
+            "passed": true
+          },
+          {
+            "input": "water cooling",
+            "expected": "identity unmatched",
+            "actual": "identity unmatched",
+            "passed": true
+          },
+          {
+            "input": "25 foot cable",
+            "expected": "identity unmatched",
+            "actual": "identity unmatched",
+            "passed": true
+          },
+          {
+            "input": "two-piece cable",
+            "expected": "identity unmatched",
+            "actual": "identity unmatched",
+            "passed": true
+          },
+          {
+            "input": "unidentified head",
+            "expected": "head unmatched",
+            "actual": "head unmatched",
+            "passed": true
+          },
+          {
+            "input": "June 2026 ordinary A-150 source applied to Modular",
+            "expected": "source basis unmatched",
+            "actual": "source basis unmatched",
+            "passed": true
+          },
+          {
+            "input": "2019 indexed family source applied to Modular",
+            "expected": "source basis unmatched",
+            "actual": "source basis unmatched",
+            "passed": true
+          },
+          {
+            "input": "same-model series-level rather than head source",
+            "expected": "source basis unmatched",
+            "actual": "source basis unmatched",
+            "passed": true
+          },
+          {
+            "input": "other model body column",
+            "expected": "source basis unmatched",
+            "actual": "source basis unmatched",
+            "passed": true
+          },
+          {
+            "input": "unverified polarity",
+            "expected": "mode unverified",
+            "actual": "mode unverified",
+            "passed": true
+          },
+          {
+            "input": "different exact load point",
+            "expected": "not exact published point",
+            "actual": "not exact published point",
+            "passed": true
+          },
+          {
+            "input": "1726 AC 115 A remains held even with matching ordinary series number",
+            "expected": "hold series/head AC conflict",
+            "actual": "hold series/head AC conflict",
+            "passed": true
+          },
+          {
+            "input": "1726 AC 105 A also remains held",
+            "expected": "hold series/head AC conflict",
+            "actual": "hold series/head AC conflict",
+            "passed": true
+          },
+          {
+            "input": "1726 5/32 in remains held despite head listing",
+            "expected": "hold or outside series diameter",
+            "actual": "hold or outside series diameter",
+            "passed": true
+          }
+        ],
+        "readiness": "Keep as reference research only, separate from power-source duty and settings calculators. Integration must preserve exact package/date/source/head scope and the existing conflict holds; no automatic equipment setting. No app or offline verification in this occurrence.",
+        "reuse": "Original links, factual comparison and original checklist only; no reproduced manufacturer images or tables."
+      }
+    },
+    {
       "id": "select-arc-select71t-hyn-c25-20250117",
       "roadmapId": "P2-S-12",
       "type": "Manufacturer gas-shielded flux-cored wire family paired starting points",

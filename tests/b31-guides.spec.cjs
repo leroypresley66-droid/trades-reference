@@ -124,3 +124,61 @@ test('B31.5 historical reader remains separate and incorrect code/edition querie
     await expect(results.locator('[data-record="'+refrigeration+'"]')).toHaveCount(0);
   }
 });
+
+const conversion = 'b318-part195-conversion-reader-identity-20261228';
+test('B31.8 conversion checklist opens offline without a job and makes the false 2018 preview explicit', async ({page}) => {
+  const before = await page.evaluate(() => {
+    localStorage.setItem('notes', JSON.stringify([{text:'Prior line note — retain'}]));
+    return Object.fromEntries(['notes','jobFolders','welds','procedures'].map(k=>[k,localStorage.getItem(k)]));
+  });
+  const browse = page.locator('#codeLibraryBrowse');
+  const q = page.locator('#codeLibrarySearch'), results = page.locator('#codeSearchResults');
+  await browse.locator('.codeCategory > summary').filter({hasText:/^Piping$/}).click();
+  await browse.locator('.codeLibraryGroup > summary').filter({hasText:/^ASME B31 piping codes$/}).click();
+  const card = browse.locator('[data-evidence="'+conversion+'"]');
+  await card.locator('summary').click();
+  await expect(card.locator('ol li')).toHaveCount(5);
+  await expect(card).toContainText('Unknown coverage or scope: hold');
+  await expect(card).toContainText('§195.3(c)(4) identifies B31.8-2018');
+  await expect(card).toContainText('June 28, 2024');
+  await expect(card).toContainText('Appendix N and N5.0 when design inputs are unknown');
+  await expect(card).toContainText('cover identifies 2012');
+  await expect(card).toContainText('Jan 4, 2013');
+  await expect(card).toContainText('Do not plan or execute a yield test');
+  await expect(card).toContainText('Full 2018 normative text');
+  const evidence = records.find(r => r.id === 'asme-b318-2016-reader-2018-ibr-edition-check').part195ConversionReaderReview20261228;
+  expect(evidence.editionTracks.required2018FullTextVerified).toBe(false);
+  const urls = new Set([...evidence.regulatoryEvidence,...evidence.officialDocumentCorroboration,...evidence.accessAttempts].map(r=>r.url).concat([evidence.editionTracks.publisherListing.url,evidence.previewIdentityConflict.previewUrl]));
+  for (const s of ['B31.8 2018','B31.8 2025','B31.8 2012','B31.8 conversion','195.406 N5.0']) {
+    await q.fill(s);
+    const copy=results.locator('[data-evidence="'+conversion+'"]');
+    await expect(copy).toHaveJSProperty('open',true);
+    await expect(copy.locator('ol')).toBeVisible();
+    const links=await copy.locator('a').evaluateAll(a=>a.map(x=>x.href));
+    expect(links).toHaveLength(7);
+    expect(links.every(url=>urls.has(url))).toBe(true);
+    await expect(copy.locator('a[href*="preview_B31-8_2018"]')).toContainText('not a 2018 reader');
+    await expect(results.locator('.code-reader,.code-full-pdf,trades-pdf-reader')).toHaveCount(0);
+    await expect(copy.locator('input,form,button')).toHaveCount(0);
+  }
+  await q.clear();
+  await expect(card).toHaveJSProperty('open',true);
+  await page.reload();
+  await page.locator('#fieldNav [data-screen=toolDirectory]').click();
+  await page.locator('#tabs [data-tab=codes]').click();
+  await q.fill('B31.8 conversion');
+  await expect(results).toContainText('Do not use it for the 2018 requirements');
+  expect(await page.evaluate(()=>Object.fromEntries(['notes','jobFolders','welds','procedures'].map(k=>[k,localStorage.getItem(k)])))).toEqual(before);
+});
+test('B31.8 historical reader stays separate and wrong designations or unverified years do not match', async ({page}) => {
+  const q=page.locator('#codeLibrarySearch'), results=page.locator('#codeSearchResults');
+  await q.fill('B31.8 2016');
+  await expect(results.locator('[data-evidence="'+conversion+'"]')).toHaveCount(0);
+  await expect(results.locator('.code-full-pdf')).toHaveCount(1);
+  await expect(results.locator('.code-reader')).toContainText('historical edition');
+  await expect(results.locator('.code-full-pdf')).toHaveAttribute('href','https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.08.2016.pdf');
+  for (const s of ['B31.8 2030','B31.8 2019','B31.8S conversion','B31.80','B31.4 N5.0']) {
+    await q.fill(s);
+    await expect(results.locator('[data-evidence="'+conversion+'"]')).toHaveCount(0);
+  }
+});
