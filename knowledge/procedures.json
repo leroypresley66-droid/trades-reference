@@ -192,7 +192,7 @@
       "section": "SSTD pp.8–12, WPS 8.1 and PQR 8.2",
       "edition": "SSTD-8070-0137-WELD Rev B effective 2024-10-07; PQR AWS D1.1:2010, dated 2014-02-03",
       "accessedOn": "2026-12-09",
-      "verifiedOn": "2026-12-09",
+      "verifiedOn": "2026-12-15",
       "verificationStatus": "source-checked",
       "type": "historical linked WPS/PQR reference",
       "applicability": "NASA SSC structural carbon steel; semi-automatic FCAW; flat position only, with the joint and thermal controls in the published WPS. Not process piping or automatic rotary qualification.",
@@ -294,7 +294,3602 @@
       "evidence": "Official PDF pages 8–12 visually inspected; WPS identifies supporting PQR, which includes coupon variables and test summary. Arithmetic independently recalculated tensile stress from reported loads/areas. No signatures or personal identifiers reproduced.",
       "corroboration": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0137-WELD",
       "limitations": "Public NASA catalog currently displays Rev A 2019; linked PDF displays Rev B 2024; verify applicable revision with issuing office. PQR ranges are aggregate, not paired pass points; pass attachment not retrieved. No heat input without actual current; no transfer to .045 rotary, pressure piping, unbacked root or another contractor. Not independently established qualification.",
-      "readiness": "Historical evidence only; do not use for automatic setpoints or qualification."
+      "readiness": "Historical linked WPS/PQR research evidence only. Display source-specific preheat/interpass, Note E maintenance and PWHT fields separately after integration review. Preserve WPS500F versus PQR actual442F; resolve controlled revision and thermal timing before any job use. No generic default, setpoint autofill, qualified range or automatic start authorization.",
+      "thermalReview20261215": {
+        "objective": "P2-W-01/P2-W-08 depth: complete historical NASA thermal provenance and prevent WPS/PQR field collapse",
+        "sourceFileSha256": "c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd",
+        "sourcePages": "NASA SSTD-8070-0137-WELD Rev.B, effective October7,2024; PDF/printed p8 WPS thermal rows, p9 Note E and PWHT block, p11 original PQR PREHEAT/PWHT fields. Local images of all three sheets inspected December15.",
+        "originalVerifiedOn": "2026-12-09",
+        "numericFinding": "The original320F minimum is correct, not an OCR extra zero. WPS p8 specifies320F minimum preheat/interpass and500F maximum interpass. PQR p11 records320F preheat minimum,320F interpass minimum and442F interpass maximum.",
+        "maintenanceInstruction": {
+          "source": "WPS p9 Note E",
+          "temperatureF": 320,
+          "durationHours": 2.5,
+          "paraphrase": "Note E directs maintaining320F for2.5 hours, recording applicable continuous or special heating, and slow cooling to ambient immediately after the final pass.",
+          "openTiming": "The note does not explicitly identify a timer start, measurement location or recording interval. Do not invent a post-weld hold sequence, combine unspecified hot time, or assert that elapsed time alone fulfills it. Obtain the controlled thermal plan/issuing authority interpretation.",
+          "pwhtSeparation": "The WPS p9 PWHT temperature/time fields say None; PQR p11 PWHT fields say N/A. Preserve these separately from Note E; do not relabel maintenance as a prescribed PWHT cycle or delete Note E because PWHT is None."
+        },
+        "pqrThermalAsRecorded": {
+          "minimumPreheatF": 320,
+          "minimumInterpassF": 320,
+          "maximumInterpassF": 442,
+          "postweldHeatTreatment": "N/A"
+        },
+        "envelopeDecision": "The different WPS500F and PQR recorded442F maxima are source facts, not proof of an invalid WPS or an instruction to change its limit. A PQR reports a test coupon; determining permitted WPS qualification range requires the applicable controlled code edition and responsible organization review. Keep the original forms and explanation visible; neither silently replace500 with442 nor treat500 as a measured PQR temperature.",
+        "fieldChecklist": [
+          "Identify the approved WPS number/revision, supporting PQR and construction/code basis before using any thermal value. This is a structural SSC reference, not a pressure-piping or Section IX authorization.",
+          "Record preheat minimum, minimum/maximum interpass, maintenance instructions and PWHT in separate fields, with exact source page and units. Preserve None, N/A and unknown distinctly.",
+          "Obtain the approved maintenance timing and measurement plan before treating2.5h as an executable thermal cycle. Retain actual measurement location/method, instrument identification, timestamps and temperature history; resolve excursions with the responsible welding authority.",
+          "Keep WPS specified bounds separate from PQR actual test values. Reconcile differences through controlled evidence; a unit or numeric range check cannot certify qualification."
+        ],
+        "currentSourceConflict": "NASA public index still displays Rev.A dated July1,2019 while its linked released13-page PDF displays Rev.B with effective date October7,2024. Retrieval does not resolve controlled applicability. Keep issuer confirmation open.",
+        "drawingEvidence": {
+          "publisher": "NASA John C. Stennis Space Center; original laboratory PQR embedded in official released SSTD",
+          "document": "NASA-A36-FCAW(A), revision0 dated February3,2014",
+          "sheet": "PDF/printed p11 of13; PQR joint sketch, no separate drawing number visible",
+          "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=11",
+          "units": "in; angle degrees",
+          "shownDimensions": "Single-V backed coupon:1/4in root opening,1/8in face,45-degree groove angle;1.250in coupon thickness in base-metal fields.",
+          "applicability": "Historical tested coupon geometry only; not an approved new job drawing or thermal sampling-location sketch.",
+          "missingDimensions": "No general fit-up tolerance, bevel-length dimension, sensor position, thermal footprint or hold-start definition on this sheet.",
+          "reuse": "Original publisher link only. No images, signatures or personal identifiers reproduced."
+        },
+        "deduplication": "PR183 is the separate generic ISO13916/TWI thermal-measurement evidence checklist; this repair stays on the existing NASA linked WPS/PQR record and adds the missing Note E/PQR facts and worked comparisons. No duplicate record or generic temperature rule.",
+        "communitySearch": "Targeted public forum preheat/interpass/hold search returned no usable matching discussion. No contributor report or setting was invented or promoted."
+      },
+      "independentThermalChecks20261215": [
+        {
+          "input": "WPS minimum320F converted to C",
+          "expected": 160,
+          "actual": 160,
+          "passed": true
+        },
+        {
+          "input": "WPS maximum interpass500F converted to C",
+          "expected": 260,
+          "actual": 260,
+          "passed": true
+        },
+        {
+          "input": "PQR recorded maximum interpass442F converted to C, rounded once to2 decimals",
+          "expected": 227.78,
+          "actual": 227.78,
+          "passed": true
+        },
+        {
+          "input": "Note E duration2.5h converted independently to minutes and seconds",
+          "expected": "150 min; 9000 s",
+          "actual": "150 min; 9000 s",
+          "passed": true
+        },
+        {
+          "input": "WPS numeric field-only interval check at319,320,500,501F; no authorization implied",
+          "expected": "[false, true, true, false]",
+          "actual": "[false, true, true, false]",
+          "passed": true
+        },
+        {
+          "input": "460F synthetic reading: within WPS numeric interval but above PQR recorded maximum; no qualification inference",
+          "expected": "WPS field true; PQR recorded envelope false",
+          "actual": "WPS field true; PQR recorded envelope false",
+          "passed": true
+        },
+        {
+          "input": "Temperature difference WPS500F minus PQR442F; difference uses5/9 without subtracting32",
+          "expected": "58 F difference; 32.22 C difference",
+          "actual": "58 F difference; 32.22 C difference",
+          "passed": true
+        },
+        {
+          "input": "150min elapsed but no controlled start definition or continuous thermal history",
+          "expected": "unresolved",
+          "actual": "unresolved",
+          "passed": true
+        },
+        {
+          "input": "149min with supplied start/history remains shorter than2.5h; synthetic arithmetic only",
+          "expected": "duration short",
+          "actual": "duration short",
+          "passed": true
+        },
+        {
+          "input": "Actual PQR p11 drawing root gap1/4in and face1/8in converted independently; no fit-up tolerance inferred",
+          "expected": "6.350 mm gap; 3.175 mm face",
+          "actual": "6.350 mm gap; 3.175 mm face",
+          "passed": true
+        }
+      ],
+      "jointGeometryReview20261222": {
+        "roadmapId": "P2-W-08",
+        "verifiedOn": "2026-12-22",
+        "topicFamily": "Joint preparation and original drawing checks",
+        "question": "Which dimensions on the backed PQR detail support nominal groove area, and which missing inputs prevent actual volume or filler use?",
+        "selection": "Morning22 checked UMN PQR evidence. Previous seven days repeated document identity and thermal reviews. NASA190 was last researched December15; its existing joint detail has no independent area check. Repair existing190 while preserving every thermal hold.",
+        "drawing": {
+          "publisher": "NASA John C. Stennis Space Center",
+          "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=11",
+          "designation": "SSTD-8070-0137-WELD, attachment8.2 PQR NASA-A36-FCAW(A)",
+          "drawingNumber": null,
+          "revision": "SSTD RevB effective2024-10-07; embedded PQR Rev0 dated2014-02-03, AWS D1.1:2010",
+          "sheet": "PDF/printed11 of13, JOINT DESIGN USED and bottom coupon sketch",
+          "units": "in and degrees",
+          "applicability": "Historical structural ASTM A36 backed single V coupon,1G,semi-automatic FCAW. Current job applicability and issuing revision need confirmation.",
+          "inspected": "Actual full sheet rendered and visually inspected; numeric fields compared with sketch.",
+          "factualInputs": {
+            "thicknessIn": 1.25,
+            "rootOpeningIn": 0.25,
+            "rootFaceIn": 0.125,
+            "includedAngleDeg": 45,
+            "backing": "A36",
+            "misalignment": "source states none"
+          },
+          "missing": "Actual weld length, backing dimensions, reinforcement, penetration profile and pass-specific section areas.",
+          "access": "13page original PDF downloaded200,1781622bytes,SHA256 c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd.",
+          "reuse": "Link to original sheet. Redistribution terms unverified. Original arithmetic and description only; no drawing or signature copied."
+        },
+        "originalMethod": {
+          "formula": "For ideal symmetric straight sides: h=t-f; A=g*t+h*h*tan(theta/2); top width=g+2*h*tan(theta/2). A in2, thickness t, root face f, opening g in inches; theta included angle in degrees.",
+          "assumptions": "Parallel equal-thickness plates, symmetric bevels, rectangular root slot and zero reinforcement/penetration beyond the ideal joint envelope. Backing excluded. Nominal void area only.",
+          "independent": "Closed form tan22.5=sqrt(2)-1 versus trapezoidal integration of linear widths at land and four height stations. Metric check repeats geometry directly in mm.",
+          "results": {
+            "depthIn": 1.125,
+            "topWidthIn": 1.181980515339464,
+            "areaIn2": 0.8367390398784486,
+            "areaMm2": 539.8305589679799
+          },
+          "example": "A separately assumed12in straight length gives10.040868478541382in3 nominal void. This length is synthetic, absent from drawing. Actual volume stays unknown.",
+          "limits": "Included45degrees is not45degrees on each plate. No filler mass, recovery, deposited area per pass, heat input or qualification follows."
+        },
+        "community": {
+          "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=4987",
+          "edition": "calebgee, April24,2014 08:55 opening post",
+          "reported": "Reported a3/8in plate test with60degree included angle,1/4in backing and1/8in opening; asked about acceptance.",
+          "check": "Different geometry and position. A forum test description cannot establish the NASA dimensions or current code acceptance. Numerical input roles were independently checked against the original NASA sketch. No forum tolerance or qualification advice adopted."
+        },
+        "originalChecklist": [
+          "Record the exact drawing/PQR revision and whether the angle is included or per side.",
+          "Identify thickness, root face, opening and backing separately. Mark absent dimensions unknown.",
+          "Keep nominal void geometry separate from measured deposited cross section and actual weld length.",
+          "Retain source sheet link, assumptions and checks with a procedure draft. Governing edition and responsible qualification review remain required."
+        ],
+        "workedTests": [
+          {
+            "input": "depth in",
+            "expected": 1.125,
+            "actual": 1.125,
+            "passed": true
+          },
+          {
+            "input": "included angle 45 means half-angle22.5",
+            "expected": 22.5,
+            "actual": 22.5,
+            "passed": true
+          },
+          {
+            "input": "closed-form groove area in2",
+            "expected": 0.8367390398784486,
+            "actual": 0.8367390398784486,
+            "passed": true
+          },
+          {
+            "input": "top opening in",
+            "expected": 1.181980515339464,
+            "actual": 1.181980515339464,
+            "passed": true
+          },
+          {
+            "input": "independent linear trapezoids vs closed form",
+            "expected": 0.8367390398784486,
+            "actual": 0.8367390398784483,
+            "passed": true
+          },
+          {
+            "input": "metric area mm2",
+            "expected": 539.8305589679799,
+            "actual": 539.8305589679799,
+            "passed": true
+          },
+          {
+            "input": "metric depth mm",
+            "expected": 28.575,
+            "actual": 28.575,
+            "passed": true
+          },
+          {
+            "input": "root face mm",
+            "expected": 3.175,
+            "actual": 3.175,
+            "passed": true
+          },
+          {
+            "input": "root opening mm",
+            "expected": 6.35,
+            "actual": 6.35,
+            "passed": true
+          },
+          {
+            "input": "treating included angle as each bevel changes area",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "input": "wrong-angle area in2",
+            "expected": 1.578125,
+            "actual": 1.5781249999999998,
+            "passed": true
+          },
+          {
+            "input": "hypothetical12in length nominal volume in3",
+            "expected": 10.040868478541382,
+            "actual": 10.040868478541382,
+            "passed": true
+          },
+          {
+            "input": "unknown actual length withheld",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "zero length withheld",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "negative length withheld",
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "input": "positive hypothetical volume",
+            "expected": 10.040868478541382,
+            "actual": 10.040868478541382,
+            "passed": true
+          }
+        ],
+        "executablePython": "from fractions import Fraction as F\nimport math,json\nfrom pathlib import Path\ncases=[]\ndef check(name,expected,actual,tol=1e-12):\n ok=abs(actual-expected)<=tol if isinstance(expected,(float,int)) and not isinstance(expected,bool) else actual==expected\n assert ok,(name,expected,actual)\n cases.append(dict(input=name,expected=expected,actual=actual,passed=True))\n# Independent closed form tan(pi/8) = sqrt(2)-1 and trapezoidal integration.\nt,g,f=map(float,[F(5,4),F(1,4),F(1,8)])\nh=t-f\nk=math.sqrt(2)-1\narea=g*t+h*h*k\nwidth=g+2*h*k\ncheck('depth in',1.125,h)\ncheck('included angle 45 means half-angle22.5',22.5,45/2)\ncheck('closed-form groove area in2',0.8367390398784485,area)\ncheck('top opening in',1.181980515339464, width)\n# Exact integration of the linear sidewalls above the land by four trapezoids.\nys=[0,f,f+h/4,f+h/2,f+3*h/4,t]\nws=[g if y<=f else g+2*(y-f)*math.tan(math.radians(22.5)) for y in ys]\ntraps=sum((b-a)*(wa+wb)/2 for a,b,wa,wb in zip(ys,ys[1:],ws,ws[1:]))\ncheck('independent linear trapezoids vs closed form',area,traps)\ncheck('metric area mm2',6.35*31.75+28.575**2*(math.sqrt(2)-1),area*25.4**2,tol=1e-9)\ncheck('metric depth mm',28.575,h*25.4)\ncheck('root face mm',3.175,f*25.4)\ncheck('root opening mm',6.35,g*25.4)\nwrong=g*t+h*h*math.tan(math.radians(45))\ncheck('treating included angle as each bevel changes area',True,wrong>area)\ncheck('wrong-angle area in2',1.578125,wrong)\ncheck('hypothetical12in length nominal volume in3',10.040868478541382,area*12)\n# Coupon drawing has no measured weld length or reinforcement dimensions.\ndef volume(length):\n return None if length is None or length<=0 else area*length\ncheck('unknown actual length withheld',None,volume(None))\ncheck('zero length withheld',None,volume(0))\ncheck('negative length withheld',None,volume(-1))\ncheck('positive hypothetical volume',area*12,volume(12))\nPath('review18/results.json').write_text(json.dumps(cases,indent=2))\nprint(len(cases),'checks passed',area,width,traps)\n",
+        "availability": "Research only. Main contains generic joint geometry, but no source-specific NASA drawing card found. Integration owns any original measurement sketch, linked calculator example and offline save tests.",
+        "remaining": "Controlled revision, WPS/PQR applicability, actual pass records and all prior thermal/qualification holds retained. No complete-code claim or construction decision."
+      },
+      "lengthEvidenceReview20261225": {
+        "roadmapId": "P2-W-08",
+        "verifiedOn": "2026-12-25",
+        "accessedOn": "2026-12-25",
+        "question": "Can a malformed or unlabeled length promote the historical NASA nominal-area example into a credible actual-volume result?",
+        "scope": "Repair the existing research volume exercise, not a reproduced application defect. Breadth family: joint drawing and quantity evidence; different from morning controlled-WPS revision work.",
+        "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=11",
+        "edition": "SSTD-8070-0137-WELD RevB effective2024-10-07,13pages; attachment8.2 PQR NASA-A36-FCAW(A) Rev0 dated2014-02-03, AWS D1.1:2010 label.",
+        "section": "Actual PDF/printed11, joint fields and lower coupon sketch visually rechecked December25. No actual weld length printed on that sheet.",
+        "drawing": {
+          "publisher": "NASA John C. Stennis Space Center",
+          "drawingNumber": null,
+          "sheet": "11of13",
+          "units": "inch and degree",
+          "applicability": "Historical structural backed ASTM A36 singleV,1G,semi-automaticFCAW coupon. No pressure-piping, SectionIX or new-job qualification inferred.",
+          "dimensions": {
+            "thicknessIn": 1.25,
+            "rootGapIn": 0.25,
+            "rootFaceIn": 0.125,
+            "includedAngleDeg": 45
+          },
+          "missing": [
+            "actual weld length",
+            "reinforcement",
+            "backing dimensions",
+            "pass-specific section areas"
+          ],
+          "reuse": "Original link only; no NASA sheet, signature, photo or third-party drawing reproduced; redistribution terms unverified."
+        },
+        "reproduction": {
+          "priorHead": "1abf10d425feba828b2cda1a6bad2fce65902963",
+          "method": "AST-extracted only prior embedded volume function and executed it with the retained area.",
+          "actual": {
+            "True": "0.8367390398784486",
+            "NaN": "NaN",
+            "positiveInfinity": "Infinity",
+            "string12": "TypeError: <= not supported between str and int",
+            "emptyList": "TypeError: <= not supported between list and int"
+          },
+          "expected": "All these lengths withheld without exceptions.",
+          "disposition": "Confirmed limitation in historical research helper; previous checks preserved as dated evidence, supplemented by this guarded replacement."
+        },
+        "originalCalculation": {
+          "formula": "h=t-f; A=g*t+h^2*tan(theta/2); V_nominal=A*L_in; L_in=L_mm/25.4 when explicit mm.",
+          "variables": "t thickness, f root face, g root gap, h bevel depth, theta included angle, A nominal void area in2, L straight weld length, V nominal void in3.",
+          "assumptions": "Symmetric straight bevels, parallel equal plates, no reinforcement/extra penetration or backing volume. No filler efficiency/mass, pass count or heat input calculation.",
+          "areaIn2": 0.8367390398784486,
+          "exampleLengthIn": 12,
+          "exampleLengthBasis": "hypothetical, not on source drawing",
+          "expectedNominalVolumeIn3": 10.040868478541382,
+          "actualNominalVolumeIn3": 10.040868478541382,
+          "sourceActualVolumeIn3": null,
+          "limit": "Finite positive length and explicit units/basis are mandatory. A reported-measurement basis additionally needs nonblank evidence identity. It remains nominal geometry, not actual deposited metal or verified field measurement."
+        },
+        "community": {
+          "url": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=4987",
+          "post": "calebgee opening post April24,2014,08:55 displayed; timezone unknown",
+          "reported": "Contributor describes3/8in plate,60degree included angle,1/4in backing,1/8in root opening in vertical-up testing.",
+          "independentCheck": "Input roles compared with original NASA sheet: different thickness, gap, angle and position; backing thickness is not plate thickness. No length is supplied in the selected report. No forum number is substituted into NASA geometry or promoted to code acceptance."
+        },
+        "fieldChecklist": [
+          "Keep source dimensions and measured length in separately labeled fields.",
+          "Record length units and whether it is an example or reported measurement; retain the measurement evidence reference.",
+          "Reject malformed/nonfinite length; do not substitute the example12in when length is missing.",
+          "Show nominal void and actual deposited volume separately; keep the latter unknown without applicable measured evidence."
+        ],
+        "consumerHandoff": "Integration may adapt the guarded reference exercise only after source review and tests. Phone offline/save acceptance must preserve length, units, basis and evidence reference; missing/invalid length clears the volume while retaining source area and prior user records. Main has generic groove-volume controls but no NASA-specific consumer found. No app test executed here.",
+        "readiness": "Submitted research correction. All prior NASA thermal, controlled-revision, qualification and drawing holds retained; no app publication or approval claim.",
+        "workedTests": [
+          {
+            "input": "NASA nominal area from rectangle plus triangular shoulders, in2",
+            "expected": "0.8367390398784486",
+            "actual": "0.8367390398784486",
+            "passed": true
+          },
+          {
+            "input": "Independent trapezoid: g*f + (g+topWidth)*(t-f)/2, in2",
+            "expected": "0.8367390398784486",
+            "actual": "0.8367390398784484",
+            "passed": true
+          },
+          {
+            "input": "Invalid length null",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length true",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length false",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length string12",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length empty",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length list",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length mapping",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length nan",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length infinity",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length negativeInfinity",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length zero",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length negative",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Invalid length hugeInteger",
+            "expected": "hold-length",
+            "actual": "hold-length",
+            "passed": true
+          },
+          {
+            "input": "Unit missing",
+            "expected": "hold-unit",
+            "actual": "hold-unit",
+            "passed": true
+          },
+          {
+            "input": "Unsupported ft unit; no assumed units",
+            "expected": "hold-unit",
+            "actual": "hold-unit",
+            "passed": true
+          },
+          {
+            "input": "Unknown basis",
+            "expected": "hold-basis",
+            "actual": "hold-basis",
+            "passed": true
+          },
+          {
+            "input": "Reported measurement missing/invalid evidence None",
+            "expected": "hold-evidence",
+            "actual": "hold-evidence",
+            "passed": true
+          },
+          {
+            "input": "Reported measurement missing/invalid evidence ''",
+            "expected": "hold-evidence",
+            "actual": "hold-evidence",
+            "passed": true
+          },
+          {
+            "input": "Reported measurement missing/invalid evidence True",
+            "expected": "hold-evidence",
+            "actual": "hold-evidence",
+            "passed": true
+          },
+          {
+            "input": "Reported measurement missing/invalid evidence []",
+            "expected": "hold-evidence",
+            "actual": "hold-evidence",
+            "passed": true
+          },
+          {
+            "input": "Hypothetical12in nominal volume",
+            "expected": "10.040868478541382",
+            "actual": "10.040868478541382",
+            "passed": true
+          },
+          {
+            "input": "Independent metric304.8mm length nominal volume in3",
+            "expected": "10.040868478541382",
+            "actual": "10.040868478541384",
+            "passed": true
+          },
+          {
+            "input": "Example label preserved",
+            "expected": "hypothetical",
+            "actual": "hypothetical",
+            "passed": true
+          },
+          {
+            "input": "Synthetic training measurement fixture with explicit evidence basis",
+            "expected": "reported-measurement",
+            "actual": "reported-measurement",
+            "passed": true
+          },
+          {
+            "input": "Even explicit length does not establish deposited volume",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "Positive length underflows after metric normalization; withhold zero result",
+            "expected": "hold-result",
+            "actual": "hold-result",
+            "passed": true
+          }
+        ],
+        "executablePython": "import math\narea=(1/4)*(5/4)+(9/8)**2*(math.sqrt(2)-1)\ndef volume(length,unit,basis,evidence=None):\n    # Deliberately strict JSON numeric boundary; no bool/string coercion.\n    if type(length) not in (int,float):return {'status':'hold-length','nominalVolumeIn3':None}\n    try:\n        if not math.isfinite(length) or length<=0:return {'status':'hold-length','nominalVolumeIn3':None}\n        inches=length if unit=='in' else length/25.4 if unit=='mm' else None\n        if inches is None:return {'status':'hold-unit','nominalVolumeIn3':None}\n        if basis not in ('hypothetical','reported-measurement'):return {'status':'hold-basis','nominalVolumeIn3':None}\n        if basis=='reported-measurement' and (type(evidence) is not str or not evidence.strip()):\n            return {'status':'hold-evidence','nominalVolumeIn3':None}\n        result=area*inches\n        if not math.isfinite(result) or result<=0:return {'status':'hold-result','nominalVolumeIn3':None}\n    except (OverflowError,ValueError,TypeError):return {'status':'hold-length','nominalVolumeIn3':None}\n    return {'status':basis,'nominalVolumeIn3':result,'actualDepositedVolumeIn3':None,'qualification':'unassessed'}",
+        "executedChecks": {
+          "count": 28,
+          "passed": 28,
+          "failed": 0,
+          "command": "python3 /tmp/procedure18-check.py",
+          "method": "Independent rectangle/trapezoid area arithmetic plus strict JSON-length/unit/basis/evidence oracle; synthetic fixtures explicitly labeled. Not live app tests."
+        }
+      },
+      "certificateEvidenceReview20261226": {
+        "roadmapId": "P2-W-08",
+        "verifiedOn": "2026-12-26",
+        "accessedOn": "2026-12-26",
+        "topicFamily": "Inspection and mechanical-test evidence; individual specimen identity",
+        "question": "Can the historical PQR test summary be reconciled to its laboratory certificate by actual specimen and examination-report identity, without concluding qualification from matching numbers or a reported base fracture?",
+        "selection": "Existing PR #190, distinct inspection evidence gap in the already researched NASA groove and thermal record. The prior register summarizes four bends and NDE only and does not identify the page 13 laboratory certificate, specimen suffixes, report numbers or area-rounding basis. Morning #183 partial thermal limits and prior evening groove/length are not repeated.",
+        "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=13",
+        "edition": "NASA SSC SSTD-8070-0137-WELD Rev B effective 2024-10-07, 13 sheets; embedded AWS D1.1:2010 PQR NASA-A36-FCAW(A) Rev 0 2014-02-03, p12 test results sheet labeled revised 2015-02-25, p13 Inspection Specialists Inc. certificate dated 2014-02-03, certificate 1 of 1, job 7319.90.",
+        "section": "Actual rendered sheets 11–13, §8.2 PQR and test results pp11–12, §8.3 lab certificate p13. p12 lists test date 2014-01-31 under visual inspection. Dates are distinct as printed; no inference that the later revision supersedes or changes the certificate. Catalog Rev A remains an independent conflict.",
+        "applicability": "Only historical NASA SSC structural 1.250-in ASTM A36 backed 1G FCAW coupon, E71T-1M .052-in DCEP, 75% Ar/25% CO2, as recorded p11; not piping pressure boundary, other contractors, rotary or WPS qualification. Individual performance records, actual job approvals and current edition not shown by the certificate.",
+        "units": {
+          "width": "in",
+          "thickness": "in",
+          "area": "in²",
+          "ultimateLoad": "lbf",
+          "ultimateStress": "psi; optional ksi",
+          "dates": "ISO date"
+        },
+        "certificateIdentity": {
+          "lab": "Inspection Specialists Inc. Mechanical Testing Laboratory Division",
+          "job": "7319.90",
+          "pqr": "NASA-A36-FCAW(A)",
+          "wpsIdAsPrintedOnCertificate": "NASA-A36-FCAW",
+          "specimenPlateIn": 1.25,
+          "certificateDate": "2014-02-03",
+          "certificatePage": "1 of 1",
+          "resultsSheetLabelRevised": "2015-02-25",
+          "visualInspectionTestDate": "2014-01-31",
+          "pqrFrontDate": "2014-02-03",
+          "certification": "Laboratory reports compliance with AWS D1.1 as printed, and p12 identifies 2010 and Part B, but no independent acceptance determination is made."
+        },
+        "tensile": [
+          {
+            "specimenSuffix": "T-1",
+            "widthInPrinted": ".751",
+            "thicknessInPrinted": "1.211",
+            "originalAreaIn2Printed": ".9095",
+            "ultimateLoadLbf": 71028,
+            "reportedUltimateStressPsi": 78096,
+            "fractureLocationReported": "base",
+            "exactProductAreaFromPrintedDimensionsIn2": "0.909461",
+            "hypotheticalRoundedProductAreaIn2": "0.9095",
+            "recomputedUsingPrintedAreaPsi": "78095.657",
+            "alternateUnroundedProductPsi": "78099.006"
+          },
+          {
+            "specimenSuffix": "T-2",
+            "widthInPrinted": ".752",
+            "thicknessInPrinted": "1.205",
+            "originalAreaIn2Printed": ".9062",
+            "ultimateLoadLbf": 70835,
+            "reportedUltimateStressPsi": 78167,
+            "fractureLocationReported": "base",
+            "exactProductAreaFromPrintedDimensionsIn2": "0.906160",
+            "hypotheticalRoundedProductAreaIn2": "0.9062",
+            "recomputedUsingPrintedAreaPsi": "78167.071",
+            "alternateUnroundedProductPsi": "78170.522"
+          }
+        ],
+        "bendEvidence": {
+          "summarySheet12": "Four side-bend rows each reported acceptable; same common test-number string without unique suffix in summary. Do not treat these alone as four individually traced IDs.",
+          "certificateSheet13": [
+            {
+              "suffix": "S1",
+              "type": "side bend",
+              "reportedResult": "acceptable"
+            },
+            {
+              "suffix": "S2",
+              "type": "side bend",
+              "reportedResult": "acceptable"
+            },
+            {
+              "suffix": "S3",
+              "type": "side bend",
+              "reportedResult": "acceptable"
+            },
+            {
+              "suffix": "S4",
+              "type": "side bend",
+              "reportedResult": "acceptable"
+            }
+          ],
+          "individualMeasurements": null,
+          "acceptanceRuleVerified": false,
+          "disposition": "Four unique specimen suffixes on the certificate, consistent with summary count/results; no individual indication dimension, test machine, or independent acceptance verification available."
+        },
+        "ndeEvidence": {
+          "summaryAndCertificate": [
+            {
+              "method": "RT",
+              "reportNumber": "86835",
+              "reportedResult": "acceptable",
+              "underlyingReportInspected": false
+            },
+            {
+              "method": "MT",
+              "reportNumber": "11500",
+              "reportedResult": "acceptable",
+              "underlyingReportInspected": false
+            },
+            {
+              "method": "VT",
+              "reportNumber": "12998",
+              "reportedResult": "acceptable",
+              "underlyingReportInspected": false
+            }
+          ],
+          "chronology": "Certificate states radiography preceded mechanical tests. Raw RT/MT/VT reports and technique/acceptance evidence are not included among the 13 sheets.",
+          "disposition": "Keep summary links distinct from supporting report bodies and procedure-specific acceptance. All-weld-metal tension and fillet macro-etch fields are marked N/A on p12; not performed or irrelevant cannot be inferred for a different job. Other tests blank is unknown."
+        },
+        "calculation": "Engineering ultimate stress = maximum load lbf / original section area in². Test the stated precision model only: multiply displayed specimen width × thickness, round area to 0.0001 in² (hypothesis), divide load by printed area, round nearest psi. Source reports both fracture locations as base; no yield, elongation, weld-metal-only strength or limit inferred. Neither actual lab rounding method nor raw precision is known. Use the measured/recorded specimen area, not nominal coupon thickness. Recomputed values 78095.657 and 78167.071 psi reproduce 78096 and 78167 psi; direct division by exact displayed dimension products would round 78099 and 78171 psi. Difference is consistent with printed precision, not a correction to original results.",
+        "corroboration": [
+          {
+            "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular101e2.pdf#page=15",
+            "edition": "U.S. Bureau of Standards Circular 101, 2nd ed, 1924-04-23",
+            "section": "printed p11 item 4 tensile strength, PDF p15; actual text accessed",
+            "scope": "General engineering stress based on original cross section, not welded coupon requirements or a modern testing method."
+          },
+          {
+            "sourceUrl": "https://pubs.aws.org/Download_PDFS/D1.1-D1.1M-2010-EN-PV.pdf",
+            "edition": "AWS D1.1/D1.1M:2010, second printing Oct 2011",
+            "section": "publisher preview front matter and TOC printed pxx, Part B; locator 4.9 printed p127; 4.31 p134 is separate performance qualification locator",
+            "scope": "Preview establishes locators only. Full exact normative acceptance clauses/errata and test body not accessible here; do not infer numeric acceptance or qualification. Obtain controlled edition and applicable amendments."
+          },
+          {
+            "sourceUrl": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0137-WELD",
+            "section": "Catalog metadata accessed 2026-12-26",
+            "scope": "Catalog still shows Rev A 2019; linked actual Rev B source p11–13. Do not assert current controlled revision for job."
+          }
+        ],
+        "community": {
+          "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=5466",
+          "post": "andygmac 2014-07-10/11 and 2014-07-15; Otto Nobedder 2014-07-10 reply",
+          "reported": "Contributor described a press break of a different single-pass fillet and later a butt-weld side-bend that did not fracture; another contributor suggested fracture outside the weld as useful. The reported 1/4-in weld and 1/2-in plate belong to that different exercise.",
+          "use": "Prompt only: ask for actual measured section, load, specimen identity, fracture location and controlled acceptance criteria. NASA rows independently recomputed; do not accept a bend merely because it did not break, do not transfer fillet press test or forum advice into a qualified procedure."
+        },
+        "originalFieldChecklist": [
+          "Match the specimen identity and laboratory job to the exact PQR and WPS reference; retain test date, source-sheet revision and certificate date as separate fields.",
+          "Record specimen original dimensions, area, ultimate load, printed stress, fracture location and calculated check independently.",
+          "Retain each bend specimen identity and its recorded result; obtain individual measurements or raw reports when required. Do not count repeated common identifiers as unique specimens.",
+          "Record the separate RT/MT/VT method, report number, actual report availability and reported result; never mark a report reviewed from a summary.",
+          "Obtain governing contract/code edition, exact applicable acceptance clauses, source qualification and reviewer approval; keep historical comparison separate from job authorization and individual welder qualification."
+        ],
+        "reproduction": "Link NASA published source and AWS preview only; no publisher sheet, portrait, signature, personal identifier or proprietary code text reproduced. Original explanations and limited factual results only.",
+        "readiness": "Documentary evidence only, not code acceptance or qualification. Future Welding Procedures/PQR evidence consumer may display separately reported, independently recalculated and missing/held fields. Require mismatch, duplicate identity, evidence-link and offline save tests. No numeric acceptance suggestions from this record. Do not use it for automatic welding settings or job approval. Preserve preceding thermal and groove/length holds.",
+        "baseReadinessRetained": "Historical evidence only; do not use for automatic setpoints or qualification.",
+        "priorHeadPreservation": "All prior #190 fields and reviews retained; main NASA prior verifiedOn 2026-12-09 and historical readiness are retained here in provenance; #190 verifiedOn 2026-12-15 and stricter readiness remain unchanged. All eleven other main records and backlog are unchanged.",
+        "workedTests": [
+          {
+            "input": "reported PQR 7319.90 tensile rows match lab certificate by suffix, width, thickness, section, load, stress, fracture",
+            "expected": "[('T-1', '.751', '1.211', '.9095', 71028, 78096, 'base'), ('T-2', '.752', '1.205', '.9062', 70835, 78167, 'base')]",
+            "actual": "[('T-1', '.751', '1.211', '.9095', 71028, 78096, 'base'), ('T-2', '.752', '1.205', '.9062', 70835, 78167, 'base')]",
+            "passed": true
+          },
+          {
+            "input": "certificate tensile suffixes unique",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "input": "published p12 and p13 tensile source values match retained register summary",
+            "expected": "[78096, 78167]",
+            "actual": "[78096, 78167]",
+            "passed": true
+          },
+          {
+            "input": "reported bend results p12 four rows and p13 individually labeled",
+            "expected": "['acceptable', 'acceptable', 'acceptable', 'acceptable']",
+            "actual": "['acceptable', 'acceptable', 'acceptable', 'acceptable']",
+            "passed": true
+          },
+          {
+            "input": "certificate unique bend suffixes S1 through S4",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "input": "repeat common test ID in summary does not yield individual IDs",
+            "expected": "1",
+            "actual": "1",
+            "passed": true
+          },
+          {
+            "input": "matching NDE references and results across p12/p13",
+            "expected": "{'RT': ('86835', 'acceptable'), 'MT': ('11500', 'acceptable'), 'VT': ('12998', 'acceptable')}",
+            "actual": "{'RT': ('86835', 'acceptable'), 'MT': ('11500', 'acceptable'), 'VT': ('12998', 'acceptable')}",
+            "passed": true
+          },
+          {
+            "input": "distinct NDE method/report keys",
+            "expected": "3",
+            "actual": "3",
+            "passed": true
+          },
+          {
+            "input": "T-1 exact rectangular area by Fraction vs Decimal",
+            "expected": "909461/1000000",
+            "actual": "909461/1000000",
+            "passed": true
+          },
+          {
+            "input": "T-1 hypothetical round area to .0001 in² before division",
+            "expected": "0.9095",
+            "actual": "0.9095",
+            "passed": true
+          },
+          {
+            "input": "T-1 printed load / printed original area, rounded nearest psi",
+            "expected": "78096",
+            "actual": "78096",
+            "passed": true
+          },
+          {
+            "input": "T-1 unrounded displayed width × thickness denominator rounded psi",
+            "expected": "78099",
+            "actual": "78099",
+            "passed": true
+          },
+          {
+            "input": "T-1 alternate rounded psi minus reported psi",
+            "expected": "3",
+            "actual": "3",
+            "passed": true
+          },
+          {
+            "input": "T-1 Decimal quotient vs Fraction quotient to .001 psi",
+            "expected": "78095.657",
+            "actual": "78095.657",
+            "passed": true
+          },
+          {
+            "input": "T-1 stress expressed in ksi (printed psi / 1000)",
+            "expected": "9762/125",
+            "actual": "9762/125",
+            "passed": true
+          },
+          {
+            "input": "T-2 exact rectangular area by Fraction vs Decimal",
+            "expected": "11327/12500",
+            "actual": "11327/12500",
+            "passed": true
+          },
+          {
+            "input": "T-2 hypothetical round area to .0001 in² before division",
+            "expected": "0.9062",
+            "actual": "0.9062",
+            "passed": true
+          },
+          {
+            "input": "T-2 printed load / printed original area, rounded nearest psi",
+            "expected": "78167",
+            "actual": "78167",
+            "passed": true
+          },
+          {
+            "input": "T-2 unrounded displayed width × thickness denominator rounded psi",
+            "expected": "78171",
+            "actual": "78171",
+            "passed": true
+          },
+          {
+            "input": "T-2 alternate rounded psi minus reported psi",
+            "expected": "4",
+            "actual": "4",
+            "passed": true
+          },
+          {
+            "input": "T-2 Decimal quotient vs Fraction quotient to .001 psi",
+            "expected": "78167.071",
+            "actual": "78167.071",
+            "passed": true
+          },
+          {
+            "input": "T-2 stress expressed in ksi (printed psi / 1000)",
+            "expected": "78167/1000",
+            "actual": "78167/1000",
+            "passed": true
+          },
+          {
+            "input": "unmodified historical sheets documentary comparison",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "input": "matching historical pages still retain all three qualification holds",
+            "expected": "3",
+            "actual": "3",
+            "passed": true
+          },
+          {
+            "input": "reordered tensile rows preserve keyed documentary match",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "input": "duplicate tensile row cannot replace missing T-2",
+            "expected": "['tensile identity or value mismatch']",
+            "actual": "['tensile identity or value mismatch']",
+            "passed": true
+          },
+          {
+            "input": "swapped loads/dimensions/results between tensile identities detected",
+            "expected": "['tensile identity or value mismatch']",
+            "actual": "['tensile identity or value mismatch']",
+            "passed": true
+          },
+          {
+            "input": "four acceptable bends but duplicate S1 cannot clear identity",
+            "expected": "['bend specimen identity incomplete']",
+            "actual": "['bend specimen identity incomplete']",
+            "passed": true
+          },
+          {
+            "input": "missing bend record yields identity and result holds",
+            "expected": "['bend specimen identity incomplete', 'bend result mismatch']",
+            "actual": "['bend specimen identity incomplete', 'bend result mismatch']",
+            "passed": true
+          },
+          {
+            "input": "one unacceptable bend remains a mismatch rather than majority voting",
+            "expected": "['bend result mismatch']",
+            "actual": "['bend result mismatch']",
+            "passed": true
+          },
+          {
+            "input": "same RT result but wrong report number held",
+            "expected": "['NDE summary or report link mismatch']",
+            "actual": "['NDE summary or report link mismatch']",
+            "passed": true
+          },
+          {
+            "input": "missing MT report held",
+            "expected": "['NDE summary or report link mismatch']",
+            "actual": "['NDE summary or report link mismatch']",
+            "passed": true
+          },
+          {
+            "input": "simultaneous identity and report mismatches both retained",
+            "expected": "['tensile identity or value mismatch', 'bend specimen identity incomplete', 'NDE summary or report link mismatch']",
+            "actual": "['tensile identity or value mismatch', 'bend specimen identity incomplete', 'NDE summary or report link mismatch']",
+            "passed": true
+          }
+        ],
+        "executedChecks": 33
+      },
+      "attachmentScopeReview20261227": {
+        "roadmapId": "P2-W-02 / P2-W-08",
+        "verifiedOn": "2026-12-27",
+        "accessedOn": "2026-12-27",
+        "topicFamily": "joint/material and structural-versus-pressure attachment applicability (breadth)",
+        "question": "Can a carbon steel support shoe or doubler welded on a fluid-service pipe be routed to a historical structural WPS record without implying that pressure-containing welds or other jobs are covered?",
+        "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=4",
+        "edition": "NASA SSC SSTD-8070-0137-WELD Rev B effective 2024-10-07 (13 pages); WPS NASA-A36-FCAW-AWS rev B 2024-09-26, attachment 8.1 pp.8–10; supporting historical PQR NASA-A36-FCAW(A) rev 0, 2014-02-03, AWS D1.1:2010 label.",
+        "section": "Actual PDF sheets 4 and 5: §§1, 2(a)-(b), 3, 5(b)-(f), 6(d); sheets 8–10, WPS scope/diameter/thickness, Note A/B/G and Attachment #1 joint detail. All five visually inspected.",
+        "facts": {
+          "publisher": "NASA John C. Stennis Space Center",
+          "ordinaryStructuralScope": {
+            "site": "SSC",
+            "material": "carbon steel Group I/II as identified by the controlled document",
+            "plateMinIn": 0.125,
+            "pipeNominalMinNps": 24,
+            "pipeWallMinIn": 0.125,
+            "process": "FCAW semi-automatic"
+          },
+          "fluidServiceExpansion": "Section 2(b) extends the site document to specified carbon steels on fluid-service pipe, tube, fittings and plate when the weld itself does not retain fluid pressure. Examples include support or doubler attachments to the exterior. Not permission to make pressure-containing welds.",
+          "wpsPosition": "Note G confines the WPS to flat 1G groove or flat 1F fillet; page 10 illustrates backed groove details. A fillet label or a pipe that contains fluid does not, by itself, determine which construction/qualification requirements govern the weld.",
+          "diameterInterpretation": "Scope and WPS explicitly say nominal size, not measured OD. The source does not clearly resolve how its pipe-size/thickness restrictions interact with every tube, fitting or smaller pipe attachment in §2(b). Hold such cases for controlled interpretation; do not generalize or assign a blanket prohibition outside this reference.",
+          "approvalAndEvidence": "§5 requires approval before alternate WPS use, references separate SSC welder-qualification and inspection documents, and §6(d) retains original signed WPS/PQR and test certificates. No assurance of current job approval is supplied by a public copy. Cross-referenced documents are identified, not clause-verified for a specific job.",
+          "catalogConflict": "NASA central catalog https://standards.nasa.gov/standard/SSC/SSTD-8070-0137-WELD still labels Rev A 2019 active with legacy ASME wording. The linked actual public sheet is Rev B 2024, history records removal of ASME references in Rev A; do not assume either an ASME qualification or current controlled release. Confirm with SSC issuing office."
+        },
+        "drawing": {
+          "url": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=10",
+          "designation": "NASA-A36-FCAW WPS Attachment #1, WPS form page 3 of 3 / document sheet 10 of 13",
+          "revision": "B, 2024-09-26 WPS, parent 2024-10-07",
+          "units": "inch and degree",
+          "observed": "Backed groove details, not a pipe-shoe detail. No source dimensioned support weld, pipe service classification or attachment design supplied; use actual controlled job drawing. Prior PQR geometry calculations retained.",
+          "reuse": "Public read access verified, no redistribution rights assessed for embedded third-party attachment/signatures; link only."
+        },
+        "community": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=39354",
+          "date": "2020-11-22",
+          "contributor": "ilkinhasanov",
+          "reported": "Asked whether existing structural welder qualifications could be used for carbon-steel shoe-to-pipe fillet welds on an ASME piping job. A reply suggested owner review and made cross-code assertions.",
+          "verification": "The question supplies the scenario only. NASA primary document independently establishes its narrow nonpressure attachment provision, not the forum job conditions or claimed cross-code equivalence; neither forum answer nor qualification conclusion promoted."
+        },
+        "originalChecklist": [
+          "Read the controlled joint drawing and weld number. Identify whether the weld forms or restores a fluid pressure boundary, or attaches an external nonpressure support; if unclear hold and ask responsible engineering.",
+          "Record host and attachment material identities and controlled group mapping, product form, actual wall/plate thickness units and nominal pipe size (not measured OD). Confirm the exact site, procedure and code editions referenced for the job.",
+          "For this narrow historic example compare against actual WPS Rev B position, joint and backing notes; record unknown or conflicting conditions rather than extending the scope of the written procedure.",
+          "Keep WPS revision, supporting PQR identity, weld-function classification evidence, welder performance record and inspection requirements linked but separate. Retain unresolved current document identity. Do not issue automatic qualification or permission to weld."
+        ],
+        "originalScreen": {
+          "labels": [
+            "outside-reviewed-scope",
+            "hold",
+            "historical-scope-match-review-required"
+          ],
+          "scope": "Training/document intake only. Known pressure-retaining cases always outside this document. Unknown function, missing evidence or unreviewed joint/material/site/diameter/units held. Matching historic dimensions and process cannot establish authorization or applicable code acceptance. Non-SSC work never automatically transfers. For tube/fittings or below-source size/plate envelope, hold rather than extrapolate §2(b).",
+          "method": "Numeric wall comparison uses exact 25.4 mm/in, a 1/8 in threshold equals 3.175 mm; NPS is nominal, not a physical length conversion. Test actual inputs independently and preserve unknowns."
+        },
+        "readiness": "Handoff only: Welding Procedures linked records/intake card should expose pressure-retaining function vs host service, source revision and job drawing reference. Never treat a procedure-form selection or nominal dimension match as qualified. Test mismatch/unknown/units, save/restore and phone offline before any app publication. No changes to app or controls.",
+        "workedTests": [
+          {
+            "description": "documented nonpressure shoe attachment; NPS 24 and 1/8 minimum wall",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "historical-scope-match-review-required",
+            "actual": "historical-scope-match-review-required",
+            "passed": true
+          },
+          {
+            "description": "pressure-retaining seam, even when same dimensions and consumable",
+            "input": {
+              "weldFunction": "pressure-retaining",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "outside-reviewed-scope",
+            "actual": "outside-reviewed-scope",
+            "passed": true
+          },
+          {
+            "description": "unclassified weld function on a pressurized host",
+            "input": {
+              "weldFunction": "unknown",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "nonpressure claim without drawing or responsible classification",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": false,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "missing function evidence",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": null,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "NPS below printed 24 threshold: obtain interpretation, not blanket rejection of all attachments",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 20,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "actual OD not NPS even if displayed as 24 inches",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "OD",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "unlabelled diameter basis",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": null,
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "NPS nonnumeric",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": "24",
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "NPS boolean",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": true,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "host wall at 3.175 mm equals 1/8 in",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 3.175,
+              "hostThicknessUnit": "mm",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "historical-scope-match-review-required",
+            "actual": "historical-scope-match-review-required",
+            "passed": true
+          },
+          {
+            "description": "host wall at 3.174 mm held",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 3.174,
+              "hostThicknessUnit": "mm",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "unlabelled wall unit",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": null,
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "zero host thickness",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "negative host thickness",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": -0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "boolean host thickness",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": true,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "unknown attachment thickness",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": null,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "no presumed equivalent from tube or fitting outside narrow screen",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "tube",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "no assigned nominal diameter for pipe",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": null,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "both base groups documented group I",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                1
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "historical-scope-match-review-required",
+            "actual": "historical-scope-match-review-required",
+            "passed": true
+          },
+          {
+            "description": "documented Group II to I",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                2,
+                1
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "historical-scope-match-review-required",
+            "actual": "historical-scope-match-review-required",
+            "passed": true
+          },
+          {
+            "description": "both Group II",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                2,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "historical-scope-match-review-required",
+            "actual": "historical-scope-match-review-required",
+            "passed": true
+          },
+          {
+            "description": "unclassified second material",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                null
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "non-source group",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                3
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "bool masquerades as numeric Group I",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                true,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "non-SSC job, no automatic transfer",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "other",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "wrong process",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "GMAW",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "other fillet position 2F",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "2F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "non-flat groove",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "groove",
+              "position": "2G",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in",
+              "backing": true
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "flat groove no backing",
+            "input": {
+              "weldFunction": "nonpressure-attachment",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "groove",
+              "position": "1G",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in",
+              "backing": false
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          },
+          {
+            "description": "flat backed groove for structural pipe",
+            "input": {
+              "weldFunction": "structural",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "groove",
+              "position": "1G",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in",
+              "backing": true
+            },
+            "expected": "historical-scope-match-review-required",
+            "actual": "historical-scope-match-review-required",
+            "passed": true
+          },
+          {
+            "description": "flat backed structural plate",
+            "input": {
+              "weldFunction": "structural",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "groove",
+              "position": "1G",
+              "host": "plate",
+              "nps": null,
+              "diameterBasis": null,
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in",
+              "backing": true
+            },
+            "expected": "historical-scope-match-review-required",
+            "actual": "historical-scope-match-review-required",
+            "passed": true
+          },
+          {
+            "description": "fillet label does not override pressure weld function",
+            "input": {
+              "weldFunction": "pressure-retaining",
+              "functionEvidence": true,
+              "site": "NASA SSC",
+              "process": "FCAW semi-automatic",
+              "baseGroups": [
+                1,
+                2
+              ],
+              "joint": "fillet",
+              "position": "1F",
+              "host": "pipe",
+              "nps": 24,
+              "diameterBasis": "NPS",
+              "hostThickness": 0.125,
+              "hostThicknessUnit": "in",
+              "otherThickness": 0.25,
+              "otherThicknessUnit": "in"
+            },
+            "expected": "outside-reviewed-scope",
+            "actual": "outside-reviewed-scope",
+            "passed": true
+          },
+          {
+            "description": "exact inch to mm conversion; wall threshold",
+            "input": {
+              "inch": 0.125
+            },
+            "expected": 3.175,
+            "actual": 3.175,
+            "passed": true
+          },
+          {
+            "description": "exact inverse conversion; exercise only",
+            "input": {
+              "mm": 3.175
+            },
+            "expected": 0.125,
+            "actual": 0.125,
+            "passed": true
+          },
+          {
+            "description": "malformed input",
+            "input": {
+              "inputType": "list"
+            },
+            "expected": "hold",
+            "actual": "hold",
+            "passed": true
+          }
+        ],
+        "executedChecks": {
+          "count": 36,
+          "passed": 36,
+          "method": "Python Fraction and explicit conservative source-specific intake screen; original synthetic scenario checks, not app or qualification calculations."
+        },
+        "currentMainHistoryRetained": {
+          "verifiedOn": "2026-12-09",
+          "readiness": "Historical evidence only; do not use for automatic setpoints or qualification."
+        }
+      },
+      "priorMainRecordStatus20261228T06": {
+        "verifiedOn": "2026-12-09",
+        "readiness": "Historical evidence only; do not use for automatic setpoints or qualification."
+      },
+      "passElectricalAttributionReview20261228T06": {
+        "roadmapId": "P2-W-04 / P2-W-08",
+        "verifiedOn": "2026-12-28",
+        "accessedOn": "2026-12-28",
+        "topicFamily": "Morning depth: pass-specific electrical and travel evidence in a historical linked WPS/PQR",
+        "question": "Can an aggregate 1-Cap PQR travel range or WFS establish the numeric fields of a particular root or subsequent WPS pass?",
+        "finding": "No. Historical WPS p8 gives different travel intervals by stage, while PQR p11 prints a single aggregate 1-Cap row and points to an unprovided pass attachment. A 15 in/min example is within the PQR aggregate and the later WPS row but above the published root interval. This is a documentary screen, not a qualification judgment or a production prescription.",
+        "verificationStatus": "Source-checked row identity and independently validated documentary arithmetic; source pass attachment and exact job edition unresolved.",
+        "sources": [
+          {
+            "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=8",
+            "edition": "NASA John C. Stennis Space Center SSTD-8070-0137-WELD Rev B, effective 2024-10-07, 13 PDF pages; attachment 8.1 WPS NASA-A36-FCAW-AWS Rev B dated 2024-09-26",
+            "section": "p8 Welding Procedure rows, p9 Notes C/D/F/G; p10 Appendix attachment drawing, not pass log",
+            "access": "Original publisher PDF HTTP 200, 13 pages, SHA256 c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd; actual pp8–9 rendered and visually checked. Existing p10 drawing evidence retained."
+          },
+          {
+            "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=11",
+            "edition": "Same PDF attachment 8.2 PQR NASA-A36-FCAW(A) Rev 0 dated 2014-02-03, printed AWS D1.1:2010",
+            "section": "p11 Electrical Characteristics and Welding Procedure 1-Cap row, Notes referral to test-recorded passes; pp12–13 test results/certificate, not pass log",
+            "access": "Actual pp11–13 rendered and visually checked. Source contents p3 lists attachments 8.1, 8.2, 8.3. No individual recorded-pass attachment retrieved in this 13-page PDF. Seek issuer packet/attachment, not interpolation."
+          },
+          {
+            "sourceUrl": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0137-WELD",
+            "edition": "Catalog accessed Dec 28, still lists Rev A dated 2019-07-01",
+            "section": "Document Identifiers and Scope",
+            "access": "Original catalog opened; conflicts with Rev B file/legacy scope retained. Controlled job edition and current acceptance basis unknown."
+          },
+          {
+            "sourceUrl": "https://www.nist.gov/system/files/documents/2019/12/17/2020-NIST-HB130-Final.pdf#page=104",
+            "edition": "NIST Handbook 130 (2020)",
+            "section": "UPLR Appendix A, length conversions, 1 in = 2.54 cm",
+            "access": "Official full PDF indexed table read; exact inch conversion only."
+          },
+          {
+            "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/hb/2026/NIST.HB.44-2026.pdf",
+            "edition": "NIST Handbook 44 (2026)",
+            "section": "Appendix C, Unit of Time table, 1 min = 60 s",
+            "access": "Official indexed table read; time definition only."
+          }
+        ],
+        "wpsHistoricalRows": [
+          {
+            "rowId": "nasa-a36-wps-revb-p8-root",
+            "stage": "root",
+            "type": "published WPS documentary interval, not correlated settings",
+            "volts": [
+              24.5,
+              30
+            ],
+            "travelInPerMin": [
+              5,
+              12
+            ],
+            "ampFieldPrinted": "N/A",
+            "actualAmps": null,
+            "wireFeedInPerMin": null,
+            "maximumHeatInputFieldPrinted": "N/A",
+            "actualHeatInput": null
+          },
+          {
+            "rowId": "nasa-a36-wps-revb-p8-layer2-cap",
+            "stage": "layer-2-through-cap",
+            "type": "published WPS documentary interval, not correlated settings",
+            "volts": [
+              24.5,
+              30
+            ],
+            "travelInPerMin": [
+              8,
+              20
+            ],
+            "ampFieldPrinted": "N/A",
+            "actualAmps": null,
+            "wireFeedInPerMin": null,
+            "maximumHeatInputFieldPrinted": "N/A",
+            "actualHeatInput": null
+          }
+        ],
+        "sharedWpsConditions": {
+          "process": "semi-automatic FCAW",
+          "nominalWireDiameterInPrinted": [
+            0.045,
+            0.052
+          ],
+          "wireClassPrinted": "E71T1 per Note D; exact adopted classification edition unverified",
+          "polarity": "DCEP",
+          "powerSource": "CV as Note F",
+          "gas": "75% Ar / 25% CO2",
+          "gasFlowCfh": [
+            30,
+            60
+          ],
+          "ctwdIn": [
+            0.5,
+            1
+          ],
+          "position": "only flat 1G or 1F per Note G",
+          "scope": "NASA SSC structural Group I/II carbon steel; exact job approval and applicability not established; previous backing, thermal, diameter and nonpressure holds retained."
+        },
+        "pqrAggregate": {
+          "rowId": "nasa-a36-pqr-rev0-p11-1-cap",
+          "stagesPrinted": "1-Cap",
+          "base": "ASTM A36 1.250 in coupon",
+          "position": "1G",
+          "process": "semi-automatic FCAW",
+          "wireClass": "E71T-1M",
+          "diameterIn": 0.052,
+          "polarity": "DCEP",
+          "powerSource": "CV",
+          "gas": "75% Ar / 25% CO2",
+          "gasFlowCfh": 40,
+          "ctwdIn": 0.75,
+          "wireFeedInPerMin": [
+            155,
+            275
+          ],
+          "volts": [
+            24.5,
+            30
+          ],
+          "travelInPerMin": [
+            8,
+            15
+          ],
+          "amperageA": null,
+          "pairedPassPoints": [],
+          "individualPassLog": null,
+          "note": "The current heading contains WFS units (IPM) rather than measured amperes. Do not transform these WFS endpoints to amperage, treat any combination as an actual pair, assign aggregate extrema to root/fill/cap, infer waveform or calculate actual heat input. The specific referenced pass attachment remains missing."
+        },
+        "fieldLead": {
+          "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=26799",
+          "author": "Brandon Ruot",
+          "date": "2010-12-04",
+          "reported": "Contributor described confusion about whether aggregate coupon electrical extrema could be used on any of ten passes when their employer WPS had layer-specific electrical entries. Their case was an ASME IX FCAW procedure, not this AWS structural NASA record.",
+          "use": "Motivates separate source/stage attribution only; no forum code interpretation or numerical settings transferred. Secondary discovery lead https://app.aws.org/forum/topic_show.pl?tid=25568 failed direct open (Internal Error: URL not accessible via this tool); accessible original thread used instead."
+        },
+        "independentMethod": {
+          "variables": "L = hypothetical weld-path length in inches or mm, t = positive arc-on seconds, v = calculated average travel in in/min; v=60 L_in/t; t=60 L_in/v. Exact conversion L_in=L_mm/25.4. Known stages identified from controlled document before checking independent numeric range. No time forecast across passes or actual weld length inferred.",
+          "example": "Hypothetical 12 in (304.8 mm) in 48 arc-on seconds = 15 in/min (381 mm/min). Against p8 root 5–12: above printed interval; against p8 layer 2–cap 8–20: inside this numeric field only. PQR aggregate 8–15 is not a root criterion. At 12 in and printed range endpoints root theoretical 60–144 s; later 36–90 s. PQR aggregate arithmetic 48–90 s is not actual PQR time. Direct exact endpoints before rounding. No actual current, arc energy or heat input calculated.",
+          "fixtureScope": "Synthetic field matching, no proposed operating setting. WPS source, revision, defined stage and explicit quantity/unit required. Reject aggregate-only stage, mislabeled wire-feed as travel, missing or malformed inputs, unknown/mismatched source. A known deviation is documentary only; inside interval is not acceptance or qualification."
+        },
+        "intakeChecklist": [
+          "Identify authorized WPS document/revision and specific pass stage before entering actual travel or voltage. Keep planned WPS interval and observed PQR/job values separate.",
+          "Record actual pass ID, filler identity/diameter, gas, polarity, power mode, measured voltage/current/WFS and travel with units and evidence; preserve raw and calculated averages separately with arc-on start/stop and actual path source. Missing current or attachment remains unknown; N/A printed field is not zero, unlimited, a waiver or a substitute for job review.",
+          "Record whether individual values were contemporaneous paired measurements; do not pair endpoints or fabricate amperes from WFS. If no stage-level records, show aggregate reference only and hold pass-dependent use. Retain the current edition and all existing joint, temperature, certificate and scope holds."
+        ],
+        "workedTests": [
+          {
+            "input": "recorded WPS root travel independently transcribed",
+            "expected": "(5, 12)",
+            "actual": "(5, 12)",
+            "passed": true
+          },
+          {
+            "input": "recorded WPS later travel independently transcribed",
+            "expected": "(8, 20)",
+            "actual": "(8, 20)",
+            "passed": true
+          },
+          {
+            "input": "recorded PQR aggregate travel independently transcribed",
+            "expected": "(8, 15)",
+            "actual": "(8, 15)",
+            "passed": true
+          },
+          {
+            "input": "recorded PQR aggregate WFS independently transcribed",
+            "expected": "(155, 275)",
+            "actual": "(155, 275)",
+            "passed": true
+          },
+          {
+            "input": "root printed voltage transcription",
+            "expected": "(Fraction(49, 2), Fraction(30, 1))",
+            "actual": "(Fraction(49, 2), Fraction(30, 1))",
+            "passed": true
+          },
+          {
+            "input": "PQR aggregate overlap with root in/min",
+            "expected": "(8, 12)",
+            "actual": "(Fraction(8, 1), Fraction(12, 1))",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in root at printed endpoints; fastest/slowest seconds",
+            "expected": "(60, 144)",
+            "actual": "(Fraction(60, 1), Fraction(144, 1))",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap printed voltage transcription",
+            "expected": "(Fraction(49, 2), Fraction(30, 1))",
+            "actual": "(Fraction(49, 2), Fraction(30, 1))",
+            "passed": true
+          },
+          {
+            "input": "PQR aggregate overlap with layer-2-through-cap in/min",
+            "expected": "(8, 15)",
+            "actual": "(Fraction(8, 1), Fraction(15, 1))",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in layer-2-through-cap at printed endpoints; fastest/slowest seconds",
+            "expected": "(36, 90)",
+            "actual": "(Fraction(36, 1), Fraction(90, 1))",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in PQR aggregate extremes; NOT actual pass times",
+            "expected": "(48, 90)",
+            "actual": "(Fraction(48, 1), Fraction(90, 1))",
+            "passed": true
+          },
+          {
+            "input": "exact length 12 in in mm",
+            "expected": "1524/5",
+            "actual": "1524/5",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 48 s, in/min",
+            "expected": "15",
+            "actual": "15",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 304.8 mm in 48 s, same result in/min",
+            "expected": "15",
+            "actual": "15",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 60 s",
+            "expected": "12",
+            "actual": "12",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 90 s",
+            "expected": "8",
+            "actual": "8",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 144 s",
+            "expected": "5",
+            "actual": "5",
+            "passed": true
+          },
+          {
+            "input": "hypothetical 12 in in 36 s",
+            "expected": "20",
+            "actual": "20",
+            "passed": true
+          },
+          {
+            "input": "zero time",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "negative length",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "invalid length label",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "boolean time",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "unknown actual path length",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 5 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 12 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 4.999 in/min",
+            "expected": "below printed interval",
+            "actual": "below printed interval",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 12.001 in/min",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 15 in/min",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 15 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 5 in/min",
+            "expected": "below printed interval",
+            "actual": "below printed interval",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 8 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 20 in/min",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "layer-2-through-cap synthetic 20.001 in/min",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "unknown synthetic 10 in/min",
+            "expected": "hold pass attribution",
+            "actual": "hold pass attribution",
+            "passed": true
+          },
+          {
+            "input": "1-Cap synthetic 10 in/min",
+            "expected": "hold pass attribution",
+            "actual": "hold pass attribution",
+            "passed": true
+          },
+          {
+            "input": "root synthetic None in/min",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "root synthetic 0 in/min",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "root synthetic True in/min",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "root synthetic NaN in/min",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "381 mm/min = 15 ipm root",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "304.8 mm/min = 12 ipm root exactly",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "304.81 mm/min root, no premature rounding",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "203.2 mm/min = 8 ipm later",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "unitless 10 rejected",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "PQR aggregate substituted for WPS stage",
+            "expected": "hold source basis",
+            "actual": "hold source basis",
+            "passed": true
+          },
+          {
+            "input": "unknown controlled revision",
+            "expected": "hold source basis",
+            "actual": "hold source basis",
+            "passed": true
+          },
+          {
+            "input": "root 24.5 V numeric field check",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "later 30 V numeric field check",
+            "expected": "inside printed interval only",
+            "actual": "inside printed interval only",
+            "passed": true
+          },
+          {
+            "input": "root 30.01 V above printed",
+            "expected": "above printed interval",
+            "actual": "above printed interval",
+            "passed": true
+          },
+          {
+            "input": "root 155 entered as travel from aggregate WFS not valid unit",
+            "expected": "hold missing or invalid measured value/unit",
+            "actual": "hold missing or invalid measured value/unit",
+            "passed": true
+          },
+          {
+            "input": "PQR WFS not WPS amperes",
+            "expected": "hold no numerical WPS row",
+            "actual": "hold no numerical WPS row",
+            "passed": true
+          },
+          {
+            "input": "no numerical WPS WFS field",
+            "expected": "hold no numerical WPS row",
+            "actual": "hold no numerical WPS row",
+            "passed": true
+          },
+          {
+            "input": "no numeric WPS max heat input",
+            "expected": "hold no numerical WPS row",
+            "actual": "hold no numerical WPS row",
+            "passed": true
+          },
+          {
+            "input": "prior PQR record has no numeric amperage field",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "input": "same source PDF as retained Dec 15 review",
+            "expected": "c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd",
+            "actual": "c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd",
+            "passed": true
+          }
+        ],
+        "readiness": "Research reference only. Future Welding Procedures pass editor may show two source-specific documentary rows separately and a separate PQR aggregate read-only card with unknowns; preserve pass and job identity, saved actuals and holds, reject cross-stage/range/source substitutions, phone offline verification before any live publication. Do not auto-fill settings, override authorized WPS, qualify WPS/WPQ or claim AWS/ASME code ranges.",
+        "reuse": "Source links only; original analysis and fixtures, no embedded image, drawing, signature or form reproduction."
+      },
+      "inspectionClassEvidenceReview20261228T18": {
+        "roadmapId": "P2-W-08",
+        "verifiedOn": "2026-12-28",
+        "accessedOn": "2026-12-28",
+        "topicFamily": "Breadth: production examination class and per-weld evidence, distinct from morning aggregate-pass electrical/travel screening.",
+        "fieldQuestion": "For a non-pressure-containing shoe or doubler directly welded onto a fluid-service pipe, does a structural procedure or passing coupon certificate determine the production inspection class?",
+        "finding": "No. In the inspected Stennis documents, the procedure scope and inspection assignment are distinct. SSTD-8070-0137-WELD Rev B section 2(b) describes certain exterior non-pressure-containing attachments; section 5(e) points to SSTD-8070-0013-WELD. In its Rev D section 14, an attachment in direct contact with a pipe or vessel follows the host weld inspection class. Section 5(a) requires class evidence from job drawings or other documentation. Missing or conflicting class/edition evidence is a hold, not automatic Class IV. These are SSC-specific references, not a general industry rule or transferable WPS.",
+        "sources": [
+          {
+            "publisher": "NASA John C. Stennis Space Center",
+            "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=4",
+            "edition": "SSTD-8070-0137-WELD Rev B effective 2024-10-07; 13 pages",
+            "section": "p4 §§2(b),3; p5 §§5(d)-(f),6; p10 WPS attachment #1",
+            "access": "Original publisher PDF HTTP success, 13 pages, SHA256 c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd; actual sheets 4,5,10 rendered and examined. Link only."
+          },
+          {
+            "publisher": "NASA John C. Stennis Space Center",
+            "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0013-WELD_Basic.pdf?did=106044&rhid=1000&type=released",
+            "edition": "Classes of Welding Inspection, SSTD-8070-0013-WELD Rev D, page header effective 2025-08-31, 29 pages; cover issue dated 2025-09-24 distinct",
+            "section": "pp1,7 (§5(a,b,d,f)),27 (§11(a,b)),28 (§13,14); p29 §16 read as text",
+            "access": "Original publisher PDF HTTP success, 29 pages, SHA256 08b30b599e62ecf3637034bdd44d7a60697a447bd8b09ec6be5855d4a26b1a7d; actual pp1,7,27,28 rendered and examined. No signature or form reproduced."
+          },
+          {
+            "publisher": "NASA Technical Standards System",
+            "sourceUrl": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0013-WELD",
+            "edition": "Catalog version B change 0 dated 2020-09-18, marked active on access 2026-12-28",
+            "section": "Document identifiers, scope, document access and remote link",
+            "access": "HTML retrieved; public internet access indicated. Catalog version B differs from original publisher PDF D: retain both; controlled job edition remains unconfirmed."
+          }
+        ],
+        "drawingEvidence": {
+          "publisher": "NASA SSC, WPS attachment drawing attributed on sheet to Inspection Specialists Inc.",
+          "sourceUrl": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=10",
+          "designation": "WPS NASA-A36-FCAW-AWS Rev B dated 2024-09-26, attachment #1, PDF/printed p10 of 13 (WPS sheet 3 of 3)",
+          "drawingNumber": null,
+          "units": [
+            "in",
+            "degrees"
+          ],
+          "applicability": "Historical backed groove WPS preparation detail, not job support installation or inspection drawing. Previously established geometry and limits remain unchanged.",
+          "missingEvidence": "No job weld mark, host pipe/vessel class, job inspection-class assignment, production weld length or inspection plan on this detail. No job coverage or class can be calculated from it.",
+          "reuse": "Link only; no drawn geometry or page image republished; reuse permission for embedded third-party drawing unverified."
+        },
+        "sourceInterpretation": {
+          "separateTracks": "Retain controlled WPS/PQR and applicable welder records; direct-contact attachment and host class evidence; separately retain code of construction edition and inspection plan. A historical coupon RT/MT/VT result does not satisfy an identified production weld record.",
+          "classIV": "For a job actually confirmed as SSC Class IV under this edition, section 11(a)(1) sets complete visual examination of every weld within its applicable examination extent. Subsection (a)(2) ties visual acceptance to the AWS structural construction edition/addenda. Subsection (b) allows design engineer direction for NDE and cites applicable latest AWS structural NDE acceptance and Section V method/examiner requirements. Do not collapse these edition tracks or invent NDE extent or acceptance dimensions. Actual AWS and Section V normative clauses/editions not verified here; seek approved inspection plan, licensed governing references and responsible reviewer.",
+          "duringWelding": "Rev D section 13 calls for interpass visual checks and defect removal before the next pass, with complete welder verification and QA sampling; keep these separate from final examination report. No repair technique, accept/reject threshold or permission to proceed inferred.",
+          "limits": "Scope restricted to SSC site standard referenced by historical structural FCAW record. Directness and host class must be documented; a fillet label, parent pressure service, geometry or PQR certificate is insufficient. Do not infer class for indirect welds; use their own controlled drawing. No equivalence between IIA and IIIA, no qualification or approval claim. Catalog versus PDF revision conflict prevents current job authorization; historic PQR AWS D1.1:2010 is not the job construction edition."
+        },
+        "forumObservation": {
+          "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=24223",
+          "locator": "Visual inspection procedure; mtam Feb 13 2010 16:36 and reply 18:26; contributor 803056 Feb 13 2010 22:56",
+          "reported": "Opening contributor asked whether visual inspection amounts to looking at a weld; later reported welds with substantial visible reinforcement had been accepted. Another contributor described pre-, during- and post-weld checks. These are reported discussion, not verified job conditions or acceptance limits.",
+          "independentCheck": "NASA Rev D §§11,13 specifically differentiate examination extent, applicable acceptance basis and interpass checks. Original training count demonstrates why recording reports alone does not establish weld coverage; no forum numeric limitation imported."
+        },
+        "originalFieldChecklist": [
+          "Resolve the site and contract applicability, drawing/weld mark, controlled WPS revision and supporting evidence; resolve the inspection standard edition with the issuing organization.",
+          "For a direct attachment, identify the host pipe/vessel and both documented class labels before routing. Different or missing labels require resolution; do not substitute a structural WPS label.",
+          "Separate planned weld ID and final full-scope VT evidence from interim pass checks, additional NDE requested by design, and unresolved indications or repair/retest disposition. Retain report ID, examination date, extent, method and governing edition; no inferred acceptance.",
+          "Track the full population of planned weld marks; credit each matching fully examined weld once. Keep incomplete, conflicting, rejected and unplanned welds visible. A completed count is not approval or acceptance."
+        ],
+        "calculation": {
+          "formula": "Training-only documented full-scope VT coverage in percent = 100 × distinct planned weld IDs with matching full-scope examination evidence / distinct planned weld IDs, provided plan and records are identifiable. Count rejects as examined only when complete and unambiguous; retain reported rejection separately. Never count duplicate rows twice, unrelated coupon records, partial scope or other methods.",
+          "workedExample": "Five planned IDs W1-W5; four unique matching full-scope VT records plus repeated W1 gives 4/5=80%, W5 missing. A matching W5 record completes coverage 5/5=100%; a rejected but fully examined W5 remains rejected, not acceptance. Synthetic IDs and counts, not actual SSC data. No percent for empty or ambiguous population.",
+          "units": "weld count, percent; no dimension or threshold inferred beyond the source Class IV examination extent."
+        },
+        "independentCheck": {
+          "command": "python3 /tmp/nasa-inspection-class-18.py",
+          "method": "Executable documentary routing fixtures and exact Fraction-based coverage calculation; expected/actual results asserted. Source-verified class/attachment facts and original training evidence, not app tests or an authorization algorithm.",
+          "count": 32,
+          "result": "PASS"
+        },
+        "workedTests": [
+          {
+            "description": "ordinary class IV documented",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": false,
+              "drawingClass": "IV",
+              "hostClass": null,
+              "pressureRetaining": false
+            },
+            "expected": "documentary class match only: IV",
+            "actual": "documentary class match only: IV",
+            "passed": true
+          },
+          {
+            "description": "direct exterior support on documented IIA host, same class",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": true,
+              "drawingClass": "IIA",
+              "hostClass": "IIA",
+              "pressureRetaining": false
+            },
+            "expected": "documentary class match only: IIA",
+            "actual": "documentary class match only: IIA",
+            "passed": true
+          },
+          {
+            "description": "direct exterior support labeled IV on IIA host",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": true,
+              "drawingClass": "IV",
+              "hostClass": "IIA",
+              "pressureRetaining": false
+            },
+            "expected": "conflicting host/attachment class",
+            "actual": "conflicting host/attachment class",
+            "passed": true
+          },
+          {
+            "description": "pressure-retaining weld labeled IV",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": false,
+              "drawingClass": "IV",
+              "hostClass": null,
+              "pressureRetaining": true
+            },
+            "expected": "conflicting pressure class",
+            "actual": "conflicting pressure class",
+            "passed": true
+          },
+          {
+            "description": "pressure-retaining weld labeled V",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": false,
+              "drawingClass": "V",
+              "hostClass": null,
+              "pressureRetaining": true
+            },
+            "expected": "conflicting pressure class",
+            "actual": "conflicting pressure class",
+            "passed": true
+          },
+          {
+            "description": "direct support lacking host class",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": true,
+              "drawingClass": "IV",
+              "hostClass": null,
+              "pressureRetaining": false
+            },
+            "expected": "hold host class",
+            "actual": "hold host class",
+            "passed": true
+          },
+          {
+            "description": "direct support host known but attachment documentation missing",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": true,
+              "drawingClass": null,
+              "hostClass": "IIA",
+              "pressureRetaining": false
+            },
+            "expected": "hold drawing class",
+            "actual": "hold drawing class",
+            "passed": true
+          },
+          {
+            "description": "unknown direct-contact status",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": null,
+              "drawingClass": "IV",
+              "hostClass": "IIA",
+              "pressureRetaining": false
+            },
+            "expected": "hold weld/contact scope",
+            "actual": "hold weld/contact scope",
+            "passed": true
+          },
+          {
+            "description": "unknown pressure-retaining status",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": false,
+              "drawingClass": "IV",
+              "hostClass": null,
+              "pressureRetaining": null
+            },
+            "expected": "hold weld/contact scope",
+            "actual": "hold weld/contact scope",
+            "passed": true
+          },
+          {
+            "description": "class unrecognized",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": false,
+              "drawingClass": "4",
+              "hostClass": null,
+              "pressureRetaining": false
+            },
+            "expected": "hold drawing class",
+            "actual": "hold drawing class",
+            "passed": true
+          },
+          {
+            "description": "class malformed list",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": false,
+              "drawingClass": [
+                "IV"
+              ],
+              "hostClass": null,
+              "pressureRetaining": false
+            },
+            "expected": "hold drawing class",
+            "actual": "hold drawing class",
+            "passed": true
+          },
+          {
+            "description": "other employer or site",
+            "input": {
+              "SSC": false,
+              "editionResolved": true,
+              "directToPipeOrVessel": false,
+              "drawingClass": "IV",
+              "hostClass": null,
+              "pressureRetaining": false
+            },
+            "expected": "outside or unknown SSC scope",
+            "actual": "outside or unknown SSC scope",
+            "passed": true
+          },
+          {
+            "description": "site unconfirmed",
+            "input": {
+              "SSC": null,
+              "editionResolved": true,
+              "directToPipeOrVessel": false,
+              "drawingClass": "IV",
+              "hostClass": null,
+              "pressureRetaining": false
+            },
+            "expected": "outside or unknown SSC scope",
+            "actual": "outside or unknown SSC scope",
+            "passed": true
+          },
+          {
+            "description": "catalog vs PDF edition unresolved",
+            "input": {
+              "SSC": true,
+              "editionResolved": false,
+              "directToPipeOrVessel": true,
+              "drawingClass": "IIA",
+              "hostClass": "IIA",
+              "pressureRetaining": false
+            },
+            "expected": "hold edition",
+            "actual": "hold edition",
+            "passed": true
+          },
+          {
+            "description": "indirect attachment to shoe not host pipe, class from own drawing",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": false,
+              "drawingClass": "IV",
+              "hostClass": "IIA",
+              "pressureRetaining": false
+            },
+            "expected": "documentary class match only: IV",
+            "actual": "documentary class match only: IV",
+            "passed": true
+          },
+          {
+            "description": "class IIIA retained as distinct label, no class IIA inference",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": true,
+              "drawingClass": "IIIA",
+              "hostClass": "IIIA",
+              "pressureRetaining": false
+            },
+            "expected": "documentary class match only: IIIA",
+            "actual": "documentary class match only: IIIA",
+            "passed": true
+          },
+          {
+            "description": "host IIIA not interchangeable with IIA",
+            "input": {
+              "SSC": true,
+              "editionResolved": true,
+              "directToPipeOrVessel": true,
+              "drawingClass": "IIA",
+              "hostClass": "IIIA",
+              "pressureRetaining": false
+            },
+            "expected": "conflicting host/attachment class",
+            "actual": "conflicting host/attachment class",
+            "passed": true
+          },
+          {
+            "description": "4 of 5 planned welds documented = 80%; duplicate does not count",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "full-scope row for remaining weld gives 100% coverage, not acceptance",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W5",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 5,
+              "total": 5,
+              "percent": "100",
+              "missing": [],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 5,
+              "total": 5,
+              "percent": "100",
+              "missing": [],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "partial visual scope cannot close weld",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W5",
+                  "report": "VT-01",
+                  "scope": "partial",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "coupon report cannot satisfy production weld",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W5",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "historical PQR",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "missing report identifier does not close weld",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W5",
+                  "report": "",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "other NDE report is not visual record",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W5",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "RT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "known rejected weld may be fully examined, not accepted",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W5",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported reject",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 5,
+              "total": 5,
+              "percent": "100",
+              "missing": [],
+              "conflicts": [],
+              "reportedRejects": [
+                "W5"
+              ],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 5,
+              "total": 5,
+              "percent": "100",
+              "missing": [],
+              "conflicts": [],
+              "reportedRejects": [
+                "W5"
+              ],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "contradictory complete reports for same weld held",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported reject",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W5",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [],
+              "conflicts": [
+                "W4"
+              ],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [],
+              "conflicts": [
+                "W4"
+              ],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "unplanned weld not added silently to denominator or credited",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W6",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [
+                "W6"
+              ],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [
+                "W6"
+              ],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "no exact drawing weld IDs, no coverage percent",
+            "input": {
+              "plannedWeldIds": [],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": "hold plan",
+            "actual": "hold plan",
+            "passed": true
+          },
+          {
+            "description": "duplicate plan ID held before counting",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W1"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": "hold plan",
+            "actual": "hold plan",
+            "passed": true
+          },
+          {
+            "description": "malformed report payload withheld",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": null
+            },
+            "expected": "hold report data",
+            "actual": "hold report data",
+            "passed": true
+          },
+          {
+            "description": "malformed unknown weld ID withheld",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": null,
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": "hold report data",
+            "actual": "hold report data",
+            "passed": true
+          },
+          {
+            "description": "unknown disposition does not establish completed record",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3",
+                "W4",
+                "W5"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W3",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W4",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W5",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "unknown",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 4,
+              "total": 5,
+              "percent": "80",
+              "missing": [
+                "W5"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          },
+          {
+            "description": "exact fraction for 2/3, no premature rounding",
+            "input": {
+              "plannedWeldIds": [
+                "W1",
+                "W2",
+                "W3"
+              ],
+              "reports": [
+                {
+                  "weld": "W1",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                },
+                {
+                  "weld": "W2",
+                  "report": "VT-01",
+                  "scope": "full",
+                  "result": "reported acceptable",
+                  "basis": "matching controlled job evidence",
+                  "method": "VT"
+                }
+              ]
+            },
+            "expected": {
+              "count": 2,
+              "total": 3,
+              "percent": "200/3",
+              "missing": [
+                "W3"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "actual": {
+              "count": 2,
+              "total": 3,
+              "percent": "200/3",
+              "missing": [
+                "W3"
+              ],
+              "conflicts": [],
+              "reportedRejects": [],
+              "unplanned": [],
+              "acceptance": "not determined"
+            },
+            "passed": true
+          }
+        ],
+        "intendedConsumer": "Research-only historical Procedures evidence card / future linked WPS/PQR/WPQ and inspection report references. Integration may publish original checklist with source and edition conflict; no live consumer, automatic class assignment, acceptance rule, repair permission, WPS evaluation or job approval. Test offline record association, duplicate/rejected/missing report handling and preservation if implemented."
+      }
     },
     {
       "id": "ua-86-member-test-gtaw-fcaw-202408",
