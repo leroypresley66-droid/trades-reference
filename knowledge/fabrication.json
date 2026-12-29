@@ -12766,6 +12766,668 @@
       }
     },
     {
+      "id": "velan-cryo-2019-nps2-cl800-sw-valve-tip-datum",
+      "roadmapId": "P3-F-06",
+      "type": "Manufacturer dimension drawing and original socket insertion training check",
+      "sourceUrl": "https://velan.com/wp-content/uploads/2024/09/VEL-CRYO-2001a.pdf#page=20",
+      "section": "Printed p. 19 (PDF p. 20 of 27), upper dimensioned section and table headed BOLTED COVER PISTON AND BALL CHECK DIMENSIONS AND WEIGHTS, NPS 2 / DN 50, Class 800 column B and socket depth L; printed p. 18 forged check valve identification; back cover publication mark.",
+      "edition": "Velan Inc. cryogenic valve catalog VEL-CRYO-2001a, copyright 2019; no separate drawing number, revision date or individual sheet identifier printed on inspected dimension page. Upload URL path 2024/09 is not edition date.",
+      "verifiedOn": "2026-12-27",
+      "accessedOn": "2026-12-27",
+      "verificationStatus": "independently validated",
+      "applicability": "Only the catalog-listed forged bolted-cover piston and ball check valve, NPS 2 (DN 50 nominal), Class 800, socket-weld ends. Do not substitute the separate swing-check table, butt-weld, threaded or flanged ends, other classes/sizes, or other brands. General catalog, not an order-certified drawing or as-built measurement.",
+      "units": {
+        "size": "NPS / DN nominal designations, not unit conversions",
+        "axialDimensions": "in / mm; choose one consistent basis",
+        "trainingGap": "in, axial shoulder-to-pipe-tip clearance, not diametral or radial clearance",
+        "tape": "nearest 1/16 in display only"
+      },
+      "sourceDrawing": {
+        "publisher": "Velan Inc.",
+        "catalogNumber": "VEL-CRYO-2001a",
+        "copyrightYear": 2019,
+        "drawingNumber": null,
+        "revisionDate": null,
+        "sheet": "printed 19 / PDF 20 of 27",
+        "actualAccess": "Official publisher PDF opened; rasterized actual printed pages 18 and 19 and back cover (PDF 19, 20, 27) visually inspected 2026-12-27. Dimension B spans outside end planes; L is axial distance from outer socket mouth to internal shoulder. No spool BOM shown or inferred.",
+        "reuse": "Back cover identifies proprietary copyrighted content and prohibits unauthorized reproduction; catalog general information only. Link only; no publisher artwork, table or drawing reproduced; selected original factual dimensional inputs and original geometry check only."
+      },
+      "dimensions": {
+        "nps": "2",
+        "dn": 50,
+        "pressureClass": 800,
+        "connection": "SW",
+        "nominalBodyEndToEndBIn": 8.0,
+        "publishedBmm": 203,
+        "nominalSocketDepthLIn": 0.63,
+        "publishedLmm": 16,
+        "endAPerEndMeasuredDepth": null,
+        "endBPerEndMeasuredDepth": null,
+        "approvedGapA": null,
+        "approvedGapB": null,
+        "certifiedDrawingNumber": null,
+        "tolerance": null,
+        "valveMouthStation": null
+      },
+      "fieldQuestion": "For a socket-weld check valve, is its outside end-to-end catalog length the same as the axial distance between the two pipe cut tips after insertions and independently specified root clearances?",
+      "evidence": "No. End-to-end B measures valve mouth planes; the pipe tips are inside the sockets. Measure the two socket depths separately on the accepted component; record the required axial shoulder clearances for the approved job separately. A catalog nominal socket depth is not proof of both as-built depths. The designation and dimensions are a source-linked lookup; the calculation is independent axial geometry, not a published Velan fabrication instruction.",
+      "originalMeasurementSketch": {
+        "description": "Original schematic in words: End A mouth is station 0; A cut tip is to its right by iA; A shoulder is farther right by gA. End B mouth is station B; B cut tip is to its left by iB; B shoulder is farther left by gB. Both depth measurements start at their own mouth and point inward. Tip stations are iA and B-iB. The distance between the two mouth planes is not the distance between the cut tips.",
+        "notToScale": true
+      },
+      "formula": {
+        "insertionA": "iA = dA - gA",
+        "insertionB": "iB = dB - gB",
+        "tipSeparation": "T = B - iA - iB",
+        "totalPipeCuts": "C_A + C_B = P - T, only for collinear straight arrangement with outer span P measured from the external pipe cut tips and no unaccounted components/allowances",
+        "assumptions": "Known actual mouth planes, axial depths, approved nonnegative clearances with positive insertion at each end, positive remaining tip span, same units. Individual cut lengths require known valve station and external endpoint datums."
+      },
+      "trainingExample": {
+        "classification": "Original hypothetical training dimensions, not field-measured or prescribed weld gaps.",
+        "bodyIn": 8.0,
+        "assumedIndependentDepthAIn": 0.63,
+        "assumedIndependentDepthBIn": 0.63,
+        "illustrativeClearanceAIn": 0.0625,
+        "illustrativeClearanceBIn": 0.09375,
+        "insertionAIn": 0.5675,
+        "insertionBIn": 0.53625,
+        "tipSeparationExactArithmeticIn": 6.89625,
+        "tipSeparationTapeNearestSixteenth": "6 7/8 in",
+        "outerSpanIn": 24,
+        "combinedPipeCutsIn": 17.10375,
+        "individualCutAIn": null,
+        "individualCutBIn": null,
+        "productionCutApproved": false
+      },
+      "communityLead": {
+        "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=37003",
+        "section": "AWS forum, 2017-12-30 opening post and reply 803056; original poster follow-up 2018-01-03",
+        "observation": "The poster described a fit-up gap with unclear datum. A respondent asked whether it was radial/diametral clearance or the pipe-tip-to-shoulder distance. The poster later reported that incorrect-size parts had been delivered. This is a reported field scenario, not independently established hardware facts. It motivates separate axial datum and component identity checks; no forum code value is adopted."
+      },
+      "supplementalSources": [
+        {
+          "sourceUrl": "https://www.nist.gov/document/appb-19-hb44-finalpdf#page=10",
+          "edition": "NIST Handbook 44, 2019",
+          "section": "Appendix B, section 3.1 Standards of Length",
+          "finding": "1 in = 25.4 mm exactly; source reopened and section read. Convert one consistent basis and do not treat catalog rounded metric numbers as exact equivalents."
+        }
+      ],
+      "sourceConflicts": [
+        {
+          "section": "Printed p. 19, same upper table, NPS 2 flanged face-to-face Class 1500, separate from selected SW geometry",
+          "printedIn": 14.5,
+          "printedMm": 268,
+          "calculatedMm": 368.3,
+          "status": "unresolved; retained as source conflict, excluded from calculation and any guidance; ask manufacturer for current certified dimensions"
+        }
+      ],
+      "fieldChecklist": [
+        "Confirm actual manufacturer, model, tag/size/class/end connection and approved installation drawing before using any reference dimensions.",
+        "Locate and measure both mouth planes, both axial socket depths and approved per-end shoulder clearances; distinguish axial clearance from radial/diametral fit. Confirm component and pipe dimensions separately.",
+        "Mark the two pipe tip stations using the individual end insertions. Retain the exact arithmetic separately from the rounded tape display.",
+        "If determining two pipe cuts, obtain both exterior endpoints and valve station; account separately for other joints, fit-up allowances, tolerances and any specified weld shrinkage. Hold individual cut and production release when any required datum is missing. Retain approved drawing, tag/product identity, measured end depths, marked datums, approved gap instructions and reviewed cut calculation."
+      ],
+      "limitations": "Catalog dimensional reference only; no qualification, minimum socket clearance, tolerance, material suitability, pressure-temperature approval or installation approval established. The illustrative gaps and depths are not code or manufacturer settings; verify job-specific values and current certified order drawing. No actual spool sheet/BOM, measured valve, valve location or production cut approval. Catalog adjacent flanged column conflict excluded. No thermal or weld shrinkage inference.",
+      "readiness": "Independent arithmetic training/evidence handoff only. Integration to verify source scope and matching, preserve End A/End B and user records, and require exact-head CI plus off-line phone and reopen tests if a consumer is implemented. Unknown production dimensions/clearances remain held.",
+      "workedTests": [
+        {
+          "description": "Nominal end-to-end exact unit conversion; catalog rounded separately",
+          "input": "8.00 in; catalog 203 mm",
+          "expected": "203.2",
+          "actual": "203.2",
+          "passed": true
+        },
+        {
+          "description": "Nominal socket depth exact unit conversion; catalog rounded separately",
+          "input": "0.63 in; catalog 16 mm",
+          "expected": "16.002",
+          "actual": "16.002",
+          "passed": true
+        },
+        {
+          "description": "End A insertion",
+          "input": "0.63 - 1/16 in",
+          "expected": "0.5675",
+          "actual": "0.5675",
+          "passed": true
+        },
+        {
+          "description": "End B insertion",
+          "input": "0.63 - 3/32 in",
+          "expected": "0.53625",
+          "actual": "0.53625",
+          "passed": true
+        },
+        {
+          "description": "Between inserted pipe tips (axial, not body length)",
+          "input": "8 - 0.5675 - 0.53625 in",
+          "expected": "6.89625",
+          "actual": "6.89625",
+          "passed": true
+        },
+        {
+          "description": "Independent absolute tip coordinate subtraction",
+          "input": "xA=0.5675; xB=7.46375 in",
+          "expected": "5517/800",
+          "actual": "5517/800",
+          "passed": true
+        },
+        {
+          "description": "Derived axial span converted exactly, not mixing printed metric inputs",
+          "input": "6.89625 in",
+          "expected": "175.16475",
+          "actual": "175.16475",
+          "passed": true
+        },
+        {
+          "description": "Separate nearest 1/16 tape reading (display only)",
+          "input": "6.89625 in",
+          "expected": "55/8",
+          "actual": "55/8",
+          "passed": true
+        },
+        {
+          "description": "Tape rounding delta, tape minus exact",
+          "input": "6.875 - 6.89625 in",
+          "expected": "-0.02125",
+          "actual": "-0.02125",
+          "passed": true
+        },
+        {
+          "description": "Combined two cut lengths only, 24-in outer span",
+          "input": "24 - 6.89625 in",
+          "expected": "17.10375",
+          "actual": "17.10375",
+          "passed": true
+        },
+        {
+          "description": "Coordinate closure",
+          "input": "17.10375 + 6.89625 in",
+          "expected": "24",
+          "actual": "24",
+          "passed": true
+        },
+        {
+          "description": "Unknown valve mouth station cannot produce separate piece cuts",
+          "input": "outer span 24 in, station absent",
+          "expected": "hold-valve-station",
+          "actual": "hold-valve-station",
+          "passed": true
+        },
+        {
+          "description": "Reverse physical ends: insertion labels swap, net unchanged",
+          "input": "swap both depths and clearances",
+          "expected": "(Fraction(429, 800), Fraction(227, 400), Fraction(5517, 800))",
+          "actual": "(Fraction(429, 800), Fraction(227, 400), Fraction(5517, 800))",
+          "passed": true
+        },
+        {
+          "description": "Missing End B depth",
+          "input": "B depth unknown",
+          "expected": "hold-missing-datum",
+          "actual": "hold-missing-datum",
+          "passed": true
+        },
+        {
+          "description": "Missing End A clearance",
+          "input": "A clearance unknown",
+          "expected": "hold-missing-datum",
+          "actual": "hold-missing-datum",
+          "passed": true
+        },
+        {
+          "description": "Zero insertion at A",
+          "input": "gap = depth A",
+          "expected": "hold-invalid-insertion",
+          "actual": "hold-invalid-insertion",
+          "passed": true
+        },
+        {
+          "description": "Negative axial clearance",
+          "input": "gA=-1/16",
+          "expected": "hold-invalid-insertion",
+          "actual": "hold-invalid-insertion",
+          "passed": true
+        },
+        {
+          "description": "Impossible body span",
+          "input": "body length 1 in, insertions exceed span",
+          "expected": "hold-invalid-span",
+          "actual": "hold-invalid-span",
+          "passed": true
+        },
+        {
+          "description": "Wrong pressure class",
+          "input": "Class 1500",
+          "expected": "hold-match",
+          "actual": "hold-match",
+          "passed": true
+        },
+        {
+          "description": "Wrong connection",
+          "input": "RF",
+          "expected": "hold-match",
+          "actual": "hold-match",
+          "passed": true
+        },
+        {
+          "description": "Wrong valve family",
+          "input": "swing check",
+          "expected": "hold-match",
+          "actual": "hold-match",
+          "passed": true
+        },
+        {
+          "description": "Adjacent NPS 2 Class 1500 flanged column conversion conflict (not selected SW row)",
+          "input": "14.50 in / 268 published mm",
+          "expected": "368.3",
+          "actual": "368.3",
+          "passed": true
+        }
+      ],
+      "socketBoreDatumReview20261228T07": {
+        "reviewedOn": "2026-12-28",
+        "roadmapId": "P3-F-06",
+        "objective": "Depth: distinguish the transverse socket bore and pipe OD from the separate axial tip-to-shoulder gaps; prevent false fit and cut-length inference.",
+        "fieldQuestion": "Can nominal NPS or radial/diametral clearance be used to establish the actual socket fit or the axial insertion gap?",
+        "sourceDrawing": {
+          "sourceUrl": "https://velan.com/wp-content/uploads/2024/09/VEL-CRYO-2001a.pdf#page=20",
+          "publisher": "Velan Inc.",
+          "edition": "VEL-CRYO-2001a, copyright 2019",
+          "drawingNumber": null,
+          "revisionDate": null,
+          "sheet": "printed p. 19 / PDF p. 20 of 27, upper bolted-cover piston and ball check sectional drawing and NPS 2 DN 50, Class 800 row",
+          "actualAccess": "Original 27-page PDF opened via web retrieval and actual PDF p. 20 visually inspected on 2026-12-28; direct local curl returned HTTP 403; no reproduction permission established. Original drawing linked only.",
+          "applicability": "Only this catalog product and connection; K and L are common table columns but this review does not extend product applicability. No BOM or as-built measurements present."
+        },
+        "sourceDimensions": {
+          "nominalPipeSize": "NPS 2 / DN 50, not OD",
+          "socketBoreKIn": 2.406,
+          "socketBoreKPrintedMm": 61.11,
+          "flowPortAIn": 1.5,
+          "flowPortAPrintedMm": 38,
+          "axialSocketDepthLIn": 0.63,
+          "axialSocketDepthLPrintedMm": 16,
+          "bodyMouthToMouthBIn": 8,
+          "bodyMouthToMouthBPrintedMm": 203,
+          "nominalPipeODIn": 2.375,
+          "nominalPipeODCorroborationPrintedMm": 60.33,
+          "actualEndASocketBore": null,
+          "actualEndBSocketBore": null,
+          "actualEndAPipeOD": null,
+          "actualEndBPipeOD": null,
+          "tolerances": null,
+          "approvedAxialGapA": null,
+          "approvedAxialGapB": null,
+          "orderCertifiedDrawing": null,
+          "installationApproval": false
+        },
+        "supplementalSources": [
+          {
+            "sourceUrl": "https://www.wheatland.com/wp-content/uploads/2017/12/SureThread-Flyer.pdf#page=2",
+            "publisher": "Wheatland Tube",
+            "edition": "WST-042720, printed document identifier; separate date not stated",
+            "section": "PDF p. 2, ASTM A53 Type F weights and dimensions, NPS 2 Sch 40 and 80",
+            "finding": "Original page image inspected; OD 2.375 in (both schedule columns share same OD). Nominal size cross-check only, not recommended cryogenic service material."
+          },
+          {
+            "sourceUrl": "https://www.alleima.com/en/products/tube-pipe/tubular-products/asmeastm-welded-pipe/",
+            "publisher": "Alleima",
+            "edition": "Manufacturer web table; no publication edition/date stated; accessed 2026-12-28",
+            "section": "Welded ASME/ASTM pipe size table, NPS 2 Sch 5S, 10S, 40S, 304L/316L A312/SA312",
+            "finding": "OD 60.33 mm. Cross-checks nominal dimension at printed precision only; no job material selection or compatibility established."
+          },
+          {
+            "sourceUrl": "https://www.nist.gov/system/files/documents/2019/12/17/2020-NIST-HB130-Final.pdf#page=104",
+            "publisher": "NIST",
+            "edition": "Handbook 130, 2020",
+            "section": "UPLR Appendix A, printed p.89, PDF p.104, length",
+            "finding": "Exact 1 in = 2.54 cm = 25.4 mm. Use same unit basis before arithmetic."
+          },
+          {
+            "sourceUrl": "https://velan.com/products/api-602-forged-steel-check-valves/",
+            "publisher": "Velan",
+            "edition": "Current product web page; accessed 2026-12-28; edition not stated",
+            "section": "API 602 forged steel check valves / downloads",
+            "finding": "IOM-SFVM-05-24 download is listed with sign-in; actual order-specific tolerance and installation instructions not obtained. Do not infer them."
+          }
+        ],
+        "communityLead": {
+          "sourceUrl": "https://app.aws.org/forum/topic_show.pl?tid=31213",
+          "section": "AWS forum, 46.00 opening post 2012-10-14 and Superflux response 2012-10-16",
+          "observation": "Contributor asked about insertion as distinct from shoulder gap; response discussed actual field projects and pipe tip relative to mouth. A reported field scenario only; no contributor code limits, dimension prescription or procedure adopted."
+        },
+        "originalMeasurementSketch": {
+          "notToScale": true,
+          "description": "Looking along pipe axis: mark K across the socket opening; mark actual pipe OD across the pipe outside surface; the open annular space is transverse. In a separate side view, mark L along the axis from mouth to shoulder and g from inserted tip to shoulder. Neither transverse arrow can replace the axial arrow. Label End A and End B individually."
+        },
+        "formula": {
+          "diametralDifference": "K - OD, same unit basis",
+          "radialDifference": "(K - OD)/2 only for concentric circular nominal cross sections",
+          "axialSpan": "B - (dA - gA) - (dB - gB), independent axial gaps only",
+          "limits": "Nominal circular arithmetic is not actual clearance around the circumference, fit tolerance or approval. Positive nominal difference cannot prove actual fit, insertion or weld acceptability. Negative or zero geometric difference is a hold for actual component review; do not infer interference-fit acceptance."
+        },
+        "trainingResults": {
+          "nominalDiametralDifferenceIn": 0.031,
+          "nominalDiametralDifferenceMmConverted": 0.7874,
+          "concentricNominalRadialPerSideIn": 0.0155,
+          "concentricNominalRadialPerSideMmConverted": 0.3937,
+          "printedMetricDifferenceMm": 0.78,
+          "printedMetricHalfDifferenceMm": 0.39,
+          "correctAxialTipSpanIn": 6.89625,
+          "wrongRadialSubstitutionSpanIn": 6.771,
+          "wrongRadialSubstitutionCutExcessIn": 0.12525,
+          "wrongDiametralSubstitutionSpanIn": 6.802,
+          "wrongDiametralSubstitutionCutExcessIn": 0.09425,
+          "classification": "Hypothetical training using previous illustrative axial gaps, explicitly not a recommended or approved installation gap, not measured hardware; no production cut or fit approval."
+        },
+        "fieldChecklist": [
+          "Confirm actual product, part/end type, size/class, drawing and correct port versus socket bore.",
+          "Measure each end separately using the approved inspection method; record actual bore/pipe OD, ovality, tolerance requirements and condition against the order drawing. Nominals do not establish actual fit.",
+          "Record specified axial shoulder clearance and actual axial depth separately at each end. Never substitute radial, diametral, nominal pipe size or port diameter as an axial gap.",
+          "Hold fit/cut release if actual measurements, approved tolerance/insertion/gap or applicability remain unknown; preserve evidence and separate exact calculation from tape display."
+        ],
+        "limitations": "Source selected factual dimensions only. No reproduced publisher drawing, no code or WPS gap/tolerance, no actual measurement, material compatibility, service approval, or pressure/temperature limit established. Original adjacent flanged conflict retained unchanged. Illustrative gaps/checks not production parameters.",
+        "appCoverage": "Main v2.202 contains API 600 gate-valve RF/BW length lookup and socket-weld fitting depth inputs, not this product-specific K/OD datum check. Research handoff only; no app behavior or offline access claim. Integration should independently source-review and avoid exposing these nominal dimensions as fit approval.",
+        "workedTests": [
+          {
+            "description": "Nominal diametral difference",
+            "input": "2.406 - 2.375 in",
+            "expected": "31/1000",
+            "actual": "31/1000",
+            "passed": true
+          },
+          {
+            "description": "Concentric circular radial difference per side",
+            "input": "diametral difference / 2",
+            "expected": "31/2000",
+            "actual": "31/2000",
+            "passed": true
+          },
+          {
+            "description": "Exact conversion bore",
+            "input": "2.406 in",
+            "expected": "152781/2500",
+            "actual": "152781/2500",
+            "passed": true
+          },
+          {
+            "description": "Exact conversion pipe OD",
+            "input": "2.375 in",
+            "expected": "2413/40",
+            "actual": "2413/40",
+            "passed": true
+          },
+          {
+            "description": "Diametral difference converted",
+            "input": "0.031 in",
+            "expected": "3937/5000",
+            "actual": "3937/5000",
+            "passed": true
+          },
+          {
+            "description": "Radial difference converted",
+            "input": "0.0155 in",
+            "expected": "3937/10000",
+            "actual": "3937/10000",
+            "passed": true
+          },
+          {
+            "description": "Difference of separately rounded metric dimension inputs",
+            "input": "61.11 - 60.33 mm",
+            "expected": "39/50",
+            "actual": "39/50",
+            "passed": true
+          },
+          {
+            "description": "Half of separately rounded metric difference",
+            "input": "0.78 / 2 mm",
+            "expected": "39/100",
+            "actual": "39/100",
+            "passed": true
+          },
+          {
+            "description": "Difference from converting inch difference exactly",
+            "input": "0.78 - 0.7874 mm",
+            "expected": "-37/5000",
+            "actual": "-37/5000",
+            "passed": true
+          },
+          {
+            "description": "Wrong nominal designation counterexample",
+            "input": "2.406 - nominal label 2",
+            "expected": "203/500",
+            "actual": "203/500",
+            "passed": true
+          },
+          {
+            "description": "Wrong port datum counterexample",
+            "input": "1.50 - 2.375",
+            "expected": "-7/8",
+            "actual": "-7/8",
+            "passed": true
+          },
+          {
+            "description": "Repeat independent axial tip stations",
+            "input": "(8- (.63-3/32))-(.63-1/16)",
+            "expected": "5517/800",
+            "actual": "5517/800",
+            "passed": true
+          },
+          {
+            "description": "Independent correct combined cuts",
+            "input": "24 - axial tip separation",
+            "expected": "13683/800",
+            "actual": "13683/800",
+            "passed": true
+          },
+          {
+            "description": "Wrong substitution of nominal radial clearance at both axial ends",
+            "input": "8-2*(.63-.0155)",
+            "expected": "6771/1000",
+            "actual": "6771/1000",
+            "passed": true
+          },
+          {
+            "description": "Wrong radial substitution axial span error",
+            "input": "wrong axial span - correct",
+            "expected": "-501/4000",
+            "actual": "-501/4000",
+            "passed": true
+          },
+          {
+            "description": "Wrong radial substitution combined cuts",
+            "input": "24 - wrong axial span",
+            "expected": "17229/1000",
+            "actual": "17229/1000",
+            "passed": true
+          },
+          {
+            "description": "Wrong radial substitution combined cut error",
+            "input": "wrong combined cuts - correct",
+            "expected": "501/4000",
+            "actual": "501/4000",
+            "passed": true
+          },
+          {
+            "description": "Wrong diametral substitution axial span",
+            "input": "8-2*(.63-.031)",
+            "expected": "3401/500",
+            "actual": "3401/500",
+            "passed": true
+          },
+          {
+            "description": "Wrong diametral substitution axial span error",
+            "input": "6.802-6.89625",
+            "expected": "-377/4000",
+            "actual": "-377/4000",
+            "passed": true
+          },
+          {
+            "description": "Wrong diametral substitution combined cuts",
+            "input": "24 - 6.802",
+            "expected": "8599/500",
+            "actual": "8599/500",
+            "passed": true
+          },
+          {
+            "description": "Wrong diametral substitution combined cut error",
+            "input": "17.198 - 17.10375",
+            "expected": "377/4000",
+            "actual": "377/4000",
+            "passed": true
+          },
+          {
+            "description": "Swap A and B axial gap identities",
+            "input": "3/32 at A, 1/16 at B",
+            "expected": "5517/800",
+            "actual": "5517/800",
+            "passed": true
+          },
+          {
+            "description": "Synthetic dimensional interference despite positive nominal clearance",
+            "input": "2.399 bore min - 2.400 pipe max",
+            "expected": "-1/1000",
+            "actual": "-1/1000",
+            "passed": true
+          },
+          {
+            "description": "Equal hypothetical diameters have zero difference",
+            "input": "2.400 - 2.400",
+            "expected": "0",
+            "actual": "0",
+            "passed": true
+          },
+          {
+            "description": "Correct typed nominal inputs still not fit approval",
+            "input": "bore and OD in inches at A",
+            "expected": "(Fraction(31, 1000), 'nominal-only')",
+            "actual": "(Fraction(31, 1000), 'nominal-only')",
+            "passed": true
+          },
+          {
+            "description": "Port not socket bore",
+            "input": "port instead of K",
+            "expected": "hold-wrong-datum",
+            "actual": "hold-wrong-datum",
+            "passed": true
+          },
+          {
+            "description": "Nominal designation not OD",
+            "input": "NPS label substituted for OD",
+            "expected": "hold-wrong-datum",
+            "actual": "hold-wrong-datum",
+            "passed": true
+          },
+          {
+            "description": "Axial depth not transverse bore",
+            "input": "L substituted for K",
+            "expected": "hold-wrong-datum",
+            "actual": "hold-wrong-datum",
+            "passed": true
+          },
+          {
+            "description": "Missing bore",
+            "input": "unknown bore at A",
+            "expected": "hold-missing-dimension",
+            "actual": "hold-missing-dimension",
+            "passed": true
+          },
+          {
+            "description": "Missing OD",
+            "input": "unknown actual OD at A",
+            "expected": "hold-missing-dimension",
+            "actual": "hold-missing-dimension",
+            "passed": true
+          },
+          {
+            "description": "Mixed unit dimensions held",
+            "input": "metric bore, inch OD",
+            "expected": "hold-unit-basis",
+            "actual": "hold-unit-basis",
+            "passed": true
+          },
+          {
+            "description": "Per-end identity must match",
+            "input": "bore B, pipe A",
+            "expected": "hold-end-mismatch",
+            "actual": "hold-end-mismatch",
+            "passed": true
+          },
+          {
+            "description": "Nonpositive bore invalid",
+            "input": "zero diameter",
+            "expected": "hold-invalid-dimension",
+            "actual": "hold-invalid-dimension",
+            "passed": true
+          },
+          {
+            "description": "Negative OD invalid",
+            "input": "negative diameter",
+            "expected": "hold-invalid-dimension",
+            "actual": "hold-invalid-dimension",
+            "passed": true
+          },
+          {
+            "description": "Synthetic negative clearance held",
+            "input": "2.399 vs 2.400 at B",
+            "expected": "(Fraction(-1, 1000), 'hold-nonpositive')",
+            "actual": "(Fraction(-1, 1000), 'hold-nonpositive')",
+            "passed": true
+          },
+          {
+            "description": "Zero nominal difference held, no fit approval",
+            "input": "equal nominal dimensions",
+            "expected": "(Fraction(0, 1), 'hold-nonpositive')",
+            "actual": "(Fraction(0, 1), 'hold-nonpositive')",
+            "passed": true
+          },
+          {
+            "description": "Only explicit axial gaps accepted for axial training model",
+            "input": "typed axial gaps A, B",
+            "expected": "5517/800",
+            "actual": "5517/800",
+            "passed": true
+          },
+          {
+            "description": "Reject radial into axial function",
+            "input": "radial at A",
+            "expected": "hold-wrong-datum",
+            "actual": "hold-wrong-datum",
+            "passed": true
+          },
+          {
+            "description": "Reject diametral into axial function",
+            "input": "diametral at B",
+            "expected": "hold-wrong-datum",
+            "actual": "hold-wrong-datum",
+            "passed": true
+          },
+          {
+            "description": "Reject missing axial gap even with radial reference",
+            "input": "B unknown",
+            "expected": "hold-missing-datum",
+            "actual": "hold-missing-datum",
+            "passed": true
+          },
+          {
+            "description": "Reject mixed end assignments",
+            "input": "A and A",
+            "expected": "hold-end-mismatch",
+            "actual": "hold-end-mismatch",
+            "passed": true
+          },
+          {
+            "description": "Reject exhausted insertion",
+            "input": "gap equals depth",
+            "expected": "hold-invalid-insertion",
+            "actual": "hold-invalid-insertion",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
       "id": "flange-nps4-class150-300-opposed-hole-bcd",
       "roadmapId": "P3-F-05",
       "type": "Original field identification and bolt circle measurement training card",
@@ -13366,8 +14028,923 @@
           "expected": "hold: no exact displayed reference match; verify actual dimensions/tolerance",
           "actual": "hold: no exact displayed reference match; verify actual dimensions/tolerance",
           "passed": true
+        },
+        {
+          "description": "Drawing revision A date",
+          "input": {
+            "sheet": 1
+          },
+          "expected": "6/5/2014",
+          "actual": "6/5/2014",
+          "passed": true
+        },
+        {
+          "description": "Same drawing identifier on both sheets",
+          "input": {
+            "sheets": [
+              1,
+              2
+            ]
+          },
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "Drawing inlet/outlet nominal size",
+          "input": {
+            "sheet": 1,
+            "note": 4
+          },
+          "expected": 1.5,
+          "actual": 1.5,
+          "passed": true
+        },
+        {
+          "description": "Drawing specified class",
+          "input": {
+            "sheet": 1,
+            "note": 4
+          },
+          "expected": 150,
+          "actual": 150,
+          "passed": true
+        },
+        {
+          "description": "Drawing specific straddle directive and exception",
+          "input": {
+            "sheet": 1,
+            "note": 3
+          },
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "Drawing specified outer diameter vs independent catalog 1-1/2 class150 OD",
+          "input": {
+            "sheet": 2,
+            "source": "Texas Flange manufacturer NPS 1½ row"
+          },
+          "expected": 5.0,
+          "actual": 5.0,
+          "passed": true
+        },
+        {
+          "description": "Four holes visually counted from drawing END VIEW vs independent catalog",
+          "input": {
+            "sheet": 2,
+            "visualRead": 4
+          },
+          "expected": 4,
+          "actual": 4,
+          "passed": true
+        },
+        {
+          "description": "Two flange connections seen in side view, both named by text",
+          "input": {
+            "sheet": 2,
+            "visualRead": 2
+          },
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        {
+          "description": "Drawing overall length mm conversion (not cut length)",
+          "input": {
+            "sheet": 2,
+            "in": 12.07
+          },
+          "expected": 306.578,
+          "actual": 306.578,
+          "passed": true
+        },
+        {
+          "description": "NPS4 Class150 BCD independently reread",
+          "input": {
+            "source": "Texas Flange",
+            "NPS": 4
+          },
+          "expected": 7.5,
+          "actual": 7.5,
+          "passed": true
+        },
+        {
+          "description": "NPS4 Class150 count independently reread",
+          "input": {
+            "source": "Texas Flange",
+            "NPS": 4
+          },
+          "expected": 8,
+          "actual": 8,
+          "passed": true
+        },
+        {
+          "description": "NPS4 Class300 BCD independently reread",
+          "input": {
+            "source": "Texas Flange",
+            "NPS": 4
+          },
+          "expected": 7.88,
+          "actual": 7.88,
+          "passed": true
+        },
+        {
+          "description": "NPS4 Class300 count independently reread",
+          "input": {
+            "source": "Texas Flange",
+            "NPS": 4
+          },
+          "expected": 8,
+          "actual": 8,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phaseA_deg": 45.0,
+            "phaseB_deg": 0,
+            "reducedPhase_deg": 45.0
+          },
+          "expected": 1.4848117175765483,
+          "actual": 1.4848117175765483,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phaseA_deg": 45.0,
+            "phaseB_deg": 45.0,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phaseA_deg": 45.0,
+            "phaseB_deg": 135.0,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 3.1401849173675503e-16,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phaseA_deg": 45.0,
+            "phaseB_deg": -45.0,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 6.280369834735101e-16,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phaseA_deg": 45.0,
+            "phaseB_deg": 405.0,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 1.4217791915866692e-15,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phaseA_deg": 45.0,
+            "phaseB_deg": 50.0,
+            "reducedPhase_deg": 5.0
+          },
+          "expected": 0.1692432229775037,
+          "actual": 0.16924322297750374,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phaseA_deg": 45.0,
+            "phaseB_deg": 40.0,
+            "reducedPhase_deg": 5.0
+          },
+          "expected": 0.1692432229775037,
+          "actual": 0.16924322297750358,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phaseA_deg": 45.0,
+            "phaseB_deg": 130.0,
+            "reducedPhase_deg": 5.0
+          },
+          "expected": 0.1692432229775037,
+          "actual": 0.1692432229775039,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phaseA_deg": 45.0,
+            "phaseB_deg": 90.0,
+            "reducedPhase_deg": 45.0
+          },
+          "expected": 1.4848117175765483,
+          "actual": 1.4848117175765483,
+          "passed": true
+        },
+        {
+          "description": "Top adjacent centers straddling common up datum have equal elevations",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "phase": -45.0
+          },
+          "expected": 0,
+          "actual": 0.0,
+          "passed": true
+        },
+        {
+          "description": "Top straddle-pair straight chord",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88
+          },
+          "expected": 2.7435743110038042,
+          "actual": 2.7435743110038042,
+          "passed": true
+        },
+        {
+          "description": "Observed top-pair height difference magnitude for 5 degree clocking",
+          "input": {
+            "n": 4,
+            "BCD_in": 3.88,
+            "offset_deg": 5
+          },
+          "expected": 0.23911825685893107,
+          "actual": 0.23911825685893096,
+          "passed": true
+        },
+        {
+          "description": "Recover magnitude of chord angle from two center observations",
+          "input": {
+            "leftIn": [
+              -1.2470079627918862,
+              1.4861262196508174
+            ],
+            "rightIn": [
+              1.4861262196508174,
+              1.2470079627918864
+            ]
+          },
+          "expected": 5,
+          "actual": 4.999999999999997,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 0,
+            "reducedPhase_deg": 22.5
+          },
+          "expected": 1.4631774151209618,
+          "actual": 1.463177415120962,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 22.5,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 67.5,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 6.661338147750939e-16,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": -22.5,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 9.930136612989092e-16,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 382.5,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 4.3737714791252564e-15,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 27.5,
+            "reducedPhase_deg": 5.0
+          },
+          "expected": 0.32714540524002,
+          "actual": 0.3271454052400205,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 17.5,
+            "reducedPhase_deg": 5.0
+          },
+          "expected": 0.32714540524002,
+          "actual": 0.32714540524002295,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 62.5,
+            "reducedPhase_deg": 5.0
+          },
+          "expected": 0.32714540524002,
+          "actual": 0.32714540524002295,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 45.0,
+            "reducedPhase_deg": 22.5
+          },
+          "expected": 1.4631774151209618,
+          "actual": 1.463177415120962,
+          "passed": true
+        },
+        {
+          "description": "Top adjacent centers straddling common up datum have equal elevations",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "phase": -22.5
+          },
+          "expected": 0,
+          "actual": 0.0,
+          "passed": true
+        },
+        {
+          "description": "Top straddle-pair straight chord",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5
+          },
+          "expected": 2.8701257427381734,
+          "actual": 2.8701257427381734,
+          "passed": true
+        },
+        {
+          "description": "Observed top-pair height difference magnitude for 5 degree clocking",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.5,
+            "offset_deg": 5
+          },
+          "expected": 0.25014794088751957,
+          "actual": 0.25014794088751957,
+          "passed": true
+        },
+        {
+          "description": "Recover magnitude of chord angle from two center observations",
+          "input": {
+            "leftIn": [
+              -1.1276467481410242,
+              3.576438565305851
+            ],
+            "rightIn": [
+              1.731557299631377,
+              3.3262906244183315
+            ]
+          },
+          "expected": 5,
+          "actual": 5.000000000000001,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 0,
+            "reducedPhase_deg": 22.5
+          },
+          "expected": 1.5373117374870906,
+          "actual": 1.5373117374870908,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 22.5,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 67.5,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 6.661338147750939e-16,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": -22.5,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 9.930136612989092e-16,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 382.5,
+            "reducedPhase_deg": 0.0
+          },
+          "expected": 0.0,
+          "actual": 4.577566798522238e-15,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 27.5,
+            "reducedPhase_deg": 5.0
+          },
+          "expected": 0.3437207724388477,
+          "actual": 0.3437207724388483,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 17.5,
+            "reducedPhase_deg": 5.0
+          },
+          "expected": 0.3437207724388477,
+          "actual": 0.3437207724388506,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 62.5,
+            "reducedPhase_deg": 5.0
+          },
+          "expected": 0.3437207724388477,
+          "actual": 0.3437207724388506,
+          "passed": true
+        },
+        {
+          "description": "Analytic reduced phase chord vs nearest independent Cartesian centers",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phaseA_deg": 22.5,
+            "phaseB_deg": 45.0,
+            "reducedPhase_deg": 22.5
+          },
+          "expected": 1.5373117374870906,
+          "actual": 1.5373117374870908,
+          "passed": true
+        },
+        {
+          "description": "Top adjacent centers straddling common up datum have equal elevations",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "phase": -22.5
+          },
+          "expected": 0,
+          "actual": 0.0,
+          "passed": true
+        },
+        {
+          "description": "Top straddle-pair straight chord",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88
+          },
+          "expected": 3.0155454470369074,
+          "actual": 3.0155454470369074,
+          "passed": true
+        },
+        {
+          "description": "Observed top-pair height difference magnitude for 5 degree clocking",
+          "input": {
+            "n": 8,
+            "BCD_in": 7.88,
+            "offset_deg": 5
+          },
+          "expected": 0.26282210322582056,
+          "actual": 0.26282210322582067,
+          "passed": true
+        },
+        {
+          "description": "Recover magnitude of chord angle from two center observations",
+          "input": {
+            "leftIn": [
+              -1.184780850046836,
+              3.757644785948014
+            ],
+            "rightIn": [
+              1.8192895361460335,
+              3.4948226827221935
+            ]
+          },
+          "expected": 5,
+          "actual": 5.000000000000003,
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 8,
+            "countB": 8,
+            "BCDA": 7.5,
+            "BCDB": 7.5,
+            "commonDatum": true,
+            "uniformPattern": true,
+            "sameView": true
+          },
+          "expected": "true",
+          "actual": "true",
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 8,
+            "countB": 8,
+            "BCDA": 7.5,
+            "BCDB": 7.88,
+            "commonDatum": true,
+            "uniformPattern": true,
+            "sameView": true
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 8,
+            "countB": 4,
+            "BCDA": 7.5,
+            "BCDB": 7.5,
+            "commonDatum": true,
+            "uniformPattern": true,
+            "sameView": true
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 8,
+            "countB": 8,
+            "BCDA": 7.5,
+            "BCDB": 7.5,
+            "commonDatum": null,
+            "uniformPattern": true,
+            "sameView": true
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 8,
+            "countB": 8,
+            "BCDA": 7.5,
+            "BCDB": 7.5,
+            "commonDatum": true,
+            "uniformPattern": false,
+            "sameView": true
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 8,
+            "countB": 8,
+            "BCDA": 7.5,
+            "BCDB": 7.5,
+            "commonDatum": true,
+            "uniformPattern": true,
+            "sameView": false
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 0,
+            "countB": 0,
+            "BCDA": 7.5,
+            "BCDB": 7.5,
+            "commonDatum": true,
+            "uniformPattern": true,
+            "sameView": true
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 8,
+            "countB": 8,
+            "BCDA": 0,
+            "BCDB": 0,
+            "commonDatum": true,
+            "uniformPattern": true,
+            "sameView": true
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 8,
+            "countB": 8,
+            "BCDA": null,
+            "BCDB": null,
+            "commonDatum": true,
+            "uniformPattern": true,
+            "sameView": true
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Geometry-only analytic method eligibility; no fit acceptance",
+          "input": {
+            "countA": 8.5,
+            "countB": 8.5,
+            "BCDA": 7.5,
+            "BCDB": 7.5,
+            "commonDatum": true,
+            "uniformPattern": true,
+            "sameView": true
+          },
+          "expected": "false",
+          "actual": "false",
+          "passed": true
+        },
+        {
+          "description": "Opposite-face sign normalization example",
+          "input": {
+            "commonViewA": 17,
+            "oppositeViewB": -17
+          },
+          "expected": 0,
+          "actual": 0.0,
+          "passed": true
+        },
+        {
+          "description": "Inches to mm conversion of 8-hole half-pitch training mismatch",
+          "input": {
+            "BCD_in": 7.5,
+            "phase_deg": 22.5
+          },
+          "expected": 37.164706344072435,
+          "actual": 37.164706344072435,
+          "passed": true
         }
-      ]
+      ],
+      "clockingDatumReview20261229T07": {
+        "verifiedOn": "2026-12-29",
+        "depthOrBreadth": "depth",
+        "topicFamily": "flanges / relative bolt-pattern clocking and common datum",
+        "fieldQuestion": "If two flanges have the same nominal count and bolt circle, why can their holes still miss, and what observation separates a one-hole orientation from a pair centered about the approved datum?",
+        "sources": [
+          {
+            "sourceUrl": "https://mazzei.net/wp-content/uploads/2009/04/Perf-Curves-Drawings_Flash-Reactor_FRF01522A_SECURED.pdf#page=1",
+            "additionalSheetUrl": "https://mazzei.net/wp-content/uploads/2009/04/Perf-Curves-Drawings_Flash-Reactor_FRF01522A_SECURED.pdf#page=2",
+            "publisher": "Mazzei Injector Co., LLC",
+            "documentNumber": "FRF01522AA00-SUB",
+            "edition": "Rev A dated 2014-06-05; prior NC dated 2013-01-28; B16.5 edition not stated.",
+            "pageCount": 5,
+            "sheet": "PDF pp. 1–2, drawing sheets 1–2 of 2, actual sheets downloaded and visually inspected; other PDF pages concern other content, not reviewed for this objective.",
+            "section": "Sheet 1 notes 3–4 and title/revision blocks; sheet 2 dimensioned side view, end view, title block.",
+            "units": "inches; angles degrees",
+            "sha256": "553c08158095e7c560c38c6b8dcd85d45d7cb1da46336c02d824b304242c8c50",
+            "applicability": "Specific 316L flash reactor FRF01522AA00 submittal, NPS 1-1/2 Class 150 Schedule 40 RF weld-neck at both inlet and outlet. Drawing directs hole pairs about the shared centerlines unless an exception is noted. Visible end shows four holes, one in each quadrant, with horizontal and vertical centerlines. Side view shows two flanged connections, 12.07 in overall and end view gives 5.00 in OD. This does not establish exact BCD, hole diameter, clock-angle tolerance at either actual joint, cut length, current approved job drawing, or as-built condition; no BOM.",
+            "reuse": "Publisher expressly restricts reproduction without written authorization; link only, no drawing image, table or copied diagram. Do not scale."
+          },
+          {
+            "sourceUrl": "https://texasflange.com/wp-content/uploads/2025/08/ANSI-B16_5-150-1_TexasFlange.pdf#page=1",
+            "publisher": "Texas Flange",
+            "edition": "Undated manufacturer Class 150 sheet, B16.5 edition unknown, PDF p. 1 of 1",
+            "section": "NPS 1-1/2 and 4 rows; independent download SHA exactly matches prior evidence",
+            "sha256": "d45dcfd1bf7583098243743650249cbd31a6957f408d0e24c77fb69ce715bdc5",
+            "applicability": "NPS 1-1/2 nominal dimensions: OD 5.00 in, holes 4, hole diameter 0.62 in, BCD 3.88 in. OD and visible hole count corroborate Mazzei, not its unprinted BCD or diameter. NPS 4 nominal data rechecked as separate illustrative pattern."
+          },
+          {
+            "sourceUrl": "https://texasflange.com/wp-content/uploads/2019/05/ANSI-B16-300-1.pdf#page=1",
+            "publisher": "Texas Flange",
+            "edition": "Undated manufacturer Class 300 sheet, B16.5 edition unknown; printed p. 4, PDF p. 1 of 1",
+            "section": "NPS 4 row; exact SHA matches prior source",
+            "sha256": "c08d21d9c27f700f8c388405eefa0da5b143c41c96fe23a080f221727d7e0792",
+            "applicability": "Separate NPS 4 Class 300 nominal pattern; not interchangeable with Class 150."
+          },
+          {
+            "sourceUrl": "https://flangewizard.com/flange-aligners/",
+            "publisher": "Flange Wizard",
+            "edition": "Undated manufacturer web page, retrieved 2026-12-29",
+            "section": "Product Description / 38240-T & 38240-TL",
+            "applicability": "Tool manufacturer describes aligning a pair of holes to a horizontal level and checking flange-face verticality; separate observations, only meaningful against the job datum. Not a job acceptance criterion or a tool recommendation for any particular size."
+          }
+        ],
+        "communityLead": {
+          "sourceUrl": "https://www.eng-tips.com/threads/flanged-piping-system.130056/",
+          "section": "Flanged piping system, contributor TBP, reply #5, 2005-07-26",
+          "reported": "For horizontal pipe the contributor described two-holing as a level top pair rather than a single hole at twelve o’clock. Independently corroborated as an example by the specific Mazzei drawing and manufacturer tool description, with the geometry checked below. Other claims about valve dimensions or universal practice are not adopted."
+        },
+        "drawingCheck": {
+          "drawingFlangedConnections": 2,
+          "independentNamedConnections": 2,
+          "visibleEndHoleCount": 4,
+          "manufacturerCatalogHoleCount": 4,
+          "drawingOD_in": 5.0,
+          "catalogOD_in": 5.0,
+          "drawingOverall_in": 12.07,
+          "drawingOverall_mm_calculated": 306.578,
+          "drawingBCD_in": null,
+          "drawingHoleDiameter_in": null,
+          "drawingCutLength_in": null,
+          "drawingBOM": null,
+          "notes": "Count two connections from side view and note; four holes from the unobscured end view, not the occluded isometric or a claimed total installed bolting quantity. Separate flange catalog BCD is 3.88 in and is used only for an ideal training fixture. Do not infer actual dimensions by scaling. No product-specific pressure, tolerance, code or installation decision."
+        },
+        "originalFieldSketchDescription": "Use a single facing view in a common mating plane: mark the center and up/plant datum; imagine one pair just left and right of up at equal elevation (straddle). Compare a second ideal pattern with a hole exactly on up (one-hole). Label view direction, End A and End B; if looking into both ends separately mirror the signed angle into a common frame first. A level alone cannot define plant north on a horizontal face. The two patterns can share the same count and diameter and still miss. This is a new conceptual description, not reproduction of the publisher drawing.",
+        "formula": {
+          "pitch_deg": "p=360/n for n equal spaced holes",
+          "straddle_deg": "For the top pair in the declared face view, phase relative to up is ±p/2",
+          "reducedDelta_deg": "delta=abs(((phaseB-phaseA+p/2) mod p)-p/2), with nonnegative modulo",
+          "nearestIdealCenterSeparation_in": "d=C*sin(delta*pi/360); C is the same BCD, not OD; exact equal-radius concentric regular patterns only; sign/tie does not identify a particular physical bolt",
+          "topPairChord_in": "s=C*sin(pi/n)",
+          "topPairHeightDifference_in": "abs(dy)=s*abs(sin(theta*pi/180)) for top pair rotated theta from level within the declared reference plane",
+          "guard": "Stop analytic same-circle comparison if unequal counts/diameters, unknown datum/view, nonuniform pattern, nonconcentric, invalid inputs, or unknown center locations. Geometry is not a tolerance, mating clearance, or equipment acceptance check."
+        },
+        "trainingExamples": {
+          "nps4Class150SeparateIdealPattern": {
+            "holes": 8,
+            "BCD_in": 7.5,
+            "pitch_deg": 45,
+            "topPairPhase_deg": [
+              -22.5,
+              22.5
+            ],
+            "topPairCenterX_in": [
+              -1.4350628713690867,
+              1.4350628713690867
+            ],
+            "topPairCenterY_in": [
+              3.4645482469173254,
+              3.4645482469173254
+            ],
+            "topPairChord_in": 2.8701257427381734,
+            "oneHoleVsStraddleSeparation_in": 1.463177415120962,
+            "fiveDegreeTopPairRise_in": 0.25014794088751957
+          },
+          "nps4Class300SeparateIdealPattern": {
+            "holes": 8,
+            "BCD_in": 7.88,
+            "oneHoleVsStraddleSeparation_in": 1.5373117374870908
+          },
+          "nps1_5Class150SeparateIdealCatalogPattern": {
+            "holes": 4,
+            "BCD_in": 3.88,
+            "pitch_deg": 90,
+            "straddleHalfPitch_deg": 45,
+            "oneHoleVsStraddleSeparation_in": 1.4848117175765483
+          },
+          "status": "All calculated nominal training examples, not actual alignment, tolerance, field measurement or fit approval; no cross-class comparison as if BCD equal."
+        },
+        "fieldChecklist": [
+          "Before layout identify approved drawing revision, End A/B, component markings, actual mating face and project orientation datum; ask for explicit exceptions or clocking on horizontal faces and any oriented valves, branch equipment or nozzles.",
+          "With component safely isolated and supported, observe true hole centers, count, BCD, face normal and top pair against common reference; retain raw clocking observations and view direction separately from dimensional ID. Mark unknowns; do not assume two-holing is universal.",
+          "For ideal regular patterns only, compare phases in the same frame modulo one hole pitch. Whole-pitch rotation can have the same unlabeled hole pattern but not imply equality of external component orientation. Record phase and any exception, not only hole alignment.",
+          "Check actual approved tolerances, interference and mating drawing with engineering/quality; do not rotate a built assembly, force bolts, machine or enlarge holes, or infer acceptable pressure service based on this card. Preserve recorded measurements, drawing/revision, any approved nonconformance disposition."
+        ],
+        "workedChecksAdded": 64,
+        "testMethod": "Python independent direct PDF text extraction against visually inspected drawing and prior nominal values; closed-form chord vs nearest Cartesian set centroid distances, top-pair elevations/chord/inverse angle, unit conversion, exact geometry eligibility holds. See appended workedTests. No app outputs or offline test run during research.",
+        "readiness": "Research verified for integration field-card review only, not released; no app, controls or user-record changes; use alongside existing P3-F-05 chart without a cross-class fit determination."
+      }
     }
   ],
   "backlog": []

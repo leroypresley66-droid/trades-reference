@@ -1,0 +1,27 @@
+const {test,expect}=require('@playwright/test');
+test('phone offline socket valve datum training is separate from API 600 and retains records',async({page,context})=>{
+ const notes=[{date:'2026-12-28',type:'Welding',text:'Retain note'}],job={id:'existing',name:'Prior spool',entries:[]};
+ await page.setViewportSize({width:360,height:800});await page.goto('/index.html');
+ await page.evaluate(({notes,job})=>{localStorage.setItem('notes',JSON.stringify(notes));localStorage.setItem('jobFolders',JSON.stringify([job]));},{notes,job});
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);await page.reload();
+ await page.locator('#fieldNav [data-screen="toolDirectory"]').click();await page.locator('#tabs [data-tab="pipe"]').click();
+ const valve=page.locator('details[data-tool-key="pipe:2"]');await valve.locator(':scope > summary').click();
+ const before=await valve.locator('#apiValveResult').textContent();
+ const card=valve.locator('#socketValveDatumReference');await card.locator(':scope > summary').click();
+ await expect(card).toContainText('Training reference only — not a cut approval');
+ await expect(card).toContainText('6.89625 in');await expect(card).toContainText('6 7/8 in');await expect(card).toContainText('17.10375 in');
+ await expect(card).toContainText('0.031 in');await expect(card).toContainText('0.0155 in');
+ await expect(card).toContainText('Individual cuts held: valve station unknown');
+ await expect(card).toContainText('14.50 in converts to 368.3 mm');
+ await expect(card).toContainText('illustrative clearances A = 1/16 in and B = 3/32 in (not prescribed gaps)');
+ await expect(card).toContainText('Neither establishes actual fit or the axial tip-to-shoulder clearance');
+ await expect(card.getByRole('img')).toHaveCount(1);
+ await expect(card.getByRole('link',{name:'Velan original catalog, p. 19'})).toHaveAttribute('href','https://velan.com/wp-content/uploads/2024/09/VEL-CRYO-2001a.pdf#page=20');
+ expect(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ expect(await valve.locator('#apiValveResult').textContent()).toBe(before);
+ await valve.locator('#apiValveEnd').selectOption('bw');await expect(valve.locator('#apiValveResult')).not.toHaveText(before);
+ await expect(card).toContainText('Class 800, socket-weld ends only');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('notes')))).toEqual(notes);
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('jobFolders')).find(j=>j.id==='existing'))).toEqual(job);
+});
