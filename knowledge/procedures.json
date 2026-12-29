@@ -3889,6 +3889,1440 @@
           }
         ],
         "intendedConsumer": "Research-only historical Procedures evidence card / future linked WPS/PQR/WPQ and inspection report references. Integration may publish original checklist with source and edition conflict; no live consumer, automatic class assignment, acceptance rule, repair permission, WPS evaluation or job approval. Test offline record association, duplicate/rejected/missing report handling and preservation if implemented."
+      },
+      "continuingProficiencyEvidenceReview20261229T06": {
+        "roadmapId": "P2-W-03",
+        "relatedRoadmap": "P2-W-07/P2-W-08",
+        "verifiedOn": "2026-12-29",
+        "accessedOn": "2026-12-29",
+        "topicFamily": "qualification / personnel continuing-proficiency evidence (depth)",
+        "fieldQuestion": "Does a historical structural FCAW PQR, a recent weld in a different process, or a credential expiry date demonstrate the individual welder’s continuing-proficiency evidence at NASA SSC?",
+        "finding": "No. This is a distinct source-specific documentary dependency for the pending NASA structural WPS/PQR, beyond prior pass, thermal, drawing, inspection and lab evidence. Separate procedure approval, personnel test/qualification evidence, process-specific demonstration history and review, and current assignment. Do not derive work authorization.",
+        "sources": [
+          {
+            "url": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=5",
+            "edition": "NASA SSC SSTD-8070-0137-WELD Rev B; effective 2024-10-07, 13 pages",
+            "section": "printed/PDF p5 §5(c)-(f), §6(d)",
+            "access": "Original PDF downloaded, actual p5 visually inspected; SHA256 c50d5546c4736fd897f38979e19e098a623c135606e4aae7a70931848556dfdd",
+            "facts": "The attached historical PQR supports the original procedure; §5(d) separately directs personnel qualification to SSTD-8070-0014-WELD. §6(d) establishes the procedure packet custody at CEF, not the personnel file."
+          },
+          {
+            "url": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0014-WELD_A.pdf?did=42490&rhid=1000&type=released#page=6",
+            "edition": "NASA SSC SSTD-8070-0014-WELD Rev D; cover November 2024, header effective 2024-11-30, CEF issued 2024-12-17; review date 2029-11-30 (not a welder qualification expiry); 12 pages",
+            "section": "actual pp1,6,7,10,11 visually inspected; §1,§2,§4(b,c),§6.2.2.4,§7(a,b),§8.1(b,c),§8.3",
+            "access": "463460 bytes, original PDF SHA256 a74ce6d8464fa433e50d6920304c26f2d855399dc3f5f81a97c7beef46d6390e. Filename suffix A is not edition; actual cover and headers D. PDF open and physical page rendering worked.",
+            "facts": "Scope is SACOM and subcontractors at SSC; personnel qualification evidence lives in the individual’s S&MA certification file, separate from QA’s CEF procedure records. Printed rule calls for process-by-process proficiency demonstrations every six months and supervisor-submitted SACOM Form 570 evidence reviewed/approved by NDT Level III or SACOM QA Supervisor. Renewal is needed if ability is questioned or a qualifying demonstration was absent for six months. A missed demonstration due to an inactive specific procedure can defer requalification until that procedure becomes active; do not broaden this into an active-production exemption."
+          },
+          {
+            "url": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0014-WELD_A.pdf?did=42490&rhid=1000&type=released#page=10",
+            "edition": "same Rev D",
+            "section": "p10 §6.2.2.4 and §7(a)-(b)",
+            "facts": "Exact continuing-proficiency and renewal locators; no independent code interpretation or actual Form 570 fields assumed."
+          },
+          {
+            "url": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0014-WELD_A.pdf?did=42490&rhid=1000&type=released#page=11",
+            "edition": "same Rev D",
+            "section": "p11 §8.1(b,c) and §8.3",
+            "facts": "Procedure qualification records are provided separately to CEF; structural procedure route refers to AWS D1.1. Job-specific edition and normative code clauses not inspected. No extrapolation of ASME route or cross-code personnel equivalence."
+          },
+          {
+            "url": "https://standards.nasa.gov/standard/SSC/SSTD-8070-0014-WELD",
+            "edition": "NASA central catalog accessed Dec29: active Version C, document date 2020-03-13",
+            "section": "document identifiers and linked original PDF",
+            "facts": "Catalog metadata disagrees with actual downloaded Rev D; keep both tracks and ask controlled SSC issuer to confirm which edition governs before any job decision."
+          }
+        ],
+        "drawingEvidence": {
+          "url": "https://ssctdpub.ssc.nasa.gov/servlet/sm.web.Fetch/SSTD-8070-0137-WELD_Basic.pdf?did=110110&rhid=1000&type=released#page=11",
+          "publisher": "NASA John C. Stennis Space Center; embedded laboratory PQR",
+          "designation": "SSTD-8070-0137-WELD §8.2 PQR NASA-A36-FCAW(A), Rev0 dated 2014-02-03, AWS D1.1:2010 printed",
+          "sheet": "actual PDF/printed p11 of 13, lower coupon drawing, no separate drawing number",
+          "units": "inch and degree",
+          "applicability": "Historical backed ASTM A36 1G FCAW structural procedure coupon; no individual personnel proficiency or current assignment evidence.",
+          "factualInputs": {
+            "rootOpeningIn": 0.25,
+            "rootFaceIn": 0.125,
+            "couponThicknessIn": 1.25,
+            "includedAngleDeg": 45
+          },
+          "missing": "No personnel proficiency history, Form570 identity/approval, current WPQ identity or qualified range; weld length and backing size also not established. Do not infer those from coupon drawing.",
+          "check": "Independent F(1/4)*25.4=6.35 mm opening; F(1/8)*25.4=3.175 mm face; 1.250 in=31.75 mm coupon thickness; preserve included 45 degrees. Three geometry facts demonstrate distinct datum roles, not personnel authorization.",
+          "reuse": "Actual original sheet visually inspected; link only, do not reproduce embedded laboratory form/art or signatures; permission not assessed."
+        },
+        "community": {
+          "url": "https://app.aws.org/forum/topic_show.pl?tid=36178",
+          "date": "2016-08-23 12:17 displayed, timezone unspecified",
+          "contributor": "Neelan",
+          "reported": "Welder reportedly had 3G test qualification and only performed 3F welds over six months; client contested continuity on missing NDT evidence.",
+          "independentCheck": "That post does not identify NASA SSC or SACOM Form570 and is not proof of any qualification or current AWS clause. Actual SSC source requires process-specific reviewed proficiency records; training scenarios verify distinct person/process, separate approval evidence and six-month interval, without determining generic 3G/3F transfer or forum dispute."
+        },
+        "accessGaps": [
+          {
+            "url": "https://app.aws.org/forum/topic_show.pl?tid=31211",
+            "attempts": [
+              "web open: Internal Error URL not accessible via tool",
+              "web find: Internal Error URL not accessible via tool"
+            ],
+            "nextStep": "Use accessible original forum thread above as scenario; this inaccessible thread not promoted."
+          },
+          {
+            "url": "https://app.aws.org/forum/topic_show.pl?tid=3710",
+            "attempts": [
+              "web open: Internal Error URL not accessible via tool"
+            ],
+            "nextStep": "Do not rely on search snippets; alternate thread accessed."
+          },
+          {
+            "document": "SACOM Form 570 controlled blank/form revision, complete actual individual qualification and renewal files",
+            "status": "Form named by original standard but public form search did not return an actual sheet; no individual record supplied. Request through SSC issuing authority/authorized personnel. No form replica or invented official fields."
+          },
+          {
+            "document": "Actual job editions and external AWS D1.1 / ASME BPVC clauses, issuer-controlled date/approval convention and record policy",
+            "status": "Not established. Source D states site-specific references; historical AWS D1.1:2010 PQR is a different edition track. Source does not define calendar rollover, exact boundary inclusion or how approval time affects date calculation. Do not treat a derived date as a compliance expiry."
+          }
+        ],
+        "originalFieldChecklist": [
+          "Verify site, contractor scope and current job-controlled standards; preserve conflicting public catalog and actual source editions until authority confirms.",
+          "Link the WPS revision and PQR ID as procedure records only. Separately identify the person, certified process, individual WQR/WPQ reference, valid original qualification or approved renewal anchor, scope and any specific ability concern. Do not copy personal or medical data into public evidence.",
+          "For each certified process retain full history with distinct demonstration identity and actual date, controlled Form570 evidence reference, supervisor submission and approval evidence, reviewer role/date, and approved renewal records. Suggested local data fields, not a reproduction or asserted official form schema.",
+          "Keep raw demonstration date distinct from approval date, credentials expiry and data entry time; never use another person/process or latest activity to hide an earlier missed interval. Duplicate evidence must not increase coverage; conflicting identities/dates stay unresolved.",
+          "Document inactive specific procedure and why the missing demonstration occurred; flag renewal review on reactivation. Ability concerns are a separate trigger. An inactive flag is not permission to weld.",
+          "Use only a provisional calendar review marker and retain unsupported, exact-boundary or month-end cases as holds. QA/issuer determines governing convention, validity and actual assignment; no app auto-renewal, qualification or work authorization."
+        ],
+        "independentMethod": {
+          "units": [
+            "calendar dates ISO YYYY-MM-DD",
+            "months",
+            "days",
+            "in",
+            "mm",
+            "degrees"
+          ],
+          "calendar": "Original training logic: add six calendar months to an explicitly assumed documented anchor when target day of month exists; review only. If no corresponding day, exact-boundary visit or earlier gap, withhold. Never replace six calendar months with constant 180 days. Source does not prescribe our convention. Independently subtract ISO dates using Gregorian calendar; examples Jan15→Jul15 2026 is 181 days; Aug15→Feb15 2026/27 184 days; leap year Jan15→Jul15 2024 is 182 days.",
+          "oracle": "Conservative intake test only, not actual SSC process or qualification algorithm. Requires explicit controlled scope/edition, qualification/renewal anchor and complete history, appropriate reviewed Form570 evidence for same person and process, and known ability status. Reject mismatched, missing, conflicting or future dates and historical gaps; do not let a later event repair past lapse. Inactive deferral only when demonstrably caused by inactivity, never valid for active use. Last demonstration date (not approval date) used solely for synthetic marker. Only statuses ending in review/hold or documentary_marker_only, never authorized.",
+          "actualExamples": "Synthetic person W1, FCAW anchor 2026-01-15, marker 2026-07-15, demonstration 2026-07-10, approval 2026-07-12, as-of 2026-12-29 yields documentary_marker_only; replacing process with GTAW yields renewal_review; an August1 first demo after July15 marker plus a December1 demo yields historical_gap_review; active lapsed yields renewal_review, inactive with established causal gap yields inactive_defer_reactivation_review. No actual individual supplied.",
+          "executablePython": "from datetime import date\nfrom calendar import monthrange\nfrom fractions import Fraction as F\nimport json\nchecks=[]\ndef check(desc,inp,expected,actual):\n    assert expected==actual,(desc,expected,actual)\n    checks.append(dict(description=desc,input=inp,expected=expected,actual=actual,passed=True))\ndef due(s):\n    if not isinstance(s,str): return None\n    try:\n        d=date.fromisoformat(s)\n        if d.isoformat()!=s: return None\n        y,m=divmod(d.year*12+d.month-1+6,12);m+=1\n        if d.day>monthrange(y,m)[1]: return None\n        return date(y,m,d.day).isoformat()\n    except (ValueError,OverflowError): return None\nfor s,e in [('2026-01-15','2026-07-15'),('2026-08-15','2027-02-15'),('2024-08-29','2025-02-28'),('2024-01-29','2024-07-29'),('2023-08-29','2024-02-29'),('2026-08-31',None),('2026-02-30',None),('2026-1-15',None),(None,None),(True,None),('20260115',None)]:\n    # Source does not define treatment when target month lacks corresponding day. Deliberately hold.\n    if s=='2024-08-29':e=None\n    check('Training calendar marker; no legal deadline inferred',{'date':s},e,due(s))\nfor s,t,e in [('2026-01-15','2026-07-15',181),('2026-08-15','2027-02-15',184),('2024-01-15','2024-07-15',182)]:\n    check('Calendar interval days; do not substitute fixed 180 days',{'from':s,'to':t},e,(date.fromisoformat(t)-date.fromisoformat(s)).days)\n# PQR drawing is coupon geometry, not a personnel record. Confirm dimension roles exactly.\nfor label,x,e in [('root opening',F(1,4),'6.35'),('root face',F(1,8),'3.175'),('plate thickness',F('1.250'),'31.75')]:\n    check('Drawing '+label+' mm',{'in':str(x)},str(F(e)),str(x*F('25.4')))\ncheck('Same coupon 45 degree included, not 45 per side (symmetric illustration only)',{'includedDeg':45},'45/2',str(F(45,2)))\n# Intake oracle only: known full evidence chain, no automatic authorization. \n# Accepted event date based on demo, NOT late date of approval. Review must be present by as-of.\ndef iso(s):\n    try:return isinstance(s,str) and date.fromisoformat(s).isoformat()==s\n    except (ValueError,TypeError):return False\ndef screen(p):\n    if p.get('scope')!='SSC_SACOM' or p.get('editionConfirmed') is not True: return 'scope_or_revision_hold'\n    if p.get('abilityQuestion') is True: return 'renewal_review'\n    if p.get('abilityQuestion') is not False: return 'ability_status_unknown'\n    if p.get('qualificationRecord') is not True or p.get('chainComplete') is not True: return 'record_hold'\n    asof=p.get('asOf'); start=p.get('anchorDate')\n    if not iso(asof) or not iso(start) or start>asof: return 'date_hold'\n    welder=p.get('welder'); proc=p.get('process')\n    if not welder or not proc or proc not in p.get('certifiedProcesses',[]): return 'record_hold'\n    matched=[]\n    for row in p.get('events',[]):\n        if row.get('welder')!=welder or row.get('process')!=proc:continue\n        d=row.get('demoDate'); a=row.get('approvedDate')\n        if not iso(d) or not iso(a) or d<start or d>a or a>asof: return 'event_evidence_hold'\n        if row.get('form570') is not True or row.get('approvalEvidence') is not True or row.get('reviewer') not in ('NDT_Level_III','SACOM_QA_Supervisor'):return 'event_evidence_hold'\n        if not row.get('eventId'):return 'event_evidence_hold'\n        matched.append((d,row['eventId']))\n    ids={}\n    for d,k in matched:\n        if k in ids and ids[k]!=d:return 'event_conflict'\n        ids[k]=d\n    for d in sorted(set(ids.values())):\n        boundary=due(start)\n        if not boundary:return 'calendar_policy_hold'\n        if d>=boundary:return 'historical_gap_review'\n        start=d\n    boundary=due(start)\n    if not boundary:return 'calendar_policy_hold'\n    if asof==boundary:return 'boundary_review'\n    if asof>boundary:\n        if p.get('procedureActivity')=='inactive' and p.get('inactivityCausedGap') is True:return 'inactive_defer_reactivation_review'\n        if p.get('procedureActivity')=='unknown':return 'activity_review'\n        return 'renewal_review'\n    return 'documentary_marker_only'\nbase=dict(scope='SSC_SACOM',editionConfirmed=True,abilityQuestion=False,qualificationRecord=True,chainComplete=True,asOf='2026-12-29',anchorDate='2026-01-15',welder='TRAINING-W1',process='FCAW',certifiedProcesses=['FCAW','GTAW'],procedureActivity='active',inactivityCausedGap=False,events=[])\nev=dict(welder='TRAINING-W1',process='FCAW',demoDate='2026-07-10',approvedDate='2026-07-12',form570=True,approvalEvidence=True,reviewer='NDT_Level_III',eventId='DEMO1')\ndef case(desc,change,expect):\n    p=base|change;check(desc,p,expect,screen(p))\ncase('Documented process history supports only a review marker',{'events':[ev]},'documentary_marker_only')\ncase('Other process event cannot carry FCAW',{'events':[ev|{'process':'GTAW'}]},'renewal_review')\ncase('Other person event cannot carry FCAW',{'events':[ev|{'welder':'W2'}]},'renewal_review')\ncase('Unsigned or unreviewed form',{'events':[ev|{'approvalEvidence':False}]},'event_evidence_hold')\ncase('Form reference missing',{'events':[ev|{'form570':False}]},'event_evidence_hold')\ncase('Unverified reviewer role',{'events':[ev|{'reviewer':'foreman'}]},'event_evidence_hold')\ncase('QA supervisor documentary role',{'events':[ev|{'reviewer':'SACOM_QA_Supervisor'}]},'documentary_marker_only')\ncase('Approval after as-of',{'events':[ev|{'approvedDate':'2027-01-01'}]},'event_evidence_hold')\ncase('Approval before demonstration',{'events':[ev|{'approvedDate':'2026-07-09'}]},'event_evidence_hold')\ncase('Missing record identity',{'events':[ev|{'eventId':''}]},'event_evidence_hold')\ncase('Same duplicate ID/date not a separate demonstration',{'events':[ev,ev]},'documentary_marker_only')\ncase('Same ID conflicting date',{'events':[ev,ev|{'demoDate':'2026-07-11'}]},'event_conflict')\ncase('Late demonstration not automatic restoration',{'events':[ev|{'demoDate':'2026-08-01','approvedDate':'2026-08-01'}]},'historical_gap_review')\ncase('Demonstration exactly at six-month marker held pending date convention',{'events':[ev|{'demoDate':'2026-07-15','approvedDate':'2026-07-15'}]},'historical_gap_review')\ncase('Latest recent demonstration cannot conceal earlier lapse',{'events':[ev|{'demoDate':'2026-08-01','approvedDate':'2026-08-01'},ev|{'eventId':'2','demoDate':'2026-12-01','approvedDate':'2026-12-01'}]},'historical_gap_review')\ncase('Multiple valid demonstrations across entire chain',{'events':[ev,ev|{'eventId':'2','demoDate':'2026-12-01','approvedDate':'2026-12-01'}]},'documentary_marker_only')\ncase('Approval date does not restart demo interval',{'events':[ev|{'demoDate':'2026-06-01','approvedDate':'2026-12-15'}]},'renewal_review')\ncase('No known original qualification or renewal anchor',{'qualificationRecord':False,'events':[ev]},'record_hold')\ncase('Missing earlier evidence chain',{'chainComplete':False,'events':[ev]},'record_hold')\ncase('PQR record not a personnel qualification record',{'qualificationRecord':False,'events':[]},'record_hold')\ncase('Specific reason to question ability preempts recent evidence',{'abilityQuestion':True,'events':[ev]},'renewal_review')\ncase('Unknown ability concern status',{'abilityQuestion':None,'events':[ev]},'ability_status_unknown')\ncase('Different job scope',{'scope':'other','events':[ev]},'scope_or_revision_hold')\ncase('Controlled revision not confirmed',{'editionConfirmed':False,'events':[ev]},'scope_or_revision_hold')\ncase('Lapsed active procedure',{},'renewal_review')\ncase('Inactive procedure documented as reason for missed proficiency',{'procedureActivity':'inactive','inactivityCausedGap':True},'inactive_defer_reactivation_review')\ncase('Inactive procedure without causal evidence',{'procedureActivity':'inactive','inactivityCausedGap':False},'renewal_review')\ncase('Procedure activity unknown',{'procedureActivity':'unknown'},'activity_review')\ncase('Reactivated procedure is not inactive deferral',{'procedureActivity':'active','inactivityCausedGap':True},'renewal_review')\ncase('As-of exactly review marker',{'asOf':'2026-07-15'},'boundary_review')\ncase('Month end treatment not specified',{'anchorDate':'2026-08-31','asOf':'2027-02-01'},'calendar_policy_hold')\ncase('Future anchor',{'anchorDate':'2027-01-01'},'date_hold')\ncase('Invalid ISO date',{'asOf':'2026-12-32'},'date_hold')\ncase('Process neither certified nor supported',{'process':'SMAW'},'record_hold')\ncase('No automatic valid or authorized label',{'events':[ev]},'documentary_marker_only')\nprint(f'{len(checks)}/{len(checks)} passed')\njson.dump(checks,open('/tmp/proc29/checks.json','w'),indent=2)\n",
+          "executedChecks": {
+            "count": 53,
+            "passed": 53,
+            "failed": 0,
+            "command": "python /tmp/proc29/check.py",
+            "method": "Python Gregorian calendar, Fraction geometry, source-specific training decision oracle; not live app or qualification test."
+          }
+        },
+        "workedTests": [
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": "2026-01-15"
+            },
+            "expected": "2026-07-15",
+            "actual": "2026-07-15",
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": "2026-08-15"
+            },
+            "expected": "2027-02-15",
+            "actual": "2027-02-15",
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": "2024-08-29"
+            },
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": "2024-01-29"
+            },
+            "expected": "2024-07-29",
+            "actual": "2024-07-29",
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": "2023-08-29"
+            },
+            "expected": "2024-02-29",
+            "actual": "2024-02-29",
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": "2026-08-31"
+            },
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": "2026-02-30"
+            },
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": "2026-1-15"
+            },
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": null
+            },
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": true
+            },
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "description": "Training calendar marker; no legal deadline inferred",
+            "input": {
+              "date": "20260115"
+            },
+            "expected": null,
+            "actual": null,
+            "passed": true
+          },
+          {
+            "description": "Calendar interval days; do not substitute fixed 180 days",
+            "input": {
+              "from": "2026-01-15",
+              "to": "2026-07-15"
+            },
+            "expected": 181,
+            "actual": 181,
+            "passed": true
+          },
+          {
+            "description": "Calendar interval days; do not substitute fixed 180 days",
+            "input": {
+              "from": "2026-08-15",
+              "to": "2027-02-15"
+            },
+            "expected": 184,
+            "actual": 184,
+            "passed": true
+          },
+          {
+            "description": "Calendar interval days; do not substitute fixed 180 days",
+            "input": {
+              "from": "2024-01-15",
+              "to": "2024-07-15"
+            },
+            "expected": 182,
+            "actual": 182,
+            "passed": true
+          },
+          {
+            "description": "Drawing root opening mm",
+            "input": {
+              "in": "1/4"
+            },
+            "expected": "127/20",
+            "actual": "127/20",
+            "passed": true
+          },
+          {
+            "description": "Drawing root face mm",
+            "input": {
+              "in": "1/8"
+            },
+            "expected": "127/40",
+            "actual": "127/40",
+            "passed": true
+          },
+          {
+            "description": "Drawing plate thickness mm",
+            "input": {
+              "in": "5/4"
+            },
+            "expected": "127/4",
+            "actual": "127/4",
+            "passed": true
+          },
+          {
+            "description": "Same coupon 45 degree included, not 45 per side (symmetric illustration only)",
+            "input": {
+              "includedDeg": 45
+            },
+            "expected": "45/2",
+            "actual": "45/2",
+            "passed": true
+          },
+          {
+            "description": "Documented process history supports only a review marker",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "documentary_marker_only",
+            "actual": "documentary_marker_only",
+            "passed": true
+          },
+          {
+            "description": "Other process event cannot carry FCAW",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "GTAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "renewal_review",
+            "actual": "renewal_review",
+            "passed": true
+          },
+          {
+            "description": "Other person event cannot carry FCAW",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "W2",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "renewal_review",
+            "actual": "renewal_review",
+            "passed": true
+          },
+          {
+            "description": "Unsigned or unreviewed form",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": false,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "event_evidence_hold",
+            "actual": "event_evidence_hold",
+            "passed": true
+          },
+          {
+            "description": "Form reference missing",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": false,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "event_evidence_hold",
+            "actual": "event_evidence_hold",
+            "passed": true
+          },
+          {
+            "description": "Unverified reviewer role",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "foreman",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "event_evidence_hold",
+            "actual": "event_evidence_hold",
+            "passed": true
+          },
+          {
+            "description": "QA supervisor documentary role",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "SACOM_QA_Supervisor",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "documentary_marker_only",
+            "actual": "documentary_marker_only",
+            "passed": true
+          },
+          {
+            "description": "Approval after as-of",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2027-01-01",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "event_evidence_hold",
+            "actual": "event_evidence_hold",
+            "passed": true
+          },
+          {
+            "description": "Approval before demonstration",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-09",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "event_evidence_hold",
+            "actual": "event_evidence_hold",
+            "passed": true
+          },
+          {
+            "description": "Missing record identity",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": ""
+                }
+              ]
+            },
+            "expected": "event_evidence_hold",
+            "actual": "event_evidence_hold",
+            "passed": true
+          },
+          {
+            "description": "Same duplicate ID/date not a separate demonstration",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                },
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "documentary_marker_only",
+            "actual": "documentary_marker_only",
+            "passed": true
+          },
+          {
+            "description": "Same ID conflicting date",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                },
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-11",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "event_conflict",
+            "actual": "event_conflict",
+            "passed": true
+          },
+          {
+            "description": "Late demonstration not automatic restoration",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-08-01",
+                  "approvedDate": "2026-08-01",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "historical_gap_review",
+            "actual": "historical_gap_review",
+            "passed": true
+          },
+          {
+            "description": "Demonstration exactly at six-month marker held pending date convention",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-15",
+                  "approvedDate": "2026-07-15",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "historical_gap_review",
+            "actual": "historical_gap_review",
+            "passed": true
+          },
+          {
+            "description": "Latest recent demonstration cannot conceal earlier lapse",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-08-01",
+                  "approvedDate": "2026-08-01",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                },
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-12-01",
+                  "approvedDate": "2026-12-01",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "2"
+                }
+              ]
+            },
+            "expected": "historical_gap_review",
+            "actual": "historical_gap_review",
+            "passed": true
+          },
+          {
+            "description": "Multiple valid demonstrations across entire chain",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                },
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-12-01",
+                  "approvedDate": "2026-12-01",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "2"
+                }
+              ]
+            },
+            "expected": "documentary_marker_only",
+            "actual": "documentary_marker_only",
+            "passed": true
+          },
+          {
+            "description": "Approval date does not restart demo interval",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-06-01",
+                  "approvedDate": "2026-12-15",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "renewal_review",
+            "actual": "renewal_review",
+            "passed": true
+          },
+          {
+            "description": "No known original qualification or renewal anchor",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": false,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "record_hold",
+            "actual": "record_hold",
+            "passed": true
+          },
+          {
+            "description": "Missing earlier evidence chain",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": false,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "record_hold",
+            "actual": "record_hold",
+            "passed": true
+          },
+          {
+            "description": "PQR record not a personnel qualification record",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": false,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": []
+            },
+            "expected": "record_hold",
+            "actual": "record_hold",
+            "passed": true
+          },
+          {
+            "description": "Specific reason to question ability preempts recent evidence",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": true,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "renewal_review",
+            "actual": "renewal_review",
+            "passed": true
+          },
+          {
+            "description": "Unknown ability concern status",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": null,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "ability_status_unknown",
+            "actual": "ability_status_unknown",
+            "passed": true
+          },
+          {
+            "description": "Different job scope",
+            "input": {
+              "scope": "other",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "scope_or_revision_hold",
+            "actual": "scope_or_revision_hold",
+            "passed": true
+          },
+          {
+            "description": "Controlled revision not confirmed",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": false,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "scope_or_revision_hold",
+            "actual": "scope_or_revision_hold",
+            "passed": true
+          },
+          {
+            "description": "Lapsed active procedure",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": []
+            },
+            "expected": "renewal_review",
+            "actual": "renewal_review",
+            "passed": true
+          },
+          {
+            "description": "Inactive procedure documented as reason for missed proficiency",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "inactive",
+              "inactivityCausedGap": true,
+              "events": []
+            },
+            "expected": "inactive_defer_reactivation_review",
+            "actual": "inactive_defer_reactivation_review",
+            "passed": true
+          },
+          {
+            "description": "Inactive procedure without causal evidence",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "inactive",
+              "inactivityCausedGap": false,
+              "events": []
+            },
+            "expected": "renewal_review",
+            "actual": "renewal_review",
+            "passed": true
+          },
+          {
+            "description": "Procedure activity unknown",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "unknown",
+              "inactivityCausedGap": false,
+              "events": []
+            },
+            "expected": "activity_review",
+            "actual": "activity_review",
+            "passed": true
+          },
+          {
+            "description": "Reactivated procedure is not inactive deferral",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": true,
+              "events": []
+            },
+            "expected": "renewal_review",
+            "actual": "renewal_review",
+            "passed": true
+          },
+          {
+            "description": "As-of exactly review marker",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-07-15",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": []
+            },
+            "expected": "boundary_review",
+            "actual": "boundary_review",
+            "passed": true
+          },
+          {
+            "description": "Month end treatment not specified",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2027-02-01",
+              "anchorDate": "2026-08-31",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": []
+            },
+            "expected": "calendar_policy_hold",
+            "actual": "calendar_policy_hold",
+            "passed": true
+          },
+          {
+            "description": "Future anchor",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2027-01-01",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": []
+            },
+            "expected": "date_hold",
+            "actual": "date_hold",
+            "passed": true
+          },
+          {
+            "description": "Invalid ISO date",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-32",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": []
+            },
+            "expected": "date_hold",
+            "actual": "date_hold",
+            "passed": true
+          },
+          {
+            "description": "Process neither certified nor supported",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "SMAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": []
+            },
+            "expected": "record_hold",
+            "actual": "record_hold",
+            "passed": true
+          },
+          {
+            "description": "No automatic valid or authorized label",
+            "input": {
+              "scope": "SSC_SACOM",
+              "editionConfirmed": true,
+              "abilityQuestion": false,
+              "qualificationRecord": true,
+              "chainComplete": true,
+              "asOf": "2026-12-29",
+              "anchorDate": "2026-01-15",
+              "welder": "TRAINING-W1",
+              "process": "FCAW",
+              "certifiedProcesses": [
+                "FCAW",
+                "GTAW"
+              ],
+              "procedureActivity": "active",
+              "inactivityCausedGap": false,
+              "events": [
+                {
+                  "welder": "TRAINING-W1",
+                  "process": "FCAW",
+                  "demoDate": "2026-07-10",
+                  "approvedDate": "2026-07-12",
+                  "form570": true,
+                  "approvalEvidence": true,
+                  "reviewer": "NDT_Level_III",
+                  "eventId": "DEMO1"
+                }
+              ]
+            },
+            "expected": "documentary_marker_only",
+            "actual": "documentary_marker_only",
+            "passed": true
+          }
+        ],
+        "intendedConsumer": "Welding Procedures linked WPS/PQR/WPQ record intake (P2-W-07/08), not generic credential expiry. Existing credentials.js has user-entered expiry but no verified SSC-specific process chain consumer; no exact SACOM source in app. Integration may add read-only source reference and original evidence fields after review; verify offline saved record/identity migration, distinct process and person, unchanged prior records, unapproved/late/duplicate/conflicting/missing inputs, inactive/reactivation and unknown edition. Never automatically mark qualified or supersede controlled evidence. #193 separate linked-form development not modified.",
+        "readiness": "Research handoff only; original source facts and training checks verified. All prior holds retained, especially actual code/controlled edition/qualification and WPS transfer. No release, app, test or control edit; no app or offline tests executed."
       }
     },
     {
