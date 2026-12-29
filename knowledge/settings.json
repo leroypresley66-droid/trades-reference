@@ -33016,6 +33016,621 @@
         },
         "disposition": "Source-access hold resolved for this dated review only. Reference evidence candidate; not merged/live. Prior evidence preserved. Five missing-condition holds and physicalProductionAllowed=false remain. No average/equipment preset/rotary/duty or qualification inference.",
         "ciHold": "Prior exact-head Field51541656015 cancelled Android; aggregate failure; desktop168passed. New complete exact-head CI required after this review/control update."
+      },
+      "additionalDiameterEvidence": {
+        "schema": "published-current-range-extension-v1",
+        "reviewedOn": "2026-12-29",
+        "roadmapId": "P2-S-12",
+        "verificationStatus": "independently validated",
+        "state": "Research evidence only; staged for independent integration, not app guidance or live.",
+        "parentRecordId": "esab-atomarc7018-125-smaw-20161026-web",
+        "fieldQuestion": "Which exact Atom Arc 7018 current intervals are documented for 3/32 and 5/32 in, and can the distinct source rows be compared without inventing polarity or test conditions?",
+        "manufacturer": "ESAB",
+        "product": "Atom Arc 7018",
+        "classification": "E7018 H4R",
+        "process": "SMAW",
+        "gas": null,
+        "flux": "integral electrode coating",
+        "materialFamily": "carbon and low-alloy steels",
+        "positionScope": "Product described as all-position; no position-specific current values or test position verified.",
+        "publishedPolarities": [
+          "AC",
+          "DCEP"
+        ],
+        "polarityScope": "US web general product listing AC/DC+; not a polarity-specific current range or proof of test polarity. No retroactive attribution to 2016 sheet.",
+        "units": {
+          "diameterIn": "in",
+          "diameterMmNominal": "mm, nominal printed labels",
+          "current": "A",
+          "voltage": "V",
+          "length": "nominal in/mm",
+          "deposition": "kg/h and lb/h as printed",
+          "time": "s",
+          "efficiency": "percent"
+        },
+        "publishedRangeSets": [
+          {
+            "sourceId": "esab-atomarc7018-20161026-p1",
+            "publicationKey": "esab:11-en_US-FactSheet_Main-01:2016-10-26:AtomArc7018",
+            "sourceUrl": "https://cdn3.evostore.io/documents/fusion_us/fus_us_esa_255011819_spec.pdf",
+            "edition": "ESAB original fact sheet 11-en_US-FactSheet_Main-01.pdf; footer 10/26/16; distributor-hosted",
+            "section": "PDF p.1 of 1, Deposition Data; 2.4 mm and both 4.0 mm rows; actual footer inspected",
+            "pageCount": 1,
+            "actualTablePage": 1,
+            "accessedOn": "2026-12-29",
+            "actualAccess": "Web PDF text and actual rendered page visually inspected. Original ESAB-authored data; no new binary fingerprint asserted.",
+            "ranges": [
+              {
+                "rowId": "esab-20161026-3_32-90a",
+                "diameterIn": 0.09375,
+                "diameterMmNominal": 2.4,
+                "lengthIn": null,
+                "lengthMmNominal": null,
+                "minA": 70,
+                "maxA": 100,
+                "listedOptimalCurrentA": 90,
+                "depositionKgH": 0.8,
+                "depositionLbH": 1.7,
+                "efficiencyPercent": 66.3,
+                "voltageV": null,
+                "burnOffSeconds": null,
+                "testPolarity": null,
+                "testPosition": null,
+                "rangePolarity": null
+              },
+              {
+                "rowId": "esab-20161026-5_32-140a",
+                "diameterIn": 0.15625,
+                "diameterMmNominal": 4.0,
+                "lengthIn": null,
+                "lengthMmNominal": null,
+                "minA": 130,
+                "maxA": 220,
+                "listedOptimalCurrentA": 140,
+                "depositionKgH": 1.4,
+                "depositionLbH": 3.1,
+                "efficiencyPercent": 75,
+                "voltageV": null,
+                "burnOffSeconds": null,
+                "testPolarity": null,
+                "testPosition": null,
+                "rangePolarity": null
+              },
+              {
+                "rowId": "esab-20161026-5_32-170a",
+                "diameterIn": 0.15625,
+                "diameterMmNominal": 4.0,
+                "lengthIn": null,
+                "lengthMmNominal": null,
+                "minA": 130,
+                "maxA": 220,
+                "listedOptimalCurrentA": 170,
+                "depositionKgH": 1.7,
+                "depositionLbH": 3.8,
+                "efficiencyPercent": 73.5,
+                "voltageV": null,
+                "burnOffSeconds": null,
+                "testPolarity": null,
+                "testPosition": null,
+                "rangePolarity": null
+              }
+            ]
+          },
+          {
+            "sourceId": "esab-atomarc7018-us-web-20261229",
+            "publicationKey": "esab:AtomArc7018:US:undated-web",
+            "sourceUrl": "https://esab.com/us/nam_en/products-solutions/product/filler-metals/mild-steel/stick-electrodes-smaw/atom-arc-7018/",
+            "edition": "Undated ESAB US website publication accessed 2026-12-29; snapshot date is not publication date",
+            "section": "Specifications / Welding Current; Deposition Data, 2.4x356, 4.0x356 and 4.0x450 mm rows, lines 646–733",
+            "accessedOn": "2026-12-29",
+            "actualAccess": "Web open then expanded actual row and exact rate-column heading; not a separately dated edition for each access date.",
+            "ranges": [
+              {
+                "rowId": "esab-us-web-3_32-14in",
+                "diameterIn": 0.09375,
+                "diameterMmNominal": 2.4,
+                "lengthIn": 14,
+                "lengthMmNominal": 356,
+                "minA": 70,
+                "maxA": 110,
+                "voltageV": 23.2,
+                "efficiencyPercent": 69.01,
+                "burnOffSeconds": 60,
+                "depositionKgH": 0.92,
+                "depositionLbH": 2.0,
+                "depositionRateBasis": "90% of I max (rate-column heading only)",
+                "derivedRateBasisCurrentA": 99.0,
+                "testPolarity": null,
+                "testPosition": null,
+                "rangePolarity": null,
+                "voltageCurrentBinding": null,
+                "rateTimeBinding": null,
+                "listedOptimalCurrentA": null
+              },
+              {
+                "rowId": "esab-us-web-5_32-14in",
+                "diameterIn": 0.15625,
+                "diameterMmNominal": 4.0,
+                "lengthIn": 14,
+                "lengthMmNominal": 356,
+                "minA": 130,
+                "maxA": 220,
+                "voltageV": 24.3,
+                "efficiencyPercent": 72.06,
+                "burnOffSeconds": 75,
+                "depositionKgH": 1.89,
+                "depositionLbH": 4.2,
+                "depositionRateBasis": "90% of I max (rate-column heading only)",
+                "derivedRateBasisCurrentA": 198.0,
+                "testPolarity": null,
+                "testPosition": null,
+                "rangePolarity": null,
+                "voltageCurrentBinding": null,
+                "rateTimeBinding": null,
+                "listedOptimalCurrentA": null
+              },
+              {
+                "rowId": "esab-us-web-5_32-17_7in",
+                "diameterIn": 0.15625,
+                "diameterMmNominal": 4.0,
+                "lengthIn": 17.7,
+                "lengthMmNominal": 450,
+                "minA": 130,
+                "maxA": 220,
+                "voltageV": null,
+                "efficiencyPercent": 73.5,
+                "burnOffSeconds": null,
+                "depositionKgH": 1.7,
+                "depositionLbH": 3.7,
+                "depositionRateBasis": "90% of I max (rate-column heading only)",
+                "derivedRateBasisCurrentA": 198.0,
+                "testPolarity": null,
+                "testPosition": null,
+                "rangePolarity": null,
+                "voltageCurrentBinding": null,
+                "rateTimeBinding": null,
+                "listedOptimalCurrentA": null
+              }
+            ]
+          }
+        ],
+        "comparison": [
+          {
+            "diameterIn": 0.09375,
+            "nominalDiameterMm": 2.4,
+            "historicalIntervalA": [
+              70,
+              100
+            ],
+            "webIntervalA": [
+              70,
+              110
+            ],
+            "numericOverlapA": [
+              70,
+              100
+            ],
+            "endpointConflict": true,
+            "averageReferenceRangeA": null,
+            "averageHold": "Cannot verify matching polarity, test position, length and comparable conditions across sources."
+          },
+          {
+            "diameterIn": 0.15625,
+            "nominalDiameterMm": 4.0,
+            "historicalIntervalA": [
+              130,
+              220
+            ],
+            "webIntervalA": [
+              130,
+              220
+            ],
+            "numericOverlapA": [
+              130,
+              220
+            ],
+            "endpointConflict": false,
+            "averageReferenceRangeA": null,
+            "averageHold": "Equal endpoints do not establish comparable test conditions. Historical length not reported; separate web lengths and test conditions must remain separate."
+          }
+        ],
+        "publicationAccounting": "Two distinct publications checked, not six. Deduplicate repeated ranges within each publication, not distinct deposition rows. An undated web snapshot is not a new edition. No comparable average admitted, as conditions are unknown; numeric overlap is not a recommended range.",
+        "communityLead": {
+          "sourceUrl": "https://www.garagejournal.com/forum/threads/new-to-me-miller-thunderbolt-ac-dc.338078/",
+          "section": "G-ManBart, post #2, August 30, 2016",
+          "accessedOn": "2026-12-29",
+          "reported": "Contributor used 1/8 in Atom Arc 7018 at a 100 A machine dial setting and intended to increase it.",
+          "independentCheck": "100 A lies numerically within the already documented 1/8 interval. The diameter is neither 3/32 nor 5/32. Do not treat the dial reading as measured amperage or transfer observation to other sizes.",
+          "reuse": "Link only."
+        },
+        "originalGuidance": "Select exact manufacturer, product, classification and diameter. Display the source version and nominal length where stated. For 105 A and 3/32 in, the historical interval excludes it but the newer web interval includes it; this is a source-comparison example, not approval to weld. Use the applicable WPS and exact product publication; hold any automated cross-publication average until comparable conditions are established.",
+        "unknowns": {
+          "positionSpecificCurrent": null,
+          "testPosition": null,
+          "testPolarity": null,
+          "historicalElectrodeLength": null,
+          "stubLoss": null,
+          "consumedLength": null,
+          "voltageCurrentBinding": null,
+          "rateTimeBinding": null,
+          "mode": null,
+          "extension": null,
+          "travelSpeed": null,
+          "wireFeed": null,
+          "jobWps": null,
+          "qualification": null
+        },
+        "limitations": "Published values and derived rate-heading arithmetic are separate. No paired voltage/current point, per-electrode yield, physical deposition, duty or rotary prediction, qualification, safety or job compliance claim, equipment preset or cross-brand inference. Web 17.7-in row lacks voltage and burn-off: leave null. Compare printed unit rounding for numeric compatibility only; exact equivalent measured rates and actual rounding policy are unknown. No license to reproduce sheet established; cite source links and original explanations only.",
+        "readiness": "Handoff to 03/22 consumables integration for original-source recheck and exact-size index/Welding Settings presentation, review with 08/11/12 existing consumer. Keep current ranges general and source-specific, unknowns explicit, no averaging unless comparability verified. No app changes, no automatic settings.",
+        "preservation": "Keep the parent 1/8 range, every prior review, existing source identifier and all stable records unchanged. Other diameters beyond the two selected remain separate future review.",
+        "workedTests": [
+          {
+            "description": "esab-20161026-3_32-90a printed tuple",
+            "expected": "(90, 70, 100, 0.8, 1.7, 66.3)",
+            "actual": "(90, 70, 100, 0.8, 1.7, 66.3)",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-3_32-90a listed optimum is in interval",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-5_32-140a printed tuple",
+            "expected": "(140, 130, 220, 1.4, 3.1, 75)",
+            "actual": "(140, 130, 220, 1.4, 3.1, 75)",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-5_32-140a listed optimum is in interval",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-5_32-170a printed tuple",
+            "expected": "(170, 130, 220, 1.7, 3.8, 73.5)",
+            "actual": "(170, 130, 220, 1.7, 3.8, 73.5)",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-5_32-170a listed optimum is in interval",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-3_32-14in printed tuple",
+            "expected": "(14, 356, 70, 110, 23.2, 69.01, 60, 0.92, 2.0)",
+            "actual": "(14, 356, 70, 110, 23.2, 69.01, 60, 0.92, 2.0)",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-14in printed tuple",
+            "expected": "(14, 356, 130, 220, 24.3, 72.06, 75, 1.89, 4.2)",
+            "actual": "(14, 356, 130, 220, 24.3, 72.06, 75, 1.89, 4.2)",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-17_7in printed tuple",
+            "expected": "(17.7, 450, 130, 220, None, 73.5, None, 1.7, 3.7)",
+            "actual": "(17.7, 450, 130, 220, None, 73.5, None, 1.7, 3.7)",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-3_32-14in rate-heading arithmetic only A",
+            "expected": "99",
+            "actual": "99.0",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-3_32-14in no explicit voltage/current pair",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-3_32-14in no rate/time binding",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-14in rate-heading arithmetic only A",
+            "expected": "198",
+            "actual": "198.0",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-14in no explicit voltage/current pair",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-14in no rate/time binding",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-17_7in rate-heading arithmetic only A",
+            "expected": "198",
+            "actual": "198.0",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-17_7in no explicit voltage/current pair",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-17_7in no rate/time binding",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "0.09375 in to mm",
+            "expected": "2.38125",
+            "actual": "2.381250",
+            "passed": true
+          },
+          {
+            "description": "0.09375 nearest tenth agrees with nominal label",
+            "expected": "2.4",
+            "actual": "2.4",
+            "passed": true
+          },
+          {
+            "description": "0.15625 in to mm",
+            "expected": "3.96875",
+            "actual": "3.968750",
+            "passed": true
+          },
+          {
+            "description": "0.15625 nearest tenth agrees with nominal label",
+            "expected": "4.0",
+            "actual": "4.0",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-3_32-14in length nearest integer mm",
+            "expected": "356",
+            "actual": "356",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-14in length nearest integer mm",
+            "expected": "356",
+            "actual": "356",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-17_7in length nearest integer mm",
+            "expected": "450",
+            "actual": "450",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-3_32-90a possible displayed unit rounding overlap (numeric only)",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-3_32-90a recorded historical/test condition remains unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-5_32-140a possible displayed unit rounding overlap (numeric only)",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-5_32-140a recorded historical/test condition remains unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-5_32-170a possible displayed unit rounding overlap (numeric only)",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "esab-20161026-5_32-170a recorded historical/test condition remains unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-3_32-14in possible displayed unit rounding overlap (numeric only)",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-3_32-14in recorded historical/test condition remains unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-14in possible displayed unit rounding overlap (numeric only)",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-14in recorded historical/test condition remains unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-17_7in possible displayed unit rounding overlap (numeric only)",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "esab-us-web-5_32-17_7in recorded historical/test condition remains unknown",
+            "expected": "None",
+            "actual": "None",
+            "passed": true
+          },
+          {
+            "description": "distinct printed intervals by publication and diameter 0.09375",
+            "expected": "{(70, 100)}",
+            "actual": "{(70, 100)}",
+            "passed": true
+          },
+          {
+            "description": "distinct printed intervals by publication and diameter 0.15625",
+            "expected": "{(130, 220)}",
+            "actual": "{(130, 220)}",
+            "passed": true
+          },
+          {
+            "description": "distinct printed intervals by publication and diameter 0.09375",
+            "expected": "{(70, 110)}",
+            "actual": "{(70, 110)}",
+            "passed": true
+          },
+          {
+            "description": "distinct printed intervals by publication and diameter 0.15625",
+            "expected": "{(130, 220)}",
+            "actual": "{(130, 220)}",
+            "passed": true
+          },
+          {
+            "description": "105 A numeric inclusion only, diameter 0.09375",
+            "expected": "[False, True]",
+            "actual": "[False, True]",
+            "passed": true
+          },
+          {
+            "description": "70 A numeric inclusion only, diameter 0.09375",
+            "expected": "[True, True]",
+            "actual": "[True, True]",
+            "passed": true
+          },
+          {
+            "description": "110 A numeric inclusion only, diameter 0.09375",
+            "expected": "[False, True]",
+            "actual": "[False, True]",
+            "passed": true
+          },
+          {
+            "description": "111 A numeric inclusion only, diameter 0.09375",
+            "expected": "[False, False]",
+            "actual": "[False, False]",
+            "passed": true
+          },
+          {
+            "description": "130 A numeric inclusion only, diameter 0.15625",
+            "expected": "[True, True]",
+            "actual": "[True, True]",
+            "passed": true
+          },
+          {
+            "description": "220 A numeric inclusion only, diameter 0.15625",
+            "expected": "[True, True]",
+            "actual": "[True, True]",
+            "passed": true
+          },
+          {
+            "description": "221 A numeric inclusion only, diameter 0.15625",
+            "expected": "[False, False]",
+            "actual": "[False, False]",
+            "passed": true
+          },
+          {
+            "description": "3/32 numeric intersection only",
+            "expected": "(70, 100)",
+            "actual": "(70, 100)",
+            "passed": true
+          },
+          {
+            "description": "5/32 numeric intersection only",
+            "expected": "(130, 220)",
+            "actual": "(130, 220)",
+            "passed": true
+          },
+          {
+            "description": "3/32 endpoints conflict",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "5/32 web length rows remain separate",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "six evidence rows have unique IDs",
+            "expected": "6",
+            "actual": "6",
+            "passed": true
+          },
+          {
+            "description": "forum 100 A reported 1/8 input within its published range",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "forum 1/8 is not 3/32 or 5/32",
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "description": "same source 5/32 historical optimum rows distinct",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "exactly one existing record extended",
+            "expected": "1",
+            "actual": "1",
+            "passed": true
+          },
+          {
+            "description": "stable record IDs and order unchanged",
+            "expected": "['nr233-ca', 'esab-ds7100ultra-ca-co2-deposition', 'esab-corebright308l-332-ttw', 'esab-ds7100ultra-2016-045-gas-ranges', 'esab-ds7100ultra-2016-052-gas-ranges', 'esab-ds7100ultra-035-gas-ranges-conflict', 'lincoln-l56-035-short-co2-current', 'field-root-16std-20261208', 'kobelco-frontiarc711-2022-045-deposition', 'lincoln-techrod-308-308l-16-smaw-202508', 'esab-ds7100ultra-2016-1over16-gas-ranges', 'lincoln-techrod-316-316l-16-smaw-202508', 'esab-warrior-500i-cccv-us-gmaw-duty-20240911', 'lincoln-l61-960-332-twin-arc-cert-20250227', 'lincoln-excalibur-7018mr-smaw-average-2014-2023', 'lincoln-71-052-c25-fcawg-c31257-202603', 'lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310', 'national-standard-viking-er70s6-045-gmaw-undated', 'miller-xmt350-cccv-singlephase-cord-duty-202005', 'lincoln-mc6-045-200ipm-meltoff-conflict', 'lincoln-blue-max-mig-308lsi-gmaw-202310', 'ck-form116-202312-332-ac-tungsten-balance', 'hobart-pipemaster-60-e6010-smaw-130809', 'hobart-swx120-sdx-s2si-em12k-flux-handling-20240205', 'hobart-fabcor86r-045-c10-paired-20261015', 'lincoln-superglaze5356-364-argon-web-20261213', 'hobart-7018xlm-e7018-1-h4r-smaw-20250915', 'lincoln-860-l61-saw-pair-20250604', 'lincoln-ultracore71a85-045-allposition-c3126-202408', 'hobart-fabshield21b-045-fcaws-20260424', 'hobart-fabshield21b-fcaws-116-564-20260424', 'kobelco-frontiarc711-116-stickout-202210', 'lincoln-bluemax309lsi-035-shortcircuit-c61012-202004', 'lincoln-bluemax309lsi-045-axial-spray-c61012-202004', 'esab-atomarc7018-125-smaw-20161026-web', 'kobelco-mxa100-12mm-position-current-202306', 'lincoln-fleetweld-5p-e6010-smaw-c110-202310', 'hobart-sdx-s2si-em12k-125-saw-20240205', 'uswc-turbaloy625-mc-gtaw-5837-reva', 'lincoln-excalibur7018-1mr-125-smaw-201506-202310', 'lincoln-l59-045-c25-short-c110-202310', 'lincoln-l59-045-c10-spray-c110-202310', 'lincoln-fleetweld180-e6011-smaw-c110-202310', 'lincoln-l56-960-332-saw-cert-20250227', 'hobart-fabco316lt1-045-co2-fcawg-20261215', 'midalloy-er70s2-gtaw-20131113', 'select-arc-select70c6-c25-20250117', 'kobelco-us29-af490e-4mm-two-run-kwt2014v17n2', 'miller-weldcraft-a150-modular-head-duty-ay360-202309', 'select-arc-select71t-hyn-c25-20250117']",
+            "actual": "['nr233-ca', 'esab-ds7100ultra-ca-co2-deposition', 'esab-corebright308l-332-ttw', 'esab-ds7100ultra-2016-045-gas-ranges', 'esab-ds7100ultra-2016-052-gas-ranges', 'esab-ds7100ultra-035-gas-ranges-conflict', 'lincoln-l56-035-short-co2-current', 'field-root-16std-20261208', 'kobelco-frontiarc711-2022-045-deposition', 'lincoln-techrod-308-308l-16-smaw-202508', 'esab-ds7100ultra-2016-1over16-gas-ranges', 'lincoln-techrod-316-316l-16-smaw-202508', 'esab-warrior-500i-cccv-us-gmaw-duty-20240911', 'lincoln-l61-960-332-twin-arc-cert-20250227', 'lincoln-excalibur-7018mr-smaw-average-2014-2023', 'lincoln-71-052-c25-fcawg-c31257-202603', 'lincoln-fleetweld-5p-plus-e6010-smaw-c110-202310', 'national-standard-viking-er70s6-045-gmaw-undated', 'miller-xmt350-cccv-singlephase-cord-duty-202005', 'lincoln-mc6-045-200ipm-meltoff-conflict', 'lincoln-blue-max-mig-308lsi-gmaw-202310', 'ck-form116-202312-332-ac-tungsten-balance', 'hobart-pipemaster-60-e6010-smaw-130809', 'hobart-swx120-sdx-s2si-em12k-flux-handling-20240205', 'hobart-fabcor86r-045-c10-paired-20261015', 'lincoln-superglaze5356-364-argon-web-20261213', 'hobart-7018xlm-e7018-1-h4r-smaw-20250915', 'lincoln-860-l61-saw-pair-20250604', 'lincoln-ultracore71a85-045-allposition-c3126-202408', 'hobart-fabshield21b-045-fcaws-20260424', 'hobart-fabshield21b-fcaws-116-564-20260424', 'kobelco-frontiarc711-116-stickout-202210', 'lincoln-bluemax309lsi-035-shortcircuit-c61012-202004', 'lincoln-bluemax309lsi-045-axial-spray-c61012-202004', 'esab-atomarc7018-125-smaw-20161026-web', 'kobelco-mxa100-12mm-position-current-202306', 'lincoln-fleetweld-5p-e6010-smaw-c110-202310', 'hobart-sdx-s2si-em12k-125-saw-20240205', 'uswc-turbaloy625-mc-gtaw-5837-reva', 'lincoln-excalibur7018-1mr-125-smaw-201506-202310', 'lincoln-l59-045-c25-short-c110-202310', 'lincoln-l59-045-c10-spray-c110-202310', 'lincoln-fleetweld180-e6011-smaw-c110-202310', 'lincoln-l56-960-332-saw-cert-20250227', 'hobart-fabco316lt1-045-co2-fcawg-20261215', 'midalloy-er70s2-gtaw-20131113', 'select-arc-select70c6-c25-20250117', 'kobelco-us29-af490e-4mm-two-run-kwt2014v17n2', 'miller-weldcraft-a150-modular-head-duty-ay360-202309', 'select-arc-select71t-hyn-c25-20250117']",
+            "passed": true
+          },
+          {
+            "description": "all previous parent record data preserved",
+            "expected": "True",
+            "actual": "True",
+            "passed": true
+          },
+          {
+            "description": "backlog unchanged",
+            "expected": "[{'id': 'P1-settings-paired-data', 'status': 'pending', 'evidence': 'ESAB deposition rows lack CTWD and travel; Lincoln MC-6 page has inconsistent first-row mass units.', 'nextAction': 'Keep missing fields null; independently verify manufacturer data and do not interpolate across changing conditions.'}, {'id': 'P2-settings-material-coverage', 'status': 'pending', 'nextAction': 'Prioritize stainless, HSLA, aluminum, nickel and remaining specialty grades; machine-specific and field data still missing.'}, {'id': 'P7-settings-validation', 'status': 'pending', 'nextAction': 'Integration task to validate arc energy, deposition, rotation, travel, wire feed and completion time; no app tests executed.'}, {'id': 'P1-corebright-ttw-unit-conflict', 'status': 'blocked', 'evidence': 'COR-1149 09/2011 p2 labels electrical stickout, while undated web calls TTW. Both repeat178ipm/402cm/min at300A28V1.5in. Nine retained rows; polarity and CTWD equivalence unknown.', 'nextAction': 'Obtain ESAB clarification of WFS and polarity and explicit measurement definitions. Do not auto-map groups.ctwd strings or promote a guessed endpoint. Integration may display held evidence, not equipment recommendations.'}]",
+            "actual": "[{'id': 'P1-settings-paired-data', 'status': 'pending', 'evidence': 'ESAB deposition rows lack CTWD and travel; Lincoln MC-6 page has inconsistent first-row mass units.', 'nextAction': 'Keep missing fields null; independently verify manufacturer data and do not interpolate across changing conditions.'}, {'id': 'P2-settings-material-coverage', 'status': 'pending', 'nextAction': 'Prioritize stainless, HSLA, aluminum, nickel and remaining specialty grades; machine-specific and field data still missing.'}, {'id': 'P7-settings-validation', 'status': 'pending', 'nextAction': 'Integration task to validate arc energy, deposition, rotation, travel, wire feed and completion time; no app tests executed.'}, {'id': 'P1-corebright-ttw-unit-conflict', 'status': 'blocked', 'evidence': 'COR-1149 09/2011 p2 labels electrical stickout, while undated web calls TTW. Both repeat178ipm/402cm/min at300A28V1.5in. Nine retained rows; polarity and CTWD equivalence unknown.', 'nextAction': 'Obtain ESAB clarification of WFS and polarity and explicit measurement definitions. Do not auto-map groups.ctwd strings or promote a guessed endpoint. Integration may display held evidence, not equipment recommendations.'}]",
+            "passed": true
+          }
+        ],
+        "execution": {
+          "method": "Fresh Python Decimal independent source tuple, unit, boundary, numeric overlap, nominal length, rejection and record preservation assertions. No application or equipment test claimed.",
+          "passed": 60,
+          "failed": 0,
+          "total": 60
+        }
       }
     },
     {
