@@ -26739,6 +26739,456 @@
         },
         "releaseStatus": "Technically reviewed for dated reference publication; exact candidate CI, merge, push and public byte verification required. Not an app card or offline field workflow."
       }
+    },
+    {
+      "id": "nyc-fgc2022-gas-distribution-test-evidence-20261229",
+      "roadmapId": "P6-C-05",
+      "type": "U.S. job-based local fuel-gas piping test and inspection evidence checklist",
+      "sourceUrl": "https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022FGC_Chapter4_GasPipingWB.pdf#page=19",
+      "section": "NYC FGC 2022 §§101.2.2,101.2.4,102,401.1,403.1.1,403.4.2,404.21.1–.3,406.1–406.6.2.1; Chapter 8 p.8-3; DOB BB2022-007; BB2017-001 figures 1–2 (historical illustrative only)",
+      "edition": "NYC 2022 Fuel Gas Code (initially effective November 7, 2022); posted chapter 4 includes LL 77 of 2023 annotations. City PDF labels June 10, 2023, Council enacted record and hosted consolidated code list June 11, 2023; unresolved one-day discrepancy. Not a statement of all later amendments.",
+      "accessedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
+      "verificationStatus": "independently validated",
+      "fieldQuestion": "On a documented NYC building natural-gas distribution job, does a recorded 3-psig, 30-minute test with a mechanical gauge actually document the applicable code route and sufficient inspection evidence?",
+      "applicability": "Training documentary review only, NYC jurisdiction, confirmed 2022 code scope for fixed natural-gas distribution downstream of delivery to appliance shutoff. Not a general NFPA 54, B31.8, industrial gas, oxy-fuel, utility or statewide requirement. Confirm date, job permit/approved code basis, type of pressure and system boundary. Exclude Appendix G (15 psig or above), meter/service, public corridor and special coating situations from ordinary worked examples; hold if uncertain.",
+      "units": "psig and kPa gauge, minutes, years, inches; gauge full scale in psig. Distinguish proposed maximum working pressure, distribution operating pressure and actual approved test pressure. Exact 1 psi ≈ 6.894757293168 kPa.",
+      "summary": "A 3-psig test and 30 minutes are not universal. The ordinary 2022 city-code minimum uses proposed maximum working pressure, independent of the service-pressure label; the explicit exceptions and job scope control. The mechanical gauge upper scale is restricted relative to the recorded test pressure. Evidence must separately establish applicable code route, scope, instruments, required inspection and release authorization. No calculator or test procedure is proposed.",
+      "publisherEdition": {
+        "localCode": "NYC DOB 2022 Fuel Gas Code, public chapter files (not a complete reader verification)",
+        "ASME_B40_100": "2022 published revision of 2013; ASME cover and catalog accessed, not normative text",
+        "NFPA54": "App already lists 2024 and historical 2006; neither automatically substitutes for city code."
+      },
+      "adoption": {
+        "jurisdiction": "NYC only. LL126/2021 and LL14/2020 underpin 2022 Construction Codes; DOB BB2022-007 explains permit/application transition.",
+        "initialEffective": "2022-11-07",
+        "amendment": "LL77/2023; PDF annotation effective 2023-06-10 vs official Council enactment and hosted consolidated notes 2023-06-11; keep conflict open for authority review, not used as an exact date decision.",
+        "contractEdition": null,
+        "contractDate": null,
+        "referenceEditions": {
+          "B40.100": "2013 per FGC Ch8 p8-3, §406.4.3",
+          "BPVC": "2010/2011 addenda per Ch8 p8-3; §404.21.1 and §406.1.1.1 cite Section IX",
+          "ASNT": "SNT-TC-1A 2016, §404.21.1",
+          "B36.10M": "2004",
+          "A53/A53M": "2012",
+          "A106/A106M": "2011"
+        },
+        "limitations": "Obtain exact adopted/contract editions, latest amendments, NYC rule and permit exceptions, utility requirements and approved project documents. No evidence of a particular job."
+      },
+      "fieldChecklist": [
+        "Intake: retain address/jurisdiction, permit/filing and approved design revision, code and date basis, pressure class and definitions, meter/service-delivery and appliance boundaries; clarify which portions are new, repaired, affected or already tested. Exclusions and Appendix G must be routed separately.",
+        "Materials and welds: retain material identification/certification to applicable §401.9–.10 and §403.4.2 standards, approved joint/detail and pressure class; §403.1.1 contains welded/threaded and diameter conditions. Never decide connection type on pressure alone without complete section and exceptions.",
+        "Qualification: §404.21 and §404.21.1 refer to administrative gas-work qualifications and Section IX; retain responsible agency and employer-verified qualification records, scope, continuity, annual or requested requalification, weld marks and qualification/weld record retention evidence (six years in the listed clauses). Obtain WPS/PQR/qualification scope from controlling licensed edition; no independent qualification from this record.",
+        "Examination: §406.1.1.1 identifies special inspection for welded piping and radiography referral for all building meter/distribution butt welds above 5 psig. Keep weld map, inspection schedule, reports and repair/retest disposition. Chapter 17 and BPVC exact acceptance, technique and qualification clauses not established here.",
+        "Test documentation: retain approved test plan and identified segment, inspector/witness, authorized test conductor, calibration/manufacturer gauge declaration, actual psig and duration after stabilization as applicable, pressure-loss evidence, isolation/boundary and equipment exclusions, repair/retest and applicable utility test certification. A passed arithmetic screen is not evidence of safe or compliant testing.",
+        "Turnover: §406.6.2.1 generally requires city gas-installation approval before energizing, subject to the explicit utility restoration exception. Obtain required reports, documented disposition/authorization and approved utility coordination; do not treat a gauge result by itself as authority to place piping in service."
+      ],
+      "ordinaryEvidenceScreen": {
+        "formula": "P_floor = max(3 psig, 1.5 × proposed maximum working pressure) under §406.4.1 ordinary route only, excluding all exceptions. Mechanical scale maximum ≤ 2 × approved test pressure under §406.4, with independent positive range check and separate calibration, condition and suitability checks. §406.4.2 duration 0.5 hour unless greater duration required. Documentary training only: do not use to select, execute or approve a test.",
+        "holds": [
+          ">5 psig distribution exception 1 uses a distinct pressure basis and duration; route for exact review. At ≥15 psig Appendix G also applies.",
+          "Public-corridor exception 2; meter/utility exception 3; coated-and-wrapped exception 4; §406.4.1.1/.2 differentiate temporary factory coatings and corrosion paint. Stop if overlapping or unresolved.",
+          "The same DOB registrant instructions mention 90 psi painted piping while §406.4.1.2 states the ordinary formula for specified corrosion-protection paint; resolve scope/edition discrepancy with DOB, not extrapolation.",
+          "Gauge digital requirements and actual calibration, approved job safety plan and witness are separate; source §406.4.4 applies 0.01 psig digital reading criterion and spare charged battery at 3 psig and above.",
+          "The 3 psig printed parenthetic 20.9 kPa(g) differs from exact conversion ≈20.684 kPa(g); retain both and defer dual-unit legal interpretation."
+        ]
+      },
+      "technicalDrawing": {
+        "publisher": "NYC Department of Buildings",
+        "document": "Buildings Bulletin 2017-001, Technical",
+        "drawingNumber": "Figure 1 and Figure 2; no independent drawing number",
+        "revisionDate": "2017-01-18, no figure-specific revision listed",
+        "sheet": "PDF page 3 of 3; rendered 110 dpi",
+        "url": "https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2017-001.pdf#page=3",
+        "applicability": "Historical illustrative bulletin limited by its p1 scope to lawful existing-building systems at ≤0.5 psig. Current applicability/rescission unverified; do not treat as approved test method. Chapter 4 §406.1.4 independently shows why single-valve boundary needs review.",
+        "units": "No dimensions, scale, size or BOM shown.",
+        "workedCheck": "Figure 1 role count: 2 block-valve labels + 1 bleed-valve label; Figure 2 distinctly indicates the test unit and capped appliance connections. No actual fabrication count/length possible.",
+        "reuse": "Link only; no copying of figures; no redistribution permission asserted."
+      },
+      "fieldObservation": {
+        "url": "https://www.reddit.com/r/askaplumber/comments/1moljog",
+        "date": "2025-08-12/13",
+        "reported": "Contributors described 3 psi and 30 minutes for NYC; original poster was in Alaska and reported varying advice.",
+        "status": "Search-indexed contributor text; direct web open inaccessible. Not verified trade practice or authority.",
+        "independentCheck": "Official FGC §406.4.1/.2 ordinary calculation agrees only under explicit low working-pressure example and limits; other contexts rejected. DOB registrant page corroborates low-pressure 3-psi/5-psi gauge example; no out-of-jurisdiction or generic adoption."
+      },
+      "sources": [
+        {
+          "url": "https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022FGC_Chapter1_AdministrationWB.pdf",
+          "edition": "2022 NYC FGC, DOB public chapter",
+          "locator": "leaves 1–2 §§101.2,102",
+          "accessedOn": "2026-12-29",
+          "access": "actual PDF downloaded and text inspected",
+          "sha256": "2cbb88a5180dd43063b3aa1ca095a1a9757dabc37d3aedb547e671d3845f215c"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022FGC_Chapter4_GasPipingWB.pdf",
+          "edition": "2022 NYC FGC, DOB public chapter",
+          "locator": "leaves 1,11,17–21 §§401,403,404,406; 30 leaves total",
+          "accessedOn": "2026-12-29",
+          "access": "actual PDF downloaded and text inspected",
+          "sha256": "cf26bf67a18e400f24ccfc21df62750a07192ef407440ae5275d239e6df63d3f"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/buildings/codes-pdf/cons_codes_2022/2022FGC_Chapter8_RefStandardsWB.pdf",
+          "edition": "2022 NYC FGC, DOB public chapter",
+          "locator": "leaf 3, printed 8-3; 5 leaves total",
+          "accessedOn": "2026-12-29",
+          "access": "actual PDF downloaded and text inspected",
+          "sha256": "38267a6c37963d65a668907fa49cf01788820ac9e1ed4834542ea9fb21170929"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2022-007.pdf",
+          "edition": "DOB Buildings Bulletin 2022-007",
+          "locator": "sections I–II, permit/application transition",
+          "accessedOn": "2026-12-29",
+          "access": "actual PDF downloaded and text inspected",
+          "sha256": "a29bb4ae4a9bf18a42316cfa855b19ca4b08a10b6c2b26145b46c5bbb23ccc4b"
+        },
+        {
+          "url": "https://www.nyc.gov/assets/buildings/bldgs_bulletins/bb_2017-001.pdf",
+          "edition": "DOB Buildings Bulletin 2017-001 Jan 18 2017",
+          "locator": "pp1–3, actual Figure 1 and 2 visual check",
+          "accessedOn": "2026-12-29",
+          "access": "actual PDF downloaded and text inspected",
+          "sha256": "c0638abc9cadef667c76ade58bde2bb4220e491af5aa1a656de8d04d0f1d4461"
+        },
+        {
+          "url": "https://nyc.legistar.com/LegislationDetail.aspx?G=2FD004F1-D85B-4588-A648-0A736C77D6E3&GUID=0906ADC9-D9EF-4C2D-AB59-94BECCEB68AE&ID=5983599&Options=&Search=",
+          "edition": "2023/077 city council",
+          "locator": "Int 0875-2023 enactment metadata",
+          "accessedOn": "2026-12-29",
+          "access": "official web result opened and text checked"
+        },
+        {
+          "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-198084",
+          "edition": "NYC Admin current hosted text",
+          "locator": "§406.4; hosted consolidated text and notes, currency disclaimer",
+          "accessedOn": "2026-12-29",
+          "access": "official web result opened and text checked"
+        },
+        {
+          "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-224715",
+          "edition": "NYC Admin hosted text",
+          "locator": "§406.4.6; LL77 amendment date note",
+          "accessedOn": "2026-12-29",
+          "access": "official web result opened and text checked"
+        },
+        {
+          "url": "https://www.nyc.gov/site/buildings/industry/project-requirements-registrant-plumbing-n-insp.page",
+          "edition": "DOB public current page; undated",
+          "locator": "Gas pipe test requirements and gas authorization; low-pressure example and painted-pipe discrepancy",
+          "accessedOn": "2026-12-29",
+          "access": "official web result opened and text checked"
+        },
+        {
+          "url": "https://www.asme.org/getmedia/e36d3d8e-8d61-4380-869f-e47dc907dd82/b40-100_2022_toc.pdf#page=1",
+          "edition": "ASME B40.100-2022 cover preview, not standard text",
+          "locator": "cover identifies 2022 as revision of 2013",
+          "accessedOn": "2026-12-29",
+          "access": "official web result opened and text checked"
+        }
+      ],
+      "access": "Actual NYC public chapter PDFs and dated bulletins retrieved and inspected; ASME publisher cover and public code citations only, no exact Section IX, B40.100-2013, ASNT or ASTM referenced full text, inspection acceptance or complete reader established. No full text copied.",
+      "limitations": "Original educational documentary record, not approval or pressurization advice. Current consolidated amendments, date discrepancy, paint discrepancy, exact incorporated full-text dependencies, utility and actual project conditions unresolved. No numeric weld acceptance or qualification decision, no operating procedure, no inferred reuse. Section 108, NYC BC Ch17, Administrative Code Article 28-423, Appendix G and utility rules are identified referrals not exhaustively verified. Source figures linked only.",
+      "readiness": "Ready for independent integration review as a reference-only scoped local field checklist, not an automatic pressure calculator or compliance decision; hold on actual job-specific or unverified inputs.",
+      "consumer": "Stand-alone Codes > Building / Mechanical / Fuel gas. Search NYC FGC 2022, building gas distribution, gauge and test evidence. No job folder required; keep source links and unknowns visible. Future consumer must reject non-NYC/scope/edition mismatch and never supply a real-job test value. No app changes.",
+      "workedTests": [
+        {
+          "input": "Natural-gas scope; high-pressure boundary",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 1 PDF leaf 1 §101.2.2"
+        },
+        {
+          "input": "Oxygen-fuel work excluded",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 1 PDF leaf 1 §101.2.4"
+        },
+        {
+          "input": "Delivery/appliance boundary",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 1 §401.1"
+        },
+        {
+          "input": "Ordinary distribution pipes >1/2 psig",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 11 §403.1.1"
+        },
+        {
+          "input": "Welder annual qualification",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 17 §404.21.1"
+        },
+        {
+          "input": "Welder continuity",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 17 §404.21.1(6)"
+        },
+        {
+          "input": "Weld identification records retention",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 17 §404.21.3"
+        },
+        {
+          "input": "Special inspection and RT threshold",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 18 §406.1.1.1; referenced ASME criteria unverified"
+        },
+        {
+          "input": "Repair/addition retest",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 18 §406.1.2"
+        },
+        {
+          "input": "Prohibited test medium",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 19 §406.2"
+        },
+        {
+          "input": "Mechanical gauge high-end limit",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 19 §406.4"
+        },
+        {
+          "input": "Ordinary pressure minimum",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 19 §406.4.1"
+        },
+        {
+          "input": "High distribution exception",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 19 §406.4.1 exception 1"
+        },
+        {
+          "input": "Meter piping exception",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 19 §406.4.1 exception 3"
+        },
+        {
+          "input": "Coated and wrapped exception",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 19 §406.4.1 exception 4"
+        },
+        {
+          "input": "Gauge edition 2013",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 8 leaf 3 §406.4.3 reference"
+        },
+        {
+          "input": "BPVC edition and addenda",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 8 leaf 3 §§404.21.1,406.1.1.1 reference"
+        },
+        {
+          "input": "Gas authorization before energization",
+          "expected": "present",
+          "actual": "present",
+          "passed": true,
+          "check": "Chapter 4 leaf 21 §406.6.2.1; exceptions remain"
+        },
+        {
+          "input": "Training ordinary route: distribution=0.5 psig; proposed maximum working=0.5 psig, context=ordinary",
+          "expected": "3 psig floor",
+          "actual": "3 psig floor",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=2 psig; proposed maximum working=2 psig, context=ordinary",
+          "expected": "3 psig floor",
+          "actual": "3 psig floor",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=4 psig; proposed maximum working=4 psig, context=ordinary",
+          "expected": "6 psig floor",
+          "actual": "6 psig floor",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=5 psig; proposed maximum working=5 psig, context=ordinary",
+          "expected": "7.5 psig floor",
+          "actual": "7.5 psig floor",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=5.01 psig; proposed maximum working=5.01 psig, context=ordinary",
+          "expected": "hold: >5 distribution exception",
+          "actual": "hold: >5 distribution exception",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=15 psig; proposed maximum working=15 psig, context=ordinary",
+          "expected": "hold: Appendix G",
+          "actual": "hold: Appendix G",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=0.5 psig; proposed maximum working=0.5 psig, context=meter",
+          "expected": "hold: separate exception/authority",
+          "actual": "hold: separate exception/authority",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=0.5 psig; proposed maximum working=0.5 psig, context=corridor",
+          "expected": "hold: separate exception/authority",
+          "actual": "hold: separate exception/authority",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=0.5 psig; proposed maximum working=0.5 psig, context=wrapped",
+          "expected": "hold: separate exception/authority",
+          "actual": "hold: separate exception/authority",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=0.5 psig; proposed maximum working=0.5 psig, context=painted unresolved",
+          "expected": "hold: separate exception/authority",
+          "actual": "hold: separate exception/authority",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=None psig; proposed maximum working=0.5 psig, context=ordinary",
+          "expected": "hold: pressure basis missing",
+          "actual": "hold: pressure basis missing",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=0.5 psig; proposed maximum working=None psig, context=ordinary",
+          "expected": "hold: pressure basis missing",
+          "actual": "hold: pressure basis missing",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training ordinary route: distribution=-1 psig; proposed maximum working=1 psig, context=ordinary",
+          "expected": "hold: invalid input",
+          "actual": "hold: invalid input",
+          "passed": true,
+          "check": "Decimal max(3,1.5×working) only after assumptions; §406.4.1, §101.2.2; no actual test authorization"
+        },
+        {
+          "input": "Training mechanical gauge: documented test 3 psig, full scale 5 psig",
+          "expected": "range screen only",
+          "actual": "range screen only",
+          "passed": true,
+          "check": "§406.4; independent Decimal comparison; range alone does not prove calibration or approval"
+        },
+        {
+          "input": "Training mechanical gauge: documented test 3 psig, full scale 6 psig",
+          "expected": "range screen only",
+          "actual": "range screen only",
+          "passed": true,
+          "check": "§406.4; independent Decimal comparison; range alone does not prove calibration or approval"
+        },
+        {
+          "input": "Training mechanical gauge: documented test 3 psig, full scale 6.01 psig",
+          "expected": "hold: full scale exceeds 2×",
+          "actual": "hold: full scale exceeds 2×",
+          "passed": true,
+          "check": "§406.4; independent Decimal comparison; range alone does not prove calibration or approval"
+        },
+        {
+          "input": "Training mechanical gauge: documented test 3 psig, full scale 10 psig",
+          "expected": "hold: full scale exceeds 2×",
+          "actual": "hold: full scale exceeds 2×",
+          "passed": true,
+          "check": "§406.4; independent Decimal comparison; range alone does not prove calibration or approval"
+        },
+        {
+          "input": "Training mechanical gauge: documented test 3 psig, full scale 2 psig",
+          "expected": "hold: scale below test pressure",
+          "actual": "hold: scale below test pressure",
+          "passed": true,
+          "check": "§406.4; independent Decimal comparison; range alone does not prove calibration or approval"
+        },
+        {
+          "input": "Training mechanical gauge: documented test None psig, full scale 5 psig",
+          "expected": "hold: missing gauge or approved test pressure",
+          "actual": "hold: missing gauge or approved test pressure",
+          "passed": true,
+          "check": "§406.4; independent Decimal comparison; range alone does not prove calibration or approval"
+        },
+        {
+          "input": "Training mechanical gauge: documented test 0 psig, full scale 5 psig",
+          "expected": "hold: invalid input",
+          "actual": "hold: invalid input",
+          "passed": true,
+          "check": "§406.4; independent Decimal comparison; range alone does not prove calibration or approval"
+        },
+        {
+          "input": "BB2017-001 Figure 1 annotated valve roles",
+          "expected": "2 block; 1 bleed",
+          "actual": "2 block; 1 bleed",
+          "passed": true,
+          "check": "Rendered leaf 3, count role annotations; illustrative only, not bill of materials"
+        },
+        {
+          "input": "BB2017-001 Figure 1 spool cut length",
+          "expected": "unknown",
+          "actual": "unknown",
+          "passed": true,
+          "check": "Visually no nominal diameter, dimensions, scale or BOM; count roles only, no inferred installed length"
+        },
+        {
+          "input": "3 psig converted to kPa(g)",
+          "expected": "20.684",
+          "actual": "20.684",
+          "passed": true,
+          "check": "1 psi = 6.894757293168 kPa; source metric printed 20.9 kPa for 3 psig differs from exact 20.684; retain as printed, do not use rounded dual-unit as conversion."
+        },
+        {
+          "input": "0.01 psig converted to kPa(g)",
+          "expected": "0.069",
+          "actual": "0.069",
+          "passed": true,
+          "check": "1 psi = 6.894757293168 kPa; source metric printed 20.9 kPa for 3 psig differs from exact 20.684; retain as printed, do not use rounded dual-unit as conversion."
+        }
+      ]
     }
   ],
   "backlog": [
