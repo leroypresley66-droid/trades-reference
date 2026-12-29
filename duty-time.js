@@ -109,3 +109,68 @@ function dutyCalculate() {
   }
   card.addEventListener('input',update);card.addEventListener('change',update);update();
 })();
+
+// Documentary installed-head rating; never feed this into machine duty, rotary or WPS.
+// Select from the offline settings register and fail closed if reviewed evidence changes.
+(() => {
+  const card=$('torchDutyCard'), evidence=$('torchDutyEvidence'), output=$('torchDutyResult');
+  let rows=null;
+  const source='https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/spec-sheet/PIM/f6c6fe-ay36-0.pdf#page=3';
+  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const sizeCommon=['.020','.040','1/16','3/32','1/8'];
+  function paragraph(parent,value){const p=document.createElement('p');p.textContent=value;parent.append(p);}
+  function link(parent,url,label){const p=document.createElement('p'),a=document.createElement('a');a.href=url;a.textContent=label;p.append(a);parent.append(p);}
+  const value=id=>$(id).value;
+  function render(){
+    output.replaceChildren();
+    const message=s=>paragraph(output,s);
+    if(!rows){message('Reviewed torch evidence unavailable or changed. No comparison.');return;}
+    if(value('torchPackage')!=='WP-150-12-R'||value('torchAssembly')!=='exact'){
+      message('Confirm the exact modular package and assembly; ordinary WP-17, other or unconfirmed assemblies are not matched.');return;
+    }
+    const row=rows.find(r=>r.head===value('torchHead')),mode=value('torchMode'),size=value('torchSize');
+    if(!row||!['DC','AC'].includes(mode)){message('Confirm the installed head and published DC or AC type. No polarity or waveform inference.');return;}
+    if(row.head==='1726'&&mode==='AC'){message('Hold: 1726 AC 115 A head row vs 105 A series summary. Manufacturer clarification required; no budget.');return;}
+    if(row.head==='1726'&&size==='5/32'){message('Hold: 1726 head 5/32 in vs 1/8 in series ceiling. Manufacturer clarification required; no budget.');return;}
+    if(!sizeCommon.includes(size)){message('Nominal electrode size outside the confirmed common listing or unknown; no budget.');return;}
+    const ampText=value('torchAmps'),secText=value('torchSeconds');
+    const amps=Number(ampText), seconds=Number(secText), rated=mode==='DC'?row.dcA:row.acA;
+    if(!ampText||!Number.isFinite(amps)||amps<=0||!secText||!Number.isFinite(seconds)||seconds<0||seconds>600){
+      message('Enter positive current and total arc-on seconds from 0 through 600.');return;
+    }
+    if(amps!==rated){message((amps>rated?'Above published head point.':'Below published head point.')+' Exact '+mode+' '+rated+' A point only; no duty extrapolation.');return;}
+    const budget=600*row.dutyPct/100;
+    message('Documented head point: '+row.head+' · '+mode+' '+rated+' A · '+row.dutyPct+'%.');
+    message('Calculated nominal arc budget: '+budget+' s; remainder of window: '+(600-budget)+' s.');
+    const difference=Number(Math.abs(seconds-budget).toPrecision(12));
+    message(seconds>budget?'Outside nominal arc budget by '+difference+' s.': 'Within nominal arc budget only; '+difference+' s arithmetic difference.');
+    message('This is a documentary comparison, not safe operating time or permission to weld.');
+  }
+  card.addEventListener('input',render);card.addEventListener('change',render);
+  settingsRecords.then(records=>{
+    const matches=(records||[]).filter(r=>r.id==='miller-weldcraft-a150-modular-head-duty-ay360-202309');
+    const r=matches.length===1?matches[0]:null,c=r?.conditions,s=r?.seriesSummary,h=r?.headRatings;
+    const signature=h?.map(x=>[x.head,x.angleDeg,x.dcA,x.acA,x.dutyPct,x.electrodeInNominal,x.electrodeMmPrinted]);
+    if(r?.sourceUrl!==source||r?.edition!=='Miller Electric Mfg. LLC, Weldcraft Modular Series, Index AY/36.0, issued September 2023; 8 PDF pages'||
+      r?.process!=='GTAW'||r?.product!=='Miller Weldcraft A-150 Modular WP-150-12-R'||r?.verificationStatus!=='independently validated'||
+      !eq([c?.package,c?.body,c?.cableFt,c?.cableType,c?.cooling,c?.suppliedHeads,c?.suppliedElements],
+        ['WP-150-12-R','150TB',12.5,'one-piece rubber','air',['1726','9-70'],['150CE','150SE']])||
+      !['gas','gasFlowCfh','dcPolarity','acBalance','acFrequencyHz','waveform','ambientF','testProtocol','voltageV'].every(k=>c?.[k]===null)||
+      !eq([s?.dcA,s?.acA,s?.dutyPct,s?.electrodeInNominal,s?.electrodeMmPrinted],[150,105,60,['.020','1/8'],[.5,3.2]])||
+      !eq(signature,[['9-70',70,125,100,60,['.020','1/8'],[.5,3.2]],['1726',70,150,115,60,['.020','5/32'],[.5,4]]])||
+      !r.conflicts?.some(x=>x.parameter==='1726 AC rating'&&x.series105A===105&&x.head115A===115)||
+      !r.conflicts?.some(x=>x.parameter==='1726 electrode size ceiling'&&x.seriesIn==='1/8'&&x.headIn==='5/32')){
+      render();return;
+    }
+    rows=h;
+    paragraph(evidence,'AY/36.0 · September 2023 · pp. 1–3. Series summary: DC 150 A, AC 105 A, 60%, .020–1/8 in.');
+    for(const row of rows)paragraph(evidence,row.head+' · A-150 Modular column · DC '+row.dcA+' A / AC '+row.acA+' A · '+row.dutyPct+'% · '+row.electrodeInNominal.join('–')+' in (nominal).');
+    paragraph(evidence,'1726 AC and above 1/8 in remain held. A-200 and W-225 column values cannot be substituted. Ordinary A-150 / WP-17 is a different package.');
+    link(evidence,source,'Miller AY/36.0, p. 3 head columns and duty footnote (pp. 1–2 package)');
+    link(evidence,'https://www.millerwelds.com/en-US/accessories-consumables/weldcraft-tig-torches/specialty-torches/weldcraft-a-150-modular-m00499/weldcraft-a-150-modular-rubber-torch-package-12-5-ft-3-8-m-wp-150-12-r','Miller exact WP-150-12-R product');
+    link(evidence,'https://contenthub.itwwelding.com/api/public/content/miller-electric-mfg-llc/spec-sheet/PIM/e329ba-ay23-0.pdf#page=1','Miller AY/23.0 June 2026 ordinary WP-17 comparison only');
+    link(evidence,'https://www.millerwelds.com/en-us/resources/knowledge-hub/tig-welding/filler-metal-equipment-setup/factors-to-consider-before-making-your-purchase-of-a-mig-gun-or-tig-torch','Miller ten-minute duty definition');
+    render();
+  }).catch(render);
+  render();
+})();

@@ -969,6 +969,7 @@ Owner: Settings research.
 - [ ] P2-S-05: Resolve Lincoln NR-233 conflicting manufacturer references
 - [ ] P2-S-06: Resolve Lincoln MC-6 mass-unit discrepancy — original issue 01/12 and C1.10 issue 10/23 tables verified for PR #125; register evidence reconciled December 14. Historical web conflict retained; app/index consumer remains pending (see evidence below).
 - [ ] P2-S-07: Industrial 350 A+ machine-specific settings and duty-cycle validation
+  - Dec 29 01:00: #229 candidate v2.209 reconciles A-150 Modular installed-head documentary reference, separate from power-source duty. Source and 24/24 independent checks plus 80/80 actual-script harness assertions validated; local browser unavailable, exact-head CI and live verification pending. 1726 AC and above-series electrode scope held; P2-S-07 remains open. [Review evidence](release-queue.md#december-29-0100--a-150-modular-installed-head-duty-evidence--p2-s-07--p8-002b).
 - [ ] P2-S-08: Expand MIG/FCAW/MCAW/GTAW/SMAW/SAW process coverage
 - [ ] P2-S-09: Filler and shielding gas selection with grade/position/joint applicability
 - [ ] P2-S-10: Carbon steel, stainless, HSLA, aluminum, nickel and specialty alloys
