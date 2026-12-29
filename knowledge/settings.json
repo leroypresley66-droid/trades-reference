@@ -54165,6 +54165,475 @@
         ],
         "nextAction": "03/22 reviewer: reopen both dated p1/2 sources, retain original record + historical conflict evidence, preserve Midalloy and other main records; surface one current paired-row identity per tuple and conflicting 2022 source separately; never pass historical CFM to gas flow or automation calculator. Confirm manufacturer correction before changing hold. Index and Settings exact conditions/partial refusals and phone offline tests only through integration."
       }
+    },
+    {
+      "id": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2",
+      "roadmapId": "P2-S-12",
+      "type": "SAW named wire/flux manufacturer butt-weld test observations",
+      "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3",
+      "edition": "KOBELCO Welding Today Vol. 17 No. 2 (2014); AWS A5.17 edition not specified",
+      "section": "PDF page 3 (printed pp. 3–4), section 2 Table 2 and section 2-2 Figure 2/Table 5; printed p. 6 Table 17 separately held conflict.",
+      "accessedOn": "2026-12-28",
+      "verifiedOn": "2026-12-28",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Kobe Steel Ltd. (KOBELCO)",
+      "product": "FAMILIARC US-29 / AF-490E",
+      "process": "SAW",
+      "classification": "AWS A5.17 F7A2-EM12K; F6P4-EM12K (pair classifications; edition not stated)",
+      "fieldQuestion": "For this exact wire/flux combination, why can the second butt-weld run have higher gross arc energy per length even though the current is lower?",
+      "applicability": "Specific historical two-run manufacturer test on JIS G3106 SM400B plate, maximum thickness indicated 16 mm (actual measured thickness unreported), 4.0 mm wire, DCEP, room-temperature preheat/interpass. Fig. 2 depicts horizontal plate and perpendicular electrode (flat arrangement; no explicit test position designation). No general setting window or WPS.",
+      "units": "Original mm, cm/min, A, V; calculated mm/min, in/min, kJ/mm, kJ/in and inch conversions. Exact 25.4 mm/in; keep original reported metric values.",
+      "consumable": {
+        "manufacturer": "Kobe Steel Ltd. (KOBELCO)",
+        "process": "SAW",
+        "electrode": "US-29",
+        "electrodeClassification": "EM12K (as constituent of AWS A5.17 named pair classification)",
+        "flux": "AF-490E",
+        "fluxClassification": "ISO 14174 S A AB 1 (separate undated manufacturer handbook)",
+        "fluxElectrodeClassifications": [
+          "F7A2-EM12K",
+          "F6P4-EM12K"
+        ],
+        "diameterMmNominal": 4.0,
+        "polarity": "DCEP",
+        "baseMaterial": "JIS G3106 SM400B",
+        "plateMaxThicknessMm": 16,
+        "plateActualThicknessMm": null,
+        "position": "flat arrangement shown; test position designation not explicitly printed"
+      },
+      "operatingPoints": [
+        {
+          "id": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run1",
+          "run": 1,
+          "nominalCurrentA": 750,
+          "nominalVoltageV": 32,
+          "travelCmMin": 60,
+          "extensionMm": 30,
+          "wireDiameterMm": 4.0,
+          "reportedPreheat": "room temperature",
+          "reportedInterpass": "room temperature",
+          "wireFeedInMin": null,
+          "ctwdMm": null,
+          "depositionRateLbHr": null,
+          "calculated": {
+            "travelMmMin": 600,
+            "travelInMin": 23.622047,
+            "grossArcEnergyKjMm": 2.4,
+            "grossArcEnergyKjIn": 60.96,
+            "energyExactKjMm": "12/5"
+          }
+        },
+        {
+          "id": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run2",
+          "run": 2,
+          "nominalCurrentA": 700,
+          "nominalVoltageV": 32,
+          "travelCmMin": 55,
+          "extensionMm": 30,
+          "wireDiameterMm": 4.0,
+          "reportedPreheat": "room temperature",
+          "reportedInterpass": "room temperature",
+          "wireFeedInMin": null,
+          "ctwdMm": null,
+          "depositionRateLbHr": null,
+          "calculated": {
+            "travelMmMin": 550,
+            "travelInMin": 21.653543,
+            "grossArcEnergyKjMm": 2.443636,
+            "grossArcEnergyKjIn": 62.068364,
+            "energyExactKjMm": "672/275"
+          }
+        }
+      ],
+      "unreported": {
+        "wireFeedSpeed": null,
+        "depositionRate": null,
+        "ctwd": null,
+        "fluxDepth": null,
+        "gas": null,
+        "rootOpening": null,
+        "bevelAngle": null,
+        "rootFace": null,
+        "actualJointLength": null,
+        "dutyCycle": null,
+        "rotaryDiameter": null,
+        "measuredEfficiency": null,
+        "operatingRangeEndpoints": null,
+        "actualPlateThickness": null,
+        "numericPreheatInterpass": null
+      },
+      "publicationEvidence": [
+        {
+          "publicationId": "kobelco-kwt-2014-v17n2",
+          "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3",
+          "edition": "2014 Vol.17 No.2",
+          "section": "Printed pp.3–4 Tables 2,5 and Fig.2; PDF page 3",
+          "access": "Actual two-page spread rendered and visually verified.",
+          "evidenceType": "Two published test tuples; not ranges; manufacturer technical-highlight web version is the same article, not an independent vote."
+        },
+        {
+          "publicationId": "kobelco-handbook-quick-view-339-undated",
+          "sourceUrl": "https://www.kobelco-welding.jp/handbook/products/view/339/",
+          "edition": "Undated live product page; accessed 2026-12-28",
+          "section": "Product identity/classification, polarity, packaging and redrying lines",
+          "access": "Original website text inspected; 4.0 mm offered. No numeric Table 5 test values inferred.",
+          "evidenceType": "Separate product identity/classification corroboration only."
+        },
+        {
+          "publicationId": "dnv-taw000040t-rev1-20231024",
+          "sourceUrl": "https://www.kobelco-welding.jp/company/certification/DNV/US-29%2CAF-490E_FUKUCHIYAMA_DNV_202810.pdf#page=1",
+          "edition": "DNV TAW000040T rev.1, issued 2023-10-24; printed expiry 2028-10-16",
+          "section": "Page 1 of 1",
+          "access": "Manufacturer-hosted signed certificate page rendered and read.",
+          "evidenceType": "Independent issuer corroborates named pair, flat position and 16 mm maximum thickness for two-run technique, approved nominal wire size range 1.6–4.8 mm for the specific certificate. DC(±) is broader than article DCEP; no other polarity or diameter applied to the two test rows. Current certificate status/revocation not checked; no job approval claimed."
+        }
+      ],
+      "sourceConflict": {
+        "parameter": "flux redrying (separate from test points)",
+        "status": "held; no guidance or average",
+        "sources": [
+          {
+            "url": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=4",
+            "edition": "2014 Vol.17 No.2",
+            "section": "printed p.6 §5 Table 17",
+            "temperatureC": [
+              300,
+              350
+            ],
+            "timeHours": [
+              1,
+              2
+            ]
+          },
+          {
+            "url": "https://www.kobelco-welding.jp/handbook/products/view/339/",
+            "edition": "undated handbook page",
+            "section": "Redrying of flux",
+            "temperatureC": [
+              200,
+              300
+            ],
+            "timeHours": [
+              1,
+              1
+            ]
+          }
+        ],
+        "resolution": "Document dates and flux batch/condition applicability are not established as comparable. Contact Kobe Steel for current lot-specific instructions and confirm project requirements before use. Keep both values with provenance, exclude from settings advice."
+      },
+      "drawing": {
+        "publisher": "Kobe Steel Ltd.",
+        "drawingNumber": "Figure 2 (no separate drawing number printed)",
+        "revision": "KWT Vol.17 No.2, 2014; no separate revision",
+        "sheet": "printed p.4; PDF page 3",
+        "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3",
+        "units": "mm",
+        "applicability": "Illustrative two-run plate butt joint electrode setup only",
+        "dimensions": {
+          "extensionMm": 30,
+          "maxPlateThicknessMm": 16
+        },
+        "missing": [
+          "actual coupon thickness",
+          "root opening",
+          "bevel",
+          "root face",
+          "actual joint length"
+        ],
+        "reuse": "Publicly viewable manufacturer sheet; reproduction permission not established. Link only; no sheet, photos or tables copied.",
+        "check": "Independent inch conversions in workedTests; training example 1 m each run is hypothetical length, not a measured drawing dimension."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.nist.gov/pml/owm/si-units-length",
+          "edition": "Updated 2025-09-19",
+          "section": "When did the metric redefinition of the inch occur?",
+          "scope": "Exact 25.4 mm/in."
+        },
+        {
+          "sourceUrl": "https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-the-difference-between-heat-input-and-arc-energy",
+          "edition": "Undated FAQ",
+          "section": "Arc energy and Heat input",
+          "scope": "Voltage, current, travel determine gross energy per length; efficiency-adjusted energy distinct. No measured efficiency imported."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://groups.google.com/g/materials-welding/c/Bp-NOAGlbXA",
+        "date": "2013-10-22",
+        "section": "Reply by manisch .",
+        "reported": "Contributor suggested multiplying V, I and 60 then dividing by travel-speed term; time basis and kJ divisor omitted.",
+        "independentUse": "If travel is mm/min, dimensional result is J/mm; divide by 1000 for kJ/mm. Verified two named test rows independently; no forum settings or qualification claims adopted. Existing forum lead reused solely for arithmetic method."
+      },
+      "formula": {
+        "expression": "Gross AE (kJ/mm) = V*I*60/(1000*v_mm_min)",
+        "variables": {
+          "V": "nominal volts",
+          "I": "nominal amperes",
+          "v_mm_min": "positive linear travel mm/min"
+        },
+        "assumptions": "Steady nominal DC values; no measured arc efficiency; not net heat input. No cross-row mixing, interpolation or extrapolation.",
+        "rounding": "Store exact fractions, calculate before rounding to 6 decimals; numerical display precision is not measurement accuracy."
+      },
+      "limitations": "Two historical data points only. Distinct runs, not independent published range endpoints or a recommended range; no average. Extension is source-labeled Ext, not established CTWD. Room temperature not a numeric recommendation. No qualification, net heat, duty, wire feed, deposition, rotary speed or equipment recommendation. Do not substitute another flux, wire, diameter, position or polarity; no claim of DNV approval for any actual job. Redrying discrepancy withheld; link source sheets only.",
+      "readiness": "Source-verified register handoff pending integration. Index exact named pair / classifications and linked publication; Welding Settings/Automation may show separately selected documentary examples and gross arc-energy/travel conversions only. Reject incomplete and mismatched condition keys, no auto-fill, no range averaging. No rotary or duty solver guidance without path and equipment data. Integration independently verifies sources, exact match/refusal, original data preservation and offline behavior under release gates.",
+      "workedTests": [
+        {
+          "description": "Run 1 travel conversion",
+          "input": {
+            "cmMin": 60
+          },
+          "expected": 23.622047,
+          "actual": 23.622047,
+          "passed": true
+        },
+        {
+          "description": "Run 1 nominal electrical energy per mm",
+          "input": {
+            "A": 750,
+            "V": 32,
+            "cmMin": 60
+          },
+          "expected": 2.4,
+          "actual": 2.4,
+          "passed": true
+        },
+        {
+          "description": "Run 1 nominal electrical energy per inch",
+          "input": {
+            "A": 750,
+            "V": 32,
+            "cmMin": 60
+          },
+          "expected": 60.96,
+          "actual": 60.96,
+          "passed": true
+        },
+        {
+          "description": "Run 1 inverse travel closure",
+          "input": {
+            "A": 750,
+            "V": 32,
+            "energyExact": "12/5"
+          },
+          "expected": 600,
+          "actual": 600,
+          "passed": true
+        },
+        {
+          "description": "Run 2 travel conversion",
+          "input": {
+            "cmMin": 55
+          },
+          "expected": 21.653543,
+          "actual": 21.653543,
+          "passed": true
+        },
+        {
+          "description": "Run 2 nominal electrical energy per mm",
+          "input": {
+            "A": 700,
+            "V": 32,
+            "cmMin": 55
+          },
+          "expected": 2.443636,
+          "actual": 2.443636,
+          "passed": true
+        },
+        {
+          "description": "Run 2 nominal electrical energy per inch",
+          "input": {
+            "A": 700,
+            "V": 32,
+            "cmMin": 55
+          },
+          "expected": 62.068364,
+          "actual": 62.068364,
+          "passed": true
+        },
+        {
+          "description": "Run 2 inverse travel closure",
+          "input": {
+            "A": 700,
+            "V": 32,
+            "energyExact": "672/275"
+          },
+          "expected": 550,
+          "actual": 550,
+          "passed": true
+        },
+        {
+          "description": "Figure 2 extension conversion, not CTWD",
+          "input": {
+            "extensionMm": 30
+          },
+          "expected": 1.181102,
+          "actual": 1.181102,
+          "passed": true
+        },
+        {
+          "description": "Figure 2 maximum shown thickness conversion, not actual coupon thickness",
+          "input": {
+            "maxMm": 16
+          },
+          "expected": 0.629921,
+          "actual": 0.629921,
+          "passed": true
+        },
+        {
+          "description": "Nominal 4.0 mm conversion, not interchangeable fractional trade size",
+          "input": {
+            "diameterMm": 4
+          },
+          "expected": 0.15748,
+          "actual": 0.15748,
+          "passed": true
+        },
+        {
+          "description": "Training example: two 1-metre linear runs; arc-on minutes only",
+          "input": {
+            "lengthMmEach": 1000,
+            "travelMmMin": [
+              600,
+              550
+            ]
+          },
+          "expected": 3.484848,
+          "actual": 3.484848,
+          "passed": true
+        },
+        {
+          "description": "Run 2 relative nominal line energy despite lower current (%)",
+          "input": {
+            "run1": "12/5",
+            "run2": "1344/550"
+          },
+          "expected": 1.818182,
+          "actual": 1.818182,
+          "passed": true
+        },
+        {
+          "description": "Source tuple cross-check, run 1, Table 5",
+          "input": {
+            "run": 1
+          },
+          "expected": "[750,32,60,30]",
+          "actual": "[750,32,60,30]",
+          "passed": true
+        },
+        {
+          "description": "Source tuple cross-check, run 2, Table 5",
+          "input": {
+            "run": 2
+          },
+          "expected": "[700,32,55,30]",
+          "actual": "[700,32,55,30]",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run1",
+          "actual": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run1",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 2
+          },
+          "expected": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run2",
+          "actual": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run2",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-36",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490AS",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.8,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEN",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": null,
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 3
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
