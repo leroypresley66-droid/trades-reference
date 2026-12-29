@@ -155,7 +155,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.205</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.206</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -221,7 +221,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.205</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.206</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -796,6 +796,29 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
       </details>
     </div>
     <div class="codeLibraryEntry" data-standard="ASME B31.5" data-archive="ASME B31.5"><p>B31.5 — Refrigeration piping (2016)</p></div>
+    <div class="codeLibraryEntry" data-keywords="ASME B31.8 2018 2025 2012 PHMSA 49 CFR Part 195 195.3 195.5 195.406 Appendix N N5.0 hazardous liquid conversion steel pipeline edition access ANSI preview field checklist">
+      <p><strong>B31.8 · Part 195 conversion edition and access checklist</strong><br>For the specific converted-steel pipeline route, the federal reference is 2018. ANSI's preview labeled 2018 shows a 2012 cover. Do not use it for the 2018 requirements.</p>
+      <details class="code-field-guide" data-record="asme-b318-2016-reader-2018-ibr-edition-check" data-evidence="b318-part195-conversion-reader-identity-20261228">
+        <summary>Check scope, the actual edition, and operator turnover evidence</summary>
+        <ol>
+          <li><strong>Establish coverage.</strong> Identify the line, prior and proposed service, material and operator. Confirm that 49 CFR Part 195 conversion requirements apply. Unknown coverage or scope: hold. This is not a general liquid pipeline or gas piping code selection.</li>
+          <li><strong>Follow the referring paragraphs.</strong> §195.3(c)(4) identifies B31.8-2018 (issued Nov 20, 2018; incorporation update effective June 28, 2024) for §195.5(a) and §195.406(a). The conditional converted-steel route cites Appendix N and N5.0 when design inputs are unknown. Do not infer a test procedure or operating pressure, or substitute B31.4 external-load or B31.8S integrity provisions.</li>
+          <li><strong>Inspect the actual document.</strong> ANSI’s eight-leaf preview carries a 2018 banner, but its cover identifies 2012 and its issue leaf is dated Jan 4, 2013. Reject it as evidence of 2018 text. The separate 2016 historical reader and ASME 2025 publisher listing do not establish 2018 requirements. Obtain the exact authorized edition and applicable amendments; reconcile the contract edition and date separately.</li>
+          <li><strong>Collect controlled job evidence.</strong> Request the approved operator conversion procedure, line and material history, defect inspection and repair dispositions, engineering pressure basis, and applicable approved welding qualifications and examination records. Confirm the applicable test and acceptance requirements with controlled documents.</li>
+          <li><strong>Retain turnover records.</strong> Match approved inspection/test plans, boundaries, calibration, reports/charts, repairs, operator notice and return-to-service authorization. Under §195.5(c), the operator retains specified conversion records for the life of the pipeline. Do not plan or execute a yield test using this checklist.</li>
+        </ol>
+        <p><strong>Edition/access hold.</strong> Reviewed Dec 28, 2026. The retrieved eCFR title displayed currency through Dec 23. Full 2018 normative text, its contents, amendments, job contract edition and redistribution rights are not verified. No pressure limit, procedure, qualification or acceptance decision is supplied. The original checklist works offline; source links require connectivity.</p>
+        <ul>
+          <li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.3" target="_blank" rel="noopener noreferrer">49 CFR §195.3 · exact incorporation and inspection access</a></li>
+          <li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-A/section-195.5" target="_blank" rel="noopener noreferrer">49 CFR §195.5 · conversion and records</a></li>
+          <li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-195/subpart-F/section-195.406" target="_blank" rel="noopener noreferrer">49 CFR §195.406 · operating pressure context</a></li>
+          <li><a href="https://www.govinfo.gov/content/pkg/FR-2024-04-29/pdf/2024-08624.pdf" target="_blank" rel="noopener noreferrer">89 FR 33264–33284 · incorporation update, PDF pp. 2, 9 and 20</a></li>
+          <li><a href="https://webstore.ansi.org/preview-pages/ASME/preview_B31-8_2018.pdf" target="_blank" rel="noopener noreferrer">ANSI preview discrepancy (not a 2018 reader)</a></li>
+          <li><a href="https://www.asme.org/codes-standards/find-codes-standards/b31-8-gas-transmission-distribution-piping-systems/2025" target="_blank" rel="noopener noreferrer">ASME publisher listing · 2025</a></li>
+          <li><a href="https://www.archives.gov/federal-register/cfr/ibr-locations.html" target="_blank" rel="noopener noreferrer">NARA · incorporated-standard inspection route</a></li>
+        </ul>
+      </details>
+    </div>
     <div class="codeLibraryEntry" data-standard="ASME B31.8" data-archive="ASME B31.8"><p>B31.8 — Gas transmission and distribution (2016)</p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.9" data-archive="ASME B31.9" data-keywords="code pdf b31 scope design welding examination leak testing"><p><strong>ASME B31.9-2014 — Building Services Piping</strong><br>Read the archived code, starting at §900. Use the contents to locate design, fabrication, assembly, inspection and testing. Check the edition adopted for your project before applying a requirement.<br><small>Historical edition · Public.Resource.Org scan via Internet Archive</small></p></div>
     <div class="codeLibraryEntry" data-standard="ASME B31.2" data-reference-only data-keywords="1968 1988 withdrawn historical fuel gas piping">
