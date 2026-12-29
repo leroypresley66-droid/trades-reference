@@ -57828,6 +57828,793 @@
         ],
         "independentCheck": "34/34 Python Fraction exact-arithmetic and documentary decision oracle assertions executed. Synthetic examples: 35 vs 31 V at 200 A and 10 in/min gives 42 vs 37.2 kJ/in (4.8 difference); equal 0.05 s pulse intervals give 5800 W terminal versus 5300 W arc; multiplication of separate arc means gives 4800 W. These are demonstrations only; no claim of actual X8 data or field-app implementation."
       }
+    },
+    {
+      "id": "lincoln-powermig350mp-stainless-power-mode-b4-201210",
+      "roadmapId": "P2-S-07 / P2-S-12",
+      "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/a9bad88e2c04458aa4d9dddf81a58ec6?v=139fe96d#page=27",
+      "section": "SVM165-B operation B-13/Table B.4 (PDF leaf 27), specifications A-1 (leaf 10), B-3 Figure B.1 and control text (leaf 17), B-4 (leaf 18). Original pages inspected; stainless columns only.",
+      "edition": "Lincoln Electric service manual SVM165-B, October 2012, codes 11147 and 11827, 129 PDF pages. Historical, not a current generic chart.",
+      "verifiedOn": "2026-12-29",
+      "accessedOn": "2026-12-29",
+      "verificationStatus": "independently validated",
+      "applicability": {
+        "topicFamily": "equipment / process-mode-specific stainless job-first thickness reference (breadth)",
+        "fieldQuestion": "When a user chooses stainless material and sheet thickness first, can the app offer the equipment-specific published wire size and conditions without interpreting the Power Mode control as volts or amps?",
+        "manufacturer": "Lincoln Electric",
+        "machine": "POWER MIG 350MP",
+        "serviceManualMachineCodeNumbers": [
+          11147,
+          11827
+        ],
+        "mode": "Power Mode (manufacturer nomenclature; mode number not verified from these pages)",
+        "processFamily": "GMAW / manufacturer Power Mode",
+        "materialAsPrinted": "Stainless Steel",
+        "baseGrade": null,
+        "wireAsPrinted": "E308L",
+        "awsClassificationVerified": null,
+        "exactWireTradeName": null,
+        "gasAsPrinted": "Tri-mix; text specifies helium blend",
+        "gasCompositionPercent": null,
+        "polarity": null,
+        "position": null,
+        "joint": null,
+        "ctwd": null,
+        "gasFlow": null,
+        "travelSpeed": null,
+        "materialGaugeStandard": null,
+        "wireDiameterBasis": "Nominal inch sizes in US equipment context, no unit printed in chart heading. Do not map nominal metric labels automatically."
+      },
+      "units": [
+        "nominal wire size in (contextual)",
+        "thickness gauge label as printed; standard and inch/mm equivalence unknown",
+        "WFS number as printed; IPM contextual, not explicit in B.4",
+        "Power Mode relative control value (not voltage or measured current)"
+      ],
+      "limitations": "B.4 supplies paired raw feed numbers and relative power-mode controls for two stainless wire sizes, not paired current/voltage, approved WPS, or machine operating limits. A-1 specifies speed capability 50–700 IPM (1.27–17.8 m/min), contextual support only for B.4 WFS units; chart lacks an express unit label. Do not convert or use raw numbers as actual IPM without verifying the machine/chart basis. No specific base grade, gauge standard, gas percentages, exact filler designation/product, joint, position, polarity, CTWD, gas flow, actual current, voltage or travel speed published in the stainless table. No assumptions, interpolation, extrapolation, automatic equipment settings or procedure transfer. The later English operator editions checked omit the table on B-13; cause unknown, do not infer withdrawal or applicability to their other codes. Do not average fixed control values or count translations as independent ranges. Source access does not confer permission to republish tables/drawings.",
+      "readiness": "Documentary historical evidence only. Source-backed lookup candidates for exact listed machine/code, mode and printed labels; hold all live suggested settings pending source confirmation of units and applicable material grade, dimensions, filler/gas, actual operating parameters and procedure conditions. In job-first mode list real manufacturer-specific candidates, never present this as a thickness-calibrated generic setting. Keep the manufacturer mode control apart from A/V, A/V/WFS pairing, calculated amperage, heat input and WPS. No 350MP machine option in inspected current app select; current thickness menu includes 16/14/12/10 ga but not 18/20 ga, does not establish gauge standard. Existing generic reference output explicitly disclaims thickness calibration. Consumable-first matches must follow same product/conditions gates.",
+      "evidence": {
+        "recordType": "historical equipment chart, not manufacturer product settings range",
+        "reuse": "Original source links only for chart and drawing; scoped numerical factual inputs in normalized format; no table image, layout or drawing reproduced.",
+        "chartRows": [
+          {
+            "thicknessLabelPrinted": "20 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.03,
+            "wireFeedNumberAsPrinted": 80,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 1.5,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "20 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.035,
+            "wireFeedNumberAsPrinted": 50,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 0.5,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "18 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.03,
+            "wireFeedNumberAsPrinted": 110,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 2.0,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "18 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.035,
+            "wireFeedNumberAsPrinted": 110,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 2.0,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "16 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.03,
+            "wireFeedNumberAsPrinted": 140,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 2.5,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "16 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.035,
+            "wireFeedNumberAsPrinted": 130,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 2.7,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "14 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.03,
+            "wireFeedNumberAsPrinted": 210,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 3.0,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "14 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.035,
+            "wireFeedNumberAsPrinted": 190,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 3.5,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "12 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.03,
+            "wireFeedNumberAsPrinted": 270,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 5.0,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "12 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.035,
+            "wireFeedNumberAsPrinted": 230,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 6.0,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "10 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.03,
+            "wireFeedNumberAsPrinted": 325,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 6.5,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          },
+          {
+            "thicknessLabelPrinted": "10 ga.",
+            "numericThicknessIn": null,
+            "nominalDiameterIn": 0.035,
+            "wireFeedNumberAsPrinted": 300,
+            "wireFeedUnitPrinted": null,
+            "powerModeSetting": 7.0,
+            "actualVoltageV": null,
+            "actualCurrentA": null,
+            "valueType": "historical published paired control values; documentary only"
+          }
+        ],
+        "blankCells": [
+          {
+            "thicknessLabelAsPrinted": "22 ga.",
+            "diametersIn": [
+              0.03,
+              0.035
+            ],
+            "status": "blank; no recommendation supplied, not a prohibition"
+          },
+          {
+            "thicknessLabelAsPrinted": "3/16",
+            "diametersIn": [
+              0.03,
+              0.035
+            ],
+            "status": "blank; no recommendation supplied, not a prohibition"
+          },
+          {
+            "thicknessLabelAsPrinted": "1/4",
+            "diametersIn": [
+              0.03,
+              0.035
+            ],
+            "status": "blank; no recommendation supplied, not a prohibition"
+          }
+        ],
+        "controlDrawing": {
+          "publisher": "Lincoln Electric",
+          "drawingDesignation": "Figure B.1 (not separately numbered drawing)",
+          "edition": "SVM165-B October 2012",
+          "sheet": "B-3 PDF leaf 17",
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/a9bad88e2c04458aa4d9dddf81a58ec6?v=139fe96d#page=17",
+          "scope": "Controls identification only; not dimensioned; no scale or BOM, no fabrication dimensions. Left and right meters labeled by callouts 1 and 2, respectively; two separate knobs under meters identified by callout 3. Relative Power Mode behavior established separately on B-13. Drawing not redistributed."
+        }
+      },
+      "relatedSources": [
+        {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/a9bad88e2c04458aa4d9dddf81a58ec6?v=139fe96d",
+          "edition": "SVM165-B October 2012; codes 11147,11827",
+          "locator": "A-1 PDF leaf 10; B-3 Figure B.1 leaf 17; B-4 leaf 18; B-13 Table B.4 leaf 27",
+          "accessedOn": "2026-12-29",
+          "sha256": "291d11355b8674807f9c5cd006c6f6ecef243463488797433b5544bafe0ca1e3",
+          "status": "downloaded original PDF; chart and control drawing visually inspected"
+        },
+        {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/47a3d97627274d8db4c5ad2232971814?v=3ff6f200",
+          "edition": "IMF859 March 2005, codes 11147 and 11150",
+          "locator": "B-13 Table B.4 PDF leaf 26; 47 pages",
+          "accessedOn": "2026-12-29",
+          "sha256": "940eb538817eff4d3da5a841883b2c66208583438766a7474b9e6b3c435ce91b",
+          "status": "same 12 stainless pairs and six blanks visually checked; contextual corroboration, not independent range"
+        },
+        {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/849692d0ad854fed86e653437e36a961?v=14169a6a",
+          "edition": "IMS859 March 2005, codes 11147 and 11150",
+          "locator": "B-13 Table B.4 PDF leaf 26; 46 pages",
+          "accessedOn": "2026-12-29",
+          "sha256": "b914b35a05aec380dac2ef5a82cdf8bc2fc4eda74d176b4ba0039e063c36a3e8",
+          "status": "same 12 stainless pairs and six blanks visually checked; translation, not a distinct operating range"
+        },
+        {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/4ffe51e45277469283cb461945f9c93c?v=d2f21cfc",
+          "edition": "IM859 May 2012, code 11147",
+          "locator": "B-13 PDF leaf 26; 47 pages",
+          "accessedOn": "2026-12-29",
+          "sha256": "e1bc5269dc814a93ae3526fa8f546297109d4414b85e0f9db6f838cd48de03b3",
+          "status": "table omitted from page; relative control meaning corroborated; legacy out-of-production cover notice"
+        },
+        {
+          "url": "https://ch-delivery.lincolnelectric.com/api/public/content/85efbf76962f4c23be4ff12159e76933?v=7d819146",
+          "edition": "IM10105-A November 2018, codes 11827 and 12875",
+          "locator": "B-13 PDF leaf 26; 47 pages",
+          "accessedOn": "2026-12-29",
+          "sha256": "0d3c0866d01d39bdc4405ee9b6e2295ff86f365d246f227a03ddbb1e8ef46ea4",
+          "status": "table omitted from page; relative control meaning corroborated; no chart extension to code 12875"
+        },
+        {
+          "url": "https://www.reddit.com/r/Welding/comments/12cz5mp",
+          "edition": "Contributor opening post April 5, 2023, Vertical Mig Stainless D1.1 Test (later comment corrects designation; no qualification verified)",
+          "locator": "Public indexed excerpt (search retrieval successful; direct opening reported Internal Error / URL not accessible)",
+          "status": "Reported 350MP Power Mode, .023 wire, 3/8 plate and high feed / relative trim with bead humping; coefficient 3.5 × 125 = 437.5 arithmetic independently checked only, no claim of physical current relationship or settings endorsed. Both size and thickness are outside the scoped stainless chart. Do not represent field report as verified data or infer code compliance. Next step: retrieve complete post if available and confirm exact job WPS, instrument, gas, consumable and machine before evaluating a physical claim."
+        }
+      ],
+      "fieldChecklist": [
+        "Choose process and material then actual thickness and its unit/standard; do not infer gauge-to-inch mapping without the sheet specification.",
+        "Identify exact machine code and process/program; verify current applicable manual for that equipment.",
+        "Select actual filler classification/product, diameter, shielding gas composition and verified polarity, then position/joint and extension where applicable.",
+        "Retain the two published control numbers as one historical pair; never label Power Mode relative control as voltage or derive amperage from it.",
+        "If applicable evidence is incomplete, show the source and missing conditions, not empty unexplained results or an invented suggestion. Use approved procedure and appropriately verified test coupon and measured outputs."
+      ],
+      "workedTests": [
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "20 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[80,1.5]",
+          "actual": "[80,1.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "20 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[80,1.5]",
+          "actual": "[80,1.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "20 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[50,0.5]",
+          "actual": "[50,0.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "20 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[50,0.5]",
+          "actual": "[50,0.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "18 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[110,2.0]",
+          "actual": "[110,2.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "18 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[110,2.0]",
+          "actual": "[110,2.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "18 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[110,2.0]",
+          "actual": "[110,2.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "18 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[110,2.0]",
+          "actual": "[110,2.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "16 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[140,2.5]",
+          "actual": "[140,2.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "16 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[140,2.5]",
+          "actual": "[140,2.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "16 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[130,2.7]",
+          "actual": "[130,2.7]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "16 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[130,2.7]",
+          "actual": "[130,2.7]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "14 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[210,3.0]",
+          "actual": "[210,3.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "14 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[210,3.0]",
+          "actual": "[210,3.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "14 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[190,3.5]",
+          "actual": "[190,3.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "14 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[190,3.5]",
+          "actual": "[190,3.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "12 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[270,5.0]",
+          "actual": "[270,5.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "12 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[270,5.0]",
+          "actual": "[270,5.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "12 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[230,6.0]",
+          "actual": "[230,6.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "12 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[230,6.0]",
+          "actual": "[230,6.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "10 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[325,6.5]",
+          "actual": "[325,6.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "10 ga.",
+            "nominalDiameterIn": 0.03
+          },
+          "expected": "[325,6.5]",
+          "actual": "[325,6.5]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus French operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "10 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[300,7.0]",
+          "actual": "[300,7.0]",
+          "passed": true
+        },
+        {
+          "description": "Service B.4 visual versus Spanish operator B.4 independent extraction",
+          "input": {
+            "gaugeLabel": "10 ga.",
+            "nominalDiameterIn": 0.035
+          },
+          "expected": "[300,7.0]",
+          "actual": "[300,7.0]",
+          "passed": true
+        },
+        {
+          "description": "Exact dimensional conversion, not nominal metric catalog alias",
+          "input": {
+            "in": 0.03
+          },
+          "expected": 0.762,
+          "actual": 0.762,
+          "passed": true
+        },
+        {
+          "description": "Exact dimensional conversion, not nominal metric catalog alias",
+          "input": {
+            "in": 0.035
+          },
+          "expected": 0.889,
+          "actual": 0.889,
+          "passed": true
+        },
+        {
+          "description": "Conditional example: if imperial WFS units confirmed",
+          "input": {
+            "inPerMin": 140
+          },
+          "expected": 3.556,
+          "actual": 3.556,
+          "passed": true
+        },
+        {
+          "description": "Forum arithmetic only; coefficient not established as applicable",
+          "input": {
+            "reportedMultiplier": 3.5,
+            "reportedA": 125
+          },
+          "expected": 437.5,
+          "actual": 437.5,
+          "passed": true
+        },
+        {
+          "description": "B-3 Figure B.1 display count: two separate indicated meters, callouts 1 and 2",
+          "input": {
+            "expectedFromControlDescriptions": [
+              "WFS/AMP",
+              "VOLT/TRIM"
+            ]
+          },
+          "expected": 2,
+          "actual": 2,
+          "passed": true
+        },
+        {
+          "description": "Documentary lookup only: exact historical table labels",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "16 ga.",
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "{\"actualA\":null,\"actualV\":null,\"jobSettings\":\"held\",\"rawWfs\":140,\"trim\":2.5}",
+          "actual": "{\"actualA\":null,\"actualV\":null,\"jobSettings\":\"held\",\"rawWfs\":140,\"trim\":2.5}",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: wrong machine",
+          "input": [
+            "Miller XMT 400",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "16 ga.",
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: unverified code",
+          "input": [
+            "POWER MIG 350MP",
+            12875,
+            "Power Mode",
+            "stainless steel",
+            "16 ga.",
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: different mode",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "CV",
+            "stainless steel",
+            "16 ga.",
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: different material",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "carbon steel",
+            "16 ga.",
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: blank cell",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "1/4 in",
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: blank cell",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "22 ga.",
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: blank cell",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "3/16 in",
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: out-of-table forum thickness",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "3/8 in",
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: numeric thickness not gauge label",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            0.0625,
+            0.03,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: forum size not charted",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "16 ga.",
+            0.023,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: uncharted diameter",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "16 ga.",
+            0.045,
+            "E308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: unverified classification equivalence",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "16 ga.",
+            0.03,
+            "ER308L",
+            "Tri-mix"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        },
+        {
+          "description": "Independent reference guard: different gas",
+          "input": [
+            "POWER MIG 350MP",
+            11147,
+            "Power Mode",
+            "stainless steel",
+            "16 ga.",
+            0.03,
+            "E308L",
+            "75% Ar / 25% CO2"
+          ],
+          "expected": "no exact documentary match",
+          "actual": "no exact documentary match",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
