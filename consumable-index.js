@@ -957,15 +957,65 @@ const consumableIndex = (() => {
         [170,4.3,350,25,.75,1,19,25],[185,4.7,370,26,.75,1,19,25],[210,5.3,400,28,1,1.25,25,32],[255,6.5,415,29,1,1.25,25,32],
         [125,3.2,370,25,.75,1,19,25],[140,3.6,390,26,.75,1,19,25],[160,4.1,425,28,1,1.25,25,32],[185,4.7,450,29,1,1.25,25,32]],
       aliases:['Select','Select-Arc','70C-6','E70C-6M','E70C-6M-H4','MCAW','metal','cored','carbon','steel','DCEP','flat','horizontal'],
-      legacy:['s70Short','s70Long'], gas:'75% Ar / 25% CO2',gasAliases:['c25','75/25','75%ar/25%co2'],
+      legacy:['s70Short','s70Long'], pickerClass:'E70C-6M-H4', gas:'75% Ar / 25% CO2',gasAliases:['c25','75/25','75%ar/25%co2'],
       flow:[40,50], positions:['Flat','Horizontal']
+    }],
+    ['select-arc-select71t-hyn-c25-20250117',{
+      product:'Select 71T-HYN',manufacturer:'Select-Arc, Inc.',classification:'AWS A5.20 E71T-1M-H8',process:'FCAW-G',
+      pickerClass:'E71T-1M-H8',source:'https://select-arc.com/wp-content/uploads/documents/Select%2071T-HYN_Datasheet_1-17-2025_Select-Arc.pdf',
+      historical:'https://select-arc.com/wp-content/uploads/documents/Select%2071T-HYN_Datasheet_9-20-2022_SAI.pdf',
+      sha:'a64c769a2efb399af1c9be8968ffe02063ac021e17cbf29b66a84ef39da99dde',
+      copySha:'d290f769d12eb3eb591571f29f422fdb036b1bd395848fb27a88bf8b0504cfe7',
+      historicalSha:'c343218a7945b27486c82d2f9cc3d601c01708ebac2e352e4864850502617b64',
+      sizes:[['0.045',.045,1.2],['0.052',.052,1.3]],
+      rows:[[200,5.1,145,22,.5,.625,13,16],[235,6,160,23,.5,.625,13,16],[300,7.6,185,25,.5,.625,13,16],
+        [375,9.5,215,26,.625,.75,16,19],[440,11.2,235,28,.625,.75,16,19],
+        [150,3.8,120,20,.625,.75,16,19],[200,5.1,175,22,.625,.75,16,19],[250,6.4,225,24,.625,.75,16,19],
+        [310,7.9,250,25,.75,1,19,25],[395,10,280,27,.75,1,19,25]],
+      rowGroups:true,aliases:['Select','Select-Arc','71T-HYN','E71T-1','E71T-1M-H8','E71T-9M-H8','E71T-9M','E71T-1M','FCAW-G','flux','cored','carbon','steel','DCEP'],
+      legacy:[],gas:'75% Ar / 25% CO2',gasAliases:['c25','75/25','75%ar/25%co2'],flow:[40,50],
+      positions:['All Positions','Flat','Horizontal']
     }]
   ]);
   const intervalReferences=new Map();
   const sameArray=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const inchLabel=n=>({.5:'1/2',.625:'5/8',.75:'3/4',.875:'7/8',1:'1',1.25:'1-1/4'})[n]||String(n);
   function profileLegacyRows(profile){return profile.legacy.flatMap(key=>wireCharts[key]?.rows||[]);}
+  function reviewedPositionIntervalRows(record,p) {
+    const src=record.sourceIdentity, rows=record.operatingPoints, gas=record.gas, conflict=record.conflicts?.[0];
+    if(record.verificationStatus!=='independently validated' ||
+       ['manufacturer','product','classification','process'].some(k=>record[k]!==p[k]) ||
+       record.sourceUrl!==p.source+'#page=2' || record.polarity!=='DCEP' ||
+       record.edition!=='Select-Arc Select 71T-HYN product data sheet, revision 1/17/2025, two pages.' ||
+       record.transferMode!==null || record.flux!==null || record.specificationEdition!==null ||
+       !sameArray(record.positions,p.positions) ||
+       !sameArray(record.additionalPublishedClassifications,['AWS A5.20 E71T-9M-H8','ASME SFA 5.20 E71T-1M-H8','ASME SFA 5.20 E71T-9M-H8','MIL-DTL-24403/1F MIL-71T-1-HYN-H8']) ||
+       gas?.argonPercent!==75 || gas?.carbonDioxidePercent!==25 ||
+       !sameArray([gas?.flowCfh?.min,gas?.flowCfh?.max],p.flow) ||
+       src?.publicationCount!==1 || src?.publicationId!==record.id || src?.primary?.url!==p.source ||
+       src?.primary?.sha256!==p.sha || src?.primary?.pages!==2 ||
+       src?.samePublicationCopy?.sha256!==p.copySha || src?.samePublicationCopy?.pages!==2 ||
+       src?.historicalPublication?.url!==p.historical || src?.historicalPublication?.sha256!==p.historicalSha ||
+       src?.historicalPublication?.edition!=='9/20/2022' || src?.historicalPublication?.pages!==2 ||
+       src?.corroboration?.url!=='https://select-arc.com/products/select-71t-hyn/' ||
+       record.conflicts?.length!==1 || conflict?.parameter!=='gas flow' ||
+       !sameArray([conflict?.current?.min,conflict?.current?.max,conflict?.current?.unit,conflict?.current?.sourcePage,conflict?.current?.url],[40,50,'CFH',1,p.source]) ||
+       !sameArray([conflict?.historical?.min,conflict?.historical?.max,conflict?.historical?.unit,conflict?.historical?.sourcePage,conflict?.historical?.url],[40,50,'CFM',1,p.historical]) ||
+       !Array.isArray(rows) || rows.length!==p.rows.length)return null;
+    return rows.every((r,i)=>{
+      const d=Math.floor(i/5),j=i%5,all=j<3;
+      return r.id===record.id+'-d'+(d+1)+'-r'+(j+1) &&
+        r.conditionId===record.id+'-d'+(d+1)+(all?'-all':'-fh') &&
+        r.sourcePage===2 && r.sourceRow===i+1 && r.valueType==='published paired starting point' &&
+        r.positionGroup===(all?'All Positions':'Flat & Horizontal') &&
+        sameArray(r.positions,all?['All Positions']:['Flat','Horizontal']) &&
+        sameArray([r.nominalDiameterLabelIn,r.diameterIn,r.diameterMmNominal],p.sizes[d]) &&
+        sameArray([r.wireFeedIpm,r.wireFeedMMinPublished,r.currentA,r.voltageV,r.ctwdIn?.min,r.ctwdIn?.max,
+          r.ctwdMmPublished?.min,r.ctwdMmPublished?.max],p.rows[i]);
+    })?rows:null;
+  }
   function reviewedIntervalRows(record,p) {
+    if(p.rowGroups)return reviewedPositionIntervalRows(record,p);
     const source=record.sourceIdentity, review=record.editionAndReverseReview20261228;
     const rows=record.operatingPoints, gas=record.gas;
     if(record.verificationStatus!=='independently validated' ||
@@ -1001,17 +1051,21 @@ const consumableIndex = (() => {
   function intervalTable(record,rows) {
     const table=element('table',''); table.className='quick-settings';
     const h=table.createTHead().insertRow();
-    for(const name of ['Wire in (mm nominal)','IPM','A','V','CTWD in']) h.append(element('th',name));
+    for(const name of ['Wire in (mm nominal)','IPM','A','V','CTWD in',...(rows.some(r=>r.positionGroup)?['Published position']:[])]) h.append(element('th',name));
     const body=table.createTBody();
     for(const r of rows) {
       const line=body.insertRow();line.dataset.sourceRowId=r.id;
       for(const value of [r.nominalDiameterLabelIn+' ('+r.diameterMmNominal+')',r.wireFeedIpm,r.currentA,r.voltageV,
-          inchLabel(r.ctwdIn.min)+'–'+inchLabel(r.ctwdIn.max)])line.insertCell().textContent=value;
+          inchLabel(r.ctwdIn.min)+'–'+inchLabel(r.ctwdIn.max),...(r.positionGroup?[r.positionGroup]:[])])line.insertCell().textContent=value;
     }
     return table;
   }
   function intervalNotes(record,profile) {
-    const items=[
+    const items=profile.rowGroups?[
+      element('p','C25 (75% Ar / 25% CO2) · FCAW-G · DCEP · E71T-1M-H8 / E71T-9M-H8. Current January 17, 2025 p. 2 published starting points; nominal metric labels, inclusive CTWD endpoints. All Positions and Flat & Horizontal source rows stay separate; vertical progression is unknown.'),
+      element('p','Two dated editions; 10 unique paired rows. Same-edition branded copies count once. 2025 p. 1 recommends 40–50 CFH, not page 2 test flow. September 20, 2022 p. 1 prints 40–50 CFM (2400–3000 CFH): unresolved unit conflict, no overlap or calculated average.'),
+      element('p','Read-only reference, not a continuous range or thickness-calibrated setting. No interpolation, transfer mode, field measurement, automatic settings, travel, deposition, duty or qualification inferred. Follow the approved WPS.')
+    ]:[
       element('p','C25 (75% Ar / 25% CO2) · MCAW · DCEP · Flat / Horizontal. Current January 17, 2025 page 2 published starting points; nominal mm labels, not exact inch conversions. CTWD intervals include both endpoints.'),
       element('p','Two dated editions; 24 unique paired rows. The two 2025 branded copies count once. 2025 p. 1 product flow reference: 40–50 CFH; actual page 2 test flow and transfer mode unknown. Historical September 14, 2022 p. 1 prints 40–50 CFM: conflicting units, held, no overlap or calculated average.'),
       element('p','Read-only reference, not a continuous range or thickness-calibrated settings. No interpolation, pulse, other-gas adjustment, automatic equipment settings, duty, deposition, travel or qualification from these rows. Follow the approved WPS.'),
@@ -1026,13 +1080,17 @@ const consumableIndex = (() => {
     if(!rows)return;
     intervalReferences.set(record.id,{record,profile,rows});
     const panel=element('details','');panel.dataset.recordId=record.id;
-    const title=record.product+' · E70C-6M-H4 · six wire sizes';
+    const title=profile.rowGroups?record.product+' · E71T-1M-H8 / E71T-9M-H8 · two wire sizes':record.product+' · E70C-6M-H4 · six wire sizes';
     const notice=element('p','');notice.setAttribute('role','status');
     const table=intervalTable(record,rows);
     panel.append(element('summary',title),notice,table,...intervalNotes(record,profile));
     const terms=profile.aliases.map(normalize);
     const match=(r,raw,token,next,prev)=>{
       const gas=raw.replaceAll('₂','2');
+      if(profile.rowGroups){
+        if(['flat','horizontal','overhead'].includes(raw))return r.positionGroup==='All Positions'||r.positions.includes(raw[0].toUpperCase()+raw.slice(1));
+        if(['all','positions'].includes(raw))return r.positionGroup==='All Positions';
+      }
       if(profile.gasAliases.includes(gas))return !['in','mm'].includes(next);
       // Explicit full gas composition, without accepting isolated CO2 as C25.
       if(raw==='75%'&&next==='ar')return true;
@@ -1066,15 +1124,15 @@ const consumableIndex = (() => {
     if(!selected)return false;
     const [id,p]=selected,out=$('recResult'),ref=intervalReferences.get(id);
     if(!ref){out.textContent='Reviewed publication unavailable. Reconnect and reload the settings register.';return true;}
-    const size=p.sizes.find(([label])=>wire==='E70C-6M-H4 '+label+' in · '+p.product);
+    const size=p.sizes.find(([label])=>wire===p.pickerClass+' '+label+' in · '+p.product);
     const ctwd=({'1/2 in':.5,'5/8 in':.625,'3/4 in':.75,'7/8 in':.875,'1 in':1,'1-1/4 in':1.25})[$('indCTWD').value];
     const flow=$('indTableFlow').valueAsNumber;
     if(!size||process!==p.process||material!=='Carbon steel'||$('indGas').value!==p.gas||
-      $('indPol').value!=='DCEP'||!p.positions.includes($('indPos').value)||$('indTableUse').value!=='reference'||
+      $('indPol').value!=='DCEP'||!(p.rowGroups?['Flat','Horizontal','Overhead']:p.positions).includes($('indPos').value)||$('indTableUse').value!=='reference'||
       ctwd===undefined||!Number.isFinite(flow)||flow<p.flow[0]||flow>p.flow[1]){
-      out.textContent='Select the exact product size, MCAW carbon steel, C25, DCEP, Flat or Horizontal, Published table reference, explicit CTWD and actual flow within current 40–50 CFH product reference. Unknown or mismatched conditions are held; the manufacturer does not publish row test flow or transfer mode.';return true;
+      out.textContent='Select the exact product size, '+p.process+' carbon steel, C25, DCEP, '+(p.rowGroups?'Flat, Horizontal or Overhead (vertical progression unknown)':'Flat or Horizontal')+', Published table reference, explicit CTWD and actual flow within current 40–50 CFH product reference. Unknown or mismatched conditions are held; the manufacturer does not publish row test flow or transfer mode.';return true;
     }
-    const rows=ref.rows.filter(r=>r.diameterIn===size[1]&&ctwd>=r.ctwdIn.min&&ctwd<=r.ctwdIn.max);
+    const rows=ref.rows.filter(r=>r.diameterIn===size[1]&&ctwd>=r.ctwdIn.min&&ctwd<=r.ctwdIn.max&&(!p.rowGroups||r.positionGroup==='All Positions'||r.positions.includes($('indPos').value)));
     if(!rows.length){out.textContent='No exact published rows within the selected size and CTWD interval.';return true;}
     const section=element('section','');section.dataset.recordId=id;section.dataset.publishedPaired='true';
     section.append(element('strong',p.product+' · '+size[0]+' in · '+rows.length+' exact published candidates'),

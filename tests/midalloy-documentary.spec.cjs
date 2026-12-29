@@ -9,7 +9,7 @@ async function browse(page) {
 test('Midalloy independent filler ranges: exact searchable sizes, conflict, offline and unchanged settings',async ({page,context})=>{
   await page.setViewportSize({width:360,height:800});
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('53 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('54 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const notes=[{text:'Existing job note - keep'}];
   await page.evaluate(v=>localStorage.setItem('notes',JSON.stringify(v)),notes);
@@ -85,7 +85,7 @@ for(const mutation of ['source','endpoint','gas','polarity','pair','conflict','a
       await route.fulfill({response,json:doc});
     });
     await page.goto('/index.html');
-    await expect(page.locator('#consumableCount')).toHaveText('52 matching charts');
+    await expect(page.locator('#consumableCount')).toHaveText('53 matching charts');
     await browse(page);
     await page.locator('#consumableQuery').fill('Midalloy');
     await expect(page.locator('[data-record-id="'+id+'"]')).toHaveCount(0);

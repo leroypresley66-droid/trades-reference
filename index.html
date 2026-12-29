@@ -155,7 +155,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.209</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.210</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -221,7 +221,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.209</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.210</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -2257,6 +2257,7 @@ function filterIndustrialFillers(){
   sel.dataset.optionLabels=JSON.stringify(Object.fromEntries(Array.from(sel.options).filter(o=>o.textContent!==o.value).map(o=>[o.value,o.textContent])));
   const options=Array.from(sel.options).map(o=>o.value), exact='E71T-1 .052 in · Lincoln 71';
   for(const size of ['0.035','0.045','0.052','1/16','5/64','3/32']) { const label='E70C-6M-H4 '+size+' in · Select 70C-6'; if(!options.includes(label))options.push(label); }
+  for(const size of ['0.045','0.052']) { const label='E71T-1M-H8 '+size+' in · Select 71T-HYN'; if(!options.includes(label))options.push(label); }
   if(!options.includes('E70C-6M H4 .045 in · FabCOR 86R'))options.push('E70C-6M H4 .045 in · FabCOR 86R');
   if(!options.includes('E316LT1-1/4 .045 in · FabCO 316LT1'))options.push('E316LT1-1/4 .045 in · FabCO 316LT1');
   if(!options.includes('E71T-1 .035 in · ESAB Dual Shield 7100 Ultra'))options.splice(options.indexOf('E71T-1 .045 in'),0,'E71T-1 .035 in · ESAB Dual Shield 7100 Ultra');
@@ -2265,7 +2266,7 @@ function filterIndustrialFillers(){
  }
  const all=JSON.parse(sel.dataset.allOptions), labels=JSON.parse(sel.dataset.optionLabels||'{}');
  let prefixes=[];
- if(m==='Carbon steel')prefixes=p==='GTAW'?['ER70S-2','ER70S-6']:p==='SMAW'?['E6010','E7018','E7018-1']:p==='FCAW-G'?['E71T-1','Generic FCAW-G']:p==='FCAW-S'?['E71T-8','E71T-11']:p==='MCAW'?['E70C-6M','E70C-6M-H4']:p.startsWith('GMAW')?['ER70S-2','ER70S-6']:[];
+ if(m==='Carbon steel')prefixes=p==='GTAW'?['ER70S-2','ER70S-6']:p==='SMAW'?['E6010','E7018','E7018-1']:p==='FCAW-G'?['E71T-1','E71T-1M-H8','Generic FCAW-G']:p==='FCAW-S'?['E71T-8','E71T-11']:p==='MCAW'?['E70C-6M','E70C-6M-H4']:p.startsWith('GMAW')?['ER70S-2','ER70S-6']:[];
  if(m==='Low alloy steel')prefixes=p==='FCAW-G'?['E81T1-Ni1M']:[]; 
  if(m==='Stainless steel 304/304L')prefixes=p.startsWith('GMAW')||p==='GTAW'?['ER308L']:p==='FCAW-G'?['E308LT1']:p==='SMAW'?['E308L-16']:[];
  if(m==='Stainless steel 316/316L')prefixes=p.startsWith('GMAW')||p==='GTAW'?['ER316L']:p==='FCAW-G'?['E316LT1','E316LT1-1/4']:p==='SMAW'?['E316L-16']:[];
