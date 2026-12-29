@@ -4502,7 +4502,293 @@
           "expected": "Exclude this product",
           "actual": "Publisher excludes vertical down"
         }
-      ]
+      ],
+      "indexRangeEvidence": {
+        "reviewedOn": "2026-12-28",
+        "manufacturer": "Lincoln Electric",
+        "process": "SMAW",
+        "units": {
+          "diameter": "in",
+          "nominalDiameter": "mm",
+          "current": "A"
+        },
+        "positions": [
+          "Flat",
+          "Horizontal",
+          "Vertical-up",
+          "Overhead"
+        ],
+        "excludedPositions": [
+          "Vertical-down"
+        ],
+        "gas": null,
+        "flux": "integral electrode coating",
+        "positionScope": "general published current ranges, not position-adjusted",
+        "unknownFields": {
+          "voltage": null,
+          "travelSpeed": null,
+          "deposition": null,
+          "electrodeExtension": null,
+          "equipment": null,
+          "joint": null,
+          "pass": null,
+          "thickness": null,
+          "qualification": null
+        },
+        "sourceSets": [
+          {
+            "publicationKey": "lincoln:C14.10.112:202508",
+            "edition": "C14.10.112 · 08/25",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/47ad80ca660543058a6387ee6d0d866e?v=a5963e22#page=1",
+            "section": "PDF p. 1 operating current table; p. 2 issue date",
+            "ranges": [
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "DCEP",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "AC",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "DCEP",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "AC",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "DCEP",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "AC",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "DCEP",
+                "minA": 120,
+                "maxA": 185
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "AC",
+                "minA": 120,
+                "maxA": 185
+              }
+            ]
+          },
+          {
+            "publicationKey": "lincoln:C1.10:202310",
+            "edition": "C1.10 · 10/23",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=257",
+            "section": "Printed F-2 / PDF p. 257 operating current table; PDF p. 658 issue date",
+            "ranges": [
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "DCEP",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "AC",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "DCEP",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "AC",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "DCEP",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "AC",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "DCEP",
+                "minA": 120,
+                "maxA": 185
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "AC",
+                "minA": 120,
+                "maxA": 185
+              }
+            ]
+          }
+        ],
+        "calculatedRanges": [
+          {
+            "diameterIn": 0.09375,
+            "nominalDiameterMm": 2.4,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 80,
+            "highSumA": 140,
+            "meanMinA": 40.0,
+            "meanMaxA": 70.0,
+            "commonOverlap": [
+              40,
+              70
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.09375,
+            "nominalDiameterMm": 2.4,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 80,
+            "highSumA": 140,
+            "meanMinA": 40.0,
+            "meanMaxA": 70.0,
+            "commonOverlap": [
+              40,
+              70
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.125,
+            "nominalDiameterMm": 3.2,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 120,
+            "highSumA": 200,
+            "meanMinA": 60.0,
+            "meanMaxA": 100.0,
+            "commonOverlap": [
+              60,
+              100
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.125,
+            "nominalDiameterMm": 3.2,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 120,
+            "highSumA": 200,
+            "meanMinA": 60.0,
+            "meanMaxA": 100.0,
+            "commonOverlap": [
+              60,
+              100
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.15625,
+            "nominalDiameterMm": 4.0,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 180,
+            "highSumA": 280,
+            "meanMinA": 90.0,
+            "meanMaxA": 140.0,
+            "commonOverlap": [
+              90,
+              140
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.15625,
+            "nominalDiameterMm": 4.0,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 180,
+            "highSumA": 280,
+            "meanMinA": 90.0,
+            "meanMaxA": 140.0,
+            "commonOverlap": [
+              90,
+              140
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.1875,
+            "nominalDiameterMm": 4.8,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 240,
+            "highSumA": 370,
+            "meanMinA": 120.0,
+            "meanMaxA": 185.0,
+            "commonOverlap": [
+              120,
+              185
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.1875,
+            "nominalDiameterMm": 4.8,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 240,
+            "highSumA": 370,
+            "meanMinA": 120.0,
+            "meanMaxA": 185.0,
+            "commonOverlap": [
+              120,
+              185
+            ],
+            "conflict": false
+          }
+        ],
+        "note": "Two separately dated publications from the same manufacturer agree for this exact product, nominal diameter and polarity. Numerical equality between different Tech-Rod products does not establish interchangeability. Both publications state all positions except vertical down; the current ranges are not position-specific. Metric sizes are published nominal designations, not exact conversions. No equipment defaults or qualification."
+      }
     },
     {
       "id": "esab-ds7100ultra-2016-1over16-gas-ranges",
@@ -4776,7 +5062,293 @@
           "actual": "3.96875 mm, rounded to 4.0 mm",
           "passed": true
         }
-      ]
+      ],
+      "indexRangeEvidence": {
+        "reviewedOn": "2026-12-28",
+        "manufacturer": "Lincoln Electric",
+        "process": "SMAW",
+        "units": {
+          "diameter": "in",
+          "nominalDiameter": "mm",
+          "current": "A"
+        },
+        "positions": [
+          "Flat",
+          "Horizontal",
+          "Vertical-up",
+          "Overhead"
+        ],
+        "excludedPositions": [
+          "Vertical-down"
+        ],
+        "gas": null,
+        "flux": "integral electrode coating",
+        "positionScope": "general published current ranges, not position-adjusted",
+        "unknownFields": {
+          "voltage": null,
+          "travelSpeed": null,
+          "deposition": null,
+          "electrodeExtension": null,
+          "equipment": null,
+          "joint": null,
+          "pass": null,
+          "thickness": null,
+          "qualification": null
+        },
+        "sourceSets": [
+          {
+            "publicationKey": "lincoln:C14.10.110:202508",
+            "edition": "C14.10.110 · 08/25",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/10c7170642a84b5daf9dbefb844754c0?v=6ca6ba80#page=1",
+            "section": "PDF p. 1 operating current table; p. 2 issue date",
+            "ranges": [
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "DCEP",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "AC",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "DCEP",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "AC",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "DCEP",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "AC",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "DCEP",
+                "minA": 120,
+                "maxA": 185
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "AC",
+                "minA": 120,
+                "maxA": 185
+              }
+            ]
+          },
+          {
+            "publicationKey": "lincoln:C1.10:202310",
+            "edition": "C1.10 · 10/23",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=8b8b9e0c#page=266",
+            "section": "Printed F-11 / PDF p. 266 operating current table; PDF p. 658 issue date",
+            "ranges": [
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "DCEP",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.09375,
+                "nominalDiameterMm": 2.4,
+                "polarity": "AC",
+                "minA": 40,
+                "maxA": 70
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "DCEP",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.125,
+                "nominalDiameterMm": 3.2,
+                "polarity": "AC",
+                "minA": 60,
+                "maxA": 100
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "DCEP",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.15625,
+                "nominalDiameterMm": 4.0,
+                "polarity": "AC",
+                "minA": 90,
+                "maxA": 140
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "DCEP",
+                "minA": 120,
+                "maxA": 185
+              },
+              {
+                "diameterIn": 0.1875,
+                "nominalDiameterMm": 4.8,
+                "polarity": "AC",
+                "minA": 120,
+                "maxA": 185
+              }
+            ]
+          }
+        ],
+        "calculatedRanges": [
+          {
+            "diameterIn": 0.09375,
+            "nominalDiameterMm": 2.4,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 80,
+            "highSumA": 140,
+            "meanMinA": 40.0,
+            "meanMaxA": 70.0,
+            "commonOverlap": [
+              40,
+              70
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.09375,
+            "nominalDiameterMm": 2.4,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 80,
+            "highSumA": 140,
+            "meanMinA": 40.0,
+            "meanMaxA": 70.0,
+            "commonOverlap": [
+              40,
+              70
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.125,
+            "nominalDiameterMm": 3.2,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 120,
+            "highSumA": 200,
+            "meanMinA": 60.0,
+            "meanMaxA": 100.0,
+            "commonOverlap": [
+              60,
+              100
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.125,
+            "nominalDiameterMm": 3.2,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 120,
+            "highSumA": 200,
+            "meanMinA": 60.0,
+            "meanMaxA": 100.0,
+            "commonOverlap": [
+              60,
+              100
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.15625,
+            "nominalDiameterMm": 4.0,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 180,
+            "highSumA": 280,
+            "meanMinA": 90.0,
+            "meanMaxA": 140.0,
+            "commonOverlap": [
+              90,
+              140
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.15625,
+            "nominalDiameterMm": 4.0,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 180,
+            "highSumA": 280,
+            "meanMinA": 90.0,
+            "meanMaxA": 140.0,
+            "commonOverlap": [
+              90,
+              140
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.1875,
+            "nominalDiameterMm": 4.8,
+            "polarity": "DCEP",
+            "sourceCount": 2,
+            "lowSumA": 240,
+            "highSumA": 370,
+            "meanMinA": 120.0,
+            "meanMaxA": 185.0,
+            "commonOverlap": [
+              120,
+              185
+            ],
+            "conflict": false
+          },
+          {
+            "diameterIn": 0.1875,
+            "nominalDiameterMm": 4.8,
+            "polarity": "AC",
+            "sourceCount": 2,
+            "lowSumA": 240,
+            "highSumA": 370,
+            "meanMinA": 120.0,
+            "meanMaxA": 185.0,
+            "commonOverlap": [
+              120,
+              185
+            ],
+            "conflict": false
+          }
+        ],
+        "note": "Two separately dated publications from the same manufacturer agree for this exact product, nominal diameter and polarity. Numerical equality between different Tech-Rod products does not establish interchangeability. Both publications state all positions except vertical down; the current ranges are not position-specific. Metric sizes are published nominal designations, not exact conversions. No equipment defaults or qualification."
+      }
     },
     {
       "id": "esab-warrior-500i-cccv-us-gmaw-duty-20240911",
@@ -37776,6 +38348,1306 @@
         "retainedResearchTests": 30,
         "consumer": "Generic polarityRangeProfiles/reviewedPolarityRanges adapter feeds shared renderer and WeldingSettings,strict source/identity/unknown/derived-arithmetic/positions guard.1/8reference only,40settingsrecords,41indexcharts candidate. Generalcurrentreference,notmachine/position-adjustedsetpoint.NoWPSimport,gas/flow/CTWDoverride or unsupportedprogression. Preservepreviousinputs/notes/passes,exactproductseparation.",
         "preservation": "All39freshmainrecords/backlog,including new213XMTreviews,and everyprior220field retained; no staleapp/control restoration. Candidatev2.192/cache2192. Finaltests/CI/release evidence belongsissue20; notpredeclaredlive."
+      },
+      "additionalDiameterEvidence": {
+        "schema": "published-current-range-extension-v1",
+        "reviewedOn": "2026-12-28",
+        "roadmapId": "P2-S-12",
+        "verificationStatus": "independently validated",
+        "state": "research evidence only; integration and new-size app tests pending",
+        "parentRecordId": "lincoln-excalibur7018-1mr-125-smaw-201506-202310",
+        "fieldQuestion": "What do the exact Lincoln Excalibur 7018-1 MR publications report for the other five electrode diameters, beyond the existing 1/8 in reference?",
+        "manufacturer": "Lincoln Electric",
+        "product": "Excalibur 7018-1 MR",
+        "classification": "E7018-1 H4R",
+        "process": "SMAW",
+        "materialFamily": "Mild steel, low hydrogen",
+        "gas": null,
+        "flux": "integral electrode coating",
+        "positionScope": "general published current range; not position-specific",
+        "positions": [
+          "Flat",
+          "Horizontal",
+          "Vertical-up",
+          "Overhead"
+        ],
+        "excludedPositions": [
+          "Vertical-down"
+        ],
+        "preferredPolarity": "DCEP",
+        "publishedPolarities": [
+          "DCEP",
+          "AC"
+        ],
+        "unknowns": {
+          "voltageV": null,
+          "wireFeed": null,
+          "travelSpeed": null,
+          "depositionRate": null,
+          "extension": null,
+          "machineModel": null,
+          "positionSpecificCurrent": null,
+          "jobWps": null,
+          "qualification": null
+        },
+        "units": {
+          "current": "A",
+          "diameterIn": "in",
+          "diameterMmNominal": "mm (manufacturer nominal size, not an exact conversion)"
+        },
+        "publishedRangeSets": [
+          {
+            "sourceId": "lincoln-c21010b-201506-p7",
+            "publicationKey": "lincoln:C2.10.10b:201506",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/653ac89ef3e94fe28272091c8856cc43#page=7",
+            "edition": "Lincoln Electric C2.10.10b, Issue Date06/15",
+            "section": "PDF/printed7 of8, Excalibur7018-1MR heading, packaging, Typical Operating Procedures and footnote4; actual8 publication date/disclaimers",
+            "pageCount": 8,
+            "actualTablePage": 7,
+            "sha256": "14d7fdb4bd4582aeb5a08e2be73c93e089321237324e1090cc45c8dd9a3e382e",
+            "accessedOn": "2026-12-28",
+            "actualAccess": "Original publisher PDF visually inspected and actual HTTPS bytes independently downloaded; pdftotext -layout parsed cited page.",
+            "ranges": [
+              {
+                "rowId": "lincoln-c21010b-201506-p7-3_32-dcep",
+                "diameterIn": 0.09375,
+                "diameterMmNominal": 2.4,
+                "polarity": "DCEP",
+                "minA": 70,
+                "maxA": 110
+              },
+              {
+                "rowId": "lincoln-c21010b-201506-p7-3_32-ac",
+                "diameterIn": 0.09375,
+                "diameterMmNominal": 2.4,
+                "polarity": "AC",
+                "minA": 80,
+                "maxA": 120
+              },
+              {
+                "rowId": "lincoln-c21010b-201506-p7-5_32-dcep",
+                "diameterIn": 0.15625,
+                "diameterMmNominal": 4.0,
+                "polarity": "DCEP",
+                "minA": 130,
+                "maxA": 210
+              },
+              {
+                "rowId": "lincoln-c21010b-201506-p7-5_32-ac",
+                "diameterIn": 0.15625,
+                "diameterMmNominal": 4.0,
+                "polarity": "AC",
+                "minA": 140,
+                "maxA": 210
+              },
+              {
+                "rowId": "lincoln-c21010b-201506-p7-3_16-dcep",
+                "diameterIn": 0.1875,
+                "diameterMmNominal": 4.8,
+                "polarity": "DCEP",
+                "minA": 180,
+                "maxA": 300
+              },
+              {
+                "rowId": "lincoln-c21010b-201506-p7-3_16-ac",
+                "diameterIn": 0.1875,
+                "diameterMmNominal": 4.8,
+                "polarity": "AC",
+                "minA": 200,
+                "maxA": 300
+              },
+              {
+                "rowId": "lincoln-c21010b-201506-p7-7_32-dcep",
+                "diameterIn": 0.21875,
+                "diameterMmNominal": 5.6,
+                "polarity": "DCEP",
+                "minA": 250,
+                "maxA": 330
+              },
+              {
+                "rowId": "lincoln-c21010b-201506-p7-7_32-ac",
+                "diameterIn": 0.21875,
+                "diameterMmNominal": 5.6,
+                "polarity": "AC",
+                "minA": 270,
+                "maxA": 370
+              },
+              {
+                "rowId": "lincoln-c21010b-201506-p7-1_4-dcep",
+                "diameterIn": 0.25,
+                "diameterMmNominal": 6.4,
+                "polarity": "DCEP",
+                "minA": 300,
+                "maxA": 400
+              },
+              {
+                "rowId": "lincoln-c21010b-201506-p7-1_4-ac",
+                "diameterIn": 0.25,
+                "diameterMmNominal": 6.4,
+                "polarity": "AC",
+                "minA": 325,
+                "maxA": 420
+              }
+            ]
+          },
+          {
+            "sourceId": "lincoln-c110-202310-a4",
+            "publicationKey": "lincoln:C1.10:202310",
+            "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=21",
+            "edition": "Lincoln Electric C1.10, Issue Date10/23",
+            "section": "ActualPDF21/printedA-4, product/classification/positions/packaging and Typical Operating Procedures/footnote4; actualPDF658 issue date",
+            "pageCount": 658,
+            "actualTablePage": 21,
+            "sha256": "385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557",
+            "accessedOn": "2026-12-28",
+            "actualAccess": "Original publisher PDF visually inspected and actual HTTPS bytes independently downloaded; pdftotext -layout parsed cited page.",
+            "ranges": [
+              {
+                "rowId": "lincoln-c110-202310-a4-3_32-dcep",
+                "diameterIn": 0.09375,
+                "diameterMmNominal": 2.4,
+                "polarity": "DCEP",
+                "minA": 70,
+                "maxA": 110
+              },
+              {
+                "rowId": "lincoln-c110-202310-a4-3_32-ac",
+                "diameterIn": 0.09375,
+                "diameterMmNominal": 2.4,
+                "polarity": "AC",
+                "minA": 80,
+                "maxA": 120
+              },
+              {
+                "rowId": "lincoln-c110-202310-a4-5_32-dcep",
+                "diameterIn": 0.15625,
+                "diameterMmNominal": 4.0,
+                "polarity": "DCEP",
+                "minA": 130,
+                "maxA": 210
+              },
+              {
+                "rowId": "lincoln-c110-202310-a4-5_32-ac",
+                "diameterIn": 0.15625,
+                "diameterMmNominal": 4.0,
+                "polarity": "AC",
+                "minA": 140,
+                "maxA": 210
+              },
+              {
+                "rowId": "lincoln-c110-202310-a4-3_16-dcep",
+                "diameterIn": 0.1875,
+                "diameterMmNominal": 4.8,
+                "polarity": "DCEP",
+                "minA": 180,
+                "maxA": 300
+              },
+              {
+                "rowId": "lincoln-c110-202310-a4-3_16-ac",
+                "diameterIn": 0.1875,
+                "diameterMmNominal": 4.8,
+                "polarity": "AC",
+                "minA": 200,
+                "maxA": 300
+              },
+              {
+                "rowId": "lincoln-c110-202310-a4-7_32-dcep",
+                "diameterIn": 0.21875,
+                "diameterMmNominal": 5.6,
+                "polarity": "DCEP",
+                "minA": 250,
+                "maxA": 330
+              },
+              {
+                "rowId": "lincoln-c110-202310-a4-7_32-ac",
+                "diameterIn": 0.21875,
+                "diameterMmNominal": 5.6,
+                "polarity": "AC",
+                "minA": 270,
+                "maxA": 370
+              },
+              {
+                "rowId": "lincoln-c110-202310-a4-1_4-dcep",
+                "diameterIn": 0.25,
+                "diameterMmNominal": 6.4,
+                "polarity": "DCEP",
+                "minA": 300,
+                "maxA": 400
+              },
+              {
+                "rowId": "lincoln-c110-202310-a4-1_4-ac",
+                "diameterIn": 0.25,
+                "diameterMmNominal": 6.4,
+                "polarity": "AC",
+                "minA": 325,
+                "maxA": 420
+              }
+            ]
+          }
+        ],
+        "calculatedRanges": [
+          {
+            "rowId": "excalibur-7018-1mr-3_32-dcep",
+            "diameterIn": 0.09375,
+            "diameterMmNominal": 2.4,
+            "polarity": "DCEP",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-3_32-dcep",
+              "lincoln-c110-202310-a4-3_32-dcep"
+            ],
+            "lowSumA": 140,
+            "highSumA": 220,
+            "meanMinA": 70.0,
+            "meanMaxA": 110.0,
+            "commonOverlap": {
+              "minA": 70,
+              "maxA": 110
+            },
+            "conflict": false
+          },
+          {
+            "rowId": "excalibur-7018-1mr-3_32-ac",
+            "diameterIn": 0.09375,
+            "diameterMmNominal": 2.4,
+            "polarity": "AC",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-3_32-ac",
+              "lincoln-c110-202310-a4-3_32-ac"
+            ],
+            "lowSumA": 160,
+            "highSumA": 240,
+            "meanMinA": 80.0,
+            "meanMaxA": 120.0,
+            "commonOverlap": {
+              "minA": 80,
+              "maxA": 120
+            },
+            "conflict": false
+          },
+          {
+            "rowId": "excalibur-7018-1mr-5_32-dcep",
+            "diameterIn": 0.15625,
+            "diameterMmNominal": 4.0,
+            "polarity": "DCEP",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-5_32-dcep",
+              "lincoln-c110-202310-a4-5_32-dcep"
+            ],
+            "lowSumA": 260,
+            "highSumA": 420,
+            "meanMinA": 130.0,
+            "meanMaxA": 210.0,
+            "commonOverlap": {
+              "minA": 130,
+              "maxA": 210
+            },
+            "conflict": false
+          },
+          {
+            "rowId": "excalibur-7018-1mr-5_32-ac",
+            "diameterIn": 0.15625,
+            "diameterMmNominal": 4.0,
+            "polarity": "AC",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-5_32-ac",
+              "lincoln-c110-202310-a4-5_32-ac"
+            ],
+            "lowSumA": 280,
+            "highSumA": 420,
+            "meanMinA": 140.0,
+            "meanMaxA": 210.0,
+            "commonOverlap": {
+              "minA": 140,
+              "maxA": 210
+            },
+            "conflict": false
+          },
+          {
+            "rowId": "excalibur-7018-1mr-3_16-dcep",
+            "diameterIn": 0.1875,
+            "diameterMmNominal": 4.8,
+            "polarity": "DCEP",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-3_16-dcep",
+              "lincoln-c110-202310-a4-3_16-dcep"
+            ],
+            "lowSumA": 360,
+            "highSumA": 600,
+            "meanMinA": 180.0,
+            "meanMaxA": 300.0,
+            "commonOverlap": {
+              "minA": 180,
+              "maxA": 300
+            },
+            "conflict": false
+          },
+          {
+            "rowId": "excalibur-7018-1mr-3_16-ac",
+            "diameterIn": 0.1875,
+            "diameterMmNominal": 4.8,
+            "polarity": "AC",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-3_16-ac",
+              "lincoln-c110-202310-a4-3_16-ac"
+            ],
+            "lowSumA": 400,
+            "highSumA": 600,
+            "meanMinA": 200.0,
+            "meanMaxA": 300.0,
+            "commonOverlap": {
+              "minA": 200,
+              "maxA": 300
+            },
+            "conflict": false
+          },
+          {
+            "rowId": "excalibur-7018-1mr-7_32-dcep",
+            "diameterIn": 0.21875,
+            "diameterMmNominal": 5.6,
+            "polarity": "DCEP",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-7_32-dcep",
+              "lincoln-c110-202310-a4-7_32-dcep"
+            ],
+            "lowSumA": 500,
+            "highSumA": 660,
+            "meanMinA": 250.0,
+            "meanMaxA": 330.0,
+            "commonOverlap": {
+              "minA": 250,
+              "maxA": 330
+            },
+            "conflict": false
+          },
+          {
+            "rowId": "excalibur-7018-1mr-7_32-ac",
+            "diameterIn": 0.21875,
+            "diameterMmNominal": 5.6,
+            "polarity": "AC",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-7_32-ac",
+              "lincoln-c110-202310-a4-7_32-ac"
+            ],
+            "lowSumA": 540,
+            "highSumA": 740,
+            "meanMinA": 270.0,
+            "meanMaxA": 370.0,
+            "commonOverlap": {
+              "minA": 270,
+              "maxA": 370
+            },
+            "conflict": false
+          },
+          {
+            "rowId": "excalibur-7018-1mr-1_4-dcep",
+            "diameterIn": 0.25,
+            "diameterMmNominal": 6.4,
+            "polarity": "DCEP",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-1_4-dcep",
+              "lincoln-c110-202310-a4-1_4-dcep"
+            ],
+            "lowSumA": 600,
+            "highSumA": 800,
+            "meanMinA": 300.0,
+            "meanMaxA": 400.0,
+            "commonOverlap": {
+              "minA": 300,
+              "maxA": 400
+            },
+            "conflict": false
+          },
+          {
+            "rowId": "excalibur-7018-1mr-1_4-ac",
+            "diameterIn": 0.25,
+            "diameterMmNominal": 6.4,
+            "polarity": "AC",
+            "parameter": "current",
+            "unit": "A",
+            "rangeType": "calculated average",
+            "sourceCount": 2,
+            "sourceIds": [
+              "lincoln-c21010b-201506-p7",
+              "lincoln-c110-202310-a4"
+            ],
+            "sourceRowIds": [
+              "lincoln-c21010b-201506-p7-1_4-ac",
+              "lincoln-c110-202310-a4-1_4-ac"
+            ],
+            "lowSumA": 650,
+            "highSumA": 840,
+            "meanMinA": 325.0,
+            "meanMaxA": 420.0,
+            "commonOverlap": {
+              "minA": 325,
+              "maxA": 420
+            },
+            "conflict": false
+          }
+        ],
+        "publicationAccounting": {
+          "distinctPublicationsPerExactGroup": 2,
+          "priorSizesRetained": "Existing 1/8 in rows at top level are not repeated here. Both already-known publication identities each contribute once for each newly extracted size/polarity.",
+          "excluded": "Other Excalibur variants, other products, mirrors, copies, field observations and unreported conditions contribute zero."
+        },
+        "averageMethod": "For one exact diameter/polarity group, sum all source lows and highs separately, divide each by the distinct matched publication count, round only for presentation. Common overlap = max(lows) to min(highs) if nonempty. No pair inference. Here each source agrees; the mean and overlap are numerically equal.",
+        "communityLead": {
+          "sourceUrl": "https://forum.weldingtipsandtricks.com/viewtopic.php?t=11591",
+          "section": "7018 on AC, MinnesotaDave, April 22, 2017, 10:13 pm as displayed; original post actually opened December 28.",
+          "reported": "Contributor reported using a 5/32 in 7018 electrode at 150 A AC during a multi-pass trial. Exact trade name, classification suffix, measurement calibration and size-specific position are unknown.",
+          "check": "150 A is numerically 10 A above the lower and 60 A below the upper endpoint of the exact product 5/32 in AC interval. This does not verify the forum product or establish a setup, handling/storage condition, quality, qualification or WPS. Excluded from all means."
+        },
+        "limitations": "General typical operating intervals for the named product only; not position-adjusted, not manufacturer limit overrides or automatic setpoints. Positions are the catalogue general product scope, not a size-specific or job-specific qualification. No data for DCEN, voltage, travel, deposition, extension, machine, joint/thickness or qualification. No interpolation between sizes; no inference from availability or mechanical data. Both publications copyright reserved; link and normalized factual inputs only, no table facsimile. No relevant fabrication drawing in this objective.",
+        "readiness": "Research extension deliberately isolated from existing 1/8 app guard and saved selection keys. Integration-owned shared matcher/renderer must review new rows, consume parent and extension without duplicate publication votes, preserve exact product distinction, and test positive nominal size/polarity, contradictory conditions, wrong variant, DCEN, vertical-down, missing conditions, old 1/8 saved selection and phone offline behavior. No equipment autoset, WPS import, rotary/duty/reverse calculations inferred.",
+        "preservation": {
+          "main": "49d3e8a6cb1c45accaf51db80047ace3ed9e8d51",
+          "settingsBaseBlob": "3eb2e9960a21f77e3ba9914b95a51df0594e9cd7",
+          "priorRecordCount": 47,
+          "priorBacklogCount": 4,
+          "oldRecordIdAndAllPriorFieldsRetained": true
+        },
+        "workedTests": [
+          {
+            "description": "2015 all nominal size columns match visual sheet",
+            "expected": "[[\"3/32\",2.4],[\"1/8\",3.2],[\"5/32\",4.0],[\"3/16\",4.8],[\"7/32\",5.6],[\"1/4\",6.4]]",
+            "actual": "[[\"3/32\",2.4],[\"1/8\",3.2],[\"5/32\",4.0],[\"3/16\",4.8],[\"7/32\",5.6],[\"1/4\",6.4]]",
+            "passed": true
+          },
+          {
+            "description": "2015 DCEP all current rows vs visual",
+            "expected": "[[70,110],[90,160],[130,210],[180,300],[250,330],[300,400]]",
+            "actual": "[[70,110],[90,160],[130,210],[180,300],[250,330],[300,400]]",
+            "passed": true
+          },
+          {
+            "description": "2015 AC all current rows vs visual",
+            "expected": "[[80,120],[100,160],[140,210],[200,300],[270,370],[325,420]]",
+            "actual": "[[80,120],[100,160],[140,210],[200,300],[270,370],[325,420]]",
+            "passed": true
+          },
+          {
+            "description": "2015 issue date verified",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "2015 actual page count",
+            "expected": "8",
+            "actual": "8",
+            "passed": true
+          },
+          {
+            "description": "2015 matches prior linked PDF hash",
+            "expected": "\"14d7fdb4bd4582aeb5a08e2be73c93e089321237324e1090cc45c8dd9a3e382e\"",
+            "actual": "\"14d7fdb4bd4582aeb5a08e2be73c93e089321237324e1090cc45c8dd9a3e382e\"",
+            "passed": true
+          },
+          {
+            "description": "2015 existing 1/8 DCEP unchanged",
+            "expected": "[90,160]",
+            "actual": "[90,160]",
+            "passed": true
+          },
+          {
+            "description": "2015 existing 1/8 AC unchanged",
+            "expected": "[100,160]",
+            "actual": "[100,160]",
+            "passed": true
+          },
+          {
+            "description": "2023 all nominal size columns match visual sheet",
+            "expected": "[[\"3/32\",2.4],[\"1/8\",3.2],[\"5/32\",4.0],[\"3/16\",4.8],[\"7/32\",5.6],[\"1/4\",6.4]]",
+            "actual": "[[\"3/32\",2.4],[\"1/8\",3.2],[\"5/32\",4.0],[\"3/16\",4.8],[\"7/32\",5.6],[\"1/4\",6.4]]",
+            "passed": true
+          },
+          {
+            "description": "2023 DCEP all current rows vs visual",
+            "expected": "[[70,110],[90,160],[130,210],[180,300],[250,330],[300,400]]",
+            "actual": "[[70,110],[90,160],[130,210],[180,300],[250,330],[300,400]]",
+            "passed": true
+          },
+          {
+            "description": "2023 AC all current rows vs visual",
+            "expected": "[[80,120],[100,160],[140,210],[200,300],[270,370],[325,420]]",
+            "actual": "[[80,120],[100,160],[140,210],[200,300],[270,370],[325,420]]",
+            "passed": true
+          },
+          {
+            "description": "2023 issue date verified",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "2023 actual page count",
+            "expected": "658",
+            "actual": "658",
+            "passed": true
+          },
+          {
+            "description": "2023 existing 1/8 DCEP unchanged",
+            "expected": "[90,160]",
+            "actual": "[90,160]",
+            "passed": true
+          },
+          {
+            "description": "2023 existing 1/8 AC unchanged",
+            "expected": "[100,160]",
+            "actual": "[100,160]",
+            "passed": true
+          },
+          {
+            "description": "two distinct publication keys",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "same publication identity as parent, not extra votes",
+            "expected": "[\"lincoln:C2.10.10b:201506\",\"lincoln:C1.10:202310\"]",
+            "actual": "[\"lincoln:C2.10.10b:201506\",\"lincoln:C1.10:202310\"]",
+            "passed": true
+          },
+          {
+            "description": "20 distinct new source-row ids",
+            "expected": "20",
+            "actual": "20",
+            "passed": true
+          },
+          {
+            "description": "3/32 nominal mm label to one decimal",
+            "expected": "\"12/5\"",
+            "actual": "\"12/5\"",
+            "passed": true
+          },
+          {
+            "description": "3/32 DCEP source rows agree with visual",
+            "expected": "[[70,110],[70,110]]",
+            "actual": "[[70,110],[70,110]]",
+            "passed": true
+          },
+          {
+            "description": "3/32 DCEP exact endpoint mean",
+            "expected": "[\"70\",\"110\"]",
+            "actual": "[\"70\",\"110\"]",
+            "passed": true
+          },
+          {
+            "description": "3/32 DCEP common overlap",
+            "expected": "[70,110]",
+            "actual": "[70,110]",
+            "passed": true
+          },
+          {
+            "description": "3/32 DCEP source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "3/32 DCEP lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "3/32 DCEP upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "3/32 DCEP below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "3/32 DCEP above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "3/32 AC source rows agree with visual",
+            "expected": "[[80,120],[80,120]]",
+            "actual": "[[80,120],[80,120]]",
+            "passed": true
+          },
+          {
+            "description": "3/32 AC exact endpoint mean",
+            "expected": "[\"80\",\"120\"]",
+            "actual": "[\"80\",\"120\"]",
+            "passed": true
+          },
+          {
+            "description": "3/32 AC common overlap",
+            "expected": "[80,120]",
+            "actual": "[80,120]",
+            "passed": true
+          },
+          {
+            "description": "3/32 AC source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "3/32 AC lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "3/32 AC upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "3/32 AC below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "3/32 AC above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "5/32 nominal mm label to one decimal",
+            "expected": "\"4\"",
+            "actual": "\"4\"",
+            "passed": true
+          },
+          {
+            "description": "5/32 DCEP source rows agree with visual",
+            "expected": "[[130,210],[130,210]]",
+            "actual": "[[130,210],[130,210]]",
+            "passed": true
+          },
+          {
+            "description": "5/32 DCEP exact endpoint mean",
+            "expected": "[\"130\",\"210\"]",
+            "actual": "[\"130\",\"210\"]",
+            "passed": true
+          },
+          {
+            "description": "5/32 DCEP common overlap",
+            "expected": "[130,210]",
+            "actual": "[130,210]",
+            "passed": true
+          },
+          {
+            "description": "5/32 DCEP source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "5/32 DCEP lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "5/32 DCEP upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "5/32 DCEP below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "5/32 DCEP above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "5/32 AC source rows agree with visual",
+            "expected": "[[140,210],[140,210]]",
+            "actual": "[[140,210],[140,210]]",
+            "passed": true
+          },
+          {
+            "description": "5/32 AC exact endpoint mean",
+            "expected": "[\"140\",\"210\"]",
+            "actual": "[\"140\",\"210\"]",
+            "passed": true
+          },
+          {
+            "description": "5/32 AC common overlap",
+            "expected": "[140,210]",
+            "actual": "[140,210]",
+            "passed": true
+          },
+          {
+            "description": "5/32 AC source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "5/32 AC lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "5/32 AC upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "5/32 AC below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "5/32 AC above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "3/16 nominal mm label to one decimal",
+            "expected": "\"24/5\"",
+            "actual": "\"24/5\"",
+            "passed": true
+          },
+          {
+            "description": "3/16 DCEP source rows agree with visual",
+            "expected": "[[180,300],[180,300]]",
+            "actual": "[[180,300],[180,300]]",
+            "passed": true
+          },
+          {
+            "description": "3/16 DCEP exact endpoint mean",
+            "expected": "[\"180\",\"300\"]",
+            "actual": "[\"180\",\"300\"]",
+            "passed": true
+          },
+          {
+            "description": "3/16 DCEP common overlap",
+            "expected": "[180,300]",
+            "actual": "[180,300]",
+            "passed": true
+          },
+          {
+            "description": "3/16 DCEP source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "3/16 DCEP lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "3/16 DCEP upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "3/16 DCEP below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "3/16 DCEP above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "3/16 AC source rows agree with visual",
+            "expected": "[[200,300],[200,300]]",
+            "actual": "[[200,300],[200,300]]",
+            "passed": true
+          },
+          {
+            "description": "3/16 AC exact endpoint mean",
+            "expected": "[\"200\",\"300\"]",
+            "actual": "[\"200\",\"300\"]",
+            "passed": true
+          },
+          {
+            "description": "3/16 AC common overlap",
+            "expected": "[200,300]",
+            "actual": "[200,300]",
+            "passed": true
+          },
+          {
+            "description": "3/16 AC source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "3/16 AC lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "3/16 AC upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "3/16 AC below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "3/16 AC above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "7/32 nominal mm label to one decimal",
+            "expected": "\"28/5\"",
+            "actual": "\"28/5\"",
+            "passed": true
+          },
+          {
+            "description": "7/32 DCEP source rows agree with visual",
+            "expected": "[[250,330],[250,330]]",
+            "actual": "[[250,330],[250,330]]",
+            "passed": true
+          },
+          {
+            "description": "7/32 DCEP exact endpoint mean",
+            "expected": "[\"250\",\"330\"]",
+            "actual": "[\"250\",\"330\"]",
+            "passed": true
+          },
+          {
+            "description": "7/32 DCEP common overlap",
+            "expected": "[250,330]",
+            "actual": "[250,330]",
+            "passed": true
+          },
+          {
+            "description": "7/32 DCEP source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "7/32 DCEP lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "7/32 DCEP upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "7/32 DCEP below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "7/32 DCEP above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "7/32 AC source rows agree with visual",
+            "expected": "[[270,370],[270,370]]",
+            "actual": "[[270,370],[270,370]]",
+            "passed": true
+          },
+          {
+            "description": "7/32 AC exact endpoint mean",
+            "expected": "[\"270\",\"370\"]",
+            "actual": "[\"270\",\"370\"]",
+            "passed": true
+          },
+          {
+            "description": "7/32 AC common overlap",
+            "expected": "[270,370]",
+            "actual": "[270,370]",
+            "passed": true
+          },
+          {
+            "description": "7/32 AC source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "7/32 AC lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "7/32 AC upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "7/32 AC below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "7/32 AC above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "1/4 nominal mm label to one decimal",
+            "expected": "\"32/5\"",
+            "actual": "\"32/5\"",
+            "passed": true
+          },
+          {
+            "description": "1/4 DCEP source rows agree with visual",
+            "expected": "[[300,400],[300,400]]",
+            "actual": "[[300,400],[300,400]]",
+            "passed": true
+          },
+          {
+            "description": "1/4 DCEP exact endpoint mean",
+            "expected": "[\"300\",\"400\"]",
+            "actual": "[\"300\",\"400\"]",
+            "passed": true
+          },
+          {
+            "description": "1/4 DCEP common overlap",
+            "expected": "[300,400]",
+            "actual": "[300,400]",
+            "passed": true
+          },
+          {
+            "description": "1/4 DCEP source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "1/4 DCEP lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "1/4 DCEP upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "1/4 DCEP below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "1/4 DCEP above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "1/4 AC source rows agree with visual",
+            "expected": "[[325,420],[325,420]]",
+            "actual": "[[325,420],[325,420]]",
+            "passed": true
+          },
+          {
+            "description": "1/4 AC exact endpoint mean",
+            "expected": "[\"325\",\"420\"]",
+            "actual": "[\"325\",\"420\"]",
+            "passed": true
+          },
+          {
+            "description": "1/4 AC common overlap",
+            "expected": "[325,420]",
+            "actual": "[325,420]",
+            "passed": true
+          },
+          {
+            "description": "1/4 AC source count",
+            "expected": "2",
+            "actual": "2",
+            "passed": true
+          },
+          {
+            "description": "1/4 AC lower interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "1/4 AC upper interval containment",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "1/4 AC below interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "1/4 AC above interval containment",
+            "expected": "false",
+            "actual": "false",
+            "passed": true
+          },
+          {
+            "description": "10 new exact size and polarity groups",
+            "expected": "10",
+            "actual": "10",
+            "passed": true
+          },
+          {
+            "description": "12 full family groups including previously reviewed 1/8",
+            "expected": "12",
+            "actual": "12",
+            "passed": true
+          },
+          {
+            "description": "exact 5/32 AC documentary match",
+            "expected": "\"excalibur-7018-1mr-5_32-ac\"",
+            "actual": "\"excalibur-7018-1mr-5_32-ac\"",
+            "passed": true
+          },
+          {
+            "description": "nominal metric alias",
+            "expected": "\"excalibur-7018-1mr-5_32-ac\"",
+            "actual": "\"excalibur-7018-1mr-5_32-ac\"",
+            "passed": true
+          },
+          {
+            "description": "reject mismatched exact query field 0",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "reject mismatched exact query field 1",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "reject mismatched exact query field 2",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "reject mismatched exact query field 3",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "reject mismatched exact query field 4",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "reject mismatched exact query field 6",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "reject mismatched exact query field 7",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "reject mismatched exact query field 8",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "reject exact mm where only nominal mm alias is published",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "previous 1/8 not duplicated in new evidence",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "hold requested electrode extension",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "hold requested machine mode",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "forum 150 A numeric containment only",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "forum distances from AC endpoints, A",
+            "expected": "[10,60]",
+            "actual": "[10.0,60.0]",
+            "passed": true
+          },
+          {
+            "description": "forum product identity unknown cannot authorize match",
+            "expected": "null",
+            "actual": "null",
+            "passed": true
+          },
+          {
+            "description": "5/32 exact conversion mm",
+            "expected": "\"127/32\"",
+            "actual": "\"127/32\"",
+            "passed": true
+          },
+          {
+            "description": "no voltage or other specific conditions inferred",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "all original records exactly retained except additive extension",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "all backlog preserved",
+            "expected": "true",
+            "actual": "true",
+            "passed": true
+          },
+          {
+            "description": "47 stable unique record IDs",
+            "expected": "47",
+            "actual": "47",
+            "passed": true
+          }
+        ],
+        "execution": {
+          "method": "Python exact Fraction, TLS-downloaded original source PDF text parsed independently against visual sheet values, documentary oracle and preservation comparisons",
+          "passed": 127,
+          "failed": 0,
+          "scope": "Source and math only; not new-size app tests or field welding"
+        }
       }
     },
     {
@@ -52293,6 +54165,475 @@
         ],
         "nextAction": "03/22 reviewer: reopen both dated p1/2 sources, retain original record + historical conflict evidence, preserve Midalloy and other main records; surface one current paired-row identity per tuple and conflicting 2022 source separately; never pass historical CFM to gas flow or automation calculator. Confirm manufacturer correction before changing hold. Index and Settings exact conditions/partial refusals and phone offline tests only through integration."
       }
+    },
+    {
+      "id": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2",
+      "roadmapId": "P2-S-12",
+      "type": "SAW named wire/flux manufacturer butt-weld test observations",
+      "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3",
+      "edition": "KOBELCO Welding Today Vol. 17 No. 2 (2014); AWS A5.17 edition not specified",
+      "section": "PDF page 3 (printed pp. 3–4), section 2 Table 2 and section 2-2 Figure 2/Table 5; printed p. 6 Table 17 separately held conflict.",
+      "accessedOn": "2026-12-28",
+      "verifiedOn": "2026-12-28",
+      "verificationStatus": "independently validated",
+      "manufacturer": "Kobe Steel Ltd. (KOBELCO)",
+      "product": "FAMILIARC US-29 / AF-490E",
+      "process": "SAW",
+      "classification": "AWS A5.17 F7A2-EM12K; F6P4-EM12K (pair classifications; edition not stated)",
+      "fieldQuestion": "For this exact wire/flux combination, why can the second butt-weld run have higher gross arc energy per length even though the current is lower?",
+      "applicability": "Specific historical two-run manufacturer test on JIS G3106 SM400B plate, maximum thickness indicated 16 mm (actual measured thickness unreported), 4.0 mm wire, DCEP, room-temperature preheat/interpass. Fig. 2 depicts horizontal plate and perpendicular electrode (flat arrangement; no explicit test position designation). No general setting window or WPS.",
+      "units": "Original mm, cm/min, A, V; calculated mm/min, in/min, kJ/mm, kJ/in and inch conversions. Exact 25.4 mm/in; keep original reported metric values.",
+      "consumable": {
+        "manufacturer": "Kobe Steel Ltd. (KOBELCO)",
+        "process": "SAW",
+        "electrode": "US-29",
+        "electrodeClassification": "EM12K (as constituent of AWS A5.17 named pair classification)",
+        "flux": "AF-490E",
+        "fluxClassification": "ISO 14174 S A AB 1 (separate undated manufacturer handbook)",
+        "fluxElectrodeClassifications": [
+          "F7A2-EM12K",
+          "F6P4-EM12K"
+        ],
+        "diameterMmNominal": 4.0,
+        "polarity": "DCEP",
+        "baseMaterial": "JIS G3106 SM400B",
+        "plateMaxThicknessMm": 16,
+        "plateActualThicknessMm": null,
+        "position": "flat arrangement shown; test position designation not explicitly printed"
+      },
+      "operatingPoints": [
+        {
+          "id": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run1",
+          "run": 1,
+          "nominalCurrentA": 750,
+          "nominalVoltageV": 32,
+          "travelCmMin": 60,
+          "extensionMm": 30,
+          "wireDiameterMm": 4.0,
+          "reportedPreheat": "room temperature",
+          "reportedInterpass": "room temperature",
+          "wireFeedInMin": null,
+          "ctwdMm": null,
+          "depositionRateLbHr": null,
+          "calculated": {
+            "travelMmMin": 600,
+            "travelInMin": 23.622047,
+            "grossArcEnergyKjMm": 2.4,
+            "grossArcEnergyKjIn": 60.96,
+            "energyExactKjMm": "12/5"
+          }
+        },
+        {
+          "id": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run2",
+          "run": 2,
+          "nominalCurrentA": 700,
+          "nominalVoltageV": 32,
+          "travelCmMin": 55,
+          "extensionMm": 30,
+          "wireDiameterMm": 4.0,
+          "reportedPreheat": "room temperature",
+          "reportedInterpass": "room temperature",
+          "wireFeedInMin": null,
+          "ctwdMm": null,
+          "depositionRateLbHr": null,
+          "calculated": {
+            "travelMmMin": 550,
+            "travelInMin": 21.653543,
+            "grossArcEnergyKjMm": 2.443636,
+            "grossArcEnergyKjIn": 62.068364,
+            "energyExactKjMm": "672/275"
+          }
+        }
+      ],
+      "unreported": {
+        "wireFeedSpeed": null,
+        "depositionRate": null,
+        "ctwd": null,
+        "fluxDepth": null,
+        "gas": null,
+        "rootOpening": null,
+        "bevelAngle": null,
+        "rootFace": null,
+        "actualJointLength": null,
+        "dutyCycle": null,
+        "rotaryDiameter": null,
+        "measuredEfficiency": null,
+        "operatingRangeEndpoints": null,
+        "actualPlateThickness": null,
+        "numericPreheatInterpass": null
+      },
+      "publicationEvidence": [
+        {
+          "publicationId": "kobelco-kwt-2014-v17n2",
+          "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3",
+          "edition": "2014 Vol.17 No.2",
+          "section": "Printed pp.3–4 Tables 2,5 and Fig.2; PDF page 3",
+          "access": "Actual two-page spread rendered and visually verified.",
+          "evidenceType": "Two published test tuples; not ranges; manufacturer technical-highlight web version is the same article, not an independent vote."
+        },
+        {
+          "publicationId": "kobelco-handbook-quick-view-339-undated",
+          "sourceUrl": "https://www.kobelco-welding.jp/handbook/products/view/339/",
+          "edition": "Undated live product page; accessed 2026-12-28",
+          "section": "Product identity/classification, polarity, packaging and redrying lines",
+          "access": "Original website text inspected; 4.0 mm offered. No numeric Table 5 test values inferred.",
+          "evidenceType": "Separate product identity/classification corroboration only."
+        },
+        {
+          "publicationId": "dnv-taw000040t-rev1-20231024",
+          "sourceUrl": "https://www.kobelco-welding.jp/company/certification/DNV/US-29%2CAF-490E_FUKUCHIYAMA_DNV_202810.pdf#page=1",
+          "edition": "DNV TAW000040T rev.1, issued 2023-10-24; printed expiry 2028-10-16",
+          "section": "Page 1 of 1",
+          "access": "Manufacturer-hosted signed certificate page rendered and read.",
+          "evidenceType": "Independent issuer corroborates named pair, flat position and 16 mm maximum thickness for two-run technique, approved nominal wire size range 1.6–4.8 mm for the specific certificate. DC(±) is broader than article DCEP; no other polarity or diameter applied to the two test rows. Current certificate status/revocation not checked; no job approval claimed."
+        }
+      ],
+      "sourceConflict": {
+        "parameter": "flux redrying (separate from test points)",
+        "status": "held; no guidance or average",
+        "sources": [
+          {
+            "url": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=4",
+            "edition": "2014 Vol.17 No.2",
+            "section": "printed p.6 §5 Table 17",
+            "temperatureC": [
+              300,
+              350
+            ],
+            "timeHours": [
+              1,
+              2
+            ]
+          },
+          {
+            "url": "https://www.kobelco-welding.jp/handbook/products/view/339/",
+            "edition": "undated handbook page",
+            "section": "Redrying of flux",
+            "temperatureC": [
+              200,
+              300
+            ],
+            "timeHours": [
+              1,
+              1
+            ]
+          }
+        ],
+        "resolution": "Document dates and flux batch/condition applicability are not established as comparable. Contact Kobe Steel for current lot-specific instructions and confirm project requirements before use. Keep both values with provenance, exclude from settings advice."
+      },
+      "drawing": {
+        "publisher": "Kobe Steel Ltd.",
+        "drawingNumber": "Figure 2 (no separate drawing number printed)",
+        "revision": "KWT Vol.17 No.2, 2014; no separate revision",
+        "sheet": "printed p.4; PDF page 3",
+        "sourceUrl": "https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3",
+        "units": "mm",
+        "applicability": "Illustrative two-run plate butt joint electrode setup only",
+        "dimensions": {
+          "extensionMm": 30,
+          "maxPlateThicknessMm": 16
+        },
+        "missing": [
+          "actual coupon thickness",
+          "root opening",
+          "bevel",
+          "root face",
+          "actual joint length"
+        ],
+        "reuse": "Publicly viewable manufacturer sheet; reproduction permission not established. Link only; no sheet, photos or tables copied.",
+        "check": "Independent inch conversions in workedTests; training example 1 m each run is hypothetical length, not a measured drawing dimension."
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.nist.gov/pml/owm/si-units-length",
+          "edition": "Updated 2025-09-19",
+          "section": "When did the metric redefinition of the inch occur?",
+          "scope": "Exact 25.4 mm/in."
+        },
+        {
+          "sourceUrl": "https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-the-difference-between-heat-input-and-arc-energy",
+          "edition": "Undated FAQ",
+          "section": "Arc energy and Heat input",
+          "scope": "Voltage, current, travel determine gross energy per length; efficiency-adjusted energy distinct. No measured efficiency imported."
+        }
+      ],
+      "communityLead": {
+        "sourceUrl": "https://groups.google.com/g/materials-welding/c/Bp-NOAGlbXA",
+        "date": "2013-10-22",
+        "section": "Reply by manisch .",
+        "reported": "Contributor suggested multiplying V, I and 60 then dividing by travel-speed term; time basis and kJ divisor omitted.",
+        "independentUse": "If travel is mm/min, dimensional result is J/mm; divide by 1000 for kJ/mm. Verified two named test rows independently; no forum settings or qualification claims adopted. Existing forum lead reused solely for arithmetic method."
+      },
+      "formula": {
+        "expression": "Gross AE (kJ/mm) = V*I*60/(1000*v_mm_min)",
+        "variables": {
+          "V": "nominal volts",
+          "I": "nominal amperes",
+          "v_mm_min": "positive linear travel mm/min"
+        },
+        "assumptions": "Steady nominal DC values; no measured arc efficiency; not net heat input. No cross-row mixing, interpolation or extrapolation.",
+        "rounding": "Store exact fractions, calculate before rounding to 6 decimals; numerical display precision is not measurement accuracy."
+      },
+      "limitations": "Two historical data points only. Distinct runs, not independent published range endpoints or a recommended range; no average. Extension is source-labeled Ext, not established CTWD. Room temperature not a numeric recommendation. No qualification, net heat, duty, wire feed, deposition, rotary speed or equipment recommendation. Do not substitute another flux, wire, diameter, position or polarity; no claim of DNV approval for any actual job. Redrying discrepancy withheld; link source sheets only.",
+      "readiness": "Source-verified register handoff pending integration. Index exact named pair / classifications and linked publication; Welding Settings/Automation may show separately selected documentary examples and gross arc-energy/travel conversions only. Reject incomplete and mismatched condition keys, no auto-fill, no range averaging. No rotary or duty solver guidance without path and equipment data. Integration independently verifies sources, exact match/refusal, original data preservation and offline behavior under release gates.",
+      "workedTests": [
+        {
+          "description": "Run 1 travel conversion",
+          "input": {
+            "cmMin": 60
+          },
+          "expected": 23.622047,
+          "actual": 23.622047,
+          "passed": true
+        },
+        {
+          "description": "Run 1 nominal electrical energy per mm",
+          "input": {
+            "A": 750,
+            "V": 32,
+            "cmMin": 60
+          },
+          "expected": 2.4,
+          "actual": 2.4,
+          "passed": true
+        },
+        {
+          "description": "Run 1 nominal electrical energy per inch",
+          "input": {
+            "A": 750,
+            "V": 32,
+            "cmMin": 60
+          },
+          "expected": 60.96,
+          "actual": 60.96,
+          "passed": true
+        },
+        {
+          "description": "Run 1 inverse travel closure",
+          "input": {
+            "A": 750,
+            "V": 32,
+            "energyExact": "12/5"
+          },
+          "expected": 600,
+          "actual": 600,
+          "passed": true
+        },
+        {
+          "description": "Run 2 travel conversion",
+          "input": {
+            "cmMin": 55
+          },
+          "expected": 21.653543,
+          "actual": 21.653543,
+          "passed": true
+        },
+        {
+          "description": "Run 2 nominal electrical energy per mm",
+          "input": {
+            "A": 700,
+            "V": 32,
+            "cmMin": 55
+          },
+          "expected": 2.443636,
+          "actual": 2.443636,
+          "passed": true
+        },
+        {
+          "description": "Run 2 nominal electrical energy per inch",
+          "input": {
+            "A": 700,
+            "V": 32,
+            "cmMin": 55
+          },
+          "expected": 62.068364,
+          "actual": 62.068364,
+          "passed": true
+        },
+        {
+          "description": "Run 2 inverse travel closure",
+          "input": {
+            "A": 700,
+            "V": 32,
+            "energyExact": "672/275"
+          },
+          "expected": 550,
+          "actual": 550,
+          "passed": true
+        },
+        {
+          "description": "Figure 2 extension conversion, not CTWD",
+          "input": {
+            "extensionMm": 30
+          },
+          "expected": 1.181102,
+          "actual": 1.181102,
+          "passed": true
+        },
+        {
+          "description": "Figure 2 maximum shown thickness conversion, not actual coupon thickness",
+          "input": {
+            "maxMm": 16
+          },
+          "expected": 0.629921,
+          "actual": 0.629921,
+          "passed": true
+        },
+        {
+          "description": "Nominal 4.0 mm conversion, not interchangeable fractional trade size",
+          "input": {
+            "diameterMm": 4
+          },
+          "expected": 0.15748,
+          "actual": 0.15748,
+          "passed": true
+        },
+        {
+          "description": "Training example: two 1-metre linear runs; arc-on minutes only",
+          "input": {
+            "lengthMmEach": 1000,
+            "travelMmMin": [
+              600,
+              550
+            ]
+          },
+          "expected": 3.484848,
+          "actual": 3.484848,
+          "passed": true
+        },
+        {
+          "description": "Run 2 relative nominal line energy despite lower current (%)",
+          "input": {
+            "run1": "12/5",
+            "run2": "1344/550"
+          },
+          "expected": 1.818182,
+          "actual": 1.818182,
+          "passed": true
+        },
+        {
+          "description": "Source tuple cross-check, run 1, Table 5",
+          "input": {
+            "run": 1
+          },
+          "expected": "[750,32,60,30]",
+          "actual": "[750,32,60,30]",
+          "passed": true
+        },
+        {
+          "description": "Source tuple cross-check, run 2, Table 5",
+          "input": {
+            "run": 2
+          },
+          "expected": "[700,32,55,30]",
+          "actual": "[700,32,55,30]",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run1",
+          "actual": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run1",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 2
+          },
+          "expected": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run2",
+          "actual": "kobelco-us29-af490e-4mm-two-run-kwt2014v17n2:run2",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-36",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490AS",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.8,
+            "polarity": "DCEP",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEN",
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": null,
+            "run": 1
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        },
+        {
+          "description": "Independent research exact-identity row-selection fixture (not app)",
+          "input": {
+            "wire": "US-29",
+            "flux": "AF-490E",
+            "diameterMm": 4.0,
+            "polarity": "DCEP",
+            "run": 3
+          },
+          "expected": "rejected",
+          "actual": "rejected",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
