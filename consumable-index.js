@@ -286,6 +286,103 @@ const consumableIndex = (() => {
     entries.at(-1).matches = (raw, token) => tokens.has(token);
   }
 
+  // Reviewed paired documentary tests: no settings/automation lookup or equipment
+  // writeback. One manifest fixes source identity and conditions; the shared card
+  // uses the same register rows in index and manual energy calculator.
+  const documentaryPairProfiles = new Map([
+    ['kobelco-us29-af490e-4mm-two-run-kwt2014v17n2', {
+      identity:{
+        manufacturer:'Kobe Steel Ltd. (KOBELCO)', product:'FAMILIARC US-29 / AF-490E',
+        process:'SAW', classification:'AWS A5.17 F7A2-EM12K; F6P4-EM12K (pair classifications; edition not stated)',
+        sourceUrl:'https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3',
+        edition:'KOBELCO Welding Today Vol. 17 No. 2 (2014); AWS A5.17 edition not specified'
+      },
+      conditions:{
+        manufacturer:'Kobe Steel Ltd. (KOBELCO)',process:'SAW',electrode:'US-29',
+        electrodeClassification:'EM12K (as constituent of AWS A5.17 named pair classification)',
+        flux:'AF-490E',fluxClassification:'ISO 14174 S A AB 1 (separate undated manufacturer handbook)',
+        fluxElectrodeClassifications:['F7A2-EM12K','F6P4-EM12K'],diameterMmNominal:4,
+        polarity:'DCEP',baseMaterial:'JIS G3106 SM400B',plateMaxThicknessMm:16,plateActualThicknessMm:null,
+        position:'flat arrangement shown; test position designation not explicitly printed'
+      },
+      rows:[[1,750,32,60,30],[2,700,32,55,30]],
+      temperature:'room temperature',
+      unknown:['wireFeedSpeed','depositionRate','ctwd','fluxDepth','gas','rootOpening','bevelAngle','rootFace',
+        'actualJointLength','dutyCycle','rotaryDiameter','measuredEfficiency','operatingRangeEndpoints','actualPlateThickness','numericPreheatInterpass'],
+      evidence:[
+        ['kobelco-kwt-2014-v17n2','https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3','2014 Vol.17 No.2','Article · 2014, pp. 3–4, Fig. 2 & Tables 2/5'],
+        ['kobelco-handbook-quick-view-339-undated','https://www.kobelco-welding.jp/handbook/products/view/339/','Undated live product page; accessed 2026-12-28','Manufacturer handbook · identity only'],
+        ['dnv-taw000040t-rev1-20231024','https://www.kobelco-welding.jp/company/certification/DNV/US-29%2CAF-490E_FUKUCHIYAMA_DNV_202810.pdf#page=1','DNV TAW000040T rev.1, issued 2023-10-24; printed expiry 2028-10-16','DNV TAW000040T rev. 1 · documentary scope only']
+      ],
+      conflict:[
+        ['https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=4','2014 Vol.17 No.2','printed p.6 §5 Table 17',[300,350],[1,2]],
+        ['https://www.kobelco-welding.jp/handbook/products/view/339/','undated handbook page','Redrying of flux',[200,300],[1,1]]
+      ],
+      aliases:['KOBELCO','Kobe','Steel','FAMILIARC','US-29','AF-490E','SAW','submerged','arc','EM12K','F7A2-EM12K','F6P4-EM12K','DCEP','flat','SM400B','butt','two-run'],
+      description:'Historical two-run butt weld on JIS G3106 SM400B; flat arrangement shown (position designation not printed). 16 mm maximum shown, actual coupon thickness unknown. 30 mm electrode extension (not CTWD); room-temperature preheat/interpass, no numeric temperature.',
+      scopeNote:'DNV TAW000040T rev. 1 (2023-10-24; printed expiry 2028-10-16) corroborates the pair and two-run flat scope up to 16 mm. Certificate validity and job approval not confirmed; broader diameter/polarity scope does not extend these test rows.'
+    }]
+  ]);
+
+  function addDocumentaryPair(record, profile) {
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const matches=(actual,expected)=>actual && Object.keys(expected).every(k=>same(actual[k],expected[k]));
+    if (record.verificationStatus!=='independently validated' || !matches(record,profile.identity) ||
+        !matches(record.consumable,profile.conditions) ||
+        !record.unreported || Object.keys(record.unreported).length!==profile.unknown.length ||
+        profile.unknown.some(k=>record.unreported[k]!==null) ||
+        !Array.isArray(record.publicationEvidence) || !same(record.publicationEvidence.map(s=>[s.publicationId,s.sourceUrl,s.edition]),profile.evidence.map(s=>s.slice(0,3))) ||
+        record.sourceConflict?.status!=='held; no guidance or average' ||
+        !Array.isArray(record.sourceConflict.sources) ||
+        !same(record.sourceConflict.sources.map(s=>[s.url,s.edition,s.section,s.temperatureC,s.timeHours]),profile.conflict)) return;
+    const rows=record.operatingPoints;
+    if (!Array.isArray(rows) || !same(rows.map(r=>[r.run,r.nominalCurrentA,r.nominalVoltageV,r.travelCmMin,r.extensionMm]),profile.rows) ||
+        rows.some(r=>r.id!==record.id+':run'+r.run ||
+          r.wireDiameterMm!==profile.conditions.diameterMmNominal ||
+          r.reportedPreheat!==profile.temperature || r.reportedInterpass!==profile.temperature ||
+          r.wireFeedInMin!==null || r.ctwdMm!==null || r.depositionRateLbHr!==null)) return;
+    const round6=n=>+n.toFixed(6);
+    const calculations=rows.map(r=>{
+      const mmMin=r.travelCmMin*10, inMin=mmMin/25.4;
+      const ae=r.nominalVoltageV*r.nominalCurrentA*60/1000/mmMin;
+      return {travelMmMin:mmMin,travelInMin:round6(inMin),
+        grossArcEnergyKjMm:round6(ae),grossArcEnergyKjIn:round6(ae*25.4)};
+    });
+    if (rows.some((r,i)=>!matches(r.calculated,calculations[i]))) return;
+    const context=record.manufacturer+' · '+record.process+' · '+record.classification+' · '+
+      profile.conditions.diameterMmNominal.toFixed(1)+' mm nominal · '+profile.conditions.polarity+
+      '. '+profile.description;
+    const panel=addEntry(record.product+' · '+record.process+' · '+profile.conditions.diameterMmNominal.toFixed(1)+' mm',
+      context,'',['Run','Published A / V','Travel (published → calculated)','Gross arc energy (calculated)'],
+      rows.map((r,i)=>[r.run,r.nominalCurrentA+' A / '+r.nominalVoltageV+' V',
+        r.travelCmMin+' cm/min → '+calculations[i].travelInMin.toFixed(6)+' in/min',
+        calculations[i].grossArcEnergyKjMm.toFixed(6)+' kJ/mm · '+calculations[i].grossArcEnergyKjIn.toFixed(6)+' kJ/in']),record.sourceUrl);
+    panel.dataset.recordId=record.id;
+    panel.querySelectorAll('tbody tr').forEach((tr,i)=>tr.dataset.sourceRowId=rows[i].id);
+    panel.querySelector('a').textContent=profile.evidence[0][3];
+    for(const source of profile.evidence.slice(1)){
+      const link=sourceLink(source[1]);link.textContent=source[3];panel.append(element('p',''),link);
+    }
+    panel.append(element('p',profile.scopeNote),
+      element('p','These are two distinct paired test runs, not range endpoints. The slower second run has more nominal arc energy per length despite lower current. For a manual comparison, enter a single row’s V, A and in/min travel with efficiency 1 in Welding Heat Input Calculator. The gross calculation is not measured heat input or a qualification.'),
+      element('p','Wire feed, CTWD, actual plate thickness, gas, travel path, deposition, duty, efficiency and geometry details are unreported. No automatic settings, averaging, interpolation, reverse settings, rotary or duty guidance. Exact metric nominal size is not an interchangeable fractional trade size.'),
+      element('p','Flux redrying conflict — held, not instructions: 2014 article 300–350 °C / 1–2 h versus undated handbook 200–300 °C / 1 h. Confirm current lot-specific guidance before use.'),
+      element('p','Offline reference; original documents need a connection. Use the approved WPS and manufacturer limits.'));
+    const conflictLink=sourceLink(profile.conflict[0][0]);conflictLink.textContent='2014 article · p. 6, Table 17 (conflict)';
+    panel.append(conflictLink);
+    // A metric-only nominal designation; no fractional substitution. Product discovery
+    // may omit terms, but every supplied term must agree with the reviewed conditions.
+    const terms=profile.aliases.map(normalize);
+    entries.at(-1).matches=electrodeSizeMatcher({diameterIn:null,nominalDiameterMm:profile.conditions.diameterMmNominal},
+      [profile.conditions.polarity],terms,profile.conditions.fluxElectrodeClassifications);
+    const heatContainer=$('sawDocumentaryPairExamples');
+    if(heatContainer){
+      const copy=panel.cloneNode(true);
+      copy.dataset.recordId=record.id;
+      heatContainer.append(copy);
+    }
+  }
+
   // A source manifest and a shared renderer for documentary, unpaired ranges.
   // These cards are discovery only; they never enter Settings or procedure lookups.
   const documentaryRangeProfiles = new Map([
@@ -1520,6 +1617,7 @@ const consumableIndex = (() => {
         if (rows) ttwReferences.set(profile.filler,rows);
       }
       if (documentaryProfiles.has(record.id)) addDocumentaryReference(record, documentaryProfiles.get(record.id));
+      if (documentaryPairProfiles.has(record.id)) addDocumentaryPair(record, documentaryPairProfiles.get(record.id));
       if (documentaryRangeProfiles.has(record.id)) addDocumentaryRanges(record, documentaryRangeProfiles.get(record.id));
       if (polarityRangeProfiles.has(record.id)) {
         const reviewed=reviewedPolarityRanges(record,polarityRangeProfiles.get(record.id));
