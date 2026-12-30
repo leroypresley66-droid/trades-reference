@@ -60034,6 +60034,311 @@
       ],
       "independentCheck": "49/49 executed Python Fraction/text extraction and position-scoped documentary lookup checks against independent visual transcription; no production app test.",
       "integrationReview20261229": "Generated download SHA256 ba40bd1245d4f240081f2e44e4b7d8f7f0420b329f2bbd8e67e56c0906503fdb differs from research capture. Both pages reviewed again. All nine intervals and the absent V-up/OH cell confirmed against unchanged Feb 2026 catalog p71. One product family, no extra publication weight."
+    },
+    {
+      "id": "hyundai-s900sp-a2-4mm-x70-tandem-rev03",
+      "roadmapId": "P2-S-12",
+      "type": "SAW wire/flux two-pole test evidence with a held current discrepancy",
+      "sourceUrl": "https://www.hyundaiwelding.com/data/file/consumables/ttr/S-900SPXM-12K.pdf#page=7",
+      "edition": "Hyundai Welding, Submerged Arc Welding Consumables for Welding of API Line-pipe, Rev. 03. Publication date and AWS edition unspecified.",
+      "section": "Specification (A-2), Welding Consumables for Test (flux and electrodes), p. 7 S-900SP × A-2 Welding Conditions and two-run butt weld results.",
+      "accessedOn": "2026-12-30",
+      "verifiedOn": "2026-12-30",
+      "verificationStatus": "source-checked",
+      "manufacturer": "Hyundai Welding",
+      "product": "S-900SP × A-2",
+      "process": "SAW",
+      "classification": "AWS A5.23 F9A2-EA2-G (combination as printed in Rev. 03)",
+      "fieldQuestion": "At the reported tandem travel speeds, how long does one metre on each side take when lead and trail move together?",
+      "applicability": "Published two-pole tandem SAW test on API 5L X70, 15.9 mm double-V butt joint, inside then outside. One travel speed per pass. Preheat recorded as R.T. Position unspecified. Only the indicated wire and flux together. Exclude M-12K, A-2TiB, single-wire tests and the separate hydrogen test.",
+      "units": "Current A, voltage V, wire diameter, stick-out and thickness mm, speed cm/min. Calculated in/min and seconds. Impact energies J at °C.",
+      "consumable": {
+        "electrode": "A-2",
+        "wireClassification": "AWS A5.23 EA2",
+        "diameterMm": 4.0,
+        "flux": "S-900SP",
+        "fluxType": "agglomerated",
+        "particleSizeMesh": "12 × 60"
+      },
+      "passConditions": [
+        {
+          "passNumber": 1,
+          "side": "inside",
+          "travelCmMin": 100,
+          "lead": {
+            "polarity": "DC+",
+            "currentA": 980,
+            "voltageV": 34,
+            "stickOutMm": 25
+          },
+          "trail": {
+            "polarity": "AC",
+            "currentA": 800,
+            "voltageV": 38,
+            "stickOutMm": 30,
+            "currentStatus": "Rev. 03 only, conflict held"
+          }
+        },
+        {
+          "passNumber": 2,
+          "side": "outside",
+          "travelCmMin": 110,
+          "lead": {
+            "polarity": "DC+",
+            "currentA": 1000,
+            "voltageV": 39,
+            "stickOutMm": 25
+          },
+          "trail": {
+            "polarity": "AC",
+            "currentA": 780,
+            "voltageV": 40,
+            "stickOutMm": 30
+          }
+        }
+      ],
+      "unreported": [
+        "wire feed speed",
+        "deposition rate",
+        "arc length",
+        "CTWD",
+        "AC waveform and power",
+        "position",
+        "actual preheat temperature",
+        "gas flow",
+        "duty cycle"
+      ],
+      "publicationEvidence": [
+        {
+          "grade": "A",
+          "url": "https://hyundaipns.com/data/file/consumables/ttr/S-900SPXA-2.pdf#page=7",
+          "section": "Rev. 03 p. 7, same report via A-2 filename. Grouped speed repeated for both poles in this extraction. Count once."
+        },
+        {
+          "grade": "A",
+          "url": "https://www.hyundaiwelding.com/data/file/download/product/Catalogue%20%28English%2015th%20Edition%29_eng.pdf#page=174",
+          "section": "English 15th edition, printed pp. 172–173, S-900SP conformance and Typical Welding Parameters, A-2 15.9 mm. Both speeds and all four voltages match. Inside trail reads 800 A."
+        },
+        {
+          "grade": "A",
+          "url": "https://hyundaiwelding.com/data/file/download/product/Catalogue%20%28English%2015th%20Edition%29_eng.pdf#page=173",
+          "section": "Same edition and table, second extraction reads 780 A inside trail. One catalog lineage."
+        },
+        {
+          "grade": "A",
+          "url": "https://products.hyundaiwelding.com/product/detail.php?cat=7&idx=5802&sub=0",
+          "section": "Undated S-900SP, A-2 ABS row uses F9A(P)2-EA2-G. Keep this listing separate from the Rev. 03 designation. No approval inferred."
+        }
+      ],
+      "sourceConflict": "Inside trail 800 A in Rev. 03 vs 780 or 800 A in different text extractions of the same catalog. Possible extraction error. Do not resolve by voting, averaging or creating a range. Outside trail is 780 A in both. Obtain original page images and seek manufacturer clarification if disagreement persists.",
+      "drawing": "Rev. 03 p. 7 joint preparation, mm. Indexed diagram description and catalog indicate two 70° grooves and 15.9 mm thickness. Page image inaccessible. Dimension arrows and tolerances unchecked. Link only, no fabrication template or reproduction.",
+      "corroboration": {
+        "grade": "B",
+        "url": "https://www.nsrp.org/wp-content/uploads/2015/09/Deliverable-2005-365-Narrow_Groove_SAW_Final_Report-EWI.pdf#page=22",
+        "section": "EWI / NSRP 2005-365 §5.3 Fig. 11, in-line lead and trail arrangement only. Different narrow-groove study. No product parameters transferred."
+      },
+      "communityLead": {
+        "grade": "E",
+        "url": "https://www.reddit.com/r/Welding/comments/1xdzzso/1_meter_thick_welds/",
+        "section": "Indexed r/Welding discussion on monopiles, Oct 2026. A contributor reported two 5/32 in wires in some tandem setups. Question lead only. Exact conversion differs from 4.0 mm. No cross-product, thickness or deposition inference."
+      },
+      "formula": "For steady travel v in cm/min, in/min = v/2.54. Time in seconds for L metres = 6000 L/v. Sum once per sequential pass, excluding starts, stops, repositioning and cleaning. For one metre per side, 60 + 600/11 = 1260/11 seconds.",
+      "limitations": "Indexed manufacturer text only. Values describe a test, with no measured field readings or qualified limits. Never combine channel currents, treat poles as separate traverses, infer arc energy from AC displays or average point observations. No setting, WPS, acceptance, equipment, duty or rotary recommendation.",
+      "readiness": "Documentary comparison and travel arithmetic only pending integration review. Hold operational use. Preserve paired poles and conflict. Reject wrong flux, swapped poles, single wire and position-specific lookup. Require visual source recheck before publication.",
+      "workedTests": [
+        {
+          "description": "Rev. 03 grouped pass and pole transcription",
+          "input": {
+            "side": "inside",
+            "pole": "lead"
+          },
+          "expected": [
+            "Inside 1st",
+            "(L) DC+",
+            "980",
+            "34",
+            "100"
+          ],
+          "actual": [
+            "Inside 1st",
+            "(L) DC+",
+            "980",
+            "34",
+            "100"
+          ],
+          "passed": true
+        },
+        {
+          "description": "Rev. 03 grouped pass and pole transcription",
+          "input": {
+            "side": "inside",
+            "pole": "trail"
+          },
+          "expected": [
+            "Inside 1st",
+            "(T) AC",
+            "800",
+            "38",
+            "100"
+          ],
+          "actual": [
+            "Inside 1st",
+            "(T) AC",
+            "800",
+            "38",
+            "100"
+          ],
+          "passed": true
+        },
+        {
+          "description": "Travel in/min",
+          "input": {
+            "cmMin": 100
+          },
+          "expected": 39.370079,
+          "actual": 39.370079,
+          "passed": true
+        },
+        {
+          "description": "Steady travel seconds for one metre",
+          "input": {
+            "cmMin": 100,
+            "lengthMm": 1000
+          },
+          "expected": 60,
+          "actual": 60.0,
+          "passed": true
+        },
+        {
+          "description": "Rev. 03 grouped pass and pole transcription",
+          "input": {
+            "side": "outside",
+            "pole": "lead"
+          },
+          "expected": [
+            "Outside 2nd",
+            "(L) DC+",
+            "1000",
+            "39",
+            "110"
+          ],
+          "actual": [
+            "Outside 2nd",
+            "(L) DC+",
+            "1000",
+            "39",
+            "110"
+          ],
+          "passed": true
+        },
+        {
+          "description": "Rev. 03 grouped pass and pole transcription",
+          "input": {
+            "side": "outside",
+            "pole": "trail"
+          },
+          "expected": [
+            "Outside 2nd",
+            "(T) AC",
+            "780",
+            "40",
+            "110"
+          ],
+          "actual": [
+            "Outside 2nd",
+            "(T) AC",
+            "780",
+            "40",
+            "110"
+          ],
+          "passed": true
+        },
+        {
+          "description": "Travel in/min",
+          "input": {
+            "cmMin": 110
+          },
+          "expected": 43.307087,
+          "actual": 43.307087,
+          "passed": true
+        },
+        {
+          "description": "Steady travel seconds for one metre",
+          "input": {
+            "cmMin": 110,
+            "lengthMm": 1000
+          },
+          "expected": 54.545455,
+          "actual": 54.545455,
+          "passed": true
+        },
+        {
+          "description": "Sequential travel seconds, one metre per side",
+          "input": {
+            "lengthPerSideMm": 1000,
+            "cmMin": [
+              100,
+              110
+            ]
+          },
+          "expected": 114.545455,
+          "actual": 114.545455,
+          "passed": true
+        },
+        {
+          "description": "Transcription discrepancy in first trailing current, hold both",
+          "input": {
+            "edition": "English 15th",
+            "page": 173
+          },
+          "expected": [
+            800,
+            780
+          ],
+          "actual": [
+            800,
+            780
+          ],
+          "passed": true
+        },
+        {
+          "description": "Center impact mean in J, arithmetic only",
+          "input": {
+            "tempC": 0,
+            "J": [
+              172,
+              177,
+              180
+            ]
+          },
+          "expected": 176,
+          "actual": 176,
+          "passed": true
+        },
+        {
+          "description": "Center impact mean in J, arithmetic only",
+          "input": {
+            "tempC": -10,
+            "J": [
+              170,
+              182,
+              167
+            ]
+          },
+          "expected": 173,
+          "actual": 173,
+          "passed": true
+        },
+        {
+          "description": "Nominal label guard, exact 5/32 in in mm",
+          "input": {
+            "inches": "5/32"
+          },
+          "expected": 3.96875,
+          "actual": 3.96875,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
