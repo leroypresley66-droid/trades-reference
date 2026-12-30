@@ -222,6 +222,238 @@
           "passed": true
         }
       ],
+      "certificateScopeReview": {
+        "id": "nr233-072-cert22330-8-scope-20261230",
+        "roadmapId": "P2-S-05",
+        "accessedOn": "2026-12-30",
+        "verifiedOn": "2026-12-30",
+        "verificationStatus": "source-checked",
+        "fieldQuestion": "Can the .072 in NR-233 test certificate settle 184 vs 185 A at 100 ipm or supply a missing point for a 3G weld?",
+        "summary": "Neither test ran at 100 ipm. Keep both approximate currents with their own publication and CTWD. A repeated current or a shared trade name is insufficient to match the tests.",
+        "publisher": "Lincoln Electric",
+        "sources": [
+          {
+            "grade": "A",
+            "url": "https://qacd10.lincolnelectric.com/en-ZA/Products/innershieldnr233_fcaws?sku=ED031030",
+            "edition": "Undated South Africa page ED031030",
+            "section": "Conformance and Typical Operating Procedures, .072 in rows and note 1",
+            "scope": "Regional web lineage, one publication only. Use the detailed conformance rows for the two designations."
+          },
+          {
+            "grade": "A",
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/5b1a00933782415e98e56639deb63f45?v=405651b4#page=50",
+            "edition": "Innershield Electrodes Welding Guide C3.2400 issue 03/15",
+            "section": "Printed p. 50, Operating Guide, .072 in NR-233, DC−",
+            "scope": "Historical typical data. No specific job or position assigned to this block."
+          },
+          {
+            "grade": "A",
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/9da204cfbbee4eb4833b38fb12c574f0?v=3062c90c#page=1",
+            "edition": "Certificate 22330-8 dated 2023-03-03",
+            "section": "p. 1 of 1, Operating Settings, two Results columns",
+            "scope": "Reported coupon conditions only. AWS D1.8:2021 is the listed specification. No independent code, qualification or production claim."
+          },
+          {
+            "grade": "A",
+            "url": "https://ch-delivery.lincolnelectric.com/api/public/content/a4c2b4e9f4584d83aa27d8984ecc9c1f?v=32d162dd#page=3",
+            "edition": "True Energy NX-1.40 06/09",
+            "section": "pp. 2–3, traditional calculation and waveform comparison",
+            "scope": "Nominal arithmetic and limits only. No evidence that the certificate used this method."
+          }
+        ],
+        "access": "Public web table and linked original PDFs. Visual check of certificate p. 1 and guide p. 50 against extracted text. Link only. No signed sheet reproduced.",
+        "lead": {
+          "grade": "E",
+          "url": "https://www.weldingtipsandtricks.com/nr233-setup.html",
+          "section": "NR-233 setup, undated opening question",
+          "reported": "A contributor asks about a 1 in 3G test. No verified wire size or result. Both certificate plates are 3/4 in. Do not transfer conditions."
+        },
+        "applicability": {
+          "process": "FCAW-S",
+          "product": "Lincoln Innershield NR-233",
+          "nominalIn": 0.072,
+          "nominalMm": 1.8,
+          "polarity": "DCEN",
+          "externalGas": "Self-shielded",
+          "equipment": null,
+          "waveform": null,
+          "electricalStickout": null,
+          "arcLength": null
+        },
+        "publicationComparison": {
+          "webClasses": [
+            "A5.20 E71T-8-H8",
+            "A5.36 E71T8-A2-CS3-H8"
+          ],
+          "guideClasses": [
+            "E71T-8",
+            "E71T8-A2-CS3-H16"
+          ],
+          "webCtwdIn": "3/4–1 at 100 and 150 ipm, 1 at listed speeds ≥200 ipm by note 1",
+          "guideCtwdIn": "1 throughout .072 block",
+          "webAndGuideScope": "Base grade, thickness, position and travel for these particular rows unknown. Existing .072 groups preserve the web tuples. Only the first approximate current differs numerically in the five imperial tuples. No basis to infer a change date, equivalent lot, rounding correction or cause.",
+          "averagingEligible": false,
+          "reason": "Different published hydrogen designators and CTWD coverage. Approximate current points and coupon results are ineligible. Keep paired voltage bounds with their own conditions."
+        },
+        "certificate": {
+          "number": "22330-8",
+          "lot": "17832811",
+          "material": "ASTM A572 Grade 50",
+          "thicknessIn": 0.75,
+          "thicknessMm": 19,
+          "condition": "as welded",
+          "classificationOnCertificate": null,
+          "progression": null,
+          "depositionLbH": null,
+          "results": [
+            {
+              "result": "high",
+              "position": "3G",
+              "nominalV": 21,
+              "nominalA": 250,
+              "wfsIpm": 160,
+              "wfsCmMin": 406,
+              "travelIpm": 4.7,
+              "travelCmMin": 12,
+              "ctwdIn": 0.875,
+              "ctwdMm": 22,
+              "reportedAverageKJIn": 67.6,
+              "reportedAverageKJMm": 2.7,
+              "passes": 10,
+              "layers": 6,
+              "preheatC_F": [
+                135,
+                275
+              ],
+              "interpassC_F": [
+                230,
+                450
+              ]
+            },
+            {
+              "result": "low",
+              "position": "1G",
+              "nominalV": 22,
+              "nominalA": 320,
+              "wfsIpm": 220,
+              "wfsCmMin": 559,
+              "travelIpm": 13.9,
+              "travelCmMin": 35,
+              "ctwdIn": 0.875,
+              "ctwdMm": 22,
+              "reportedAverageKJIn": 30.4,
+              "reportedAverageKJMm": 1.2,
+              "passes": 17,
+              "layers": 6,
+              "preheatC_F": [
+                20,
+                70
+              ],
+              "interpassC_F": [
+                120,
+                250
+              ]
+            }
+          ]
+        },
+        "interpretation": "The 3G test at 250 A used 160 ipm, whereas the 250 A web row lists 150 ipm. The 1G test at 220 ipm used 7/8 in CTWD. Do not extend this to the web table or invent a 220 ipm web row. Do not assign either web or historical hydrogen suffix to the certificate by association.",
+        "units": "Published metric and inch entries retained as printed. Temperatures are [°C, °F] results, not limits. Electrical estimate uses s/in = 60 / travel in/min and kW = V × A / 1000. Use 25.4 mm per inch. Round only the displayed results.",
+        "limitations": "Nominal constant power at efficiency 1 is an arithmetic comparison. The reported averages remain independent. No measured waveform, actual pass energies, machine settings, duty, qualification or WPS acceptance inferred. Do not replace travel with wire feed.",
+        "checkMethod": "Extract guide p. 50 using pdftotext -layout and compare the first five operating rows to the web transcription. Calculate from the printed imperial inputs using decimal arithmetic. Compare the final three decimals against Welding → Arc Energy nominal mode. Unknown basis must return Unknown.",
+        "workedTests": [
+          {
+            "input": "Web .072 DCEN vs register in WFS order, A / V low / V high / ipm / lb per h",
+            "expected": "[[184, 17, 18, 100, 3.6], [250, 18, 19, 150, 5.4], [295, 20, 21, 200, 7.1], [330, 22, 23, 250, 8.9], [355, 23, 24, 300, 10.6]]",
+            "actual": "[[184, 17, 18, 100, 3.6], [250, 18, 19, 150, 5.4], [295, 20, 21, 200, 7.1], [330, 22, 23, 250, 8.9], [355, 23, 24, 300, 10.6]]",
+            "passed": true
+          },
+          {
+            "input": "Guide p.50 minus web .072, A / V low / V high / ipm / lb per h",
+            "expected": "[[1.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0]]",
+            "actual": "[[1.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0]]",
+            "passed": true
+          },
+          {
+            "input": "Guide p.50 A5.36 suffix vs web H8, same designation?",
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "input": "3G WFS and travel in/min × 2.54 rounded separately to whole cm/min",
+            "expected": "[406, 12]",
+            "actual": "[406, 12]",
+            "passed": true
+          },
+          {
+            "input": "3G reported kJ/in divided by 25.4 to one decimal kJ/mm",
+            "expected": "2.7",
+            "actual": "2.7",
+            "passed": true
+          },
+          {
+            "input": "3G exact WFS matches in five web rows",
+            "expected": "0",
+            "actual": "0",
+            "passed": true
+          },
+          {
+            "input": "3G seconds per inch × nominal kW, kJ/in, kJ/mm and signed kJ/in difference from printed average",
+            "expected": "['67.021', '2.639', '-0.579']",
+            "actual": "['67.021', '2.639', '-0.579']",
+            "passed": true
+          },
+          {
+            "input": "3G offline local calculator at efficiency 1, [width px, kJ/in, kJ/mm]",
+            "expected": "[[360, '67.021', '2.639'], [1366, '67.021', '2.639']]",
+            "actual": "[[360, '67.021', '2.639'], [1366, '67.021', '2.639']]",
+            "passed": true
+          },
+          {
+            "input": "1G WFS and travel in/min × 2.54 rounded separately to whole cm/min",
+            "expected": "[559, 35]",
+            "actual": "[559, 35]",
+            "passed": true
+          },
+          {
+            "input": "1G reported kJ/in divided by 25.4 to one decimal kJ/mm",
+            "expected": "1.2",
+            "actual": "1.2",
+            "passed": true
+          },
+          {
+            "input": "1G exact WFS matches in five web rows",
+            "expected": "0",
+            "actual": "0",
+            "passed": true
+          },
+          {
+            "input": "1G seconds per inch × nominal kW, kJ/in, kJ/mm and signed kJ/in difference from printed average",
+            "expected": "['30.388', '1.196', '-0.012']",
+            "actual": "['30.388', '1.196', '-0.012']",
+            "passed": true
+          },
+          {
+            "input": "1G offline local calculator at efficiency 1, [width px, kJ/in, kJ/mm]",
+            "expected": "[[360, '30.388', '1.196'], [1366, '30.388', '1.196']]",
+            "actual": "[[360, '30.388', '1.196'], [1366, '30.388', '1.196']]",
+            "passed": true
+          },
+          {
+            "input": "At 220 ipm does certificate CTWD equal the web note 1 dimension in inches?",
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          },
+          {
+            "input": "Can either certificate result establish the 100 ipm value?",
+            "expected": "False",
+            "actual": "False",
+            "passed": true
+          }
+        ],
+        "readiness": "Partial in main. Manufacturer paired settings shows the web row and split CTWD, without historical conflict or certificate scope. Integration can show a linked source comparison and separate nominal energy examples after independent review. Reject wrong diameter, 1 in plate equivalence, cross-position pairing and automatic transfer to Settings or a draft. No new operating points."
+      },
       "readiness": "Source-specific reference and integration handoff. Update the hard-coded NR-233 Field app tables to reflect the exact row CTWD. Keep differing source conditions visible and separate from any automatic WPS suggestion."
     },
     {
