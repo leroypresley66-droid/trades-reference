@@ -1,5 +1,13 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 30 · P2-S-12 · Tandem SAW travel time
+
+**v2.219 / cache 2219 candidate** · [Existing Hyundai handoff](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8223426794) `hyundai-s900sp-a2-4mm-x70-tandem-rev03`. Welding Settings → Find wire or electrodes → search `S-900SP A-2 4 mm`. At the two published speeds, how long does an equal-length seam on each side take?
+
+- Use the [Rev. 03 report, p. 7](https://www.hyundaiwelding.com/data/file/consumables/ttr/S-900SPXM-12K.pdf#page=7) and [15th edition catalog, printed p. 173](https://www.hyundaiwelding.com/data/file/download/product/Catalogue%20%28English%2015th%20Edition%29_eng.pdf#page=174). Both rendered tables checked. X70 15.9 mm, two poles per pass. Preserve the inside 800 A and outside 780 A AC trail values and earlier extraction history. Distinct test points only. No inferred AC power, WFS, position, rotary, duty or equipment settings.
+- For 1100 mm each side, 100 and 110 cm/min give 66 + 60 = 126 s. Test both units offline, reject incorrect pairs, changed evidence and invalid lengths, retain existing inputs and notes. Use `tests/tandem-travel.spec.cjs`. Original register commit c6aa4f0924b4c19ccabb91a2e9d1ab32c612763b, settings blob 16888110faa302940bf7f16776f0fa3350f9ce13.
+- RECOVERY · Reuse the staged branch. Review independently with exact-head CI before release. Coordinate with #252 (v2.218), reconcile version, cache, index and control files if main moves. Verify push CI, deployed files and offline workflows. Separate Washington Alloy conflict stays held. SuperGlaze 5356 shipped in #251 per [delivery evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8217084256).
+
 ## December 30 · P2-S-12 · Lincoln SuperGlaze 5356
 
 **v2.217 / cache 2217 candidate.** In Welding Settings → Find wire or electrodes, search `ER5356 3/64 DCEP argon`. For this exact product, which paired feed, voltage and approximate current did Lincoln publish, and how much wire feeds in 45 seconds?
