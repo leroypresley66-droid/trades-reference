@@ -96,10 +96,10 @@ details.formulaEntry{border-top:1px solid #8885}
 .codeCategory > summary > h3,details.codeLibraryGroup > summary > h4{display:inline;margin:0;font-size:1rem}
 .codeCategory > .codeLibraryGroup{margin-inline-start:.8rem}
 .codeCategory .codeLibraryEntry{padding-block:.35rem}
-.code-field-guide{overflow-wrap:anywhere}
-.code-field-guide > summary{cursor:pointer;padding:.65rem 0;font-weight:bold}
-.code-field-guide :is(ol,ul){padding-inline-start:1.45rem}
-.code-field-guide li{margin-block:.65rem}
+:is(.code-field-guide,.code-errata){overflow-wrap:anywhere}
+:is(.code-field-guide,.code-errata) > summary{cursor:pointer;padding:.65rem 0;font-weight:bold}
+:is(.code-field-guide,.code-errata) :is(ol,ul){padding-inline-start:1.45rem}
+:is(.code-field-guide,.code-errata) li{margin-block:.65rem}
 .codeCategory .codeLibraryEntry + .codeLibraryEntry{border-block-start:1px solid #a1a1aa}
 </style>
 <style>
@@ -168,7 +168,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.212</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.213</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -234,7 +234,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.212</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.213</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -818,7 +818,30 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
         </ul>
       </details>
     </div>
-    <div class="codeLibraryEntry" data-standard="ASME B31.3" data-archive="ASME B31.3"><p>B31.3 — Process piping (2020)</p></div>
+    <div class="codeLibraryEntry" data-standard="ASME B31.3" data-archive="ASME B31.3" data-keywords="errata correction corrections notice missing uncorrected impact testing 323.2.2(f) 323.2.2(b)(3) K304.1.2 equation 34b stress indices nickel B564 N02200 TP316Ti B7 bolting">
+      <p><strong>ASME B31.3-2020 · Process piping</strong><br><strong class="warn">Uncorrected historical scan.</strong> Two confirmed omissions affect impact testing and high-pressure design. Hold decisions on affected provisions until you check the controlled text and job requirements.</p>
+      <details class="code-errata" data-record="asme-b313-2020-reader-errata-integrity-20261229">
+        <summary>Check six ASME notices and the job edition</summary>
+        <p><strong>Missing from this scan</strong> · Use the printed page or the scan page shown below. The 554-page scan includes front matter.</p>
+        <ul>
+          <li><a data-notice="21-1996" href="https://cstools.asme.org/csconnect/Filedownload.cfm?thisfile=R0211996.pdf&amp;dir=&amp;46385.877581" target="_blank" rel="noopener noreferrer">21-1996 · Impact testing, 323.2.2(f) · p. 50 / scan 77</a> (2021-09-23)</li>
+          <li><a data-notice="21-2663" href="https://cstools.asme.org/csconnect/Filedownload.cfm?thisfile=R0212663.pdf&amp;dir=&amp;46385.877581" target="_blank" rel="noopener noreferrer">21-2663 · High-pressure design, K304.1.2 Eq. (34b) · p. 128 / scan 155</a> (2021-12-21)</li>
+        </ul>
+        <p><strong>Incorporation unknown</strong> · Check each applicable notice against your controlled 2020 copy.</p>
+        <ul>
+          <li><a data-notice="21-2330" href="https://cstools.asme.org/csconnect/Filedownload.cfm?thisfile=R212330.pdf&amp;dir=&amp;46385.877581" target="_blank" rel="noopener noreferrer">21-2330 · Table A-1 · B564 N02200</a> (2021-11-02)</li>
+          <li><a data-notice="23-1024" href="https://cstools.asme.org/csconnect/Filedownload.cfm?thisfile=R231024.pdf&amp;dir=&amp;46385.877581" target="_blank" rel="noopener noreferrer">23-1024 · Table A-1M · TP316Ti</a> (2023-05-02)</li>
+          <li><a data-notice="24-14" href="https://cstools.asme.org/csconnect/Filedownload.cfm?thisfile=R2414.pdf&amp;dir=&amp;46385.877581" target="_blank" rel="noopener noreferrer">24-14 · Stress indices · 323.2.2(b)(3)</a> (2024-04-04)</li>
+          <li><a data-notice="24-2601" href="https://cstools.asme.org/csconnect/Filedownload.cfm?thisfile=R24_2601.pdf&amp;dir=&amp;46385.877581" target="_blank" rel="noopener noreferrer">24-2601 · Table A-2 · B7 bolting</a> (2024-11-22)</li>
+        </ul>
+        <p>The 21-2330 index has a designation typo. Use the notice itself. Notice 24-14 includes 2020 but shows a marked 2018 sheet. Check the paragraph in the correct edition.</p>
+        <ol>
+          <li>Match the line and drawing to the contract, adopted edition and amendments. ASME issued this edition June 18, 2021. The publisher also lists 2024. Neither selects your job edition.</li>
+          <li>Record each applicable notice ID and date. Obtain the corrected text and retain the responsible authority’s disposition with the job records before relying on an affected provision.</li>
+        </ol>
+        <p>Checked Dec 29, 2026 · This checklist works offline. The scan, notice PDFs and <a href="https://cstools.asme.org/csconnect/CommitteePages.cfm?Committee=N10020400&amp;CommitteeErrata=yes" target="_blank" rel="noopener noreferrer">ASME errata index</a> require a connection. Keep authorized job copies available.</p>
+      </details>
+    </div>
     <div class="codeLibraryEntry" data-keywords="ASME B31.4 2025 2019 2022 withdrawal PHMSA external loads expansion flexibility Part 195 195.110 hazardous liquid pipeline design edition adoption field guide">
       <p><strong>B31.4 · External loads and editions</strong><br>For expansion and flexibility under 49 CFR §195.110(a), the reviewed federal reference is 2019. ASME lists 2025. Confirm coverage and the contract edition separately.</p>
       <details class="code-field-guide" data-record="asme-b314-195110-edition-screen">
@@ -916,7 +939,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
           <li>Retain the controlled code-basis decision before reviewing materials, welding qualification, examination, acceptance or testing requirements.</li>
         </ol>
         <p>Publisher history checked in the ASME B31.3-2020 foreword, p. xiv. No separately issued B31.6 edition; no job contract or jurisdiction selected.</p>
-        <ul><li><a href="https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.03.2020.pdf#page=15" target="_blank" rel="noopener noreferrer">ASME B31.3-2020 · foreword (historical context)</a></li></ul>
+        <ul><li><a href="https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b31.03.2020.pdf#page=15" target="_blank" rel="noopener noreferrer">ASME B31.3-2020 · foreword only (uncorrected historical scan)</a></li></ul>
       </details>
     </div>
     <div class="codeLibraryEntry" data-standard="ASME B31.7" data-reference-only data-keywords="1969 1971 historical nuclear power piping">
