@@ -2792,7 +2792,9 @@ function initFieldFinder(){
   pin.className='toolPin';
   pin.title='Favorite this tool';
   pins.set(t.id,pin);
-  summary.after(pin);
+  // Keep the rotary planner directly under its heading.
+  const planner=t.card.querySelector(':scope > #travelPlanner');
+  (planner || summary).after(pin);
  }
  for(const b of get('fieldShortcuts').querySelectorAll('[data-field-tab]')){
   const t=tools.find(t=>t.sec.id===b.dataset.fieldTab&&t.title.startsWith(b.dataset.fieldHeading));
