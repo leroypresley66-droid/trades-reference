@@ -3,11 +3,14 @@
   const query = byId('codeLibrarySearch');
   const browse = byId('codeLibraryBrowse');
   const groups = [...browse.querySelectorAll('.codeLibraryGroup')];
+  // A notice can look like a year (21-1996). Keep reviewed identifiers intact.
+  const notices = new Set([...browse.querySelectorAll('[data-notice]')].map(a => a.dataset.notice));
   const sections = 'i ii iii iv v vi vii viii ix x xi xii xiii'.split(' ');
   const filler = new Set('a an and are can cover covers do does find for give how i in information is look looking me of on please show tell the to up what where which about'.split(' '));
 
   function terms(value) {
     const normalized = value.toLowerCase()
+      .replace(/\b\d{2}-\d{1,4}\b/g, id => notices.has(id) ? 'erratum' + id.replace('-', '') : id)
       .replace(/\b(asme|bpvc)\s+(?:section\s+)?nine\b/g, '$1 section ix')
       .replace(/\b(asme|bpvc)\s+(\d+)\b/g, '$1 section $2')
       .replace(/\bsection\s+(\d+)\b/g, (whole, number) =>
@@ -30,12 +33,13 @@
       const title = node.querySelector('strong')?.textContent || node.querySelector('p').firstChild.textContent;
       const body = [...node.querySelector('p').childNodes].map(child => child.textContent).join(' ');
       const descriptor = node.dataset;
+      const ids = [...node.querySelectorAll('[data-notice]')].map(a => a.dataset.notice);
       const edition = codeEditions[descriptor.archive];
       const identifier = descriptor.standard || '';
       return {
         node, heading, identifier,
         title: new Set(terms(title)),
-        words: new Set(terms([heading, body, identifier, edition?.year, descriptor.edition, identifier && 'code pdf', node.dataset.keywords].join(' ')))
+        words: new Set(terms([heading, body, identifier, edition?.year, descriptor.edition, identifier && 'code pdf', node.dataset.keywords, ...ids].join(' ')))
       };
     });
   });
@@ -53,11 +57,11 @@
       .sort((a, b) => score(b) - score(a));
   }
 
-  function makeReader(doc, expanded) {
+  function makeReader(doc, expanded, uncorrected) {
     const reader = document.createElement('details');
     reader.className = 'code-reader';
     const heading = document.createElement('summary');
-    heading.textContent = 'Read ' + doc.title + ' · historical edition';
+    heading.textContent = 'Read ' + doc.title + (uncorrected ? ' · uncorrected historical scan' : ' · historical edition');
     reader.append(heading);
     reader.open = expanded;
     reader.addEventListener('toggle', () => {
@@ -89,7 +93,7 @@
       pdf.href = doc.fullPdf || base + doc.file;
       pdf.target = '_blank';
       pdf.rel = 'noopener noreferrer';
-      pdf.textContent = 'Original PDF · ' + doc.title;
+      pdf.textContent = (uncorrected ? 'Uncorrected base PDF · ' : 'Original PDF · ') + doc.title;
       reader.append(jumps, controls, status, retry, view, pdf);
       let current = doc.start || 1;
       function show(page) {
@@ -132,8 +136,9 @@
     if (!entry.identifier || entry.node.hasAttribute('data-reference-only')) return;
     const info = entry.node.dataset;
     const doc = codeEditions[info.archive];
-    const years = search.match(/\b(?:19|20)\d{2}\b/g) || [];
+    const errata = entry.node.querySelector(':scope > .code-errata');
     const words = terms(search);
+    const years = words.filter(word => /^(?:19|20)\d{2}$/.test(word));
     const designator = terms(entry.identifier).filter(w => !['asme', 'bpvc', 'aws', 'api', 'nfpa', 'cfr'].includes(w));
     const exact = first && (designator.length > 0 && designator.every(w => words.includes(w)) ||
       (entry.identifier === 'NFPA 70' && words.includes('nec')));
@@ -144,10 +149,10 @@
         pdfLink.href = doc.fullPdf;
         pdfLink.target = '_blank';
         pdfLink.rel = 'noopener noreferrer';
-        pdfLink.textContent = 'Open complete PDF · ' + doc.title + ' · ' + doc.sizeMb + ' MB';
+        pdfLink.textContent = (errata ? 'Open uncorrected base PDF · ' : 'Open complete PDF · ') + doc.title + ' · ' + doc.sizeMb + ' MB';
         container.append(pdfLink);
       }
-      container.append(makeReader(doc, exact));
+      container.append(makeReader(doc, exact, !!errata));
     }
 
     if (info.onlinePdf && (!years.length || years.includes(info.edition))) {
@@ -195,7 +200,7 @@
     label.textContent = entry.heading;
     result.append(label, entry.node.querySelector('p').cloneNode(true));
     // Keep search and browse independent. A field guide has no archive of its own.
-    const guide = entry.node.querySelector(':scope > .code-field-guide');
+    const guide = entry.node.querySelector(':scope > .code-field-guide, :scope > .code-errata');
     if (guide) {
       const copy = guide.cloneNode(true);
       copy.open = first;
