@@ -61000,6 +61000,311 @@
       ],
       "independentCheck": "49/49 executed Python Fraction/text extraction and position-scoped documentary lookup checks against independent visual transcription; no production app test.",
       "integrationReview20261229": "Generated download SHA256 ba40bd1245d4f240081f2e44e4b7d8f7f0420b329f2bbd8e67e56c0906503fdb differs from research capture. Both pages reviewed again. All nine intervals and the absent V-up/OH cell confirmed against unchanged Feb 2026 catalog p71. One product family, no extra publication weight."
+    },
+    {
+      "id": "washington-alloy-usa6010-3-32-dcep-flat-201010-web",
+      "roadmapId": "P2-S-12",
+      "type": "SMAW position-specific current comparison with unresolved product-page conflict",
+      "sourceUrl": "https://washingtonalloy.com/wp-content/uploads/2020/12/6010.pdf#page=1",
+      "edition": "U.S. Alloy Co. dba Washington Alloy, USA 6010 Coated Electrode, footer 10-2010 DC. Product page undated. AWS and ASME editions unspecified.",
+      "section": "PDF p. 1 of 1, Typical Welding Procedures, DCEP, 3/32 in row, and Specifications. Web, Available Sizes and Recommended Current (DC+), first size column.",
+      "accessedOn": "2026-12-30",
+      "verifiedOn": "2026-12-30",
+      "verificationStatus": "source-checked",
+      "fieldQuestion": "Can a 3/32 in E6010 flat current chart select a pipe hot-pass current, and do the two Washington Alloy sources agree?",
+      "manufacturer": "Washington Alloy",
+      "product": "USA 6010",
+      "classification": "E6010",
+      "process": "SMAW",
+      "materialFamily": "Carbon steel electrode classification. Test base metal and thickness unspecified.",
+      "diameterIn": "3/32",
+      "polarity": "DCEP",
+      "gas": null,
+      "flux": null,
+      "units": "Nominal diameter and web rod length in inches. Current A, voltage V. Converted diameter in mm is arithmetic only.",
+      "applicability": "USA 6010, not 6010P. Coated stick electrode, no separately specified gas or external flux. DC+ means electrode positive. Flat current must remain distinct from the web V & O row. No horizontal current, progression-specific range, pass, equipment, arc length, extension, WFS, travel, deposition or duty data for this comparison.",
+      "sourcesReviewed": [
+        {
+          "key": "wa-usa6010-201010",
+          "grade": "A",
+          "url": "https://washingtonalloy.com/wp-content/uploads/2020/12/6010.pdf#page=1",
+          "mirror": "https://www.washingtonalloy.com/wp-content/uploads/2020/12/6010.pdf#page=1",
+          "sha256": "fed0c45e53925053d4024e7ad259a356a2dcec34d20689b917eb538c8e7bdaba",
+          "access": "Rendered single page and extracted PDF text. Bare and www copies byte-identical. One publication. Flat current and voltage are independent ranges, no paired points."
+        },
+        {
+          "key": "wa-e6010-undated",
+          "grade": "A",
+          "url": "https://www.washingtonalloy.com/e6010-3/",
+          "access": "Read original HTML table and checked its first size column. Page links directly to USA 6010 PDF but names only E6010. Relative revision order, exact stock equivalence and common test conditions unconfirmed."
+        },
+        {
+          "key": "wa-6010p-200807",
+          "grade": "A",
+          "url": "https://www.washingtonalloy.com/wp-content/uploads/2020/12/6010-sp.pdf#page=1",
+          "access": "USA 6010P, 7-2008 DC, p. 1 Typical Welding Procedures. The 3/32 in flat DCEP 40–75 A row is a different product despite matching E6010. Exclusion control only."
+        }
+      ],
+      "publishedRanges": [
+        {
+          "sourceKey": "wa-usa6010-201010",
+          "position": "Flat",
+          "currentA": [
+            50,
+            70
+          ],
+          "voltageV": [
+            25,
+            30
+          ]
+        },
+        {
+          "sourceKey": "wa-e6010-undated",
+          "position": "Flat",
+          "sourceLabel": "Amps F",
+          "lengthIn": 14,
+          "currentA": [
+            60,
+            85
+          ],
+          "voltageV": null
+        },
+        {
+          "sourceKey": "wa-e6010-undated",
+          "position": "Vertical and overhead",
+          "sourceLabel": "V & O",
+          "lengthIn": 14,
+          "currentA": [
+            50,
+            70
+          ],
+          "voltageV": null
+        }
+      ],
+      "comparison": {
+        "parameter": "currentA",
+        "position": "Flat",
+        "conflict": true,
+        "sourceCount": 2,
+        "intersectionA": [
+          60,
+          70
+        ],
+        "averageEligible": false,
+        "calculatedAverageA": null,
+        "arithmeticCheckOnly": {
+          "lowSumA": 110,
+          "highSumA": 155,
+          "divisor": 2,
+          "resultA": [
+            55,
+            77.5
+          ]
+        },
+        "reason": "Distinct tables disagree. Do not infer the newer or governing range. Hold the illustrative two-source mean until exact product and conditions are confirmed. Do not count the mirror, V & O row, USA 6010P or field data. Voltage has one source."
+      },
+      "communityLead": {
+        "grade": "E",
+        "url": "https://www.reddit.com/r/Welding/comments/skqbkl/",
+        "section": "r/Welding, 3/32 in E6010 pipe hot-pass question, indexed excerpt only. Direct thread unavailable, exact date unknown.",
+        "report": "A contributor recalled 55–65 A for roots. No confirmed product, polarity, pass equivalence or test setup. The overlap check is arithmetic only. It cannot establish a hot-pass setting."
+      },
+      "limitations": "Link to originals only. No reproduction rights assumed. Typical values are not qualified limits or a WPS. No pipe hot-pass recommendation, automatic defaults, energy calculation from paired endpoints, or inferred qualification.",
+      "readiness": "Missing in v2.217 offline index. Handoff for documentary conflict display in Wire & Electrode Index and Welding Settings after source review. Show position and publication separately. Reject 6010P, other brands, DCEN, AC, horizontal, pass-specific and unmatched size requests. Obtain manufacturer confirmation before consolidating.",
+      "workedTests": [
+        {
+          "description": "Web first diameter and length, in",
+          "input": "First numeric column",
+          "expected": [
+            "3/32",
+            "14"
+          ],
+          "actual": [
+            "3/32",
+            "14"
+          ],
+          "passed": true
+        },
+        {
+          "description": "DCEP flat, A and separate V",
+          "input": "USA 6010 p.1",
+          "expected": [
+            [
+              50,
+              70
+            ],
+            [
+              25,
+              30
+            ]
+          ],
+          "actual": [
+            [
+              50,
+              70
+            ],
+            [
+              25,
+              30
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "description": "DC+ F and V & O, A",
+          "input": "Web 3/32",
+          "expected": [
+            [
+              60,
+              85
+            ],
+            [
+              50,
+              70
+            ]
+          ],
+          "actual": [
+            [
+              60,
+              85
+            ],
+            [
+              50,
+              70
+            ]
+          ],
+          "passed": true
+        },
+        {
+          "description": "Sheet mirror identical",
+          "input": "www vs bare domain",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "description": "Nominal diameter in mm",
+          "input": "3/32 in times 25.4",
+          "expected": 2.38125,
+          "actual": 2.38125,
+          "passed": true
+        },
+        {
+          "description": "Flat source intersection in A",
+          "input": [
+            [
+              50,
+              70
+            ],
+            [
+              60,
+              85
+            ]
+          ],
+          "expected": [
+            60,
+            70
+          ],
+          "actual": [
+            60,
+            70
+          ],
+          "passed": true
+        },
+        {
+          "description": "Two-source arithmetic only, held pending comparability, A",
+          "input": [
+            [
+              50,
+              70
+            ],
+            [
+              60,
+              85
+            ]
+          ],
+          "expected": [
+            55,
+            77.5
+          ],
+          "actual": [
+            55,
+            77.5
+          ],
+          "passed": true
+        },
+        {
+          "description": "Flat membership, PDF then web",
+          "input": {
+            "A": 55
+          },
+          "expected": [
+            true,
+            false
+          ],
+          "actual": [
+            true,
+            false
+          ],
+          "passed": true
+        },
+        {
+          "description": "Flat membership, PDF then web",
+          "input": {
+            "A": 65
+          },
+          "expected": [
+            true,
+            true
+          ],
+          "actual": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "description": "Flat membership, PDF then web",
+          "input": {
+            "A": 75
+          },
+          "expected": [
+            false,
+            true
+          ],
+          "actual": [
+            false,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "description": "Separate 6010P sheet flat A",
+          "input": "Reject different product",
+          "expected": [
+            40,
+            75
+          ],
+          "actual": [
+            40,
+            75
+          ],
+          "passed": true
+        },
+        {
+          "description": "Lead only, root interval is not a hot-pass table",
+          "input": "55-65 A intersect common flat interval",
+          "expected": [
+            60,
+            65
+          ],
+          "actual": [
+            60,
+            65
+          ],
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
