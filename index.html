@@ -164,11 +164,27 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 .weldQuickStep{margin:.9rem 0 .4rem;font-size:1rem;font-weight:750}
 #weldQuickStatus{margin:.4rem 0;padding:.55rem;border-inline-start:3px solid #16827b;overflow-wrap:anywhere}
 
-</style></head>
+</style><style>
+#procedureLibrary .plCard{border:1px solid var(--line,#888);border-radius:8px;margin:8px 0;padding:10px}
+#procedureLibrary .plCard summary{font-size:1rem;font-weight:700}
+#procedureLibrary .plBadges{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#procedureLibrary .plBadge{border:1px solid currentColor;border-radius:5px;padding:3px 6px;font-size:.76rem}
+#procedureLibrary .plCheck{display:flex;align-items:center;gap:8px;margin:8px 0}
+#procedureLibrary .plCheck input{width:auto;min-height:initial}
+#procedureLibrary .plLink{display:block;overflow-wrap:anywhere;margin:8px 0}
+#procedureLibrary .plPhoto{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}
+#procedureLibrary .plFacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px;margin:8px 0;font-size:.85rem}
+#procedureLibrary .plFacts dt{font-weight:700;overflow-wrap:anywhere}
+#procedureLibrary .plFacts dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#procedureLibrary .plCompareGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#procedureLibrary .plCompareCard{border:1px solid currentColor;padding:8px;border-radius:8px;min-width:0;overflow-wrap:anywhere}
+@media(max-width:520px){#procedureLibrary .plCompareGrid{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.212</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.213</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -234,7 +250,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.212</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.213</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -345,7 +361,15 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 3/8 | .045 | 330–375 | 165–175 | 17–18</pre><p>Do not use these self-shielded values without exact consumable verification. Miller screenshot does not recommend self-shielded at 1/2 or 5/8 in; not a universal process prohibition.</p></details>
 </section>
 
-<section id="procedures" class="hidden"><div class="card" data-tool-key="procedures:0"><h2>Quick WPS draft</h2><p id="pg_jointContext" class="small"></p><p class="small">Start with the base metal and joint. Add only the passes you need.</p><p class="small">Choose what you are welding, enter each pass, then build your draft. Approval is required before code work.</p><details class="pgGroup" id="testDraftPanel"><summary>Draft from a UA test packet or custom row</summary>
+<section id="procedures" class="hidden"><div class="card" id="procedureLibrary" data-tool-key="procedure-library">
+<h2>WPS &amp; PQR Reference Library</h2>
+<p class="small">Shared historical references for everyone. A source match is not an approved job WPS. Supplied PDFs and form images work offline after the app updates. External originals require internet.</p>
+<label>Search procedures<input id="plSearch" type="search" placeholder="A36, E7018, 6G, WPS number"></label>
+<div class="grid"><label>Process<select id="plProcess"><option value="">All processes</option></select></label><label>Material<select id="plMaterial"><option value="">All materials</option></select></label><label>Reference thickness (in)<input id="plThickness" type="number" min="0" step="any" placeholder="Any"></label><label>Document type<select id="plKind"><option value="">All documents</option></select></label></div>
+<p class="small">Thickness filters stated source WPS ranges or exact coupon thickness only. Missing dimensions do not match.</p>
+<details><summary>More filters</summary><div class="grid"><label>Code reference<select id="plCode"><option value="">All codes</option></select></label><label>Position<select id="plPosition"><option value="">All positions</option></select></label></div></details>
+<button type="button" id="plClear">Clear filters</button><p class="small" id="plStatus" role="status">Loading shared references…</p><p id="plCount"></p>
+<div id="plCompare"></div><div id="plResults"></div></div><div class="card" data-tool-key="procedures:0"><h2>Quick WPS draft</h2><p id="pg_jointContext" class="small"></p><p class="small">Start with the base metal and joint. Add only the passes you need.</p><p class="small">Choose what you are welding, enter each pass, then build your draft. Approval is required before code work.</p><details class="pgGroup" id="testDraftPanel"><summary>Draft from a UA test packet or custom row</summary>
 <div id="testDraftForm"><div class="grid"><label>Coupon base metal<select id="packetMetal"><option value="">All base metals</option></select></label><label>Test process<select id="packetProcess"><option value="">All processes</option></select></label></div><small id="packetMatches" role="status"></small><label>Test or custom procedure<select id="testDraftChoice"><option value="">Select a test…</option></select></label>
 <div id="testDraftFields" hidden></div>
 <div id="testDraftHandoffGroup" hidden><label>TIG-to-fill handoff<select id="testDraftHandoff"><option value="">Partial TIG fill to confirm</option><option value="after-hot">Switch after the TIG hot pass</option><option value="after-partial">Switch after partial TIG fill</option></select></label></div>
@@ -2776,6 +2800,7 @@ pgScheduleOptions();
 <script src="./scale-speed.js"></script>
 <script src="./resume-task.js"></script>
 <script src="./procedure-quick.js"></script>
+<script src="./procedure-library.js"></script>
 <script src="./rotary-pass-log.js"></script>
 <script src="./active-job.js"></script>
 <script src="./spool-material-pull.js"></script>
