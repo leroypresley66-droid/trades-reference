@@ -1,0 +1,47 @@
+const {test,expect}=require('@playwright/test');
+const {records}=require('../knowledge/settings.json');
+const record=records.find(r=>r.id==='lincoln-l56-960-332-saw-cert-20250227');
+test('L-56 SAW certificate reference and manual arc energy remain separate offline',async({page,context})=>{
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('/index.html');
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const notes=[{text:'Preserve prior 14 3/8 in spool note'}];
+  await page.evaluate(value=>localStorage.setItem('notes',JSON.stringify(value)),notes);
+  const saved=()=>page.evaluate(()=>Object.fromEntries(['notes','jobFolders','welds','procedures'].map(k=>[k,localStorage.getItem(k)])));
+  const before=await saved();
+  await context.setOffline(true);
+  expect((await page.reload()).fromServiceWorker()).toBe(true);
+  await page.locator('#fieldNav [data-screen=toolDirectory]').click();
+  await page.locator('#tabs [data-tab=welding]').click();
+  const heat=page.locator('#heatResult').locator('xpath=ancestor::details[1]');
+  await heat.locator(':scope > summary').click();
+  const card=page.locator('#sawL56HeatExamples');
+  const existing=page.locator('#sawHeatExamples');
+  const inputs=async()=>Promise.all(['v','a','s','e'].map(k=>page.locator('#'+k).inputValue()));
+  const run=async(v,a,s,e)=>{for(const [k,x] of Object.entries({v,a,s,e}))await page.locator('#'+k).fill(String(x));await page.locator('button[onclick="heat()"]').click();};
+  await run(25,200,10,1);const entered=await inputs();
+  await card.locator('summary').click();
+  expect(await inputs()).toEqual(entered);
+  await expect(page.locator('#heatResult')).toHaveText('30.000');
+  await expect(card).toContainText('DCEP, 1G, 1 in nominal ASTM A36');
+  await expect(card).toContainText('Arc configuration and wire count are not stated');
+  await expect(card).toContainText('Neither suffix is printed for the 2025 certificate lot');
+  await expect(card).toContainText('Do not mix columns, average or interpolate');
+  await expect(card.locator('input,select,button')).toHaveCount(0);
+  const links=[record.sourceUrl,record.publicationEvidence[1].sourceUrl,record.classificationProvenanceReview.publication.sourceUrl];
+  expect(await card.locator('a').evaluateAll(a=>a.map(x=>x.href))).toEqual(links);
+  for(const [i,key,expected] of [[0,'high','74.769'],[1,'low','35.438']]){
+    const r=record.operatingPoints[i];const row=card.locator('[data-certificate-row='+key+']');
+    const text=await row.innerText();for(const t of [r.nominalVoltageV+' V',r.nominalCurrentA+' A',r.travelInMin+' in/min travel',r.wireFeedInMin+' in/min wire feed',r.ctwdIn+' in CTWD',r.reportedAverageHeatInputKjIn+' kJ/in'])expect(text).toContain(t);
+    await run(r.nominalVoltageV,r.nominalCurrentA,r.travelInMin,1);
+    await expect(page.locator('#heatResult')).toHaveText(expected);
+  }
+  await run(36,450,0,1);await expect(page.locator('#heatResult')).toContainText('positive');
+  await run(36,450,13,1.01);await expect(page.locator('#heatResult')).toContainText('at most 1');
+  await existing.locator('summary').click();
+  await expect(existing).toContainText('L-61 (3/32 in)');
+  await expect(existing).toContainText('750 A');
+  await expect(existing).not.toContainText('56320-5');
+  expect(await saved()).toEqual(before);
+  expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+});

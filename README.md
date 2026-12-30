@@ -1,4 +1,7 @@
 # Trades Reference Assistant v2
+
+Use Home to resume a job, log a weld pass or start a fabrication calculation. In Tools, search for welding, pipefitting and fabrication, welding procedures, automation, material calculators, formulas, codes or job records. Surface speed, torque and shaft power are in Pipefitting & Fabrication. The material shortcuts open the same calculators as Formulas & Reference.
+
 Extract the ZIP. For Android installation, publish all files together on an HTTPS static web host. Open the hosted index.html in Chrome, then menu > Add to Home screen / Install app. Open once online before using offline. For desktop local testing run python -m http.server 8000 in this folder and open http://localhost:8000. Opening index.html directly may work but does not enable service-worker installation.
 Records stay in browser storage, not in ChatGPT. Export JSON backups from My Notes regularly. Restore replaces records. Keep the same hosting origin for future updates. Existing file-based records do not automatically migrate to HTTPS. No code text or qualified welding settings are supplied. Calculations are reference only; verify governing WPS, codes and specifications.
 
