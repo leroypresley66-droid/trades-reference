@@ -198,6 +198,80 @@ const consumableIndex = (() => {
     limits:'No procedure point for .072 in. The 3/32 and 1/8 in rows exceed the sheet’s general gas flow and lack matching packaging. Both are held. Do not substitute .045 in for 3/64 in or use the separate historical 208 A fillet example.'
   }];
 
+  // Each pass has a single travel speed shared by its simultaneous electrodes.
+  // Bind the review to the complete record, including pole order and source conflicts.
+  const tandemProfiles = [{
+    id:'hyundai-s900sp-a2-4mm-x70-tandem-rev03',
+    digest:'9892d6db761273f53abc203b2b41bcee137bd77715c6cc1e31081d93efc0dc45',
+    report:'Rev. 03 · Welding Conditions, p. 7',
+    catalog:'English 15th edition · Typical Welding Parameters, p. 173',
+    context:'API 5L X70 · 15.9 mm double-V test · room temperature preheat',
+    aliases:['Hyundai','Welding','EA2','F9A2-EA2-G','X70','API','5L']
+  }];
+
+  function appendPassTime(panel, passes) {
+    const length=element('input','');
+    length.type='text';
+    length.inputMode='decimal';
+    length.autocomplete='off';
+    const label=element('label','Seam length on each side');
+    label.append(length);
+    const units=element('select','');
+    units.append(new Option('Millimetres','mm'),new Option('Inches','in'));
+    const unitLabel=element('label','Length unit');
+    unitLabel.append(units);
+    const fields=element('div','');
+    fields.className='grid';
+    fields.append(label,unitLabel);
+    const output=element('output','');
+    output.setAttribute('aria-live','polite');
+    const show=n=>n<0.01?'<0.01 s':Number(n.toFixed(2))+' s';
+    function calculate(){
+      const raw=length.value.trim();
+      const mm=Number(raw)*(units.value==='in'?25.4:1);
+      const times=passes.map(p=>mm*6/p.travelCmMin);
+      const total=times.reduce((a,b)=>a+b,0);
+      if(!raw){output.textContent='';return;}
+      if(!/^(?:\d+\.?\d*|\.\d+)$/.test(raw) || !Number.isFinite(total) || times.some(t=>t<=0)){
+        output.textContent='Use a positive decimal length in the selected unit.';
+        return;
+      }
+      output.textContent='Calculated travel only · '+passes.map((p,i)=>p.side+' '+show(times[i])).join(' + ')+
+        ' · total '+show(total);
+    }
+    length.addEventListener('input',calculate);
+    units.addEventListener('change',()=>{length.value='';calculate();length.focus();});
+    panel.append(element('h4','How long for both sides?'),fields,output,
+      element('p','Both wires move together. Count each side once. Seconds per side = length in mm × 6 ÷ speed in cm/min. Total uses unrounded times. Excludes starts, stops, handling and setup.'));
+  }
+
+  async function addTandemTest(records,profile){
+    const found=records.filter(r=>r?.id===profile.id);
+    if(found.length!==1 || !globalThis.crypto?.subtle)return;
+    const record=found[0];
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(record))));
+    if(Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest)return;
+    const pair=record.consumable, passes=record.passConditions;
+    const pole=p=>p.polarity+' · '+p.currentA+' A / '+p.voltageV+' V';
+    const panel=addEntry(record.manufacturer+' · '+pair.flux+' × '+pair.electrode+' · '+pair.diameterMm.toFixed(1)+' mm tandem '+record.process+' · Travel time',
+      'Published test only · '+profile.context+'. '+record.classification+'. Follow the approved WPS. No equipment settings are changed.',
+      '',['Pass','Lead','Trail','Travel'],passes.map(p=>[p.passNumber+' · '+p.side,pole(p.lead),pole(p.trail),p.travelCmMin+' cm/min']),record.sourceUrl);
+    panel.dataset.recordId=record.id;
+    panel.querySelectorAll('tbody tr').forEach((tr,i)=>tr.dataset.sourceRowId=record.id+':'+passes[i].side);
+    const report=panel.querySelector('a');
+    report.textContent=profile.report;
+    const catalog=sourceLink(record.publicationEvidence[1].url);
+    catalog.textContent=profile.catalog;
+    appendPassTime(panel,passes);
+    panel.append(element('p','Stick-out in both passes · lead '+passes[0].lead.stickOutMm+' mm, trail '+passes[0].trail.stickOutMm+' mm. Both source tables confirm the trailing currents shown. Earlier text extraction mixed the two sides.'),
+      element('p','Separate test points. Position, CTWD, wire feed, deposition and AC power unknown. No averaging, heat input, duty cycle, rotary settings or qualification inferred. Source documents require a connection.'),
+      report,element('br',''),catalog);
+    const terms=[...profile.aliases,pair.flux,pair.electrode,record.process,'tandem','submerged','arc','travel','time','flux','wire'].map(normalize);
+    const match=electrodeSizeMatcher({diameterIn:null,nominalDiameterMm:pair.diameterMm},['AC','DCEP'],terms);
+    // Discover the complete pair. No per-pole selection or cross-pass combinations.
+    entries.at(-1).matches=(raw,token,next,prev)=>raw==='dc+' || match(raw,token,next,prev);
+  }
+
   async function addWirePoints(records,profile) {
     const found=records.filter(r=>r?.id===profile.id);
     if (found.length!==1 || !globalThis.crypto?.subtle) return;
@@ -1933,6 +2007,7 @@ const consumableIndex = (() => {
       }
     }
     await Promise.all([
+      ...tandemProfiles.map(profile=>addTandemTest(records,profile)),
       ...stickEvidence.map(profile=>addStickEvidence(records,profile)),
       ...wirePointProfiles.map(profile=>addWirePoints(records,profile))
     ]);

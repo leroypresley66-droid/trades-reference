@@ -14,7 +14,7 @@ test('Select 70C-6 shared exact rows, reverse candidates, context guard and save
  test.setTimeout(120000);
  await page.setViewportSize({width:360,height:800});
  await page.goto('/index.html');
- await expect(page.locator('#consumableCount')).toHaveText('58 matching charts');
+ await expect(page.locator('#consumableCount')).toHaveText('59 matching charts');
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
  await page.evaluate(()=>localStorage.setItem('notes',JSON.stringify([{text:'Existing spool note'}])));
  await open(page);
@@ -94,7 +94,7 @@ for(const bad of ['point','source','gas','mode','flow','historical']){
    await route.fulfill({response,json:doc});
   });
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('57 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('58 matching charts');
   await open(page); await query(page).fill('Select 70C-6');
   await expect(card(page)).toHaveCount(0);
  });
