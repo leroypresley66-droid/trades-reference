@@ -12,7 +12,7 @@ const wireCharts = (() => {
     source:'https://www.hobartbrothers.com/wp-content/uploads/hobart-catalog/datasheets/Fabcor86R.pdf#page=2'};
   const selectHyn={product:'Select-Arc Select 71T-HYN',process:'FCAW-G',dia:.045,gas:'c25',source:'https://select-arc.com/products/select-71t-hyn/'};
   const select717={product:'Select-Arc Select 717',process:'FCAW-G',dia:.045,gas:'c10',source:'https://select-arc.com/products/select-717/'};
-  const select70={product:'Select-Arc Select 70C-6',process:'MCAW',dia:.045,gas:'c25',flat:true,source:'https://select-arc.com/products/select-70c-6/'};
+  const select70={product:'Select-Arc Select 70C-6',process:'MCAW',dia:.045,gas:'c25',flat:true,exactReference:true,source:'https://select-arc.com/wp-content/uploads/documents/Select%2070C-6_Datasheet_1-17-2025_Select-Arc.pdf#page=2'};
   const short='all positions · ½–⅝ in CTWD',flatShort='flat/horizontal · ½–⅝ in CTWD',flatLong='flat/horizontal · ⅝–¾ in CTWD';
   const ns115=processExamples.find(example=>example.id==='ns115cf');
   const ultraAmps=[125,150,165,190,205,225,245,265,280];
@@ -56,6 +56,12 @@ function lookupWireRows(rows,feed,volts) {
   return {amps:lo===hi?lo[1]:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV&&volts<=maxV,
     rate:lo.length>4?blend(4):null,interpolated:lo!==hi,lowFeed:lo[0],highFeed:hi[0]};
 }
+function lookupChartRows(chart,feed,volts) {
+  const point=lookupWireRows(chart.rows,feed,volts);
+  // The Select family contains documentary starting points, not validated interpolation.
+  if(chart.exactReference && point.interpolated)return {exactOnly:true};
+  return point;
+}
 function matchesWireSetup(chart,x) {
   const key=text=>text.toUpperCase().replace(/[^A-Z0-9]/g,'');
   const classification={GMAW:/^(ER)?70S6$/,MCAW:/^(E)?70C6M(H[48])?$/,'FCAW-G':/^(E)?71T1(CM|M|C)?(H[48])?$/};
@@ -73,13 +79,15 @@ function rotaryWireChart(out,x,chart) {
     line('The entered setup differs from this chart. Match the wire, gas, process, position and polarity or select another chart.');return;
   }
   if(!x.wfs || !x.volts){line('Enter positive arc voltage and wire feed.');return;}
-  const point=lookupWireRows(chart.rows,x.wfs,x.volts);
+  const point=lookupChartRows(chart,x.wfs,x.volts);
+  if(point.exactOnly){line('No exact published point at this wire feed; interpolation held. Enter measured travel or use a verified source.');return;}
   if(point.range){line('Chart coverage: '+point.range.join('–')+' IPM.');return;}
   line((point.interpolated?'Interpolated chart comparison':'Published chart point')+' at '+x.wfs+' IPM: '+point.amps+' A, '+
     [...new Set([point.minV,point.maxV].map(v=>+v.toFixed(2)))].join('–')+' V'+
     (point.rate==null?'.':', '+Number(point.rate.toFixed(2))+' lb/hr '+(chart.melt?'melt-off.':'deposited.')));
   if(!point.comparable){line('Entered voltage is outside the reference at this wire feed. Travel from this chart is unavailable.');return;}
   if(chart.example){publishedTravel.calculate(out,x,chart.example);return;}
+  if(chart.exactReference)line('Manufacturer reference only; travel is supported only by your independently measured deposited metal rate and area, not by this chart.');
   if(point.rate==null && !(x.depositionRate>0)){line('Enter your measured deposited metal rate (lb/hr) and deposited pass area to estimate travel.');return;}
   if(!(x.modelArea>0)){line('Enter the deposited area of this pass under Bead estimate assumptions to calculate travel.');return;}
   if(chart.melt && !(x.modelFactor>0 && x.modelFactor<=1)){line('Enter the measured deposited fraction of the solid wire (greater than 0 and up to 1) under Bead estimate assumptions.');return;}

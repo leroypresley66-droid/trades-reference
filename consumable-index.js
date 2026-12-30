@@ -3,11 +3,26 @@ const consumableIndex = (() => {
   const search = $('consumableQuery');
   const results = $('consumableResults');
   const families = {GMAW: 'ER70S-6', 'FCAW-G': 'E71T-1', MCAW: 'E70C-6M'};
-  const reviewedRods = new Set([
-    'lincoln-techrod-308-308l-16-smaw-202508',
-    'lincoln-techrod-316-316l-16-smaw-202508'
+  // Exact product manifests for two existing covered-electrode records. The range
+  // evidence stays in the register; verified rows drive one reusable family-card adapter.
+  const reviewedRods = new Map([
+    ['lincoln-techrod-308-308l-16-smaw-202508', {
+      product:'Lincoln Electric Tech-Rod 308/308L-16', classes:['E308-16','E308L-16'],
+      grades:['302','304','304L'], settingsMaterial:'Stainless steel 304/304L', sheet:'C14.10.112',
+      sheetUrl:'https://ch-delivery.lincolnelectric.com/api/public/content/47ad80ca660543058a6387ee6d0d866e?v=a5963e22#page=1',
+      catalogUrl:'https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=257',
+      page:'F-2', leaf:257
+    }],
+    ['lincoln-techrod-316-316l-16-smaw-202508', {
+      product:'Lincoln Electric Tech-Rod 316/316L-16', classes:['E316-16','E316L-16'],
+      grades:['316','316L'], settingsMaterial:'Stainless steel 316/316L', sheet:'C14.10.110',
+      sheetUrl:'https://ch-delivery.lincolnelectric.com/api/public/content/10c7170642a84b5daf9dbefb844754c0?v=6ca6ba80#page=1',
+      catalogUrl:'https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=8b8b9e0c#page=266',
+      page:'F-11', leaf:266
+    }]
   ]);
-  const rods = [];
+  const reviewedRodSizes = [[.09375,2.4,40,70],[.125,3.2,60,100],[.15625,4,90,140],[.1875,4.8,120,185]];
+  const rodReferences = new Map();
   const entries = [];
   const pairedWireReferences = new Map();
   const normalize = text => text.toLowerCase().replaceAll('₂', '2').replace(/[^a-z0-9]/g, '');
@@ -57,7 +72,10 @@ const consumableIndex = (() => {
     return panel;
   }
 
-  for (const chart of Object.values(wireCharts)) {
+  for (const [key,chart] of Object.entries(wireCharts)) {
+    // These two legacy calculator keys remain stable for saved records; the reviewed
+    // family card is their single discovery surface.
+    if (['s70Short','s70Long'].includes(key)) continue;
     const family = families[chart.process];
     const hasRate = chart.rows.some(row => row.length > 4);
     const headers = ['Feed IPM', 'Amps', 'Volts'];
@@ -97,6 +115,299 @@ const consumableIndex = (() => {
     panel.querySelector('table').before(label, output);
   }
 
+  // Pin reviewed evidence, including conditions and conflicts. New revisions require
+  // review before their rows reach the shared read-only stick lookup.
+  const stickEvidence = [
+    {id:'hobart-pipemaster70-e7010-p1-smaw-210420', product:'Pipemaster 70',
+      digest:'f807a52f10e5252ee5846af055690e17a45dbd7ab98a0e65653f3b6683666146',
+      names:['pipemaster70','pipemaster','70','hobart','brothers','e7010','7010','e7010p1','7010p1'],
+      build: generalCurrent},
+    {id:'esab-atomarc7018-125-smaw-20161026-web', product:'Atom Arc 7018', extension:true,
+      digest:'b008438d5b8526c88b7702b0810b39e28bfe54d8a8ca352b285ec7986e24d25b',
+      names:['esab','atom','arc','atomarc','atomarc7018','7018','e7018','h4r','e7018h4r','7018h4r'],
+      build: separateCurrent},
+    {id:'hyundai-s9016g-e9016g-smaw-catalog202602', product:'S-9016.G',
+      digest:'ce499cd280611c2ef09b2fff4829a8f3b76556a1c6b689dd69a19afe1302e0a3',
+      names:['hyundai','welding','s9016g','e9016','9016','e9016g','9016g'],
+      build: positionalCurrent}
+  ];
+  const stickSizes = new Map([[3/32,'3/32'],[1/8,'1/8'],[5/32,'5/32'],[3/16,'3/16'],[15/64,'15/64']]);
+  const amps = row => row.minA + '–' + row.maxA + ' A';
+
+  function generalCurrent(r) {
+    const arc = r.techniqueReview20261229;
+    return {
+      context:'DCEP only · General current. Typical arc length 1/8–1/4 in (' +
+        [arc.minIn,arc.maxIn].map(n=>+(25.4*n).toFixed(3)).join('–') + ' mm).',
+      notes:['The sheet flags a 15% out-of-position reduction and describes higher current and faster travel downhill. No position adjustment is applied. Verify progression with the manufacturer and WPS.',
+        'The optimum and deposition test currents differ on 5/32 and 3/16 in. Test volts apply only to the indicated test. Certificate currents are separate. Metric classification unresolved.'],
+      links:[...r.sourceTables.map((s,i)=>[['Sheet 210420 · pp 1–2','July 2009 · p 3','Oct 2018 · p 3','2025 · p 67 (text checked)'][i],s.sourceUrl]),
+        ['Test certificate · Nov 2025',r.certificate.sourceUrl]],
+      rows:r.currentRanges.map(row=>{
+        const originals=r.sourceTables.map(s=>s.currentRanges.find(v=>v.diameterIn===row.diameterIn));
+        const lows=originals.map(v=>v.minA), highs=originals.map(v=>v.maxA);
+        const mean=a=>+(a.reduce((sum,v)=>sum+v,0)/a.length).toFixed(2);
+        const shared=Math.max(...lows)<=Math.min(...highs) ? Math.max(...lows)+'–'+Math.min(...highs)+' A' : 'none';
+        const dep=r.depositionExamples.find(v=>v.diameterIn===row.diameterIn);
+        const cert=r.certificate.testSettings.find(v=>v.diameterIn===row.diameterIn);
+        return {...row, label:'General DCEP', value:mean(lows)+'–'+mean(highs)+' A',
+          detail:['Calculated average · '+originals.length+' publications. Shared interval '+shared+
+            '. All four ranges agree at '+amps(row)+'.',
+            'Sheet optimum '+row.optimumA+' A. Deposition test '+dep.currentA+' A at '+dep.voltageMinV+'–'+dep.voltageMaxV+
+            ' V. Certificate test '+(cert ? cert.currentA+' A' : 'unavailable')+'.'], lows, highs};
+      })
+    };
+  }
+
+  function separateCurrent(r) {
+    const [sheet,web]=r.publishedRangeSets;
+    return {
+      context:'Two sources · AC and DCEP are listed for the product online. Test polarity and position are unknown. No polarity-specific match.',
+      notes:['No average. The 2016 length and matching test conditions are unknown. Repeated rows within one publication carry no extra weight. Voltages are unpaired. Arc length unknown.'],
+      links:[['ESAB sheet · Oct 26, 2016 · p 1',sheet.sourceUrl],['ESAB US · Deposition Data',web.sourceUrl]],
+      rows:r.comparison.map(c=>{
+        const matching=s=>s.ranges.filter(row=>row.diameterIn===c.diameterIn);
+        const historical=matching(sheet), current=matching(web);
+        return {...c,polarities:[],label:'2016 / US web',value:amps(historical[0])+' / '+amps(current[0]),
+          detail:[(c.endpointConflict?'Conflict. ':'')+'Numeric overlap '+c.numericOverlapA.join('–')+
+            ' A. 2016 listed optima '+historical.map(v=>v.listedOptimalCurrentA).join(' and ')+' A.',
+            ...current.map(v=>'US web · '+v.lengthIn+' in long · '+amps(v)+' · '+
+              (v.voltageV==null?'voltage unknown':v.voltageV+' V listed separately'))]};
+      })
+    };
+  }
+
+  function positionalCurrent(r) {
+    return {
+      context:'AC or DCEP · One publication family. Use horizontal fillet only for HF. No horizontal groove or downhill row. Voltage and arc length unknown.',
+      notes:['No vertical-up or overhead range for 15/64 in. The undated loose sheet labels its first group flat only. Position groups follow the current product sheet and February 2026 catalog.'],
+      links:[['Product sheet · p 2',r.sourceUrl],['Catalog · Feb 2026 · p 71',r.sourceIdentity.corroboratingCatalog.url]],
+      rows:r.publishedRangeSets[0].ranges.map(v=>({...v,nominalDiameterMm:v.diameterMmNominal,
+        label:v.positions.join(' / '),value:amps(v),detail:[]}))
+    };
+  }
+
+  // Only the separately reviewed subset of a publication is eligible for display.
+  // Keep these isolated points out of wireCharts, interpolation and equipment lookup.
+  const wirePointProfiles = [{
+    id:'lincoln-superglaze5356-364-argon-web-20261213',
+    digest:'a8c8719ff9da45bdd88f65471b252db0ee7928619ad8ecd510af9a7ce20a93a3',
+    evidence:'manufacturerReinspection20261229', review:'documentaryReview20261230',
+    aliases:['lincoln','electric','superglaze','superglaze5356','5356','er5356','gmaw','mig','aluminum','aluminium','wire'],
+    sheet:'C8.05.4 · Jan 2026 · p. 1 sizes and gas',
+    limits:'No procedure point for .072 in. The 3/32 and 1/8 in rows exceed the sheet’s general gas flow and lack matching packaging. Both are held. Do not substitute .045 in for 3/64 in or use the separate historical 208 A fillet example.'
+  }];
+
+  // Each pass has a single travel speed shared by its simultaneous electrodes.
+  // Bind the review to the complete record, including pole order and source conflicts.
+  const tandemProfiles = [{
+    id:'hyundai-s900sp-a2-4mm-x70-tandem-rev03',
+    digest:'9892d6db761273f53abc203b2b41bcee137bd77715c6cc1e31081d93efc0dc45',
+    report:'Rev. 03 · Welding Conditions, p. 7',
+    catalog:'English 15th edition · Typical Welding Parameters, p. 173',
+    context:'API 5L X70 · 15.9 mm double-V test · room temperature preheat',
+    aliases:['Hyundai','Welding','EA2','F9A2-EA2-G','X70','API','5L']
+  }];
+
+  function appendPassTime(panel, passes) {
+    const length=element('input','');
+    length.type='text';
+    length.inputMode='decimal';
+    length.autocomplete='off';
+    const label=element('label','Seam length on each side');
+    label.append(length);
+    const units=element('select','');
+    units.append(new Option('Millimetres','mm'),new Option('Inches','in'));
+    const unitLabel=element('label','Length unit');
+    unitLabel.append(units);
+    const fields=element('div','');
+    fields.className='grid';
+    fields.append(label,unitLabel);
+    const output=element('output','');
+    output.setAttribute('aria-live','polite');
+    const show=n=>n<0.01?'<0.01 s':Number(n.toFixed(2))+' s';
+    function calculate(){
+      const raw=length.value.trim();
+      const mm=Number(raw)*(units.value==='in'?25.4:1);
+      const times=passes.map(p=>mm*6/p.travelCmMin);
+      const total=times.reduce((a,b)=>a+b,0);
+      if(!raw){output.textContent='';return;}
+      if(!/^(?:\d+\.?\d*|\.\d+)$/.test(raw) || !Number.isFinite(total) || times.some(t=>t<=0)){
+        output.textContent='Use a positive decimal length in the selected unit.';
+        return;
+      }
+      output.textContent='Calculated travel only · '+passes.map((p,i)=>p.side+' '+show(times[i])).join(' + ')+
+        ' · total '+show(total);
+    }
+    length.addEventListener('input',calculate);
+    units.addEventListener('change',()=>{length.value='';calculate();length.focus();});
+    panel.append(element('h4','How long for both sides?'),fields,output,
+      element('p','Both wires move together. Count each side once. Seconds per side = length in mm × 6 ÷ speed in cm/min. Total uses unrounded times. Excludes starts, stops, handling and setup.'));
+  }
+
+  async function addTandemTest(records,profile){
+    const found=records.filter(r=>r?.id===profile.id);
+    if(found.length!==1 || !globalThis.crypto?.subtle)return;
+    const record=found[0];
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(record))));
+    if(Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest)return;
+    const pair=record.consumable, passes=record.passConditions;
+    const pole=p=>p.polarity+' · '+p.currentA+' A / '+p.voltageV+' V';
+    const panel=addEntry(record.manufacturer+' · '+pair.flux+' × '+pair.electrode+' · '+pair.diameterMm.toFixed(1)+' mm tandem '+record.process+' · Travel time',
+      'Published test only · '+profile.context+'. '+record.classification+'. Follow the approved WPS. No equipment settings are changed.',
+      '',['Pass','Lead','Trail','Travel'],passes.map(p=>[p.passNumber+' · '+p.side,pole(p.lead),pole(p.trail),p.travelCmMin+' cm/min']),record.sourceUrl);
+    panel.dataset.recordId=record.id;
+    panel.querySelectorAll('tbody tr').forEach((tr,i)=>tr.dataset.sourceRowId=record.id+':'+passes[i].side);
+    const report=panel.querySelector('a');
+    report.textContent=profile.report;
+    const catalog=sourceLink(record.publicationEvidence[1].url);
+    catalog.textContent=profile.catalog;
+    appendPassTime(panel,passes);
+    panel.append(element('p','Stick-out in both passes · lead '+passes[0].lead.stickOutMm+' mm, trail '+passes[0].trail.stickOutMm+' mm. Both source tables confirm the trailing currents shown. Earlier text extraction mixed the two sides.'),
+      element('p','Separate test points. Position, CTWD, wire feed, deposition and AC power unknown. No averaging, heat input, duty cycle, rotary settings or qualification inferred. Source documents require a connection.'),
+      report,element('br',''),catalog);
+    const terms=[...profile.aliases,pair.flux,pair.electrode,record.process,'tandem','submerged','arc','travel','time','flux','wire'].map(normalize);
+    const match=electrodeSizeMatcher({diameterIn:null,nominalDiameterMm:pair.diameterMm},['AC','DCEP'],terms);
+    // Discover the complete pair. No per-pole selection or cross-pass combinations.
+    entries.at(-1).matches=(raw,token,next,prev)=>raw==='dc+' || match(raw,token,next,prev);
+  }
+
+  async function addWirePoints(records,profile) {
+    const found=records.filter(r=>r?.id===profile.id);
+    if (found.length!==1 || !globalThis.crypto?.subtle) return;
+    const record=found[0], review=record[profile.review], evidence=record[profile.evidence];
+    if (review?.verificationStatus!=='independently validated' || !evidence) return;
+    const bytes=new TextEncoder().encode(JSON.stringify(record));
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if (Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest) return;
+    const rows=evidence.rows.filter(r=>review.included.includes(r.id));
+    const panel=element('details','');
+    panel.dataset.recordId=record.id;
+    panel.append(element('summary',evidence.product+' · '+evidence.classification+' · '+evidence.manufacturer),
+      element('p',evidence.process+' · Published typical points for comparison only. Each size has one feed, voltage and approximate current. No averaging or interpolation.'),
+      element('p','Position, transfer mode, joint, base grade, thickness and travel are unknown. Check your WPS and manufacturer limits. No equipment settings are changed.'));
+    const sections=rows.map(row=>{
+      const section=element('section','');
+      section.dataset.sourceRowId=row.id;
+      const range=values=>values.join('–');
+      section.append(element('strong',row.nominalDiameterLabelIn+' in · '+row.diameterMmNominal+' mm nominal'),
+        element('div',row.wfsIpm+' IPM ('+row.publishedWfsMMin+' m/min) · '+row.voltageV.toFixed(1)+' V · ≈'+row.approxCurrentA+' A'),
+        element('div',row.gas+' · '+row.polarity+' · '+range(row.publishedGasFlowCfh)+' CFH ('+range(row.publishedGasFlowLMin)+' L/min)'),
+        element('div','CTWD '+range(row.publishedCtwdIn)+' in ('+range(row.publishedCtwdMm)+' mm)'),
+        element('p','Package codes · '+row.packagingCodes.join(', ')));
+      panel.append(section);
+      return section;
+    });
+    const label=element('label','Arc time (seconds) · check wire fed at constant speed');
+    const input=element('input','');
+    input.type='number';input.step='any';input.min='0';input.inputMode='decimal';
+    label.append(input);
+    const output=element('div','');
+    output.setAttribute('role','status');
+    function calculate(){
+      output.replaceChildren();
+      if (!input.value && !input.validity.badInput) return;
+      const seconds=input.valueAsNumber;
+      const lengths=rows.map(r=>r.wfsIpm*seconds/60);
+      if (!(seconds>0) || !lengths.every(Number.isFinite)) {
+        output.textContent='Enter a positive time in seconds.';
+        return;
+      }
+      const format=n=>n<0.0001 ? '<0.0001' : String(Number(n.toFixed(4)));
+      rows.forEach((row,i)=>{
+        if (!sections[i].hidden) output.append(element('div',row.nominalDiameterLabelIn+' in wire · '+
+          format(lengths[i])+' in fed ('+format(lengths[i]*0.0254)+' m)'));
+      });
+    }
+    input.addEventListener('input',calculate);
+    panel.append(label,output,element('p','Calculated wire fed = IPM × seconds ÷ 60. Excludes run-in and burnback. Deposition and weld travel remain unknown.'),
+      element('p',profile.limits),element('p','Offline reference. Original documents need a connection.'));
+    for (const [title,url] of [['Undated family table · Typical Operating Procedures',review.sourceUrl],[profile.sheet,review.sheetUrl]]) {
+      const link=sourceLink(url);link.textContent=title;panel.append(link,element('br',''));
+    }
+    results.append(panel);
+    entries.push({panel,matches:()=>true,updateRows(tokens){
+      const parts=tokens.join(' ').replace(/\b100\s*%\s*(argon|ar)\b/g,'100%ar').split(' ').filter(Boolean);
+      rows.forEach((row,i)=>{
+        const size=electrodeSizeMatcher({diameterIn:row.diameterIn,nominalDiameterMm:row.diameterMmNominal},[row.polarity],[]);
+        sections[i].hidden=!parts.every((raw,j)=>{
+          if (profile.aliases.includes(raw) || row.packagingCodes.includes(raw.toUpperCase())) return true;
+          if (row.gas==='100% Ar' && ['ar','argon','100%ar','100ar'].includes(raw)) return true;
+          if (raw==='dc+') return row.polarity==='DCEP';
+          return size(raw,normalize(raw),parts[j+1],parts[j-1]);
+        });
+      });
+      calculate();
+      return sections.some(section=>!section.hidden);
+    }});
+  }
+
+  function matchesStickRow(row,names,tokens) {
+    const size=electrodeSizeMatcher(row,row.polarities,'');
+    const positions=row.positions||[];
+    const words=tokens.join(' ').replace(/horizontal fillet/g,'hf').replace(/vertical up(hill)?/g,'vup');
+    const filters={flat:'Flat',hf:'Horizontal fillet',horizontalfillet:'Horizontal fillet',
+      vup:'Vertical up',verticalup:'Vertical up',verticaluphill:'Vertical up',oh:'Overhead',overhead:'Overhead'};
+    const parts=words.split(' ');
+    const polarities=new Set(parts.filter(t=>['dc+','dc-','dcep','dcen','ac'].includes(t))
+      .map(t=>t==='dc+'?'dcep':t==='dc-'?'dcen':t));
+    if (polarities.size>1) return false;
+    return parts.every((raw,i)=>{
+      const token=normalize(raw);
+      if (filters[token]) return positions.includes(filters[token]);
+      if (['smaw','stick','rod','electrode','nogas'].includes(token)) return true;
+      if (raw==='no' && parts[i+1]==='gas' || raw==='gas' && parts[i-1]==='no') return true;
+      if (raw==='dc+' || raw==='dc-') return row.polarities.includes(raw==='dc+'?'DCEP':'DCEN');
+      if (names.includes(token) && (!/^\d+$/.test(token) || raw===token) && !['in','mm','"'].includes(parts[i+1])) return true;
+      return size(raw,token,parts[i+1],parts[i-1]);
+    });
+  }
+
+  async function addStickEvidence(records,profile) {
+    const found=records.filter(r=>r?.id===profile.id);
+    if (found.length!==1 || !globalThis.crypto?.subtle) return;
+    const parent=found[0], r=profile.extension ? parent.additionalDiameterEvidence : parent;
+    if (!r || r.product!==profile.product || parent.verificationStatus!=='independently validated' ||
+        ['manufacturer','process','classification','product'].some(k=>parent[k]!==r[k])) return;
+    const bytes=new TextEncoder().encode(JSON.stringify(r));
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if (Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest) return;
+    const {context,notes,links,rows}=profile.build(r);
+    const panel=element('details','');
+    panel.dataset.recordId=profile.id;
+    panel.append(element('summary',r.product+' · '+r.classification+' · '+r.manufacturer),
+      element('p','SMAW · No external gas · '+context));
+    const sections=rows.map(row=>{
+      const section=element('section','');
+      section.append(element('strong',stickSizes.get(row.diameterIn)+' in · '+row.nominalDiameterMm+
+        ' mm nominal · '+row.label),element('div',row.value));
+      for (const line of row.detail) section.append(element('div',line));
+      if (row.lows) {
+        const math=element('details','');
+        math.append(element('summary','Check the average'));
+        appendAverageCalculation(math,row.lows,row.highs,'A');
+        section.append(math);
+      }
+      panel.append(section,element('br',''));
+      return section;
+    });
+    for (const note of notes) panel.append(element('p',note));
+    panel.append(element('p','Reference only. No verified travel speed or voltage/current settings for your joint. Follow the approved WPS and product limits. No equipment or draft changes.'));
+    for (const [label,url] of links) {
+      const link=sourceLink(url);
+      link.textContent=label;
+      panel.append(link,element('br',''));
+    }
+    results.append(panel);
+    entries.push({panel,matches:()=>true,updateRows(tokens){
+      sections.forEach((section,i)=>{
+        section.hidden=!matchesStickRow(rows[i],profile.names,tokens);
+        section.nextElementSibling.hidden=section.hidden;
+      });
+      return sections.some(section=>!section.hidden);
+    }});
+  }
+
   function filter() {
     const rawTokens = search.value.trim().toLowerCase().split(/\s+/).filter(token => normalize(token));
     const tokens = rawTokens.map(normalize);
@@ -112,13 +423,114 @@ const consumableIndex = (() => {
     $('consumableCount').textContent = count ? count + (count === 1 ? ' matching chart' : ' matching charts') : 'No matching charts. Try a shorter name or another size.';
   }
 
-  function addRod(record) {
-    rods.push(record);
-    const sizes = record.currentRanges.map(electrodeSize);
-    const title = record.product + ' · ' + record.classification.join(' / ');
-    const context = 'SMAW · ' + record.polarities.join(' or ') + '. ' + record.applicability + ' ' + record.limitations;
-    addEntry(title, context, ['SMAW stick', ...sizes, ...record.materialGrades, ...record.polarities].join(' '),
-      ['Size', 'Current range'], record.currentRanges.map(row => [electrodeSize(row), row.minA + '–' + row.maxA + ' A']), record.sourceUrl);
+  // Bind both dated source sets to the exact reviewed product, size and polarity.
+  // Never combine columns by nominal family name or average different products.
+  function reviewedRodRows(record, profile) {
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const evidence=record.indexRangeEvidence;
+    const polarities=['DCEP','AC'];
+    if (!evidence || record.product!==profile.product || record.process!=='SMAW' ||
+        !same(record.classification,profile.classes) || !same(record.materialGrades,profile.grades) ||
+        !same(record.polarities,polarities) || record.preferredPolarity!=='DCEP' ||
+        record.sourceUrl!==profile.sheetUrl || record.corroboration?.sourceUrl!==profile.catalogUrl ||
+        !record.edition?.includes(profile.sheet) || !record.edition?.includes('August 2025') ||
+        record.units?.diameter!=='in' || record.units?.current!=='A' ||
+        evidence.manufacturer!=='Lincoln Electric' || evidence.process!=='SMAW' ||
+        evidence.units?.diameter!=='in' || evidence.units?.nominalDiameter!=='mm' ||
+        evidence.units?.current!=='A' || evidence.gas!==null || evidence.flux!=='integral electrode coating' ||
+        evidence.positionScope!=='general published current ranges, not position-adjusted' ||
+        !same(evidence.positions,['Flat','Horizontal','Vertical-up','Overhead']) ||
+        !same(evidence.excludedPositions,['Vertical-down']) ||
+        !evidence.unknownFields || !same(Object.keys(evidence.unknownFields),
+          ['voltage','travelSpeed','deposition','electrodeExtension','equipment','joint','pass','thickness','qualification']) ||
+        Object.values(evidence.unknownFields).some(v=>v!==null)) return null;
+    const sets=evidence.sourceSets;
+    const sourceKeys=['lincoln:'+profile.sheet+':202508','lincoln:C1.10:202310'];
+    const urls=[profile.sheetUrl,profile.catalogUrl];
+    const editions=[profile.sheet+' · 08/25','C1.10 · 10/23'];
+    const sections=['PDF p. 1 operating current table; p. 2 issue date',
+      'Printed '+profile.page+' / PDF p. '+profile.leaf+' operating current table; PDF p. 658 issue date'];
+    if (!Array.isArray(sets) || sets.length!==2 || !sets.every((set,i)=>
+        set.publicationKey===sourceKeys[i] && set.sourceUrl===urls[i] &&
+        set.edition===editions[i] && set.section===sections[i] &&
+        Array.isArray(set.ranges) && set.ranges.length===8) ||
+        !Array.isArray(record.currentRanges) || record.currentRanges.length!==4 ||
+        !Array.isArray(evidence.calculatedRanges) || evidence.calculatedRanges.length!==8) return null;
+    const rows=[];
+    for (const [i,[diameterIn,nominalDiameterMm,minA,maxA]] of reviewedRodSizes.entries()) {
+      const legacy=record.currentRanges[i];
+      if (!legacy || legacy.diameterIn!==diameterIn || legacy.minA!==minA || legacy.maxA!==maxA) return null;
+      for (const [j,polarity] of polarities.entries()) {
+        const index=i*2+j, sources=sets.map(set=>set.ranges[index]);
+        if (!sources.every(row=>row && row.diameterIn===diameterIn &&
+            row.nominalDiameterMm===nominalDiameterMm && row.polarity===polarity &&
+            row.minA===minA && row.maxA===maxA)) return null;
+        const lows=sources.map(row=>row.minA), highs=sources.map(row=>row.maxA);
+        const n=sources.length, lowSumA=lows.reduce((a,b)=>a+b,0), highSumA=highs.reduce((a,b)=>a+b,0);
+        const meanMinA=lowSumA/n, meanMaxA=highSumA/n;
+        const commonOverlap=[Math.max(...lows),Math.min(...highs)];
+        const conflict=sources.some(row=>row.minA!==commonOverlap[0] || row.maxA!==commonOverlap[1]);
+        const calculated={diameterIn,nominalDiameterMm,polarity,sourceCount:n,lowSumA,highSumA,meanMinA,meanMaxA,commonOverlap,conflict};
+        if (!evidence.calculatedRanges[index] ||
+            Object.keys(calculated).some(k=>!same(calculated[k],evidence.calculatedRanges[index][k]))) return null;
+        rows.push({...calculated,sources});
+      }
+    }
+    return {rows,sets,evidence};
+  }
+
+  function addRod(record, profile) {
+    const reviewed=reviewedRodRows(record,profile);
+    if (!reviewed) return;
+    const {rows,sets}=reviewed;
+    // Both discovery and Settings consume the same verified publication rows.
+    rodReferences.set(record.id, {record,...reviewed});
+    const title=record.product+' · '+record.classification.join(' / ');
+    const context='SMAW · DCEP preferred; AC also published · No external shielding gas · Flat, horizontal, vertical-up or overhead. Vertical-down excluded. '+record.applicability;
+    const panel=addEntry(title,context,'',
+      ['Nominal size / polarity','Calculated current range','Source ranges / overlap'],
+      rows.map(row=>{
+        const label=electrodeSize(row)+' · '+row.nominalDiameterMm+' mm · '+row.polarity;
+        const mean=row.meanMinA+'–'+row.meanMaxA+' A';
+        const calculations='Low: '+row.lowSumA+'/'+row.sourceCount+'; high: '+row.highSumA+'/'+row.sourceCount;
+        return [label,mean+' · '+row.sourceCount+' publications · '+calculations,
+          '08/25: '+row.sources[0].minA+'–'+row.sources[0].maxA+' A; 10/23: '+row.sources[1].minA+'–'+row.sources[1].maxA+' A. Published ranges agree. Common overlap '+row.commonOverlap.join('–')+' A.'];
+      }),record.sourceUrl);
+    panel.dataset.recordId=record.id;
+    panel.querySelector('a').textContent=sets[0].edition+' · PDF p. 1';
+    const catalog=sourceLink(sets[1].sourceUrl);
+    catalog.textContent=sets[1].edition+' · '+profile.page;
+    panel.append(catalog,element('p','Equal weight per distinct publication. Metric sizes are published nominal aliases, not exact conversions. Current intervals are general, not position-specific adjusted values.'),
+      element('p',record.limitations+' No automatic settings or qualification claim. Follow the approved WPS and manufacturer limits. Card available offline; external source documents require a connection.'));
+    const terms=['lincoln','electric','tech-rod','techrod','tech','rod','SMAW','stick','stainless','steel','covered','electrode',
+      ...profile.grades,...profile.classes,...profile.classes.map(c=>c.slice(1)),
+      profile.product.split(' ').at(-1),...profile.classes.map(c=>c.slice(1).split('-')[0]),
+      'flat','horizontal','overhead','uphill','vertical-up','vertical-uphill','verticalup','verticaluphill','none'].map(normalize);
+    const matchRow=(row,raw,token,next,previous)=>{
+      if (raw==='dc+') return row.polarity==='DCEP';
+      if (raw==='vertical') return ['up','uphill'].includes(next);
+      if (raw==='up') return previous==='vertical';
+      if (raw==='no') return next==='gas';
+      if (raw==='gas') return previous==='no';
+      // Material/product numeric identifiers are not diameter values.
+      if ([...profile.grades,...profile.classes.map(c=>c.slice(1).split('-')[0])].includes(raw.toUpperCase()) && !['in','mm','"'].includes(next)) return true;
+      return electrodeSizeMatcher(row,[row.polarity],terms,profile.classes)(raw,token,next,previous);
+    };
+    const lines=[...panel.querySelectorAll('tbody tr')];
+    for (const [i,line] of lines.entries()) {
+      line.dataset.nominalIn=rows[i].diameterIn;
+      line.dataset.polarity=rows[i].polarity;
+    }
+    const entry=entries.at(-1);
+    entry.matches=(raw,token,next,previous)=>rows.some(row=>matchRow(row,raw,token,next,previous));
+    entry.updateRows=tokens=>{
+      let count=0;
+      lines.forEach((line,i)=>{
+        line.hidden=!tokens.every((raw,j)=>matchRow(rows[i],raw,normalize(raw),tokens[j+1],tokens[j-1]));
+        if (!line.hidden) count++;
+      });
+      return count>0;
+    };
   }
 
   // Reviewed documentary products share this adapter; they never enter setting lookups.
@@ -165,6 +577,187 @@ const consumableIndex = (() => {
     panel.append(element('p', 'No automatic equipment settings or qualification claim. Follow the approved procedure and exact product documentation. This card is available offline; external source documents require a connection.'));
     const tokens = new Set([...profile.aliases, ...record.manufacturer.split(/\s+/)].map(normalize));
     entries.at(-1).matches = (raw, token) => tokens.has(token);
+  }
+
+  // Reviewed paired documentary tests: no settings/automation lookup or equipment
+  // writeback. One manifest fixes source identity and conditions; the shared card
+  // uses the same register rows in index and manual energy calculator.
+  const documentaryPairProfiles = new Map([
+    ['kobelco-us29-af490e-4mm-two-run-kwt2014v17n2', {
+      identity:{
+        manufacturer:'Kobe Steel Ltd. (KOBELCO)', product:'FAMILIARC US-29 / AF-490E',
+        process:'SAW', classification:'AWS A5.17 F7A2-EM12K; F6P4-EM12K (pair classifications; edition not stated)',
+        sourceUrl:'https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3',
+        edition:'KOBELCO Welding Today Vol. 17 No. 2 (2014); AWS A5.17 edition not specified'
+      },
+      conditions:{
+        manufacturer:'Kobe Steel Ltd. (KOBELCO)',process:'SAW',electrode:'US-29',
+        electrodeClassification:'EM12K (as constituent of AWS A5.17 named pair classification)',
+        flux:'AF-490E',fluxClassification:'ISO 14174 S A AB 1 (separate undated manufacturer handbook)',
+        fluxElectrodeClassifications:['F7A2-EM12K','F6P4-EM12K'],diameterMmNominal:4,
+        polarity:'DCEP',baseMaterial:'JIS G3106 SM400B',plateMaxThicknessMm:16,plateActualThicknessMm:null,
+        position:'flat arrangement shown; test position designation not explicitly printed'
+      },
+      rows:[[1,750,32,60,30],[2,700,32,55,30]],
+      temperature:'room temperature',
+      unknown:['wireFeedSpeed','depositionRate','ctwd','fluxDepth','gas','rootOpening','bevelAngle','rootFace',
+        'actualJointLength','dutyCycle','rotaryDiameter','measuredEfficiency','operatingRangeEndpoints','actualPlateThickness','numericPreheatInterpass'],
+      evidence:[
+        ['kobelco-kwt-2014-v17n2','https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=3','2014 Vol.17 No.2','Article · 2014, pp. 3–4, Fig. 2 & Tables 2/5'],
+        ['kobelco-handbook-quick-view-339-undated','https://www.kobelco-welding.jp/handbook/products/view/339/','Undated live product page; accessed 2026-12-28','Manufacturer handbook · identity only'],
+        ['dnv-taw000040t-rev1-20231024','https://www.kobelco-welding.jp/company/certification/DNV/US-29%2CAF-490E_FUKUCHIYAMA_DNV_202810.pdf#page=1','DNV TAW000040T rev.1, issued 2023-10-24; printed expiry 2028-10-16','DNV TAW000040T rev. 1 · documentary scope only']
+      ],
+      conflict:[
+        ['https://www.kobelco.co.jp/english/products/welding/weldingtoday/pdf/kwt2014-02.pdf#page=4','2014 Vol.17 No.2','printed p.6 §5 Table 17',[300,350],[1,2]],
+        ['https://www.kobelco-welding.jp/handbook/products/view/339/','undated handbook page','Redrying of flux',[200,300],[1,1]]
+      ],
+      aliases:['KOBELCO','Kobe','Steel','FAMILIARC','US-29','AF-490E','SAW','submerged','arc','EM12K','F7A2-EM12K','F6P4-EM12K','DCEP','flat','SM400B','butt','two-run'],
+      description:'Historical two-run butt weld on JIS G3106 SM400B; flat arrangement shown (position designation not printed). 16 mm maximum shown, actual coupon thickness unknown. 30 mm electrode extension (not CTWD); room-temperature preheat/interpass, no numeric temperature.',
+      scopeNote:'DNV TAW000040T rev. 1 (2023-10-24; printed expiry 2028-10-16) corroborates the pair and two-run flat scope up to 16 mm. Certificate validity and job approval not confirmed; broader diameter/polarity scope does not extend these test rows.'
+    }]
+  ]);
+
+  function addDocumentaryPair(record, profile) {
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const matches=(actual,expected)=>actual && Object.keys(expected).every(k=>same(actual[k],expected[k]));
+    if (record.verificationStatus!=='independently validated' || !matches(record,profile.identity) ||
+        !matches(record.consumable,profile.conditions) ||
+        !record.unreported || Object.keys(record.unreported).length!==profile.unknown.length ||
+        profile.unknown.some(k=>record.unreported[k]!==null) ||
+        !Array.isArray(record.publicationEvidence) || !same(record.publicationEvidence.map(s=>[s.publicationId,s.sourceUrl,s.edition]),profile.evidence.map(s=>s.slice(0,3))) ||
+        record.sourceConflict?.status!=='held; no guidance or average' ||
+        !Array.isArray(record.sourceConflict.sources) ||
+        !same(record.sourceConflict.sources.map(s=>[s.url,s.edition,s.section,s.temperatureC,s.timeHours]),profile.conflict)) return;
+    const rows=record.operatingPoints;
+    if (!Array.isArray(rows) || !same(rows.map(r=>[r.run,r.nominalCurrentA,r.nominalVoltageV,r.travelCmMin,r.extensionMm]),profile.rows) ||
+        rows.some(r=>r.id!==record.id+':run'+r.run ||
+          r.wireDiameterMm!==profile.conditions.diameterMmNominal ||
+          r.reportedPreheat!==profile.temperature || r.reportedInterpass!==profile.temperature ||
+          r.wireFeedInMin!==null || r.ctwdMm!==null || r.depositionRateLbHr!==null)) return;
+    const round6=n=>+n.toFixed(6);
+    const calculations=rows.map(r=>{
+      const mmMin=r.travelCmMin*10, inMin=mmMin/25.4;
+      const ae=r.nominalVoltageV*r.nominalCurrentA*60/1000/mmMin;
+      return {travelMmMin:mmMin,travelInMin:round6(inMin),
+        grossArcEnergyKjMm:round6(ae),grossArcEnergyKjIn:round6(ae*25.4)};
+    });
+    if (rows.some((r,i)=>!matches(r.calculated,calculations[i]))) return;
+    const context=record.manufacturer+' · '+record.process+' · '+record.classification+' · '+
+      profile.conditions.diameterMmNominal.toFixed(1)+' mm nominal · '+profile.conditions.polarity+
+      '. '+profile.description;
+    const panel=addEntry(record.product+' · '+record.process+' · '+profile.conditions.diameterMmNominal.toFixed(1)+' mm',
+      context,'',['Run','Published A / V','Travel (published → calculated)','Gross arc energy (calculated)'],
+      rows.map((r,i)=>[r.run,r.nominalCurrentA+' A / '+r.nominalVoltageV+' V',
+        r.travelCmMin+' cm/min → '+calculations[i].travelInMin.toFixed(6)+' in/min',
+        calculations[i].grossArcEnergyKjMm.toFixed(6)+' kJ/mm · '+calculations[i].grossArcEnergyKjIn.toFixed(6)+' kJ/in']),record.sourceUrl);
+    panel.dataset.recordId=record.id;
+    panel.querySelectorAll('tbody tr').forEach((tr,i)=>tr.dataset.sourceRowId=rows[i].id);
+    panel.querySelector('a').textContent=profile.evidence[0][3];
+    for(const source of profile.evidence.slice(1)){
+      const link=sourceLink(source[1]);link.textContent=source[3];panel.append(element('p',''),link);
+    }
+    panel.append(element('p',profile.scopeNote),
+      element('p','These are two distinct paired test runs, not range endpoints. The slower second run has more nominal arc energy per length despite lower current. For a manual comparison, enter a single row’s V, A and in/min travel with efficiency 1 in Welding Heat Input Calculator. The gross calculation is not measured heat input or a qualification.'),
+      element('p','Wire feed, CTWD, actual plate thickness, gas, travel path, deposition, duty, efficiency and geometry details are unreported. No automatic settings, averaging, interpolation, reverse settings, rotary or duty guidance. Exact metric nominal size is not an interchangeable fractional trade size.'),
+      element('p','Flux redrying conflict — held, not instructions: 2014 article 300–350 °C / 1–2 h versus undated handbook 200–300 °C / 1 h. Confirm current lot-specific guidance before use.'),
+      element('p','Offline reference; original documents need a connection. Use the approved WPS and manufacturer limits.'));
+    const conflictLink=sourceLink(profile.conflict[0][0]);conflictLink.textContent='2014 article · p. 6, Table 17 (conflict)';
+    panel.append(conflictLink);
+    // A metric-only nominal designation; no fractional substitution. Product discovery
+    // may omit terms, but every supplied term must agree with the reviewed conditions.
+    const terms=profile.aliases.map(normalize);
+    entries.at(-1).matches=electrodeSizeMatcher({diameterIn:null,nominalDiameterMm:profile.conditions.diameterMmNominal},
+      [profile.conditions.polarity],terms,profile.conditions.fluxElectrodeClassifications);
+    const heatContainer=$('sawDocumentaryPairExamples');
+    if(heatContainer){
+      const copy=panel.cloneNode(true);
+      copy.dataset.recordId=record.id;
+      heatContainer.append(copy);
+    }
+  }
+
+  // A source manifest and a shared renderer for documentary, unpaired ranges.
+  // These cards are discovery only; they never enter Settings or procedure lookups.
+  const documentaryRangeProfiles = new Map([
+    ['midalloy-er70s2-gtaw-20131113', {
+      identity:{manufacturer:'Midalloy',product:'Midalloy ER70S-2',classification:'ER70S-2',
+        process:'GTAW',materialFamily:'Carbon steel',
+        sourceUrl:'https://www.midalloy.com/wp-content/uploads/2016/08/Midalloy-ER70S-2.pdf#page=1',
+        edition:'Midalloy ER70S-2 Welding Wire Technical Bulletin, printed 11/13/13 (2013-11-13), one page; no separate revision number shown'},
+      source:{sourceId:'midalloy-er70s2-tb-20131113-p1',publicationKey:'midalloy:ER70S-2:2013-11-13',
+        edition:'Printed 11/13/13',section:'p1 recommended welding parameters GTAW three rows, DIA. OF WIRE',
+        sha256:'7b2dcc253f0dd5f190abadb5678c1de69d3b110965d6ce12fbfd17dde0c947b6'},
+      rows:[
+        ['midalloy-20131113-gtaw-1_16','1/16',.0625,1.5875,50,120,7,13],
+        ['midalloy-20131113-gtaw-3_32','3/32',.09375,2.38125,120,200,10,16],
+        ['midalloy-20131113-gtaw-1_8','1/8',.125,3.175,150,220,12,18]
+      ],
+      role:'filler rod',gas:'Ar',
+      aliases:['Midalloy','ER70S-2','70S-2','GTAW','TIG','carbon','steel','filler','rod','Ar','argon'],
+      unknownFields:['polarity','argonPurityThreshold','gasFlowCfh','tungstenFamily','tungstenDiameterIn',
+        'electrodeExtensionIn','arcLengthIn','baseThicknessIn','position','progression','joint',
+        'transferOrPulseMode','wireFeedIpm','travelIpm','depositionLbPerHour','dutyCycle','equipment','testConditions'],
+      conflict:{field:'UNS',bulletinValue:'K10726',directoryValue:'K10276',
+        directorySource:'https://www.midalloy.com/products/mild-low-alloy/'}
+    }]
+  ]);
+
+  function addDocumentaryRanges(record, profile) {
+    if (record.verificationStatus !== 'independently validated' ||
+        Object.entries(profile.identity).some(([k,v])=>record[k]!==v)) return;
+    const sets=record.publishedRangeSets, unknown=record.unknownOperatingFields, accounting=record.publicationAccounting;
+    const conflict=record.identityConflict;
+    if (!Array.isArray(sets) || sets.length!==1 ||
+        !unknown || Object.keys(unknown).length!==profile.unknownFields.length ||
+        profile.unknownFields.some(k=>unknown[k]!==null) ||
+        accounting?.distinctParameterPublications!==1 || accounting.averageCurrentA!==null ||
+        accounting.averageVoltageV!==null || accounting.commonOverlapAcrossPublications!==null ||
+        !Array.isArray(accounting.pairedPoints) || accounting.pairedPoints.length ||
+        !conflict || Object.entries(profile.conflict).some(([k,v])=>conflict[k]!==v) ||
+        conflict.bulletinSource!==record.sourceUrl || conflict.resolvedValue!==null) return;
+    const source=sets[0], rows=source?.ranges;
+    if (!source || Object.entries(profile.source).some(([k,v])=>source[k]!==v) ||
+        source.sourceUrl!==record.sourceUrl || source.sourcePageCount!==1 ||
+        !Array.isArray(rows) || rows.length!==profile.rows.length ||
+        JSON.stringify(rows.map(r=>[r.rowId,r.diameterIn,r.diameterDecimalIn,r.diameterMmExact,
+          r.minA,r.maxA,r.minV,r.maxV]))!==JSON.stringify(profile.rows) ||
+        rows.some(r=>r.diameterRole!==profile.role || r.gasSourceLabel!==profile.gas ||
+          r.diameterMmNominal!==null || r.polarity!==null || r.position!==null ||
+          r.evidenceType!=='published unpaired parameter ranges' ||
+          !Array.isArray(r.pairedPoints) || r.pairedPoints.length ||
+          r.currentPublicationCount!==1 || r.voltagePublicationCount!==1)) return;
+    const panel=addEntry(record.product+' · '+record.process+' · filler rod',
+      record.manufacturer+' · '+record.classification+' · '+record.materialFamily+
+      ' · dated documentary reference; gas label '+profile.gas+' (exact purity unknown).',
+      '', ['Filler size (in)','Exact mm (calculated)','Current (A)','Voltage (V)'],
+      rows.map(r=>[r.diameterIn,r.diameterMmExact,r.minA+'–'+r.maxA,r.minV+'–'+r.maxV]),record.sourceUrl);
+    panel.dataset.recordId=record.id;
+    panel.querySelector('a').textContent=source.edition+' · p. 1';
+    panel.append(element('p','Published independent ranges, not paired operating points. One distinct publication; no calculated average. Filler rod diameter is not tungsten diameter. Exact metric conversions are not published nominal sizes.'),
+      element('p','Polarity, position, gas purity/flow, joint, thickness, tungsten, travel, duty and test conditions are unknown. No automatic settings, interpolation or qualification. Use the approved WPS and confirm the product and lot.'),
+      element('p','Unresolved '+conflict.field+' identity: bulletin '+conflict.bulletinValue+' vs product directory '+conflict.directoryValue+'. Neither is selected for material matching.'),
+      element('p','Card available offline; external source documents require a connection.'));
+    const link=sourceLink(conflict.directorySource);link.textContent='Manufacturer product directory';panel.append(link);
+    const terms=profile.aliases.map(normalize);
+    const lines=[...panel.querySelectorAll('tbody tr')];
+    lines.forEach((line,i)=>line.dataset.sourceRowId=rows[i].rowId);
+    const matchesRow=(row,raw,token,next,previous)=>{
+      // Exact calculated metric values only with explicit mm; no nominal alias.
+      if (/^\d+(?:\.\d+)?mm$/.test(raw)) return Number(raw.slice(0,-2))===row.diameterMmExact;
+      if (next==='mm' && /^\d+(?:\.\d+)?$/.test(raw)) return Number(raw)===row.diameterMmExact;
+      if (raw==='mm') return /^\d+(?:\.\d+)?$/.test(previous||'') && Number(previous)===row.diameterMmExact;
+      return electrodeSizeMatcher({diameterIn:row.diameterDecimalIn,nominalDiameterMm:null},[],terms)(raw,token,next,previous);
+    };
+    const entry=entries.at(-1);
+    entry.matches=(raw,token,next,previous)=>rows.some(row=>matchesRow(row,raw,token,next,previous));
+    entry.updateRows=tokens=>{
+      let count=0;
+      lines.forEach((line,i)=>{
+        line.hidden=!tokens.every((raw,j)=>matchesRow(rows[i],raw,normalize(raw),tokens[j+1],tokens[j-1]));
+        if(!line.hidden)count++;
+      });
+      return count>0;
+    };
   }
 
   // Only reviewed product/market matches may combine nominal inch and metric rows.
@@ -322,6 +915,65 @@ const consumableIndex = (() => {
 
   // Reviewed manifests with separate polarity rows share the range renderer and settings view.
   const polarityRangeProfiles = new Map([['lincoln-excalibur7018-1mr-125-smaw-201506-202310', {"manufacturer": "Lincoln Electric", "product": "Excalibur 7018-1 MR", "classification": "E7018-1 H4R", "process": "SMAW", "diameterIn": 0.125, "diameterMmNominal": 3.2, "flux": "integral electrode coating", "positionScope": "general published current range; not position-specific", "polarities": ["DCEP", "AC"], "positions": ["Flat", "Horizontal", "Vertical-up", "Overhead"], "excludedPositions": ["Vertical-down"], "rows": [{"diameterIn": 0.125, "diameterMmNominal": 3.2, "polarity": "DCEP", "minA": 90, "maxA": 160}, {"diameterIn": 0.125, "diameterMmNominal": 3.2, "polarity": "AC", "minA": 100, "maxA": 160}], "sources": [{"sourceId": "lincoln-c21010b-201506-p7", "publicationKey": "lincoln:C2.10.10b:201506", "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/653ac89ef3e94fe28272091c8856cc43#page=7", "edition": "Lincoln Electric C2.10.10b, Issue Date06/15", "section": "PDF/printed7 of8, Excalibur7018-1MR heading, packaging, Typical Operating Procedures and footnote4; actual8 publication date/disclaimers"}, {"sourceId": "lincoln-c110-202310-a4", "publicationKey": "lincoln:C1.10:202310", "sourceUrl": "https://ch-delivery.lincolnelectric.com/api/public/content/f5e38ae6ebf441829d73d7b1a404818b?v=84bee2da#page=21", "edition": "Lincoln Electric C1.10, Issue Date10/23", "section": "ActualPDF21/printedA-4, product/classification/positions/packaging and Typical Operating Procedures/footnote4; actualPDF658 issue date"}], "note": "General current reference, not position-adjusted settings. Machine selection does not change this published range. Voltage, travel, deposition and electrode extension are unknown. No thickness scaling, automatic equipment setting or procedure import. Match the approved WPS and manufacturer limits."}]]);
+  // A reviewed extension can add exact nominal sizes to a previously shipped record.
+  // Keep the original size available if extension evidence is missing or inconsistent.
+  const polarityRangeExtensions = new Map([
+    ['lincoln-excalibur7018-1mr-125-smaw-201506-202310', {
+      materialFamily:'Mild steel, low hydrogen',
+      rows:[['3_32',3/32,2.4,70,110,80,120], ['5_32',5/32,4,130,210,140,210],
+        ['3_16',3/16,4.8,180,300,200,300], ['7_32',7/32,5.6,250,330,270,370],
+        ['1_4',1/4,6.4,300,400,325,420]],
+      calculatedIdPrefix:'excalibur-7018-1mr',
+      sourcePages:[[8,7,'14d7fdb4bd4582aeb5a08e2be73c93e089321237324e1090cc45c8dd9a3e382e'],
+        [658,21,'385cdf2e8eccd7ff93e4f37733bb26f590463641adffbf6d1646d3fe6fabb557']]
+    }]
+  ]);
+  function reviewedPolarityExtension(record, parent, profile, extension) {
+    const e=record.additionalDiameterEvidence, same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if (!e || e.schema!=='published-current-range-extension-v1' ||
+        e.verificationStatus!=='independently validated' || e.parentRecordId!==record.id ||
+        !['manufacturer','product','classification','process','flux','positionScope'].every(k=>e[k]===profile[k]) ||
+        e.materialFamily!==extension.materialFamily || e.gas!==null || e.preferredPolarity!==profile.polarities[0] ||
+        !same(e.publishedPolarities,profile.polarities) || !same(e.positions,profile.positions) ||
+        !same(e.excludedPositions,profile.excludedPositions) ||
+        !e.unknowns || !same(Object.keys(e.unknowns).sort(),Object.keys(record.unknowns).sort()) ||
+        Object.values(e.unknowns).some(v=>v!==null) ||
+        e.units?.current!=='A' || e.units?.diameterIn!=='in' ||
+        e.units?.diameterMmNominal!=='mm (manufacturer nominal size, not an exact conversion)' ||
+        !Array.isArray(e.publishedRangeSets) || e.publishedRangeSets.length!==profile.sources.length ||
+        !Array.isArray(e.calculatedRanges)) return null;
+    const rows=extension.rows.flatMap(([size,diameterIn,diameterMmNominal,dcLow,dcHigh,acLow,acHigh])=>
+      profile.polarities.map((polarity,i)=>({size,diameterIn,diameterMmNominal,polarity,
+        minA:i===0?dcLow:acLow,maxA:i===0?dcHigh:acHigh})));
+    const keys=rows.map(r=>r.diameterIn+'|'+r.polarity);
+    if (new Set(keys).size!==keys.length || rows.some(row=>parent.currentRanges.some(p=>
+      p.diameterIn===row.diameterIn && p.polarity===row.polarity)) ||
+      e.calculatedRanges.length!==rows.length) return null;
+    const sets=e.publishedRangeSets;
+    if (!sets.every((set,i)=>set && Object.entries(profile.sources[i]).every(([k,v])=>set[k]===v) &&
+        ['pageCount','actualTablePage','sha256'].every((k,j)=>set[k]===extension.sourcePages[i][j]) &&
+        Array.isArray(set.ranges) && set.ranges.length===rows.length)) return null;
+    const currentRanges=[];
+    for (const [i,{size,...row}] of rows.entries()) {
+      const values=sets.map(s=>s.ranges[i]);
+      if (!values.every((v,j)=>v && Object.entries(row).every(([k,val])=>v[k]===val) &&
+          v.rowId===sets[j].sourceId+'-'+size+'-'+row.polarity.toLowerCase())) return null;
+      const n=values.length, lows=values.map(r=>r.minA), highs=values.map(r=>r.maxA);
+      const lowSumA=lows.reduce((a,b)=>a+b,0), highSumA=highs.reduce((a,b)=>a+b,0);
+      const minA=lowSumA/n,maxA=highSumA/n,start=Math.max(...lows),end=Math.min(...highs);
+      const ref=e.calculatedRanges[i], conflict=values.some(v=>v.minA!==start || v.maxA!==end);
+      if (!ref || ref.rowId!==extension.calculatedIdPrefix+'-'+size+'-'+row.polarity.toLowerCase() ||
+          !['diameterIn','diameterMmNominal','polarity'].every(k=>ref[k]===row[k]) ||
+          ref.parameter!=='current' || ref.unit!=='A' || ref.rangeType!=='calculated average' ||
+          ref.sourceCount!==n || !same(ref.sourceIds,sets.map(s=>s.sourceId)) ||
+          !same(ref.sourceRowIds,values.map(v=>v.rowId)) ||
+          ref.lowSumA!==lowSumA || ref.highSumA!==highSumA || ref.meanMinA!==minA || ref.meanMaxA!==maxA ||
+          ref.commonOverlap?.minA!==start || ref.commonOverlap?.maxA!==end || ref.conflict!==conflict) return null;
+      currentRanges.push({...row,minA,maxA,sourceCount:n,commonOverlap:{minA:start,maxA:end}});
+    }
+    return {...parent,currentRanges,publishedRangeSets:sets.map(s=>({...s,pageSection:s.section}))};
+  }
+
   function reviewedPolarityRanges(record, profile) {
     const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
     if (!record || record.verificationStatus !== 'independently validated' ||
@@ -577,6 +1229,209 @@ const consumableIndex = (() => {
     };
     entries.push({panel, matches});
     results.append(panel);
+  }
+
+  // Interval-paired documentary profiles: one reviewed source with one stable row per
+  // diameter/CTWD/WFS/A/V tuple. Shared by discovery and Settings, never auto-applied.
+  const intervalProfiles = new Map([
+    ['select-arc-select70c6-c25-20250117',{
+      product:'Select 70C-6', manufacturer:'Select-Arc, Inc.', classification:'AWS A5.18 E70C-6M-H4', process:'MCAW',
+      source:'https://select-arc.com/wp-content/uploads/documents/Select%2070C-6_Datasheet_1-17-2025_Select-Arc.pdf',
+      historical:'https://select-arc.com/wp-content/uploads/documents/Select%2070C-6_Datasheet_9-14-2022_SAI.pdf',
+      sha:'c2d13dffe1e5241a99bc1b2755527d8fe394012c33330f06f1df06d9c02fd890',
+      copySha:'81d3da62ca589634b0ce0c49a6e0d4ab0bd6bbb7d308d48ec8bdf85ea6f54fad',
+      historicalSha:'11360ede98bb84feb323adfe8a1e9350400fd6545c6586bfbc1a42d37d6fb5d5',
+      sizes:[['0.035',.035,.9],['0.045',.045,1.2],['0.052',.052,1.3],['1/16',.0625,1.6],['5/64',.078125,2],['3/32',.09375,2.4]],
+      rows:[
+        [345,8.8,170,25,.5,.625,13,16],[425,10.8,190,26,.5,.625,13,16],[475,12.1,210,27.5,.625,.75,16,19],[570,14.5,225,29,.625,.75,16,19],
+        [260,6.6,200,25,.5,.625,13,16],[305,7.7,220,26,.5,.625,13,16],[360,9.1,240,27.5,.625,.75,16,19],[405,10.3,255,29,.625,.75,16,19],
+        [235,6,215,25,.625,.75,16,19],[315,8,260,26,.625,.75,16,19],[330,8.4,275,27.5,.75,1,19,25],[345,8.8,295,29,.75,1,19,25],
+        [200,5.1,250,25,.625,.75,16,19],[245,6.2,290,26,.625,.75,16,19],[275,7,310,27.5,.75,1,19,25],[285,7.2,330,29,.75,1,19,25],
+        [170,4.3,350,25,.75,1,19,25],[185,4.7,370,26,.75,1,19,25],[210,5.3,400,28,1,1.25,25,32],[255,6.5,415,29,1,1.25,25,32],
+        [125,3.2,370,25,.75,1,19,25],[140,3.6,390,26,.75,1,19,25],[160,4.1,425,28,1,1.25,25,32],[185,4.7,450,29,1,1.25,25,32]],
+      aliases:['Select','Select-Arc','70C-6','E70C-6M','E70C-6M-H4','MCAW','metal','cored','carbon','steel','DCEP','flat','horizontal'],
+      legacy:['s70Short','s70Long'], pickerClass:'E70C-6M-H4', gas:'75% Ar / 25% CO2',gasAliases:['c25','75/25','75%ar/25%co2'],
+      flow:[40,50], positions:['Flat','Horizontal']
+    }],
+    ['select-arc-select71t-hyn-c25-20250117',{
+      product:'Select 71T-HYN',manufacturer:'Select-Arc, Inc.',classification:'AWS A5.20 E71T-1M-H8',process:'FCAW-G',
+      pickerClass:'E71T-1M-H8',source:'https://select-arc.com/wp-content/uploads/documents/Select%2071T-HYN_Datasheet_1-17-2025_Select-Arc.pdf',
+      historical:'https://select-arc.com/wp-content/uploads/documents/Select%2071T-HYN_Datasheet_9-20-2022_SAI.pdf',
+      sha:'a64c769a2efb399af1c9be8968ffe02063ac021e17cbf29b66a84ef39da99dde',
+      copySha:'d290f769d12eb3eb591571f29f422fdb036b1bd395848fb27a88bf8b0504cfe7',
+      historicalSha:'c343218a7945b27486c82d2f9cc3d601c01708ebac2e352e4864850502617b64',
+      sizes:[['0.045',.045,1.2],['0.052',.052,1.3]],
+      rows:[[200,5.1,145,22,.5,.625,13,16],[235,6,160,23,.5,.625,13,16],[300,7.6,185,25,.5,.625,13,16],
+        [375,9.5,215,26,.625,.75,16,19],[440,11.2,235,28,.625,.75,16,19],
+        [150,3.8,120,20,.625,.75,16,19],[200,5.1,175,22,.625,.75,16,19],[250,6.4,225,24,.625,.75,16,19],
+        [310,7.9,250,25,.75,1,19,25],[395,10,280,27,.75,1,19,25]],
+      rowGroups:true,aliases:['Select','Select-Arc','71T-HYN','E71T-1','E71T-1M-H8','E71T-9M-H8','E71T-9M','E71T-1M','FCAW-G','flux','cored','carbon','steel','DCEP'],
+      legacy:[],gas:'75% Ar / 25% CO2',gasAliases:['c25','75/25','75%ar/25%co2'],flow:[40,50],
+      positions:['All Positions','Flat','Horizontal']
+    }]
+  ]);
+  const intervalReferences=new Map();
+  const sameArray=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const inchLabel=n=>({.5:'1/2',.625:'5/8',.75:'3/4',.875:'7/8',1:'1',1.25:'1-1/4'})[n]||String(n);
+  function profileLegacyRows(profile){return profile.legacy.flatMap(key=>wireCharts[key]?.rows||[]);}
+  function reviewedPositionIntervalRows(record,p) {
+    const src=record.sourceIdentity, rows=record.operatingPoints, gas=record.gas, conflict=record.conflicts?.[0];
+    if(record.verificationStatus!=='independently validated' ||
+       ['manufacturer','product','classification','process'].some(k=>record[k]!==p[k]) ||
+       record.sourceUrl!==p.source+'#page=2' || record.polarity!=='DCEP' ||
+       record.edition!=='Select-Arc Select 71T-HYN product data sheet, revision 1/17/2025, two pages.' ||
+       record.transferMode!==null || record.flux!==null || record.specificationEdition!==null ||
+       !sameArray(record.positions,p.positions) ||
+       !sameArray(record.additionalPublishedClassifications,['AWS A5.20 E71T-9M-H8','ASME SFA 5.20 E71T-1M-H8','ASME SFA 5.20 E71T-9M-H8','MIL-DTL-24403/1F MIL-71T-1-HYN-H8']) ||
+       gas?.argonPercent!==75 || gas?.carbonDioxidePercent!==25 ||
+       !sameArray([gas?.flowCfh?.min,gas?.flowCfh?.max],p.flow) ||
+       src?.publicationCount!==1 || src?.publicationId!==record.id || src?.primary?.url!==p.source ||
+       src?.primary?.sha256!==p.sha || src?.primary?.pages!==2 ||
+       src?.samePublicationCopy?.sha256!==p.copySha || src?.samePublicationCopy?.pages!==2 ||
+       src?.historicalPublication?.url!==p.historical || src?.historicalPublication?.sha256!==p.historicalSha ||
+       src?.historicalPublication?.edition!=='9/20/2022' || src?.historicalPublication?.pages!==2 ||
+       src?.corroboration?.url!=='https://select-arc.com/products/select-71t-hyn/' ||
+       record.conflicts?.length!==1 || conflict?.parameter!=='gas flow' ||
+       !sameArray([conflict?.current?.min,conflict?.current?.max,conflict?.current?.unit,conflict?.current?.sourcePage,conflict?.current?.url],[40,50,'CFH',1,p.source]) ||
+       !sameArray([conflict?.historical?.min,conflict?.historical?.max,conflict?.historical?.unit,conflict?.historical?.sourcePage,conflict?.historical?.url],[40,50,'CFM',1,p.historical]) ||
+       !Array.isArray(rows) || rows.length!==p.rows.length)return null;
+    return rows.every((r,i)=>{
+      const d=Math.floor(i/5),j=i%5,all=j<3;
+      return r.id===record.id+'-d'+(d+1)+'-r'+(j+1) &&
+        r.conditionId===record.id+'-d'+(d+1)+(all?'-all':'-fh') &&
+        r.sourcePage===2 && r.sourceRow===i+1 && r.valueType==='published paired starting point' &&
+        r.positionGroup===(all?'All Positions':'Flat & Horizontal') &&
+        sameArray(r.positions,all?['All Positions']:['Flat','Horizontal']) &&
+        sameArray([r.nominalDiameterLabelIn,r.diameterIn,r.diameterMmNominal],p.sizes[d]) &&
+        sameArray([r.wireFeedIpm,r.wireFeedMMinPublished,r.currentA,r.voltageV,r.ctwdIn?.min,r.ctwdIn?.max,
+          r.ctwdMmPublished?.min,r.ctwdMmPublished?.max],p.rows[i]);
+    })?rows:null;
+  }
+  function reviewedIntervalRows(record,p) {
+    if(p.rowGroups)return reviewedPositionIntervalRows(record,p);
+    const source=record.sourceIdentity, review=record.editionAndReverseReview20261228;
+    const rows=record.operatingPoints, gas=record.gas;
+    if(record.verificationStatus!=='independently validated' ||
+       ['manufacturer','product','classification','process'].some(k=>record[k]!==p[k]) ||
+       record.sourceUrl!==p.source+'#page=2' || record.polarity!=='DCEP' ||
+       record.transferMode!==null || record.flux!==null || !sameArray(record.positions,p.positions) ||
+       gas?.argonPercent!==75 || gas?.carbonDioxidePercent!==25 ||
+       !sameArray([gas?.flowCfh?.min,gas?.flowCfh?.max],p.flow) ||
+       !record.unreported || Object.keys(record.unreported).length!==9 || Object.values(record.unreported).some(v=>v!==null) ||
+       source?.publicationCount!==1 || source?.primary?.url!==p.source || source?.primary?.sha256!==p.sha ||
+       source?.samePublicationCopy?.sha256!==p.copySha || source?.primary?.pages!==3 ||
+       source?.corroboration?.url!=='https://select-arc.com/products/select-70c-6/' ||
+       record.edition!=='Select-Arc Select 70C-6 product data sheet, revision 1/17/2025, three pages.' ||
+       review?.historicalPublication?.url!==p.historical || review?.historicalPublication?.sha256!==p.historicalSha ||
+       review?.historicalPublication?.flowLiteral?.unit!=='ft³/min (printed CFM)' ||
+       !sameArray([review?.historicalPublication?.flowLiteral?.min,review?.historicalPublication?.flowLiteral?.max],[40,50]) ||
+       !sameArray(review?.gasFlowUnitConflict?.historicalNormalizedCfh,[2400,3000]) ||
+       review?.gasFlowUnitConflict?.commonOverlap!==null || review?.currentEligibleFlowPublications!==1 ||
+       review?.distinctDatedPublications!==2 || review?.uniqueOperatingPoints!==p.rows.length ||
+       !sameArray(review?.currentPublication?.flowLiteral,{min:40,max:50,unit:'ft³/h (printed CFH)'}) ||
+       !Array.isArray(rows) || rows.length!==p.rows.length) return null;
+    if(!rows.every((r,i)=>r && r.id===record.id+'-d'+(Math.floor(i/4)+1)+'-r'+(i%4+1) &&
+       r.conditionId===record.id+'-d'+(Math.floor(i/4)+1)+'-ctwd'+([.5,.625,.75,1].indexOf(p.rows[i][4])+1) &&
+       r.sourcePage===2 && r.sourceRow===i+1 && r.valueType==='published paired starting point' &&
+       sameArray([r.nominalDiameterLabelIn,r.diameterIn,r.diameterMmNominal],p.sizes[Math.floor(i/4)]) &&
+       sameArray([r.wireFeedIpm,r.wireFeedMMinPublished,r.currentA,r.voltageV,r.ctwdIn?.min,r.ctwdIn?.max,
+         r.ctwdMmPublished?.min,r.ctwdMmPublished?.max],p.rows[i]))) return null;
+    if(!sameArray(review.historicalPublication.p2RowMapping?.currentStableIds,rows.map(r=>r.id))) return null;
+    const known=profileLegacyRows(p);
+    if(!sameArray(known,rows.filter(r=>r.diameterIn===.045).map(r=>[r.wireFeedIpm,r.currentA,r.voltageV,r.voltageV])))return null;
+    return rows;
+  }
+  function intervalTable(record,rows) {
+    const table=element('table',''); table.className='quick-settings';
+    const h=table.createTHead().insertRow();
+    for(const name of ['Wire in (mm nominal)','IPM','A','V','CTWD in',...(rows.some(r=>r.positionGroup)?['Published position']:[])]) h.append(element('th',name));
+    const body=table.createTBody();
+    for(const r of rows) {
+      const line=body.insertRow();line.dataset.sourceRowId=r.id;
+      for(const value of [r.nominalDiameterLabelIn+' ('+r.diameterMmNominal+')',r.wireFeedIpm,r.currentA,r.voltageV,
+          inchLabel(r.ctwdIn.min)+'–'+inchLabel(r.ctwdIn.max),...(r.positionGroup?[r.positionGroup]:[])])line.insertCell().textContent=value;
+    }
+    return table;
+  }
+  function intervalNotes(record,profile) {
+    const items=profile.rowGroups?[
+      element('p','C25 (75% Ar / 25% CO2) · FCAW-G · DCEP · E71T-1M-H8 / E71T-9M-H8. Current January 17, 2025 p. 2 published starting points; nominal metric labels, inclusive CTWD endpoints. All Positions and Flat & Horizontal source rows stay separate; vertical progression is unknown.'),
+      element('p','Two dated editions; 10 unique paired rows. Same-edition branded copies count once. 2025 p. 1 recommends 40–50 CFH, not page 2 test flow. September 20, 2022 p. 1 prints 40–50 CFM (2400–3000 CFH): unresolved unit conflict, no overlap or calculated average.'),
+      element('p','Read-only reference, not a continuous range or thickness-calibrated setting. No interpolation, transfer mode, field measurement, automatic settings, travel, deposition, duty or qualification inferred. Follow the approved WPS.')
+    ]:[
+      element('p','C25 (75% Ar / 25% CO2) · MCAW · DCEP · Flat / Horizontal. Current January 17, 2025 page 2 published starting points; nominal mm labels, not exact inch conversions. CTWD intervals include both endpoints.'),
+      element('p','Two dated editions; 24 unique paired rows. The two 2025 branded copies count once. 2025 p. 1 product flow reference: 40–50 CFH; actual page 2 test flow and transfer mode unknown. Historical September 14, 2022 p. 1 prints 40–50 CFM: conflicting units, held, no overlap or calculated average.'),
+      element('p','Read-only reference, not a continuous range or thickness-calibrated settings. No interpolation, pulse, other-gas adjustment, automatic equipment settings, duty, deposition, travel or qualification from these rows. Follow the approved WPS.'),
+    ];
+    for(const [label,url] of [['2025 datasheet · p. 2',record.sourceUrl],['2022 historical sheet · p. 1 (flow conflict)',profile.historical+'#page=1'],['Manufacturer product page',record.sourceIdentity.corroboration.url]]){
+      const link=sourceLink(url);link.textContent=label;const line=element('p','');line.append(link);items.push(line);
+    }
+    return items;
+  }
+  function addIntervalReference(record,profile) {
+    const rows=reviewedIntervalRows(record,profile);
+    if(!rows)return;
+    intervalReferences.set(record.id,{record,profile,rows});
+    const panel=element('details','');panel.dataset.recordId=record.id;
+    const title=profile.rowGroups?record.product+' · E71T-1M-H8 / E71T-9M-H8 · two wire sizes':record.product+' · E70C-6M-H4 · six wire sizes';
+    const notice=element('p','');notice.setAttribute('role','status');
+    const table=intervalTable(record,rows);
+    panel.append(element('summary',title),notice,table,...intervalNotes(record,profile));
+    const terms=profile.aliases.map(normalize);
+    const match=(r,raw,token,next,prev)=>{
+      const gas=raw.replaceAll('₂','2');
+      if(profile.rowGroups){
+        if(['flat','horizontal','overhead'].includes(raw))return r.positionGroup==='All Positions'||r.positions.includes(raw[0].toUpperCase()+raw.slice(1));
+        if(['all','positions'].includes(raw))return r.positionGroup==='All Positions';
+      }
+      if(profile.gasAliases.includes(gas))return !['in','mm'].includes(next);
+      // Explicit full gas composition, without accepting isolated CO2 as C25.
+      if(raw==='75%'&&next==='ar')return true;
+      if(raw==='ar'&&prev==='75%')return true;
+      if(raw==='25%'&&next?.replaceAll('₂','2')==='co2')return true;
+      if(gas==='co2'&&prev==='25%')return true;
+      // Exact reverse candidates rather than computed/interpolated points.
+      if(/^\d+(?:\.\d+)?$/.test(raw)&&['a','ipm'].includes(next))return Number(raw)===(next==='a'?r.currentA:r.wireFeedIpm);
+      if(['a','ipm'].includes(raw))return /^\d+(?:\.\d+)?$/.test(prev||'')&&Number(prev)===(raw==='a'?r.currentA:r.wireFeedIpm);
+      return electrodeSizeMatcher({diameterIn:r.diameterIn,nominalDiameterMm:r.diameterMmNominal},['DCEP'],terms)(raw,token,next,prev);
+    };
+    const lines=[...table.querySelectorAll('tbody tr')];
+    entries.push({panel,matches:(raw,token,next,prev)=>rows.some(r=>match(r,raw,token,next,prev)),
+      updateRows:tokens=>{
+        // Reject a fragmentary gas composition, even if every individual word could match.
+        const gasWords=tokens.some(t=>['75%','25%','ar','co2'].includes(t.replaceAll('₂','2')));
+        const seq=tokens.join(' ').replaceAll('₂','2');
+        const fullGas=/75% ar(?: \/)? 25% co2/.test(seq);
+        let count=0;
+        lines.forEach((line,i)=>{
+          line.hidden=(gasWords&&!fullGas)||!tokens.every((raw,j)=>!normalize(raw)||match(rows[i],raw,normalize(raw),tokens[j+1],tokens[j-1]));
+          if(!line.hidden)count++;
+        });
+        notice.textContent=count+' of '+rows.length+' published rows. Multiple matches are separate candidates; select size and CTWD before comparing. No inferred setting.';
+        return count>0;
+      }});
+    results.append(panel);
+  }
+  function showIntervalReference(wire,process,material) {
+    const selected=[...intervalProfiles.entries()].find(([,p])=>wire.endsWith(' · '+p.product));
+    if(!selected)return false;
+    const [id,p]=selected,out=$('recResult'),ref=intervalReferences.get(id);
+    if(!ref){out.textContent='Reviewed publication unavailable. Reconnect and reload the settings register.';return true;}
+    const size=p.sizes.find(([label])=>wire===p.pickerClass+' '+label+' in · '+p.product);
+    const ctwd=({'1/2 in':.5,'5/8 in':.625,'3/4 in':.75,'7/8 in':.875,'1 in':1,'1-1/4 in':1.25})[$('indCTWD').value];
+    const flow=$('indTableFlow').valueAsNumber;
+    if(!size||process!==p.process||material!=='Carbon steel'||$('indGas').value!==p.gas||
+      $('indPol').value!=='DCEP'||!(p.rowGroups?['Flat','Horizontal','Overhead']:p.positions).includes($('indPos').value)||$('indTableUse').value!=='reference'||
+      ctwd===undefined||!Number.isFinite(flow)||flow<p.flow[0]||flow>p.flow[1]){
+      out.textContent='Select the exact product size, '+p.process+' carbon steel, C25, DCEP, '+(p.rowGroups?'Flat, Horizontal or Overhead (vertical progression unknown)':'Flat or Horizontal')+', Published table reference, explicit CTWD and actual flow within current 40–50 CFH product reference. Unknown or mismatched conditions are held; the manufacturer does not publish row test flow or transfer mode.';return true;
+    }
+    const rows=ref.rows.filter(r=>r.diameterIn===size[1]&&ctwd>=r.ctwdIn.min&&ctwd<=r.ctwdIn.max&&(!p.rowGroups||r.positionGroup==='All Positions'||r.positions.includes($('indPos').value)));
+    if(!rows.length){out.textContent='No exact published rows within the selected size and CTWD interval.';return true;}
+    const section=element('section','');section.dataset.recordId=id;section.dataset.publishedPaired='true';
+    section.append(element('strong',p.product+' · '+size[0]+' in · '+rows.length+' exact published candidates'),
+      element('p','Selected CTWD '+inchLabel(ctwd)+' in; your entered flow '+flow+' CFH is a comparison with the current product reference, not a verified page 2 test condition.'),
+      intervalTable(ref.record,rows),...intervalNotes(ref.record,p));
+    out.replaceChildren(section);return true;
   }
 
   // Reviewed publication adapters share rendering and matching. No source values are copied to inputs.
@@ -951,10 +1806,61 @@ const consumableIndex = (() => {
     out.replaceChildren(reference);return true;
   }
 
+  // Retain legacy saved filler values; the display label identifies the exact
+  // product, and neither a missing record nor a mismatched condition may fall
+  // through to a generic setting. This is a current-only documentary reference.
+  function showRodReference(wire, process, material) {
+    const selection = [...reviewedRods].flatMap(([id,profile]) =>
+      reviewedRodSizes.map(([diameterIn]) => ({id,profile,diameterIn,
+        key:profile.classes[1]+' '+electrodeSize({diameterIn})}))).find(item=>item.key===wire);
+    if (!selection) return false;
+    const {id,profile,diameterIn}=selection, out=$('recResult');
+    const polarity=$('indPol').value, position=$('indPos').value;
+    if (!['Flat','Horizontal','Vertical uphill','Overhead'].includes(position)) {
+      out.textContent='Confirm progression and position. Tech-Rod excludes vertical down; unspecified vertical or pipe progression is not a match.';
+      return true;
+    }
+    if (process!=='SMAW' || material!==profile.settingsMaterial ||
+        $('indGas').value!=='None' || !['DCEP','AC'].includes(polarity) ||
+        $('indCTWD').value!=='' || $('indTableUse').value!=='reference' ||
+        $('indTableFlow').value!=='') {
+      out.textContent='Match '+profile.product+', '+profile.settingsMaterial+
+        ', SMAW, None for gas, DCEP or AC and Published table reference. Leave CTWD and gas flow unset. No paired settings are available for a mismatch.';
+      return true;
+    }
+    const reviewed=rodReferences.get(id), row=reviewed?.rows.find(r=>r.diameterIn===diameterIn && r.polarity===polarity);
+    if (!row) {
+      out.textContent='Reviewed '+profile.product+' current reference unavailable. Reconnect and reload the verified register; no substitute range is supplied.';
+      return true;
+    }
+    const {record,sets}=reviewed, section=element('section','');
+    section.dataset.publishedStick='true';
+    section.append(
+      element('strong',record.product+' · '+electrodeSize(row)+' · '+row.nominalDiameterMm+' mm nominal · '+polarity),
+      element('p','SMAW · No external shielding gas · '+position+' · DCEP preferred; AC also published.'),
+      element('p','Calculated average '+row.meanMinA+'–'+row.meanMaxA+' A · '+row.sourceCount+' publications'),
+      element('p',(row.conflict?'Published ranges differ. ':'Published ranges agree. ')+
+        (row.commonOverlap[0]>row.commonOverlap[1]?'No common range.':'Common overlap '+row.commonOverlap.join('–')+' A')));
+    appendAverageCalculation(section,row.sources.map(r=>r.minA),row.sources.map(r=>r.maxA),'A');
+    for (const [i,source] of sets.entries()) {
+      const line=element('div','Published '+row.sources[i].minA+'–'+row.sources[i].maxA+' A · ');
+      const link=sourceLink(source.sourceUrl);
+      link.textContent=source.edition+' · '+source.section;
+      line.append(link);
+      section.append(line);
+    }
+    section.append(element('p',record.applicability+' '+record.limitations),
+      element('p','General current range, not adjusted for selected position, machine or thickness. Nominal metric size is a published alias, not an exact conversion. No voltage, travel, deposition or electrode-extension value is supplied. Reference only; no automatic setup or WPS transfer.'));
+    out.replaceChildren(section);
+    return true;
+  }
+
   function showStickRange() {
     const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
+    if (showRodReference(wire, process, material)) return true;
+    if (showIntervalReference(wire, process, material)) return true;
     if (showTtwReference(wire, process, material)) return true;
     const averaged = [...averagedStickProfiles.values(), ...polarityRangeProfiles.values()].find(p => wire.endsWith(' · ' + p.product));
     if (averaged) {
@@ -1041,23 +1947,6 @@ const consumableIndex = (() => {
       else out.textContent = 'No reviewed Fleetweld 5P+ range available for this size and polarity.';
       return true;
     }
-    if (!material.startsWith('Stainless steel ')) return false;
-    const grades = material.slice('Stainless steel '.length).split('/');
-    const [classification, size] = $('indWire').value.split(' ');
-    for (const record of rods) {
-      if (!record.classification.includes(classification) || !grades.every(g => record.materialGrades.includes(g))) continue;
-      const row = record.currentRanges.find(r => electrodeSize(r) === size + ' in');
-      if (!row || !record.polarities.includes($('indPol').value)) continue;
-      const out = $('recResult');
-      if (!['Flat', 'Horizontal', 'Overhead'].includes($('indPos').value)) {
-        out.textContent = 'Confirm progression and position. Tech-Rod excludes vertical down.';
-        return true;
-      }
-      out.replaceChildren(element('strong', record.product + ' · ' + electrodeSize(row)),
-        element('p', row.minA + '–' + row.maxA + ' A · ' + $('indPol').value + ' · Published range for this product only.'),
-        element('p', record.applicability + ' ' + record.limitations), sourceLink(record.sourceUrl));
-      return true;
-    }
     return false;
   }
 
@@ -1068,7 +1957,7 @@ const consumableIndex = (() => {
   });
   search.addEventListener('input', filter);
   filter();
-  settingsRecords.then(records => {
+  settingsRecords.then(async records => {
     if (!records) {
       results.before(element('p', 'Electrode data unavailable. Reconnect and reload to refresh the register.'));
       return;
@@ -1079,9 +1968,16 @@ const consumableIndex = (() => {
         if (rows) ttwReferences.set(profile.filler,rows);
       }
       if (documentaryProfiles.has(record.id)) addDocumentaryReference(record, documentaryProfiles.get(record.id));
+      if (documentaryPairProfiles.has(record.id)) addDocumentaryPair(record, documentaryPairProfiles.get(record.id));
+      if (documentaryRangeProfiles.has(record.id)) addDocumentaryRanges(record, documentaryRangeProfiles.get(record.id));
       if (polarityRangeProfiles.has(record.id)) {
         const reviewed=reviewedPolarityRanges(record,polarityRangeProfiles.get(record.id));
-        if (reviewed) addPublishedStickRanges(reviewed);
+        if (reviewed) {
+          addPublishedStickRanges(reviewed);
+          const extension=polarityRangeExtensions.get(record.id);
+          const extra=extension && reviewedPolarityExtension(record,reviewed,polarityRangeProfiles.get(record.id),extension);
+          if (extra) addPublishedStickRanges(extra);
+        }
       }
       if (averagedStickProfiles.has(record.id)) {
         const reviewed = reviewedAveragedStick(record,averagedStickProfiles.get(record.id));
@@ -1094,7 +1990,7 @@ const consumableIndex = (() => {
       }
       if (record.id === comparisonId && record.verificationStatus.startsWith('source-checked')) addComparison(record);
       if (reviewedRods.has(record.id) && /^(source-checked|independently validated)/.test(record.verificationStatus)) {
-        addRod(record);
+        addRod(record, reviewedRods.get(record.id));
       }
       if (publishedStickIds.has(record.id) && record.verificationStatus === 'independently validated') {
         addPublishedStickRanges(record);
@@ -1105,10 +2001,16 @@ const consumableIndex = (() => {
       if (reviewedProductIds.has(record.id) && record.verificationStatus === 'source-checked') {
         addReviewedProduct(record);
       }
+      if (intervalProfiles.has(record.id)) addIntervalReference(record,intervalProfiles.get(record.id));
       if (pairedProfiles.has(record.id)) {
         addReviewedPairedPoints(record);
       }
     }
+    await Promise.all([
+      ...tandemProfiles.map(profile=>addTandemTest(records,profile)),
+      ...stickEvidence.map(profile=>addStickEvidence(records,profile)),
+      ...wirePointProfiles.map(profile=>addWirePoints(records,profile))
+    ]);
     filter();
   });
   return {showStickRange};
