@@ -1,5 +1,13 @@
 # Trades Reference Assistant master punch list
 
+## December 29 · P3-F-05 · NPS 4 flange drilling and clocking
+
+**v2.215 / cache 2215 candidate.** Search Home for **bolt circle**, open **Flange stud & wrench chart**, then **NPS 4 bolt circle & clocking**. The offline training guide compares forged weld necks in Classes 150 and 300, independent of stud selection. Check opposite edges on holes 1 and 5. The two examples recover 7.50 and 7.88 in. The clocking sketch shows why matching diameters alone cannot establish alignment. No class inference, fit decision, tolerance, drilling template or change to job records.
+
+- [#247](https://github.com/leroypresley66-droid/trades-reference/pull/247) · `flange-nps4-class150-300-opposed-hole-bcd` includes the [clocking addendum](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8186473005). Preserve all 20 existing records from `88a1a0f28bec7a0a2a0ab984a96beb364b1ab3b1` and the complete proposed register `9b0a83c3b3aa603e22e50b7670b4b1136349d455` from `7e0e9258141aba9a6ed1107ecc9024263ddd152b`. Reconcile with main `5282a577971ce0634cd0880f68741fc6a48757ab` after 13 intervening commits.
+- Rechecked Texas Flange and Coastal Flange, both class sheets, NPS 4 rows on PDF page 1. The nominal patterns differ by 0.38 in BCD. Mazzei FRF01522AA00-SUB Rev A sheets 1–2 provide a separate four-hole orientation example only. External originals require a connection. Verify search, diagrams, limits and existing records in `tests/flange-pattern.spec.cjs`.
+- P8-002b · RECOVERY. Intake Q 4, H ≥11. Reuse the sole fabrication PR. Hold the [insulation shield](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8205628646) for separate support review. No changes to #193, #222 or #237. Previous [v2.214 release](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8210405936) verified live. Require fresh PR and push checks, published bytes and offline evidence in [#20](https://github.com/leroypresley66-droid/trades-reference/issues/20) before counting this delivery.
+
 ## December 29 · P2-S-12 · Stick electrode current by size and position
 
 **v2.214 / cache 2214 release candidate.** From Welding Settings choose **Find wire or electrodes**. Search `Stick E9016 5/32`, `Pipemaster 70 5/32 DCEP` or `Atom Arc 3/32`. The offline index compares published current. The three cards do not infer a WPS, job fit, voltage pair, travel speed, duty or rotary rate. No settings or procedure imports. External publications need a connection.
