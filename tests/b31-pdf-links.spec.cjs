@@ -126,6 +126,9 @@ test('B31.3 notice IDs resolve only to their historical reader and never select 
   await page.locator('#tabs [data-tab=codes]').click();
   const query = page.locator('#codeLibrarySearch');
   const results = page.locator('#codeSearchResults');
+  await query.fill('B31.6 1974');
+  const history = results.getByRole('link', {name:/foreword only .*uncorrected historical scan/});
+  await expect(history).toHaveAttribute('href', record.access.documentUrl + '#page=15');
   for (const term of ['B31.3 2020','323.2.2(f)','K304.1.2','B31.3 TP316Ti', ...record.errataCompanions.map(row => row.noticeId)]) {
     await query.fill(term);
     await expect(results.locator(selector)).toBeVisible();
