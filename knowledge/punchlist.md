@@ -1,5 +1,14 @@
 # Trades Reference Assistant master punch list
 
+## December 30 · P2-S-12 · Lincoln SuperGlaze 5356
+
+**v2.217 / cache 2217 candidate.** In Welding Settings → Find wire or electrodes, search `ER5356 3/64 DCEP argon`. For this exact product, which paired feed, voltage and approximate current did Lincoln publish, and how much wire feeds in 45 seconds?
+
+- [Dec 29 reinspection](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8199925609) · `lincoln-superglaze5356-364-argon-web-20261213` · f22b70cd055f2a8391622da6b9dec141163ad254 / 7384ecab9acb92387bf95d82b0a098e7e6fcbd52. Reconciled only the review into main 5616266c, retaining later stick records, historical C8.100 evidence, conflicts and prior holds. No change to stored user data.
+- Independent review reproduced all five rows via the [US family table](https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED038327), undated, Typical Operating Procedures. [C8.05.4 issue 01/26](https://ch-delivery.lincolnelectric.com/api/public/content/2a5d66499318413a94843856c716e8f9?v=b39d2c57) p. 1 confirms classification, package sizes and general gas scope. The PDF supplies no operating points. One web publication across SKU copies.
+- Only `-web-row1` through `-web-row3` qualify for documentary display. GMAW, pure argon, DCEP, 30–50 CFH, 0.5–0.625 in CTWD. At 45 s, .035, 3/64 and 1/16 in feed 577.5, 375 and 270 in respectively. Reject .045, wrong package, gas, polarity, position and thickness. The 3/32 and 1/8 in high-flow rows require manufacturer clarification. ED038327 (.072) has no point. No automatic settings, averaging, deposition, travel, duty, rotary or qualification inference.
+- P8-002b · RECOVERY. Intake Q 2, known H ≥10. One existing handoff, no matching PR. Separate [Hyundai tandem SAW](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8214419660) needs rendered-source confirmation of inside trail current. See #20 for exact CI, offline and delivery status.
+
 ## December 30 · P2-W-07 · Personal welding record protection
 
 **v2.216 / cache 2216 candidate · [#193](https://github.com/leroypresley66-droid/trades-reference/pull/193).** In Welding Procedures, open **Personal WPS, PQR and welder qualification records**. Search Home for `personal WPQ`. Use a separate linked-record backup for device transfer. Store that file securely. These records stay local and remain distinct from Quick WPS drafts and the [staged shared document library](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8205210923).
