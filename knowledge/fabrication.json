@@ -13426,6 +13426,507 @@
           }
         ]
       }
+    },
+    {
+      "id": "nph-300-insulated-pipe-shield-hanger-datum-20260611",
+      "roadmapId": "P3-F-08",
+      "type": "field-identification-reference",
+      "depthBreadth": "breadth",
+      "topicFamily": "Supports / insulation shield identification and nominal diameter",
+      "publisher": "National Pipe Hanger Corporation",
+      "sourceUrl": "https://www.nationalpipehanger.com/pdf/Fig.300.pdf#page=1",
+      "edition": "Fig. 300, sheet footer June 11, 2026; no separate revision code printed",
+      "section": "Physical PDF page 1 of 1; cross-section A/C/D, pipe and tubing selection tables, shield size data table",
+      "accessedOn": "2026-12-29",
+      "verifiedOn": "2026-12-29",
+      "verificationStatus": "source-checked; original tables visually checked",
+      "fieldQuestion": "When fitting a protection shield around insulated industrial pipe, which measured diameter and radial insulation thickness identify the published shield, and what must still be measured before confirming fit?",
+      "applicability": "Identification and stock bookkeeping for National Pipe Hanger Fig. 300 on the outside of foam or fiberglass insulation. Carbon steel ASTM A653 or stainless steel ASTM A240 types 304 and 316 are listed; pre-galvanized finish is listed. No thermal, mechanical, fire, pressure or support-load suitability is determined. Not an HVAC/hydronics feature.",
+      "units": {
+        "barePipeOD": "in",
+        "radialInsulationThicknessA": "in",
+        "drawingD": "in",
+        "shieldLength": "in",
+        "stockC": "gauge as listed; no gauge thickness conversion",
+        "stockWeight": "lb per 100 shields as printed",
+        "hangerSize": "nominal manufacturer label, not measured opening"
+      },
+      "access": {
+        "method": "Original PDF HTTP 200, 247290 bytes. Physical page rendered/visually checked. Links only; permission to reproduce drawings/photos or complete tables not established.",
+        "sha256": "e06d1f5887f15443ea6abccb73e16522180a735fd526e0c52c2d9fceb5507999"
+      },
+      "formula": {
+        "idealCoveredOutsideDiameter": "D_ideal = OD_bare + 2*A; independently 2*(OD_bare/2 + A)",
+        "variables": "Use consistent length units. OD_bare is specified or measured bare outside diameter, A is uniform radial insulation thickness, not total diameter increase. Measure finished jacket at actual support location.",
+        "limits": "Ideal concentric geometry only, positive OD and thickness; excludes jacket, compression, ovality, weld seams, gaps, shield wall, tolerances. D in drawing is not explicitly designated ID or OD; D minus ideal geometry is NOT installation clearance. Hanger size labels are not measured openings."
+      },
+      "selectedEvidence": {
+        "description": "Small set of checked factual lookup inputs, not a complete reproduction; refer to actual product sheet for unlisted combinations.",
+        "pipeSelections": [
+          {
+            "nps": 3,
+            "insulationIn": 1.0,
+            "shieldNumber": 7,
+            "state": "listed"
+          },
+          {
+            "nps": 3,
+            "insulationIn": 1.5,
+            "shieldNumber": 8,
+            "state": "listed"
+          },
+          {
+            "nps": 3,
+            "insulationIn": 2.0,
+            "shieldNumber": 9,
+            "state": "listed"
+          },
+          {
+            "nps": 4,
+            "insulationIn": 0.5,
+            "shieldNumber": null,
+            "state": "not-listed"
+          },
+          {
+            "nps": 4,
+            "insulationIn": 0.75,
+            "shieldNumber": null,
+            "state": "not-listed"
+          },
+          {
+            "nps": 4,
+            "insulationIn": 1.0,
+            "shieldNumber": 8,
+            "state": "listed"
+          },
+          {
+            "nps": 4,
+            "insulationIn": 2.0,
+            "shieldNumber": 10,
+            "state": "listed"
+          }
+        ],
+        "tubingExample": {
+          "nominalTubeSizeIn": 4,
+          "insulationIn": 0.5,
+          "shieldNumber": 7,
+          "note": "Separate tubing table; never use this row for NPS 4 pipe."
+        },
+        "checkedShieldData": [
+          {
+            "shieldNumber": 7,
+            "lengthIn": 12,
+            "stockGauge": 18,
+            "drawingDIn": 5.5625,
+            "hangerLabel": 5,
+            "weightLbPer100": 147
+          },
+          {
+            "shieldNumber": 8,
+            "lengthIn": 12,
+            "stockGauge": 18,
+            "drawingDIn": 6.625,
+            "hangerLabel": 6,
+            "weightLbPer100": 165
+          },
+          {
+            "shieldNumber": 9,
+            "lengthIn": 12,
+            "stockGauge": 18,
+            "drawingDIn": 7.625,
+            "hangerLabel": 7,
+            "weightLbPer100": 190
+          },
+          {
+            "shieldNumber": 10,
+            "lengthIn": 12,
+            "stockGauge": 18,
+            "drawingDIn": 8.625,
+            "hangerLabel": 8,
+            "weightLbPer100": 210
+          }
+        ]
+      },
+      "corroboration": [
+        {
+          "sourceUrl": "https://www.nationalpipehanger.com/pdf/Fig.220-221.pdf#page=1",
+          "edition": "Figures 220/221, November 13, 2026 footer",
+          "section": "Physical PDF page 1 of 1, hanger size selection guide",
+          "finding": "Separate welded-shield hangers for vapor-sealed lines. Nominal labels agree on NPS3 at A=1,1.5,2 and NPS4 at A=1,2. NPS4 at A=0.5 is listed as label 5 for this different assembly but dash for Fig.300. Current sheet does not identify Fig.300 as the interchangeable shield. Do not substitute.",
+          "access": "HTTP 200, 217542 bytes; visually checked",
+          "sha256": "5b157dceb21fcdebb69591206e7523027a96d7ec6e9bd5ef544105bfd39dc62a"
+        },
+        {
+          "sourceUrl": "https://www.wheatland.com/wp-content/uploads/2025/03/ASTM-A53-Type-F-Grade-B-Frequently-Asked-Questions.pdf#page=2",
+          "edition": "Wheatland Tube A53 Type F Grade B FAQ; no printed edition/date on page 2; PDF metadata last modified March 27, 2025",
+          "section": "Physical page 2 of 4, A53 plain-end pipe dimension table, NPS 2, 3 and 4, schedule 40/80 rows",
+          "finding": "Specified outside diameters 2.375, 3.500 and 4.500 in; use only as independent nominal OD check, not pressure, material or wall qualification for another pipe.",
+          "access": "HTTP 200, 345708 bytes; actual page 2 visually checked",
+          "sha256": "95f39e9454ffc09ea82b44a7dacf2575e03ad913199984d566c90487b0258fdb"
+        }
+      ],
+      "drawingCheck": {
+        "publisher": "Memorial University Marine Institute (host of training drawing set; drawing title block does not identify original organization)",
+        "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=8",
+        "number": "PS-036-B-08",
+        "revision": "0",
+        "date": "2007-10-12",
+        "sheet": "1 of 1, physical PDF page 8 of 19; plan view, NTS",
+        "units": "feet/inches and bracketed decimal inches",
+        "access": "HTTP 200, 1112966 bytes; actual sheet visually checked, publisher full drawing set linked; redistribution permission not established.",
+        "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3",
+        "finding": "Bill of material row 01 has one NPS3 schedule 80 pipe B-08-01; row 02 lists two NPS3 schedule 80 BW elbows. Three physical components by BOM; plan projection shows one elbow outline and does not independently resolve both routes. Do not count visible outlines instead of BOM. Bilge service, blast and paint shown, no insulation thickness, support count or locations. That drawing cannot specify shield selection. Do not add hypothetical insulation to drawing BOM. Printed 2 ft 4-1/2 in versus [28.56] differs by 0.06 in; hold any cut-length use pending clarification.",
+        "trainingOnly": "Hypothetical NPS3 + 1 in radial insulation is separate from drawing. Nominal covered OD = 5.5 in; figure 300 size 7, hanger label 5; check actual fit and design."
+      },
+      "communityLead": {
+        "sourceUrl": "https://www.reddit.com/r/pipefitter/comments/13rn4y2/",
+        "edition": "Indexed contributor excerpt; original date and full context not verified",
+        "reported": "Contributor anticipated 2-inch copper with 2-inch insulation and a nominal 6-inch hanger, with some room.",
+        "access": "Indexed search excerpt only; full direct URL returned HTTP 403 and web open returned an internal error. No verified fit claim from this post.",
+        "independentCheck": "Hypothetical measured bare OD 2.000 in yields 6.000 in covered OD; 2.125 in yields 6.125 in. Neither is an assertion of the actual nominal copper tube OD. A 6-inch nominal label alone gives no actual bore or clearance; measure and verify model."
+      },
+      "sourceAccessGaps": [
+        {
+          "sourceUrl": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/ph-20-catalog-sections/pipe-supports-guides-shields-saddles-section-pipe-hanger-catalog.pdf",
+          "error": "Direct HTTP 403; indexed material not used as verified drawing.",
+          "nextAction": "Obtain authorized publisher sheet if comparison needed; National source was accessible."
+        },
+        {
+          "sourceUrl": "https://www.reddit.com/r/pipefitter/comments/13rn4y2/",
+          "error": "Direct HTTP 403; search open internal error.",
+          "nextAction": "Seek full post when accessible; retain indexed report only, no fit advice from it."
+        }
+      ],
+      "originalFieldChecklist": [
+        "Read the support detail and actual pipe material, NPS or tube identity; check bare OD rather than substituting the nominal label.",
+        "Verify insulation type and radial thickness, finished OD including jacket, actual contact surface, shield model and manufacturer drawing. Record support marks and required quantity separately.",
+        "Use the correct pipe or tube selection chart. A dash or off-table thickness stays unresolved; do not interpolate across products or force fit.",
+        "Confirm dimensions and actual assembled opening using the exact specified hardware and job support design. Preserve manufacturer sheet date, measured values, support mark and any hold."
+      ],
+      "limitations": "Nominal table selections do not establish support sizing, hanger load rating, actual fit, code or job acceptance. No design/qualification authority; no catalog drawings, photos or full tables reproduced. Do not assume installation clearances, support count, wall tolerances, shield interchangeability, or insulation on the training spool.",
+      "readiness": "Source-backed candidate for a stand-alone fabrication reference and field measurement checklist; no calculator or app release authorized. Exact-source verification and integration gates remain required.",
+      "calculatorEligible": false,
+      "workedTests": [
+        {
+          "description": "Fig.300 two-table lookup",
+          "input": "NPS 3, radial insulation 1 in",
+          "expected": [
+            7,
+            5.5625,
+            5,
+            1.47
+          ],
+          "actual": [
+            7,
+            5.5625,
+            5,
+            1.47
+          ],
+          "passed": true
+        },
+        {
+          "description": "Independent nominal label comparison",
+          "input": "Fig.220/221 NPS 3, 1 in",
+          "expected": 5,
+          "actual": 5,
+          "passed": true
+        },
+        {
+          "description": "Fig.300 two-table lookup",
+          "input": "NPS 3, radial insulation 3/2 in",
+          "expected": [
+            8,
+            6.625,
+            6,
+            1.65
+          ],
+          "actual": [
+            8,
+            6.625,
+            6,
+            1.65
+          ],
+          "passed": true
+        },
+        {
+          "description": "Independent nominal label comparison",
+          "input": "Fig.220/221 NPS 3, 3/2 in",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "description": "Fig.300 two-table lookup",
+          "input": "NPS 3, radial insulation 2 in",
+          "expected": [
+            9,
+            7.625,
+            7,
+            1.9
+          ],
+          "actual": [
+            9,
+            7.625,
+            7,
+            1.9
+          ],
+          "passed": true
+        },
+        {
+          "description": "Independent nominal label comparison",
+          "input": "Fig.220/221 NPS 3, 2 in",
+          "expected": 7,
+          "actual": 7,
+          "passed": true
+        },
+        {
+          "description": "Fig.300 two-table lookup",
+          "input": "NPS 4, radial insulation 1 in",
+          "expected": [
+            8,
+            6.625,
+            6,
+            1.65
+          ],
+          "actual": [
+            8,
+            6.625,
+            6,
+            1.65
+          ],
+          "passed": true
+        },
+        {
+          "description": "Independent nominal label comparison",
+          "input": "Fig.220/221 NPS 4, 1 in",
+          "expected": 6,
+          "actual": 6,
+          "passed": true
+        },
+        {
+          "description": "Fig.300 two-table lookup",
+          "input": "NPS 4, radial insulation 2 in",
+          "expected": [
+            10,
+            8.625,
+            8,
+            2.1
+          ],
+          "actual": [
+            10,
+            8.625,
+            8,
+            2.1
+          ],
+          "passed": true
+        },
+        {
+          "description": "Independent nominal label comparison",
+          "input": "Fig.220/221 NPS 4, 2 in",
+          "expected": 8,
+          "actual": 8,
+          "passed": true
+        },
+        {
+          "description": "Dash is not a size",
+          "input": "NPS 4 pipe, 1/2 in",
+          "expected": "hold-publisher-dash",
+          "actual": "hold-publisher-dash",
+          "passed": true
+        },
+        {
+          "description": "Dash is not a size",
+          "input": "NPS 4 pipe, 3/4 in",
+          "expected": "hold-publisher-dash",
+          "actual": "hold-publisher-dash",
+          "passed": true
+        },
+        {
+          "description": "Tube is not pipe",
+          "input": "4 in tubing, 1/2 in insulation",
+          "expected": [
+            7,
+            5.5625,
+            5,
+            1.47
+          ],
+          "actual": [
+            7,
+            5.5625,
+            5,
+            1.47
+          ],
+          "passed": true
+        },
+        {
+          "description": "Separate assembly catalog cannot fill dash",
+          "input": "Fig.220/221 NPS4 half inch hanger label 5; Fig.300 dash",
+          "expected": "hold-publisher-dash",
+          "actual": "hold-publisher-dash",
+          "passed": true
+        },
+        {
+          "description": "No interpolation",
+          "input": "NPS4, 7/8 in",
+          "expected": "hold-not-in-checked-subset",
+          "actual": "hold-not-in-checked-subset",
+          "passed": true
+        },
+        {
+          "description": "Missing insulation",
+          "input": "NPS3, unknown",
+          "expected": "hold-invalid-or-missing",
+          "actual": "hold-invalid-or-missing",
+          "passed": true
+        },
+        {
+          "description": "Negative insulation",
+          "input": "NPS3, -1 in",
+          "expected": "hold-invalid-or-missing",
+          "actual": "hold-invalid-or-missing",
+          "passed": true
+        },
+        {
+          "description": "Unknown pipe/tube identity",
+          "input": "4, 1/2 in",
+          "expected": "hold-invalid-or-missing",
+          "actual": "hold-invalid-or-missing",
+          "passed": true
+        },
+        {
+          "description": "Covered nominal diameter",
+          "input": "OD 7/2 in and radial thickness 1 in",
+          "expected": 5.5,
+          "actual": 5.5,
+          "passed": true
+        },
+        {
+          "description": "Independent radius method",
+          "input": "OD 7/2 in and radial thickness 1 in",
+          "expected": 5.5,
+          "actual": 5.5,
+          "passed": true
+        },
+        {
+          "description": "Drawing D minus geometric diameter, NOT clearance",
+          "input": "Fig.300 size 7, OD 7/2, A 1",
+          "expected": 0.0625,
+          "actual": 0.0625,
+          "passed": true
+        },
+        {
+          "description": "Covered nominal diameter",
+          "input": "OD 7/2 in and radial thickness 3/2 in",
+          "expected": 6.5,
+          "actual": 6.5,
+          "passed": true
+        },
+        {
+          "description": "Independent radius method",
+          "input": "OD 7/2 in and radial thickness 3/2 in",
+          "expected": 6.5,
+          "actual": 6.5,
+          "passed": true
+        },
+        {
+          "description": "Drawing D minus geometric diameter, NOT clearance",
+          "input": "Fig.300 size 8, OD 7/2, A 3/2",
+          "expected": 0.125,
+          "actual": 0.125,
+          "passed": true
+        },
+        {
+          "description": "Covered nominal diameter",
+          "input": "OD 7/2 in and radial thickness 2 in",
+          "expected": 7.5,
+          "actual": 7.5,
+          "passed": true
+        },
+        {
+          "description": "Independent radius method",
+          "input": "OD 7/2 in and radial thickness 2 in",
+          "expected": 7.5,
+          "actual": 7.5,
+          "passed": true
+        },
+        {
+          "description": "Drawing D minus geometric diameter, NOT clearance",
+          "input": "Fig.300 size 9, OD 7/2, A 2",
+          "expected": 0.125,
+          "actual": 0.125,
+          "passed": true
+        },
+        {
+          "description": "Covered nominal diameter",
+          "input": "OD 9/2 in and radial thickness 1 in",
+          "expected": 6.5,
+          "actual": 6.5,
+          "passed": true
+        },
+        {
+          "description": "Independent radius method",
+          "input": "OD 9/2 in and radial thickness 1 in",
+          "expected": 6.5,
+          "actual": 6.5,
+          "passed": true
+        },
+        {
+          "description": "Drawing D minus geometric diameter, NOT clearance",
+          "input": "Fig.300 size 8, OD 9/2, A 1",
+          "expected": 0.125,
+          "actual": 0.125,
+          "passed": true
+        },
+        {
+          "description": "Exact inch to mm",
+          "input": "12 in",
+          "expected": 304.8,
+          "actual": 304.8,
+          "passed": true
+        },
+        {
+          "description": "Shield-only stock mass estimate",
+          "input": "Six size-7 shields; 147 lb per 100",
+          "expected": 8.82,
+          "actual": 8.82,
+          "passed": true
+        },
+        {
+          "description": "Forum scenario, measured OD 2.000 in",
+          "input": "2 in radial insulation",
+          "expected": 6.0,
+          "actual": 6.0,
+          "passed": true
+        },
+        {
+          "description": "Forum sensitivity, measured OD 2.125 in",
+          "input": "2 in radial insulation",
+          "expected": 6.125,
+          "actual": 6.125,
+          "passed": true
+        },
+        {
+          "description": "B-08 drawing material count",
+          "input": "BOM row 01 qty1, row 02 qty2",
+          "expected": 3,
+          "actual": 3,
+          "passed": true
+        },
+        {
+          "description": "B-08 insulation absent",
+          "input": "NPS3 but no A dimension/support layout",
+          "expected": "hold-invalid-or-missing",
+          "actual": "hold-invalid-or-missing",
+          "passed": true
+        },
+        {
+          "description": "B-08 printed dimension discrepancy, no cut released",
+          "input": "28.56 in minus 2 ft 4-1/2 in",
+          "expected": 0.06,
+          "actual": 0.06,
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": []
