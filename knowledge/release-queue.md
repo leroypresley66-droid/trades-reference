@@ -1,5 +1,14 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 30 · P2-W-07 · Personal welding record protection
+
+**v2.216 / cache 2216 candidate · [#193](https://github.com/leroypresley66-droid/trades-reference/pull/193).** In Welding Procedures, open **Personal WPS, PQR and welder qualification records**. Search Home for `personal WPQ`. Use a separate linked-record backup for device transfer. Store that file securely. These records stay local and remain distinct from Quick WPS drafts and the [staged shared document library](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8205210923).
+
+- Reconcile `linked-welding-records` from `c643b0861bd1724d5d37625628c632c2c3072c73` with `33b14c9570cf409f326082b78ec9cc6a58798259`. Preserve WPS, PQR, WPQ and WOPQ layouts, exact revision links and printable saved snapshots. User-entered review evidence never confers qualification. Each new revision starts as a draft. Verify edition, authority and supporting reports separately.
+- Regression reproduced inherited approval, unsubstantiated imports and an oversized save that failed the collection reader. Validate the proposed collection before writing. Reject invalid evidence, dangling or incompatible links and conflicting IDs. Keep the original collection on rejection. Local offline `tests/welding-records.spec.cjs` passed four scenarios on each browser profile, including restore into an empty collection, pinned PQR history, private export separation and prior data retention.
+- Format references only · ASME Section IX suggested forms QW-482, QW-483 and QW-484A/B, AWS D17.1/D17.1M:2010-AMD1 figures 5.13, 5.14 and 5.1. No automatic edition, qualification range, signed attachment, WPDS coverage or cross-standard validation. Original links require a connection.
+- P8-002b · RECOVERY. Intake Q 3, H ≥10. Hold #222 and #237 for Codes and retain the separate library and tracker candidates. [v2.215 verified live](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8211368692). See [#20](https://github.com/leroypresley66-droid/trades-reference/issues/20) for exact-head, push and deployed offline checks before crediting delivery.
+
 ## December 29 · P3-F-05 · NPS 4 flange drilling and clocking
 
 **v2.215 / cache 2215 candidate.** Search Home for **bolt circle**, open **Flange stud & wrench chart**, then **NPS 4 bolt circle & clocking**. The offline training guide compares forged weld necks in Classes 150 and 300, independent of stud selection. Check opposite edges on holes 1 and 5. The two examples recover 7.50 and 7.88 in. The clocking sketch shows why matching diameters alone cannot establish alignment. No class inference, fit decision, tolerance, drilling template or change to job records.

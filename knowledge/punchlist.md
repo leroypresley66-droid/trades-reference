@@ -1,5 +1,14 @@
 # Trades Reference Assistant master punch list
 
+## December 30 · P2-W-07 · Personal welding record protection
+
+**v2.216 / cache 2216 candidate · [#193](https://github.com/leroypresley66-droid/trades-reference/pull/193).** In Welding Procedures, open **Personal WPS, PQR and welder qualification records**. Search Home for `personal WPQ`. Use a separate linked-record backup for device transfer. Store that file securely. These records stay local and remain distinct from Quick WPS drafts and the [staged shared document library](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8205210923).
+
+- Reconcile `linked-welding-records` from `c643b0861bd1724d5d37625628c632c2c3072c73` with `33b14c9570cf409f326082b78ec9cc6a58798259`. Preserve WPS, PQR, WPQ and WOPQ layouts, exact revision links and printable saved snapshots. User-entered review evidence never confers qualification. Each new revision starts as a draft. Verify edition, authority and supporting reports separately.
+- Regression reproduced inherited approval, unsubstantiated imports and an oversized save that failed the collection reader. Validate the proposed collection before writing. Reject invalid evidence, dangling or incompatible links and conflicting IDs. Keep the original collection on rejection. Local offline `tests/welding-records.spec.cjs` passed four scenarios on each browser profile, including restore into an empty collection, pinned PQR history, private export separation and prior data retention.
+- Format references only · ASME Section IX suggested forms QW-482, QW-483 and QW-484A/B, AWS D17.1/D17.1M:2010-AMD1 figures 5.13, 5.14 and 5.1. No automatic edition, qualification range, signed attachment, WPDS coverage or cross-standard validation. Original links require a connection.
+- P8-002b · RECOVERY. Intake Q 3, H ≥10. Hold #222 and #237 for Codes and retain the separate library and tracker candidates. [v2.215 verified live](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8211368692). See [#20](https://github.com/leroypresley66-droid/trades-reference/issues/20) for exact-head, push and deployed offline checks before crediting delivery.
+
 ## December 29 · P3-F-05 · NPS 4 flange drilling and clocking
 
 **v2.215 / cache 2215 candidate.** Search Home for **bolt circle**, open **Flange stud & wrench chart**, then **NPS 4 bolt circle & clocking**. The offline training guide compares forged weld necks in Classes 150 and 300, independent of stud selection. Check opposite edges on holes 1 and 5. The two examples recover 7.50 and 7.88 in. The clocking sketch shows why matching diameters alone cannot establish alignment. No class inference, fit decision, tolerance, drilling template or change to job records.
@@ -1235,9 +1244,9 @@ Approved expansion supplements existing roadmap; all new deliverables pending un
 | P2-S-14 | Settings | pending | Manufacturer-specific consumable storage, SAW flux, tungsten selection and preparation; current product corroboration |
 | P2-A-06 | Integration | pending | Shared forward/inverse solver for heat, rotation, wire, deposition and time; independently solvable partial outputs, blank != zero, overdetermined conflict tests; no unsupported empirical inverse |
 | P2-A-07 | Integration | pending | Joint volume, filler/gas usage and cost, pass-specific production plans, machine/feeder/positioner profiles, measured versus estimated comparison |
-| P2-W-07 | Procedures | pending | Distinct linked WPS/PQR/WPQ/WPDS records; CWB eight-block completeness, ASME/AWS/CSA code-specific rules separate, current editions, authorization and evidence |
+| P2-W-07 | Procedures | partial · personal records #193 | Distinct linked WPS/PQR/WPQ/WPDS records; CWB eight-block completeness, ASME/AWS/CSA code-specific rules separate, current editions, authorization and evidence |
 | P2-W-08 | Procedures | pending | Multiprocess deposited thickness, joint drawings/pass diagrams, thermal and toughness requirements, actual test results, continuity; never infer qualification from samples |
-| P2-W-09 | Integration | pending | Linked records, revisions, exports/print, portable IDs and backward-compatible backups; preserve draft provenance on transfer |
+| P2-W-09 | Integration | partial · linked export #193 | Linked records, revisions, exports/print, portable IDs and backward-compatible backups; preserve draft provenance on transfer |
 | P4-F-10 | Fabrication | pending | User-supplied Navy chapter original diagrams first; resolve miter and Y discrepancies independently; printable scaled saddle/lateral/reducer/miter templates with kerf and test dimensions |
 | P3-F-09 | Fabrication | pending | Flange/layout/fit-up tool selection using Mathey Dearman, Flange Wizard and Contour; do not infer pressure rating or alignment tolerance from tool catalog |
 | P8-U-08 | Integration | v2.186 live · #180 search follow-up | Stable tool keys, favorite migration and eight sections. See December 21 review and issue #20 for CI, deployment and device evidence. |
@@ -1399,3 +1408,8 @@ Existing #200 only. Fresh main8edc217 preserves B-12 merged/public proof and all
 ## Prior #204 regression provenance · December 19
 
 Head d2dc7b5 failed both browser projects because Calculate lost calcAction. Corrected source head 82b00339 restored that class without changing existing assertions or paired data. The corrected head passed both prior CI checks. This integration rebases the same four app/test blobs on current main and finalizes current controls before new full CI.
+
+
+## Historical submission · P2-W-07 / P2-W-09 linked welding records candidate
+
+User-approved original forms add WPS, PQR, WPQ and WOPQ with ASME Section IX default, optional AWS D1.1/D17.1 and other standards, explicit edition, actual variables, qualified limits and evidence references. Revisions and supporting record IDs are retained. Qualification status is user-recorded, with reviewer/evidence required for approval status. No qualification ranges are inferred. Separate mergeable JSON backup and printable HTML support offline transport. Existing generic WPS records stay available. No embedded test-report attachment storage or automatic code validation is delivered. Two offline desktop/Android-emulation tests passed. Candidate v2.177 awaits exact-head CI and release review, including version reconciliation with other open candidates.

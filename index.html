@@ -164,11 +164,19 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 .weldQuickStep{margin:.9rem 0 .4rem;font-size:1rem;font-weight:750}
 #weldQuickStatus{margin:.4rem 0;padding:.55rem;border-inline-start:3px solid #16827b;overflow-wrap:anywhere}
 
-</style></head>
+</style><style>
+#linkedWeldingRecords {overflow-wrap:anywhere}
+#linkedWeldingRecords fieldset {min-width:0;margin:1em 0;border:1px solid currentColor;border-radius:8px}
+#linkedWeldingRecords :is(legend,button) {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#linkedWeldingRecords input[type=checkbox] {width:auto}
+#linkedWeldingRecords .grid>* {min-width:0}
+#linkedWeldingRecords [role=status] {font-weight:600}
+</style>
+</head>
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.215</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.216</span></div>
 </header>
 <main>
 <nav id="fieldNav" aria-label="Main navigation">
@@ -234,7 +242,7 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
 <div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.215</p></div><div class="card">
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.216</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -345,7 +353,12 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 3/8 | .045 | 330–375 | 165–175 | 17–18</pre><p>Do not use these self-shielded values without exact consumable verification. Miller screenshot does not recommend self-shielded at 1/2 or 5/8 in; not a universal process prohibition.</p></details>
 </section>
 
-<section id="procedures" class="hidden"><div class="card" data-tool-key="procedures:0"><h2>Quick WPS draft</h2><p id="pg_jointContext" class="small"></p><p class="small">Start with the base metal and joint. Add only the passes you need.</p><p class="small">Choose what you are welding, enter each pass, then build your draft. Approval is required before code work.</p><details class="pgGroup" id="testDraftPanel"><summary>Draft from a UA test packet or custom row</summary>
+<section id="procedures" class="hidden">
+<details class="card" id="linkedWeldingRecords" data-tool-key="linked-welding-records" data-search-terms="personal linked records WPQ WOPQ revisions backup">
+<summary><h2>Personal WPS, PQR and welder qualification records</h2></summary>
+<p>Saved on this browser only. Export a separate backup before changing devices. Keep personnel data and exported files private.</p>
+</details>
+<div class="card" data-tool-key="procedures:0"><h2>Quick WPS draft</h2><p id="pg_jointContext" class="small"></p><p class="small">Start with the base metal and joint. Add only the passes you need.</p><p class="small">Choose what you are welding, enter each pass, then build your draft. Approval is required before code work.</p><details class="pgGroup" id="testDraftPanel"><summary>Draft from a UA test packet or custom row</summary>
 <div id="testDraftForm"><div class="grid"><label>Coupon base metal<select id="packetMetal"><option value="">All base metals</option></select></label><label>Test process<select id="packetProcess"><option value="">All processes</option></select></label></div><small id="packetMatches" role="status"></small><label>Test or custom procedure<select id="testDraftChoice"><option value="">Select a test…</option></select></label>
 <div id="testDraftFields" hidden></div>
 <div id="testDraftHandoffGroup" hidden><label>TIG-to-fill handoff<select id="testDraftHandoff"><option value="">Partial TIG fill to confirm</option><option value="after-hot">Switch after the TIG hot pass</option><option value="after-partial">Switch after partial TIG fill</option></select></label></div>
@@ -1157,7 +1170,7 @@ Coastal Flange · <a href="https://catalog.coastalflange.com/Asset/150-WN.pdf#pa
 <div class="card" data-tool-key="notes:0"><h2>Job folders</h2><button type="button" id="newJobFolder">Create job folder</button> <button type="button" data-open-credentials>Licenses &amp; Certifications</button>
 <div id="jobFolders"></div></div>
 <div class="card" data-tool-key="notes:1">
-<h2>Saved Reference Notes</h2><button type="button" id="openWeldRecords" onclick="showFieldScreen('records')">Welding records and saved procedures</button><p>Backups are local JSON files. Export before restoring, clearing browser data or changing devices. No automatic cloud backup.</p>
+<h2>Saved Reference Notes</h2><button type="button" id="openWeldRecords" onclick="showFieldScreen('records')">Welding records and saved procedures</button><p>Backups are local JSON files. Export before restoring, clearing browser data or changing devices. No automatic cloud backup. Personal WPS, PQR, WPQ and WOPQ records have a separate backup in Welding Procedures.</p>
 <label>Search all records<input id="search" oninput="render()" placeholder="Material, WPS, code, machine..."></label><label><input type="checkbox" id="includeCredentials" autocomplete="off"> Include credentials and photos in this backup</label><button onclick="backup()">Export backup</button><span id="backupStatus" role="status"></span><label>Restore backup (replaces records)<input type="file" accept=".json" onchange="restore(this)"></label><div id="allNotes"></div>
 </div>
 </section>
@@ -2847,6 +2860,7 @@ pgScheduleOptions();
 <script src="./cut-ends.js"></script>
 <script src="./scale-speed.js"></script>
 <script src="./resume-task.js"></script>
+<script src="./welding-records.js"></script>
 <script src="./procedure-quick.js"></script>
 <script src="./rotary-pass-log.js"></script>
 <script src="./active-job.js"></script>
