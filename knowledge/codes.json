@@ -27988,6 +27988,193 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "asme-section-i-p4b-legacy-mechanical-screen-20261230",
+      "roadmapId": "P6-C-02",
+      "type": "Job boundary evidence checklist",
+      "fieldQuestion": "An older mechanical main-steam assembly and a new welded spool share a boiler number. Does item 8 document a field test for the new spool?",
+      "summary": "Keep the old report with the assembly it describes. Identify the form and revision before reading the item number. A matching boiler number alone cannot trace a new weld, establish the scope of a test or locate the Section I / B31.1 boundary.",
+      "applicability": "US power boiler turnover review, externally supplied piping. Screen historical records before tying a proposed spool to a specific steam outlet. No presumption about repair, alteration or new construction.",
+      "sourceUrl": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/standards_certification/bpvc%20data%20forms/bpvc_i_p-4b.pdf",
+      "edition": "ASME BPVC Section I blank Form P-4B, footer 07/17 (historical). Form revision only.",
+      "section": "PDF p. 1 of 1, heading, items 3–9 and field assembly certificates. A for document layout and purpose only.",
+      "accessedOn": "2026-12-30",
+      "verifiedOn": "2026-12-30",
+      "verificationStatus": "source-checked",
+      "units": "Document locators are dimensionless. Preserve the actual pressure and temperature units and pressure basis from job records. Resolve omissions before comparison. No pressure calculation or test setting.",
+      "relatedRecord": "asme-section-i-p4a-boundary-evidence-2023",
+      "access": "Public links only. Both ASME originals rendered and checked on every PDF page. No form reproduction, executed data, full Code text or offline redistribution rights assumed.",
+      "sources": [
+        {
+          "publisher": "ASME",
+          "rating": "A",
+          "url": "https://www.asme.org/codes-standards/publications-information/asme-data-report-forms",
+          "section": "Section I, P-4A and P-4B entries and double-asterisk legend, undated, checked 2026-12-30",
+          "finding": "ASME flags P-4B as no longer included in the Code. The directory links P-4A for fabricated piping. The marker alone gives no job effective date."
+        },
+        {
+          "publisher": "ASME",
+          "rating": "A",
+          "url": "https://www.asme.org/getmedia/4dab6e11-9045-4708-92a1-e6340376e1b6/bpvc_i_p-4a-2023-1.pdf",
+          "section": "Section I P-4A, footer 07/23, PDF pp. 1–2 of 2, items 4–11 and shop and field certificates",
+          "finding": "The two test locations distinguish shop work from field work. Match the form ID across sheets and check the field description and actual inspection coverage."
+        },
+        {
+          "publisher": "HSB",
+          "rating": "C",
+          "url": "https://www.munichre.com/content/dam/munichre/hsb/hsb-iic/documents/hsb-gies-2023-september-pressure-points-newsletter.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/hsb-gies-2023-september-pressure-points-newsletter.pdf",
+          "section": "Pressure Points, Q3 2023, Jayaram Vattappilly on hydrotest documentation for externally supplied boiler external piping, pp. 3–4 of 8, discussion of PG-104.1 Note (2)",
+          "finding": "Explains consolidation of the forms and distinguishing welded sections from mechanical assembly. Engineering context only. Verify the actual governing text and instructions before selecting a report."
+        }
+      ],
+      "editionReview": {
+        "publisherOnly": [
+          "ASME BPVC.I-2025 https://www.asme.org/codes-standards/find-codes-standards/bpvc-i-bpvc-section-i-rules-construction-power-boilers?productKey=300010",
+          "ASME B31.1-2026 https://www.asme.org/codes-standards/find-codes-standards/b31-1-power-piping/2026/pdf"
+        ],
+        "originalWork": "Read the executed report item 6 for year, addenda and cases. Obtain original construction documents and applicable B31.1 edition separately.",
+        "legal": "Unknown for both scopes. Record jurisdiction, adopting instrument, incorporated editions, effective dates, local amendments, exceptions and applicability to existing work.",
+        "contract": "Unknown. Check project specifications, approved changes, editions and owner requirements independently for each scope."
+      },
+      "fieldChecklist": [
+        "Read the header, footer and page sequence. On P-4B 07/17, item 8 on page 1 concerns the field test of the described mechanical assembly. Preserve the original signed record and inspection references.",
+        "On P-4A 07/23, page 1 item 8 concerns the shop test. For field work inspect page 2 items 10 and 11 and the applicable signed blocks. Request missing sheets. Never transfer a result by item number.",
+        "Trace from the nameplate and boiler report through the steam nozzle, joint IDs and valve tags on the approved P&ID and revision-controlled isometric. Match service, piping and boiler registrations, order, report ID and material description. Mark mechanical sections and new welds separately.",
+        "Have the responsible designer reconcile that marked route with the applicable Section I scope provisions and figures (check PG-58 and PG-59), B31.1 scope and applicable jurisdictional rulings. Retain the approved boundary and responsibility split. Escalate unresolved limits to the inspector and jurisdiction.",
+        "For the new spool, obtain the applicable report or documented alternative. Link material traceability, weld map, WPS/PQR and personnel evidence where required, including the invoked Section IX edition. Trace examination method, extent, acceptance basis, results and repairs to the governing construction requirements.",
+        "Compare signed test limits, equipment and joint coverage, date, units, witnesses and acceptance record with the as-built package. Resolve split or missing test coverage and retain written dispositions before turnover."
+      ],
+      "limitations": "Historical status does not invalidate an earlier assembly. Neither blank form proves a completed test. Exact clauses, figures, amendments and job applicability remain unverified. No form mandate, boundary location, qualification, approval or test acceptance inferred.",
+      "readiness": "Evidence checklist for Codes integration review only. Existing boiler guide links P-4A. Legacy item cross-check absent. No calculator or automated sign-off.",
+      "checkMethod": "Compare rendered headings against numbered test labels extracted using pdftotext -layout keyed by form, footer, PDF page and item. Synthetic flags exercise conservative review holds. A locator identifies a blank field only.",
+      "workedTests": [
+        {
+          "input": {
+            "form": "P-4B",
+            "revision": "07/17",
+            "page": 1,
+            "item": 8,
+            "requestedTest": "field"
+          },
+          "expected": "field locator only",
+          "actual": "field locator only",
+          "passed": true
+        },
+        {
+          "input": {
+            "form": "P-4A",
+            "revision": "07/23",
+            "page": 1,
+            "item": 8,
+            "requestedTest": "shop"
+          },
+          "expected": "shop locator only",
+          "actual": "shop locator only",
+          "passed": true
+        },
+        {
+          "input": {
+            "form": "P-4A",
+            "revision": "07/23",
+            "page": 1,
+            "item": 8,
+            "requestedTest": "field"
+          },
+          "expected": "hold: shop slot",
+          "actual": "hold: shop slot",
+          "passed": true
+        },
+        {
+          "input": {
+            "form": "P-4A",
+            "revision": "07/23",
+            "page": 2,
+            "item": 11,
+            "requestedTest": "field"
+          },
+          "expected": "field locator only",
+          "actual": "field locator only",
+          "passed": true
+        },
+        {
+          "input": {
+            "form": "P-4B",
+            "revision": "unknown",
+            "page": 1,
+            "item": 8,
+            "requestedTest": "field"
+          },
+          "expected": "hold: locator unverified",
+          "actual": "hold: locator unverified",
+          "passed": true
+        },
+        {
+          "input": {
+            "form": "P-4A",
+            "revision": "07/23",
+            "page": 2,
+            "item": 11,
+            "requestedTest": "field",
+            "pageMissing": true
+          },
+          "expected": "hold: obtain page",
+          "actual": "hold: obtain page",
+          "passed": true
+        },
+        {
+          "input": {
+            "form": "P-4A",
+            "revision": "07/23",
+            "page": 2,
+            "item": 11,
+            "requestedTest": "field",
+            "reportMismatch": true
+          },
+          "expected": "hold: reconcile IDs",
+          "actual": "hold: reconcile IDs",
+          "passed": true
+        },
+        {
+          "input": {
+            "form": "P-4B",
+            "revision": "07/17",
+            "page": 1,
+            "item": 8,
+            "requestedTest": "field",
+            "serviceMismatch": true
+          },
+          "expected": "hold: reconcile service",
+          "actual": "hold: reconcile service",
+          "passed": true
+        },
+        {
+          "input": {
+            "form": "P-4B",
+            "revision": "07/17",
+            "page": 1,
+            "item": 8,
+            "requestedTest": "field",
+            "unitsUnknown": true
+          },
+          "expected": "hold: confirm units",
+          "actual": "hold: confirm units",
+          "passed": true
+        },
+        {
+          "input": {
+            "form": "P-4B",
+            "revision": "07/17",
+            "page": 1,
+            "item": 8,
+            "requestedTest": "field",
+            "newWeldFromOldAssembly": true
+          },
+          "expected": "hold: different work",
+          "actual": "hold: different work",
+          "passed": true
+        }
+      ]
     }
   ],
   "backlog": [
