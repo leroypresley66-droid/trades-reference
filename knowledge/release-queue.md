@@ -1,5 +1,13 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 30 · P8-U-02 · Find a field tool by task
+
+**v2.218 / cache 2218 candidate** · Owner-requested manual integration, handoff `field-access-20261230`. Start without a job. Try `7018 rod 1/8 DCEP`, `stud chart`, `fishmouth`, `cut length` and `rolling offset` offline. Check the exact consumable and conditions in the index. A search hit supplies navigation only. Keep unsupported sizes unmatched.
+
+- Six direct Home shortcuts above job administration, six pipe task groups, linked Home and Tools search, favorite stars and return to results. Existing calculation inputs, records, approval boundaries and independent Codes and Formulas routes retained.
+- Acceptance in `tests/field-access.spec.cjs` covers narrow layouts, offline return, favorite persistence, note preservation and rejected diameter. Require exact-head review and CI, then main push, deployed files and offline checks. Physical phone acceptance pending.
+- Intake in RECOVERY with two unrelated Codes PRs (#222, #237) and ≥12 unresolved handoffs. Preserve existing holds, the staged tracker and domain priorities. No scheduler change.
+
 ## December 30 · P2-S-12 · Lincoln SuperGlaze 5356
 
 **v2.217 / cache 2217 candidate.** In Welding Settings → Find wire or electrodes, search `ER5356 3/64 DCEP argon`. For this exact product, which paired feed, voltage and approximate current did Lincoln publish, and how much wire feeds in 45 seconds?
