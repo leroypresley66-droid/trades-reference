@@ -14945,6 +14945,143 @@
         "testMethod": "Python independent direct PDF text extraction against visually inspected drawing and prior nominal values; closed-form chord vs nearest Cartesian set centroid distances, top-pair elevations/chord/inverse angle, unit conversion, exact geometry eligibility holds. See appended workedTests. No app outputs or offline test run during research.",
         "readiness": "Research verified for integration field-card review only, not released; no app, controls or user-record changes; use alongside existing P3-F-05 chart without a cross-class fit determination."
       }
+    },
+    {
+      "id": "mi-b401-ps-036-b17-nipple-segment-rev0",
+      "roadmapId": "P3-F-07",
+      "type": "Training spool material and cut-span reconciliation",
+      "depthBreadth": "depth",
+      "topicFamily": "Material quantities and fitting-to-fitting cut length",
+      "fieldQuestion": "Does the six-inch nipple belong in the B-17-02 cut or on a separate material line?",
+      "sourceUrl": "https://www.mi.mun.ca/media/marineinstitutewwwmimunca/mi/programsandcourses/files/MESD_Pipe_Spool_Drawings.pdf#page=17",
+      "edition": "Marine Institute of Memorial University of Newfoundland, B401, PS-036-B-17, Rev 0, 11/05/07 as printed (date order unresolved)",
+      "section": "PDF 17 of 19, sheet 1 of 1. ISO, Section A-A, Plan View, BOM 01–05, fabrication notes and title block.",
+      "accessedOn": "2026-12-30",
+      "verifiedOn": "2026-12-30",
+      "verificationStatus": "independently validated",
+      "applicability": "D training example for drawing reconciliation only. Offshore utility vessel bilge spool B-17, pipe class 2. Count one assembly.",
+      "units": "Feet and fractional inches with bracketed decimal inches. Integer counts. Calculated millimetres at 25.4 mm/in.",
+      "drawing": {
+        "scale": "N.T.S.",
+        "reuse": "No redistribution permission established. Link only for both training publications. No drawing or table reproduced.",
+        "sha256": "21b2297d63cf52069cb74e90b8b49fcc4694b9aa1388a5f5899fecf53fbcd7c3"
+      },
+      "materialCheck": {
+        "isoPathFromFlange": [
+          "04",
+          "01",
+          "03",
+          "02",
+          "05"
+        ],
+        "markedPipe": [
+          "B-17-01",
+          "B-17-02"
+        ],
+        "nominalSizeIn": 3,
+        "pipeSchedule": 80,
+        "otherItems": [
+          "03 one Schedule 80 butt-weld 90° elbow",
+          "04 one raised-face slip-on flange marked 150#",
+          "05 one separate 6 in Schedule 80 nipple marked BW"
+        ],
+        "totalComponents": 5
+      },
+      "fieldChecklist": [
+        "Trace from flange 04 through pipe 01 and elbow 03 to pipe 02 and nipple 05. Count each balloon once across views. Pull two marked pipes and three separate components.",
+        "For 02 isolate the span between the elbow end and the 02/05 interface. The lower 6 in belongs to 05. Adding it to 02 while pulling 05 separately duplicates 6 in.",
+        "Hold 02. Section A-A shows 1 ft 0 3/4 in against [12.64]. Including 05 gives alternative dimension sums of 18.75 and 18.64 in. Neither sum is a cut.",
+        "Hold 01 independently. The 1 ft 3 1/4 in and [15.19] callouts differ. Confirm the flange datum and the plan’s 1/2 in insertion reference. Do not apply that note to 02.",
+        "Obtain the controlling dimension and revision, fit-up references, approved end gaps and confirmation of any included allowances before calculating. Keep the clarification with the mark. Never average the callouts or assume zero gaps."
+      ],
+      "comparison": {
+        "tier": "D",
+        "sourceUrl": "https://purposebuilt.systems/pipemetric/downloads/PipeMetric-Pro-Sample-Report.pdf#page=1",
+        "edition": "PurposeBuilt Systems LLC, PipeMetric Pro PRACTICE-001 draft, Oct 14 2026",
+        "section": "PDF 1 of 3, PRACTICE-SPOOL Run 1",
+        "scope": "Independent center-to-center training control with two 6 in LR elbows and explicit zero gaps. Its takeouts and gap assumptions do not transfer to B-17."
+      },
+      "coverage": {
+        "materialPull": "Available for explicit entries. Count 05 as a separate component only once.",
+        "cutLength": "Conflicting. Named ends reject blank gaps. Numeric input alone cannot establish drawing precedence or detect inclusion of 05.",
+        "integrationTest": "Use synthetic face-to-face spans and test gaps only. Flag a duplicated 05 and unresolved dimensions before presenting a saw length. Preserve saved entries."
+      },
+      "limitations": "Only counts, segment assignment and arithmetic verified. No production cut, joint detail, acceptance tolerance or qualification inferred. No scaling. The two synthetic gaps and face references exercise subtraction only. No physical test.",
+      "workedTests": [
+        {
+          "input": "ISO callouts traced flange to nipple vs BOM total",
+          "expected": 5,
+          "actual": 5.0,
+          "passed": true
+        },
+        {
+          "input": "Marked pipe pieces vs BOM 01 and 02",
+          "expected": 2,
+          "actual": 2.0,
+          "passed": true
+        },
+        {
+          "input": "Nipple 05 occurrences in the ISO vs BOM 05",
+          "expected": 1,
+          "actual": 1.0,
+          "passed": true
+        },
+        {
+          "input": "02 + 05 fractional chain, inches",
+          "expected": 18.75,
+          "actual": 18.75,
+          "passed": true
+        },
+        {
+          "input": "02 + 05 bracketed chain, inches",
+          "expected": 18.64,
+          "actual": 18.64,
+          "passed": true
+        },
+        {
+          "input": "Vertical chain difference in mm at 25.4 mm/in",
+          "expected": 2.794,
+          "actual": 2.794,
+          "passed": true
+        },
+        {
+          "input": "01 horizontal span discrepancy in inches",
+          "expected": 0.06,
+          "actual": 0.06,
+          "passed": true
+        },
+        {
+          "input": "Synthetic face span 12.75 in less 1/16 and 1/8 in test gaps only",
+          "expected": 12.5625,
+          "actual": 12.5625,
+          "passed": true
+        },
+        {
+          "input": "Synthetic face span 12.64 in less 1/16 and 1/8 in test gaps only",
+          "expected": 12.4525,
+          "actual": 12.4525,
+          "passed": true
+        },
+        {
+          "input": "Synthetic face span 18.75 in less 1/16 and 1/8 in test gaps only",
+          "expected": 18.5625,
+          "actual": 18.5625,
+          "passed": true
+        },
+        {
+          "input": "Excess from including 05 twice with identical allowances, inches",
+          "expected": 6,
+          "actual": 6.0,
+          "passed": true
+        },
+        {
+          "input": "PRACTICE-001 Run 1 independent control, inches, 38 center span less two 9 takeouts and zero gaps",
+          "expected": 20,
+          "actual": 20.0,
+          "passed": true
+        }
+      ],
+      "readiness": "For fabrication integration review as a training and rejection fixture only. Hold both final cuts."
     }
   ],
   "backlog": []
