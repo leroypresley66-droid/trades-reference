@@ -12,7 +12,7 @@ function fieldAccess(tools, byId) {
     'pipe:11':'center to center centre to centre',
     'pipe:12':'wrap around pipe circumference',
     'pipe:13':'rolling offset roll offset rise run travel',
-    'pipe-weight-per-foot':'how much does pipe weigh weight per foot',
+    'pipe-weight-per-foot':'how much does pipe weigh weight per foot heavy',
     'pipe-capacity-filled-weight':'gallons water in pipe full of water filled weight pipe capacity',
     'welding:1':'weld settings welder setup wire speed amps voltage',
     'welding:4':'duty cycle how long can weld',
@@ -23,6 +23,46 @@ function fieldAccess(tools, byId) {
   const words = text => text.toLowerCase().replace(/[?,!]/g,' ').trim().split(/\s+/).filter(Boolean);
   const stop = new Set('a an the for is on in do i need give me find get my please what how to does'.split(' '));
   const singular = word => word.replace(/^(bolts|studs|nuts|rods|electrodes|wires|charts|sizes|flanges|offsets|wrenches)$/,m=>m==='wrenches'?'wrench':m.slice(0,-1));
+  // Correct tool words only. Leave all input values and consumable queries intact.
+  const vocabulary=words('rolling offset flange wrench studs bolts socket chart weight length capacity fitting takeoff valve reducer saddle template travel cycle welding settings electrode rotation procedure');
+  const exact=new Set(words(Object.values(aliases).join(' ')+' '+tools.map(t=>t.title).join(' ')));
+  function oneEdit(a,b){
+    if(Math.abs(a.length-b.length)>1)return false;
+    if(a.length<b.length)return oneEdit(b,a);
+    let i=0;
+    while(i<b.length && a[i]===b[i])i++;
+    if(a.length>b.length)return a.slice(i+1)===b.slice(i);
+    return a.slice(i+1)===b.slice(i+1) ||
+      (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
+  }
+  function toolWord(word){
+    if(!/^[a-z]{4,12}$/.test(word)||exact.has(word))return singular(word);
+    const hits=vocabulary.filter(v=>oneEdit(word,v));
+    return singular(hits.length===1?hits[0]:word);
+  }
+  function flangeLookup(raw,query){
+    const parts=words(raw.replace(/[“”″]/g,'"')).map(toolWord);
+    const cue=parts.some(w=>['flange','wrench','stud','bolt','socket','spanner'].includes(w));
+    const spec=parts.filter(w=>!stop.has(w)||w==='in')
+      .filter(w=>!['flange','stud','bolt','wrench','spanner','socket','nut','size','diameter','chart','this','fits'].includes(w)).join(' ');
+    // Bare shorthand requires an inch mark and a class. Never snap a number to a nearby size.
+    if(!cue){
+      const bare=spec.match(/^(?:\d+[- ])?\d+(?:\/\d+)?\s*(?:"|in(?:ch(?:es)?)?)\s*(?:class\s*|cl\s*|#)?([\do]{3,4})#?$/);
+      if(!bare || (query && /^\d{4}$/.test(bare[1])))return;
+    }
+    if(!/\d/.test(spec))return;
+    const match=spec.match(/^(?:nps\s*)?((?:\d+[- ])?\d+\/\d+|\d+)\s*(?:"|in(?:ch(?:es)?)?)?(?:\s*(?:class\s*|cl\s*|#)?(\d{3,4})#?)?$/);
+    let size=match?match[1].replace(' ','-'):'';
+    let pressure=match?.[2]||'all';
+    if(/^(?:class\s*|cl\s*|#)?\d{3,4}#?$/.test(spec)){
+      size='';
+      pressure=spec.match(/\d+/)[0];
+    }
+    const valid=(!size || Array.from(document.getElementById('flangeSize').options).some(o=>o.value===size)) &&
+      (size || pressure!=='all') && Array.from(document.getElementById('flangeClass').options).some(o=>o.value===pressure);
+    if(!valid)return {size:'',pressure:'',label:'No exact match · Check size and class'};
+    return {size,pressure,label:(size?'NPS '+size+' · ':'')+(pressure==='all'?'Compare classes':'Class '+pressure)};
+  }
   function indexQuery(tokens) {
     // Forward the entire specification. Never drop a size, gas or polarity to get a hit.
     const parts = tokens.filter(w=>(!stop.has(w)||w==='in')&&!['rod','rods','wire','electrode','electrodes','amps','amperage','settings','range','welding','amp','size'].includes(w));
@@ -34,8 +74,11 @@ function fieldAccess(tools, byId) {
   function ranked(raw) {
     const tokens = words(raw);
     if(!tokens.length) return [];
-    const keys = tokens.filter(w=>!stop.has(w)).map(singular);
+    const keys = tokens.filter(w=>!stop.has(w)&&w!=='this').map(toolWord);
     const query = indexQuery(tokens);
+    const flange=flangeLookup(raw,query);
+    if(flange)return [{...byId('pipe:5'),flange}];
+    if(/^how long can i weld at \d+ *(?:amps?|a)$/.test(tokens.join(' ')))return [byId('welding:4')];
     const results = [];
     for(const tool of tools) {
       const title = tool.title.toLowerCase();

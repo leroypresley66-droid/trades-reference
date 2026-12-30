@@ -76,3 +76,59 @@ test('7018 opens the actual index with size and polarity intact from both search
   await page.locator('#toolDirectoryClear').click();
   await expect(page.locator('#directoryResults button')).toHaveCount(0);
 });
+
+test('plain flange questions compare classes, shorthand selects only the exact row',async({page})=>{
+  await page.setViewportSize({width:320,height:640});
+  const search=page.locator('#fieldSearch'), rows=page.locator('#flangeChartResult tbody tr');
+  const run=async term=>{
+    await search.fill(term);
+    await expect(page.locator('#fieldMatches [data-return-tool]').first(),term).toContainText('Flange stud');
+    await search.press('Enter');
+    await expect(page.locator('#flangeChartResult')).toBeVisible();
+  };
+  const back=()=>page.locator('#returnToResults').click();
+  const expected=[['150','5/8','1-1/16'],['300','3/4','1-1/4'],['600','7/8','1-7/16']];
+  await run('What size wrench for a 4 inch flange?');
+  await expect(page.locator('#flangeSize')).toHaveValue('4');
+  await expect(rows).toHaveCount(3);
+  for(const [i,row] of expected.entries())await expect(rows.nth(i).locator('td')).toHaveText(row);
+  expect(await page.locator('#flangeChartResult').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await page.locator('#flangeClass').selectOption('300');
+  await expect(rows.locator('td')).toHaveText(expected[1]);
+  await back();
+  for(const [term,i] of [['4" 600',2],['4" 150',0],['4” class 300',1],['4 inch 600# flnage',2]]){
+    await run(term);
+    await expect(rows.locator('td')).toHaveText(expected[i]);
+    await back();
+    await expect(search).toHaveValue(term);
+  }
+  await run('2 1/2 inch flange');
+  await expect(page.locator('#flangeSize')).toHaveValue('2-1/2');
+  await expect(rows).toHaveCount(3);
+  await back();
+  for(const term of ['4" 900','4" 601','4.5 inch flange','4" 60O','4" 60O flange','4" 150 600 flange']){
+    await run(term);
+    await expect(page.locator('#flangeChartResult')).toContainText('No exact match');
+    await expect(rows).toHaveCount(0);
+    await back();
+  }
+  await search.fill('4" 7018');
+  await expect(page.locator('#fieldMatches [data-return-tool]').first()).toContainText('Wire & Electrode Index');
+  expect(await page.evaluate(()=>JSON.parse(localStorage.notes))).toEqual([{text:'Keep this mark'}]);
+});
+
+test('offline typo tolerance from Home and Tools keeps the original search',async({page})=>{
+  for(const [term,label] of [['rollling offset','Rolling offset'],['roling ofset','Rolling offset'],
+    ['rolling offest','Rolling offset'],['flang wrech','Flange stud'],['How heavy is this pipe','Pipe weight per foot'],
+    ['How long can I weld at 300 amps','Continuous welding time']]){
+    await page.locator('#fieldSearch').fill(term);
+    await expect(page.locator('#fieldMatches [data-return-tool]').first(),term).toContainText(label);
+  }
+  await page.locator('#fieldNav [data-screen=toolDirectory]').click();
+  const query=page.locator('#toolDirectorySearch');
+  await query.fill('4 inch flnage');
+  await query.press('Enter');
+  await expect(page.locator('#flangeChartResult tbody tr')).toHaveCount(3);
+  await page.locator('#returnToResults').click();
+  await expect(query).toHaveValue('4 inch flnage');
+});
