@@ -5951,7 +5951,7 @@
             {
               "input": "Zero reduction remains zero (no absolute-temperature offset)",
               "expected": 0,
-              "actual": 0.0,
+              "actual": 0,
               "passed": true
             },
             {
@@ -15785,7 +15785,7 @@
             {
               "input": "independent exact 35 ft radial distance",
               "expected": 35,
-              "actual": 35.0,
+              "actual": 35,
               "passed": true
             },
             {
@@ -15803,7 +15803,7 @@
             {
               "input": "display rounding delta in mm",
               "expected": 32,
-              "actual": 32.0,
+              "actual": 32,
               "passed": true
             },
             {
@@ -17862,7 +17862,7 @@
                 "review": "2026-12-26T14:40:00-06:00"
               },
               "expected": 30,
-              "actual": 30.0,
+              "actual": 30,
               "passed": true
             },
             {
@@ -17872,7 +17872,7 @@
                 "review": "2026-12-26T14:40:00-06:00"
               },
               "expected": 5,
-              "actual": 5.0,
+              "actual": 5,
               "passed": true
             },
             {
@@ -17882,7 +17882,7 @@
                 "review": "2026-12-27T00:20:00-06:00"
               },
               "expected": 30,
-              "actual": 30.0,
+              "actual": 30,
               "passed": true
             }
           ]
@@ -27988,6 +27988,89 @@
           "passed": true
         }
       ]
+    },
+    {
+      "id": "ok-oubcc-ifgc-2024-adoption-20261230",
+      "roadmapId": "P6-C-04",
+      "sourceUrl": "https://oklahoma.gov/content/dam/ok/en/oubcc/documents/rules/2026%2009%2014%20IFGC%202024%20Permanent%20Rule.pdf#page=2",
+      "corroboration": [
+        "https://oklahoma.gov/oubcc/codes-and-rules/international-fuel-gas-code-adoptions.html"
+      ],
+      "section": "OAC 748:20-12-1 through 748:20-12-13; specifically 748:20-12-1 to -4, -6, and -13",
+      "edition": "International Fuel Gas Code (IFGC) 2024, first printing October 2023, as adopted and amended by Oklahoma OUBCC",
+      "publisherEdition": "ICC IFGC 2024 first printing (October 2023), publisher edition tracked separately from Oklahoma adoption",
+      "adoption": "Oklahoma OUBCC statewide minimum commercial fuel-gas code effective 2026-09-14; OUBCC adoption table lists IFGC 2024 and supersedes the 2018 rule on that date",
+      "jurisdiction": "State of Oklahoma; commercial fuel-gas construction; local jurisdictions may amend/adopt appendices under Oklahoma law",
+      "effectiveDate": "2026-09-14",
+      "supersededEdition": "OUBCC 2018 IFGC permanent rule effective 2021-09-14, superseded 2026-09-14",
+      "amendments": "OUBCC 2026 permanent-rule amendments in Subchapter 12; appendices A-D not adopted statewide; referenced standards and Chapter 1 have stated modifications",
+      "volumePart": "OUBCC Chapter 20, Subchapter 12",
+      "pageCount": "8 PDF pages observed in the public reader",
+      "access": "Public Oklahoma OUBCC PDF opened and text checked through page 8; OUBCC adoption index independently checked. OUBCC warns its web rules are unofficial and directs users to the Oklahoma Administrative Code/Register for official copies.",
+      "accessChecks": [
+        "PDF title and scope opened: pages 1-8, 748:20-12-1 through 748:20-12-13",
+        "Adoption index opened: IFGC 2024 permanent rule effective Sep. 14, 2026 and 2018 rule superseded",
+        "Chapter 8 referenced-standards section opened; NFPA 70 and other referenced titles are listed as Oklahoma-adopted/modified references"
+      ],
+      "verificationStatus": "source-checked",
+      "type": "state-adoption-record",
+      "summary": "Current public OUBCC adoption index identifies IFGC 2024 as the statewide minimum commercial fuel-gas code effective 2026-09-14. The permanent-rule PDF states that appendices A-D are not adopted statewide, preserves jurisdictional administration limits, and carries a visible text conflict in 748:20-12-1(a), which says '2018 Edition (IFGC 2024)' while the heading, surrounding text, notice, and adoption index identify 2024. Keep that conflict visible and do not resolve it by inference.",
+      "fieldQuestion": "For an Oklahoma commercial fuel-gas job after 2026-09-14, which model-code edition and adoption evidence belongs in the job file, and what must be escalated before relying on an appendix or a conflicting rule line?",
+      "fieldChecklist": [
+        "Record project location, commercial/residential scope, permit date, contract edition, AHJ and the applicable OUBCC adoption entry before selecting fuel-gas guidance.",
+        "Use the OUBCC index to separate publisher IFGC 2024 from Oklahoma adoption. Retain the dated adoption rule and an official OAC/Oklahoma Register copy when a legal compliance decision is required.",
+        "Do not treat IFGC appendices A-D as statewide requirements from this record. Verify whether the local jurisdiction adopted an appendix under Oklahoma law before using it.",
+        "For a rule-line or edition conflict, stop the compliance decision, retain the exact page/section, and escalate to the AHJ/code lead. Do not infer that 2018 applies from the stray phrase in 748:20-12-1(a).",
+        "Trace referenced standards and the Chapter 8 list separately. This record does not establish NFPA/NEC technical limits, appliance sizing, pressure tests, materials or qualification."
+      ],
+      "limitations": "The OUBCC web PDF is expressly unofficial and the ICC IFGC text is proprietary and was not reproduced. This record is an adoption/access screen, not a complete code or compliance determination. Local amendments, official OAC/Register text, permit/contract requirements and referenced standard editions require separate verification.",
+      "independentChecks": [
+        {
+          "description": "Effective-date elapsed-day check",
+          "input": {
+            "effectiveDate": "2026-09-14",
+            "asOf": "2026-12-30"
+          },
+          "expectedDays": 107,
+          "actualDays": 107,
+          "passed": true,
+          "note": "Calendar subtraction only; it does not determine legal applicability for a different permit or contract date."
+        },
+        {
+          "description": "Adoption index versus permanent-rule heading",
+          "input": {
+            "indexEdition": "IFGC 2024",
+            "ruleHeading": "IFGC 2024",
+            "visibleRuleLine": "2018 Edition (IFGC 2024)"
+          },
+          "expected": "Visible conflict retained for escalation",
+          "actual": "Visible conflict retained for escalation",
+          "passed": true
+        },
+        {
+          "description": "Appendix status",
+          "input": "748:20-12-3(a)-(b)",
+          "expected": "A-D not adopted statewide",
+          "actual": "A-D not adopted statewide; other jurisdictions may adopt under 59 O.S. 1000.29",
+          "passed": true
+        }
+      ],
+      "evidence": {
+        "publisher": "International Code Council (model code named by OUBCC)",
+        "adoptingBody": "Oklahoma Uniform Building Code Commission",
+        "originalDocumentUrl": "https://oklahoma.gov/content/dam/ok/en/oubcc/documents/rules/2026%2009%2014%20IFGC%202024%20Permanent%20Rule.pdf#page=2",
+        "adoptionIndexUrl": "https://oklahoma.gov/oubcc/codes-and-rules/international-fuel-gas-code-adoptions.html",
+        "sourceTier": "A",
+        "accessedOn": "2026-12-30",
+        "exactLocators": [
+          "PDF p.1 notice and title",
+          "PDF p.1 748:20-12-1 through -4",
+          "PDF p.3 748:20-12-6",
+          "PDF p.7-8 748:20-12-13",
+          "adoption index table and last modified date"
+        ]
+      },
+      "readiness": "pending integration review; verified adoption/access record only"
     }
   ],
   "backlog": [
