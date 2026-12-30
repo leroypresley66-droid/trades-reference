@@ -187,6 +187,87 @@ const consumableIndex = (() => {
     };
   }
 
+  // Only the separately reviewed subset of a publication is eligible for display.
+  // Keep these isolated points out of wireCharts, interpolation and equipment lookup.
+  const wirePointProfiles = [{
+    id:'lincoln-superglaze5356-364-argon-web-20261213',
+    digest:'a8c8719ff9da45bdd88f65471b252db0ee7928619ad8ecd510af9a7ce20a93a3',
+    evidence:'manufacturerReinspection20261229', review:'documentaryReview20261230',
+    aliases:['lincoln','electric','superglaze','superglaze5356','5356','er5356','gmaw','mig','aluminum','aluminium','wire'],
+    sheet:'C8.05.4 · Jan 2026 · p. 1 sizes and gas',
+    limits:'No procedure point for .072 in. The 3/32 and 1/8 in rows exceed the sheet’s general gas flow and lack matching packaging. Both are held. Do not substitute .045 in for 3/64 in or use the separate historical 208 A fillet example.'
+  }];
+
+  async function addWirePoints(records,profile) {
+    const found=records.filter(r=>r?.id===profile.id);
+    if (found.length!==1 || !globalThis.crypto?.subtle) return;
+    const record=found[0], review=record[profile.review], evidence=record[profile.evidence];
+    if (review?.verificationStatus!=='independently validated' || !evidence) return;
+    const bytes=new TextEncoder().encode(JSON.stringify(record));
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if (Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest) return;
+    const rows=evidence.rows.filter(r=>review.included.includes(r.id));
+    const panel=element('details','');
+    panel.dataset.recordId=record.id;
+    panel.append(element('summary',evidence.product+' · '+evidence.classification+' · '+evidence.manufacturer),
+      element('p',evidence.process+' · Published typical points for comparison only. Each size has one feed, voltage and approximate current. No averaging or interpolation.'),
+      element('p','Position, transfer mode, joint, base grade, thickness and travel are unknown. Check your WPS and manufacturer limits. No equipment settings are changed.'));
+    const sections=rows.map(row=>{
+      const section=element('section','');
+      section.dataset.sourceRowId=row.id;
+      const range=values=>values.join('–');
+      section.append(element('strong',row.nominalDiameterLabelIn+' in · '+row.diameterMmNominal+' mm nominal'),
+        element('div',row.wfsIpm+' IPM ('+row.publishedWfsMMin+' m/min) · '+row.voltageV.toFixed(1)+' V · ≈'+row.approxCurrentA+' A'),
+        element('div',row.gas+' · '+row.polarity+' · '+range(row.publishedGasFlowCfh)+' CFH ('+range(row.publishedGasFlowLMin)+' L/min)'),
+        element('div','CTWD '+range(row.publishedCtwdIn)+' in ('+range(row.publishedCtwdMm)+' mm)'),
+        element('p','Package codes · '+row.packagingCodes.join(', ')));
+      panel.append(section);
+      return section;
+    });
+    const label=element('label','Arc time (seconds) · check wire fed at constant speed');
+    const input=element('input','');
+    input.type='number';input.step='any';input.min='0';input.inputMode='decimal';
+    label.append(input);
+    const output=element('div','');
+    output.setAttribute('role','status');
+    function calculate(){
+      output.replaceChildren();
+      if (!input.value && !input.validity.badInput) return;
+      const seconds=input.valueAsNumber;
+      const lengths=rows.map(r=>r.wfsIpm*seconds/60);
+      if (!(seconds>0) || !lengths.every(Number.isFinite)) {
+        output.textContent='Enter a positive time in seconds.';
+        return;
+      }
+      const format=n=>n<0.0001 ? '<0.0001' : String(Number(n.toFixed(4)));
+      rows.forEach((row,i)=>{
+        if (!sections[i].hidden) output.append(element('div',row.nominalDiameterLabelIn+' in wire · '+
+          format(lengths[i])+' in fed ('+format(lengths[i]*0.0254)+' m)'));
+      });
+    }
+    input.addEventListener('input',calculate);
+    panel.append(label,output,element('p','Calculated wire fed = IPM × seconds ÷ 60. Excludes run-in and burnback. Deposition and weld travel remain unknown.'),
+      element('p',profile.limits),element('p','Offline reference. Original documents need a connection.'));
+    for (const [title,url] of [['Undated family table · Typical Operating Procedures',review.sourceUrl],[profile.sheet,review.sheetUrl]]) {
+      const link=sourceLink(url);link.textContent=title;panel.append(link,element('br',''));
+    }
+    results.append(panel);
+    entries.push({panel,matches:()=>true,updateRows(tokens){
+      const parts=tokens.join(' ').replace(/\b100\s*%\s*(argon|ar)\b/g,'100%ar').split(' ').filter(Boolean);
+      rows.forEach((row,i)=>{
+        const size=electrodeSizeMatcher({diameterIn:row.diameterIn,nominalDiameterMm:row.diameterMmNominal},[row.polarity],[]);
+        sections[i].hidden=!parts.every((raw,j)=>{
+          if (profile.aliases.includes(raw) || row.packagingCodes.includes(raw.toUpperCase())) return true;
+          if (row.gas==='100% Ar' && ['ar','argon','100%ar','100ar'].includes(raw)) return true;
+          if (raw==='dc+') return row.polarity==='DCEP';
+          return size(raw,normalize(raw),parts[j+1],parts[j-1]);
+        });
+      });
+      calculate();
+      return sections.some(section=>!section.hidden);
+    }});
+  }
+
   function matchesStickRow(row,names,tokens) {
     const size=electrodeSizeMatcher(row,row.polarities,'');
     const positions=row.positions||[];
@@ -1851,7 +1932,10 @@ const consumableIndex = (() => {
         addReviewedPairedPoints(record);
       }
     }
-    await Promise.all(stickEvidence.map(profile=>addStickEvidence(records,profile)));
+    await Promise.all([
+      ...stickEvidence.map(profile=>addStickEvidence(records,profile)),
+      ...wirePointProfiles.map(profile=>addWirePoints(records,profile))
+    ]);
     filter();
   });
   return {showStickRange};
