@@ -1,0 +1,255 @@
+"""Read a reviewed snapshot. Never merge, edit GitHub, or grant release approval."""
+import argparse
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+import re
+
+from backlog import admission, metrics, select_mode, MODES
+from reconcile import unique
+
+ROOT = Path(__file__).resolve().parents[1] / 'knowledge'
+STATES = ('staged', 'review', 'ready', 'blocked', 'ci', 'merged', 'live', 'obsolete')
+STREAMS = ('b31', 'codes', 'consumables', 'controls', 'fabrication', 'procedures', 'settings')
+START = '<!-- P8-002b current begin -->'
+END = '<!-- P8-002b current end -->'
+FOR_WEEK = timedelta(days=7)
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def instant(value):
+    when = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    check(when.tzinfo is not None, 'timestamp needs an explicit offset')
+    return when.astimezone(timezone.utc)
+
+
+def sha(value):
+    return isinstance(value, str) and re.fullmatch('[a-f0-9]{40}', value)
+
+
+def proof(value):
+    if not isinstance(value, str) or any(ch.isspace() for ch in value):
+        return False
+    parsed = urlsplit(value)
+    return parsed.scheme == 'https' and bool(parsed.hostname) and parsed.username is None
+
+
+def numbers(values):
+    check(isinstance(values, list) and all(type(n) is int and n > 0 for n in values)
+          and len(set(values)) == len(values), 'invalid or duplicate PR numbers')
+    return set(values)
+
+
+def validate(doc):
+    now = instant(doc['asOf'])
+    check(sha(doc['main']) and type(doc['inventoryComplete']) is bool, 'bad inventory')
+    check(doc['previousMode'] in (*MODES, None), 'invalid previous mode')
+    opened = numbers(doc['openPRs'])
+    ids, linked, keys = set(), set(), set()
+    for item in doc['handoffs']:
+        key = item['id']
+        check(re.fullmatch(r'[A-Za-z0-9._-]+', key) and key not in ids, 'bad or duplicate ID')
+        ids.add(key)
+        check(item['stream'] in STREAMS and item['state'] in STATES, f'{key}: bad scope/state')
+        check(all(isinstance(item.get(k), str) and item[k].strip()
+                  for k in ('roadmap', 'title', 'owner', 'next', 'source')), f'{key}: missing context')
+        check(proof(item['source']) and item['source'].startswith('https://github.com/leroypresley66-droid/trades-reference/'),
+              f'{key}: need a repository evidence link')
+        for field in ('head', 'parent', 'blob'):
+            check(item.get(field) is None or sha(item[field]), f'{key}: invalid {field}')
+        if item.get('recordId'):
+            identity = (item['path'], item['recordId'], item.get('changeKey'))
+            check(identity not in keys, f'{key}: duplicate record and change')
+            keys.add(identity)
+        prs = numbers(item['prs'])
+        state = item['state']
+        # Preserve historical PR links without letting a retired row hide open work.
+        if state not in ('live', 'obsolete'):
+            linked.update(prs)
+        if state == 'staged':
+            check(all(sha(item.get(k)) for k in ('head', 'parent', 'blob')) and item.get('path'),
+                  f'{key}: staged evidence needs commit, parent, file and blob')
+        if state == 'blocked':
+            check(isinstance(item.get('blocker'), str) and item['blocker'].strip(),
+                  f'{key}: missing blocker')
+        for field in ('arrivedAt', 'readyAt', 'releasedAt', 'appReadyAt', 'fieldAt'):
+            if item.get(field) is not None:
+                check(instant(item[field]) <= now, f'{key}: future timestamp')
+        if state == 'ready':
+            check(item.get('readyAt') and not item.get('blocker'), f'{key}: unsupported readiness')
+        n = item.get('eligibleWindows')
+        check(n is None or (type(n) is int and n >= 0 and item.get('readyAt')),
+              f'{key}: invalid window age')
+        if item.get('releasedAt'):
+            check(state == 'live', f'{key}: unverified release')
+        if state == 'live':
+            # Evidence pointers are audited by integration. Mere status strings cannot discharge work.
+            check(sha(item.get('merge')) and item.get('releasedAt') and
+                  all(proof(item.get(k))
+                      for k in ('reviewProof', 'pushProof', 'deploymentProof')),
+                  f'{key}: missing release proof')
+            check(type(item.get('appChange')) is bool, f'{key}: identify release type')
+            if item['appChange']:
+                check(item.get('fieldAt') and proof(item.get('offlineProof')) and
+                      isinstance(item.get('appLocation'), str) and item['appLocation'].strip(),
+                      f'{key}: missing field verification')
+        if item.get('fieldAt'):
+            check(state == 'live' and item['appChange'], f'{key}: unsupported field claim')
+        if state == 'obsolete':
+            check(proof(item.get('ownerApproval')) and proof(item.get('preservationProof')),
+                  f'{key}: unresolved obsolescence')
+        times = [instant(item[k]) for k in ('arrivedAt', 'readyAt', 'releasedAt') if item.get(k)]
+        check(times == sorted(times), f'{key}: release dates out of order')
+        if item.get('appReadyAt'):
+            check(not item.get('arrivedAt') or instant(item['appReadyAt']) >= instant(item['arrivedAt']),
+                  f'{key}: readiness predates arrival')
+        if item.get('fieldAt'):
+            check(instant(item['fieldAt']) >= instant(item['releasedAt']) and
+                  (not item.get('appReadyAt') or instant(item['fieldAt']) >= instant(item['appReadyAt'])),
+                  f'{key}: field proof predates release or readiness')
+    check(opened <= linked, 'unaccounted open PR')
+    return now
+
+
+def summarize(doc, now, scope):
+    rows = [item for item in doc['handoffs'] if scope == 'all' or item['stream'] == scope]
+    opened = set(doc['openPRs']) & {p for row in rows for p in row['prs']}
+    pending = [row for row in rows if row['state'] not in ('live', 'obsolete')]
+    counts = Counter(row['state'] for row in rows)
+    review = doc.get('reviews', {}).get(scope, {})
+    complete = doc['inventoryComplete']
+    # Never treat a partial historical baseline as an empty week.
+    measured = complete and review.get('weekComplete') is True and all(r.get('arrivedAt') for r in rows)
+    def week(k):
+        return sum(now - FOR_WEEK < instant(row[k]) <= now for row in rows if row.get(k)) if measured else None
+    m = metrics(len(opened), len(pending), week('arrivedAt'), week('releasedAt'),
+                review.get('opportunities'), complete)
+    ages = [row.get('eligibleWindows') for row in pending if row.get('readyAt')]
+    oldest_known = max((n for n in ages if n is not None), default=None)
+    age_complete = complete and review.get('agesComplete') is True and None not in ages
+    oldest = max(ages, default=0) if age_complete else oldest_known
+    # A scope's prior state cannot override the global recovery lock. A
+    # recorded blocker invalidates clearance credit until it is resolved.
+    previous = doc['previousMode'] if scope == 'all' else review.get('previous', doc['previousMode'])
+    blocked = any(row.get('blocker') for row in pending)
+    mode = select_mode(m['q'], m['h'], previous=previous,
+                       oldest_windows=oldest, net=m['net'], forecast_deficit=m['shortfall_per_day'],
+                       positive_reviews=review.get('positiveReviews', 0),
+                       clear_days=review.get('clearDays', 0),
+                       complete=age_complete and measured and not blocked)
+    # Only dated app-ready handoffs with a full seven days of follow-up enter the cohort.
+    cohort = [r for r in rows if r.get('appReadyAt') and
+              now - 2 * FOR_WEEK < instant(r['appReadyAt']) <= now - FOR_WEEK]
+    on_time = sum(bool(r.get('fieldAt')) and
+                  instant(r['appReadyAt']) <= instant(r['fieldAt']) <= instant(r['appReadyAt']) + FOR_WEEK
+                  for r in cohort)
+    known = complete and review.get('cohortComplete') is True
+    return dict(m, states={k: counts[k] for k in STATES}, oldestKnownWindows=oldest,
+                ageComplete=age_complete, mode=mode, matureCount=len(cohort) if known else None,
+                onTime=on_time if known else None,
+                onTimePercent=100 * on_time / len(cohort) if known and cohort else None)
+
+
+def report(doc):
+    now = validate(doc)
+    scopes = {s: summarize(doc, now, s) for s in ('all', *STREAMS)}
+    mode = max((row['mode'] for row in scopes.values()), key=MODES.index)
+    return dict(asOf=doc['asOf'], main=doc['main'], mode=mode, scopes=scopes,
+                newResearch=admission(mode, scopes['all']['q']), releaseCleared=False)
+
+
+def movement(prior, current):
+    """Compare reviewed snapshots. No silent removal, reuse or reopening of retired IDs."""
+    check(validate(prior) <= validate(current), 'snapshots out of order')
+    before = {r['id']: r for r in prior['handoffs']}
+    after = {r['id']: r for r in current['handoffs']}
+    check(before.keys() <= after.keys(), 'retain all prior handoffs')
+    def pending(rows):
+        return {key for key, row in rows.items() if row['state'] not in ('live', 'obsolete')}
+    old, new = pending(before), pending(after)
+    for key, row in before.items():
+        check(all(row.get(k) == after[key].get(k) for k in ('stream', 'recordId', 'changeKey'))
+              and (not row.get('recordId') or row.get('path') == after[key].get('path')),
+              f'{key}: changed identity')
+        if key not in old:
+            check(after[key]['state'] == row['state'], f'{key}: changed discharge')
+    prev_prs, next_prs = set(prior['openPRs']), set(current['openPRs'])
+    added = after.keys() - before.keys()
+    return dict(qBefore=len(prev_prs), opened=sorted(next_prs-prev_prs), closed=sorted(prev_prs-next_prs),
+                qAfter=len(next_prs), hBefore=len(old), new=sorted(added),
+                discharged=sorted((old | added) - new), hAfter=len(new),
+                complete=prior['inventoryComplete'] and current['inventoryComplete'])
+
+
+def cell(text):
+    return ' '.join(text.split()).replace('|', r'\|')
+
+
+def panels(doc):
+    data = report(doc)
+    m = data['scopes']['all']
+    bound = '' if m['complete'] else '≥'
+    title = f"## P8-002b · Reviewed snapshot {doc['asOf']} · {data['mode']}"
+    totals = (f"Open PRs {m['q']} · unresolved {bound}{m['h']} · PR deficit {m['queue_deficit']} · "
+              f"handoff deficit {bound}{m['handoff_deficit']} · target 0–4 each.")
+    common = [title, '', totals, '',
+              'Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) '
+              'and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).']
+    stats = ['| Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |',
+             '|---|---:|---:|---:|---:|---:|---:|']
+    for scope, row in data['scopes'].items():
+        st = row['states']
+        stats.append(f"| {scope} | {row['q']} | {bound}{row['h']} | {st['ready']} | {st['blocked']} | "
+                     f"{st['ci']} | {st['merged']} |")
+    stats += ['', 'State counts describe recorded evidence only. Missing readiness dates remain unknown. '
+              'A reference release and a verified app capability are tracked separately. '
+              '[Review next actions](release-queue.md).']
+    queue = ['| Work item | Stage | Owner | Next action |', '|---|---|---|---|']
+    for r in doc['handoffs']:
+        if r['state'] in ('live', 'obsolete'):
+            continue
+        queue.append(f"| [{cell(r['title'])}]({r['source']}) | {r['state']} | {cell(r['owner'])} | {cell(r['next'])} |")
+    return {name: '\n'.join([START, *common, '', *content, END])
+            for name, content in [('release-queue.md', queue), ('punchlist.md', stats)]}
+
+
+def render(path, panel):
+    old = path.read_text()
+    if START not in old and END not in old:
+        title, body = old.split('\n', 1)
+        return title + '\n\n' + panel + '\n' + body
+    check(old.count(START) == old.count(END) == 1 and old.index(START) < old.index(END),
+          'bad tracker markers')
+    return old.split(START)[0] + panel + old.split(END)[1]
+
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser(description=__doc__)
+    flags = cli.add_mutually_exclusive_group()
+    flags.add_argument('--render', action='store_true', help='write current panels locally')
+    flags.add_argument('--check', action='store_true', help='fail on stale generated panels')
+    flags.add_argument('--previous', type=Path, help='compare with an earlier reviewed snapshot')
+    args = cli.parse_args()
+    try:
+        doc = json.loads((ROOT / 'handoffs.json').read_text(), object_pairs_hook=unique)
+        if args.check or args.render:
+            prepared = {ROOT / name: render(ROOT / name, panel) for name, panel in panels(doc).items()}
+            for path, new in prepared.items():
+                if args.check:
+                    check(path.read_text() == new, f'{path.name} needs --render')
+                else:
+                    path.write_text(new)
+        else:
+            data = report(doc)
+            if args.previous:
+                prior = json.loads(args.previous.read_text(), object_pairs_hook=unique)
+                data['movement'] = movement(prior, doc)
+            print(json.dumps(data, indent=2))
+    except (KeyError, AttributeError, ValueError, TypeError, OSError) as exc:
+        cli.error(str(exc))

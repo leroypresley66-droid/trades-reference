@@ -1,5 +1,26 @@
 # Trades Reference Assistant master punch list
 
+<!-- P8-002b current begin -->
+## P8-002b · Reviewed snapshot 2026-12-29T20:50:18-06:00 · RECOVERY
+
+Open PRs 4 · unresolved ≥14 · PR deficit 0 · handoff deficit ≥10 · target 0–4 each.
+
+Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
+
+| Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |
+|---|---:|---:|---:|---:|---:|---:|
+| all | 4 | ≥14 | 0 | 1 | 0 | 0 |
+| b31 | 0 | ≥1 | 0 | 0 | 0 | 0 |
+| codes | 2 | ≥3 | 0 | 0 | 0 | 0 |
+| consumables | 0 | ≥4 | 0 | 1 | 0 | 0 |
+| controls | 0 | ≥0 | 0 | 0 | 0 | 0 |
+| fabrication | 1 | ≥2 | 0 | 0 | 0 | 0 |
+| procedures | 1 | ≥3 | 0 | 0 | 0 | 0 |
+| settings | 0 | ≥1 | 0 | 0 | 0 | 0 |
+
+State counts describe recorded evidence only. Missing readiness dates remain unknown. A reference release and a verified app capability are tracked separately. [Review next actions](release-queue.md).
+<!-- P8-002b current end -->
+
 ## December 29 13:00 · Historical SSC WPS/PQR linked evidence · P2-W-08 / P2-W-03 / P8-002b
 
 **Reference-only release candidate; not merged or live at preparation.** Scheduled regression/release-first, RECOVERY; #156 completed and #135 superseded by #168, skipped. Oldest general eligible review reuses [#190](https://github.com/leroypresley66-droid/trades-reference/pull/190), opened December 15; fresh main `6a11312dc60a7bd304470ca6db5ac8e37a1d67ac` tree `3b7bf484462e9ac76dbb5f9e4dabc0e6c65acb0f`; old head `bd9a5bb3d77b518f07fcf0786fb234193e372fcf`, old bidirectional comparisons +8/−7 and +7/−8. Keep exact procedures blob `7ccc8f739bd1a152310235b64b7e04c1dbf00e54` (main prior `728a5a6b9cf279ab2b3a07bd1c386d9f96f08f37`), 13 unique records, unchanged 12 other records/backlog, retain dated prior main status and all eight nested source reviews for stable ID nasa-a36-fcaw-aws-revb-2024. No new PR, app, version/cache, or qualification consumer change.

@@ -1,5 +1,30 @@
 # Release evidence and next reviews · December 19, 2026
 
+<!-- P8-002b current begin -->
+## P8-002b · Reviewed snapshot 2026-12-29T20:50:18-06:00 · RECOVERY
+
+Open PRs 4 · unresolved ≥14 · PR deficit 0 · handoff deficit ≥10 · target 0–4 each.
+
+Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
+
+| Work item | Stage | Owner | Next action |
+|---|---|---|---|
+| [Linked personal WPS, PQR, WPQ and WOPQ forms](https://github.com/leroypresley66-droid/trades-reference/pull/193) | review | Procedures integration | Reconcile against current procedures and preserve saved revisions, links and backups. Test recovery and rejected imports offline. |
+| [API 650 tank edition and connected piping test evidence](https://github.com/leroypresley66-droid/trades-reference/pull/222) | review | General integration | Compare both directions against current main. Isolate the tank record and verify the distinct test evidence and holds. |
+| [FP-24 bridge welding code and edition intake](https://github.com/leroypresley66-droid/trades-reference/pull/237) | review | General integration | Review edition routing against original contract sources and retain the qualification hold. |
+| [NPS 4 flange drilling identification and clocking datum](https://github.com/leroypresley66-droid/trades-reference/pull/247) | review | Fabrication integration | Verify bolt circle and clocking evidence against both drawings. Preserve the limits on mating and tolerance claims. |
+| [Hobart Pipemaster 70 E7010-P1 DCEP reference](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8179073022) | staged | Consumables integration | Verify original DCEP ranges, separate deposition tests and optimum values, and test rejection of unsupported position-specific recommendations. |
+| [ESAB Atom Arc 7018 additional 3/32 and 5/32 inch evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8191591324) | staged | Consumables integration | Review the added sizes under the existing parent ID. Verify source comparability before calculating averages. |
+| [Hyundai S-9016.G E9016-G positional amperage ranges](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8198304635) | staged | Consumables integration | Verify the manufacturer sheet and 2026 catalog. Test exact product, diameter, polarity and position, including the 5/32 inch case. |
+| [Lincoln SuperGlaze 5356 family table reinspection](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8199925609) | blocked | Consumables integration | Obtain reproducible manufacturer evidence and verify conditions. Keep unresolved web values out of equipment guidance. |
+| [NYC fuel gas distribution test evidence checklist](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8201622055) | staged | General integration | Check the local adoption and test evidence with the original sources. Keep project-specific limits open. |
+| [Historical stainless Power MIG 350MP Power Mode thickness chart](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8202907204) | staged | Welding Settings integration | Recheck the source for advanced reference. Keep mode-specific trim separate from general guidance and unresolved data out of settings. |
+| [Iowa aluminum WPS and repair intake checklist](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8204306422) | staged | Procedures integration | Review the documentary checklist and visible holds independently. Do not infer qualification. |
+| [Shared WPS/PQR library with uploaded procedure files and photos](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8205210923) | staged | Procedures integration | Keep distinct from PR 193. Reconcile versions, confirm shareable assets and verify search, document access and saved records offline. |
+| [Insulated pipe protection shield identification and measurement datum](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8205628646) | staged | Fabrication integration | Check shield selection against both product sheets. Keep the training drawing discrepancy separate from cut-length guidance. |
+| [B31.3-2020 historical reader and unincorporated errata](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8207122870) | staged | Stand-alone Codes integration | Prioritize the accuracy warning and six official errata links. Recheck the scan and notices, then test the stand-alone offline checklist. |
+<!-- P8-002b current end -->
+
 ## December 29 13:00 · Historical SSC WPS/PQR linked evidence · P2-W-08 / P2-W-03 / P8-002b
 
 **Reference-only release candidate; not merged or live at preparation.** Scheduled regression/release-first, RECOVERY; #156 completed and #135 superseded by #168, skipped. Oldest general eligible review reuses [#190](https://github.com/leroypresley66-droid/trades-reference/pull/190), opened December 15; fresh main `6a11312dc60a7bd304470ca6db5ac8e37a1d67ac` tree `3b7bf484462e9ac76dbb5f9e4dabc0e6c65acb0f`; old head `bd9a5bb3d77b518f07fcf0786fb234193e372fcf`, old bidirectional comparisons +8/−7 and +7/−8. Keep exact procedures blob `7ccc8f739bd1a152310235b64b7e04c1dbf00e54` (main prior `728a5a6b9cf279ab2b3a07bd1c386d9f96f08f37`), 13 unique records, unchanged 12 other records/backlog, retain dated prior main status and all eight nested source reviews for stable ID nasa-a36-fcaw-aws-revb-2024. No new PR, app, version/cache, or qualification consumer change.

@@ -1,0 +1,183 @@
+"""P8-002b evidence and queue accounting against synthetic dated snapshots."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import trades_tracker as tr
+
+
+REPO = 'https://github.com/leroypresley66-droid/trades-reference/'
+PROOF = REPO + 'issues/20#issuecomment-123'
+DAY = '2027-02-15T12:00:00Z'
+
+
+def item(key='one', **changes):
+    row = dict(id=key, stream='settings', roadmap='P2-S-12', title='Electrode',
+               owner='Integration', next='Verify source', source=PROOF,
+               state='review', prs=[], arrivedAt='2027-01-01T10:00:00Z')
+    return dict(row, **changes)
+
+
+def released(key='one', **changes):
+    row = item(key, state='live', merge='b'*40, reviewProof=PROOF, pushProof=PROOF,
+               deploymentProof=PROOF, appChange=False, releasedAt='2027-02-14T10:00:00Z')
+    return dict(row, **changes)
+
+
+def snapshot(*rows, prs=(), complete=True):
+    return dict(asOf=DAY, main='a'*40, previousMode='RECOVERY', inventoryComplete=complete,
+                openPRs=list(prs), handoffs=list(rows),
+                reviews={scope: dict(weekComplete=True, agesComplete=True, cohortComplete=True,
+                                     clearDays=2, opportunities=7)
+                         for scope in ('all', *tr.STREAMS)})
+
+
+class InventoryTest(unittest.TestCase):
+    def test_retired_rows_cannot_account_for_open_pr(self):
+        retired = item(state='obsolete', prs=[8], ownerApproval=PROOF, preservationProof=PROOF)
+        for row in (released(prs=[8]), retired):
+            with self.assertRaisesRegex(ValueError, 'unaccounted open PR'):
+                tr.report(snapshot(row, prs=[8]))
+            # An active item can share a historical PR with a retired one.
+            data = tr.report(snapshot(row, item('other', prs=[8]), prs=[8]))
+            self.assertEqual(data['scopes']['all']['h'], 1)
+
+    def test_current_blocker_prevents_recovery_clearance(self):
+        for state in ('blocked', 'review'):
+            doc = snapshot(item(state=state, blocker='Must resolve source conflict'))
+            self.assertEqual(tr.report(doc)['mode'], 'RECOVERY')
+        self.assertEqual(tr.report(snapshot(item()))['mode'], 'NORMAL')
+        with self.assertRaisesRegex(ValueError, 'missing blocker'):
+            tr.report(snapshot(item(state='blocked', blocker='   ')))
+
+    def test_scope_override_cannot_clear_global_recovery(self):
+        doc = snapshot(item())
+        for review in doc['reviews'].values():
+            review.update(previous='NORMAL', clearDays=0)
+        result = tr.report(doc)
+        self.assertEqual(result['scopes']['all']['mode'], 'RECOVERY')
+        self.assertEqual(result['mode'], 'RECOVERY')
+        self.assertEqual(result['newResearch'], 'STAGE')
+        self.assertFalse(result['releaseCleared'])
+
+    def test_unknowns_and_incomplete_week(self):
+        for incomplete in ('inventory', 'week', 'arrival'):
+            doc = snapshot(item())
+            if incomplete == 'inventory':
+                doc['inventoryComplete'] = False
+            elif incomplete == 'week':
+                doc['reviews']['all']['weekComplete'] = False
+            else:
+                doc['handoffs'][0]['arrivedAt'] = None
+            summary = tr.report(doc)['scopes']['all']
+            self.assertEqual(summary['mode'], 'RECOVERY')
+            for field in ('net', 'a7', 'r7', 'capacity', 'shortfall_per_day', 'clearance_days'):
+                self.assertIsNone(summary[field])
+        ready = item(state='ready', readyAt='2027-02-10T12:00:00Z')
+        summary = tr.report(snapshot(ready))['scopes']['all']
+        self.assertFalse(summary['ageComplete'])
+        self.assertIsNone(summary['oldestKnownWindows'])
+        self.assertEqual(summary['mode'], 'RECOVERY')
+
+    def test_duplicates_and_record_lineage(self):
+        record = item(recordId='rec', path='knowledge/settings.json')
+        for rows in ((record, record), (record, dict(record, id='two')), (item(prs=[1, 1]),)):
+            with self.assertRaisesRegex(ValueError, 'duplicate'):
+                tr.report(snapshot(*rows))
+        rows = [record, dict(record, id='two', changeKey='separate-diameter')]
+        self.assertEqual(tr.report(snapshot(*rows))['scopes']['all']['h'], 2)
+
+    def test_delivery_and_obsolescence_require_proof(self):
+        bad = [released(pushProof='passed'), released(reviewProof='https://'),
+               released(deploymentProof='https://:secret@example.com/'),
+               released(appChange=True), released(fieldAt=DAY),
+               item(state='obsolete', ownerApproval='yes', preservationProof=PROOF),
+               item(state='obsolete', ownerApproval=PROOF, preservationProof='ok'),
+               item(state='staged', head='e'*40, parent='a'*40, path='file'),
+               item(state='ready'), item(releasedAt=DAY), item(source=REPO+'bad link')]
+        for row in bad:
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                tr.report(snapshot(row))
+
+    def test_time_guards(self):
+        for row in (item(readyAt='2026-12-14T12:00:00Z'),
+                    item(arrivedAt='2027-02-15T12:00:01Z'),
+                    item(readyAt='2027-02-10T12:00:00'),
+                    item(appReadyAt='2026-12-14T12:00:00Z'),
+                    released(appChange=True, fieldAt='2027-02-12T12:00:00Z',
+                             offlineProof=PROOF, appLocation='Settings')):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                tr.report(snapshot(row))
+
+
+class ReportTest(unittest.TestCase):
+    def test_scoped_counts_distinct_prs_and_exact_week_boundary(self):
+        doc = snapshot(item(prs=[3, 5], arrivedAt='2027-02-10T10:00:00Z'),
+                       item('two', prs=[5], stream='codes', arrivedAt='2027-02-08T12:00:00Z'),
+                       released('three', stream='codes'), prs=[3, 5])
+        report = tr.report(doc)
+        all_rows, codes, settings = [report['scopes'][s] for s in ('all', 'codes', 'settings')]
+        self.assertEqual((all_rows['q'], all_rows['h'], all_rows['a7'], all_rows['r7']), (2, 2, 1, 1))
+        self.assertEqual((codes['q'], codes['h'], codes['net'], codes['capacity']), (1, 1, -1, 1/7))
+        self.assertEqual((settings['q'], settings['h'], settings['net']), (2, 1, 1))
+        # Positive growth within one scope keeps recovery active at zero global growth.
+        self.assertEqual(report['mode'], 'RECOVERY')
+        doc['previousMode'] = 'NORMAL'
+        self.assertEqual(tr.report(doc)['mode'], 'WARNING')
+
+    def test_cohort_must_mature_and_field_verification_must_be_on_time(self):
+        ready = '2027-02-08T12:00:00Z'
+        doc = snapshot(released(appChange=True, appReadyAt=ready, fieldAt=DAY,
+                                appLocation='Settings', offlineProof=PROOF),
+                       item('pending', appReadyAt=ready),
+                       item('too-new', appReadyAt='2027-02-08T12:00:01Z'),
+                       item('too-old', appReadyAt='2027-02-01T12:00:00Z'),
+                       released('reference-only'))
+        summary = tr.report(doc)['scopes']['all']
+        self.assertEqual((summary['matureCount'], summary['onTime'], summary['onTimePercent']),
+                         (2, 1, 50))
+        doc['handoffs'][0]['appReadyAt'] = '2027-02-08T11:59:59Z'
+        self.assertEqual(tr.report(doc)['scopes']['all']['onTime'], 0)
+        doc['reviews']['all']['cohortComplete'] = False
+        self.assertIsNone(tr.report(doc)['scopes']['all']['matureCount'])
+
+    def test_reconcile_pr_and_handoff_movements_separately(self):
+        prior = snapshot(item(prs=[3]), item('two', prs=[3]), prs=[3])
+        current = snapshot(released(prs=[3]), item('two', prs=[3, 4]), item('three', prs=[4]),
+                           released('four'), prs=[4], complete=False)
+        change = tr.movement(prior, current)
+        self.assertEqual(change, dict(qBefore=1, opened=[4], closed=[3], qAfter=1,
+                                     hBefore=2, new=['four', 'three'], discharged=['four', 'one'],
+                                     hAfter=2, complete=False))
+
+    def test_no_removal_reopening_or_identity_drift(self):
+        old = item(recordId='rec', path='knowledge/settings.json')
+        for change in (dict(stream='codes'), dict(recordId='other'), dict(changeKey='new'),
+                       dict(path='knowledge/codes.json')):
+            with self.assertRaisesRegex(ValueError, 'identity'):
+                tr.movement(snapshot(old), snapshot(dict(old, **change)))
+        with self.assertRaisesRegex(ValueError, 'retain'):
+            tr.movement(snapshot(old), snapshot())
+        with self.assertRaisesRegex(ValueError, 'discharge'):
+            tr.movement(snapshot(released()), snapshot(item()))
+        with self.assertRaisesRegex(ValueError, 'out of order'):
+            tr.movement(snapshot(), dict(snapshot(), asOf='2027-02-14T23:00:00Z'))
+
+    def test_panels_are_idempotent_and_preserve_history(self):
+        doc = snapshot(item(title='X | Y\nZ'), released('old', title='Retired'), complete=False)
+        panels = tr.panels(doc)
+        queue = panels['release-queue.md']
+        self.assertIn('unresolved ≥1', queue)
+        self.assertIn(r'X \| Y Z', queue)
+        self.assertNotIn('Retired', queue)
+        self.assertIn('| settings | 0 | ≥1 |', panels['punchlist.md'])
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'history.md'
+            path.write_text('# Queue\nOriginal history\n')
+            once = tr.render(path, queue)
+            self.assertTrue(once.endswith('Original history\n'))
+            path.write_text(once)
+            self.assertEqual(tr.render(path, queue), once)
+            path.write_text(once + tr.START)
+            with self.assertRaisesRegex(ValueError, 'bad tracker markers'):
+                tr.render(path, queue)
