@@ -1,10 +1,9 @@
 {
-  "asOf": "2026-12-30T22:05:54-06:00",
-  "main": "e166c8b5ec8782e5ff87ef7e5d9134ac032b798f",
+  "asOf": "2026-12-31T01:10:05-06:00",
+  "main": "923efe9e6a4671a111f43805e8f23e36533c0c46",
   "inventoryComplete": false,
   "openPRs": [
-    237,
-    254
+    237
   ],
   "handoffs": [
     {
@@ -458,17 +457,18 @@
       ],
       "state": "review",
       "arrivedAt": "2026-12-30T03:03:02Z",
-      "next": "Reconcile historical arrival/disposition proof and retained source holds; verify candidate CI, push and publication, then finish inventory before discharge.",
+      "next": "Complete historical arrival/disposition and retained-hold reconciliation; #254 publication verified, tracker ID remains unresolved; review remaining legacy candidates and release evidence.",
       "path": "knowledge/handoffs.json",
-      "head": "d72d0d364afc57bd9980b04b466aae3ca7637717",
+      "head": "685e765d4457febfa3d2a7799df22f7547429af9",
       "parent": "e166c8b5ec8782e5ff87ef7e5d9134ac032b798f",
-      "blob": "791dff75b3728551a6e334796745a1237984e949",
+      "blob": "a9ce13eb1f800b93a2361227c19c584dcc0f7990",
       "originalEvidence": {
         "head": "71baa94f1cc5607d3e397bf0b9b597bd56a6a8ef",
         "parent": "f7e512f8fe3aec362ca772e7e9ab56e9ad236f9d",
         "blob": "938aa8cc57f0bd6e717c02b84780864a38787c0a"
       },
-      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8243248615"
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8243248615",
+      "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8244981696"
     },
     {
       "id": "asme-section-i-p4b-legacy-mechanical-screen-20261230",
@@ -649,6 +649,138 @@
       "arrivedAt": "2026-12-09T10:25:48Z",
       "discoveredExisting": true,
       "next": "Compare the exact published NPS 4 LR takeout and 48 in two-elbow worked example against later fitting/spool releases and current app offline. Preserve original linked evidence and job fit-up limits; do not count as delivered without proof."
+    },
+    {
+      "id": "esab-ds7100ultra-2016-045-gas-ranges",
+      "recordId": "esab-ds7100ultra-2016-045-gas-ranges",
+      "path": "knowledge/settings.json",
+      "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
+      "stream": "consumables",
+      "roadmap": "P2-S-12",
+      "title": "ESAB 7100 Ultra .045 gas-specific reference ranges",
+      "owner": "Consumables integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+      "prs": [
+        22
+      ],
+      "state": "review",
+      "arrivedAt": null,
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Published .045 gas-specific table remains pending integration review; not the #22 CO2 corroboration.",
+      "next": "Independently review six separate ranges and assessed consumer scope; retain source gas ambiguity and no paired-setpoint inference.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7547902724"
+    },
+    {
+      "id": "field-root-16std-20261208",
+      "recordId": "field-root-16std-20261208",
+      "path": "knowledge/settings.json",
+      "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
+      "stream": "settings",
+      "roadmap": "P2-A-06",
+      "title": "Earlier 16-inch root observation and setup confirmation",
+      "owner": "Settings integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+      "prs": [
+        38,
+        91,
+        92
+      ],
+      "state": "blocked",
+      "arrivedAt": null,
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Missing exact display/setup confirmation and #92 unique-change preservation proof.",
+      "next": "Obtain owner confirmation of earlier feeder display, CTWD, brand/timing and original observation; compare #92 unique changes with #91/current app. No estimated current promoted as measured.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/pull/91"
+    },
+    {
+      "id": "kobelco-frontiarc711-2022-045-deposition",
+      "recordId": "kobelco-frontiarc711-2022-045-deposition",
+      "path": "knowledge/settings.json",
+      "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
+      "stream": "consumables",
+      "roadmap": "P2-S-12 / P2-A-06",
+      "title": "FRONTIARC .045 C25 deposition provenance accuracy correction",
+      "owner": "Consumables integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+      "prs": [
+        15,
+        189
+      ],
+      "state": "review",
+      "arrivedAt": null,
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Current actual rotary handler presents and derives C25 travel from CO2-only deposited rate; conditional -2 V adjustment is not a separate C25 test.",
+      "next": "Urgent: independently recheck original Kobelco Oct 2022 source already linked; correct C25 copied CO2 rate/derived travel in shared rotary/duty/chart consumers, preserve CO2 and user records; enforce unknown/measurement-required C25 rejection and full gates.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8020445558"
+    },
+    {
+      "id": "national-standard-viking-er70s6-045-gmaw-undated",
+      "recordId": "national-standard-viking-er70s6-045-gmaw-undated",
+      "path": "knowledge/settings.json",
+      "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
+      "stream": "consumables",
+      "roadmap": "P2-S-12",
+      "title": "Viking .045 gas binding retained hold",
+      "owner": "Consumables integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+      "prs": [
+        169,
+        174
+      ],
+      "state": "blocked",
+      "arrivedAt": null,
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Datasheet versus official product/catalog CO2/O2 discrepancy, unbound operating range gas.",
+      "next": "Get manufacturer gas binding or applicable controlled exact paired source; retain #174 documentary index and no automatic matching.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7704085213"
+    },
+    {
+      "id": "lincoln-blue-max-mig-308lsi-gmaw-202310",
+      "recordId": "lincoln-blue-max-mig-308lsi-gmaw-202310",
+      "path": "knowledge/settings.json",
+      "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
+      "stream": "consumables",
+      "roadmap": "P2-S-12",
+      "title": "Blue Max 308LSi existing reviewed consumer scope",
+      "owner": "Consumables integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+      "prs": [
+        136
+      ],
+      "state": "review",
+      "arrivedAt": null,
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Published knowledge-only evidence; exact reviewed consumer still missing; gas/deposition conflicts held.",
+      "next": "Review exact supported documentary subset against #136 originals; preserve held short-circuit profiles, averages and incompatible deposition pairs. No automatic setting or qualification.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7759490227"
+    },
+    {
+      "id": "lincoln-superglaze5356-364-argon-web-20261213",
+      "recordId": "lincoln-superglaze5356-364-argon-web-20261213",
+      "path": "knowledge/settings.json",
+      "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
+      "stream": "consumables",
+      "roadmap": "P2-S-12",
+      "title": "SuperGlaze 5356 remaining large-size flow confirmation",
+      "owner": "Consumables integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+      "prs": [
+        160,
+        251
+      ],
+      "state": "blocked",
+      "arrivedAt": null,
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Original remaining 180 CFH and package applicability hold; do not reuse 3 verified smaller-size points or assume flow correction.",
+      "next": "Obtain Lincoln confirmation for 3/32 and 1/8 packaging and published 180 CFH flow; keep existing #251 documentary rows and historical row separate.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8217084256",
+      "changeKey": "remaining-original-flow-hold"
     }
   ],
   "previousMode": "RECOVERY",
@@ -658,14 +790,13 @@
     "repositoryBackedInventoryComplete": true,
     "repositoryBackedPending": 14,
     "historicalLedgerReviewComplete": false,
-    "commentsFetched": 547,
+    "commentsFetched": 549,
     "branchesFetched": 272,
     "pullRequestsFetched": 252,
-    "mergedPullRequests": 229,
+    "mergedPullRequests": 230,
     "closedUnmergedPullRequests": 21,
     "openPullRequests": [
-      237,
-      254
+      237
     ],
     "branchOnly": [
       {
@@ -934,8 +1065,8 @@
       "shared-wps-pqr-library-20261229": "shared-wps-pqr-library"
     },
     "policyProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8239028324",
-    "lastLedgerComment": 8243248615,
-    "coverageGap": "Full pagination indexed, 229/229 historical merge SHAs in current main history; 188 have an exact full merge-SHA locator in #20 or main control files; 41 do not. Link presence is NOT live-proof. 14 branch/PR-backed items + 3 explicit existing main register source holds + 1 ledger-only example = known floor 18; generic backlog and flagged record statuses retained for crosswalk. Historical arrival/disposition, unique preservation and release-proof review remain incomplete; exact global H, measured weekly/daily rates and ETA unknown.",
+    "lastLedgerComment": 8244981696,
+    "coverageGap": "Full pagination indexed, 230/230 merge SHAs in pinned main ancestry (1025 commits); 189 exact SHA locators, 41 missing. 14 repo-backed pending (including published tracker with unfinished reconciliation), 3 prior register holds, 6 rediscovered flagged-record holds/reviews, 1 ledger-only = known floor 24. Ten flagged records crosswalked; two retain unknown historical disposition/scope; three umbrella crosswalks incomplete. 22 actual historical push logs across nine related merges and 7/7 current public bytes rechecked. Locator/ancestry does not establish complete historical release proof. Exact global H, complete arrivals/dispositions, unique preservation, measured net rate and ETA remain unknown.",
     "measuredRecovery": {
       "since": "2026-12-30T18:14:00-06:00",
       "discharges": 2,
@@ -947,9 +1078,9 @@
         "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8242601137"
       ]
     },
-    "mainHistoryCount": 1021,
-    "mergedCommitsInMainHistory": 229,
-    "mainHistoryHead": "e166c8b5ec8782e5ff87ef7e5d9134ac032b798f",
+    "mainHistoryCount": 1025,
+    "mergedCommitsInMainHistory": 230,
+    "mainHistoryHead": "923efe9e6a4671a111f43805e8f23e36533c0c46",
     "mainRegisterBacklog": [
       {
         "id": "P6-api1104-fulltext",
@@ -976,7 +1107,16 @@
         "source": "https://github.com/leroypresley66-droid/trades-reference/blob/e166c8b5ec8782e5ff87ef7e5d9134ac032b798f/knowledge/settings.json",
         "registerStatus": "pending",
         "countedAsHandoff": false,
-        "reason": "Aggregate multi-product evidence/condition gaps; map specific product handoffs before counting, not an independent arrival."
+        "reason": "Aggregate multi-product evidence/condition gaps; map specific product handoffs before counting, not an independent arrival.",
+        "crosswalk": [
+          "esab-ds7100ultra-2016-045-gas-ranges",
+          "kobelco-frontiarc711-2022-045-deposition",
+          "national-standard-viking-er70s6-045-gmaw-undated",
+          "lincoln-blue-max-mig-308lsi-gmaw-202310",
+          "lincoln-superglaze5356-364-argon-web-20261213",
+          "P1-corebright-ttw-unit-conflict"
+        ],
+        "crosswalkComplete": false
       },
       {
         "id": "P2-settings-material-coverage",
@@ -985,7 +1125,12 @@
         "source": "https://github.com/leroypresley66-droid/trades-reference/blob/e166c8b5ec8782e5ff87ef7e5d9134ac032b798f/knowledge/settings.json",
         "registerStatus": "pending",
         "countedAsHandoff": false,
-        "reason": "Scope/roadmap coverage backlog, not a distinct submitted handoff."
+        "reason": "Scope/roadmap coverage backlog, not a distinct submitted handoff.",
+        "crosswalk": [
+          "lincoln-blue-max-mig-308lsi-gmaw-202310",
+          "lincoln-powermig350mp-stainless-power-mode-b4-201210"
+        ],
+        "crosswalkComplete": false
       },
       {
         "id": "P7-settings-validation",
@@ -994,7 +1139,12 @@
         "source": "https://github.com/leroypresley66-droid/trades-reference/blob/e166c8b5ec8782e5ff87ef7e5d9134ac032b798f/knowledge/settings.json",
         "registerStatus": "pending",
         "countedAsHandoff": false,
-        "reason": "Aggregate test/coverage roadmap gap; compare historical actual tests, do not count as a fresh arrival."
+        "reason": "Aggregate test/coverage roadmap gap; compare historical actual tests, do not count as a fresh arrival.",
+        "crosswalk": [
+          "kobelco-frontiarc711-2022-045-deposition",
+          "field-root-16std-20261208"
+        ],
+        "crosswalkComplete": false
       },
       {
         "id": "P1-corebright-ttw-unit-conflict",
@@ -1022,7 +1172,27 @@
         "blob": "504888b88a21791e621f519f1d431aa1072e385b",
         "flags": {
           "status": "pending"
-        }
+        },
+        "disposition": "released-scope-existing-holds",
+        "countedAsHandoff": false,
+        "reviewedPRs": [
+          148,
+          202
+        ],
+        "ledgerComments": [
+          7671023195,
+          7860119162
+        ],
+        "reason": "Exact #202 corrected regulatory record still identical in deployed main; exact push logs complete. Incorporated fulltext and qualification-transfer holds already counted separately; no extra handoff or new compliance decision.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/codes.json",
+        "recordPreservation": [
+          {
+            "pr": 202,
+            "commit": "69076fc87a5ffbeff5da9282e5f6ca8d97e15278",
+            "blob": "aba0fd90b39994f42987c7e4050ca83f807f86d1",
+            "exact": true
+          }
+        ]
       },
       {
         "id": "cfr192241-weld-inspection",
@@ -1030,7 +1200,30 @@
         "blob": "504888b88a21791e621f519f1d431aa1072e385b",
         "flags": {
           "status": "pending"
-        }
+        },
+        "disposition": "historical-baseline-disposition-unknown",
+        "countedAsHandoff": false,
+        "reviewedPRs": [
+          11,
+          202
+        ],
+        "ledgerComments": [],
+        "reason": "Exact record present before #11; #11 adds a different cfr192243-ndt-sampling record. Current pending status is not unique arrival proof. No exact disposition located. Keep unclassified coverage gap, not a clearance.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/codes.json",
+        "recordPreservation": [
+          {
+            "pr": 202,
+            "commit": "69076fc87a5ffbeff5da9282e5f6ca8d97e15278",
+            "blob": "aba0fd90b39994f42987c7e4050ca83f807f86d1",
+            "exact": true
+          },
+          {
+            "pr": 11,
+            "commit": "08e47b26e54dbbc9ed86024c4135b3564e2d1320",
+            "blob": "96d589bbef2683af5919f81d98cf1f773369c448",
+            "exact": true
+          }
+        ]
       },
       {
         "id": "esab-ds7100ultra-ca-co2-deposition",
@@ -1038,7 +1231,26 @@
         "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
         "flags": {
           "integrationStatus": "pending independent verification"
-        }
+        },
+        "disposition": "published-corroboration-unresolved-scope",
+        "countedAsHandoff": false,
+        "reviewedPRs": [
+          22
+        ],
+        "ledgerComments": [
+          7547902724,
+          7551226804
+        ],
+        "reason": "Exact #22 record preserved and pushed; 3 .045 CO2 rows corroborated, subsequent four .052 rows independently checked in ledger. Older ESO voltage discrepancy/gas unknown remains; no C25 mapping. Scope of further independently required disposition not established, not erased or counted as a separate distinct handoff yet.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+        "recordPreservation": [
+          {
+            "pr": 22,
+            "commit": "c2d2ebac35e8c51ae30eb217a38c7b55a47980b3",
+            "blob": "a836543c07dc96663dbc4a28be91bf22bb46fa6c",
+            "exact": true
+          }
+        ]
       },
       {
         "id": "esab-ds7100ultra-2016-045-gas-ranges",
@@ -1046,7 +1258,25 @@
         "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
         "flags": {
           "integrationStatus": "reference-only; pending integration review"
-        }
+        },
+        "disposition": "existing-review",
+        "countedAsHandoff": true,
+        "reviewedPRs": [
+          22
+        ],
+        "ledgerComments": [
+          7547902724
+        ],
+        "reason": "Six gas-specific ranges already recorded with pending integration review; #22 diff solely corroborates the separate CO2 deposition record. No proof the six-range consumer or independent integration review shipped. Preserve unpaired ranges and web gas ambiguity.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+        "recordPreservation": [
+          {
+            "pr": 22,
+            "commit": "c2d2ebac35e8c51ae30eb217a38c7b55a47980b3",
+            "blob": "a836543c07dc96663dbc4a28be91bf22bb46fa6c",
+            "exact": true
+          }
+        ]
       },
       {
         "id": "lincoln-l56-035-short-co2-current",
@@ -1054,7 +1284,25 @@
         "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
         "flags": {
           "integrationStatus": "pending independent verification"
-        }
+        },
+        "disposition": "released-scope",
+        "countedAsHandoff": false,
+        "reviewedPRs": [
+          38
+        ],
+        "ledgerComments": [
+          7568461233
+        ],
+        "reason": "Exact CO2 reference and #38 offline pass-fill release verified. Current .035 CO2 chart retains three paired rows; C25 proxy belongs to the separate user field-observation hold, never a verified C25 current relationship. Do not count a duplicate.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+        "recordPreservation": [
+          {
+            "pr": 38,
+            "commit": "2202b9c2128557f43e32fd7670c04fe0ecf93cfc",
+            "blob": "a836543c07dc96663dbc4a28be91bf22bb46fa6c",
+            "exact": true
+          }
+        ]
       },
       {
         "id": "field-root-16std-20261208",
@@ -1064,7 +1312,31 @@
           "verificationStatus": "pending",
           "integrationStatus": "pending independent review; keep separate from FCAW points",
           "evidenceStatus": "field-reported; current estimated; pending confirmation of display and setup; metadata reviewed 2026-12-08, not independent technical verification"
-        }
+        },
+        "disposition": "existing-external-hold",
+        "countedAsHandoff": true,
+        "reviewedPRs": [
+          38,
+          91,
+          92
+        ],
+        "ledgerComments": [],
+        "reason": "Earlier field observation 678.98 s / 181 IPM / 17.9 V and estimated CO2-derived current remains unconfirmed. #91 implements different later averaged field timings at 182 IPM / 18 V; #92 closure cites #91 but 45 vs 20 index additions do not prove unique preservation. Keep distinct earlier observation/setup confirmation and #92 preservation open under this existing ID.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+        "recordPreservation": [
+          {
+            "pr": 38,
+            "commit": "2202b9c2128557f43e32fd7670c04fe0ecf93cfc",
+            "blob": "a836543c07dc96663dbc4a28be91bf22bb46fa6c",
+            "exact": true
+          },
+          {
+            "pr": 91,
+            "commit": "b59afab768a5277d41619eb53b386b5a9798052f",
+            "blob": "2f01d3c712461f0bbeb7db2916fb36cce9b8fd33",
+            "exact": true
+          }
+        ]
       },
       {
         "id": "kobelco-frontiarc711-2022-045-deposition",
@@ -1072,7 +1344,27 @@
         "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
         "flags": {
           "integrationStatus": ".045 numeric tuples and arithmetic rechecked; consumer provenance review pending; no physical production validation"
-        }
+        },
+        "disposition": "existing-accuracy-review",
+        "countedAsHandoff": true,
+        "reviewedPRs": [
+          15,
+          189
+        ],
+        "ledgerComments": [
+          7732712871,
+          8020445558
+        ],
+        "reason": "Exact #189 reference evidence preserved and live; consumer provenance remains pending. Actual current rotary handler copies CO2 deposited rate to C25 and computes travel without separately validated C25 data, contradicting the record; urgent correction, not new intake.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+        "recordPreservation": [
+          {
+            "pr": 189,
+            "commit": "44c023db8db7e5cda5363109e64e4b6028d62c05",
+            "blob": "6c61d64ab4e9ee5ed46b2c4b52dd536b66125236",
+            "exact": true
+          }
+        ]
       },
       {
         "id": "national-standard-viking-er70s6-045-gmaw-undated",
@@ -1080,7 +1372,34 @@
         "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
         "flags": {
           "integrationStatus": "pending independent integration review"
-        }
+        },
+        "disposition": "existing-external-hold",
+        "countedAsHandoff": true,
+        "reviewedPRs": [
+          169,
+          174
+        ],
+        "ledgerComments": [
+          7691956444,
+          7694565922,
+          7704085213
+        ],
+        "reason": "Exact #169 evidence and #174 documentary offline index released; unresolved gas binding remains distinct held scope under original stable ID. Gas-specific paired points/controlled procedure or manufacturer clarification needed; no automatic inference.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+        "recordPreservation": [
+          {
+            "pr": 169,
+            "commit": "0d735681d44dbb62891a6c50cdb9ab357bba5f9a",
+            "blob": "0729d41568a22f131cfd3ebbe521ddb76b43be82",
+            "exact": true
+          },
+          {
+            "pr": 174,
+            "commit": "b4ae34b8b3dbd5d1cf52efbf8767c3bd37cac706",
+            "blob": "0729d41568a22f131cfd3ebbe521ddb76b43be82",
+            "exact": true
+          }
+        ]
       },
       {
         "id": "lincoln-blue-max-mig-308lsi-gmaw-202310",
@@ -1088,7 +1407,26 @@
         "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
         "flags": {
           "integrationStatus": "reviewed knowledge evidence; short-circuit automatic matching held; index and calculator implementation pending"
-        }
+        },
+        "disposition": "existing-review",
+        "countedAsHandoff": true,
+        "reviewedPRs": [
+          136
+        ],
+        "ledgerComments": [
+          7659787232,
+          7759490227
+        ],
+        "reason": "Reference-only #136 record exact and live; no Blue Max 308LSi reviewed index/calculator consumer identified. Held short-circuit gas conflict, 19 incompatible deposition pairs and ten voltage means survive. Can review verified exact-condition documentary subset without those claims.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+        "recordPreservation": [
+          {
+            "pr": 136,
+            "commit": "bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56",
+            "blob": "539840121660ba13e2cffaee8f0b673c6323e873",
+            "exact": true
+          }
+        ]
       },
       {
         "id": "lincoln-superglaze5356-364-argon-web-20261213",
@@ -1096,7 +1434,29 @@
         "blob": "16888110faa302940bf7f16776f0fa3350f9ce13",
         "flags": {
           "verificationStatus": "blocked"
-        }
+        },
+        "disposition": "existing-external-hold",
+        "countedAsHandoff": true,
+        "reviewedPRs": [
+          160,
+          251
+        ],
+        "ledgerComments": [
+          7682289834,
+          7884206285,
+          8199925609,
+          8217084256
+        ],
+        "reason": "The #251 distinct family reinspection remains verified live. Original #160 stable record still has 3/32, 1/8, 180 CFH product/flow holds, plus historical row applicability limits. Count only remaining confirmation, not the already shipped reinspection.",
+        "source": "https://github.com/leroypresley66-droid/trades-reference/blob/923efe9e6a4671a111f43805e8f23e36533c0c46/knowledge/settings.json",
+        "recordPreservation": [
+          {
+            "pr": 251,
+            "commit": "a6cfa1bd6c140eb2f60f13d941e52af0ab6b5d7b",
+            "blob": "8bfceab9a2afce3708882247df8f58ea63c084d5",
+            "exact": true
+          }
+        ]
       }
     ],
     "historicalProofIndex": {
@@ -5003,6 +5363,26 @@
             222,
             254
           ]
+        ],
+        [
+          8244665278,
+          [
+            134,
+            147,
+            208,
+            222,
+            237,
+            254
+          ]
+        ],
+        [
+          8244981696,
+          [
+            134,
+            237,
+            253,
+            254
+          ]
         ]
       ],
       "noAutomaticPRCandidateReviewed": [
@@ -6325,7 +6705,8 @@
             7677859282,
             7677987726,
             7884206285,
-            7938109654
+            7938109654,
+            8244665278
           ],
           "exactControlFiles": []
         },
@@ -7380,9 +7761,12 @@
           "exactLedgerComments": [
             8241699899,
             8242601137,
-            8243248615
+            8243248615,
+            8244665278
           ],
-          "exactControlFiles": []
+          "exactControlFiles": [
+            "knowledge/release-queue.md"
+          ]
         },
         {
           "pr": 223,
@@ -7842,7 +8226,18 @@
             8237492161,
             8238695568,
             8239114516,
-            8242601137
+            8242601137,
+            8244981696
+          ],
+          "exactControlFiles": []
+        },
+        {
+          "pr": 254,
+          "merge": "923efe9e6a4671a111f43805e8f23e36533c0c46",
+          "inMain": true,
+          "exactLedgerComments": [
+            8244665278,
+            8244981696
           ],
           "exactControlFiles": []
         }
@@ -7945,6 +8340,646 @@
       "structuredEventCommentCount": 30,
       "invalidEventComments": [],
       "scope": "Parser output only. Historical trigger assignments varied; unmatched synthetic keys are NOT verified missed occurrences. Reconcile actual scheduler history separately before reporting productivity."
+    },
+    "mergedUnresolved": [
+      {
+        "id": "p8-002b-trades-pilot-20261229",
+        "pr": 254,
+        "merge": "923efe9e6a4671a111f43805e8f23e36533c0c46",
+        "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8244981696"
+      }
+    ],
+    "registerStateFlagPending": 6,
+    "registerStateFlagUnknown": [
+      "cfr192241-weld-inspection",
+      "esab-ds7100ultra-ca-co2-deposition"
+    ],
+    "flagCrosswalkProof": {
+      "scope": "10 flagged records, 3 aggregate umbrellas; reference publication and missing consumer/hold are distinct. No external source re-verification or physical device test in this control review.",
+      "historicalRecordComparisons": [
+        {
+          "pr": 22,
+          "commit": "c2d2ebac35e8c51ae30eb217a38c7b55a47980b3",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/c2d2ebac35e8c51ae30eb217a38c7b55a47980b3/knowledge/settings.json",
+          "blob": "a836543c07dc96663dbc4a28be91bf22bb46fa6c",
+          "errors": [],
+          "records": [
+            {
+              "id": "esab-ds7100ultra-ca-co2-deposition",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            },
+            {
+              "id": "esab-ds7100ultra-2016-045-gas-ranges",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        },
+        {
+          "pr": 38,
+          "commit": "2202b9c2128557f43e32fd7670c04fe0ecf93cfc",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/2202b9c2128557f43e32fd7670c04fe0ecf93cfc/knowledge/settings.json",
+          "blob": "a836543c07dc96663dbc4a28be91bf22bb46fa6c",
+          "errors": [],
+          "records": [
+            {
+              "id": "lincoln-l56-035-short-co2-current",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            },
+            {
+              "id": "field-root-16std-20261208",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        },
+        {
+          "pr": 91,
+          "commit": "b59afab768a5277d41619eb53b386b5a9798052f",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/b59afab768a5277d41619eb53b386b5a9798052f/knowledge/settings.json",
+          "blob": "2f01d3c712461f0bbeb7db2916fb36cce9b8fd33",
+          "errors": [],
+          "records": [
+            {
+              "id": "field-root-16std-20261208",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        },
+        {
+          "pr": 136,
+          "commit": "bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56/knowledge/settings.json",
+          "blob": "539840121660ba13e2cffaee8f0b673c6323e873",
+          "errors": [],
+          "records": [
+            {
+              "id": "lincoln-blue-max-mig-308lsi-gmaw-202310",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        },
+        {
+          "pr": 169,
+          "commit": "0d735681d44dbb62891a6c50cdb9ab357bba5f9a",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/0d735681d44dbb62891a6c50cdb9ab357bba5f9a/knowledge/settings.json",
+          "blob": "0729d41568a22f131cfd3ebbe521ddb76b43be82",
+          "errors": [],
+          "records": [
+            {
+              "id": "national-standard-viking-er70s6-045-gmaw-undated",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        },
+        {
+          "pr": 174,
+          "commit": "b4ae34b8b3dbd5d1cf52efbf8767c3bd37cac706",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/b4ae34b8b3dbd5d1cf52efbf8767c3bd37cac706/knowledge/settings.json",
+          "blob": "0729d41568a22f131cfd3ebbe521ddb76b43be82",
+          "errors": [],
+          "records": [
+            {
+              "id": "national-standard-viking-er70s6-045-gmaw-undated",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        },
+        {
+          "pr": 189,
+          "commit": "44c023db8db7e5cda5363109e64e4b6028d62c05",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/44c023db8db7e5cda5363109e64e4b6028d62c05/knowledge/settings.json",
+          "blob": "6c61d64ab4e9ee5ed46b2c4b52dd536b66125236",
+          "errors": [],
+          "records": [
+            {
+              "id": "kobelco-frontiarc711-2022-045-deposition",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        },
+        {
+          "pr": 202,
+          "commit": "69076fc87a5ffbeff5da9282e5f6ca8d97e15278",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/69076fc87a5ffbeff5da9282e5f6ca8d97e15278/knowledge/codes.json",
+          "blob": "aba0fd90b39994f42987c7e4050ca83f807f86d1",
+          "errors": [],
+          "records": [
+            {
+              "id": "cfr1927-api1104-e21",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            },
+            {
+              "id": "cfr192241-weld-inspection",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        },
+        {
+          "pr": 251,
+          "commit": "a6cfa1bd6c140eb2f60f13d941e52af0ab6b5d7b",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/a6cfa1bd6c140eb2f60f13d941e52af0ab6b5d7b/knowledge/settings.json",
+          "blob": "8bfceab9a2afce3708882247df8f58ea63c084d5",
+          "errors": [],
+          "records": [
+            {
+              "id": "lincoln-superglaze5356-364-argon-web-20261213",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        },
+        {
+          "pr": 11,
+          "commit": "08e47b26e54dbbc9ed86024c4135b3564e2d1320",
+          "url": "https://raw.githubusercontent.com/leroypresley66-droid/trades-reference/08e47b26e54dbbc9ed86024c4135b3564e2d1320/knowledge/codes.json",
+          "blob": "96d589bbef2683af5919f81d98cf1f773369c448",
+          "errors": [],
+          "records": [
+            {
+              "id": "cfr192241-weld-inspection",
+              "found": true,
+              "exact": true,
+              "changedOldFields": [],
+              "addedFields": []
+            }
+          ]
+        }
+      ],
+      "deployedFiles": [
+        {
+          "path": "knowledge/settings.json",
+          "expected": "16888110faa302940bf7f16776f0fa3350f9ce13",
+          "actual": "16888110faa302940bf7f16776f0fa3350f9ce13",
+          "match": true,
+          "errors": []
+        },
+        {
+          "path": "knowledge/codes.json",
+          "expected": "504888b88a21791e621f519f1d431aa1072e385b",
+          "actual": "504888b88a21791e621f519f1d431aa1072e385b",
+          "match": true,
+          "errors": []
+        },
+        {
+          "path": "consumable-index.js",
+          "expected": "1a1484ad38edcc472ea759c43bda72419dab0209",
+          "actual": "1a1484ad38edcc472ea759c43bda72419dab0209",
+          "match": true,
+          "errors": []
+        },
+        {
+          "path": "index.html",
+          "expected": "205585476d37ca375644df621a298d4e2e3d9e4d",
+          "actual": "205585476d37ca375644df621a298d4e2e3d9e4d",
+          "match": true,
+          "errors": []
+        },
+        {
+          "path": "wire-charts.js",
+          "expected": "360475e122df0dd40c073fe8115d2cd31df88cdf",
+          "actual": "360475e122df0dd40c073fe8115d2cd31df88cdf",
+          "match": true,
+          "errors": []
+        },
+        {
+          "path": "job-code-guide.js",
+          "expected": "6bbed3013e236658a96f57fe83d36bf19d18eaf7",
+          "actual": "6bbed3013e236658a96f57fe83d36bf19d18eaf7",
+          "match": true,
+          "errors": []
+        },
+        {
+          "path": "published-travel.js",
+          "expected": "911ad0267353ee02d2b13e50dd89d01dcb6153f4",
+          "actual": "911ad0267353ee02d2b13e50dd89d01dcb6153f4",
+          "match": true,
+          "errors": []
+        }
+      ],
+      "historicalPushLogs": [
+        {
+          "pr": "22",
+          "sha": "c2d2ebac35e8c51ae30eb217a38c7b55a47980b3",
+          "run": 48281191987,
+          "id": 148223898591,
+          "name": "reference-validation",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "Validated 20 records; cache v2100; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "28/28 validator mutation tests passed"
+          ]
+        },
+        {
+          "pr": "22",
+          "sha": "c2d2ebac35e8c51ae30eb217a38c7b55a47980b3",
+          "run": 48281191982,
+          "id": 148223898522,
+          "name": "browser-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  66 passed (45.7s)"
+          ]
+        },
+        {
+          "pr": "38",
+          "sha": "2202b9c2128557f43e32fd7670c04fe0ecf93cfc",
+          "run": 48423766132,
+          "id": 148731744488,
+          "name": "reference-validation",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "Validated 24 records; cache v2111; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "33/33 validator mutation tests passed"
+          ]
+        },
+        {
+          "pr": "38",
+          "sha": "2202b9c2128557f43e32fd7670c04fe0ecf93cfc",
+          "run": 48423766222,
+          "id": 148731744233,
+          "name": "browser-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  92 passed (1.6m)"
+          ]
+        },
+        {
+          "pr": "91",
+          "sha": "b59afab768a5277d41619eb53b386b5a9798052f",
+          "run": 48829945931,
+          "id": 150141311549,
+          "name": "reference-validation",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "Validated 40 records; cache v2141; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "33/33 validator mutation tests passed"
+          ]
+        },
+        {
+          "pr": "91",
+          "sha": "b59afab768a5277d41619eb53b386b5a9798052f",
+          "run": 48829945811,
+          "id": 150141310487,
+          "name": "browser-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  194 passed (7.2m)"
+          ]
+        },
+        {
+          "pr": "136",
+          "sha": "bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56",
+          "run": 49717956112,
+          "id": 153154214322,
+          "name": "reference-validation",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "Validated 60 records; cache v2179; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "33/33 validator mutation tests passed"
+          ]
+        },
+        {
+          "pr": "136",
+          "sha": "bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56",
+          "run": 49717956087,
+          "id": 153154214125,
+          "name": "browser-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  302 passed (14.8m)"
+          ]
+        },
+        {
+          "pr": "169",
+          "sha": "0d735681d44dbb62891a6c50cdb9ab357bba5f9a",
+          "run": 49255193353,
+          "id": 151534936487,
+          "name": "reference-validation",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "Validated 55 records; cache v2173; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "33/33 validator mutation tests passed"
+          ]
+        },
+        {
+          "pr": "169",
+          "sha": "0d735681d44dbb62891a6c50cdb9ab357bba5f9a",
+          "run": 49255193397,
+          "id": 151534936709,
+          "name": "browser-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  290 passed (20.2m)"
+          ]
+        },
+        {
+          "pr": "174",
+          "sha": "b4ae34b8b3dbd5d1cf52efbf8767c3bd37cac706",
+          "run": 49316399195,
+          "id": 151747467729,
+          "name": "reference-validation",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "Validated 55 records; cache v2174; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "33/33 validator mutation tests passed"
+          ]
+        },
+        {
+          "pr": "174",
+          "sha": "b4ae34b8b3dbd5d1cf52efbf8767c3bd37cac706",
+          "run": 49316399317,
+          "id": 151747468750,
+          "name": "browser-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  292 passed (20.8m)"
+          ]
+        },
+        {
+          "pr": "189",
+          "sha": "44c023db8db7e5cda5363109e64e4b6028d62c05",
+          "run": 51507653287,
+          "id": 159181156818,
+          "name": "reference-validation",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "Validated 76 records; cache v2189; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "35/35 validator mutation tests passed"
+          ]
+        },
+        {
+          "pr": "189",
+          "sha": "44c023db8db7e5cda5363109e64e4b6028d62c05",
+          "run": 51507653234,
+          "id": 159181156453,
+          "name": "browser-project (desktop-chromium)",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  168 passed (7.8m)"
+          ]
+        },
+        {
+          "pr": "189",
+          "sha": "44c023db8db7e5cda5363109e64e4b6028d62c05",
+          "run": 51507653234,
+          "id": 159181156721,
+          "name": "browser-project (android-mobile-emulation)",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  168 passed (7.9m)"
+          ]
+        },
+        {
+          "pr": "189",
+          "sha": "44c023db8db7e5cda5363109e64e4b6028d62c05",
+          "run": 51507653234,
+          "id": 159185336855,
+          "name": "browser-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "..Validated 77 records; cache v2189; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "35/35 validator mutation tests passed",
+            "Validated 77 records; cache v2189; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "35/35 validator mutation tests passed",
+            "Ran 22 tests in 1.236s"
+          ]
+        },
+        {
+          "pr": "202",
+          "sha": "69076fc87a5ffbeff5da9282e5f6ca8d97e15278",
+          "run": 50439436615,
+          "id": 155631885707,
+          "name": "reference-validation",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "Validated 65 records; cache v2183; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "33/33 validator mutation tests passed"
+          ]
+        },
+        {
+          "pr": "202",
+          "sha": "69076fc87a5ffbeff5da9282e5f6ca8d97e15278",
+          "run": 50439436656,
+          "id": 155631885987,
+          "name": "browser-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  308 passed (15.7m)"
+          ]
+        },
+        {
+          "pr": "251",
+          "sha": "a6cfa1bd6c140eb2f60f13d941e52af0ab6b5d7b",
+          "run": 52722001531,
+          "id": 163169830433,
+          "name": "reference-validation",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "Validated 111 records; cache v2217; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "35/35 validator mutation tests passed"
+          ]
+        },
+        {
+          "pr": "251",
+          "sha": "a6cfa1bd6c140eb2f60f13d941e52af0ab6b5d7b",
+          "run": 52722001461,
+          "id": 163169830443,
+          "name": "browser-project (desktop-chromium)",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  298 passed (18.8m)"
+          ]
+        },
+        {
+          "pr": "251",
+          "sha": "a6cfa1bd6c140eb2f60f13d941e52af0ab6b5d7b",
+          "run": 52722001461,
+          "id": 163169830868,
+          "name": "browser-project (android-mobile-emulation)",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "  298 passed (14.9m)"
+          ]
+        },
+        {
+          "pr": "251",
+          "sha": "a6cfa1bd6c140eb2f60f13d941e52af0ab6b5d7b",
+          "run": 52722001461,
+          "id": 163180319926,
+          "name": "browser-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "attempts": 1,
+          "first": null,
+          "error": null,
+          "exact": true,
+          "counts": [
+            "..Validated 112 records; cache v2217; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "35/35 validator mutation tests passed",
+            "Validated 112 records; cache v2217; 0 legacy gaps; 0 errors. Structural checks do not establish technical validity.",
+            "35/35 validator mutation tests passed",
+            "Ran 22 tests in 4.359s"
+          ]
+        }
+      ],
+      "frontiarcConsumerCheck": {
+        "independentCO2ConditionalSpeed": 11.778563015312134,
+        "CO2": [
+          "Kobelco Frontiarc-711 · 0.045 in · CO₂ · ¾ in wire stickout · DCEP",
+          "Published chart point at 290 IPM: 200 A, 27–30 V, 8 lb/hr deposited.",
+          "Estimated travel: 11.78 in/min · 0.2678 RPM · 224.05 s per revolution.",
+          "Based on 0.04 in² of deposited bead per pass and a steel density of 0.283 lb/in³."
+        ],
+        "C25": [
+          "Kobelco Frontiarc-711 · 0.045 in · 75/25 · ¾ in wire stickout · Kobelco C25 adjustment −2 V · DCEP",
+          "Published chart point at 290 IPM: 200 A, 25–28 V, 8 lb/hr deposited.",
+          "Estimated travel: 11.78 in/min · 0.2678 RPM · 224.05 s per revolution.",
+          "Based on 0.04 in² of deposited bead per pass and a steel density of 0.283 lb/in³."
+        ],
+        "expectedC25": "no independently validated C25 deposition; withhold unqualified rate and derived travel",
+        "actualC25": "copies CO2 rate and computes travel",
+        "status": "confirmed existing consumer provenance defect; no production recommendation; DOM stubs, actual chart lookup and handler"
+      },
+      "proofLocator134": "https://github.com/leroypresley66-droid/trades-reference/pull/134#issuecomment-7669623681"
     }
   }
 }

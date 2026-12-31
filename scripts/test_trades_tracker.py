@@ -106,6 +106,46 @@ class InventoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'register hold'):
             tr.report(doc)
 
+    def test_published_tracker_still_pending_and_flagged_records(self):
+        tracker = item('tracker', prs=[254])
+        flag = item('flag', state='blocked', blocker='Evidence missing',
+                    path='knowledge/settings.json', blob='b'*40)
+        doc = snapshot(tracker, flag, complete=False)
+        audit = dict(repositoryBackedInventoryComplete=True, repositoryBackedPending=1,
+                     historicalLedgerReviewComplete=False, openPullRequests=[], branchOnly=[],
+                     closedUnmerged=[], closedUnmergedPullRequests=0,
+                     mergedUnresolved=[dict(id='tracker', pr=254, merge='c'*40, publicationProof=PROOF)],
+                     registerStateFlagPending=1, registerStateFlagUnknown=[],
+                     registerStateFlagReview=[dict(id='flag', path=flag['path'], blob=flag['blob'],
+                         source=PROOF, reason='Not delivered', countedAsHandoff=True)])
+        doc['inventoryAudit'] = audit
+        self.assertEqual(tr.report(doc)['scopes']['all']['h'], 2)
+        audit['registerStateFlagPending'] = 0
+        with self.assertRaisesRegex(ValueError, 'flagged record count mismatch'):
+            tr.report(doc)
+        audit['registerStateFlagPending'] = 1
+        audit['registerStateFlagReview'][0]['blob'] = 'd'*40
+        with self.assertRaisesRegex(ValueError, 'unaccounted flagged record'):
+            tr.report(doc)
+        audit['registerStateFlagReview'][0]['blob'] = flag['blob']
+        audit['branchOnly'] = [dict(branch='old', id='tracker', disposition='pending')]
+        with self.assertRaisesRegex(ValueError, 'repo-backed total mismatch or overlap'):
+            tr.report(doc)
+
+    def test_unknown_flag_prevents_complete_inventory(self):
+        doc = snapshot(item(), complete=True)
+        doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True,
+             repositoryBackedPending=1, historicalLedgerReviewComplete=True, openPullRequests=[],
+             branchOnly=[dict(branch='x', id='one', disposition='pending')],
+             closedUnmerged=[], closedUnmergedPullRequests=0, registerStateFlagPending=0,
+             registerStateFlagUnknown=['unknown'], registerStateFlagReview=[
+                 dict(id='unknown', path='knowledge/codes.json', blob='b'*40,
+                      source=PROOF, reason='Disposition missing', countedAsHandoff=False)])
+        with self.assertRaisesRegex(ValueError, 'unresolved flagged record coverage'):
+            tr.report(doc)
+        doc['inventoryComplete'] = False
+        self.assertEqual(tr.report(doc)['scopes']['all']['h'], 1)
+
     def test_historical_locator_index_cannot_omit_comments_or_merges(self):
         doc = snapshot(item(), complete=False)
         doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True, repositoryBackedPending=1,
