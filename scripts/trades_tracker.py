@@ -177,7 +177,26 @@ def validate(doc):
                 unknown = set(audit.get('registerStateFlagUnknown', []))
                 check(unknown <= {r['id'] for r in flag_rows if not r['countedAsHandoff']} and
                       (not unknown or not doc['inventoryComplete']), 'unresolved flagged record coverage')
-            partitions = [repo_ids, set(register_ids), set(ledger_ids), flag_ids]
+            consumer_rows = audit.get('historicalConsumerReview', [])
+            consumer_ids = {r['id'] for r in consumer_rows}
+            check(len(consumer_ids) == len(consumer_rows) == audit.get('historicalConsumerPending', 0),
+                  'historical consumer count mismatch')
+            companion_ids = set()
+            for r in consumer_rows:
+                item = by_id.get(r['id'], {})
+                check(item.get('path') == r['path'] and item.get('blob') == r['blob'] and
+                      sha(r['blob']) and item.get('state') in ('review', 'blocked') and
+                      item.get('discoveredExisting') and proof(r['source']) and
+                      type(r['comment']) is int and r['comment'] > 0 and
+                      r['pr'] in item.get('prs', []) and r['reason'],
+                      'unaccounted historical consumer')
+                companions = set(r['companionRecordIds'])
+                check(len(companions) == len(r['companionRecordIds']) and
+                      not companions & (companion_ids | pending), 'duplicate companion consumer scope')
+                companion_ids.update(companions)
+            check(not doc['inventoryComplete'] or audit.get('historicalConsumerCoverageComplete', True),
+                  'historical consumer coverage incomplete')
+            partitions = [repo_ids, set(register_ids), set(ledger_ids), flag_ids, consumer_ids]
             check(sum(map(len, partitions)) == len(set().union(*partitions)) and set().union(*partitions) == pending,
                   'unaccounted or overlapping pending handoff')
             check(len(numbers([r['pr'] for r in audit['closedUnmerged']])) ==
@@ -235,6 +254,51 @@ def validate(doc):
                               isinstance(r['paths'], list) and bool(r['paths']) and
                               len(r['paths']) == len(set(r['paths'])) for r in scopes),
                           'historical PR scope mismatch')
+            if 'registerLineage' in index:
+                lineage = index['registerLineage']
+                latest = {r['path']: r for r in lineage['latest']}
+                check(len(latest) == len(lineage['latest']) == 4 and
+                      all(sha(r['commit']) and sha(r['blob']) for r in latest.values()),
+                      'invalid latest register lineage')
+                comparisons = {(r['path'], r['commit']): r for r in lineage['comparisons']}
+                gaps = {(r['path'], r['commit']) for r in lineage['gaps']}
+                check(len(comparisons) == len(lineage['comparisons']) == lineage['completeComparisons'] and
+                      len(gaps) == len(lineage['gaps']) and not gaps & comparisons.keys() and
+                      len(comparisons) + len(gaps) == lineage['pathCommitCount'],
+                      'register lineage comparison coverage mismatch')
+                identities = {(r['path'], r['id']): r for r in lineage['records']}
+                check(len(identities) == len(lineage['records']) == lineage['distinctRecordCount'],
+                      'register lineage duplicate record')
+                current = Counter(r['path'] for r in identities.values() if r['currentDigest'] is not None)
+                check(sum(current.values()) == lineage['currentCount'] and
+                      len(identities) - sum(current.values()) == lineage['absentCount'] and
+                      all(current[p] == r['count'] for p, r in latest.items()),
+                      'register lineage record count mismatch')
+                for (path, record), r in identities.items():
+                    check(path in latest and r['origin'] in r['adds'] and
+                          set(r['literalLedgerComments']) <= comment_ids,
+                          'register lineage missing origin or comment locator')
+                    for field, kind in (('adds', 'added'), ('mods', 'modified'), ('removes', 'removed')):
+                        refs = r[field]
+                        check(len(set(refs)) == len(refs) and all((path, c) in comparisons and
+                              record in {v['id'] for v in comparisons[path, c][kind]} for c in refs),
+                              'register lineage invalid change locator')
+                    if r['currentDigest'] is not None:
+                        check(re.fullmatch('[a-f0-9]{64}', r['currentDigest']) and
+                              r['currentBlob'] == latest[path]['blob'], 'register lineage current blob mismatch')
+                    else:
+                        retirement = r.get('retirementProof', {})
+                        check(retirement.get('removalCommit') in r['removes'] and
+                              retirement.get('comment') in comment_ids and
+                              retirement.get('pr') in {v['pr'] for v in merged},
+                              'register lineage missing retirement locator')
+                for r in audit.get('historicalConsumerReview', []):
+                    check(r['comment'] in comment_ids and (r['path'], r['id']) in identities and
+                          r['blob'] == latest[r['path']]['blob'] and
+                          all((r['path'], x) in identities for x in r['companionRecordIds']),
+                          'historical consumer lineage mismatch')
+                check(not doc['inventoryComplete'] or (not gaps and lineage['semanticCoverageComplete']),
+                      'incomplete register lineage cannot certify inventory')
             check(audit['mergedCommitsInMainHistory'] == len(merged) and audit['mainHistoryHead'] == doc['main'],
                   'historical ancestry snapshot mismatch')
     check(type(doc.get('recoveryOnly', False)) is bool, 'invalid recovery lock')
@@ -338,7 +402,7 @@ def panels(doc):
     audit = doc.get('inventoryAudit')
     if audit:
         common += ['', f"Branch/PR-backed pending: {audit['repositoryBackedPending']} at this snapshot. "
-                   f"Existing main-register holds: {audit.get('mainRegisterHoldsPending', 0)}; flagged-record reviews/holds: {audit.get('registerStateFlagPending', 0)}; ledger-only: {audit.get('ledgerOnlyPending', 0)}. "
+                   f"Existing main-register holds: {audit.get('mainRegisterHoldsPending', 0)}; flagged-record reviews/holds: {audit.get('registerStateFlagPending', 0)}; ledger-only: {audit.get('ledgerOnlyPending', 0)}; historical consumer reviews/holds: {audit.get('historicalConsumerPending', 0)}. "
                    f"Indexed {audit['commentsFetched']} ledger comments, {audit['branchesFetched']} branches "
                    f"and {audit['pullRequestsFetched']} PRs. {audit['coverageGap']}"]
     if doc.get('recoveryOnly'):
