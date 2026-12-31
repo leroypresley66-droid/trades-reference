@@ -1879,12 +1879,35 @@ test('FRONTIARC 711 C25 voltage adjustment never supplies current or deposited r
  await page.locator('#planV').fill('25');await page.locator('#planWfs').fill('291');await expect(out).toContainText('interpolation held');await expect(out).not.toContainText('Estimated travel:');
  await page.locator('#planWfs').fill('290');await page.locator('#travelGas').selectOption('co2');await expect(out).toContainText('setup differs');await expect(out).not.toContainText('Estimated travel:');
  await page.locator('#travelGas').selectOption('c25');await page.locator('#planDepRate').fill('');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('notes')))).toEqual(notes);
+ expect(errors).toEqual([]);
+});
+
+test('FRONTIARC 711 C25 pass-log round trip retains legacy identity and measured current offline',async({page,context})=>{
+ const errors=await start(page);
+ const notes=[{text:'Synthetic prior note: retain on correction'}];
+ await page.evaluate(value=>localStorage.setItem('notes',JSON.stringify(value)),notes);
+ await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ await context.setOffline(true);await page.reload();
+ await tab(page,'automation','#planResult');
+ const out=page.locator('#planResult');
+ await page.locator('#planNps').selectOption('14');await page.locator('#planProcess').selectOption('FCAW-G');
+ await page.locator('#travelPass').selectOption('fill');await page.locator('#travelGas').selectOption('c25');
+ await page.locator('#planWireChart').selectOption('front25');await page.locator('#planV').fill('25');await page.locator('#planWfs').fill('290');
+ await page.locator('#planModel summary').click();await page.locator('#planModelArea').fill('0.04');
+ await expect(out).toContainText('C25 current and deposition are unverified');
+ await expect(out).not.toContainText('Estimated travel:');
  page.on('dialog',d=>d.accept());await page.locator('#planToLog').click();
  const form=page.locator('#rotaryLogForm');
- await expect(form.locator('[name=wfs]')).toHaveValue('290');await expect(form.locator('[name=amps]')).toHaveValue('');
- await expect(form.locator('[name=wireProfile]')).toHaveValue(/Kobelco C25 adjustment/);
+ // The pass-log card is open, but the separate machine settings disclosure starts closed.
+ const amps=form.locator('[name=amps]');
+ if(!await amps.isVisible())await page.locator('#logSettings > summary').click();
+ await expect(amps).toBeVisible();
+ await expect(form.locator('[name=wfs]')).toHaveValue('290');await expect(amps).toHaveValue('');
+ await expect(form.locator('[name=ampSource]')).toHaveValue('');
+ await expect(form.locator('[name=wireProfile]')).toHaveValue('Kobelco Frontiarc-711 · 0.045 in · 75/25 · ¾ in wire stickout · Kobelco C25 adjustment −2 V · DCEP');
  // The legacy label still resolves; an older estimated current is not promoted to a measured input.
- await form.locator('[name=amps]').fill('200');await form.locator('[name=ampSource]').selectOption('Estimated');
+ await amps.fill('200');await form.locator('[name=ampSource]').selectOption('Estimated');
  await page.locator('#logToPlan').click();await expect(page.locator('#planWireChart')).toHaveValue('front25');
  await expect(page.locator('#planA')).toHaveValue('');await expect(out).not.toContainText('Estimated travel:');
  await page.locator('#planA').fill('180');await page.locator('#planToLog').click();
