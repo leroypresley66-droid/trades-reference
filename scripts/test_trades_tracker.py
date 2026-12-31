@@ -132,6 +132,34 @@ class InventoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'repo-backed total mismatch or overlap'):
             tr.report(doc)
 
+    def test_historical_consumer_deduplicates_companions_and_is_not_new_arrival(self):
+        row = item('residual', discoveredExisting=True, path='knowledge/settings.json',
+                   blob='b'*40, prs=[7], blocker='Source condition still missing')
+        prior = snapshot(item(), complete=False)
+        doc = snapshot(item(), row, complete=False)
+        doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True, repositoryBackedPending=1,
+            historicalLedgerReviewComplete=False, openPullRequests=[],
+            branchOnly=[dict(branch='research/test', disposition='pending', id='one')],
+            closedUnmerged=[], closedUnmergedPullRequests=0,
+            historicalConsumerPending=1, historicalConsumerCoverageComplete=False,
+            historicalConsumerReview=[dict(id='residual', path=row['path'], blob=row['blob'],
+                pr=7, comment=123, source=PROOF, reason='Explicit prior consumer pending',
+                companionRecordIds=['companion'])])
+        move = tr.movement(prior, doc)
+        self.assertEqual(move['hAfter'], 2)
+        self.assertEqual(move['new'], [])
+        self.assertEqual(move['discoveredPending'], ['residual'])
+        self.assertEqual(move['discharged'], [])
+        audit = doc['inventoryAudit']
+        audit['historicalConsumerReview'][0]['companionRecordIds'] = ['one']
+        with self.assertRaisesRegex(ValueError, 'duplicate companion'):
+            tr.report(doc)
+        audit['historicalConsumerReview'][0]['companionRecordIds'] = ['companion']
+        audit['historicalLedgerReviewComplete'] = True
+        doc['inventoryComplete'] = True
+        with self.assertRaisesRegex(ValueError, 'historical consumer coverage incomplete'):
+            tr.report(doc)
+
     def test_unknown_flag_prevents_complete_inventory(self):
         doc = snapshot(item(), complete=True)
         doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True,
