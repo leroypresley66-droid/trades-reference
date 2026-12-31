@@ -25,6 +25,11 @@ Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; 
 State counts describe recorded evidence only. Missing readiness dates remain unknown. A reference release and a verified app capability are tracked separately. [Review next actions](release-queue.md).
 <!-- P8-002b current end -->
 
+### P6-C-04 · FP-24 bridge welding intake — December 31 candidate
+
+Reconciled existing [PR #237](https://github.com/leroypresley66-droid/trades-reference/pull/237) source record `fhwa-fp24-bridge-weld-code-edition-routing-20261227` on the reviewed main at `a5e57ad3a27cb0a71a32277b74e61bbc30835209`. Retain all 25 existing Codes records, both backlog entries and the original FP-24 evidence without alteration. Candidate v2.222/cache 2222 adds a read-only searchable checklist in Codes → Structural welding; not a reader or qualification/code-selection tool. Scope, adopted and contract edition, exact AWS clauses, qualification and examination acceptance remain unresolved for any actual job. Prior training drawing dimensions remain source evidence only; no drawing or dimension guidance is reproduced in the card. Require exact-head Reference and both desktop/Android-emulation Field CI, serial merge, exact push, byte and offline tests before discharge. Follow [owner concurrent recovery](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8265202115); central tracker snapshot above is dated, not an exact live count.
+
+
 ## December 30 · P8-U-02 · Find a field tool by task
 
 **v2.220 / cache 2220 reconciled candidate** · Owner-requested manual integration, handoff `field-access-20261230`. Start without a job. Try `7018 rod 1/8 DCEP`, `stud chart`, `fishmouth`, `cut length` and `rolling offset` offline. Check the exact consumable and conditions in the index. A search hit supplies navigation only. Keep unsupported sizes unmatched.
