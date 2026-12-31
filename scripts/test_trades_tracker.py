@@ -2,6 +2,8 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import json
+import copy
 
 import trades_tracker as tr
 
@@ -159,6 +161,43 @@ class InventoryTest(unittest.TestCase):
         doc['inventoryComplete'] = True
         with self.assertRaisesRegex(ValueError, 'historical consumer coverage incomplete'):
             tr.report(doc)
+
+    def test_historical_companion_cannot_be_shared_between_two_consumers(self):
+        one = item('residual1', discoveredExisting=True, path='knowledge/settings.json', blob='b'*40, prs=[7])
+        two = item('residual2', discoveredExisting=True, path='knowledge/settings.json', blob='b'*40, prs=[8])
+        doc = snapshot(item(), one, two, complete=False)
+        doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True, repositoryBackedPending=1,
+            historicalLedgerReviewComplete=False, openPullRequests=[],
+            branchOnly=[dict(branch='research/test', disposition='pending', id='one')],
+            closedUnmerged=[], closedUnmergedPullRequests=0,
+            historicalConsumerPending=2, historicalConsumerCoverageComplete=False,
+            historicalConsumerReview=[dict(id=row['id'], path=row['path'], blob=row['blob'],
+                pr=row['prs'][0], comment=123, source=PROOF, reason='Existing scope',
+                companionRecordIds=['companion'+str(i)]) for i,row in enumerate((one,two))])
+        self.assertEqual(tr.report(doc)['scopes']['all']['h'], 3)
+        doc['inventoryAudit']['historicalConsumerReview'][1]['companionRecordIds'] = ['companion0']
+        with self.assertRaisesRegex(ValueError, 'duplicate companion'):
+            tr.report(doc)
+
+    def test_full_pr_scope_and_historical_bridge_mutations(self):
+        doc = json.loads((Path(__file__).resolve().parents[1]/'knowledge/handoffs.json').read_text())
+        audit = doc['inventoryAudit']
+        index = audit['historicalProofIndex']
+        self.assertIn('allPRDispositionReview', index)
+        self.assertIn('malformedBridgeProofs', index['registerLineage'])
+        tr.validate(doc)
+        def mutate(check, change):
+            candidate = copy.deepcopy(doc)
+            i = candidate['inventoryAudit']['historicalProofIndex']
+            change(i)
+            with self.assertRaisesRegex(ValueError, check):
+                tr.validate(candidate)
+        mutate('all-PR scope coverage', lambda i:i['allPRDispositionReview']['prs'].pop())
+        mutate('historical scope count', lambda i:i['allPRDispositionReview']['mergeGroups'].pop())
+        mutate('invalid all-PR scope', lambda i:i['allPRDispositionReview']['prs'][0]['paths'].clear())
+        mutate('invalid unique merge scope', lambda i:i['allPRDispositionReview']['mergeGroups'][0]['prs'].append(i['allPRDispositionReview']['mergeGroups'][1]['prs'][0]))
+        mutate('malformed register bridge', lambda i:i['registerLineage']['malformedBridgeProofs'][0].update(validBefore='f'*40))
+        mutate('merge register-path', lambda i:next(g for g in i['allPRDispositionReview']['mergeGroups'] if g['recordLineage'])['recordLineage'].clear())
 
     def test_unknown_flag_prevents_complete_inventory(self):
         doc = snapshot(item(), complete=True)
