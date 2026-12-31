@@ -24,7 +24,9 @@ const wireCharts = (() => {
       source:'https://ch-delivery.lincolnelectric.com/api/public/content/e869bbc220104093bc910ad0086fad9f?v=19930c40#page=2',
       rows:[[175,135,20,25,3.5],[250,150,21,26,5],[300,165,22,27,6],[350,190,23,28,7],[400,205,24,29,8],
         [450,225,25,30,9],[500,245,26,31,10],[550,265,27,32,10.9],[600,285,27,33,11.9]]},
-    front25:{...front,gas:'c25',detail:front.detail+' · Kobelco C25 adjustment −2 V',rows:frontRows.map(([w,a,lo,hi,r])=>[w,a,lo-2,hi-2,r])},
+    // The sheet specifies only a voltage adjustment for C25; no independently verified C25 current or deposition.
+    // Preserve the legacy chart key and label for saved records.
+    front25:{...front,gas:'c25',detail:front.detail+' · Kobelco C25 adjustment −2 V',adjustmentOnly:true,exactReference:true,rows:frontRows.map(([w,,lo,hi])=>[w,null,lo-2,hi-2])},
     frontCO2:{...front,gas:'co2',rows:frontRows},
     excelFlat:{...excel,flat:true,detail:'flat/horizontal · ¾ in CTWD',rows:[[500,260,27,27,8.9],[590,300,29,29,12.3]]},
     hynAll:{...selectHyn,detail:short,rows:[[200,145,22,22],[235,160,23,23],[300,185,25,25]]},
@@ -53,12 +55,12 @@ function lookupWireRows(rows,feed,volts) {
   const fraction=lo===hi?0:(feed-lo[0])/(hi[0]-lo[0]);
   const blend=k=>lo[k]+fraction*(hi[k]-lo[k]);
   const minV=blend(2),maxV=blend(3);
-  return {amps:lo===hi?lo[1]:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV&&volts<=maxV,
-    rate:lo.length>4?blend(4):null,interpolated:lo!==hi,lowFeed:lo[0],highFeed:hi[0]};
+  return {amps:lo[1]==null||hi[1]==null?null:lo===hi?lo[1]:Math.ceil(blend(1)-1e-9),minV,maxV,comparable:Number.isFinite(volts)&&volts>=minV&&volts<=maxV,
+    rate:Number.isFinite(lo[4])&&Number.isFinite(hi[4])?blend(4):null,interpolated:lo!==hi,lowFeed:lo[0],highFeed:hi[0]};
 }
 function lookupChartRows(chart,feed,volts) {
   const point=lookupWireRows(chart.rows,feed,volts);
-  // The Select family contains documentary starting points, not validated interpolation.
+  // Documentary exact rows and voltage-only adjustments do not establish interpolation.
   if(chart.exactReference && point.interpolated)return {exactOnly:true};
   return point;
 }
@@ -82,12 +84,13 @@ function rotaryWireChart(out,x,chart) {
   const point=lookupChartRows(chart,x.wfs,x.volts);
   if(point.exactOnly){line('No exact published point at this wire feed; interpolation held. Enter measured travel or use a verified source.');return;}
   if(point.range){line('Chart coverage: '+point.range.join('–')+' IPM.');return;}
-  line((point.interpolated?'Interpolated chart comparison':'Published chart point')+' at '+x.wfs+' IPM: '+point.amps+' A, '+
+  if(chart.adjustmentOnly)line('Calculated C25 voltage reference at '+x.wfs+' IPM: '+point.minV+'–'+point.maxV+' V (CO₂ table −2 V). C25 current and deposition are unverified.');
+  else line((point.interpolated?'Interpolated chart comparison':'Published chart point')+' at '+x.wfs+' IPM: '+point.amps+' A, '+
     [...new Set([point.minV,point.maxV].map(v=>+v.toFixed(2)))].join('–')+' V'+
     (point.rate==null?'.':', '+Number(point.rate.toFixed(2))+' lb/hr '+(chart.melt?'melt-off.':'deposited.')));
   if(!point.comparable){line('Entered voltage is outside the reference at this wire feed. Travel from this chart is unavailable.');return;}
   if(chart.example){publishedTravel.calculate(out,x,chart.example);return;}
-  if(chart.exactReference)line('Manufacturer reference only; travel is supported only by your independently measured deposited metal rate and area, not by this chart.');
+  if(chart.exactReference)line('Reference only; travel is supported only by your independently measured deposited metal rate and area, not by this chart.');
   if(point.rate==null && !(x.depositionRate>0)){line('Enter your measured deposited metal rate (lb/hr) and deposited pass area to estimate travel.');return;}
   if(!(x.modelArea>0)){line('Enter the deposited area of this pass under Bead estimate assumptions to calculate travel.');return;}
   if(chart.melt && !(x.modelFactor>0 && x.modelFactor<=1)){line('Enter the measured deposited fraction of the solid wire (greater than 0 and up to 1) under Bead estimate assumptions.');return;}

@@ -77,15 +77,15 @@ const consumableIndex = (() => {
     // family card is their single discovery surface.
     if (['s70Short','s70Long'].includes(key)) continue;
     const family = families[chart.process];
-    const hasRate = chart.rows.some(row => row.length > 4);
-    const headers = ['Feed IPM', 'Amps', 'Volts'];
-    if (hasRate) headers.push(chart.melt ? 'Melt lb/h' : 'Deposit lb/h');
+    const hasRate = chart.adjustmentOnly || chart.rows.some(row => row.length > 4);
+    const headers = chart.adjustmentOnly ? ['Feed IPM', 'C25 current', 'C25 adjusted volts'] : ['Feed IPM', 'Amps', 'Volts'];
+    if (hasRate) headers.push(chart.adjustmentOnly ? 'C25 deposit lb/h' : chart.melt ? 'Melt lb/h' : 'Deposit lb/h');
     const rows = chart.rows.map(([feed, amps, low, high, rate]) => {
-      const cells = [feed, amps, low === high ? low : low + '–' + high];
-      if (hasRate) cells.push(rate ?? '—');
+      const cells = [feed, chart.adjustmentOnly ? 'Unverified' : amps, low === high ? low : low + '–' + high];
+      if (hasRate) cells.push(chart.adjustmentOnly ? 'Unverified' : rate ?? '—');
       return cells;
     });
-    const context = chart.process + ' · ' + family + ' family comparison. Confirm the exact classification and setup on the product sheet.';
+    const context = chart.process + ' · ' + family + ' family comparison. Confirm the exact classification and setup on the product sheet.' + (chart.adjustmentOnly ? ' Calculated voltage adjustment only: CO₂ table −2 V. C25 current and deposition are unverified; no interpolation or equipment setting.' : '');
     const keywords = [chart.process, family, chart.gas, chart.process === 'GMAW' ? 'MIG' : ''].join(' ');
     const panel = addEntry(wireChartLabel(chart), context, keywords, headers, rows, chart.source);
     entries.at(-1).chart = chart;
@@ -103,14 +103,18 @@ const consumableIndex = (() => {
     input.addEventListener('input', () => {
       output.textContent = '';
       if (!input.value) return;
-      const point = lookupWireRows(chart.rows, input.valueAsNumber);
+      const point = lookupChartRows(chart, input.valueAsNumber);
+      if (point.exactOnly) {
+        output.textContent = 'No exact published wire feed; interpolation held.';
+        return;
+      }
       if (point.range) {
         output.textContent = 'Enter ' + point.range.join('–') + ' IPM for this chart.';
         return;
       }
       const volts = [...new Set([point.minV, point.maxV].map(v => +v.toFixed(2)))].join('–');
       const basis = point.interpolated ? 'Interpolated estimate' : 'Chart point';
-      output.textContent = basis + ' · ' + point.amps + ' A · ' + volts + ' V';
+      output.textContent = chart.adjustmentOnly ? 'Calculated C25 voltage reference · '+volts+' V · C25 current and deposition unverified' : basis + ' · ' + point.amps + ' A · ' + volts + ' V';
     });
     panel.querySelector('table').before(label, output);
   }
