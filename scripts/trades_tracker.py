@@ -383,6 +383,19 @@ def validate(doc):
                       sum(bool(r['explicitHandoffIds']) for r in pr_rows) == review['mappedPRs'] and
                       sum(r['disposition'] == 'historical-semantic-review-required' for r in pr_rows) == review['unmappedHistoricalPRs'],
                       'historical scope count mismatch')
+                screen = review.get('latestSemanticScreen')
+                if screen:
+                    screened = numbers(screen['prs'])
+                    mapped_screen = numbers(screen['mappedPRs'])
+                    unresolved_screen = numbers(screen['stillUnresolvedPRs'])
+                    check(screened <= set(merge_map) and mapped_screen | unresolved_screen == screened and
+                          not mapped_screen & unresolved_screen and screen['scope'] and
+                          all(by_pr[n]['explicitHandoffIds'] and by_pr[n]['disposition'] == 'mapped-existing-scope'
+                              for n in mapped_screen) and
+                          all(not by_pr[n]['explicitHandoffIds'] and
+                              by_pr[n]['disposition'] == 'historical-semantic-review-required'
+                              for n in unresolved_screen),
+                          'invalid historical semantic-screen partition')
                 check(not doc['inventoryComplete'] or (review['semanticDispositionComplete'] is True and
                       review['unmappedHistoricalPRs'] == 0), 'historical PR semantic disposition incomplete')
             check(audit['mergedCommitsInMainHistory'] == len(merged) and audit['mainHistoryHead'] == doc['main'],

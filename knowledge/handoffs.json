@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-31T09:15:35-06:00",
-  "main": "871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa",
+  "asOf": "2026-12-31T11:12:40-06:00",
+  "main": "3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370",
   "inventoryComplete": false,
   "openPRs": [
     237
@@ -456,22 +456,23 @@
         254,
         255,
         257,
-        258
+        258,
+        259
       ],
       "state": "review",
       "arrivedAt": "2026-12-30T03:03:02Z",
-      "next": "Complete legacy semantic disposition and missing release/consumer/hold proofs; #258 publication verified, tracker remains unresolved.",
+      "next": "Continue semantic review of legacy arrivals and dispositions, gate/consumer/hold proofs; #259 publication verified, tracker itself remains unresolved.",
       "path": "knowledge/handoffs.json",
-      "head": "171e0b6341788cb41110d98738c37013a3bb6bcf",
-      "parent": "02d74728773d9569864751108257af2cc8909b1e",
-      "blob": "15f02c89ec7a49848eb6238597c660616e77cc2a",
+      "head": "20aa295006e2be2441e9e429bd2909205e63d197",
+      "parent": "871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa",
+      "blob": "187b9a7c8af66b744dc9d5e8c4a19a453369e83f",
       "originalEvidence": {
         "head": "71baa94f1cc5607d3e397bf0b9b597bd56a6a8ef",
         "parent": "f7e512f8fe3aec362ca772e7e9ab56e9ad236f9d",
         "blob": "938aa8cc57f0bd6e717c02b84780864a38787c0a"
       },
       "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8243248615",
-      "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8256604066",
+      "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8259492975",
       "publicationHistory": [
         {
           "pr": 254,
@@ -490,6 +491,12 @@
           "head": "204a058b03680bf9960592ae5af93ffa0208118c",
           "blob": "0747a64d62a92a046a68511e65a80cb91771bdd5",
           "proof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8253933695"
+        },
+        {
+          "pr": 258,
+          "head": "171e0b6341788cb41110d98738c37013a3bb6bcf",
+          "blob": "15f02c89ec7a49848eb6238597c660616e77cc2a",
+          "proof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8256604066"
         }
       ]
     },
@@ -993,6 +1000,7 @@
       "owner": "Consumables integration",
       "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8089705949",
       "prs": [
+        138,
         223
       ],
       "state": "review",
@@ -1005,7 +1013,14 @@
       "originalEvidence": {
         "origin": "258f03b3daa2c7636e23e5709f680bba61a61ed7",
         "publishedReferencePR": 223,
-        "companionRecordIds": []
+        "companionRecordIds": [],
+        "historicalPRAliases": [
+          {
+            "pr": 138,
+            "reason": "#138 explicitly published the same CK source record, consumer remained pending; #223 later review.",
+            "proof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7766192020"
+          }
+        ]
       }
     },
     {
@@ -1320,6 +1335,7 @@
       "owner": "Fabrication integration",
       "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8021959101",
       "prs": [
+        77,
         173
       ],
       "state": "review",
@@ -1334,7 +1350,14 @@
         "publishedReferencePR": 173,
         "companionRecordIds": [],
         "currentAppExactIdOccurrences": 0,
-        "scope": "Current pinned root app files; absence is not sole proof. Original explicit pending/hold evidence in #20 and PR."
+        "scope": "Current pinned root app files; absence is not sole proof. Original explicit pending/hold evidence in #20 and PR.",
+        "historicalPRAliases": [
+          {
+            "pr": 77,
+            "reason": "#77 original manufacturer fit record; #173 subsequent same-record alignment/disc review.",
+            "proof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8021959101"
+          }
+        ]
       }
     },
     {
@@ -1482,6 +1505,164 @@
         "currentAppExactIdOccurrences": 0,
         "scope": "Current pinned root app files; absence is not sole proof. Original explicit pending/hold evidence in #20 and PR."
       }
+    },
+    {
+      "id": "asme-section-i-p4a-boundary-evidence-2023",
+      "recordId": "asme-section-i-p4a-boundary-evidence-2023",
+      "path": "knowledge/codes.json",
+      "blob": "504888b88a21791e621f519f1d431aa1072e385b",
+      "stream": "codes",
+      "roadmap": "P6-C-02",
+      "title": "P-4A boiler-boundary orientation and pressure-unit card",
+      "owner": "Codes integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7935436703",
+      "prs": [
+        66,
+        209
+      ],
+      "state": "review",
+      "arrivedAt": "2026-12-10T22:06:42Z",
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Original #66 evidence and #209 source correction share one register identity. #209 review explicitly states the current app links to P-4A but does not render the new standalone card; phone offline reading and unknown unit/edition/terminal holds remain.",
+      "next": "Resume existing scope only, reverify original sources/limits and current app coverage; preserve holds and require exact-head, post-push and deployed/offline gates as applicable.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7935436703",
+      "originalEvidence": {
+        "origin": "360db34fcc7392fa52904cc7a651ca9b2f7dcd03",
+        "publishedReferencePR": 209,
+        "companionRecordIds": [],
+        "currentAppExactIdOccurrences": 0,
+        "scope": "Current pinned root app files; absence alone is not proof. Original explicit pending consumer/hold and reference publication proof in PR/#20.",
+        "additionalLedgerProofs": [
+          "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7603285480",
+          "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7933900568"
+        ]
+      }
+    },
+    {
+      "id": "mdot-d15-field-welding-plan-0395-202602",
+      "recordId": "mdot-d15-field-welding-plan-0395-202602",
+      "path": "knowledge/procedures.json",
+      "blob": "7ccc8f739bd1a152310235b64b7e04c1dbf00e54",
+      "stream": "procedures",
+      "roadmap": "P2-W-07",
+      "title": "MDOT Form 0395/0396 evidence checklist",
+      "owner": "Procedures integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7639558332",
+      "prs": [
+        110
+      ],
+      "state": "review",
+      "arrivedAt": "2026-12-12T00:05:43Z",
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Original #110 explicitly specifies publication as a source-linked app checklist, keeping job scope, WPS submission timing and approval and individual welder endorsement separate. Current exact ID and MDOT consumer search absent; do not claim job authorization.",
+      "next": "Resume existing scope only, reverify original sources/limits and current app coverage; preserve holds and require exact-head, post-push and deployed/offline gates as applicable.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7639558332",
+      "originalEvidence": {
+        "origin": "cf78ae380836816c4cd9de1953fd10ae0c7d6b7e",
+        "publishedReferencePR": 110,
+        "companionRecordIds": [],
+        "currentAppExactIdOccurrences": 0,
+        "scope": "Current pinned root app files; absence alone is not proof. Original explicit pending consumer/hold and reference publication proof in PR/#20.",
+        "additionalLedgerProofs": []
+      }
+    },
+    {
+      "id": "phmsa-195230-onshore-crack-disposition",
+      "recordId": "phmsa-195230-onshore-crack-disposition",
+      "path": "knowledge/procedures.json",
+      "blob": "7ccc8f739bd1a152310235b64b7e04c1dbf00e54",
+      "stream": "procedures",
+      "roadmap": "P2-W-08",
+      "title": "Part 195 crack-disposition threshold and measurement-hold screen",
+      "owner": "Procedures integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7889444646",
+      "prs": [
+        139
+      ],
+      "state": "review",
+      "arrivedAt": "2026-12-13T00:03:22Z",
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Original #139 source handoff explicitly requests reference/evidence view with strict threshold, uncertainty, missing-evidence and phone offline/save tests; published reference only. No app/formula consumer or qualification/repair authorization.",
+      "next": "Resume existing scope only, reverify original sources/limits and current app coverage; preserve holds and require exact-head, post-push and deployed/offline gates as applicable.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7889444646",
+      "originalEvidence": {
+        "origin": "f86344eec970b2bac6fa8017dbc61b13f7ac3801",
+        "publishedReferencePR": 139,
+        "companionRecordIds": [],
+        "currentAppExactIdOccurrences": 0,
+        "scope": "Current pinned root app files; absence alone is not proof. Original explicit pending consumer/hold and reference publication proof in PR/#20.",
+        "additionalLedgerProofs": [
+          "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7789873154",
+          "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7839850950"
+        ]
+      }
+    },
+    {
+      "id": "uscg-steam-outlet-pressure-basis-2025",
+      "recordId": "uscg-steam-outlet-pressure-basis-2025",
+      "path": "knowledge/codes.json",
+      "blob": "504888b88a21791e621f519f1d431aa1072e385b",
+      "stream": "codes",
+      "roadmap": "P6-C-02",
+      "title": "Marine steam design-pressure standalone Codes checklist",
+      "owner": "Codes integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7731018728",
+      "prs": [
+        188
+      ],
+      "state": "review",
+      "arrivedAt": "2026-12-29T15:32:36Z",
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Original #188 explicitly targets standalone Codes checklist. Dec29 reference release only, same record; pocket card and source-section currency/dependencies not rendered. No pressure-setting, applicability or compliance claim.",
+      "next": "Resume existing scope only, reverify original sources/limits and current app coverage; preserve holds and require exact-head, post-push and deployed/offline gates as applicable.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7731018728",
+      "originalEvidence": {
+        "origin": "8cd1f8937a0637033f894012949dabd538cbf291",
+        "publishedReferencePR": 188,
+        "companionRecordIds": [],
+        "currentAppExactIdOccurrences": 0,
+        "scope": "Current pinned root app files; absence alone is not proof. Original explicit pending consumer/hold and reference publication proof in PR/#20.",
+        "additionalLedgerProofs": [
+          "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8191190017"
+        ]
+      }
+    },
+    {
+      "id": "mi-b401-ps-036-b12-spool-bom-rev0",
+      "recordId": "mi-b401-ps-036-b12-spool-bom-rev0",
+      "path": "knowledge/fabrication.json",
+      "blob": "9b0a83c3b3aa603e22e50b7670b4b1136349d455",
+      "stream": "fabrication",
+      "roadmap": "P3-F-07",
+      "title": "B-12 drawing-conflict and physical-end training consumer",
+      "owner": "Fabrication integration",
+      "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8112899743",
+      "prs": [
+        111,
+        128,
+        225
+      ],
+      "state": "blocked",
+      "arrivedAt": "2026-12-12T01:04:34Z",
+      "readyAt": null,
+      "discoveredExisting": true,
+      "blocker": "Original #111, #128 and #225 describe one drawing stable ID; final release explicitly leaves record-specific offline drawing-conflict consumer pending. Generic delivered B-12 spool workflow is not this evidence-conflict scope; owner drawing/datum/tolerance/approval clarification holds production cuts. Read-only subset may retain both labels and physical ends.",
+      "next": "Resume existing scope only, reverify original sources/limits and current app coverage; preserve holds and require exact-head, post-push and deployed/offline gates as applicable.",
+      "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8112899743",
+      "originalEvidence": {
+        "origin": "89b3ab21aa488bc81ff26fa74551953800c1c29b",
+        "publishedReferencePR": 225,
+        "companionRecordIds": [],
+        "currentAppExactIdOccurrences": 0,
+        "scope": "Current pinned root app files; absence alone is not proof. Original explicit pending consumer/hold and reference publication proof in PR/#20.",
+        "additionalLedgerProofs": [
+          "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7640806013"
+        ]
+      }
     }
   ],
   "previousMode": "RECOVERY",
@@ -1491,10 +1672,10 @@
     "repositoryBackedInventoryComplete": true,
     "repositoryBackedPending": 14,
     "historicalLedgerReviewComplete": false,
-    "commentsFetched": 557,
+    "commentsFetched": 559,
     "branchesFetched": 273,
-    "pullRequestsFetched": 256,
-    "mergedPullRequests": 234,
+    "pullRequestsFetched": 257,
+    "mergedPullRequests": 235,
     "closedUnmergedPullRequests": 21,
     "openPullRequests": [
       237
@@ -1766,8 +1947,8 @@
       "shared-wps-pqr-library-20261229": "shared-wps-pqr-library"
     },
     "policyProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8239028324",
-    "lastLedgerComment": 8256604066,
-    "coverageGap": "Full #20 pagination 557, all 273 branches and 256 PRs; 234/234 merge SHAs in 1034 pinned ancestry. All 256 PR changed-file lists plus 226 distinct merge vs actual first-parent comparisons, 121 register-path scopes linked to existing record lineage (not exact net proof). 193 exact merge text locators, 41 recovered push locator PRs (34 groups/68 jobs). 43 structured events/33 IDs. 326/330 register path comparisons; 2 genuinely malformed blobs/4 direct gaps, both valid restoration endpoints mapped to already counted IDs. 120 distinct record identities, 113 current, seven owner-approved #208 removals preserved. 14 repo-backed pending + 3 register holds + 7 flagged + 1 ledger-only + 22 historical residuals = H floor 47. All 256 PR path scopes accounted; semantic unique arrivals/dispositions, actual late gate proof, residual consumer matching and unresolved old scope remain incomplete. Exact H, A7/R7, eligibility, measured net rate and ETA unknown.",
+    "lastLedgerComment": 8259492975,
+    "coverageGap": "Full #20 pagination 559, all 273 branches, 257 PRs; 235/235 merge SHAs in 1036 pinned ancestry. All 257 PR changed-file lists and 227 first-parent merge comparisons; 121 register-path scopes linked to existing lineage (not exact net). 194 exact merge text locators, 41 recovered push locator PRs (34 groups/68 jobs); 45 structured events/46 IDs. 326/330 register comparisons; two malformed stored blobs/four direct gaps, restoration endpoints linked to already counted IDs. 120 distinct record identities, 113 current, seven owner-approved #208 removals preserved. 14 repo-backed pending + 3 register holds + 7 flagged + 1 ledger-only + 27 historical residuals = H floor 52. 178 merged PR scopes still lack explicit handoff disposition. 61 register-only scopes screened, ten mapped to seven existing IDs; no fresh arrival or discharge. Exact H, A7/R7, eligibility, measured net rate and ETA remain unknown.",
     "measuredRecovery": {
       "since": "2026-12-30T18:14:00-06:00",
       "discharges": 3,
@@ -1780,9 +1961,9 @@
         "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8251791296"
       ]
     },
-    "mainHistoryCount": 1034,
-    "mergedCommitsInMainHistory": 234,
-    "mainHistoryHead": "871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa",
+    "mainHistoryCount": 1036,
+    "mergedCommitsInMainHistory": 235,
+    "mainHistoryHead": "3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370",
     "mainRegisterBacklog": [
       {
         "id": "P6-api1104-fulltext",
@@ -2256,9 +2437,9 @@
     "mergedUnresolved": [
       {
         "id": "p8-002b-trades-pilot-20261229",
-        "pr": 258,
-        "merge": "871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa",
-        "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8256604066"
+        "pr": 259,
+        "merge": "3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370",
+        "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8259492975"
       }
     ],
     "registerStateFlagPending": 7,
@@ -2890,7 +3071,7 @@
       },
       "proofLocator134": "https://github.com/leroypresley66-droid/trades-reference/pull/134#issuecomment-7669623681"
     },
-    "historicalConsumerPending": 22,
+    "historicalConsumerPending": 27,
     "historicalConsumerReview": [
       {
         "id": "lincoln-l59-045-c25-short-c110-202310",
@@ -3152,10 +3333,70 @@
         "companionRecordIds": [],
         "referenceStatus": "published reference; explicit consumer/hold remains pending",
         "currentAppExactIdOccurrences": 0
+      },
+      {
+        "id": "asme-section-i-p4a-boundary-evidence-2023",
+        "path": "knowledge/codes.json",
+        "blob": "504888b88a21791e621f519f1d431aa1072e385b",
+        "pr": 209,
+        "comment": 7935436703,
+        "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7935436703",
+        "reason": "Original #66 evidence and #209 source correction share one register identity. #209 review explicitly states the current app links to P-4A but does not render the new standalone card; phone offline reading and unknown unit/edition/terminal holds remain.",
+        "companionRecordIds": [],
+        "referenceStatus": "Published reference; explicit consumer/hold remains pending.",
+        "currentAppExactIdOccurrences": 0
+      },
+      {
+        "id": "mdot-d15-field-welding-plan-0395-202602",
+        "path": "knowledge/procedures.json",
+        "blob": "7ccc8f739bd1a152310235b64b7e04c1dbf00e54",
+        "pr": 110,
+        "comment": 7639558332,
+        "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7639558332",
+        "reason": "Original #110 explicitly specifies publication as a source-linked app checklist, keeping job scope, WPS submission timing and approval and individual welder endorsement separate. Current exact ID and MDOT consumer search absent; do not claim job authorization.",
+        "companionRecordIds": [],
+        "referenceStatus": "Published reference; explicit consumer/hold remains pending.",
+        "currentAppExactIdOccurrences": 0
+      },
+      {
+        "id": "phmsa-195230-onshore-crack-disposition",
+        "path": "knowledge/procedures.json",
+        "blob": "7ccc8f739bd1a152310235b64b7e04c1dbf00e54",
+        "pr": 139,
+        "comment": 7889444646,
+        "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7889444646",
+        "reason": "Original #139 source handoff explicitly requests reference/evidence view with strict threshold, uncertainty, missing-evidence and phone offline/save tests; published reference only. No app/formula consumer or qualification/repair authorization.",
+        "companionRecordIds": [],
+        "referenceStatus": "Published reference; explicit consumer/hold remains pending.",
+        "currentAppExactIdOccurrences": 0
+      },
+      {
+        "id": "uscg-steam-outlet-pressure-basis-2025",
+        "path": "knowledge/codes.json",
+        "blob": "504888b88a21791e621f519f1d431aa1072e385b",
+        "pr": 188,
+        "comment": 7731018728,
+        "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7731018728",
+        "reason": "Original #188 explicitly targets standalone Codes checklist. Dec29 reference release only, same record; pocket card and source-section currency/dependencies not rendered. No pressure-setting, applicability or compliance claim.",
+        "companionRecordIds": [],
+        "referenceStatus": "Published reference; explicit consumer/hold remains pending.",
+        "currentAppExactIdOccurrences": 0
+      },
+      {
+        "id": "mi-b401-ps-036-b12-spool-bom-rev0",
+        "path": "knowledge/fabrication.json",
+        "blob": "9b0a83c3b3aa603e22e50b7670b4b1136349d455",
+        "pr": 225,
+        "comment": 8112899743,
+        "source": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8112899743",
+        "reason": "Original #111, #128 and #225 describe one drawing stable ID; final release explicitly leaves record-specific offline drawing-conflict consumer pending. Generic delivered B-12 spool workflow is not this evidence-conflict scope; owner drawing/datum/tolerance/approval clarification holds production cuts. Read-only subset may retain both labels and physical ends.",
+        "companionRecordIds": [],
+        "referenceStatus": "Published reference; explicit consumer/hold remains pending.",
+        "currentAppExactIdOccurrences": 0
       }
     ],
     "historicalConsumerCoverageComplete": false,
-    "historicalConsumerCoverageGap": "22 historical residual scope groups mapped (including 13 newly reconciled existing scopes, not arrivals). Other conditional historical consumers, original arrivals and exact consumer/disposition proof across complete PR and ledger history remain under review. No generic roadmap or missing parameter treated as independent handoff.",
+    "historicalConsumerCoverageGap": "27 explicit historical residual groups (five existing scopes newly mapped, plus two PR aliases to previously counted stable IDs). Screened 61 unmapped register-only PR scopes; 10 mapped to one of these seven stable IDs. Other screened scopes not disposed, no claim that stored reference implies app delivery. Other original arrivals and exact gate/consumer/disposition evidence remain under review.",
     "historicalProofIndex": {
       "commentCandidates": [
         [7547760360,[2,18,19,21]],
@@ -3714,7 +3955,9 @@
         [8252457714,[237,253,255,256,257]],
         [8253933695,[192,237,253,256,257]],
         [8255006098,[208,221,237,257,258]],
-        [8256604066,[211,212,221,237,257,258]]
+        [8256604066,[211,212,221,237,257,258]],
+        [8257982763,[237,258,259]],
+        [8259492975,[237,258,259]]
       ],
       "noAutomaticPRCandidateReviewed": [
         {"comment":7547898300,"disposition":"Release follow-up for existing #21, no new arrival; historical deployment verification not established in this comment."},
@@ -3958,7 +4201,8 @@
         {"pr":255,"merge":"a3e49ad3c35cb7087f43c9c94f9c415ac3ba4786","inMain":true,"exactLedgerComments":[8248837229,8249632382,8251791296],"exactControlFiles":[]},
         {"pr":256,"merge":"7e285741d43596c3f71908bc109b9bcf48b04d7d","inMain":true,"exactLedgerComments":[8251791296,8252457714,8253933695],"exactControlFiles":[]},
         {"pr":257,"merge":"02d74728773d9569864751108257af2cc8909b1e","inMain":true,"exactLedgerComments":[8253933695,8255006098,8256604066],"exactControlFiles":[]},
-        {"pr":258,"merge":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","inMain":true,"exactLedgerComments":[8256604066],"exactControlFiles":[]}
+        {"pr":258,"merge":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","inMain":true,"exactLedgerComments":[8256604066,8257982763,8259492975],"exactControlFiles":[]},
+        {"pr":259,"merge":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","inMain":true,"exactLedgerComments":[8259492975],"exactControlFiles":[]}
       ],
       "missingExactMergeLocator": [
         4,
@@ -4196,34 +4440,49 @@
           {"comment":8252457714,"ids":["p8-002b-trades-pilot-20261229"],"states":["ci"],"policy":null,"head":"204a058b03680bf9960592ae5af93ffa0208118c"},
           {"comment":8253933695,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":null,"head":"204a058b03680bf9960592ae5af93ffa0208118c"},
           {"comment":8255006098,"ids":["p8-002b-trades-pilot-20261229","cfr192241-weld-inspection","esab-ds7100ultra-ca-co2-deposition","lincoln-l59-045-c25-short-c110-202310","lincoln-ultracore71a85-045-allposition-c3126-202408","hobart-fabshield21b-045-fcaws-20260424","lincoln-fleetweld-5p-e6010-smaw-c110-202310","ck-form116-202312-332-ac-tungsten-balance","lincoln-l56-960-332-saw-cert-20250227","hobart-sdx-s2si-em12k-125-saw-20240205","P4-F-08-stock-kerf-length-balance-20261214","lincoln-860-l61-saw-pair-20250604"],"states":["ci","review","review","review","review","review","review","review","review","review","review","blocked"],"policy":"OWNER_OVERRIDE_2026-12-30","head":"171e0b6341788cb41110d98738c37013a3bb6bcf"},
-          {"comment":8256604066,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":"OWNER_OVERRIDE_2026-12-30","head":"171e0b6341788cb41110d98738c37013a3bb6bcf"}
+          {"comment":8256604066,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":"OWNER_OVERRIDE_2026-12-30","head":"171e0b6341788cb41110d98738c37013a3bb6bcf"},
+          {"comment":8257982763,"ids":["p8-002b-trades-pilot-20261229","esab-ds7100ultra-2016-1over16-gas-ranges","esab-warrior-500i-cccv-us-gmaw-duty-20240911","cfr192229-gas-pipeline-two-continuity-checks","asme-b31-9-2014-chilled-water-hydro-boundary","hobart-swx120-sdx-s2si-em12k-flux-handling-20240205","eaton-ph20-nps4-water-filled-support-load-201910","fnal-d0-en461-wps-01-01-03-63-pqr1-1992","bray-30-31-nps4-disc-fit-201903","lincoln-bluemax309lsi-035-shortcircuit-c61012-202004","kobelco-mxa100-12mm-position-current-202306","asme-b313-butt-weld-evidence-chain","mi-b401-ps-036-b16-dimension-conflict-rev0","lincoln-fleetweld180-e6011-smaw-c110-202310"],"states":["ci","review","review","review","review","blocked","blocked","blocked","review","review","review","review","blocked","review"],"policy":"2026-12-30","head":"20aa295006e2be2441e9e429bd2909205e63d197"},
+          {"comment":8259492975,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":"2026-12-30","head":"20aa295006e2be2441e9e429bd2909205e63d197"}
         ],
         "canonicalIds": [
           "P4-F-08-stock-kerf-length-balance-20261214",
+          "asme-b31-9-2014-chilled-water-hydro-boundary",
           "asme-b313-2020-reader-errata-integrity-20261229",
+          "asme-b313-butt-weld-evidence-chain",
           "asme-section-i-p4b-legacy-mechanical-screen-20261230",
+          "bray-30-31-nps4-disc-fit-201903",
+          "cfr192229-gas-pipeline-two-continuity-checks",
           "cfr192241-weld-inspection",
           "ck-form116-202312-332-ac-tungsten-balance",
+          "eaton-ph20-nps4-water-filled-support-load-201910",
           "esab-atomarc7018-125-smaw-20161026-web-additional-diameters",
+          "esab-ds7100ultra-2016-1over16-gas-ranges",
           "esab-ds7100ultra-ca-co2-deposition",
+          "esab-warrior-500i-cccv-us-gmaw-duty-20240911",
           "fhwa-fp24-bridge-weld-code-edition-routing-20261227",
           "field-access-20261230",
           "flange-nps4-class150-300-opposed-hole-bcd",
+          "fnal-d0-en461-wps-01-01-03-63-pqr1-1992",
           "hobart-fabshield21b-045-fcaws-20260424",
           "hobart-pipemaster70-e7010-p1-smaw-210420",
           "hobart-sdx-s2si-em12k-125-saw-20240205",
+          "hobart-swx120-sdx-s2si-em12k-flux-handling-20240205",
           "hyundai-s900sp-a2-4mm-x70-tandem-rev03",
           "hyundai-s9016g-e9016g-smaw-catalog202602",
           "iowa-im566-2423-aluminum-wps-intake-20261229",
           "kobelco-frontiarc711-2022-045-deposition",
+          "kobelco-mxa100-12mm-position-current-202306",
           "lincoln-860-l61-saw-pair-20250604",
+          "lincoln-bluemax309lsi-035-shortcircuit-c61012-202004",
           "lincoln-fleetweld-5p-e6010-smaw-c110-202310",
+          "lincoln-fleetweld180-e6011-smaw-c110-202310",
           "lincoln-l56-960-332-saw-cert-20250227",
           "lincoln-l59-045-c25-short-c110-202310",
           "lincoln-outershield71elite-045-fcawg-c110-20251203",
           "lincoln-superglaze5356-family-web-reinspection-20261229",
           "lincoln-ultracore71a85-045-allposition-c3126-202408",
           "linked-welding-records",
+          "mi-b401-ps-036-b16-dimension-conflict-rev0",
           "mi-b401-ps-036-b17-nipple-segment-rev0",
           "miller-xmt350-mpa-singlephase-duty-20261230",
           "nr233-072-cert22330-8-scope-20261230",
@@ -4233,7 +4492,7 @@
           "shared-wps-pqr-library",
           "washington-alloy-usa6010-3-32-dcep-flat-201010-web"
         ],
-        "commentCount": 40,
+        "commentCount": 42,
         "scope": "Actual one-line events; no inferred arrivals or releases."
       },
       "registerLineage": {
@@ -4784,7 +5043,7 @@
           {"pr":63,"title":"v2.126: Save field calculator results to job folders","head":"12c7a2dc6fe620a9b03b3e36121c9b0f91cad057","base":"c13e15037c79965c97827b029cca434de4ff3793","merge":"55011a5bad60c576c3d75d8138fc393273e432a8","status":"merged","paths":["index.html","job-folders.js","knowledge/punchlist.md","sw.js","tests/field.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":64,"title":"v2.127: Resume the last field calculation from Home","head":"4df5c7abca25d8fb843e66bb12d5961f3897a18f","base":"55011a5bad60c576c3d75d8138fc393273e432a8","merge":"7ba0f3859888d1f09dc3a4c73ffdbbb9cf5ebc65","status":"merged","paths":["index.html","knowledge/punchlist.md","resume-task.js","sw.js","tests/field.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":65,"title":"Record v2.127 physical Android acceptance check","head":"27aff20daa6864bfbce710ba031304bb45ded068","base":"7ba0f3859888d1f09dc3a4c73ffdbbb9cf5ebc65","merge":"0d6c55536571585af80b1901a6627462a4fe04bd","status":"merged","paths":["knowledge/punchlist.md"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
-          {"pr":66,"title":"Add Section I P-4A boundary evidence checklist","head":"73766c0bf92ab8dc72d3b8f9d2556fd2c4b543e6","base":"cd6d5d233524dce1effabe7b21ee1a7912c521d0","merge":"0f284c3e8d973a8c8ec4113cabb6e14143cd4833","status":"merged","paths":["knowledge/codes.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
+          {"pr":66,"title":"Add Section I P-4A boundary evidence checklist","head":"73766c0bf92ab8dc72d3b8f9d2556fd2c4b543e6","base":"cd6d5d233524dce1effabe7b21ee1a7912c521d0","merge":"0f284c3e8d973a8c8ec4113cabb6e14143cd4833","status":"merged","paths":["knowledge/codes.json"],"explicitHandoffIds":["asme-section-i-p4a-boundary-evidence-2023"],"disposition":"mapped-existing-scope"},
           {"pr":67,"title":"v2.128: Trim an existing 90° elbow or fabricate a segmented miter","head":"48f60a5a889498c58be676497398a0bc1a617385","base":"0d6c55536571585af80b1901a6627462a4fe04bd","merge":"bb0eb5ed7a380eb661187db63f6e1ac3296d534f","status":"merged","paths":["index.html","job-folders.js","knowledge/punchlist.md","miter-layout.js","resume-task.js","sw.js","tests/field.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":68,"title":"Pipefitting: trim a 90° elbow by nominal size and angle","head":"b215716c107b6261c46d9ac4741361d247fa0f1e","base":"bb0eb5ed7a380eb661187db63f6e1ac3296d534f","merge":"cd6d5d233524dce1effabe7b21ee1a7912c521d0","status":"merged","paths":["index.html","knowledge/punchlist.md","miter-layout.js","resume-task.js","sw.js","tests/field.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":69,"title":"Document ESAB .035 C25 ranges and cross-check CTWD","head":"3e4dcb6210dad65eb4e294617f338ccaea346ea5","base":"28b58a01be65a4ff0111b6e11d7230db8b1ac967","merge":"5bcafbcd680cd25c8f3492e5550d375d6a663f20","status":"merged","paths":["knowledge/settings.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
@@ -4795,7 +5054,7 @@
           {"pr":74,"title":"Rotate trade research between accuracy and underserved field questions","head":"f347ec3a26217d6c44799885105e9ca75c4d2b86","base":"d3f680c2f823488bf4fbade89f709d9cf0f0b8fe","merge":"792df4265488c930fb0da33564c8a7eeb4fa9bb9","status":"merged","paths":["knowledge/operations.md"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":75,"title":"Make calculators and formulas collapsible on mobile","head":"1bcb57dcfb456bc6d6d60ca06ad45094e41ac0f1","base":"792df4265488c930fb0da33564c8a7eeb4fa9bb9","merge":"bfd640a809b941531ae61eb614c1790e2c45f965","status":"merged","paths":["index.html","resume-task.js","sw.js","tests/field.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":76,"title":"Reopen a saved calculation and save a new copy offline","head":"00a860836869c9c9b5fb6a8c5972f177bfdd168e","base":"bfd640a809b941531ae61eb614c1790e2c45f965","merge":"28b58a01be65a4ff0111b6e11d7230db8b1ac967","status":"merged","paths":["index.html","job-folders.js","resume-task.js","sw.js","tests/field.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
-          {"pr":77,"title":"Add Bray NPS 4 butterfly valve fit check","head":"2db834809e62d56f8b2fb0df69d9ad7de8fe6325","base":"bfd640a809b941531ae61eb614c1790e2c45f965","merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","status":"merged","paths":["knowledge/fabrication.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
+          {"pr":77,"title":"Add Bray NPS 4 butterfly valve fit check","head":"2db834809e62d56f8b2fb0df69d9ad7de8fe6325","base":"bfd640a809b941531ae61eb614c1790e2c45f965","merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","status":"merged","paths":["knowledge/fabrication.json"],"explicitHandoffIds":["bray-30-31-nps4-disc-fit-201903"],"disposition":"mapped-existing-scope"},
           {"pr":78,"title":"Add condensate flash steam field calculation","head":"da17bdd8838f74237abb16a15771223b6d12588a","base":"28b58a01be65a4ff0111b6e11d7230db8b1ac967","merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","status":"merged","paths":["knowledge/fabrication.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":79,"title":"Document the USCG marine boiler feedwater pressure boundary","head":"190cdcc125ed0b3330e833103be26eb72f6e997a","base":"5bcafbcd680cd25c8f3492e5550d375d6a663f20","merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","status":"merged","paths":["knowledge/codes.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":80,"title":"Apply Lincoln NR-233 CTWD footnote at 200 ipm","head":"b1e50d59347d672ca111b435a5a60cbc77af267e","base":"fa43779de07dedf7092fe7545bf2fc500269f957","merge":"34b70d49c3a2ab85e0b8a71ace8210cff3255c50","status":"merged","paths":["knowledge/settings.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
@@ -4827,8 +5086,8 @@
           {"pr":107,"title":"Resume active job spools and open weld logs from fit-up","head":"5bc1601052a328af89e2a6c778b0960d81f1a883","base":"216ca3d0ec0a8731eb17a5be3d4063d8dd3de115","merge":"d5538b87d52ff6d612bc0043a69f74e0b86e397e","status":"merged","paths":["index.html","job-folders.js","miter-layout.js","resume-task.js","rotary-pass-log.js","spool-cut-list.js","sw.js","tests/spool-cut-list.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":108,"title":"Add ESAB Warrior 500i GMAW duty-cycle ratings","head":"3dd6f0e2cd20a6c3b3564766dffd528671e8239c","base":"216ca3d0ec0a8731eb17a5be3d4063d8dd3de115","merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","status":"merged","paths":["knowledge/settings.json"],"explicitHandoffIds":["esab-warrior-500i-cccv-us-gmaw-duty-20240911"],"disposition":"mapped-existing-scope"},
           {"pr":109,"title":"Track cut and fit-up status for individual spool pieces (v2.153)","head":"cd3491cc610d88b729bccf0ddb9bbf0c67997dce","base":"d5538b87d52ff6d612bc0043a69f74e0b86e397e","merge":"22a4b6279d238d2bf7cb5b509efbb66b0ed0778b","status":"merged","paths":["index.html","rotary-pass-log.js","spool-cut-list.js","sw.js","tests/spool-cut-list.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
-          {"pr":110,"title":"Document MDOT bridge field welding prestart records","head":"cf78ae380836816c4cd9de1953fd10ae0c7d6b7e","base":"22a4b6279d238d2bf7cb5b509efbb66b0ed0778b","merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","status":"merged","paths":["knowledge/procedures.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
-          {"pr":111,"title":"Verify Marine Institute B-12 spool material quantities","head":"89b3ab21aa488bc81ff26fa74551953800c1c29b","base":"22a4b6279d238d2bf7cb5b509efbb66b0ed0778b","merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","status":"merged","paths":["knowledge/fabrication.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
+          {"pr":110,"title":"Document MDOT bridge field welding prestart records","head":"cf78ae380836816c4cd9de1953fd10ae0c7d6b7e","base":"22a4b6279d238d2bf7cb5b509efbb66b0ed0778b","merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","status":"merged","paths":["knowledge/procedures.json"],"explicitHandoffIds":["mdot-d15-field-welding-plan-0395-202602"],"disposition":"mapped-existing-scope"},
+          {"pr":111,"title":"Verify Marine Institute B-12 spool material quantities","head":"89b3ab21aa488bc81ff26fa74551953800c1c29b","base":"22a4b6279d238d2bf7cb5b509efbb66b0ed0778b","merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","status":"merged","paths":["knowledge/fabrication.json"],"explicitHandoffIds":["mi-b401-ps-036-b12-spool-bom-rev0"],"disposition":"mapped-existing-scope"},
           {"pr":112,"title":"Add the active spool’s offline saw cut sheet (v2.154)","head":"16875c2987d9e543821df7dc44bd5bcce05a6602","base":"22a4b6279d238d2bf7cb5b509efbb66b0ed0778b","merge":"fa43779de07dedf7092fe7545bf2fc500269f957","status":"merged","paths":["index.html","spool-cut-list.js","sw.js","tests/spool-cut-list.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":113,"title":"Track actual cut length and per-piece rework (v2.155)","head":"19de8128da28bf9331c6f9ea7da7ef9747da3c84","base":"e7d811bf13bc02174a68081e9712d3b3d7d75011","merge":"08ed9a76d65ec409bbe404766a224e59c41380bd","status":"merged","paths":["index.html","spool-cut-list.js","sw.js","tests/spool-cut-list.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":114,"title":"Simplify WPS drafting and link procedures to spool joints (v2.156)","head":"5fb89ae5bfabf29d6bd2b0c26cf45b9b3ff31c39","base":"08ed9a76d65ec409bbe404766a224e59c41380bd","merge":"11b01c33a0759153e82d028f2daa47ac3fecf1bf","status":"merged","paths":["index.html","procedure-quick.js","rotary-pass-log.js","spool-cut-list.js","sw.js","tests/spool-cut-list.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
@@ -4845,7 +5104,7 @@
           {"pr":125,"title":"Reconcile verified MC-6 mass evidence and catalog locator","head":"10e081ffb1988da857db5f4b3701b7213f242591","base":"01902cfa240d550b2f71f570bf5bec7d5f9fadf4","merge":"e27659c92ccddab6040052114b05106c2d025ab9","status":"merged","paths":[".github/workflows/field-tests.yml","code-editions.js","code-search.js","consumable-index.js","cut-ends.js","duty-time.js","index.html","job-code-guide.js","job-folders.js","knowledge/codes.json","knowledge/operations.md","knowledge/pipefitting-implementation.md","knowledge/punchlist.md","knowledge/settings.json","procedure-quick.js","resume-task.js","spool-cut-list.js","sw.js","tests/b31-guides.spec.cjs","tests/b31-pdf-links.spec.cjs","tests/consumable-index.spec.cjs","tests/cut-ends.spec.cjs","tests/field.spec.cjs","tests/job-code-guide.spec.cjs","tests/material-weight-refresh.spec.cjs","tests/offline-recovery.spec.cjs","tests/rotary-pass-log.spec.cjs","tests/xmt350-cord-duty.spec.cjs","weld-handoff.js","wire-charts.js"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":126,"title":"Link six complete B31 PDFs from the Codes tab","head":"198d12bc433ceee84d55310a95d695ec4dba5c92","base":"4625439326db17cdbfc120fdc7355bc09edc0a54","merge":"eb434df64e6e71c944a08cc3353a96595a20a959","status":"merged","paths":["code-editions.js","code-search.js","index.html","sw.js","tests/b31-pdf-links.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":127,"title":"P2-W-03 | Published pipeline continuity evidence; post-merge CI pending","head":"8bfa566b04c0860ed9316e3fa58c53bd8e70be37","base":"84cd4c90b402c229bb8356506d2bdae95ebd5f80","merge":"f57547d45a45c40d8f256144ae82eb6bd11d2a77","status":"merged","paths":["consumable-index.js","index.html","job-folders.js","knowledge/codes.json","knowledge/procedures.json","knowledge/punchlist.md","knowledge/settings.json","resume-task.js","scale-speed.js","sw.js","tests/blowdown-guide.spec.cjs","tests/consumable-index.spec.cjs","tests/scale-speed.spec.cjs"],"explicitHandoffIds":["cfr192229-gas-pipeline-two-continuity-checks"],"disposition":"mapped-existing-scope"},
-          {"pr":128,"title":"P3-F-07 | Finalize B-12 physical-end reference evidence for release","head":"8c982bef510c2d1bdb6e3025e970e02f47ce86fe","base":"01902cfa240d550b2f71f570bf5bec7d5f9fadf4","merge":"8edc217dcc786888cbcbb7387034874d3774a5e9","status":"merged","paths":[".github/workflows/field-tests.yml",".github/workflows/reference-validation.yml","code-editions.js","code-search.js","consumable-index.js","cut-ends.js","duty-time.js","index.html","job-code-guide.js","job-folders.js","knowledge/README.md","knowledge/codes.json","knowledge/fabrication.json","knowledge/operations.md","knowledge/pipefitting-implementation.md","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","procedure-quick.js","resume-task.js","scale-speed.js","spool-cut-list.js","sw.js","tests/b31-guides.spec.cjs","tests/b31-pdf-links.spec.cjs","tests/blowdown-guide.spec.cjs","tests/consumable-index.spec.cjs","tests/cut-ends.spec.cjs","tests/field.spec.cjs","tests/job-code-guide.spec.cjs","tests/material-weight-refresh.spec.cjs","tests/offline-recovery.spec.cjs","tests/rotary-pass-log.spec.cjs","tests/scale-speed.spec.cjs","tests/xmt350-cord-duty.spec.cjs","weld-handoff.js","wire-charts.js"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
+          {"pr":128,"title":"P3-F-07 | Finalize B-12 physical-end reference evidence for release","head":"8c982bef510c2d1bdb6e3025e970e02f47ce86fe","base":"01902cfa240d550b2f71f570bf5bec7d5f9fadf4","merge":"8edc217dcc786888cbcbb7387034874d3774a5e9","status":"merged","paths":[".github/workflows/field-tests.yml",".github/workflows/reference-validation.yml","code-editions.js","code-search.js","consumable-index.js","cut-ends.js","duty-time.js","index.html","job-code-guide.js","job-folders.js","knowledge/README.md","knowledge/codes.json","knowledge/fabrication.json","knowledge/operations.md","knowledge/pipefitting-implementation.md","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","procedure-quick.js","resume-task.js","scale-speed.js","spool-cut-list.js","sw.js","tests/b31-guides.spec.cjs","tests/b31-pdf-links.spec.cjs","tests/blowdown-guide.spec.cjs","tests/consumable-index.spec.cjs","tests/cut-ends.spec.cjs","tests/field.spec.cjs","tests/job-code-guide.spec.cjs","tests/material-weight-refresh.spec.cjs","tests/offline-recovery.spec.cjs","tests/rotary-pass-log.spec.cjs","tests/scale-speed.spec.cjs","tests/xmt350-cord-duty.spec.cjs","weld-handoff.js","wire-charts.js"],"explicitHandoffIds":["mi-b401-ps-036-b12-spool-bom-rev0"],"disposition":"mapped-existing-scope"},
           {"pr":129,"title":"Connect the offline Wire & Electrode Index to Welding Settings with Fleetweld 5P+ comparisons","head":"4fb8bca369bf9ff7374f4aa231ff0bde647c85f1","base":"417bb9ab8d95a8d9118ef66dcd6f8e1fb87ceb97","merge":null,"status":"closed-unmerged","paths":["consumable-index.js","index.html","knowledge/settings.json","sw.js","tests/consumable-index.spec.cjs"],"explicitHandoffIds":[],"disposition":"prior-closed-preservation-review","priorDisposition":"superseded","priorProof":"https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7683253868"},
           {"pr":130,"title":"Compare Lincoln Fleetweld 5P+ E6010 current ranges by size and polarity","head":"d3f0898fe0ae28f3c353e4dd00c110d72d170ccb","base":"4625439326db17cdbfc120fdc7355bc09edc0a54","merge":null,"status":"closed-unmerged","paths":["knowledge/settings.json"],"explicitHandoffIds":[],"disposition":"prior-closed-preservation-review","priorDisposition":"superseded","priorProof":"https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7683253868"},
           {"pr":131,"title":"Set the SOP for averaging published electrode and wire ranges","head":"8562dd3e20dcb212f0645d71e916ef44ef885bb0","base":"4625439326db17cdbfc120fdc7355bc09edc0a54","merge":null,"status":"closed-unmerged","paths":["knowledge/operations.md"],"explicitHandoffIds":[],"disposition":"prior-closed-preservation-review","priorDisposition":"superseded","priorProof":"https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7683253868"},
@@ -4855,8 +5114,8 @@
           {"pr":135,"title":"Use entered voltage and wire speed in rotary and duty-cycle calculators","head":"e48755e8f3a5ac691087b2a989740f5ceb682eeb","base":"8e19bdd60898f28ed0a14d3a2370ef1b95c58d4d","merge":null,"status":"closed-unmerged","paths":["duty-time.js","index.html","sw.js","tests/field.spec.cjs","wire-charts.js"],"explicitHandoffIds":[],"disposition":"prior-closed-preservation-review","priorDisposition":"superseded","priorProof":"https://github.com/leroypresley66-droid/trades-reference/pull/168"},
           {"pr":136,"title":"Verify Blue Max 308LSi knowledge evidence; retain gas and deposition holds","head":"ee2a51160ca072d03e24b0bce1e77790788c89fb","base":"ece7c24b6e08acbd4069ee9ffc44ba2a77ba8eb5","merge":"bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56","status":"merged","paths":["knowledge/punchlist.md","knowledge/settings.json"],"explicitHandoffIds":["lincoln-blue-max-mig-308lsi-gmaw-202310"],"disposition":"mapped-existing-scope"},
           {"pr":137,"title":"P6-C-01 | Receiver turnover evidence with explicit applicability holds","head":"d4f688e44b50c9ab9f1646138f7bd939585c65fc","base":"8e19bdd60898f28ed0a14d3a2370ef1b95c58d4d","merge":"fef604e1c38cf660519aa81d6b9a46af60413f21","status":"merged","paths":[".github/workflows/field-tests.yml",".github/workflows/reference-validation.yml","code-search.js","consumable-index.js","cut-ends.js","duty-time.js","index.html","job-folders.js","knowledge/README.md","knowledge/codes.json","knowledge/fabrication.json","knowledge/operations.md","knowledge/pipefitting-implementation.md","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","procedure-quick.js","resume-task.js","scale-speed.js","spool-cut-list.js","sw.js","tests/b31-guides.spec.cjs","tests/blowdown-guide.spec.cjs","tests/consumable-index.spec.cjs","tests/cut-ends.spec.cjs","tests/field.spec.cjs","tests/material-weight-refresh.spec.cjs","tests/offline-recovery.spec.cjs","tests/rotary-pass-log.spec.cjs","tests/scale-speed.spec.cjs","tests/xmt350-cord-duty.spec.cjs","weld-handoff.js","wire-charts.js"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
-          {"pr":138,"title":"P2-S-14 | Verify CK argon AC tungsten evidence on current main","head":"d0f776e29278d206c8739769bdb6d60e72522814","base":"84cd4c90b402c229bb8356506d2bdae95ebd5f80","merge":"691ca26edba44a2d4abab9bf0189cb2ccba25980","status":"merged","paths":["index.html","knowledge/codes.json","knowledge/punchlist.md","knowledge/settings.json","sw.js","tests/blowdown-guide.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
-          {"pr":139,"title":"P2-W-08 | Release verified Part 195 crack-disposition reference","head":"a4c9766bee3c5d0b98cbf12fb083be645d34dd72","base":"8e19bdd60898f28ed0a14d3a2370ef1b95c58d4d","merge":"053c44d178dfaf138faecdc70149c9e089fb8886","status":"merged","paths":[".github/workflows/field-tests.yml",".github/workflows/reference-validation.yml","code-search.js","consumable-index.js","cut-ends.js","duty-time.js","index.html","job-folders.js","knowledge/README.md","knowledge/codes.json","knowledge/fabrication.json","knowledge/operations.md","knowledge/pipefitting-implementation.md","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","procedure-quick.js","resume-task.js","scale-speed.js","scripts/follow_release.py","scripts/reconcile.py","scripts/test_follow_release.py","scripts/test_reconcile.py","spool-cut-list.js","sw.js","tests/b31-guides.spec.cjs","tests/blowdown-guide.spec.cjs","tests/consumable-index.spec.cjs","tests/cut-ends.spec.cjs","tests/field.spec.cjs","tests/material-weight-refresh.spec.cjs","tests/offline-recovery.spec.cjs","tests/rotary-pass-log.spec.cjs","tests/scale-speed.spec.cjs","tests/xmt350-cord-duty.spec.cjs","weld-handoff.js","wire-charts.js"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
+          {"pr":138,"title":"P2-S-14 | Verify CK argon AC tungsten evidence on current main","head":"d0f776e29278d206c8739769bdb6d60e72522814","base":"84cd4c90b402c229bb8356506d2bdae95ebd5f80","merge":"691ca26edba44a2d4abab9bf0189cb2ccba25980","status":"merged","paths":["index.html","knowledge/codes.json","knowledge/punchlist.md","knowledge/settings.json","sw.js","tests/blowdown-guide.spec.cjs"],"explicitHandoffIds":["ck-form116-202312-332-ac-tungsten-balance"],"disposition":"mapped-existing-scope"},
+          {"pr":139,"title":"P2-W-08 | Release verified Part 195 crack-disposition reference","head":"a4c9766bee3c5d0b98cbf12fb083be645d34dd72","base":"8e19bdd60898f28ed0a14d3a2370ef1b95c58d4d","merge":"053c44d178dfaf138faecdc70149c9e089fb8886","status":"merged","paths":[".github/workflows/field-tests.yml",".github/workflows/reference-validation.yml","code-search.js","consumable-index.js","cut-ends.js","duty-time.js","index.html","job-folders.js","knowledge/README.md","knowledge/codes.json","knowledge/fabrication.json","knowledge/operations.md","knowledge/pipefitting-implementation.md","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","procedure-quick.js","resume-task.js","scale-speed.js","scripts/follow_release.py","scripts/reconcile.py","scripts/test_follow_release.py","scripts/test_reconcile.py","spool-cut-list.js","sw.js","tests/b31-guides.spec.cjs","tests/blowdown-guide.spec.cjs","tests/consumable-index.spec.cjs","tests/cut-ends.spec.cjs","tests/field.spec.cjs","tests/material-weight-refresh.spec.cjs","tests/offline-recovery.spec.cjs","tests/rotary-pass-log.spec.cjs","tests/scale-speed.spec.cjs","tests/xmt350-cord-duty.spec.cjs","weld-handoff.js","wire-charts.js"],"explicitHandoffIds":["phmsa-195230-onshore-crack-disposition"],"disposition":"mapped-existing-scope"},
           {"pr":140,"title":"P3-F-05 | Publish flange-interface reference identity and retained hardware holds","head":"f1615f0979ac08353dfc41118c836c90f32d2592","base":"87effb9e197336b0ff572bec312c2631dff77aaa","merge":"6ed0254a3c2842bd6efb7ff1f9ac0da449081460","status":"merged","paths":[".github/workflows/field-tests.yml","consumable-index.js","index.html","knowledge/codes.json","knowledge/fabrication.json","knowledge/operations.md","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","scripts/follow_release.py","scripts/reconcile.py","scripts/test_follow_release.py","scripts/test_reconcile.py","sw.js","tests/consumable-index.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":141,"title":"P6-C-02 | Release verified historical B31.9 hydrotest evidence","head":"fefa96c3b9840674f5aa741c268dd1799e317c43","base":"8e19bdd60898f28ed0a14d3a2370ef1b95c58d4d","merge":"4ec247a3e7ac998dec8c8e5b59fbf1508e7bf66b","status":"merged","paths":[".github/workflows/field-tests.yml",".github/workflows/reference-validation.yml","code-search.js","consumable-index.js","cut-ends.js","duty-time.js","index.html","job-folders.js","knowledge/README.md","knowledge/codes.json","knowledge/fabrication.json","knowledge/operations.md","knowledge/pipefitting-implementation.md","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","procedure-quick.js","resume-task.js","scale-speed.js","spool-cut-list.js","sw.js","tests/b31-guides.spec.cjs","tests/blowdown-guide.spec.cjs","tests/consumable-index.spec.cjs","tests/cut-ends.spec.cjs","tests/field.spec.cjs","tests/material-weight-refresh.spec.cjs","tests/offline-recovery.spec.cjs","tests/rotary-pass-log.spec.cjs","tests/scale-speed.spec.cjs","tests/xmt350-cord-duty.spec.cjs","weld-handoff.js","wire-charts.js"],"explicitHandoffIds":["asme-b31-9-2014-chilled-water-hydro-boundary"],"disposition":"mapped-existing-scope"},
           {"pr":142,"title":"P4-F-09 Prevent stale material weights after unit changes","head":"50e9cae0034a5293e856bd5a65593ec80908d8b7","base":"8e19bdd60898f28ed0a14d3a2370ef1b95c58d4d","merge":"31196a41ce938873a5012c7e0b2d06c02132b1d1","status":"merged","paths":["index.html","sw.js","tests/material-weight-refresh.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
@@ -4905,7 +5164,7 @@
           {"pr":185,"title":"P6-C-07 | Publish verified B31.8 edition/access reference evidence","head":"78753cf00c5e658c0ea7ca76af683b95a4a99000","base":"c3844257ee926b2e35ea649c937e6a4be53bf1c3","merge":"42d8407942cfbc496eaeaf8bce7a84c1a8f6966c","status":"merged","paths":[".github/workflows/field-tests.yml","consumable-index.js","index.html","knowledge/codes.json","knowledge/fabrication.json","knowledge/operations.md","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","scripts/follow_release.py","scripts/reconcile.py","scripts/test_follow_release.py","scripts/test_reconcile.py","sw.js","tests/consumable-index.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":186,"title":"P5-M-07 | Hold invalid pump efficiency inputs and zero-flow load interpretations","head":"9418c35b56191512e8a6a541155dd971ec996496","base":"e27659c92ccddab6040052114b05106c2d025ab9","merge":null,"status":"closed-unmerged","paths":[".github/workflows/field-tests.yml",".github/workflows/reference-validation.yml","consumable-index.js","index.html","job-folders.js","knowledge/README.md","knowledge/codes.json","knowledge/fabrication.json","knowledge/operations.md","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","resume-task.js","scale-speed.js","scripts/follow_release.py","scripts/reconcile.py","scripts/test_follow_release.py","scripts/test_reconcile.py","sw.js","tests/blowdown-guide.spec.cjs","tests/consumable-index.spec.cjs","tests/scale-speed.spec.cjs"],"explicitHandoffIds":[],"disposition":"prior-closed-preservation-review","priorDisposition":"owner-retired","priorProof":"https://github.com/leroypresley66-droid/trades-reference/pull/208"},
           {"pr":187,"title":"P2-S-12 | Preserve Fabshield source conditions and inverse-reference ambiguity","head":"2fb45e396554c3f3441584549b58d85f28ee5c00","base":"77ad7a4ee9eb0d455893d50d2e4bbc63b806b4e2","merge":"104e3cfc838e2fdf4b7d318c56836f10008ecc36","status":"merged","paths":["knowledge/codes.json","knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json"],"explicitHandoffIds":["hobart-fabshield21b-045-fcaws-20260424"],"disposition":"mapped-existing-scope"},
-          {"pr":188,"title":"P6-C-02 | Retain marine pressure evidence with section-specific currency","head":"9bfa221cd09a2219fb7e476a9fdfb1c72f25594a","base":"723495e92303b969b38acb9ab8fc381cd4746ca4","merge":"8cd1f8937a0637033f894012949dabd538cbf291","status":"merged","paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
+          {"pr":188,"title":"P6-C-02 | Retain marine pressure evidence with section-specific currency","head":"9bfa221cd09a2219fb7e476a9fdfb1c72f25594a","base":"723495e92303b969b38acb9ab8fc381cd4746ca4","merge":"8cd1f8937a0637033f894012949dabd538cbf291","status":"merged","paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"explicitHandoffIds":["uscg-steam-outlet-pressure-basis-2025"],"disposition":"mapped-existing-scope"},
           {"pr":189,"title":"P2-S-12 | Verify exact FRONTIARC source rows and stick-out boundary","head":"37bf1a08226e720b8ab81e85b0538aee0f470317","base":"104e3cfc838e2fdf4b7d318c56836f10008ecc36","merge":"44c023db8db7e5cda5363109e64e4b6028d62c05","status":"merged","paths":[".github/workflows/reference-validation.yml","consumable-index.js","index.html","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","scripts/reference_base.py","scripts/test_reference_base.py","sw.js","tests/pipemaster-settings.spec.cjs"],"explicitHandoffIds":["kobelco-frontiarc711-2022-045-deposition"],"disposition":"mapped-existing-scope"},
           {"pr":190,"title":"P2-W-08 | Reconcile NASA PQR groove, thermal and laboratory certificate evidence","head":"81a4dc37459caa0491b04105cc2da01195663346","base":"723495e92303b969b38acb9ab8fc381cd4746ca4","merge":"f7e512f8fe3aec362ca772e7e9ab56e9ad236f9d","status":"merged","paths":["arc-energy.js","index.html","knowledge/codes.json","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","sw.js","tests/arc-energy.spec.cjs","tests/weld-quick-setup.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":191,"title":"P4-F-05 | Verify miter radius-based end and middle piece lengths","head":"27c77d455b6dc07782fbbc27bfc14b43394e7b71","base":"53b4ea7f663c9b90e6e83a6192b4293165b63437","merge":"e3fbf5984143edaa14dbda722062a076b7882f95","status":"merged","paths":["knowledge/fabrication.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
@@ -4926,7 +5185,7 @@
           {"pr":206,"title":"P2-S-12 | Reconcile Fleetweld exact search with v2.187 Tools release","head":"c36f87158ce30a347c0f15b999493ef8ca0ccd38","base":"6074cfcc0b42f9488cde543e4c45079bc2305d86","merge":"77ad7a4ee9eb0d455893d50d2e4bbc63b806b4e2","status":"merged","paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","sw.js","tests/consumable-index.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":207,"title":"P2-S-12 | Reconcile Pipemaster reference after Fleetweld release","head":"380e288156fdb892688363cde88e53eec429aa43","base":"b6d7d0987855324261d4695c540ad1c5e27815b8","merge":"7f6ad7b720a40ba97a9564f6a83eb95e1e03b717","status":"merged","paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","sw.js","tests/pipemaster-settings.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":208,"title":"P8-U-08 | Focus the app on welding and fabrication and retire HVAC tools · v2.186","head":"2c50a62e1ae9d11ad23ae14ac1474625d25b648d","base":"6ed0254a3c2842bd6efb7ff1f9ac0da449081460","merge":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","status":"merged","paths":["README.md","active-job.js","circuit-head.js","index.html","job-folders.js","knowledge/fabrication.json","knowledge/operations.md","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/research-sources.md","resume-task.js","scripts/reference-evidence.cjs","scripts/validate-reference.cjs","sw.js","tests/active-job.spec.cjs","tests/circuit-head.spec.cjs","tests/field.spec.cjs","tests/tool-directory.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
-          {"pr":209,"title":"P6-C-02 | Correct P-4A units and add B31.1 field orientation card","head":"a5e2827a874f7a028323d2fd2d68ed137ccf3481","base":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","merge":"fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244","status":"merged","paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
+          {"pr":209,"title":"P6-C-02 | Correct P-4A units and add B31.1 field orientation card","head":"a5e2827a874f7a028323d2fd2d68ed137ccf3481","base":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","merge":"fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244","status":"merged","paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"explicitHandoffIds":["asme-section-i-p4a-boundary-evidence-2023"],"disposition":"mapped-existing-scope"},
           {"pr":210,"title":"P6-C-02 | Release verified B31.3 repair-record reference evidence","head":"748f96709f330c10819f173b873f3b67d348e5e0","base":"77ad7a4ee9eb0d455893d50d2e4bbc63b806b4e2","merge":"cc9549fc1926b2a3c6eaf456cc1a8fc49f72c3ca","status":"merged","paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"explicitHandoffIds":["asme-b313-butt-weld-evidence-chain"],"disposition":"mapped-existing-scope"},
           {"pr":211,"title":"P2-S-12 | Publish verified 7018 XLM current averages in Welding Settings","head":"3ae145e0f2826bb78a23791b13120520788e6450","base":"7f6ad7b720a40ba97a9564f6a83eb95e1e03b717","merge":"a17352d8c432449fdf1db30b47a9c6453b396273","status":"merged","paths":[".github/workflows/reference-validation.yml","consumable-index.js","index.html","knowledge/codes.json","knowledge/fabrication.json","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","scripts/reference_base.py","scripts/test_reference_base.py","scripts/validate-reference.cjs","sw.js","tests/7018xlm-settings.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":212,"title":"B31.4 reference release | public evidence checklist and explicit source holds","head":"8fcd6ab996fe30ca1922eb41aa2e79dff05e369b","base":"7f6ad7b720a40ba97a9564f6a83eb95e1e03b717","merge":"5aa3ad53ed9d90f0f1de415d5065fcd56776365d","status":"merged","paths":[".github/workflows/reference-validation.yml","consumable-index.js","index.html","knowledge/codes.json","knowledge/fabrication.json","knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","scripts/reference_base.py","scripts/test_reference_base.py","scripts/validate-reference.cjs","sw.js","tests/7018xlm-settings.spec.cjs","tests/consumable-index.spec.cjs","tests/documentary-consumables.spec.cjs","tests/excalibur-7018-1-settings.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
@@ -4942,7 +5201,7 @@
           {"pr":222,"title":"P6-C-07 | API 650 tank edition tracks and field evidence checklist","head":"2103b0827fe9673ee8d3f8c55d902055bfccdfa4","base":"b99120405b8afc3b41b613855f62b61864bf5c2d","merge":"e166c8b5ec8782e5ff87ef7e5d9134ac032b798f","status":"merged","paths":["knowledge/codes.json"],"explicitHandoffIds":["osha-api650-atmospheric-tank-edition-screen-20261225"],"disposition":"mapped-existing-scope"},
           {"pr":223,"title":"P2-S-14 | Bind CK tungsten DC reference to polarity and GTAW process","head":"cdc144f3ea4c0b6042935b55be05335dbd6a94a5","base":"7eca767c2e1086dcf304828c967354c2b20728a0","merge":"b032f9d97e7b31930e190c730ebe9e21084aea19","status":"merged","paths":["knowledge/codes.json","knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json"],"explicitHandoffIds":["ck-form116-202312-332-ac-tungsten-balance"],"disposition":"mapped-existing-scope"},
           {"pr":224,"title":"Verify ESAB .035 TTW unit-basis evidence and preserve applicability holds","head":"6fca179c7105f860504e7bb506f986604ee4fe69","base":"b032f9d97e7b31930e190c730ebe9e21084aea19","merge":"3f76eddb05f27b859660036abda5f3a59f1ee9b1","status":"merged","paths":["knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
-          {"pr":225,"title":"P3-F-07 | Preserve B-12 drawing conflicts when tape readings match","head":"8f918d5dd66c131f386d9dd07888282096b4877a","base":"761940c9738fed77864b9d46f2b86cf07d10ff70","merge":"2ccfeb77156d22f17242ade506448d9251352d20","status":"merged","paths":["knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
+          {"pr":225,"title":"P3-F-07 | Preserve B-12 drawing conflicts when tape readings match","head":"8f918d5dd66c131f386d9dd07888282096b4877a","base":"761940c9738fed77864b9d46f2b86cf07d10ff70","merge":"2ccfeb77156d22f17242ade506448d9251352d20","status":"merged","paths":["knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md"],"explicitHandoffIds":["mi-b401-ps-036-b12-spool-bom-rev0"],"disposition":"mapped-existing-scope"},
           {"pr":226,"title":"P2-S-12 | Separate Fleetweld 180 E6011 AC and DC current references","head":"e03045ed3afa24f31de5cd4bc026d10ca6112985","base":"71a472d10abc17d19583e64bc100551f31602f16","merge":"1474bbdf9fc1bfa151caf0b41f998cb2ac27b493","status":"merged","paths":["knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json"],"explicitHandoffIds":["lincoln-fleetweld180-e6011-smaw-c110-202310"],"disposition":"mapped-existing-scope"},
           {"pr":227,"title":"P2-S-12 | Imperial-first ESAB .035 in TTW reference in Welding Settings","head":"f785469919baacb4fa7ec379da5a9c57d4b1ff49","base":"1474bbdf9fc1bfa151caf0b41f998cb2ac27b493","merge":"42c998341466322b792f7d2bff66a6b08b280765","status":"merged","paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","sw.js","tests/esab-ttw-settings.spec.cjs"],"explicitHandoffIds":[],"disposition":"historical-semantic-review-required"},
           {"pr":228,"title":"P2-S-12 | Lincoln L-56/960 3/32-in SAW certificate observations","head":"c65b9794db964a11abca7207649cbf7e4fc8fb1e","base":"353bed8f9996c53006c44eabab46f58df0e47d2d","merge":"761940c9738fed77864b9d46f2b86cf07d10ff70","status":"merged","paths":["index.html","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","sw.js","tests/l56-saw-certificate.spec.cjs"],"explicitHandoffIds":["lincoln-l56-960-332-saw-cert-20250227"],"disposition":"mapped-existing-scope"},
@@ -4975,10 +5234,12 @@
           {"pr":255,"title":"P8-002b | Reconcile existing flagged-record holds and historical release scope","head":"6d0ab60242e6785585babda821f14af96cbc9ed4","base":"923efe9e6a4671a111f43805e8f23e36533c0c46","merge":"a3e49ad3c35cb7087f43c9c94f9c415ac3ba4786","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"},
           {"pr":256,"title":"P2-S-12: Correct FRONTIARC .045 C25 voltage-only provenance (existing handoff)","head":"c6410e8a4349dd288860159e934cc749254e8b1c","base":"a3e49ad3c35cb7087f43c9c94f9c415ac3ba4786","merge":"7e285741d43596c3f71908bc109b9bcf48b04d7d","status":"merged","paths":["consumable-index.js","duty-time.js","index.html","knowledge/punchlist.md","sw.js","tests/field.spec.cjs","wire-charts.js"],"explicitHandoffIds":["kobelco-frontiarc711-2022-045-deposition"],"disposition":"mapped-existing-scope"},
           {"pr":257,"title":"P8-002b: reconcile historical push proofs and verified #256 discharge","head":"204a058b03680bf9960592ae5af93ffa0208118c","base":"7e285741d43596c3f71908bc109b9bcf48b04d7d","merge":"02d74728773d9569864751108257af2cc8909b1e","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"},
-          {"pr":258,"title":"P8-002b recovery: reconcile historical register lineage and pending consumers","head":"171e0b6341788cb41110d98738c37013a3bb6bcf","base":"02d74728773d9569864751108257af2cc8909b1e","merge":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"}
+          {"pr":258,"title":"P8-002b recovery: reconcile historical register lineage and pending consumers","head":"171e0b6341788cb41110d98738c37013a3bb6bcf","base":"02d74728773d9569864751108257af2cc8909b1e","merge":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"},
+          {"pr":259,"title":"P8-002b recovery: full PR scope index and historical pending dispositions","head":"20aa295006e2be2441e9e429bd2909205e63d197","base":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","merge":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"}
         ],
         "mergeGroups": [
-          {"merge":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","firstParent":"02d74728773d9569864751108257af2cc8909b1e","prs":[258],"ahead":2,"paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"ledgerGateCandidates":[{"comment":8256604066,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
+          {"merge":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","firstParent":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","prs":[259],"ahead":2,"paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"ledgerGateCandidates":[{"comment":8259492975,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
+          {"merge":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","firstParent":"02d74728773d9569864751108257af2cc8909b1e","prs":[258],"ahead":2,"paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"ledgerGateCandidates":[{"comment":8256604066,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8257982763,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8259492975,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"02d74728773d9569864751108257af2cc8909b1e","firstParent":"7e285741d43596c3f71908bc109b9bcf48b04d7d","prs":[257],"ahead":2,"paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"ledgerGateCandidates":[{"comment":8253933695,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8255006098,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8256604066,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"7e285741d43596c3f71908bc109b9bcf48b04d7d","firstParent":"a3e49ad3c35cb7087f43c9c94f9c415ac3ba4786","prs":[256],"ahead":3,"paths":["consumable-index.js","duty-time.js","index.html","knowledge/punchlist.md","sw.js","tests/field.spec.cjs","wire-charts.js"],"scope":"app","recordLineage":[],"explicitHandoffIds":["kobelco-frontiarc711-2022-045-deposition"],"ledgerGateCandidates":[{"comment":8251791296,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8252457714,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8253933695,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"a3e49ad3c35cb7087f43c9c94f9c415ac3ba4786","firstParent":"923efe9e6a4671a111f43805e8f23e36533c0c46","prs":[255],"ahead":2,"paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"ledgerGateCandidates":[{"comment":8248837229,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8249632382,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8251791296,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
@@ -5010,7 +5271,7 @@
           {"merge":"761940c9738fed77864b9d46f2b86cf07d10ff70","firstParent":"353bed8f9996c53006c44eabab46f58df0e47d2d","prs":[228],"ahead":4,"paths":["index.html","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","sw.js","tests/l56-saw-certificate.spec.cjs"],"scope":"app+register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"84be1646477bc57e144664c0d41c80c3501b6848","status":"comparison","added":["lincoln-l56-960-332-saw-cert-20250227"],"modified":[],"removed":[]},{"commit":"a2a4cdeb9a8dc3e2b1b95f33c377796d106df2f7","status":"comparison","added":[],"modified":["lincoln-l56-960-332-saw-cert-20250227"],"removed":[]},{"commit":"c65b9794db964a11abca7207649cbf7e4fc8fb1e","status":"comparison","added":[],"modified":["lincoln-l56-960-332-saw-cert-20250227"],"removed":[]}]}],"explicitHandoffIds":["lincoln-l56-960-332-saw-cert-20250227"],"ledgerGateCandidates":[{"comment":8111977739,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8112899743,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"42c998341466322b792f7d2bff66a6b08b280765","firstParent":"1474bbdf9fc1bfa151caf0b41f998cb2ac27b493","prs":[227],"ahead":2,"paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json","sw.js","tests/esab-ttw-settings.spec.cjs"],"scope":"app+register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"f785469919baacb4fa7ec379da5a9c57d4b1ff49","status":"comparison","added":[],"modified":["esab-ds7100ultra-035-gas-ranges-conflict"],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8101204549,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8102125548,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8103381858,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8104521333,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":8105915517,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8107144610,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":8108285737,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":8109442234,"markers":["pull-request","push","deployed","hold-or-pending"]},{"comment":8111029024,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8111977739,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8120945853,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8146841231,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"1474bbdf9fc1bfa151caf0b41f998cb2ac27b493","firstParent":"71a472d10abc17d19583e64bc100551f31602f16","prs":[226],"ahead":3,"paths":["knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"10f5b2af8999d2633ff6ea49638186e7e51a707e","status":"comparison","added":["lincoln-fleetweld180-e6011-smaw-c110-202310"],"modified":[],"removed":[]},{"commit":"e03045ed3afa24f31de5cd4bc026d10ca6112985","status":"comparison","added":[],"modified":["lincoln-fleetweld180-e6011-smaw-c110-202310"],"removed":[]}]}],"explicitHandoffIds":["lincoln-fleetweld180-e6011-smaw-c110-202310"],"ledgerGateCandidates":[{"comment":8099113041,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8100014941,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8101204549,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
-          {"merge":"2ccfeb77156d22f17242ade506448d9251352d20","firstParent":"761940c9738fed77864b9d46f2b86cf07d10ff70","prs":[225],"ahead":3,"paths":["knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"22e80d4927c7fcce664d32667fc6432be23c6c65","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]},{"commit":"8f918d5dd66c131f386d9dd07888282096b4877a","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8112899743,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8114418913,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":8115603697,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8117078799,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
+          {"merge":"2ccfeb77156d22f17242ade506448d9251352d20","firstParent":"761940c9738fed77864b9d46f2b86cf07d10ff70","prs":[225],"ahead":3,"paths":["knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"22e80d4927c7fcce664d32667fc6432be23c6c65","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]},{"commit":"8f918d5dd66c131f386d9dd07888282096b4877a","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]}]}],"explicitHandoffIds":["mi-b401-ps-036-b12-spool-bom-rev0"],"ledgerGateCandidates":[{"comment":8112899743,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8114418913,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":8115603697,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8117078799,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"3f76eddb05f27b859660036abda5f3a59f1ee9b1","firstParent":"b032f9d97e7b31930e190c730ebe9e21084aea19","prs":[224],"ahead":3,"paths":["knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"67b35bbd9f93023fbd95fbd297e4270a3b13b7f4","status":"comparison","added":[],"modified":["esab-ds7100ultra-035-gas-ranges-conflict"],"removed":[]},{"commit":"6fca179c7105f860504e7bb506f986604ee4fe69","status":"comparison","added":[],"modified":["esab-ds7100ultra-035-gas-ranges-conflict"],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8095450938,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8096630604,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"b032f9d97e7b31930e190c730ebe9e21084aea19","firstParent":"2c9b2418a4206b5e89d333229efb532be2a65982","prs":[223],"ahead":4,"paths":["knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"5d1759a76851c37e2e37b8b7add5e90cb4d21853","status":"comparison","added":[],"modified":["ck-form116-202312-332-ac-tungsten-balance"],"removed":[]},{"commit":"9ba81d7a484d65fe1421342797d4ac9aae38612e","status":"comparison","added":[],"modified":["ck-form116-202312-332-ac-tungsten-balance"],"removed":[]},{"commit":"cdc144f3ea4c0b6042935b55be05335dbd6a94a5","status":"comparison","added":[],"modified":["ck-form116-202312-332-ac-tungsten-balance"],"removed":[]}]}],"explicitHandoffIds":["ck-form116-202312-332-ac-tungsten-balance"],"ledgerGateCandidates":[{"comment":8089705949,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8090351316,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8091438411,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8092544548,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8093775234,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8095450938,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8112899743,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"e166c8b5ec8782e5ff87ef7e5d9134ac032b798f","firstParent":"b99120405b8afc3b41b613855f62b61864bf5c2d","prs":[222],"ahead":6,"paths":["knowledge/codes.json"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"4527197056d67467884ed8256ddc1d8adbbcef22","status":"comparison","added":["osha-api650-atmospheric-tank-edition-screen-20261225"],"modified":[],"removed":[]},{"commit":"51ccca7ccdd8c7429d8ba4744b805ab293917967","status":"comparison","added":["osha-api650-atmospheric-tank-edition-screen-20261225"],"modified":[],"removed":[]},{"commit":"9c3d85fb71f9de451cfb14614f1e2a893ddf7f7f","status":"comparison","added":["osha-api650-atmospheric-tank-edition-screen-20261225"],"modified":[],"removed":[]},{"commit":"f4c7cdbc15c7144fd617e7c7339416dd99bd15ee","status":"comparison","added":["asme-b313-2020-reader-errata-integrity-20261229","uscg-steam-outlet-pressure-basis-2025"],"modified":["asme-b318-2016-reader-2018-ibr-edition-check"],"removed":[]}]}],"explicitHandoffIds":["osha-api650-atmospheric-tank-edition-screen-20261225"],"ledgerGateCandidates":[{"comment":8241699899,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8242601137,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8243248615,"markers":["pull-request","push","deployed","hold-or-pending"]},{"comment":8244665278,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
@@ -5026,7 +5287,7 @@
           {"merge":"5aa3ad53ed9d90f0f1de415d5065fcd56776365d","firstParent":"7eca767c2e1086dcf304828c967354c2b20728a0","prs":[212],"ahead":4,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"8fcd6ab996fe30ca1922eb41aa2e79dff05e369b","status":"comparison","added":[],"modified":["asme-b314-195110-edition-screen"],"removed":[]},{"commit":"ab221113d2fa76e94779ed7ebd8551bb24529552","status":"comparison","added":[],"modified":["asme-b314-195110-edition-screen"],"removed":[]},{"commit":"e2f00d22bc4be705382dcd426b64ca5679c25905","status":"comparison","added":[],"modified":["asme-b314-195110-edition-screen"],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8083524729,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8084679332,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8256604066,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"a17352d8c432449fdf1db30b47a9c6453b396273","firstParent":"b474c76883ebb4383ffb849d46a2ab6824bacf55","prs":[211],"ahead":3,"paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","sw.js","tests/7018xlm-settings.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8042741990,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8043521866,"markers":["push","deployed","offline"]},{"comment":8044915652,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8046399882,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8047821330,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8048945415,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8050289410,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8051571574,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8052950759,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8054752886,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8104521333,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":8256604066,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"cc9549fc1926b2a3c6eaf456cc1a8fc49f72c3ca","firstParent":"77ad7a4ee9eb0d455893d50d2e4bbc63b806b4e2","prs":[210],"ahead":3,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"9a05944b59b0b2722bf2f8f23c8cd84087fb53e9","status":"comparison","added":[],"modified":["asme-b313-butt-weld-evidence-chain"],"removed":[]}]}],"explicitHandoffIds":["asme-b313-butt-weld-evidence-chain"],"ledgerGateCandidates":[{"comment":7977923206,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":7979166000,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
-          {"merge":"fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244","firstParent":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","prs":[209],"ahead":1,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244","status":"comparison","added":[],"modified":["asme-section-i-p4a-boundary-evidence-2023"],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7935436703,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7936730172,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
+          {"merge":"fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244","firstParent":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","prs":[209],"ahead":1,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244","status":"comparison","added":[],"modified":["asme-section-i-p4a-boundary-evidence-2023"],"removed":[]}]}],"explicitHandoffIds":["asme-section-i-p4a-boundary-evidence-2023"],"ledgerGateCandidates":[{"comment":7935436703,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7936730172,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","firstParent":"6ed0254a3c2842bd6efb7ff1f9ac0da449081460","prs":[208],"ahead":2,"paths":["README.md","active-job.js","circuit-head.js","index.html","job-folders.js","knowledge/fabrication.json","knowledge/operations.md","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/research-sources.md","resume-task.js","scripts/reference-evidence.cjs","scripts/validate-reference.cjs","sw.js","tests/active-job.spec.cjs","tests/circuit-head.spec.cjs","tests/field.spec.cjs","tests/tool-directory.spec.cjs"],"scope":"app+register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"2c50a62e1ae9d11ad23ae14ac1474625d25b648d","status":"comparison","added":[],"modified":[],"removed":["P5-001-hydronic-sensible-heat-rate","P5-M-05-actual-id-flow-velocity","P5-M-06-darcy-straight-pipe-head","P5-M-06-parallel-branch-common-head","P5-M-11-condensate-flash-mass-fraction","P5-M-12-cooling-tower-range-approach","caleffi-142261a-setting-cv-component-head-2023"]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7926797456,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7927086235,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":7928254253,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":7929557194,"markers":["deployed","offline","hold-or-pending"]},{"comment":7931036025,"markers":["deployed","offline","hold-or-pending"]},{"comment":7932648366,"markers":["deployed","offline","hold-or-pending"]},{"comment":7933900568,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7935436703,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7955772821,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"7f6ad7b720a40ba97a9564f6a83eb95e1e03b717","firstParent":"b6d7d0987855324261d4695c540ad1c5e27815b8","prs":[207],"ahead":5,"paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","sw.js","tests/pipemaster-settings.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8002287799,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8003732000,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8005212152,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8007005069,"markers":["pull-request","offline","hold-or-pending"]},{"comment":8008787721,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":8010602932,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8012346466,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8014027819,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8015588580,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8017150406,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8019188678,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"77ad7a4ee9eb0d455893d50d2e4bbc63b806b4e2","firstParent":"6074cfcc0b42f9488cde543e4c45079bc2305d86","prs":[206],"ahead":5,"paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","sw.js","tests/consumable-index.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7967783643,"markers":["pull-request","offline","hold-or-pending"]},{"comment":7967832908,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":7969549650,"markers":["offline","hold-or-pending"]},{"comment":7971259276,"markers":["deployed","offline","hold-or-pending"]},{"comment":7972862025,"markers":["deployed","offline","hold-or-pending"]},{"comment":7974399857,"markers":["deployed","offline","hold-or-pending"]},{"comment":7975876780,"markers":["deployed","offline","hold-or-pending"]},{"comment":7977923206,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":8079712233,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
@@ -5046,7 +5307,7 @@
           {"merge":"e3fbf5984143edaa14dbda722062a076b7882f95","firstParent":"53b4ea7f663c9b90e6e83a6192b4293165b63437","prs":[191],"ahead":7,"paths":["knowledge/fabrication.json"],"scope":"register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"606eef8ec0a6382330e50ec03ab580b3043993e4","status":"comparison","added":[],"modified":["bray-30-31-nps4-disc-fit-201903"],"removed":[]},{"commit":"b8927544f89ff30f4adcb158d1a5fc301d372e1b","status":"comparison","added":[],"modified":["navy-miter"],"removed":[]},{"commit":"c77d0802badceb36167c17d98dd1641a7b68ddd6","status":"comparison","added":[],"modified":["navy-miter"],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8036942055,"markers":["pull-request","push","deployed","hold-or-pending"]},{"comment":8037878657,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"f7e512f8fe3aec362ca772e7e9ab56e9ad236f9d","firstParent":"6a11312dc60a7bd304470ca6db5ac8e37a1d67ac","prs":[190],"ahead":1,"paths":["knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/procedures.json","ancestryChanges":[{"commit":"f7e512f8fe3aec362ca772e7e9ab56e9ad236f9d","status":"comparison","added":[],"modified":["nasa-a36-fcaw-aws-revb-2024"],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8197793049,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8198304635,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8199925609,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8201622055,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8202907204,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8204306422,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8205210923,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8205628646,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8207122870,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8208110432,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8209038017,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8238695568,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"44c023db8db7e5cda5363109e64e4b6028d62c05","firstParent":"412e6d3ae706fe2569678a01f2f21c41423a7fe5","prs":[189],"ahead":8,"paths":["knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"077b0bf2f3ec940300a2c983c907b8e78a5721cb","status":"comparison","added":["kobelco-frontiarc711-116-stickout-202210"],"modified":["kobelco-frontiarc711-2022-045-deposition"],"removed":[]},{"commit":"7483f371fba6512aeb9161b6b0491bea7051bea1","status":"comparison","added":[],"modified":["kobelco-frontiarc711-116-stickout-202210"],"removed":[]},{"commit":"7a3e096a7031333d41a376b3086168ae2d7f6dd9","status":"comparison","added":[],"modified":["kobelco-frontiarc711-2022-045-deposition"],"removed":[]},{"commit":"7caae236ced9eaf775fe73663a491602b83f3484","status":"comparison","added":["kobelco-frontiarc711-116-stickout-202210"],"modified":["kobelco-frontiarc711-2022-045-deposition"],"removed":[]},{"commit":"a59f0b6b6d30c13b16efcfbd3640693fae5fc662","status":"comparison","added":[],"modified":["kobelco-frontiarc711-2022-045-deposition"],"removed":[]},{"commit":"b81601255fe829a334c849840e6b2d35e26b3cc7","status":"comparison","added":["kobelco-frontiarc711-116-stickout-202210"],"modified":["kobelco-frontiarc711-2022-045-deposition"],"removed":[]}]}],"explicitHandoffIds":["kobelco-frontiarc711-2022-045-deposition"],"ledgerGateCandidates":[{"comment":8020445558,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8021959101,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
-          {"merge":"8cd1f8937a0637033f894012949dabd538cbf291","firstParent":"723495e92303b969b38acb9ab8fc381cd4746ca4","prs":[188],"ahead":1,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"8cd1f8937a0637033f894012949dabd538cbf291","status":"comparison","added":["uscg-steam-outlet-pressure-basis-2025"],"modified":[],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8191190017,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8191591324,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8194723378,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
+          {"merge":"8cd1f8937a0637033f894012949dabd538cbf291","firstParent":"723495e92303b969b38acb9ab8fc381cd4746ca4","prs":[188],"ahead":1,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"8cd1f8937a0637033f894012949dabd538cbf291","status":"comparison","added":["uscg-steam-outlet-pressure-basis-2025"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["uscg-steam-outlet-pressure-basis-2025"],"ledgerGateCandidates":[{"comment":8191190017,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8191591324,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8194723378,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"104e3cfc838e2fdf4b7d318c56836f10008ecc36","firstParent":"cc6df597b7f445cac4fa51f12ebfab231f9da536","prs":[187],"ahead":10,"paths":["knowledge/punchlist.md","knowledge/release-queue.md","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"14320bbef4cc3f7bbd54c405b41e1c4dff4f9cb8","status":"comparison","added":["hobart-fabshield21b-045-fcaws-20260424","hobart-fabshield21b-fcaws-116-564-20260424"],"modified":[],"removed":[]},{"commit":"2e5aeb646739aa8e6ecd78154312aad809c6e519","status":"comparison","added":["hobart-fabshield21b-045-fcaws-20260424","hobart-fabshield21b-fcaws-116-564-20260424"],"modified":[],"removed":[]},{"commit":"5c4c042201df1be1c8af47c90ef222f0ee7322ad","status":"comparison","added":[],"modified":["hobart-fabshield21b-fcaws-116-564-20260424"],"removed":[]},{"commit":"77d75961019cdcbc3fbdca152dcfa0a94b725649","status":"comparison","added":["hobart-fabshield21b-045-fcaws-20260424"],"modified":[],"removed":[]},{"commit":"a09901bbe9c82e9f6f12292090fe915b692e17b1","status":"comparison","added":["hobart-fabshield21b-045-fcaws-20260424"],"modified":[],"removed":[]},{"commit":"c7c8db05ce31c4b28808eafee970241ca364a0cb","status":"comparison","added":["hobart-fabshield21b-045-fcaws-20260424"],"modified":[],"removed":[]},{"commit":"e1840b0bc9f1dd3179f3c4d93afcf1cf1bb45756","status":"comparison","added":[],"modified":["hobart-fabshield21b-fcaws-116-564-20260424"],"removed":[]},{"commit":"e9e426edb8ccb9504d5c080537609053a73d3629","status":"comparison","added":["hobart-fabshield21b-045-fcaws-20260424","hobart-fabshield21b-fcaws-116-564-20260424"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["hobart-fabshield21b-045-fcaws-20260424"],"ledgerGateCandidates":[{"comment":7987257160,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7988326911,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7990181744,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7991822423,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7993865700,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7995456277,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7998193683,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"42d8407942cfbc496eaeaf8bce7a84c1a8f6966c","firstParent":"053c44d178dfaf138faecdc70149c9e089fb8886","prs":[185],"ahead":5,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"4f42fc51c47446a88e5148dbbd8587c8d81c290c","status":"comparison","added":["asme-b318-2016-reader-2018-ibr-edition-check"],"modified":[],"removed":[]},{"commit":"8d2df8cc2cf8f03de6f82727e90687864a16fc3f","status":"comparison","added":["asme-b318-2016-reader-2018-ibr-edition-check"],"modified":[],"removed":[]},{"commit":"d948042f829cf88f57349c6e952d31f8b60474a9","status":"comparison","added":["asme-b318-2016-reader-2018-ibr-edition-check"],"modified":[],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7900549451,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7901668927,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"01a2d3649e5d8386deec8797ec210426064fb2cf","firstParent":"13618a2a540723e81af2972fd01bf0cd4aa0035c","prs":[184],"ahead":6,"paths":["knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"2b94dff23d7ae95ba6148519ad27475bd877a412","status":"comparison","added":["P4-F-08-stock-kerf-length-balance-20261214"],"modified":[],"removed":[]},{"commit":"38ed8751e1d2a3409bccaa1c65b95bb14e793da5","status":"comparison","added":["P4-F-08-stock-kerf-length-balance-20261214"],"modified":[],"removed":[]},{"commit":"43f7e7f3da9df5632f9e55a1b685a0f1d4670a0c","status":"comparison","added":["P4-F-08-stock-kerf-length-balance-20261214"],"modified":[],"removed":[]},{"commit":"9144d62c135170350a948046bccdd71284b1cc3b","status":"comparison","added":["P4-F-08-stock-kerf-length-balance-20261214"],"modified":[],"removed":[]},{"commit":"dc72cbd69f0ac78bbff8fa9d0b65fb6843cf3900","status":"comparison","added":["P4-F-08-stock-kerf-length-balance-20261214"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["P4-F-08-stock-kerf-length-balance-20261214"],"ledgerGateCandidates":[{"comment":8057225870,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8059236652,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":8060539175,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8062597677,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
@@ -5087,13 +5348,13 @@
           {"merge":"31196a41ce938873a5012c7e0b2d06c02132b1d1","firstParent":"8e19bdd60898f28ed0a14d3a2370ef1b95c58d4d","prs":[142],"ahead":3,"paths":["index.html","sw.js","tests/material-weight-refresh.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7665057957,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7665878993,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7667928666,"markers":["pull-request","push","offline"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"4ec247a3e7ac998dec8c8e5b59fbf1508e7bf66b","firstParent":"8fe2df8a3526936d4defeac36918d75191ce05ce","prs":[141],"ahead":4,"paths":["knowledge/codes.json","knowledge/punchlist.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"0640dfe623cbf7e30b80b85aa621028be150c35c","status":"comparison","added":["asme-b31-9-2014-chilled-water-hydro-boundary"],"modified":[],"removed":[]},{"commit":"34453ccbf9e8c198997a3d3dba01aeb1f16c4335","status":"comparison","added":["asme-b31-9-2014-chilled-water-hydro-boundary"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["asme-b31-9-2014-chilled-water-hydro-boundary"],"ledgerGateCandidates":[{"comment":7797981443,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7799440912,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7800891919,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7802402392,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7803917717,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7805280128,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7806806968,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7808435673,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7844154767,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"6ed0254a3c2842bd6efb7ff1f9ac0da449081460","firstParent":"90de1cc71a9d1d151fd208c4b2228ee94d8aff8b","prs":[140],"ahead":6,"paths":["knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"41db5ae665aa8d167fc99ab04750ed67d9dc93de","status":"comparison","added":["psi-16-air-01-r1-flange-hole-tally"],"modified":[],"removed":[]},{"commit":"9d7a8abf59594830a80d1d615ecc0bdd5f0032f1","status":"comparison","added":["psi-16-air-01-r1-flange-hole-tally"],"modified":[],"removed":[]},{"commit":"dbd5195f18d1854842de0b83d49d7a7d007489b1","status":"comparison","added":["psi-16-air-01-r1-flange-hole-tally"],"modified":[],"removed":[]},{"commit":"e4d4746f3ba8014baf3b5f8dee0066cb861b0032","status":"comparison","added":["psi-16-air-01-r1-flange-hole-tally"],"modified":[],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7917287376,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7918408433,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":7920062550,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7922037641,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7923501563,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7925037894,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7926797456,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7967832908,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
-          {"merge":"053c44d178dfaf138faecdc70149c9e089fb8886","firstParent":"95c22290c03dbdda69ef1e66b7b1657e53537b94","prs":[139],"ahead":4,"paths":["knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/procedures.json","ancestryChanges":[{"commit":"89e5aa030ba2c161f59a43ab1c5a475f790c4bc8","status":"comparison","added":["phmsa-195230-onshore-crack-disposition"],"modified":[],"removed":[]},{"commit":"a4c9766bee3c5d0b98cbf12fb083be645d34dd72","status":"comparison","added":["phmsa-195230-onshore-crack-disposition"],"modified":[],"removed":[]},{"commit":"f86344eec970b2bac6fa8017dbc61b13f7ac3801","status":"comparison","added":["phmsa-195230-onshore-crack-disposition"],"modified":[],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7889444646,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7890018348,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7890923281,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7891792677,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7892680158,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7893702278,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7894517230,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7895470919,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7896345648,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7897372120,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7898329370,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7899294130,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7900549451,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
-          {"merge":"691ca26edba44a2d4abab9bf0189cb2ccba25980","firstParent":"bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56","prs":[138],"ahead":4,"paths":["knowledge/punchlist.md","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"258f03b3daa2c7636e23e5709f680bba61a61ed7","status":"comparison","added":["ck-form116-202312-332-ac-tungsten-balance"],"modified":[],"removed":[]},{"commit":"94ed30d7a66559094ec6cf59880b9ab1fca193dc","status":"comparison","added":["ck-form116-202312-332-ac-tungsten-balance"],"modified":[],"removed":[]},{"commit":"d0f776e29278d206c8739769bdb6d60e72522814","status":"comparison","added":["ck-form116-202312-332-ac-tungsten-balance"],"modified":[],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7766192020,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7766818905,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7768344605,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7770134400,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7771645067,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7773600344,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7776747458,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
+          {"merge":"053c44d178dfaf138faecdc70149c9e089fb8886","firstParent":"95c22290c03dbdda69ef1e66b7b1657e53537b94","prs":[139],"ahead":4,"paths":["knowledge/procedures.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/procedures.json","ancestryChanges":[{"commit":"89e5aa030ba2c161f59a43ab1c5a475f790c4bc8","status":"comparison","added":["phmsa-195230-onshore-crack-disposition"],"modified":[],"removed":[]},{"commit":"a4c9766bee3c5d0b98cbf12fb083be645d34dd72","status":"comparison","added":["phmsa-195230-onshore-crack-disposition"],"modified":[],"removed":[]},{"commit":"f86344eec970b2bac6fa8017dbc61b13f7ac3801","status":"comparison","added":["phmsa-195230-onshore-crack-disposition"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["phmsa-195230-onshore-crack-disposition"],"ledgerGateCandidates":[{"comment":7889444646,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7890018348,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7890923281,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7891792677,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7892680158,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7893702278,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7894517230,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7895470919,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7896345648,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7897372120,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7898329370,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7899294130,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7900549451,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
+          {"merge":"691ca26edba44a2d4abab9bf0189cb2ccba25980","firstParent":"bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56","prs":[138],"ahead":4,"paths":["knowledge/punchlist.md","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"258f03b3daa2c7636e23e5709f680bba61a61ed7","status":"comparison","added":["ck-form116-202312-332-ac-tungsten-balance"],"modified":[],"removed":[]},{"commit":"94ed30d7a66559094ec6cf59880b9ab1fca193dc","status":"comparison","added":["ck-form116-202312-332-ac-tungsten-balance"],"modified":[],"removed":[]},{"commit":"d0f776e29278d206c8739769bdb6d60e72522814","status":"comparison","added":["ck-form116-202312-332-ac-tungsten-balance"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["ck-form116-202312-332-ac-tungsten-balance"],"ledgerGateCandidates":[{"comment":7766192020,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7766818905,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7768344605,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7770134400,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7771645067,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7773600344,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7776747458,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"fef604e1c38cf660519aa81d6b9a46af60413f21","firstParent":"d16063f53bd96c759096205698d9c1a7024cb231","prs":[137],"ahead":6,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"0dbee78e5ccf231fc5da880db4dda0b5a6f979c7","status":"comparison","added":["osha-1910-169-air-receiver-valve-path"],"modified":[],"removed":[]},{"commit":"5552c50f2bba48d4a3e771d42ecea3b792b6a479","status":"comparison","added":["osha-1910-169-air-receiver-valve-path"],"modified":[],"removed":[]},{"commit":"a4c08cc9023a052596bc69b0a99d2bd103815b0a","status":"comparison","added":["osha-1910-169-air-receiver-valve-path"],"modified":[],"removed":[]},{"commit":"d735b4b59bb92b6a42ef74c11c95e8d4d5fee726","status":"comparison","added":["osha-1910-169-air-receiver-valve-path"],"modified":[],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7832976575,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7834327427,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7835955604,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7837200351,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7838430638,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7839850950,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7841116192,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7842787313,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7844154767,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7849167456,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"bec6ea1c8422c7b8cc7cd0afce7f8795cf749d56","firstParent":"ece7c24b6e08acbd4069ee9ffc44ba2a77ba8eb5","prs":[136],"ahead":4,"paths":["knowledge/punchlist.md","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"190358f08d6984999e7c57ee8405e696473e92ba","status":"comparison","added":["lincoln-blue-max-mig-308lsi-gmaw-202310"],"modified":[],"removed":[]},{"commit":"ee2a51160ca072d03e24b0bce1e77790788c89fb","status":"comparison","added":["lincoln-blue-max-mig-308lsi-gmaw-202310"],"modified":[],"removed":[]},{"commit":"f8e833611057a829ca5bd31ed4b65c226c2ba865","status":"comparison","added":["lincoln-blue-max-mig-308lsi-gmaw-202310"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["lincoln-blue-max-mig-308lsi-gmaw-202310"],"ledgerGateCandidates":[{"comment":7759490227,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7759898649,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7762339700,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":7763518168,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7766192020,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"30bd5471ff506b98cc77d2a1caeb1444d8326154","firstParent":"c4286d17468cbf3b6eb259a16c5cba8058a8fc45","prs":[133],"ahead":6,"paths":["knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"5eec1111d43ee2143ee365da0dfd04ea351b2bd0","status":"comparison","added":["P5-M-06-parallel-branch-common-head"],"modified":[],"removed":[]},{"commit":"89e4f2273e582c52aa7302778993653b207a055f","status":"comparison","added":["P5-M-06-parallel-branch-common-head"],"modified":[],"removed":[]},{"commit":"bea66433d1d9cec1cdb13ef895d22a1971830729","status":"comparison","added":["P5-M-06-parallel-branch-common-head"],"modified":[],"removed":[]},{"commit":"bff52e95eef6ce3995af6e12e9b4dc2c2e14716a","status":"comparison","added":["P5-M-06-parallel-branch-common-head"],"modified":[],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7870092867,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"8e19bdd60898f28ed0a14d3a2370ef1b95c58d4d","firstParent":"eb434df64e6e71c944a08cc3353a96595a20a959","prs":[132],"ahead":3,"paths":[".github/workflows/field-tests.yml","code-search.js","index.html","job-code-guide.js","sw.js","tests/b31-pdf-links.spec.cjs","tests/field.spec.cjs","tests/job-code-guide.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7657108202,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7657177317,"markers":["pull-request","push","deployed","offline"]},{"comment":7657922463,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7658841427,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7659787232,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7660859376,"markers":["pull-request","push","hold-or-pending"]},{"comment":7661656500,"markers":["pull-request","push"]},{"comment":7662487548,"markers":["push","hold-or-pending"]},{"comment":7663367201,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7664138558,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7664564895,"markers":["pull-request","push","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
-          {"merge":"8edc217dcc786888cbcbb7387034874d3774a5e9","firstParent":"fef604e1c38cf660519aa81d6b9a46af60413f21","prs":[128],"ahead":5,"paths":["knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"3cac10162a8dea0fd1362a96357ab419a51b281b","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]},{"commit":"5556514680ea32bfbb649a0a4f7234ec1bb78b55","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]},{"commit":"7ea2890fa7e3d1dc59ed27439e6672a655f437c6","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7844154767,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7846073229,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7847593739,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7849167456,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7850757107,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
+          {"merge":"8edc217dcc786888cbcbb7387034874d3774a5e9","firstParent":"fef604e1c38cf660519aa81d6b9a46af60413f21","prs":[128],"ahead":5,"paths":["knowledge/fabrication.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"3cac10162a8dea0fd1362a96357ab419a51b281b","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]},{"commit":"5556514680ea32bfbb649a0a4f7234ec1bb78b55","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]},{"commit":"7ea2890fa7e3d1dc59ed27439e6672a655f437c6","status":"comparison","added":[],"modified":["mi-b401-ps-036-b12-spool-bom-rev0"],"removed":[]}]}],"explicitHandoffIds":["mi-b401-ps-036-b12-spool-bom-rev0"],"ledgerGateCandidates":[{"comment":7844154767,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7846073229,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7847593739,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7849167456,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7850757107,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"f57547d45a45c40d8f256144ae82eb6bd11d2a77","firstParent":"06c26d72e7de19311ae35a214a4eebc5124989f0","prs":[127],"ahead":6,"paths":["knowledge/procedures.json","knowledge/punchlist.md"],"scope":"register","recordLineage":[{"path":"knowledge/procedures.json","ancestryChanges":[{"commit":"8ac1ba82a7ebb4f33213cf52fe22eb2fa67f31bc","status":"comparison","added":["cfr192229-gas-pipeline-two-continuity-checks"],"modified":[],"removed":[]},{"commit":"b81f0af3b14c8299fe01ddf763db21b090ae825c","status":"comparison","added":["cfr192229-gas-pipeline-two-continuity-checks"],"modified":[],"removed":[]},{"commit":"d25ad9ffa5a254093865fe0ef38e03dbbcd8cb28","status":"comparison","added":["cfr192229-gas-pipeline-two-continuity-checks"],"modified":[],"removed":[]},{"commit":"f47e5bf90722cafc7af9d1895654887bf3a4d077","status":"comparison","added":["cfr192229-gas-pipeline-two-continuity-checks"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["cfr192229-gas-pipeline-two-continuity-checks"],"ledgerGateCandidates":[{"comment":7817478878,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7818985529,"markers":["pull-request","push","deployed","hold-or-pending"]},{"comment":7819687614,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"eb434df64e6e71c944a08cc3353a96595a20a959","firstParent":"4625439326db17cdbfc120fdc7355bc09edc0a54","prs":[126],"ahead":4,"paths":["code-editions.js","code-search.js","index.html","sw.js","tests/b31-pdf-links.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7655773881,"markers":["pull-request","push","deployed"]},{"comment":7656131487,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7657108202,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"e27659c92ccddab6040052114b05106c2d025ab9","firstParent":"0d24a196082a5d85f2c35c491c0ecc03a1723be3","prs":[125],"ahead":3,"paths":["knowledge/punchlist.md","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"10e081ffb1988da857db5f4b3701b7213f242591","status":"comparison","added":["lincoln-mc6-045-200ipm-meltoff-conflict"],"modified":[],"removed":[]},{"commit":"efeffac9825c86171aa9f2b8d0bbfc55cac122c9","status":"comparison","added":["lincoln-mc6-045-200ipm-meltoff-conflict"],"modified":[],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7723894323,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7724142956,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7726691599,"markers":["push","deployed","offline"]},{"comment":7728016107,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7729648964,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7731018728,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7732712871,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7734386654,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7736061164,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7737575382,"markers":["push","offline","hold-or-pending"]},{"comment":7739378973,"markers":["push","offline","hold-or-pending"]},{"comment":7741384597,"markers":["pull-request","push","hold-or-pending"]},{"comment":7743164121,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7744712577,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":7746482528,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7884206285,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":7895470919,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7927086235,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":7967832908,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":8015588580,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8019188678,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
@@ -5105,7 +5366,7 @@
           {"merge":"9ef1245db92088cd7c664a19cc3aaaf4012c94c1","firstParent":"2736fef441c3707a08f2084ddb8d7cca74cb9373","prs":[118],"ahead":2,"paths":["index.html","job-folders.js","pipe-capacity.js","resume-task.js","rolling-spool.js","spool-cut-list.js","sw.js","tests/spool-cut-list.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7644991376,"markers":["pull-request","push"]},{"comment":7646945427,"markers":["pull-request","push","deployed","offline"]},{"comment":7686643199,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"4625439326db17cdbfc120fdc7355bc09edc0a54","firstParent":"03bd1b5c5a41f82e2fba382bda963ac68696db93","prs":[117],"ahead":4,"paths":["index.html","job-code-guide.js","job-folders.js","sw.js","tests/job-code-guide.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7655423853,"markers":["pull-request","push","deployed"]},{"comment":7655667875,"markers":["pull-request","hold-or-pending"]},{"comment":7655773881,"markers":["pull-request","push","deployed"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"2736fef441c3707a08f2084ddb8d7cca74cb9373","firstParent":"5c072ccd130cae985048d1e30976bccf4c3d6b71","prs":[116],"ahead":2,"paths":["index.html","spool-cut-list.js","spool-material-pull.js","sw.js","tests/spool-cut-list.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[],"recoveredPushLocator":true,"disposition":"historical-semantic-review-required"},
-          {"merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","firstParent":"11b01c33a0759153e82d028f2daa47ac3fecf1bf","prs":[77,78,79,104,108,110,111,115],"ahead":10,"paths":["knowledge/codes.json","knowledge/fabrication.json","knowledge/procedures.json","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"190cdcc125ed0b3330e833103be26eb72f6e997a","status":"comparison","added":["uscg-boiler-feedwater-pressure-boundary-2025"],"modified":[],"removed":[]},{"commit":"56983a95c8437ff3e2b95763e66d8c48e01794c6","status":"comparison","added":["uscg-boiler-feedwater-pressure-boundary-2025","va-chesapeake-sprinkler-annual-tag-report-2021"],"modified":[],"removed":[]},{"commit":"6378ac4137fe0830d16104d57edfb9ee77f4f82f","status":"comparison","added":["va-chesapeake-sprinkler-annual-tag-report-2021"],"modified":[],"removed":[]}]},{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"2db834809e62d56f8b2fb0df69d9ad7de8fe6325","status":"comparison","added":["bray-30-31-nps4-disc-fit-201903"],"modified":[],"removed":[]},{"commit":"56983a95c8437ff3e2b95763e66d8c48e01794c6","status":"comparison","added":["P5-M-11-condensate-flash-mass-fraction","bray-30-31-nps4-disc-fit-201903","mi-b401-ps-036-b12-spool-bom-rev0"],"modified":[],"removed":[]},{"commit":"89b3ab21aa488bc81ff26fa74551953800c1c29b","status":"comparison","added":["mi-b401-ps-036-b12-spool-bom-rev0"],"modified":[],"removed":[]},{"commit":"da17bdd8838f74237abb16a15771223b6d12588a","status":"comparison","added":["P5-M-11-condensate-flash-mass-fraction"],"modified":[],"removed":[]}]},{"path":"knowledge/procedures.json","ancestryChanges":[{"commit":"56983a95c8437ff3e2b95763e66d8c48e01794c6","status":"comparison","added":["mdot-d15-field-welding-plan-0395-202602"],"modified":[],"removed":[]},{"commit":"cf78ae380836816c4cd9de1953fd10ae0c7d6b7e","status":"comparison","added":["mdot-d15-field-welding-plan-0395-202602"],"modified":[],"removed":[]}]},{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"3dd6f0e2cd20a6c3b3564766dffd528671e8239c","status":"comparison","added":["esab-warrior-500i-cccv-us-gmaw-duty-20240911"],"modified":[],"removed":[]},{"commit":"56983a95c8437ff3e2b95763e66d8c48e01794c6","status":"comparison","added":["esab-warrior-500i-cccv-us-gmaw-duty-20240911"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["esab-warrior-500i-cccv-us-gmaw-duty-20240911"],"ledgerGateCandidates":[],"recoveredPushLocator":true,"disposition":"mapped-scope-states-not-mutated"},
+          {"merge":"5c072ccd130cae985048d1e30976bccf4c3d6b71","firstParent":"11b01c33a0759153e82d028f2daa47ac3fecf1bf","prs":[77,78,79,104,108,110,111,115],"ahead":10,"paths":["knowledge/codes.json","knowledge/fabrication.json","knowledge/procedures.json","knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"190cdcc125ed0b3330e833103be26eb72f6e997a","status":"comparison","added":["uscg-boiler-feedwater-pressure-boundary-2025"],"modified":[],"removed":[]},{"commit":"56983a95c8437ff3e2b95763e66d8c48e01794c6","status":"comparison","added":["uscg-boiler-feedwater-pressure-boundary-2025","va-chesapeake-sprinkler-annual-tag-report-2021"],"modified":[],"removed":[]},{"commit":"6378ac4137fe0830d16104d57edfb9ee77f4f82f","status":"comparison","added":["va-chesapeake-sprinkler-annual-tag-report-2021"],"modified":[],"removed":[]}]},{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"2db834809e62d56f8b2fb0df69d9ad7de8fe6325","status":"comparison","added":["bray-30-31-nps4-disc-fit-201903"],"modified":[],"removed":[]},{"commit":"56983a95c8437ff3e2b95763e66d8c48e01794c6","status":"comparison","added":["P5-M-11-condensate-flash-mass-fraction","bray-30-31-nps4-disc-fit-201903","mi-b401-ps-036-b12-spool-bom-rev0"],"modified":[],"removed":[]},{"commit":"89b3ab21aa488bc81ff26fa74551953800c1c29b","status":"comparison","added":["mi-b401-ps-036-b12-spool-bom-rev0"],"modified":[],"removed":[]},{"commit":"da17bdd8838f74237abb16a15771223b6d12588a","status":"comparison","added":["P5-M-11-condensate-flash-mass-fraction"],"modified":[],"removed":[]}]},{"path":"knowledge/procedures.json","ancestryChanges":[{"commit":"56983a95c8437ff3e2b95763e66d8c48e01794c6","status":"comparison","added":["mdot-d15-field-welding-plan-0395-202602"],"modified":[],"removed":[]},{"commit":"cf78ae380836816c4cd9de1953fd10ae0c7d6b7e","status":"comparison","added":["mdot-d15-field-welding-plan-0395-202602"],"modified":[],"removed":[]}]},{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"3dd6f0e2cd20a6c3b3564766dffd528671e8239c","status":"comparison","added":["esab-warrior-500i-cccv-us-gmaw-duty-20240911"],"modified":[],"removed":[]},{"commit":"56983a95c8437ff3e2b95763e66d8c48e01794c6","status":"comparison","added":["esab-warrior-500i-cccv-us-gmaw-duty-20240911"],"modified":[],"removed":[]}]}],"explicitHandoffIds":["bray-30-31-nps4-disc-fit-201903","esab-warrior-500i-cccv-us-gmaw-duty-20240911","mdot-d15-field-welding-plan-0395-202602","mi-b401-ps-036-b12-spool-bom-rev0"],"ledgerGateCandidates":[],"recoveredPushLocator":true,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"11b01c33a0759153e82d028f2daa47ac3fecf1bf","firstParent":"08ed9a76d65ec409bbe404766a224e59c41380bd","prs":[114],"ahead":5,"paths":["index.html","procedure-quick.js","rotary-pass-log.js","spool-cut-list.js","sw.js","tests/spool-cut-list.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7643258479,"markers":["pull-request","push","deployed","offline"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"08ed9a76d65ec409bbe404766a224e59c41380bd","firstParent":"e7d811bf13bc02174a68081e9712d3b3d7d75011","prs":[113],"ahead":3,"paths":["index.html","spool-cut-list.js","sw.js","tests/spool-cut-list.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7643258479,"markers":["pull-request","push","deployed","offline"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"fa43779de07dedf7092fe7545bf2fc500269f957","firstParent":"22a4b6279d238d2bf7cb5b509efbb66b0ed0778b","prs":[112],"ahead":2,"paths":["index.html","spool-cut-list.js","sw.js","tests/spool-cut-list.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[],"recoveredPushLocator":true,"disposition":"historical-semantic-review-required"},
@@ -5143,7 +5404,7 @@
           {"merge":"5bcafbcd680cd25c8f3492e5550d375d6a663f20","firstParent":"28b58a01be65a4ff0111b6e11d7230db8b1ac967","prs":[69],"ahead":4,"paths":["knowledge/settings.json"],"scope":"register","recordLineage":[{"path":"knowledge/settings.json","ancestryChanges":[{"commit":"57e9ee9a73634c3269bedc623f3572f81fb152c4","status":"comparison","added":[],"modified":["esab-ds7100ultra-035-gas-ranges-conflict"],"removed":[]},{"commit":"f50df3d8849a6cc1cd0e083ee8e3699d97317804","status":"comparison","added":["esab-ds7100ultra-035-gas-ranges-conflict"],"modified":[],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7612761633,"markers":["pull-request","push","hold-or-pending"]},{"comment":7616909661,"markers":["pull-request","hold-or-pending"]},{"comment":7618211989,"markers":["pull-request","hold-or-pending"]},{"comment":7619830295,"markers":["pull-request","deployed","hold-or-pending"]},{"comment":7621346055,"markers":["pull-request","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"cd6d5d233524dce1effabe7b21ee1a7912c521d0","firstParent":"bb0eb5ed7a380eb661187db63f6e1ac3296d534f","prs":[68],"ahead":2,"paths":["index.html","knowledge/punchlist.md","miter-layout.js","resume-task.js","sw.js","tests/field.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7602813508,"markers":["push","deployed","offline"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"bb0eb5ed7a380eb661187db63f6e1ac3296d534f","firstParent":"0d6c55536571585af80b1901a6627462a4fe04bd","prs":[67],"ahead":3,"paths":["index.html","job-folders.js","knowledge/punchlist.md","miter-layout.js","resume-task.js","sw.js","tests/field.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7602462293,"markers":["deployed","offline"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
-          {"merge":"0f284c3e8d973a8c8ec4113cabb6e14143cd4833","firstParent":"cd6d5d233524dce1effabe7b21ee1a7912c521d0","prs":[66],"ahead":3,"paths":["knowledge/codes.json"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"360db34fcc7392fa52904cc7a651ca9b2f7dcd03","status":"comparison","added":["asme-section-i-p4a-boundary-evidence-2023"],"modified":[],"removed":[]},{"commit":"73766c0bf92ab8dc72d3b8f9d2556fd2c4b543e6","status":"comparison","added":[],"modified":["asme-section-i-p4a-boundary-evidence-2023"],"removed":[]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7603285480,"markers":["push","deployed"]},{"comment":7603538795,"markers":["pull-request","hold-or-pending"]},{"comment":7608355748,"markers":["push","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
+          {"merge":"0f284c3e8d973a8c8ec4113cabb6e14143cd4833","firstParent":"cd6d5d233524dce1effabe7b21ee1a7912c521d0","prs":[66],"ahead":3,"paths":["knowledge/codes.json"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"360db34fcc7392fa52904cc7a651ca9b2f7dcd03","status":"comparison","added":["asme-section-i-p4a-boundary-evidence-2023"],"modified":[],"removed":[]},{"commit":"73766c0bf92ab8dc72d3b8f9d2556fd2c4b543e6","status":"comparison","added":[],"modified":["asme-section-i-p4a-boundary-evidence-2023"],"removed":[]}]}],"explicitHandoffIds":["asme-section-i-p4a-boundary-evidence-2023"],"ledgerGateCandidates":[{"comment":7603285480,"markers":["push","deployed"]},{"comment":7603538795,"markers":["pull-request","hold-or-pending"]},{"comment":7608355748,"markers":["push","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"0d6c55536571585af80b1901a6627462a4fe04bd","firstParent":"7ba0f3859888d1f09dc3a4c73ffdbbb9cf5ebc65","prs":[65],"ahead":2,"paths":["knowledge/punchlist.md"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7602100828,"markers":["pull-request","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"7ba0f3859888d1f09dc3a4c73ffdbbb9cf5ebc65","firstParent":"55011a5bad60c576c3d75d8138fc393273e432a8","prs":[64],"ahead":2,"paths":["index.html","knowledge/punchlist.md","resume-task.js","sw.js","tests/field.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7599017960,"markers":["deployed","offline","hold-or-pending"]},{"comment":7599527783,"markers":["push","deployed","offline"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"55011a5bad60c576c3d75d8138fc393273e432a8","firstParent":"c13e15037c79965c97827b029cca434de4ff3793","prs":[63],"ahead":2,"paths":["index.html","job-folders.js","knowledge/punchlist.md","sw.js","tests/field.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7597770536,"markers":["deployed","offline"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
@@ -5205,20 +5466,151 @@
           {"merge":"149ee0fc55b9d1f26e238c519b24a680fb5d3dc3","firstParent":"8651359dd21d566fa84f1ac3c2b266b55b0958e1","prs":[2],"ahead":5,"paths":["index.html","knowledge/punchlist.md","sw.js","tests/field.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"d3558099134a0f152c6ec9d02d64c74dddd89e57","firstParent":"24630c75fc0169122b64cdc3421fcce6f1de9ac2","prs":[1],"ahead":5,"paths":["index.html","sw.js","tests/field.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"}
         ],
-        "prFileCoverage": 256,
-        "mergeGroupCoverage": 226,
-        "mergePRCoverage": 234,
+        "prFileCoverage": 257,
+        "mergeGroupCoverage": 227,
+        "mergePRCoverage": 235,
         "registerPathCoverage": 121,
         "scopeCounts": {
-          "control/test/docs": 17,
+          "control/test/docs": 18,
           "app": 91,
           "app+register": 34,
           "register": 84
         },
-        "mappedPRs": 48,
-        "unmappedHistoricalPRs": 188,
+        "mappedPRs": 59,
+        "unmappedHistoricalPRs": 178,
         "semanticDispositionComplete": false,
-        "scope": "All 256 paginated PR file lists, 226 distinct exact first-parent merge scopes, all 234 merged PRs. Register path ancestry links include intermediate/reconciled commits and are not exact net record change or proof of a distinct arrival. Candidate gate markers are locators only, not actual log review or a release conclusion. Only inventoried stable handoff rows count in H; unmapped historical scope is explicitly unknown until semantic review. Closed-unmerged retains earlier disposition/preservation links."
+        "scope": "All 257 paginated PR file lists, 227 distinct exact first-parent merge scopes, all 235 merged PRs. Register path ancestry links are not exact net record change or distinct arrival proof. Candidate gate markers are locators, not actual log review or release conclusion. Only stable mapped handoff rows count in H. Mapping one scope does not certify every other change in a shared merge.",
+        "latestSemanticScreen": {
+          "prs": [
+            23,
+            24,
+            25,
+            35,
+            39,
+            41,
+            45,
+            47,
+            48,
+            49,
+            52,
+            54,
+            66,
+            69,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            88,
+            97,
+            104,
+            110,
+            111,
+            115,
+            121,
+            122,
+            125,
+            128,
+            133,
+            137,
+            138,
+            139,
+            140,
+            146,
+            147,
+            148,
+            149,
+            150,
+            153,
+            158,
+            159,
+            161,
+            164,
+            170,
+            171,
+            175,
+            181,
+            183,
+            185,
+            188,
+            190,
+            191,
+            194,
+            209,
+            212,
+            213,
+            214,
+            224,
+            225
+          ],
+          "mappedPRs": [
+            66,
+            77,
+            110,
+            111,
+            128,
+            138,
+            139,
+            188,
+            209,
+            225
+          ],
+          "stillUnresolvedPRs": [
+            23,
+            24,
+            25,
+            35,
+            39,
+            41,
+            45,
+            47,
+            48,
+            49,
+            52,
+            54,
+            69,
+            78,
+            79,
+            80,
+            81,
+            82,
+            88,
+            97,
+            104,
+            115,
+            121,
+            122,
+            125,
+            133,
+            137,
+            140,
+            146,
+            147,
+            148,
+            149,
+            150,
+            153,
+            158,
+            159,
+            161,
+            164,
+            170,
+            171,
+            175,
+            181,
+            183,
+            185,
+            190,
+            191,
+            194,
+            212,
+            213,
+            214,
+            224
+          ],
+          "scope": "Register-only scope screening: original PR/record/ledger and current app crosswalk. Unmapped screened items remain unknown, not discharged."
+        }
       }
     }
   }

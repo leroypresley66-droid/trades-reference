@@ -199,6 +199,21 @@ class InventoryTest(unittest.TestCase):
         mutate('malformed register bridge', lambda i:i['registerLineage']['malformedBridgeProofs'][0].update(validBefore='f'*40))
         mutate('merge register-path', lambda i:next(g for g in i['allPRDispositionReview']['mergeGroups'] if g['recordLineage'])['recordLineage'].clear())
 
+    def test_semantic_screen_does_not_convert_unmapped_scope_into_delivery(self):
+        doc = json.loads((Path(__file__).resolve().parents[1]/'knowledge/handoffs.json').read_text())
+        screen = doc['inventoryAudit']['historicalProofIndex']['allPRDispositionReview']['latestSemanticScreen']
+        tr.validate(doc)
+        # Omitting a screened unresolved PR or relabeling it mapped without a stable row is invalid.
+        n = screen['stillUnresolvedPRs'].pop()
+        with self.assertRaisesRegex(ValueError, 'invalid historical semantic-screen partition'):
+            tr.validate(doc)
+        screen['mappedPRs'].append(n)
+        with self.assertRaisesRegex(ValueError, 'invalid historical semantic-screen partition'):
+            tr.validate(doc)
+        screen['mappedPRs'].remove(n)
+        screen['stillUnresolvedPRs'].append(n)
+        tr.validate(doc)
+
     def test_unknown_flag_prevents_complete_inventory(self):
         doc = snapshot(item(), complete=True)
         doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True,
