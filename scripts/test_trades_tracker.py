@@ -214,6 +214,26 @@ class InventoryTest(unittest.TestCase):
         screen['stillUnresolvedPRs'].append(n)
         tr.validate(doc)
 
+    def test_owner_retirement_review_requires_archived_scope_and_approval(self):
+        doc = json.loads((Path(__file__).resolve().parents[1]/'knowledge/handoffs.json').read_text())
+        tr.validate(doc)
+        def mutate(pattern, change):
+            candidate = copy.deepcopy(doc)
+            review = candidate['inventoryAudit']['historicalProofIndex']['allPRDispositionReview']
+            change(review)
+            with self.assertRaisesRegex(ValueError, pattern):
+                tr.validate(candidate)
+        mutate('owner retirement archive proof', lambda v:v['historicalRetirementReview']['retirement'].update(preBlob='f'*40))
+        mutate('owner retirement archive proof', lambda v:v['historicalRetirementReview']['retirement'].update(ownerApproval='https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-1'))
+        mutate('retired record preservation', lambda v:v['historicalRetirementReview']['rows'][0].update(recordDigest='f'*64))
+        mutate('mixed retirement control preservation', lambda v:next(r for r in v['historicalRetirementReview']['rows'] if r['pr']==121)['controlScopes'].pop())
+        mutate('retired replacement proof', lambda v:next(r for r in v['historicalRetirementReview']['rows'] if r['pr']==93).update(replacementPR=25))
+        mutate('closed retirement preservation', lambda v:v['historicalRetirementReview']['closedOwnerRetired'][0].update(branchHead='f'*40))
+        mutate('unsupported historical PR disposition', lambda v:next(r for r in v['prs'] if r['disposition']=='historical-semantic-review-required').update(disposition='historical-owner-retirement-verified'))
+        mutate('retirement merge group scope mismatch', lambda v:next(g for g in v['mergeGroups'] if g.get('ownerRetiredPRScopes')).update(ownerRetiredPRScopes=[]))
+        mutate('historical retirement count mismatch', lambda v:v.update(historicalRetiredPRs=v['historicalRetiredPRs']+1))
+        mutate('invalid historical semantic-screen partition', lambda v:v['latestSemanticScreen']['retiredPRs'].pop())
+
     def test_unknown_flag_prevents_complete_inventory(self):
         doc = snapshot(item(), complete=True)
         doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True,

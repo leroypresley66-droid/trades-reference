@@ -333,6 +333,88 @@ def validate(doc):
                       'all-PR scope coverage mismatch')
                 row_ids = {r['id']: set(r['prs']) for r in doc['handoffs']}
                 by_pr = {r['pr']: r for r in pr_rows}
+                retirement_review = review.get('historicalRetirementReview')
+                retired_scopes, closed_verified = set(), set()
+                if retirement_review:
+                    retired = retirement_review['retirement']
+                    path = 'knowledge/fabrication.json'
+                    retirement_pr = retired['pr']
+                    retirement_head = retired['head']
+                    lineage_row = comparisons.get((path, retirement_head), {})
+                    removed = set(retired['removedIds'])
+                    removed_digests = {r['id']: r['digest'] for r in lineage_row.get('removed', [])}
+                    approval = retired['ownerApproval']
+                    approval_id = int(approval.rsplit('-', 1)[-1]) if proof(approval) else None
+                    check(sha(retirement_review['reviewedMain']) and retirement_review['scope'] and
+                          retirement_pr in merge_map and by_pr[retirement_pr]['head'] == retirement_head and
+                          retired['merge'] == merge_map[retirement_pr] and retired['base'] == lineage_row.get('parent') and
+                          retired['preBlob'] == lineage_row.get('parentBlob') and retired['postBlob'] == lineage_row.get('blob') and
+                          len(removed) == len(retired['removedIds']) and removed == set(removed_digests) and
+                          removed and not lineage_row.get('modified') and not lineage_row.get('added') and
+                          approval_id in comment_ids and retired['backlogEqual'] is True and retired['currentAppRetired'] is True and
+                          type(retired['survivingCount']) is int and retired['survivingCount'] > 0 and
+                          len(numbers(retired['prCI'])) == len(numbers(retired['pushCI'])) == 2 and
+                          len(numbers(retired['ciJobs'])) == 8 and retired['packageMatches'] > 0 and
+                          all(identities[(path, id)]['retirementProof']['pr'] == retirement_pr and
+                              identities[(path, id)]['retirementProof']['comment'] == approval_id for id in removed),
+                          'invalid historical owner retirement archive proof')
+                    retired_rows = retirement_review['rows']
+                    by_retired = {r['pr']: r for r in retired_rows}
+                    check(len(by_retired) == len(retired_rows), 'duplicate historical retirement scope')
+                    for n, r in by_retired.items():
+                        original = by_pr[n]
+                        check(r['head'] == original['head'] and r['base'] == original['base'] and
+                              r['merge'] == original['merge'] and sha(r['mergeBase']) and
+                              set(r['paths']) == set(original['paths']) and len(r['paths']) == len(original['paths']) and
+                              r['retiredIn'] == retirement_pr and r['retirementHead'] == retirement_head and
+                              r['approvalComment'] == approval_id and not original['explicitHandoffIds'],
+                              'invalid historical retirement scope locator')
+                        if 'recordId' in r:
+                            id = r['recordId']
+                            check(id in removed and r['recordDigest'] == removed_digests[id] and
+                                  all(sha(r[k]) for k in ('baseBlob','headBlob')) and
+                                  r['preRetirementBlob'] == retired['preBlob'] and r['postRetirementBlob'] == retired['postBlob'] and
+                                  r['added'] == [id] and not r['modified'] and not r['removed'] and
+                                  r['archivedRecordEqual'] is True and r['backlogEqual'] is True,
+                                  'invalid historical retired record preservation')
+                            other = set(r['paths']) - {path}
+                            scopes = r.get('controlScopes', [])
+                            check({q['path'] for q in scopes} == other and len(scopes) == len(other) and
+                                  (not other or r.get('controlDisposition')) and
+                                  all(sha(q['headBlob']) and sha(q['currentBlob']) and
+                                      q['presentNow'] >= 0 and q['addedNonblank'] == q['presentNow'] + len(q['historicalOnlyLines']) and
+                                      numbers(q['referencedPRs']) <= pr_nums for q in scopes),
+                                  'invalid mixed retirement control preservation')
+                        else:
+                            check(r.get('appScope') and r.get('retiredControls') and
+                                  'index.html' in r['paths'] and path not in r['paths'],
+                                  'invalid historical retired app scope')
+                        if n in merge_map:
+                            retired_scopes.add(n)
+                        else:
+                            replacement = by_retired.get(r.get('replacementPR'), {})
+                            check(n in closed_nums and replacement.get('pr') in merge_map and
+                                  r.get('recordId') == replacement.get('recordId') and
+                                  r.get('headBlob') == replacement.get('headBlob') and
+                                  by_pr[n].get('priorDisposition') == 'superseded',
+                                  'invalid historical retired replacement proof')
+                            closed_verified.add(n)
+                    prior_closed = {r['pr']: r for r in audit['closedUnmerged']}
+                    for r in retirement_review['closedOwnerRetired']:
+                        n = r['pr']; id = r['recordId']
+                        check(n in closed_nums and n not in closed_verified and n not in by_retired and
+                              prior_closed[n]['disposition'] == r['priorDisposition'] == 'owner-retired' and
+                              r['head'] == by_pr[n]['head'] == r['branchHead'] and r['branch'] and
+                              all(sha(r[k]) for k in ('mergeBase','baseBlob','headBlob','currentMain')) and
+                              r['currentMain'] == retirement_review['reviewedMain'] and
+                              re.fullmatch('[a-f0-9]{64}',r['recordDigest']) and r['approvalComment'] == approval_id and
+                              r['uniquePaths'] == [path] and r['added'] == [id] and not r['removed'] and not r['modified'] and
+                              r['backlogEqual'] is True and id not in removed and id not in row_ids,
+                              'invalid historical closed retirement preservation')
+                        closed_verified.add(n)
+                    check(len(retired_scopes) == review['historicalRetiredPRs'] and
+                          len(closed_verified) == review['historicalClosedPreservationVerified'],
+                          'historical retirement count mismatch')
                 for r in pr_rows:
                     n = r['pr']
                     expected_status = 'merged' if n in merge_map else 'closed-unmerged' if n in closed_nums else 'open'
@@ -344,6 +426,12 @@ def validate(doc):
                           len(r['explicitHandoffIds']) == len(expected_ids), 'invalid all-PR scope or handoff link')
                     if expected_status == 'closed-unmerged':
                         check(r.get('priorDisposition') and proof(r.get('priorProof')), 'missing closed-PR preservation locator')
+                    expected_disposition = ('mapped-existing-scope' if expected_ids else
+                        'historical-owner-retirement-verified' if n in retired_scopes else
+                        'historical-closed-preservation-verified' if n in closed_verified else
+                        'historical-semantic-review-required' if expected_status == 'merged' else
+                        'prior-closed-preservation-review' if expected_status == 'closed-unmerged' else 'open-unmapped')
+                    check(r['disposition'] == expected_disposition, 'unsupported historical PR disposition')
                 seen_merges, seen_prs = set(), set()
                 scope_counts = Counter()
                 register_paths = 0
@@ -356,6 +444,8 @@ def validate(doc):
                           len(set(g['paths'])) == len(g['paths']) and
                           set(g['explicitHandoffIds']) == mapped_ids and len(g['explicitHandoffIds']) == len(mapped_ids),
                           'invalid unique merge scope or map')
+                    check(numbers(g.get('ownerRetiredPRScopes', [])) == g_prs & retired_scopes,
+                          'historical retirement merge group scope mismatch')
                     seen_merges.add(merge); seen_prs.update(g_prs)
                     scope_counts[g['scope']] += 1
                     links = g['recordLineage']
@@ -388,8 +478,10 @@ def validate(doc):
                     screened = numbers(screen['prs'])
                     mapped_screen = numbers(screen['mappedPRs'])
                     unresolved_screen = numbers(screen['stillUnresolvedPRs'])
-                    check(screened <= set(merge_map) and mapped_screen | unresolved_screen == screened and
-                          not mapped_screen & unresolved_screen and screen['scope'] and
+                    retired_screen = numbers(screen.get('retiredPRs', []))
+                    check(screened <= set(merge_map) and mapped_screen | unresolved_screen | retired_screen == screened and
+                          not mapped_screen & unresolved_screen and not mapped_screen & retired_screen and
+                          not unresolved_screen & retired_screen and retired_screen <= retired_scopes and screen['scope'] and
                           all(by_pr[n]['explicitHandoffIds'] and by_pr[n]['disposition'] == 'mapped-existing-scope'
                               for n in mapped_screen) and
                           all(not by_pr[n]['explicitHandoffIds'] and
