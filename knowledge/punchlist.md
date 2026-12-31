@@ -1,15 +1,15 @@
 # Trades Reference Assistant master punch list
 
 <!-- P8-002b current begin -->
-## P8-002b · Reviewed snapshot 2026-12-31T13:06:14-06:00 · RECOVERY
+## P8-002b · Reviewed snapshot 2026-12-31T14:14:58-06:00 · RECOVERY
 
 Open PRs 1 · unresolved ≥52 · PR deficit 0 · handoff deficit ≥48 · target 0–4 each.
 
 Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
 
-Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; flagged-record reviews/holds: 7; ledger-only: 1; historical consumer reviews/holds: 27. Indexed 561 ledger comments, 273 branches and 258 PRs. Full #20 pagination 561, 273 branches and 258 PRs; 236/236 merge SHAs in 1038 pinned ancestry. All 258 PR file lists, 228 first-parent comparisons; 121 register-path scopes. 195 exact merge text locators, 41 recovered push locator PRs (34 groups/68 jobs); 47 structured events/51 IDs. 326/330 register comparisons, four direct malformed lineage gaps. 120 record identities, 113 current; seven owner-approved #208 removals preserved. Nine historical merged PR scopes now dispositioned as previously owner-retired (six exact archived-record scopes, three retired app consumers); seven closed preservation proofs (one exact #93→#97 alias, six owner-retired unique record branches). 169 merged PR scopes still lack explicit handoff disposition; other control/app scopes and prior closures remain under review. 14 repo-backed pending + 3 register holds + 7 flagged + 1 ledger-only + 27 historical residuals = H floor 52. No newly counted release or retirement. Exact H, A7/R7, eligibility, daily net rate and ETA remain unknown.
+Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; flagged-record reviews/holds: 7; ledger-only: 1; historical consumer reviews/holds: 27. Indexed 564 ledger comments, 273 branches and 259 PRs. Full #20 pagination 564, 273 branches and 259 PRs; 237/237 merge SHAs in 1040 pinned ancestry. All 259 PR file lists, 229 first-parent comparisons; 121 register-path scopes. 196 exact merge text locators, 41 recovered push locator PRs (34 groups/68 jobs); 48 structured events/51 IDs and 0 parse errors; legacy unaligned tags are not individual transitions. 326/330 register comparisons, four direct malformed lineage gaps. 120 record identities, 113 current; seven owner-approved #208 removals preserved. Nine historical merged PR scopes previously owner-retired and seven closed preservation proofs retained. 169 merged PR scopes still lack explicit handoff disposition; other control/app scopes and prior closures remain under review. 14 repo-backed pending + 3 register holds + 7 flagged + 1 ledger-only + 27 historical residuals = H floor 52. #261 publication gate verified, tracker remains unresolved; owner target 6/day, stretch 8, six independent retainments unchanged. No new counted release or retirement. Exact H, A7/R7, eligibility, daily net rate and ETA remain unknown.
 
-**Recovery only.** No new intake until verified zero backlog and owner confirmation. Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.
+**Recovery only.** No new intake until verified zero backlog and owner confirmation. 6 verified net discharges/day is the target, stretch 8/day; neither is guaranteed. An exact completion forecast requires complete inventory and measured net discharges.
 
 | Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |
 |---|---:|---:|---:|---:|---:|---:|

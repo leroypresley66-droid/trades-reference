@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 CHICAGO = ZoneInfo('America/Chicago')
 ISSUE = 'https://api.github.com/repos/leroypresley66-droid/trades-reference/issues/20'
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = 2
+VERSION = 3
 STAMP = re.compile(r'\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)')
 EVENT = re.compile(r'^[ \t]*(?:<!--[ \t]*)?TRADES-EVENT-v1\b[ \t]*(.*?)[ \t]*(?:-->)?[ \t]*\r?$', re.M)
 FIELDS = ('mode', 'allocation', 'id', 'state', 'head', 'owner', 'next')
@@ -69,15 +69,37 @@ def compact(event):
     # Emit only public operational fields. Never echo comment bodies or
     # unrestricted nested event content, including malformed JSON.
     out = {k: event[k][:256] for k in FIELDS if isinstance(event.get(k), str)}
-    for field in ('handoff_ids', 'states'):
-        if field in event:
-            vals = event[field]
-            if not isinstance(vals, list) or not all(isinstance(v, str) and len(v) <= 256 for v in vals):
-                raise ValueError('invalid event list')
-            out[field] = vals
+    # Legacy lists contain evidence tags for the group, not necessarily one
+    # per ID. Preserve them as reported; never infer alignment or a discharge.
+    # Newer ledger entries use camelCase IDs with an explicitly keyed state map.
+    def strings(vals):
+        return isinstance(vals, list) and all(isinstance(v, str) and 0 < len(v) <= 256 for v in vals)
+
+    if 'handoffIds' in event:
+        if 'handoff_ids' in event or 'id' in event:
+            raise ValueError('ambiguous event IDs')
+        vals = event['handoffIds']
+        states = event.get('states')
+        if (not strings(vals) or not vals or len(vals) != len(set(vals)) or
+                not isinstance(states, dict) or set(states) != set(vals) or
+                not strings(list(states.values()))):
+            raise ValueError('invalid keyed event states')
+        out['handoff_ids'] = vals
+        out['states_by_id'] = {key: states[key] for key in vals}
+    else:
+        for field in ('handoff_ids', 'states'):
+            if field in event:
+                vals = event[field]
+                if not strings(vals) or (field == 'handoff_ids' and len(vals) != len(set(vals))):
+                    raise ValueError('invalid event list')
+                out[field] = vals
     for field in ('next_action', 'policy'):
         if isinstance(event.get(field), str):
             out[field] = event[field][:256]
+    if isinstance(event.get('nextAction'), str):
+        if 'next_action' in out and out['next_action'] != event['nextAction'][:256]:
+            raise ValueError('ambiguous next action')
+        out['next_action'] = event['nextAction'][:256]
     if not out:
         raise ValueError('event summary missing')
     return out
@@ -97,9 +119,13 @@ def normalize(comment):
         try:
             event = json.loads(raw)
             if isinstance(event, dict) and 'items' in event:
-                if not isinstance(event['items'], list) or not event['items']:
+                if (not isinstance(event['items'], list) or not event['items'] or
+                        any(k in event for k in ('id', 'handoff_ids', 'handoffIds', 'states'))):
                     raise ValueError('invalid batch')
                 batch = [compact(item) for item in event['items']]
+                ids = [item.get('id') for item in batch]
+                if not all(isinstance(key, str) and key for key in ids) or len(ids) != len(set(ids)):
+                    raise ValueError('invalid batch identity')
                 summary = {k: event[k][:256] for k in ('mode', 'allocation')
                            if isinstance(event.get(k), str)}
                 summary['items'] = batch

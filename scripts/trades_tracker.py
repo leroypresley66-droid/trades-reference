@@ -120,6 +120,18 @@ def validate(doc):
         pending = {r['id'] for r in doc['handoffs'] if r['state'] not in ('live', 'obsolete')}
         check(not doc['inventoryComplete'] or audit['historicalLedgerReviewComplete'] is True,
               'historical ledger gap cannot be certified complete')
+        policy = audit.get('measuredRecovery', {})
+        if 'stretchTarget' in policy:
+            target, stretch = policy.get('dailyTarget'), policy['stretchTarget']
+            check(type(target) is int and type(stretch) is int and 0 < target <= stretch and
+                  proof(policy.get('targetProof')), 'invalid reviewed recovery target')
+        retained = audit.get('ownerRetentionPolicy')
+        if retained:
+            ids_to_keep = retained['ids']
+            check(isinstance(ids_to_keep, list) and len(ids_to_keep) == len(set(ids_to_keep)) and
+                  ids_to_keep and all(any(r['id'] == key and r['state'] != 'obsolete' for r in doc['handoffs'])
+                                       for key in ids_to_keep) and proof(retained.get('proof')) and retained.get('scope'),
+                  'owner-retained scope missing or retired')
         if audit['repositoryBackedInventoryComplete']:
             check(numbers(audit['openPullRequests']) == opened, 'audit PR mismatch')
             branch_rows = audit['branchOnly']
@@ -210,6 +222,35 @@ def validate(doc):
             unmatched = {row[0] for row in comments if not row[1]}
             reviewed = numbers([row['comment'] for row in index['noAutomaticPRCandidateReviewed']])
             check(unmatched == reviewed, 'unmatched comment review gap')
+            structured = index.get('structuredLedgerEvents', {})
+            if 'eventCount' in structured:
+                events = structured['events']
+                invalid = numbers(structured['invalidEventComments'])
+                seen_ids = set()
+                for event in events:
+                    keys, states = event['ids'], event['states']
+                    encoding = event['stateEncoding']
+                    check(event['comment'] in comment_ids and isinstance(keys, list) and
+                          len(keys) == len(set(keys)) == len(states) and set(keys) <= ids and
+                          all(v is None or isinstance(v, str) and v for v in states) and
+                          encoding in ('single','items','keyed','group-tags','policy'),
+                          'invalid structured event identity')
+                    if encoding == 'group-tags':
+                        tags = event.get('reportedGroupStates')
+                        check(all(v is None for v in states) and isinstance(tags, list) and
+                              all(isinstance(v, str) and v for v in tags),
+                              'unaligned group tags cannot be individual states')
+                    elif encoding == 'keyed':
+                        check(bool(keys) and all(isinstance(v, str) and v for v in states),
+                              'keyed state map incomplete')
+                    elif encoding == 'policy':
+                        check(not keys, 'policy cannot invent stable IDs')
+                    seen_ids.update(keys)
+                check(len(events) == structured['eventCount'] and
+                      len({e['comment'] for e in events}) == structured['commentCount'] and
+                      sorted(seen_ids) == structured['canonicalIds'] and invalid <= comment_ids and
+                      (not doc['inventoryComplete'] or not invalid),
+                      'structured event coverage mismatch')
             merged = index['mergedPRs']
             check(len(numbers([r['pr'] for r in merged])) == audit['mergedPullRequests'], 'merged PR coverage mismatch')
             check(all(sha(r['merge']) and r['inMain'] is True and set(r['exactLedgerComments']) <= comment_ids for r in merged),
@@ -597,8 +638,15 @@ def panels(doc):
                    f"Indexed {audit['commentsFetched']} ledger comments, {audit['branchesFetched']} branches "
                    f"and {audit['pullRequestsFetched']} PRs. {audit['coverageGap']}"]
     if doc.get('recoveryOnly'):
+        measured = (audit or {}).get('measuredRecovery', {})
+        target, stretch = measured.get('dailyTarget'), measured.get('stretchTarget')
+        goal = ''
+        if type(target) is int and target > 0:
+            goal = f'{target} verified net discharges/day is the target'
+            goal += f', stretch {stretch}/day' if type(stretch) is int and stretch >= target else ''
+            goal += '; neither is guaranteed. '
         common += ['', '**Recovery only.** No new intake until verified zero backlog and owner confirmation. '
-                   'Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.']
+                   + goal + 'An exact completion forecast requires complete inventory and measured net discharges.']
     stats = ['| Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |',
              '|---|---:|---:|---:|---:|---:|---:|']
     for scope, row in data['scopes'].items():

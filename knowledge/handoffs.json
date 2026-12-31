@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-31T13:06:14-06:00",
-  "main": "a9242bbad099b8305ee05b85f5f968ba3d1c76f7",
+  "asOf": "2026-12-31T14:14:58-06:00",
+  "main": "d1d4e13a42814b9260b1a0e8b797878df34e21fa",
   "inventoryComplete": false,
   "openPRs": [
     237
@@ -458,22 +458,23 @@
         257,
         258,
         259,
-        260
+        260,
+        261
       ],
       "state": "review",
       "arrivedAt": "2026-12-30T03:03:02Z",
-      "next": "Continue semantic review of remaining historical arrivals and dispositions, gate/consumer/hold proofs; #260 publication verified, tracker itself remains unresolved. Owner-approved HVAC retirement scopes reconciled separately, no new discharge.",
+      "next": "Continue historical semantic review of remaining 169 PR scopes, four malformed lineage gaps and all consumer/hold proofs; #261 full publication gate verified, central inventory remains incomplete.",
       "path": "knowledge/handoffs.json",
-      "head": "43f7c4b42de1dc6b835c7998cdc2baa306ebe87b",
-      "parent": "3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370",
-      "blob": "c0d5eda9320c148550f4ecbeb84a6649edd12005",
+      "head": "53ce113eb096e016c668c7b4075a6bd74d549bc1",
+      "parent": "a9242bbad099b8305ee05b85f5f968ba3d1c76f7",
+      "blob": "e076137d9ce4471d4f59b75659f54f861b6e0f62",
       "originalEvidence": {
         "head": "71baa94f1cc5607d3e397bf0b9b597bd56a6a8ef",
         "parent": "f7e512f8fe3aec362ca772e7e9ab56e9ad236f9d",
         "blob": "938aa8cc57f0bd6e717c02b84780864a38787c0a"
       },
       "reviewProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8243248615",
-      "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8262576720",
+      "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/actions/runs/53026084604",
       "publicationHistory": [
         {
           "pr": 254,
@@ -504,6 +505,12 @@
           "head": "20aa295006e2be2441e9e429bd2909205e63d197",
           "blob": "187b9a7c8af66b744dc9d5e8c4a19a453369e83f",
           "proof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8259492975"
+        },
+        {
+          "pr": 260,
+          "head": "43f7c4b42de1dc6b835c7998cdc2baa306ebe87b",
+          "blob": "c0d5eda9320c148550f4ecbeb84a6649edd12005",
+          "proof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8262576720"
         }
       ]
     },
@@ -1679,10 +1686,10 @@
     "repositoryBackedInventoryComplete": true,
     "repositoryBackedPending": 14,
     "historicalLedgerReviewComplete": false,
-    "commentsFetched": 561,
+    "commentsFetched": 564,
     "branchesFetched": 273,
-    "pullRequestsFetched": 258,
-    "mergedPullRequests": 236,
+    "pullRequestsFetched": 259,
+    "mergedPullRequests": 237,
     "closedUnmergedPullRequests": 21,
     "openPullRequests": [
       237
@@ -1954,23 +1961,25 @@
       "shared-wps-pqr-library-20261229": "shared-wps-pqr-library"
     },
     "policyProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8239028324",
-    "lastLedgerComment": 8262576720,
-    "coverageGap": "Full #20 pagination 561, 273 branches and 258 PRs; 236/236 merge SHAs in 1038 pinned ancestry. All 258 PR file lists, 228 first-parent comparisons; 121 register-path scopes. 195 exact merge text locators, 41 recovered push locator PRs (34 groups/68 jobs); 47 structured events/51 IDs. 326/330 register comparisons, four direct malformed lineage gaps. 120 record identities, 113 current; seven owner-approved #208 removals preserved. Nine historical merged PR scopes now dispositioned as previously owner-retired (six exact archived-record scopes, three retired app consumers); seven closed preservation proofs (one exact #93→#97 alias, six owner-retired unique record branches). 169 merged PR scopes still lack explicit handoff disposition; other control/app scopes and prior closures remain under review. 14 repo-backed pending + 3 register holds + 7 flagged + 1 ledger-only + 27 historical residuals = H floor 52. No newly counted release or retirement. Exact H, A7/R7, eligibility, daily net rate and ETA remain unknown.",
+    "lastLedgerComment": 8264056943,
+    "coverageGap": "Full #20 pagination 564, 273 branches and 259 PRs; 237/237 merge SHAs in 1040 pinned ancestry. All 259 PR file lists, 229 first-parent comparisons; 121 register-path scopes. 196 exact merge text locators, 41 recovered push locator PRs (34 groups/68 jobs); 48 structured events/51 IDs and 0 parse errors; legacy unaligned tags are not individual transitions. 326/330 register comparisons, four direct malformed lineage gaps. 120 record identities, 113 current; seven owner-approved #208 removals preserved. Nine historical merged PR scopes previously owner-retired and seven closed preservation proofs retained. 169 merged PR scopes still lack explicit handoff disposition; other control/app scopes and prior closures remain under review. 14 repo-backed pending + 3 register holds + 7 flagged + 1 ledger-only + 27 historical residuals = H floor 52. #261 publication gate verified, tracker remains unresolved; owner target 6/day, stretch 8, six independent retainments unchanged. No new counted release or retirement. Exact H, A7/R7, eligibility, daily net rate and ETA remain unknown.",
     "measuredRecovery": {
       "since": "2026-12-30T18:14:00-06:00",
       "discharges": 3,
       "netNew": 0,
       "completeDailyRate": null,
-      "dailyTarget": 4,
+      "dailyTarget": 6,
       "dischargeProofs": [
         "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8240134278",
         "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8242601137",
         "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8251791296"
-      ]
+      ],
+      "stretchTarget": 8,
+      "targetProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8263215304"
     },
-    "mainHistoryCount": 1038,
-    "mergedCommitsInMainHistory": 236,
-    "mainHistoryHead": "a9242bbad099b8305ee05b85f5f968ba3d1c76f7",
+    "mainHistoryCount": 1040,
+    "mergedCommitsInMainHistory": 237,
+    "mainHistoryHead": "d1d4e13a42814b9260b1a0e8b797878df34e21fa",
     "mainRegisterBacklog": [
       {
         "id": "P6-api1104-fulltext",
@@ -2444,9 +2453,9 @@
     "mergedUnresolved": [
       {
         "id": "p8-002b-trades-pilot-20261229",
-        "pr": 260,
-        "merge": "a9242bbad099b8305ee05b85f5f968ba3d1c76f7",
-        "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8262576720"
+        "pr": 261,
+        "merge": "d1d4e13a42814b9260b1a0e8b797878df34e21fa",
+        "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/actions/runs/53026084604"
       }
     ],
     "registerStateFlagPending": 7,
@@ -3966,7 +3975,10 @@
         [8257982763,[237,258,259]],
         [8259492975,[237,258,259]],
         [8260711319,[237,259,260]],
-        [8262576720,[208,237,253,259,260]]
+        [8262576720,[208,237,253,259,260]],
+        [8263155630,[]],
+        [8263215304,[]],
+        [8264056943,[208,237,260,261]]
       ],
       "noAutomaticPRCandidateReviewed": [
         {"comment":7547898300,"disposition":"Release follow-up for existing #21, no new arrival; historical deployment verification not established in this comment."},
@@ -3974,7 +3986,9 @@
         {"comment":7549944567,"disposition":"Retrospective nonproductive run; no submitted artifact or new handoff."},
         {"comment":7588562297,"disposition":"Bare #54 and #56 references; existing merged work, no new arrival in this entry."},
         {"comment":8203051516,"disposition":"Owner direction only, no new technical run or handoff."},
-        {"comment":8239028324,"disposition":"Owner recovery policy only, no new technical handoff."}
+        {"comment":8239028324,"disposition":"Owner recovery policy only, no new technical handoff."},
+        {"comment":8263155630,"disposition":"Owner policy only: existing retention or target change; no technical arrival, discharge or new retirement."},
+        {"comment":8263215304,"disposition":"Owner policy only: existing retention or target change; no technical arrival, discharge or new retirement."}
       ],
       "mergedPRs": [
         {"pr":1,"merge":"d3558099134a0f152c6ec9d02d64c74dddd89e57","inMain":true,"exactLedgerComments":[],"exactControlFiles":["knowledge/punchlist.md"]},
@@ -4161,7 +4175,7 @@
         {"pr":205,"merge":"bea6eb92fb796338eac1a4ac6e3d085875af641b","inMain":true,"exactLedgerComments":[7901668927,7902241060,7904605743,7905595337,7907730273,7967832908],"exactControlFiles":["knowledge/punchlist.md","knowledge/release-queue.md"]},
         {"pr":206,"merge":"77ad7a4ee9eb0d455893d50d2e4bbc63b806b4e2","inMain":true,"exactLedgerComments":[7967783643,7967832908,7969549650,7971259276,7972862025,7974399857,7975876780,7977923206,8079712233],"exactControlFiles":["knowledge/punchlist.md","knowledge/release-queue.md"]},
         {"pr":207,"merge":"7f6ad7b720a40ba97a9564f6a83eb95e1e03b717","inMain":true,"exactLedgerComments":[8002287799,8003732000,8005212152,8007005069,8008787721,8010602932,8012346466,8014027819,8015588580,8017150406,8019188678],"exactControlFiles":["knowledge/punchlist.md","knowledge/release-queue.md"]},
-        {"pr":208,"merge":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","inMain":true,"exactLedgerComments":[7926797456,7927086235,7928254253,7929557194,7931036025,7932648366,7933900568,7935436703,7955772821,8262576720],"exactControlFiles":["knowledge/punchlist.md","knowledge/release-queue.md"]},
+        {"pr":208,"merge":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","inMain":true,"exactLedgerComments":[7926797456,7927086235,7928254253,7929557194,7931036025,7932648366,7933900568,7935436703,7955772821,8262576720,8264056943],"exactControlFiles":["knowledge/punchlist.md","knowledge/release-queue.md"]},
         {"pr":209,"merge":"fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244","inMain":true,"exactLedgerComments":[7935436703,7936730172],"exactControlFiles":["knowledge/punchlist.md","knowledge/release-queue.md"]},
         {"pr":210,"merge":"cc9549fc1926b2a3c6eaf456cc1a8fc49f72c3ca","inMain":true,"exactLedgerComments":[7977923206,7979166000],"exactControlFiles":["knowledge/punchlist.md","knowledge/release-queue.md"]},
         {"pr":211,"merge":"a17352d8c432449fdf1db30b47a9c6453b396273","inMain":true,"exactLedgerComments":[8042741990,8043521866,8044915652,8046399882,8047821330,8048945415,8050289410,8051571574,8052950759,8054752886,8104521333,8256604066],"exactControlFiles":["knowledge/punchlist.md","knowledge/release-queue.md"]},
@@ -4212,7 +4226,8 @@
         {"pr":257,"merge":"02d74728773d9569864751108257af2cc8909b1e","inMain":true,"exactLedgerComments":[8253933695,8255006098,8256604066],"exactControlFiles":[]},
         {"pr":258,"merge":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","inMain":true,"exactLedgerComments":[8256604066,8257982763,8259492975],"exactControlFiles":[]},
         {"pr":259,"merge":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","inMain":true,"exactLedgerComments":[8259492975,8260711319,8262576720],"exactControlFiles":[]},
-        {"pr":260,"merge":"a9242bbad099b8305ee05b85f5f968ba3d1c76f7","inMain":true,"exactLedgerComments":[8262576720],"exactControlFiles":[]}
+        {"pr":260,"merge":"a9242bbad099b8305ee05b85f5f968ba3d1c76f7","inMain":true,"exactLedgerComments":[8262576720,8264056943],"exactControlFiles":[]},
+        {"pr":261,"merge":"d1d4e13a42814b9260b1a0e8b797878df34e21fa","inMain":true,"exactLedgerComments":[8264056943],"exactControlFiles":[]}
       ],
       "missingExactMergeLocator": [
         4,
@@ -4408,53 +4423,54 @@
       },
       "structuredLedgerEvents": {
         "events": [
-          {"comment":8208110432,"ids":["p8-002b-trades-pilot-20261229"],"states":["staged"],"policy":null,"head":"71baa94f1cc5607d3e397bf0b9b597bd56a6a8ef"},
-          {"comment":8209038017,"ids":["asme-b313-2020-reader-errata-integrity-20261229"],"states":["live"],"policy":null,"head":"c961dc4ccf56fe372dee2ff163b056c19e621af5"},
-          {"comment":8210405936,"ids":["hobart-pipemaster70-e7010-p1-smaw-210420","esab-atomarc7018-125-smaw-20161026-web-additional-diameters","hyundai-s9016g-e9016g-smaw-catalog202602"],"states":["live","live","live"],"policy":null,"head":null},
-          {"comment":8211368692,"ids":["flange-nps4-class150-300-opposed-hole-bcd"],"states":["live"],"policy":null,"head":"a90f178fd8b8b6a791d7ed31ec7a2f211f40c69b"},
-          {"comment":8214186357,"ids":["linked-welding-records"],"states":["live"],"policy":null,"head":"73291fe8d211ab6e850b6f21f0061ec7c16695e5"},
-          {"comment":8214419660,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["staged"],"policy":null,"head":"af8ea146d0a9aa85f4dc7cc4679a444703feaff0"},
-          {"comment":8217084256,"ids":["lincoln-superglaze5356-family-web-reinspection-20261229","hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["live","staged"],"policy":null,"head":null},
-          {"comment":8217446390,"ids":["asme-section-i-p4b-legacy-mechanical-screen-20261230"],"states":["staged"],"policy":null,"head":"475f4dbe05fcc9ca16b7e64bedaa03879835ce4c"},
-          {"comment":8218903892,"ids":["nr233-072-cert22330-8-scope-20261230"],"states":["staged"],"policy":null,"head":"5d520bb48e2cff5cd759d914cb785847a13f9197"},
-          {"comment":8220294914,"ids":["iowa-im566-2423-aluminum-wps-intake-20261229"],"states":["staged"],"policy":null,"head":"e91900c51e850d8fd798c58cc7dc29b96e257088"},
-          {"comment":8221714883,"ids":["mi-b401-ps-036-b17-nipple-segment-rev0"],"states":["staged"],"policy":null,"head":"756b4096214e34ad7269dee5fb801b192bc5258c"},
-          {"comment":8223426794,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["staged"],"policy":null,"head":"c6aa4f0924b4c19ccabb91a2e9d1ab32c612763b"},
-          {"comment":8224586680,"ids":["field-access-20261230"],"states":["review"],"policy":null,"head":"006e63f17f7984b261ff92901a4256dcb8865ee7"},
-          {"comment":8226851401,"ids":["washington-alloy-usa6010-3-32-dcep-flat-201010-web"],"states":["staged"],"policy":null,"head":"093a72d6d6825bc9fa2ae84667b7ae43feae87df"},
-          {"comment":8227033612,"ids":["field-access-20261230"],"states":["ci-running"],"policy":null,"head":"eb0e311b48e5452ad0185be70e8588d08027a384"},
-          {"comment":8228632113,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["ci-running"],"policy":null,"head":"83d6a789942e51c151ca22ff7163de29ca393546"},
-          {"comment":8230418293,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["merged"],"policy":null,"head":"83d6a789942e51c151ca22ff7163de29ca393546"},
-          {"comment":8231640978,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["live"],"policy":null,"head":"83d6a789942e51c151ca22ff7163de29ca393546"},
-          {"comment":8232351348,"ids":["osha-api650-atmospheric-tank-edition-screen-20261225"],"states":["ci-running"],"policy":null,"head":"f4c7cdbc15c7144fd617e7c7339416dd99bd15ee"},
-          {"comment":8232351348,"ids":["fhwa-fp24-bridge-weld-code-edition-routing-20261227"],"states":["ci-running"],"policy":null,"head":"2a7f239913c0aac7150e336143b74914dbe6ae03"},
-          {"comment":8232351348,"ids":["field-access-20261230"],"states":["ci-running"],"policy":null,"head":"b9495c1854697e26f5223cbf20429462d10b7d7d"},
-          {"comment":8233197009,"ids":["washington-alloy-usa6010-3-32-dcep-flat-201010-web"],"states":["analysis-reviewed"],"policy":null,"head":"093a72d6d6825bc9fa2ae84667b7ae43feae87df"},
-          {"comment":8234626721,"ids":["lincoln-outershield71elite-045-fcawg-c110-20251203"],"states":["staged"],"policy":null,"head":"dde892b758e0218b0e465847d58a3593cac45c75"},
-          {"comment":8235989777,"ids":["ok-oubcc-ifgc-2024-adoption-20261230"],"states":[["source-verified","submitted","staged","not-integrated","not-live"]],"policy":null,"head":"7c30268d6eb6ab8fdf546308248eaece66e360f7"},
-          {"comment":8237492161,"ids":["miller-xmt350-mpa-singlephase-duty-20261230"],"states":[["source-verified","submitted","staged","not-integrated","not-live"]],"policy":null,"head":"88247b6fce49fb4b4ae49e52732b7fdd6b7e3d6f"},
-          {"comment":8238695568,"ids":["linked-welding-records","shared-wps-pqr-library"],"states":[["source-preserved","preflight-tested","staged","held-for-fresh-main","not-live"],["source-preserved","preflight-tested","staged","held-for-fresh-main","not-live"]],"policy":null,"head":"ddd982875faf00007d52320c380198472593bb1a"},
-          {"comment":8239028324,"ids":[],"states":[],"policy":"owner-20261230","head":null},
-          {"comment":8239114516,"ids":["field-access-20261230"],"states":["merged"],"policy":null,"head":"b9495c1854697e26f5223cbf20429462d10b7d7d"},
-          {"comment":8239114516,"ids":["osha-api650-atmospheric-tank-edition-screen-20261225"],"states":["ci-running"],"policy":null,"head":"2103b0827fe9673ee8d3f8c55d902055bfccdfa4"},
-          {"comment":8240134278,"ids":["field-access-20261230"],"states":["live"],"policy":null,"head":"b9495c1854697e26f5223cbf20429462d10b7d7d"},
-          {"comment":8241699899,"ids":["osha-api650-atmospheric-tank-edition-screen-20261225"],"states":["merged-not-fully-verified"],"policy":null,"head":"2103b0827fe9673ee8d3f8c55d902055bfccdfa4"},
-          {"comment":8242601137,"ids":["osha-api650-atmospheric-tank-edition-screen-20261225"],"states":["live-evidence"],"policy":null,"head":"2103b0827fe9673ee8d3f8c55d902055bfccdfa4"},
-          {"comment":8243248615,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":null,"head":"d72d0d364afc57bd9980b04b466aae3ca7637717"},
-          {"comment":8244665278,"ids":["p8-002b-trades-pilot-20261229"],"states":["merged-not-fully-verified"],"policy":null,"head":"685e765d4457febfa3d2a7799df22f7547429af9"},
-          {"comment":8244981696,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":null,"head":"685e765d4457febfa3d2a7799df22f7547429af9"},
-          {"comment":8247390553,"ids":["p8-002b-trades-pilot-20261229"],"states":["ci"],"policy":null,"head":"6d0ab60242e6785585babda821f14af96cbc9ed4"},
-          {"comment":8248837229,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":null,"head":"6d0ab60242e6785585babda821f14af96cbc9ed4"},
-          {"comment":8249632382,"ids":["kobelco-frontiarc711-2022-045-deposition"],"states":["ci"],"policy":null,"head":"6e6f34d89aeddee1518fd31c28483d029b8f33d5"},
-          {"comment":8251791296,"ids":["kobelco-frontiarc711-2022-045-deposition"],"states":["live"],"policy":null,"head":"c6410e8a4349dd288860159e934cc749254e8b1c"},
-          {"comment":8252457714,"ids":["p8-002b-trades-pilot-20261229"],"states":["ci"],"policy":null,"head":"204a058b03680bf9960592ae5af93ffa0208118c"},
-          {"comment":8253933695,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":null,"head":"204a058b03680bf9960592ae5af93ffa0208118c"},
-          {"comment":8255006098,"ids":["p8-002b-trades-pilot-20261229","cfr192241-weld-inspection","esab-ds7100ultra-ca-co2-deposition","lincoln-l59-045-c25-short-c110-202310","lincoln-ultracore71a85-045-allposition-c3126-202408","hobart-fabshield21b-045-fcaws-20260424","lincoln-fleetweld-5p-e6010-smaw-c110-202310","ck-form116-202312-332-ac-tungsten-balance","lincoln-l56-960-332-saw-cert-20250227","hobart-sdx-s2si-em12k-125-saw-20240205","P4-F-08-stock-kerf-length-balance-20261214","lincoln-860-l61-saw-pair-20250604"],"states":["ci","review","review","review","review","review","review","review","review","review","review","blocked"],"policy":"OWNER_OVERRIDE_2026-12-30","head":"171e0b6341788cb41110d98738c37013a3bb6bcf"},
-          {"comment":8256604066,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":"OWNER_OVERRIDE_2026-12-30","head":"171e0b6341788cb41110d98738c37013a3bb6bcf"},
-          {"comment":8257982763,"ids":["p8-002b-trades-pilot-20261229","esab-ds7100ultra-2016-1over16-gas-ranges","esab-warrior-500i-cccv-us-gmaw-duty-20240911","cfr192229-gas-pipeline-two-continuity-checks","asme-b31-9-2014-chilled-water-hydro-boundary","hobart-swx120-sdx-s2si-em12k-flux-handling-20240205","eaton-ph20-nps4-water-filled-support-load-201910","fnal-d0-en461-wps-01-01-03-63-pqr1-1992","bray-30-31-nps4-disc-fit-201903","lincoln-bluemax309lsi-035-shortcircuit-c61012-202004","kobelco-mxa100-12mm-position-current-202306","asme-b313-butt-weld-evidence-chain","mi-b401-ps-036-b16-dimension-conflict-rev0","lincoln-fleetweld180-e6011-smaw-c110-202310"],"states":["ci","review","review","review","review","blocked","blocked","blocked","review","review","review","review","blocked","review"],"policy":"2026-12-30","head":"20aa295006e2be2441e9e429bd2909205e63d197"},
-          {"comment":8259492975,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":"2026-12-30","head":"20aa295006e2be2441e9e429bd2909205e63d197"},
-          {"comment":8260711319,"ids":["p8-002b-trades-pilot-20261229","asme-section-i-p4a-boundary-evidence-2023","mdot-d15-field-welding-plan-0395-202602","phmsa-195230-onshore-crack-disposition","uscg-steam-outlet-pressure-basis-2025","mi-b401-ps-036-b12-spool-bom-rev0"],"states":["review","review","review","review","review","blocked"],"policy":"2026-12-30","head":"43f7c4b42de1dc6b835c7998cdc2baa306ebe87b"},
-          {"comment":8262576720,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"policy":"2026-12-30","head":"43f7c4b42de1dc6b835c7998cdc2baa306ebe87b"}
+          {"comment":8208110432,"ids":["p8-002b-trades-pilot-20261229"],"states":["staged"],"stateEncoding":"single","policy":null,"head":"71baa94f1cc5607d3e397bf0b9b597bd56a6a8ef"},
+          {"comment":8209038017,"ids":["asme-b313-2020-reader-errata-integrity-20261229"],"states":["live"],"stateEncoding":"single","policy":null,"head":"c961dc4ccf56fe372dee2ff163b056c19e621af5"},
+          {"comment":8210405936,"ids":["hobart-pipemaster70-e7010-p1-smaw-210420","esab-atomarc7018-125-smaw-20161026-web-additional-diameters","hyundai-s9016g-e9016g-smaw-catalog202602"],"states":["live","live","live"],"stateEncoding":"items","policy":null,"head":null},
+          {"comment":8211368692,"ids":["flange-nps4-class150-300-opposed-hole-bcd"],"states":["live"],"stateEncoding":"single","policy":null,"head":"a90f178fd8b8b6a791d7ed31ec7a2f211f40c69b"},
+          {"comment":8214186357,"ids":["linked-welding-records"],"states":["live"],"stateEncoding":"single","policy":null,"head":"73291fe8d211ab6e850b6f21f0061ec7c16695e5"},
+          {"comment":8214419660,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["staged"],"stateEncoding":"single","policy":null,"head":"af8ea146d0a9aa85f4dc7cc4679a444703feaff0"},
+          {"comment":8217084256,"ids":["lincoln-superglaze5356-family-web-reinspection-20261229","hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["live","staged"],"stateEncoding":"items","policy":null,"head":null},
+          {"comment":8217446390,"ids":["asme-section-i-p4b-legacy-mechanical-screen-20261230"],"states":["staged"],"stateEncoding":"single","policy":null,"head":"475f4dbe05fcc9ca16b7e64bedaa03879835ce4c"},
+          {"comment":8218903892,"ids":["nr233-072-cert22330-8-scope-20261230"],"states":["staged"],"stateEncoding":"single","policy":null,"head":"5d520bb48e2cff5cd759d914cb785847a13f9197"},
+          {"comment":8220294914,"ids":["iowa-im566-2423-aluminum-wps-intake-20261229"],"states":["staged"],"stateEncoding":"single","policy":null,"head":"e91900c51e850d8fd798c58cc7dc29b96e257088"},
+          {"comment":8221714883,"ids":["mi-b401-ps-036-b17-nipple-segment-rev0"],"states":["staged"],"stateEncoding":"single","policy":null,"head":"756b4096214e34ad7269dee5fb801b192bc5258c"},
+          {"comment":8223426794,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["staged"],"stateEncoding":"single","policy":null,"head":"c6aa4f0924b4c19ccabb91a2e9d1ab32c612763b"},
+          {"comment":8224586680,"ids":["field-access-20261230"],"states":["review"],"stateEncoding":"single","policy":null,"head":"006e63f17f7984b261ff92901a4256dcb8865ee7"},
+          {"comment":8226851401,"ids":["washington-alloy-usa6010-3-32-dcep-flat-201010-web"],"states":["staged"],"stateEncoding":"single","policy":null,"head":"093a72d6d6825bc9fa2ae84667b7ae43feae87df"},
+          {"comment":8227033612,"ids":["field-access-20261230"],"states":["ci-running"],"stateEncoding":"single","policy":null,"head":"eb0e311b48e5452ad0185be70e8588d08027a384"},
+          {"comment":8228632113,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["ci-running"],"stateEncoding":"single","policy":null,"head":"83d6a789942e51c151ca22ff7163de29ca393546"},
+          {"comment":8230418293,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["merged"],"stateEncoding":"single","policy":null,"head":"83d6a789942e51c151ca22ff7163de29ca393546"},
+          {"comment":8231640978,"ids":["hyundai-s900sp-a2-4mm-x70-tandem-rev03"],"states":["live"],"stateEncoding":"single","policy":null,"head":"83d6a789942e51c151ca22ff7163de29ca393546"},
+          {"comment":8232351348,"ids":["osha-api650-atmospheric-tank-edition-screen-20261225"],"states":["ci-running"],"stateEncoding":"single","policy":null,"head":"f4c7cdbc15c7144fd617e7c7339416dd99bd15ee"},
+          {"comment":8232351348,"ids":["fhwa-fp24-bridge-weld-code-edition-routing-20261227"],"states":["ci-running"],"stateEncoding":"single","policy":null,"head":"2a7f239913c0aac7150e336143b74914dbe6ae03"},
+          {"comment":8232351348,"ids":["field-access-20261230"],"states":["ci-running"],"stateEncoding":"single","policy":null,"head":"b9495c1854697e26f5223cbf20429462d10b7d7d"},
+          {"comment":8233197009,"ids":["washington-alloy-usa6010-3-32-dcep-flat-201010-web"],"states":["analysis-reviewed"],"stateEncoding":"single","policy":null,"head":"093a72d6d6825bc9fa2ae84667b7ae43feae87df"},
+          {"comment":8234626721,"ids":["lincoln-outershield71elite-045-fcawg-c110-20251203"],"states":["staged"],"stateEncoding":"single","policy":null,"head":"dde892b758e0218b0e465847d58a3593cac45c75"},
+          {"comment":8235989777,"ids":["ok-oubcc-ifgc-2024-adoption-20261230"],"states":[null],"stateEncoding":"group-tags","policy":null,"head":"7c30268d6eb6ab8fdf546308248eaece66e360f7","reportedGroupStates":["source-verified","submitted","staged","not-integrated","not-live"]},
+          {"comment":8237492161,"ids":["miller-xmt350-mpa-singlephase-duty-20261230"],"states":[null],"stateEncoding":"group-tags","policy":null,"head":"88247b6fce49fb4b4ae49e52732b7fdd6b7e3d6f","reportedGroupStates":["source-verified","submitted","staged","not-integrated","not-live"]},
+          {"comment":8238695568,"ids":["linked-welding-records","shared-wps-pqr-library"],"states":[null,null],"stateEncoding":"group-tags","policy":null,"head":"ddd982875faf00007d52320c380198472593bb1a","reportedGroupStates":["source-preserved","preflight-tested","staged","held-for-fresh-main","not-live"]},
+          {"comment":8239028324,"ids":[],"states":[],"stateEncoding":"policy","policy":"owner-20261230","head":null},
+          {"comment":8239114516,"ids":["field-access-20261230"],"states":["merged"],"stateEncoding":"single","policy":null,"head":"b9495c1854697e26f5223cbf20429462d10b7d7d"},
+          {"comment":8239114516,"ids":["osha-api650-atmospheric-tank-edition-screen-20261225"],"states":["ci-running"],"stateEncoding":"single","policy":null,"head":"2103b0827fe9673ee8d3f8c55d902055bfccdfa4"},
+          {"comment":8240134278,"ids":["field-access-20261230"],"states":["live"],"stateEncoding":"single","policy":null,"head":"b9495c1854697e26f5223cbf20429462d10b7d7d"},
+          {"comment":8241699899,"ids":["osha-api650-atmospheric-tank-edition-screen-20261225"],"states":["merged-not-fully-verified"],"stateEncoding":"single","policy":null,"head":"2103b0827fe9673ee8d3f8c55d902055bfccdfa4"},
+          {"comment":8242601137,"ids":["osha-api650-atmospheric-tank-edition-screen-20261225"],"states":["live-evidence"],"stateEncoding":"single","policy":null,"head":"2103b0827fe9673ee8d3f8c55d902055bfccdfa4"},
+          {"comment":8243248615,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"stateEncoding":"single","policy":null,"head":"d72d0d364afc57bd9980b04b466aae3ca7637717"},
+          {"comment":8244665278,"ids":["p8-002b-trades-pilot-20261229"],"states":["merged-not-fully-verified"],"stateEncoding":"single","policy":null,"head":"685e765d4457febfa3d2a7799df22f7547429af9"},
+          {"comment":8244981696,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"stateEncoding":"single","policy":null,"head":"685e765d4457febfa3d2a7799df22f7547429af9"},
+          {"comment":8247390553,"ids":["p8-002b-trades-pilot-20261229"],"states":["ci"],"stateEncoding":"single","policy":null,"head":"6d0ab60242e6785585babda821f14af96cbc9ed4"},
+          {"comment":8248837229,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"stateEncoding":"single","policy":null,"head":"6d0ab60242e6785585babda821f14af96cbc9ed4"},
+          {"comment":8249632382,"ids":["kobelco-frontiarc711-2022-045-deposition"],"states":["ci"],"stateEncoding":"single","policy":null,"head":"6e6f34d89aeddee1518fd31c28483d029b8f33d5"},
+          {"comment":8251791296,"ids":["kobelco-frontiarc711-2022-045-deposition"],"states":["live"],"stateEncoding":"single","policy":null,"head":"c6410e8a4349dd288860159e934cc749254e8b1c"},
+          {"comment":8252457714,"ids":["p8-002b-trades-pilot-20261229"],"states":["ci"],"stateEncoding":"single","policy":null,"head":"204a058b03680bf9960592ae5af93ffa0208118c"},
+          {"comment":8253933695,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"stateEncoding":"single","policy":null,"head":"204a058b03680bf9960592ae5af93ffa0208118c"},
+          {"comment":8255006098,"ids":["p8-002b-trades-pilot-20261229","cfr192241-weld-inspection","esab-ds7100ultra-ca-co2-deposition","lincoln-l59-045-c25-short-c110-202310","lincoln-ultracore71a85-045-allposition-c3126-202408","hobart-fabshield21b-045-fcaws-20260424","lincoln-fleetweld-5p-e6010-smaw-c110-202310","ck-form116-202312-332-ac-tungsten-balance","lincoln-l56-960-332-saw-cert-20250227","hobart-sdx-s2si-em12k-125-saw-20240205","P4-F-08-stock-kerf-length-balance-20261214","lincoln-860-l61-saw-pair-20250604"],"states":["ci","review","review","review","review","review","review","review","review","review","review","blocked"],"stateEncoding":"items","policy":"OWNER_OVERRIDE_2026-12-30","head":"171e0b6341788cb41110d98738c37013a3bb6bcf"},
+          {"comment":8256604066,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"stateEncoding":"single","policy":"OWNER_OVERRIDE_2026-12-30","head":"171e0b6341788cb41110d98738c37013a3bb6bcf"},
+          {"comment":8257982763,"ids":["p8-002b-trades-pilot-20261229","esab-ds7100ultra-2016-1over16-gas-ranges","esab-warrior-500i-cccv-us-gmaw-duty-20240911","cfr192229-gas-pipeline-two-continuity-checks","asme-b31-9-2014-chilled-water-hydro-boundary","hobart-swx120-sdx-s2si-em12k-flux-handling-20240205","eaton-ph20-nps4-water-filled-support-load-201910","fnal-d0-en461-wps-01-01-03-63-pqr1-1992","bray-30-31-nps4-disc-fit-201903","lincoln-bluemax309lsi-035-shortcircuit-c61012-202004","kobelco-mxa100-12mm-position-current-202306","asme-b313-butt-weld-evidence-chain","mi-b401-ps-036-b16-dimension-conflict-rev0","lincoln-fleetweld180-e6011-smaw-c110-202310"],"states":["ci","review","review","review","review","blocked","blocked","blocked","review","review","review","review","blocked","review"],"stateEncoding":"items","policy":"2026-12-30","head":"20aa295006e2be2441e9e429bd2909205e63d197"},
+          {"comment":8259492975,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"stateEncoding":"items","policy":"2026-12-30","head":"20aa295006e2be2441e9e429bd2909205e63d197"},
+          {"comment":8260711319,"ids":["p8-002b-trades-pilot-20261229","asme-section-i-p4a-boundary-evidence-2023","mdot-d15-field-welding-plan-0395-202602","phmsa-195230-onshore-crack-disposition","uscg-steam-outlet-pressure-basis-2025","mi-b401-ps-036-b12-spool-bom-rev0"],"states":["review","review","review","review","review","blocked"],"stateEncoding":"items","policy":"2026-12-30","head":"43f7c4b42de1dc6b835c7998cdc2baa306ebe87b"},
+          {"comment":8262576720,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"stateEncoding":"items","policy":"2026-12-30","head":"43f7c4b42de1dc6b835c7998cdc2baa306ebe87b"},
+          {"comment":8264056943,"ids":["p8-002b-trades-pilot-20261229"],"states":["review"],"stateEncoding":"keyed","policy":null,"head":"53ce113eb096e016c668c7b4075a6bd74d549bc1"}
         ],
         "canonicalIds": [
           "P4-F-08-stock-kerf-length-balance-20261214",
@@ -4509,8 +4525,10 @@
           "uscg-steam-outlet-pressure-basis-2025",
           "washington-alloy-usa6010-3-32-dcep-flat-201010-web"
         ],
-        "commentCount": 44,
-        "scope": "Actual one-line events; no inferred arrivals or releases."
+        "commentCount": 45,
+        "eventCount": 48,
+        "invalidEventComments": [],
+        "scope": "Full 564-comment normalization, including keyed camelCase IDs; legacy group tags preserve original evidence without inferred per-ID state. Actual events are not arrivals, releases or qualification proof."
       },
       "registerLineage": {
         "pathCommitCount": 330,
@@ -5253,7 +5271,8 @@
           {"pr":257,"title":"P8-002b: reconcile historical push proofs and verified #256 discharge","head":"204a058b03680bf9960592ae5af93ffa0208118c","base":"7e285741d43596c3f71908bc109b9bcf48b04d7d","merge":"02d74728773d9569864751108257af2cc8909b1e","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"},
           {"pr":258,"title":"P8-002b recovery: reconcile historical register lineage and pending consumers","head":"171e0b6341788cb41110d98738c37013a3bb6bcf","base":"02d74728773d9569864751108257af2cc8909b1e","merge":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"},
           {"pr":259,"title":"P8-002b recovery: full PR scope index and historical pending dispositions","head":"20aa295006e2be2441e9e429bd2909205e63d197","base":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","merge":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"},
-          {"pr":260,"title":"P8-002b recovery: reconcile existing historical consumer scopes and PR aliases","head":"43f7c4b42de1dc6b835c7998cdc2baa306ebe87b","base":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","merge":"a9242bbad099b8305ee05b85f5f968ba3d1c76f7","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"}
+          {"pr":260,"title":"P8-002b recovery: reconcile existing historical consumer scopes and PR aliases","head":"43f7c4b42de1dc6b835c7998cdc2baa306ebe87b","base":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","merge":"a9242bbad099b8305ee05b85f5f968ba3d1c76f7","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"},
+          {"pr":261,"title":"P8-002b recovery: reconcile preserved historical HVAC retirement scopes","head":"53ce113eb096e016c668c7b4075a6bd74d549bc1","base":"a9242bbad099b8305ee05b85f5f968ba3d1c76f7","merge":"d1d4e13a42814b9260b1a0e8b797878df34e21fa","status":"merged","paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"disposition":"mapped-existing-scope"}
         ],
         "mergeGroups": [
           {"merge":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","firstParent":"871f6a8a3dfd8fa92dfe03d98a81d1d59b2a72aa","prs":[259],"ahead":2,"paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"ledgerGateCandidates":[{"comment":8259492975,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8260711319,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8262576720,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
@@ -5306,7 +5325,7 @@
           {"merge":"a17352d8c432449fdf1db30b47a9c6453b396273","firstParent":"b474c76883ebb4383ffb849d46a2ab6824bacf55","prs":[211],"ahead":3,"paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","sw.js","tests/7018xlm-settings.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8042741990,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8043521866,"markers":["push","deployed","offline"]},{"comment":8044915652,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8046399882,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8047821330,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8048945415,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8050289410,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8051571574,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8052950759,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8054752886,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8104521333,"markers":["pull-request","push","offline","hold-or-pending"]},{"comment":8256604066,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"cc9549fc1926b2a3c6eaf456cc1a8fc49f72c3ca","firstParent":"77ad7a4ee9eb0d455893d50d2e4bbc63b806b4e2","prs":[210],"ahead":3,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"9a05944b59b0b2722bf2f8f23c8cd84087fb53e9","status":"comparison","added":[],"modified":["asme-b313-butt-weld-evidence-chain"],"removed":[]}]}],"explicitHandoffIds":["asme-b313-butt-weld-evidence-chain"],"ledgerGateCandidates":[{"comment":7977923206,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":7979166000,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
           {"merge":"fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244","firstParent":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","prs":[209],"ahead":1,"paths":["knowledge/codes.json","knowledge/punchlist.md","knowledge/release-queue.md"],"scope":"register","recordLineage":[{"path":"knowledge/codes.json","ancestryChanges":[{"commit":"fa9aeded50f46aa0ed8b85a4d11f4ef7fbfad244","status":"comparison","added":[],"modified":["asme-section-i-p4a-boundary-evidence-2023"],"removed":[]}]}],"explicitHandoffIds":["asme-section-i-p4a-boundary-evidence-2023"],"ledgerGateCandidates":[{"comment":7935436703,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7936730172,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
-          {"merge":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","firstParent":"6ed0254a3c2842bd6efb7ff1f9ac0da449081460","prs":[208],"ahead":2,"paths":["README.md","active-job.js","circuit-head.js","index.html","job-folders.js","knowledge/fabrication.json","knowledge/operations.md","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/research-sources.md","resume-task.js","scripts/reference-evidence.cjs","scripts/validate-reference.cjs","sw.js","tests/active-job.spec.cjs","tests/circuit-head.spec.cjs","tests/field.spec.cjs","tests/tool-directory.spec.cjs"],"scope":"app+register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"2c50a62e1ae9d11ad23ae14ac1474625d25b648d","status":"comparison","added":[],"modified":[],"removed":["P5-001-hydronic-sensible-heat-rate","P5-M-05-actual-id-flow-velocity","P5-M-06-darcy-straight-pipe-head","P5-M-06-parallel-branch-common-head","P5-M-11-condensate-flash-mass-fraction","P5-M-12-cooling-tower-range-approach","caleffi-142261a-setting-cv-component-head-2023"]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7926797456,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7927086235,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":7928254253,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":7929557194,"markers":["deployed","offline","hold-or-pending"]},{"comment":7931036025,"markers":["deployed","offline","hold-or-pending"]},{"comment":7932648366,"markers":["deployed","offline","hold-or-pending"]},{"comment":7933900568,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7935436703,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7955772821,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8262576720,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
+          {"merge":"9dc67063f8a80425e90d8bd6baedb57baf1aa230","firstParent":"6ed0254a3c2842bd6efb7ff1f9ac0da449081460","prs":[208],"ahead":2,"paths":["README.md","active-job.js","circuit-head.js","index.html","job-folders.js","knowledge/fabrication.json","knowledge/operations.md","knowledge/punchlist.md","knowledge/release-queue.md","knowledge/research-sources.md","resume-task.js","scripts/reference-evidence.cjs","scripts/validate-reference.cjs","sw.js","tests/active-job.spec.cjs","tests/circuit-head.spec.cjs","tests/field.spec.cjs","tests/tool-directory.spec.cjs"],"scope":"app+register","recordLineage":[{"path":"knowledge/fabrication.json","ancestryChanges":[{"commit":"2c50a62e1ae9d11ad23ae14ac1474625d25b648d","status":"comparison","added":[],"modified":[],"removed":["P5-001-hydronic-sensible-heat-rate","P5-M-05-actual-id-flow-velocity","P5-M-06-darcy-straight-pipe-head","P5-M-06-parallel-branch-common-head","P5-M-11-condensate-flash-mass-fraction","P5-M-12-cooling-tower-range-approach","caleffi-142261a-setting-cv-component-head-2023"]}]}],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7926797456,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7927086235,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":7928254253,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":7929557194,"markers":["deployed","offline","hold-or-pending"]},{"comment":7931036025,"markers":["deployed","offline","hold-or-pending"]},{"comment":7932648366,"markers":["deployed","offline","hold-or-pending"]},{"comment":7933900568,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7935436703,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7955772821,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8262576720,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8264056943,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"7f6ad7b720a40ba97a9564f6a83eb95e1e03b717","firstParent":"b6d7d0987855324261d4695c540ad1c5e27815b8","prs":[207],"ahead":5,"paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","sw.js","tests/pipemaster-settings.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":8002287799,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8003732000,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8005212152,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8007005069,"markers":["pull-request","offline","hold-or-pending"]},{"comment":8008787721,"markers":["pull-request","deployed","offline","hold-or-pending"]},{"comment":8010602932,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8012346466,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8014027819,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8015588580,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8017150406,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8019188678,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"77ad7a4ee9eb0d455893d50d2e4bbc63b806b4e2","firstParent":"6074cfcc0b42f9488cde543e4c45079bc2305d86","prs":[206],"ahead":5,"paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","sw.js","tests/consumable-index.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7967783643,"markers":["pull-request","offline","hold-or-pending"]},{"comment":7967832908,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":7969549650,"markers":["offline","hold-or-pending"]},{"comment":7971259276,"markers":["deployed","offline","hold-or-pending"]},{"comment":7972862025,"markers":["deployed","offline","hold-or-pending"]},{"comment":7974399857,"markers":["deployed","offline","hold-or-pending"]},{"comment":7975876780,"markers":["deployed","offline","hold-or-pending"]},{"comment":7977923206,"markers":["push","deployed","offline","hold-or-pending"]},{"comment":8079712233,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"bea6eb92fb796338eac1a4ac6e3d085875af641b","firstParent":"42d8407942cfbc496eaeaf8bce7a84c1a8f6966c","prs":[205],"ahead":4,"paths":["consumable-index.js","index.html","knowledge/punchlist.md","knowledge/release-queue.md","sw.js","tests/consumable-index.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[{"comment":7901668927,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7902241060,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7904605743,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7905595337,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7907730273,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":7967832908,"markers":["push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
@@ -5483,22 +5502,23 @@
           {"merge":"1d950c3294208661c49e5f4cd68f21301abdce04","firstParent":"132fb226bd84c53ab2ac307085e0f5fe634eb869","prs":[3],"ahead":4,"paths":[".github/workflows/reference-validation.yml","scripts/validate-reference.cjs"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"149ee0fc55b9d1f26e238c519b24a680fb5d3dc3","firstParent":"8651359dd21d566fa84f1ac3c2b266b55b0958e1","prs":[2],"ahead":5,"paths":["index.html","knowledge/punchlist.md","sw.js","tests/field.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
           {"merge":"d3558099134a0f152c6ec9d02d64c74dddd89e57","firstParent":"24630c75fc0169122b64cdc3421fcce6f1de9ac2","prs":[1],"ahead":5,"paths":["index.html","sw.js","tests/field.spec.cjs"],"scope":"app","recordLineage":[],"explicitHandoffIds":[],"ledgerGateCandidates":[],"recoveredPushLocator":false,"disposition":"historical-semantic-review-required"},
-          {"merge":"a9242bbad099b8305ee05b85f5f968ba3d1c76f7","firstParent":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","prs":[260],"ahead":2,"paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"ledgerGateCandidates":[{"comment":8262576720,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"}
+          {"merge":"a9242bbad099b8305ee05b85f5f968ba3d1c76f7","firstParent":"3e6bf3a30ac0a11742d6e1e808f88eb9cd2f3370","prs":[260],"ahead":2,"paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"ledgerGateCandidates":[{"comment":8262576720,"markers":["pull-request","push","deployed","offline","hold-or-pending"]},{"comment":8264056943,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"},
+          {"merge":"d1d4e13a42814b9260b1a0e8b797878df34e21fa","firstParent":"a9242bbad099b8305ee05b85f5f968ba3d1c76f7","prs":[261],"ahead":2,"paths":["knowledge/handoffs.json","knowledge/punchlist.md","knowledge/release-queue.md","scripts/test_trades_tracker.py","scripts/trades_tracker.py"],"scope":"control/test/docs","recordLineage":[],"explicitHandoffIds":["p8-002b-trades-pilot-20261229"],"ledgerGateCandidates":[{"comment":8264056943,"markers":["pull-request","push","deployed","offline","hold-or-pending"]}],"recoveredPushLocator":false,"disposition":"mapped-scope-states-not-mutated"}
         ],
-        "prFileCoverage": 258,
-        "mergeGroupCoverage": 228,
-        "mergePRCoverage": 236,
+        "prFileCoverage": 259,
+        "mergeGroupCoverage": 229,
+        "mergePRCoverage": 237,
         "registerPathCoverage": 121,
         "scopeCounts": {
-          "control/test/docs": 19,
+          "control/test/docs": 20,
           "app": 91,
           "app+register": 34,
           "register": 84
         },
-        "mappedPRs": 60,
+        "mappedPRs": 61,
         "unmappedHistoricalPRs": 169,
         "semanticDispositionComplete": false,
-        "scope": "All 258 paginated PR file lists, 228 exact first-parent merge scopes, all 236 merged PRs. Register path ancestry is not exact net change/arrival proof. Nine retired PR scopes and seven previously closed preservation dispositions are supported by owner approval and exact historical files/heads, not field releases or new discharges. Shared scopes remain independent.",
+        "scope": "All 259 paginated PR file lists, 229 exact first-parent merge scopes, all 237 merged PRs. Register path ancestry is not exact net change/arrival proof. Nine retired PR scopes and seven previously closed preservation dispositions are supported by owner approval and exact historical files/heads, not field releases or new discharges. Shared scopes remain independent.",
         "latestSemanticScreen": {
           "prs": [
             23,
@@ -5712,6 +5732,41 @@
         "historicalRetiredPRs": 9,
         "historicalClosedPreservationVerified": 7
       }
+    },
+    "latestTrackerPublication": {
+      "pr": 261,
+      "head": "53ce113eb096e016c668c7b4075a6bd74d549bc1",
+      "merge": "d1d4e13a42814b9260b1a0e8b797878df34e21fa",
+      "publicationProof": "https://github.com/leroypresley66-droid/trades-reference/actions/runs/53026084604",
+      "referencePush": 53026084601,
+      "fieldPush": 53026084604,
+      "pages": 53026082510,
+      "referenceJob": 164190812581,
+      "desktopJob": 164190813436,
+      "androidJob": 164190812962,
+      "aggregateJob": 164200602692,
+      "referenceRecords": 113,
+      "validatorMutations": 35,
+      "desktopTests": 309,
+      "androidEmulationTests": 309,
+      "pythonTests": 81,
+      "deployedPaths": 48,
+      "deployedMatches": 48,
+      "deployedByteProof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8264056943",
+      "offlineProof": "https://github.com/leroypresley66-droid/trades-reference/actions/runs/53026084604",
+      "physicalDeviceTested": false
+    },
+    "ownerRetentionPolicy": {
+      "proof": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8263155630",
+      "ids": [
+        "asme-b31-9-2014-chilled-water-hydro-boundary",
+        "nyc-fgc2022-gas-distribution-test-evidence-20261229",
+        "ok-oubcc-ifgc-2024-adoption-20261230",
+        "nph-300-insulated-pipe-shield-hanger-datum-20260611",
+        "eaton-ph20-nps4-water-filled-support-load-201910",
+        "bray-30-31-nps4-disc-fit-201903"
+      ],
+      "scope": "Existing Codes and fabrication only; no dedicated HVAC or P5-M reactivation; holds retained."
     }
   }
 }
