@@ -214,6 +214,25 @@ class InventoryTest(unittest.TestCase):
         screen['stillUnresolvedPRs'].append(n)
         tr.validate(doc)
 
+    def test_structured_event_coverage_and_owner_retention_fail_closed(self):
+        doc = json.loads((Path(__file__).resolve().parents[1]/'knowledge/handoffs.json').read_text())
+        tr.validate(doc)
+        def mutate(pattern, change):
+            candidate = copy.deepcopy(doc)
+            change(candidate['inventoryAudit'])
+            with self.assertRaisesRegex(ValueError, pattern):
+                tr.validate(candidate)
+        mutate('invalid structured event identity', lambda a:
+            a['historicalProofIndex']['structuredLedgerEvents']['events'][-1]['ids'].append('made-up'))
+        mutate('keyed state map incomplete', lambda a:
+            next(e for e in a['historicalProofIndex']['structuredLedgerEvents']['events'] if e['stateEncoding']=='keyed').update(states=[None]))
+        mutate('unaligned group tags', lambda a:next(e for e in
+            a['historicalProofIndex']['structuredLedgerEvents']['events'] if e['stateEncoding']=='group-tags').update(states=['live']))
+        mutate('structured event coverage mismatch', lambda a:
+            a['historicalProofIndex']['structuredLedgerEvents']['events'].pop())
+        mutate('invalid reviewed recovery target', lambda a:a['measuredRecovery'].update(stretchTarget=4))
+        mutate('owner-retained scope missing', lambda a:a['ownerRetentionPolicy']['ids'].append('missing'))
+
     def test_owner_retirement_review_requires_archived_scope_and_approval(self):
         doc = json.loads((Path(__file__).resolve().parents[1]/'knowledge/handoffs.json').read_text())
         tr.validate(doc)
@@ -415,6 +434,23 @@ class ReportTest(unittest.TestCase):
             tr.movement(snapshot(released()), snapshot(item()))
         with self.assertRaisesRegex(ValueError, 'out of order'):
             tr.movement(snapshot(), dict(snapshot(), asOf='2027-02-14T23:00:00Z'))
+
+    def test_recovery_target_is_read_from_reviewed_policy_not_hard_coded(self):
+        doc = snapshot(item(), complete=False)
+        doc['recoveryOnly'] = True
+        doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True,
+            repositoryBackedPending=1, historicalLedgerReviewComplete=False,
+            openPullRequests=[], branchOnly=[dict(branch='research/test', disposition='pending', id='one')],
+            closedUnmerged=[], closedUnmergedPullRequests=0,
+            commentsFetched=1, branchesFetched=1, pullRequestsFetched=0,
+            coverageGap='Historical completeness unknown.',
+            measuredRecovery=dict(dailyTarget=6, stretchTarget=8, targetProof=PROOF))
+        for panel in tr.panels(doc).values():
+            self.assertIn('6 verified net discharges/day is the target, stretch 8/day', panel)
+            self.assertIn('neither is guaranteed', panel)
+            self.assertNotIn('Four verified', panel)
+        doc['inventoryAudit']['measuredRecovery'] = {}
+        self.assertNotIn('discharges/day is the target', tr.panels(doc)['release-queue.md'])
 
     def test_panels_are_idempotent_and_preserve_history(self):
         doc = snapshot(item(title='X | Y\nZ'), released('old', title='Retired'), complete=False)

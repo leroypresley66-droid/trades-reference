@@ -52,6 +52,44 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(row['events'][0], {'handoff_ids':['old-live','shared'], 'states':['staged','not-live'], 'next_action':'reconcile'})
         self.assertNotIn('state', row['events'][0])
 
+    def test_keyed_event_preserves_state_identity_and_public_fields_only(self):
+        payload = {'mode':'RECOVERY', 'handoffIds':['two','one'],
+                   'states':{'one':'blocked','two':'review'}, 'nextAction':'verify',
+                   'publicationVerified':False, 'discharges':0, 'private':'ignored'}
+        body = 'TRADES-EVENT-v1 ' + json.dumps(payload)
+        row = ledger.normalize(comment(42, body))
+        self.assertEqual(row['invalidEvents'], 0)
+        self.assertEqual(row['events'], [{'mode':'RECOVERY',
+            'handoff_ids':['two','one'], 'states_by_id':{'two':'review','one':'blocked'},
+            'next_action':'verify'}])
+        self.assertNotIn('private', json.dumps(row))
+
+    def test_keyed_events_reject_ambiguous_or_incomplete_identity(self):
+        base = {'handoffIds':['one','two'], 'states':{'one':'review','two':'blocked'}}
+        variants = [
+            {'states':{'one':'review'}},
+            {'states':{'one':'review','two':'blocked','three':'live'}},
+            {'states':{'one':'review','two':None}},
+            {'handoffIds':['one','one']},
+            {'handoff_ids':['three']},
+            {'id':'three'},
+            {'states':['review','blocked']},
+            {'items':[{'id':'one','state':'review'}]},
+            {'next_action':'one','nextAction':'two'},
+        ]
+        for override in variants:
+            with self.subTest(override=override):
+                payload = {**base, **override}
+                row = ledger.normalize(comment(42, 'TRADES-EVENT-v1 ' + json.dumps(payload)))
+                self.assertEqual(row['invalidEvents'], 1)
+                self.assertEqual(row['events'], [])
+
+    def test_batch_missing_or_duplicate_id_fails_closed(self):
+        for items in ([{'state':'live'}], [{'id':'same'},{'id':'same','state':'review'}]):
+            row = ledger.normalize(comment(42, 'TRADES-EVENT-v1 ' + json.dumps({'items':items})))
+            self.assertEqual(row['invalidEvents'], 1)
+            self.assertEqual(row['events'], [])
+
     def test_compact_events_never_change_coverage_or_log_body(self):
         body = ('private\nTRADES-EVENT-v1 {"id":"p1","state":"live","data":"private"}\n'
                 '<!-- TRADES-EVENT-v1 {"mode":"RECOVERY","items":[{"id":"p2"}]} -->\n'
@@ -104,6 +142,14 @@ class CacheTest(unittest.TestCase):
         self.assertEqual(ledger.refresh(self.cache, full=True, get=self.get)[1], 'full')
         with self.assertRaises(ValueError):
             ledger.refresh(ledger.ROOT / 'cache', get=self.get)
+
+    def test_old_cache_schema_forces_full_refresh(self):
+        ledger.refresh(self.cache, get=self.get)
+        data = json.loads(self.cache.read_text())
+        data['version'] = ledger.VERSION - 1
+        self.cache.write_text(json.dumps(data))
+        self.assertEqual(ledger.refresh(self.cache, get=self.get)[1], 'full')
+        self.assertNotIn('since', self.pages[-1])
 
     def test_fails_closed_on_repeated_overlapping_pages(self):
         self.data[-1] = self.data[0]
