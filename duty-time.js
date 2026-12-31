@@ -46,8 +46,13 @@ function dutyCalculate() {
       }else if(estimate.exactOnly){
         line('No exact published point; interpolation held. Enter measured current for the duty schedule.');
         if(measured===null)return;
+      }else if(profile!=='field' && wireCharts[profile].adjustmentOnly && !estimate.range){
+        line('Calculated C25 voltage reference at '+input+' IPM: '+estimate.minV+'–'+estimate.maxV+' V (CO₂ table −2 V). C25 current is unverified. Enter measured current for duty.');
+        link(wireCharts[profile].source,wireChartLabel(wireCharts[profile]));
+        if(!estimate.comparable)line('Entered voltage is outside the reference at this wire feed.');
+        if(measured===null){line('No duty schedule without measured current.');return;}
       }else if(!estimate.amps){
-        line('The '+profileName()+' current data cover '+estimate.range.join('–')+' IPM. No current was estimated outside that range.');
+        line('The '+profileName()+(profile!=='field' && wireCharts[profile].adjustmentOnly?' voltage reference covers ':' current data cover ')+estimate.range.join('–')+' IPM. No current was estimated outside that range.');
         if(measured===null){if(d?.source)link(d.source,'Machine rating');return;}
       }else{
         if(measured===null)amps=estimate.amps;
