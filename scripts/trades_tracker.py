@@ -261,7 +261,8 @@ def validate(doc):
                       all(sha(r['commit']) and sha(r['blob']) for r in latest.values()),
                       'invalid latest register lineage')
                 comparisons = {(r['path'], r['commit']): r for r in lineage['comparisons']}
-                gaps = {(r['path'], r['commit']) for r in lineage['gaps']}
+                gap_rows = {(r['path'], r['commit']): r for r in lineage['gaps']}
+                gaps = set(gap_rows)
                 check(len(comparisons) == len(lineage['comparisons']) == lineage['completeComparisons'] and
                       len(gaps) == len(lineage['gaps']) and not gaps & comparisons.keys() and
                       len(comparisons) + len(gaps) == lineage['pathCommitCount'],
@@ -299,6 +300,91 @@ def validate(doc):
                           'historical consumer lineage mismatch')
                 check(not doc['inventoryComplete'] or (not gaps and lineage['semanticCoverageComplete']),
                       'incomplete register lineage cannot certify inventory')
+                bridge_keys = set()
+                for bridge in lineage.get('malformedBridgeProofs', []):
+                    path = bridge['path']
+                    broken = bridge['malformedCommit']
+                    restored = bridge['validRestored']
+                    key = (path, broken)
+                    end = (path, restored)
+                    check(key not in bridge_keys and key in gaps and end in gaps and
+                          all(sha(bridge[k]) for k in ('tree', 'malformedBlob', 'validBefore',
+                              'beforeBlob', 'restoredBlob')) and
+                          type(bridge['size']) is int and bridge['size'] > 0 and
+                          type(bridge['omittedBytesMarker']) is int and bridge['omittedBytesMarker'] > 0 and
+                          bridge['parseError'] and proof(bridge['proof']) and
+                          bridge['unchangedBacklog'] is True and
+                          gap_rows[key]['parent'] == bridge['validBefore'] and gap_rows[end]['parent'] == broken and
+                          len(set(bridge['addedIds'])) == len(bridge['addedIds']) and
+                          all((path, v) in identities for v in bridge['addedIds']) and
+                          not bridge['modifiedIds'] and not bridge['removedIds'],
+                          'invalid malformed register bridge proof')
+                    bridge_keys.add(key)
+            review = index.get('allPRDispositionReview')
+            if review:
+                check('registerLineage' in index, 'missing historical register lineage')
+                pr_rows = review['prs']
+                pr_nums = numbers([r['pr'] for r in pr_rows])
+                merge_map = {r['pr']: r['merge'] for r in merged}
+                closed_nums = {r['pr'] for r in audit['closedUnmerged']}
+                group_rows = review['mergeGroups']
+                check(len(pr_nums) == review['prFileCoverage'] == audit['pullRequestsFetched'] and
+                      pr_nums == set(merge_map) | closed_nums | opened,
+                      'all-PR scope coverage mismatch')
+                row_ids = {r['id']: set(r['prs']) for r in doc['handoffs']}
+                by_pr = {r['pr']: r for r in pr_rows}
+                for r in pr_rows:
+                    n = r['pr']
+                    expected_status = 'merged' if n in merge_map else 'closed-unmerged' if n in closed_nums else 'open'
+                    expected_ids = {k for k, linked_prs in row_ids.items() if n in linked_prs}
+                    check(sha(r['head']) and sha(r['base']) and r['title'] and r['status'] == expected_status and
+                          r['merge'] == merge_map.get(n) and r['paths'] and
+                          len(set(r['paths'])) == len(r['paths']) and all(isinstance(x, str) and x for x in r['paths']) and
+                          set(r['explicitHandoffIds']) == expected_ids and
+                          len(r['explicitHandoffIds']) == len(expected_ids), 'invalid all-PR scope or handoff link')
+                    if expected_status == 'closed-unmerged':
+                        check(r.get('priorDisposition') and proof(r.get('priorProof')), 'missing closed-PR preservation locator')
+                seen_merges, seen_prs = set(), set()
+                scope_counts = Counter()
+                register_paths = 0
+                for g in group_rows:
+                    merge, g_prs = g['merge'], numbers(g['prs'])
+                    mapped_ids = set().union(*(set(by_pr[n]['explicitHandoffIds']) for n in g_prs if n in by_pr))
+                    check(sha(merge) and sha(g['firstParent']) and merge not in seen_merges and
+                          g_prs and not seen_prs & g_prs and all(merge_map.get(n) == merge for n in g_prs) and
+                          type(g['ahead']) is int and g['ahead'] > 0 and g['paths'] and
+                          len(set(g['paths'])) == len(g['paths']) and
+                          set(g['explicitHandoffIds']) == mapped_ids and len(g['explicitHandoffIds']) == len(mapped_ids),
+                          'invalid unique merge scope or map')
+                    seen_merges.add(merge); seen_prs.update(g_prs)
+                    scope_counts[g['scope']] += 1
+                    links = g['recordLineage']
+                    check(len({r['path'] for r in links}) == len(links) and
+                          {r['path'] for r in links} == (set(g['paths']) & set(latest)), 'merge register-path coverage mismatch')
+                    for r in links:
+                        path = r['path']; changes = r['ancestryChanges']
+                        check(changes and len({c['commit'] for c in changes}) == len(changes), 'missing or duplicate lineage change')
+                        for c in changes:
+                            key = (path, c['commit'])
+                            if c['status'] == 'malformed-gap':
+                                check(key in gaps, 'unmapped malformed ancestry change')
+                            else:
+                                check(c['status'] == 'comparison' and key in comparisons and
+                                      all(c[k] == [v['id'] for v in comparisons[key][k]] for k in ('added','modified','removed')),
+                                      'merge register lineage locator mismatch')
+                    register_paths += len(links)
+                    gate_comments = [r['comment'] for r in g['ledgerGateCandidates']]
+                    exact_comments = set().union(*(set(r['exactLedgerComments']) for r in merged if r['pr'] in g_prs))
+                    check(len(set(gate_comments)) == len(gate_comments) and set(gate_comments) <= exact_comments,
+                          'invalid historical gate candidate locator')
+                check(seen_prs == set(merge_map) and len(seen_merges) == review['mergeGroupCoverage'] and
+                      len(seen_prs) == review['mergePRCoverage'] and register_paths == review['registerPathCoverage'] and
+                      dict(scope_counts) == review['scopeCounts'] and
+                      sum(bool(r['explicitHandoffIds']) for r in pr_rows) == review['mappedPRs'] and
+                      sum(r['disposition'] == 'historical-semantic-review-required' for r in pr_rows) == review['unmappedHistoricalPRs'],
+                      'historical scope count mismatch')
+                check(not doc['inventoryComplete'] or (review['semanticDispositionComplete'] is True and
+                      review['unmappedHistoricalPRs'] == 0), 'historical PR semantic disposition incomplete')
             check(audit['mergedCommitsInMainHistory'] == len(merged) and audit['mainHistoryHead'] == doc['main'],
                   'historical ancestry snapshot mismatch')
     check(type(doc.get('recoveryOnly', False)) is bool, 'invalid recovery lock')

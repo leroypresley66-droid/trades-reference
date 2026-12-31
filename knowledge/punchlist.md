@@ -1,26 +1,26 @@
 # Trades Reference Assistant master punch list
 
 <!-- P8-002b current begin -->
-## P8-002b · Reviewed snapshot 2026-12-31T07:10:35-06:00 · RECOVERY
+## P8-002b · Reviewed snapshot 2026-12-31T09:15:35-06:00 · RECOVERY
 
-Open PRs 1 · unresolved ≥34 · PR deficit 0 · handoff deficit ≥30 · target 0–4 each.
+Open PRs 1 · unresolved ≥47 · PR deficit 0 · handoff deficit ≥43 · target 0–4 each.
 
 Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
 
-Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; flagged-record reviews/holds: 7; ledger-only: 1; historical consumer reviews/holds: 9. Indexed 555 ledger comments, 273 branches and 255 PRs. Full ledger and branch/PR pagination indexed; 233/233 merge SHAs in 1032 pinned ancestry; 192 exact text locators, 41 recovered historical push locator PRs (34 paired-run groups, 68 historical jobs). All 41 structured events and 22 canonical IDs mapped. Four historical register path histories: 330 path-commit occurrences, 326 exact original/first-parent comparisons, 568 immutable reads attempted, 4 unavailable comparison occurrences. 120 distinct path+record IDs indexed, 113 present; 7 previously observed absent, with seven owner-approved #208 removals preserved in Git ancestry. Current record identity and locator proof do not establish unique arrivals/dispositions, source review, deployment/offline gates or complete legacy app/control scope. Two known flagged records now accounted from original commits; 14 repo-backed pending, 3 main-register holds, 7 flagged reviews/holds, 1 ledger-only and 9 historical explicitly pending consumers/holds = H floor 34. Exact H, weekly flow, eligibility and measured net rate/ETA remain unknown.
+Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; flagged-record reviews/holds: 7; ledger-only: 1; historical consumer reviews/holds: 22. Indexed 557 ledger comments, 273 branches and 256 PRs. Full #20 pagination 557, all 273 branches and 256 PRs; 234/234 merge SHAs in 1034 pinned ancestry. All 256 PR changed-file lists plus 226 distinct merge vs actual first-parent comparisons, 121 register-path scopes linked to existing record lineage (not exact net proof). 193 exact merge text locators, 41 recovered push locator PRs (34 groups/68 jobs). 43 structured events/33 IDs. 326/330 register path comparisons; 2 genuinely malformed blobs/4 direct gaps, both valid restoration endpoints mapped to already counted IDs. 120 distinct record identities, 113 current, seven owner-approved #208 removals preserved. 14 repo-backed pending + 3 register holds + 7 flagged + 1 ledger-only + 22 historical residuals = H floor 47. All 256 PR path scopes accounted; semantic unique arrivals/dispositions, actual late gate proof, residual consumer matching and unresolved old scope remain incomplete. Exact H, A7/R7, eligibility, measured net rate and ETA unknown.
 
 **Recovery only.** No new intake until verified zero backlog and owner confirmation. Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.
 
 | Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |
 |---|---:|---:|---:|---:|---:|---:|
-| all | 1 | ≥34 | 0 | 8 | 0 | 0 |
+| all | 1 | ≥47 | 0 | 12 | 0 | 0 |
 | b31 | 0 | ≥0 | 0 | 0 | 0 | 0 |
-| codes | 1 | ≥7 | 0 | 2 | 0 | 0 |
-| consumables | 0 | ≥16 | 0 | 5 | 0 | 0 |
+| codes | 1 | ≥9 | 0 | 2 | 0 | 0 |
+| consumables | 0 | ≥21 | 0 | 6 | 0 | 0 |
 | controls | 0 | ≥1 | 0 | 0 | 0 | 0 |
-| fabrication | 0 | ≥4 | 0 | 0 | 0 | 0 |
-| procedures | 0 | ≥2 | 0 | 0 | 0 | 0 |
-| settings | 0 | ≥4 | 0 | 1 | 0 | 0 |
+| fabrication | 0 | ≥7 | 0 | 2 | 0 | 0 |
+| procedures | 0 | ≥4 | 0 | 1 | 0 | 0 |
+| settings | 0 | ≥5 | 0 | 1 | 0 | 0 |
 
 State counts describe recorded evidence only. Missing readiness dates remain unknown. A reference release and a verified app capability are tracked separately. [Review next actions](release-queue.md).
 <!-- P8-002b current end -->
