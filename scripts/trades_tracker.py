@@ -128,10 +128,20 @@ def validate(doc):
             check(len(active) == len(set(active)), 'duplicate active branch handoff')
             pr_ids = {r['id'] for r in doc['handoffs'] if opened & set(r['prs'])}
             branch_ids = set(active)
-            repo_ids = branch_ids | pr_ids
-            check(audit['repositoryBackedPending'] == len(repo_ids) and not branch_ids & pr_ids,
-                  'repo-backed total mismatch or overlap')
             by_id = {r['id']: r for r in doc['handoffs']}
+            merged_rows = audit.get('mergedUnresolved', [])
+            merged_ids = {r['id'] for r in merged_rows}
+            check(len(merged_ids) == len(merged_rows), 'duplicate unresolved merged handoff')
+            for r in merged_rows:
+                item = by_id.get(r['id'], {})
+                check(type(r['pr']) is int and r['pr'] > 0 and r['pr'] not in opened and
+                      r['pr'] in item.get('prs', []) and sha(r['merge']) and
+                      proof(r['publicationProof']) and item.get('state') in ('review', 'blocked', 'merged'),
+                      'unaccounted unresolved merged handoff')
+            repo_ids = branch_ids | pr_ids | merged_ids
+            check(audit['repositoryBackedPending'] == len(repo_ids) and
+                  len(repo_ids) == len(branch_ids) + len(pr_ids) + len(merged_ids),
+                  'repo-backed total mismatch or overlap')
             register_rows = audit.get('mainRegisterBacklog', [])
             register_ids = [r['id'] for r in register_rows if r['countedAsHandoff']]
             check(len({r['id'] for r in register_rows}) == len(register_rows), 'duplicate register backlog ID')
@@ -151,7 +161,23 @@ def validate(doc):
                 item = by_id.get(r['id'], {})
                 check(type(r['comment']) is int and r['comment'] > 0 and proof(r['source']) and
                       item.get('source') == r['source'], 'unaccounted ledger-only evidence')
-            partitions = [repo_ids, set(register_ids), set(ledger_ids)]
+            flag_ids = set()
+            if 'registerStateFlagPending' in audit:
+                flag_rows = audit['registerStateFlagReview']
+                check(len({r['id'] for r in flag_rows}) == len(flag_rows), 'duplicate flagged record')
+                for r in flag_rows:
+                    check(type(r['countedAsHandoff']) is bool and sha(r['blob']) and
+                          proof(r['source']) and r['path'] and r['reason'], 'invalid flagged record proof')
+                    if r['countedAsHandoff']:
+                        item = by_id.get(r['id'], {})
+                        check(item.get('path') == r['path'] and item.get('blob') == r['blob'] and
+                              item.get('state') in ('review', 'blocked'), 'unaccounted flagged record')
+                        flag_ids.add(r['id'])
+                check(audit['registerStateFlagPending'] == len(flag_ids), 'flagged record count mismatch')
+                unknown = set(audit.get('registerStateFlagUnknown', []))
+                check(unknown <= {r['id'] for r in flag_rows if not r['countedAsHandoff']} and
+                      (not unknown or not doc['inventoryComplete']), 'unresolved flagged record coverage')
+            partitions = [repo_ids, set(register_ids), set(ledger_ids), flag_ids]
             check(sum(map(len, partitions)) == len(set().union(*partitions)) and set().union(*partitions) == pending,
                   'unaccounted or overlapping pending handoff')
             check(len(numbers([r['pr'] for r in audit['closedUnmerged']])) ==
@@ -274,7 +300,7 @@ def panels(doc):
     audit = doc.get('inventoryAudit')
     if audit:
         common += ['', f"Branch/PR-backed pending: {audit['repositoryBackedPending']} at this snapshot. "
-                   f"Existing main-register holds: {audit.get('mainRegisterHoldsPending', 0)}; ledger-only: {audit.get('ledgerOnlyPending', 0)}. "
+                   f"Existing main-register holds: {audit.get('mainRegisterHoldsPending', 0)}; flagged-record reviews/holds: {audit.get('registerStateFlagPending', 0)}; ledger-only: {audit.get('ledgerOnlyPending', 0)}. "
                    f"Indexed {audit['commentsFetched']} ledger comments, {audit['branchesFetched']} branches "
                    f"and {audit['pullRequestsFetched']} PRs. {audit['coverageGap']}"]
     if doc.get('recoveryOnly'):
