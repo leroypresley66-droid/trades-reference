@@ -60,6 +60,29 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual(result['newResearch'], 'STAGE')
         self.assertFalse(result['releaseCleared'])
 
+    def test_owner_recovery_lock_overrides_normal_admission(self):
+        doc = snapshot(item())
+        doc['recoveryOnly'] = True
+        result = tr.report(doc)
+        self.assertEqual(result['mode'], 'RECOVERY')
+        self.assertEqual(result['newResearch'], 'HOLD')
+        self.assertFalse(result['releaseCleared'])
+
+    def test_snapshot_audit_rejects_unaccounted_work(self):
+        doc = snapshot(item(), complete=False)
+        doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True,
+            repositoryBackedPending=1, historicalLedgerReviewComplete=False,
+            openPullRequests=[], branchOnly=[dict(branch='research/test', disposition='pending', id='one')],
+            closedUnmerged=[], closedUnmergedPullRequests=0)
+        self.assertEqual(tr.report(doc)['scopes']['all']['h'], 1)
+        doc['inventoryComplete'] = True
+        with self.assertRaisesRegex(ValueError, 'historical ledger gap'):
+            tr.report(doc)
+        doc['inventoryComplete'] = False
+        doc['inventoryAudit']['branchOnly'] = []
+        with self.assertRaisesRegex(ValueError, 'unaccounted'):
+            tr.report(doc)
+
     def test_unknowns_and_incomplete_week(self):
         for incomplete in ('inventory', 'week', 'arrival'):
             doc = snapshot(item())

@@ -114,6 +114,24 @@ def validate(doc):
                   (not item.get('appReadyAt') or instant(item['fieldAt']) >= instant(item['appReadyAt'])),
                   f'{key}: field proof predates release or readiness')
     check(opened <= linked, 'unaccounted open PR')
+    audit = doc.get('inventoryAudit')
+    if audit:
+        pending = {r['id'] for r in doc['handoffs'] if r['state'] not in ('live', 'obsolete')}
+        check(not doc['inventoryComplete'] or audit['historicalLedgerReviewComplete'] is True,
+              'historical ledger gap cannot be certified complete')
+        if audit['repositoryBackedInventoryComplete']:
+            check(audit['repositoryBackedPending'] == len(pending), 'repo-backed total mismatch')
+            check(numbers(audit['openPullRequests']) == opened, 'audit PR mismatch')
+            branch_rows = audit['branchOnly']
+            check(len({b['branch'] for b in branch_rows}) == len(branch_rows), 'duplicate branch')
+            active = [b['id'] for b in branch_rows if b['disposition'] == 'pending']
+            check(len(active) == len(set(active)), 'duplicate active branch handoff')
+            pr_ids = {r['id'] for r in doc['handoffs'] if opened & set(r['prs'])}
+            check(set(active) | pr_ids == pending and not set(active) & pr_ids,
+                  'unaccounted repository-backed work')
+            check(len(numbers([r['pr'] for r in audit['closedUnmerged']])) ==
+                  audit['closedUnmergedPullRequests'], 'closed PR accounting mismatch')
+    check(type(doc.get('recoveryOnly', False)) is bool, 'invalid recovery lock')
     return now
 
 
@@ -160,8 +178,12 @@ def report(doc):
     now = validate(doc)
     scopes = {s: summarize(doc, now, s) for s in ('all', *STREAMS)}
     mode = max((row['mode'] for row in scopes.values()), key=MODES.index)
+    locked = doc.get('recoveryOnly', False)
+    if locked:
+        mode = 'RECOVERY'
     return dict(asOf=doc['asOf'], main=doc['main'], mode=mode, scopes=scopes,
-                newResearch=admission(mode, scopes['all']['q']), releaseCleared=False)
+                newResearch='HOLD' if locked else admission(mode, scopes['all']['q']),
+                recoveryOnly=locked, inventoryAudit=doc.get('inventoryAudit'), releaseCleared=False)
 
 
 def movement(prior, current):
@@ -201,6 +223,14 @@ def panels(doc):
     common = [title, '', totals, '',
               'Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) '
               'and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).']
+    audit = doc.get('inventoryAudit')
+    if audit:
+        common += ['', f"Repository-backed pending: {audit['repositoryBackedPending']} at this snapshot. "
+                   f"Reviewed {audit['commentsFetched']} ledger comments, {audit['branchesFetched']} branches "
+                   f"and {audit['pullRequestsFetched']} PRs. {audit['coverageGap']}"]
+    if doc.get('recoveryOnly'):
+        common += ['', '**Recovery only.** No new intake until verified zero backlog and owner confirmation. '
+                   'Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.']
     stats = ['| Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |',
              '|---|---:|---:|---:|---:|---:|---:|']
     for scope, row in data['scopes'].items():
@@ -211,7 +241,7 @@ def panels(doc):
               'A reference release and a verified app capability are tracked separately. '
               '[Review next actions](release-queue.md).']
     queue = ['| Work item | Stage | Owner | Next action |', '|---|---|---|---|']
-    for r in doc['handoffs']:
+    for r in sorted(doc['handoffs'], key=lambda r: r['id'] != 'p8-002b-trades-pilot-20261229'):
         if r['state'] in ('live', 'obsolete'):
             continue
         queue.append(f"| [{cell(r['title'])}]({r['source']}) | {r['state']} | {cell(r['owner'])} | {cell(r['next'])} |")

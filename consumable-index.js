@@ -115,6 +115,299 @@ const consumableIndex = (() => {
     panel.querySelector('table').before(label, output);
   }
 
+  // Pin reviewed evidence, including conditions and conflicts. New revisions require
+  // review before their rows reach the shared read-only stick lookup.
+  const stickEvidence = [
+    {id:'hobart-pipemaster70-e7010-p1-smaw-210420', product:'Pipemaster 70',
+      digest:'f807a52f10e5252ee5846af055690e17a45dbd7ab98a0e65653f3b6683666146',
+      names:['pipemaster70','pipemaster','70','hobart','brothers','e7010','7010','e7010p1','7010p1'],
+      build: generalCurrent},
+    {id:'esab-atomarc7018-125-smaw-20161026-web', product:'Atom Arc 7018', extension:true,
+      digest:'b008438d5b8526c88b7702b0810b39e28bfe54d8a8ca352b285ec7986e24d25b',
+      names:['esab','atom','arc','atomarc','atomarc7018','7018','e7018','h4r','e7018h4r','7018h4r'],
+      build: separateCurrent},
+    {id:'hyundai-s9016g-e9016g-smaw-catalog202602', product:'S-9016.G',
+      digest:'ce499cd280611c2ef09b2fff4829a8f3b76556a1c6b689dd69a19afe1302e0a3',
+      names:['hyundai','welding','s9016g','e9016','9016','e9016g','9016g'],
+      build: positionalCurrent}
+  ];
+  const stickSizes = new Map([[3/32,'3/32'],[1/8,'1/8'],[5/32,'5/32'],[3/16,'3/16'],[15/64,'15/64']]);
+  const amps = row => row.minA + '–' + row.maxA + ' A';
+
+  function generalCurrent(r) {
+    const arc = r.techniqueReview20261229;
+    return {
+      context:'DCEP only · General current. Typical arc length 1/8–1/4 in (' +
+        [arc.minIn,arc.maxIn].map(n=>+(25.4*n).toFixed(3)).join('–') + ' mm).',
+      notes:['The sheet flags a 15% out-of-position reduction and describes higher current and faster travel downhill. No position adjustment is applied. Verify progression with the manufacturer and WPS.',
+        'The optimum and deposition test currents differ on 5/32 and 3/16 in. Test volts apply only to the indicated test. Certificate currents are separate. Metric classification unresolved.'],
+      links:[...r.sourceTables.map((s,i)=>[['Sheet 210420 · pp 1–2','July 2009 · p 3','Oct 2018 · p 3','2025 · p 67 (text checked)'][i],s.sourceUrl]),
+        ['Test certificate · Nov 2025',r.certificate.sourceUrl]],
+      rows:r.currentRanges.map(row=>{
+        const originals=r.sourceTables.map(s=>s.currentRanges.find(v=>v.diameterIn===row.diameterIn));
+        const lows=originals.map(v=>v.minA), highs=originals.map(v=>v.maxA);
+        const mean=a=>+(a.reduce((sum,v)=>sum+v,0)/a.length).toFixed(2);
+        const shared=Math.max(...lows)<=Math.min(...highs) ? Math.max(...lows)+'–'+Math.min(...highs)+' A' : 'none';
+        const dep=r.depositionExamples.find(v=>v.diameterIn===row.diameterIn);
+        const cert=r.certificate.testSettings.find(v=>v.diameterIn===row.diameterIn);
+        return {...row, label:'General DCEP', value:mean(lows)+'–'+mean(highs)+' A',
+          detail:['Calculated average · '+originals.length+' publications. Shared interval '+shared+
+            '. All four ranges agree at '+amps(row)+'.',
+            'Sheet optimum '+row.optimumA+' A. Deposition test '+dep.currentA+' A at '+dep.voltageMinV+'–'+dep.voltageMaxV+
+            ' V. Certificate test '+(cert ? cert.currentA+' A' : 'unavailable')+'.'], lows, highs};
+      })
+    };
+  }
+
+  function separateCurrent(r) {
+    const [sheet,web]=r.publishedRangeSets;
+    return {
+      context:'Two sources · AC and DCEP are listed for the product online. Test polarity and position are unknown. No polarity-specific match.',
+      notes:['No average. The 2016 length and matching test conditions are unknown. Repeated rows within one publication carry no extra weight. Voltages are unpaired. Arc length unknown.'],
+      links:[['ESAB sheet · Oct 26, 2016 · p 1',sheet.sourceUrl],['ESAB US · Deposition Data',web.sourceUrl]],
+      rows:r.comparison.map(c=>{
+        const matching=s=>s.ranges.filter(row=>row.diameterIn===c.diameterIn);
+        const historical=matching(sheet), current=matching(web);
+        return {...c,polarities:[],label:'2016 / US web',value:amps(historical[0])+' / '+amps(current[0]),
+          detail:[(c.endpointConflict?'Conflict. ':'')+'Numeric overlap '+c.numericOverlapA.join('–')+
+            ' A. 2016 listed optima '+historical.map(v=>v.listedOptimalCurrentA).join(' and ')+' A.',
+            ...current.map(v=>'US web · '+v.lengthIn+' in long · '+amps(v)+' · '+
+              (v.voltageV==null?'voltage unknown':v.voltageV+' V listed separately'))]};
+      })
+    };
+  }
+
+  function positionalCurrent(r) {
+    return {
+      context:'AC or DCEP · One publication family. Use horizontal fillet only for HF. No horizontal groove or downhill row. Voltage and arc length unknown.',
+      notes:['No vertical-up or overhead range for 15/64 in. The undated loose sheet labels its first group flat only. Position groups follow the current product sheet and February 2026 catalog.'],
+      links:[['Product sheet · p 2',r.sourceUrl],['Catalog · Feb 2026 · p 71',r.sourceIdentity.corroboratingCatalog.url]],
+      rows:r.publishedRangeSets[0].ranges.map(v=>({...v,nominalDiameterMm:v.diameterMmNominal,
+        label:v.positions.join(' / '),value:amps(v),detail:[]}))
+    };
+  }
+
+  // Only the separately reviewed subset of a publication is eligible for display.
+  // Keep these isolated points out of wireCharts, interpolation and equipment lookup.
+  const wirePointProfiles = [{
+    id:'lincoln-superglaze5356-364-argon-web-20261213',
+    digest:'a8c8719ff9da45bdd88f65471b252db0ee7928619ad8ecd510af9a7ce20a93a3',
+    evidence:'manufacturerReinspection20261229', review:'documentaryReview20261230',
+    aliases:['lincoln','electric','superglaze','superglaze5356','5356','er5356','gmaw','mig','aluminum','aluminium','wire'],
+    sheet:'C8.05.4 · Jan 2026 · p. 1 sizes and gas',
+    limits:'No procedure point for .072 in. The 3/32 and 1/8 in rows exceed the sheet’s general gas flow and lack matching packaging. Both are held. Do not substitute .045 in for 3/64 in or use the separate historical 208 A fillet example.'
+  }];
+
+  // Each pass has a single travel speed shared by its simultaneous electrodes.
+  // Bind the review to the complete record, including pole order and source conflicts.
+  const tandemProfiles = [{
+    id:'hyundai-s900sp-a2-4mm-x70-tandem-rev03',
+    digest:'9892d6db761273f53abc203b2b41bcee137bd77715c6cc1e31081d93efc0dc45',
+    report:'Rev. 03 · Welding Conditions, p. 7',
+    catalog:'English 15th edition · Typical Welding Parameters, p. 173',
+    context:'API 5L X70 · 15.9 mm double-V test · room temperature preheat',
+    aliases:['Hyundai','Welding','EA2','F9A2-EA2-G','X70','API','5L']
+  }];
+
+  function appendPassTime(panel, passes) {
+    const length=element('input','');
+    length.type='text';
+    length.inputMode='decimal';
+    length.autocomplete='off';
+    const label=element('label','Seam length on each side');
+    label.append(length);
+    const units=element('select','');
+    units.append(new Option('Millimetres','mm'),new Option('Inches','in'));
+    const unitLabel=element('label','Length unit');
+    unitLabel.append(units);
+    const fields=element('div','');
+    fields.className='grid';
+    fields.append(label,unitLabel);
+    const output=element('output','');
+    output.setAttribute('aria-live','polite');
+    const show=n=>n<0.01?'<0.01 s':Number(n.toFixed(2))+' s';
+    function calculate(){
+      const raw=length.value.trim();
+      const mm=Number(raw)*(units.value==='in'?25.4:1);
+      const times=passes.map(p=>mm*6/p.travelCmMin);
+      const total=times.reduce((a,b)=>a+b,0);
+      if(!raw){output.textContent='';return;}
+      if(!/^(?:\d+\.?\d*|\.\d+)$/.test(raw) || !Number.isFinite(total) || times.some(t=>t<=0)){
+        output.textContent='Use a positive decimal length in the selected unit.';
+        return;
+      }
+      output.textContent='Calculated travel only · '+passes.map((p,i)=>p.side+' '+show(times[i])).join(' + ')+
+        ' · total '+show(total);
+    }
+    length.addEventListener('input',calculate);
+    units.addEventListener('change',()=>{length.value='';calculate();length.focus();});
+    panel.append(element('h4','How long for both sides?'),fields,output,
+      element('p','Both wires move together. Count each side once. Seconds per side = length in mm × 6 ÷ speed in cm/min. Total uses unrounded times. Excludes starts, stops, handling and setup.'));
+  }
+
+  async function addTandemTest(records,profile){
+    const found=records.filter(r=>r?.id===profile.id);
+    if(found.length!==1 || !globalThis.crypto?.subtle)return;
+    const record=found[0];
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(record))));
+    if(Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest)return;
+    const pair=record.consumable, passes=record.passConditions;
+    const pole=p=>p.polarity+' · '+p.currentA+' A / '+p.voltageV+' V';
+    const panel=addEntry(record.manufacturer+' · '+pair.flux+' × '+pair.electrode+' · '+pair.diameterMm.toFixed(1)+' mm tandem '+record.process+' · Travel time',
+      'Published test only · '+profile.context+'. '+record.classification+'. Follow the approved WPS. No equipment settings are changed.',
+      '',['Pass','Lead','Trail','Travel'],passes.map(p=>[p.passNumber+' · '+p.side,pole(p.lead),pole(p.trail),p.travelCmMin+' cm/min']),record.sourceUrl);
+    panel.dataset.recordId=record.id;
+    panel.querySelectorAll('tbody tr').forEach((tr,i)=>tr.dataset.sourceRowId=record.id+':'+passes[i].side);
+    const report=panel.querySelector('a');
+    report.textContent=profile.report;
+    const catalog=sourceLink(record.publicationEvidence[1].url);
+    catalog.textContent=profile.catalog;
+    appendPassTime(panel,passes);
+    panel.append(element('p','Stick-out in both passes · lead '+passes[0].lead.stickOutMm+' mm, trail '+passes[0].trail.stickOutMm+' mm. Both source tables confirm the trailing currents shown. Earlier text extraction mixed the two sides.'),
+      element('p','Separate test points. Position, CTWD, wire feed, deposition and AC power unknown. No averaging, heat input, duty cycle, rotary settings or qualification inferred. Source documents require a connection.'),
+      report,element('br',''),catalog);
+    const terms=[...profile.aliases,pair.flux,pair.electrode,record.process,'tandem','submerged','arc','travel','time','flux','wire'].map(normalize);
+    const match=electrodeSizeMatcher({diameterIn:null,nominalDiameterMm:pair.diameterMm},['AC','DCEP'],terms);
+    // Discover the complete pair. No per-pole selection or cross-pass combinations.
+    entries.at(-1).matches=(raw,token,next,prev)=>raw==='dc+' || match(raw,token,next,prev);
+  }
+
+  async function addWirePoints(records,profile) {
+    const found=records.filter(r=>r?.id===profile.id);
+    if (found.length!==1 || !globalThis.crypto?.subtle) return;
+    const record=found[0], review=record[profile.review], evidence=record[profile.evidence];
+    if (review?.verificationStatus!=='independently validated' || !evidence) return;
+    const bytes=new TextEncoder().encode(JSON.stringify(record));
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if (Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest) return;
+    const rows=evidence.rows.filter(r=>review.included.includes(r.id));
+    const panel=element('details','');
+    panel.dataset.recordId=record.id;
+    panel.append(element('summary',evidence.product+' · '+evidence.classification+' · '+evidence.manufacturer),
+      element('p',evidence.process+' · Published typical points for comparison only. Each size has one feed, voltage and approximate current. No averaging or interpolation.'),
+      element('p','Position, transfer mode, joint, base grade, thickness and travel are unknown. Check your WPS and manufacturer limits. No equipment settings are changed.'));
+    const sections=rows.map(row=>{
+      const section=element('section','');
+      section.dataset.sourceRowId=row.id;
+      const range=values=>values.join('–');
+      section.append(element('strong',row.nominalDiameterLabelIn+' in · '+row.diameterMmNominal+' mm nominal'),
+        element('div',row.wfsIpm+' IPM ('+row.publishedWfsMMin+' m/min) · '+row.voltageV.toFixed(1)+' V · ≈'+row.approxCurrentA+' A'),
+        element('div',row.gas+' · '+row.polarity+' · '+range(row.publishedGasFlowCfh)+' CFH ('+range(row.publishedGasFlowLMin)+' L/min)'),
+        element('div','CTWD '+range(row.publishedCtwdIn)+' in ('+range(row.publishedCtwdMm)+' mm)'),
+        element('p','Package codes · '+row.packagingCodes.join(', ')));
+      panel.append(section);
+      return section;
+    });
+    const label=element('label','Arc time (seconds) · check wire fed at constant speed');
+    const input=element('input','');
+    input.type='number';input.step='any';input.min='0';input.inputMode='decimal';
+    label.append(input);
+    const output=element('div','');
+    output.setAttribute('role','status');
+    function calculate(){
+      output.replaceChildren();
+      if (!input.value && !input.validity.badInput) return;
+      const seconds=input.valueAsNumber;
+      const lengths=rows.map(r=>r.wfsIpm*seconds/60);
+      if (!(seconds>0) || !lengths.every(Number.isFinite)) {
+        output.textContent='Enter a positive time in seconds.';
+        return;
+      }
+      const format=n=>n<0.0001 ? '<0.0001' : String(Number(n.toFixed(4)));
+      rows.forEach((row,i)=>{
+        if (!sections[i].hidden) output.append(element('div',row.nominalDiameterLabelIn+' in wire · '+
+          format(lengths[i])+' in fed ('+format(lengths[i]*0.0254)+' m)'));
+      });
+    }
+    input.addEventListener('input',calculate);
+    panel.append(label,output,element('p','Calculated wire fed = IPM × seconds ÷ 60. Excludes run-in and burnback. Deposition and weld travel remain unknown.'),
+      element('p',profile.limits),element('p','Offline reference. Original documents need a connection.'));
+    for (const [title,url] of [['Undated family table · Typical Operating Procedures',review.sourceUrl],[profile.sheet,review.sheetUrl]]) {
+      const link=sourceLink(url);link.textContent=title;panel.append(link,element('br',''));
+    }
+    results.append(panel);
+    entries.push({panel,matches:()=>true,updateRows(tokens){
+      const parts=tokens.join(' ').replace(/\b100\s*%\s*(argon|ar)\b/g,'100%ar').split(' ').filter(Boolean);
+      rows.forEach((row,i)=>{
+        const size=electrodeSizeMatcher({diameterIn:row.diameterIn,nominalDiameterMm:row.diameterMmNominal},[row.polarity],[]);
+        sections[i].hidden=!parts.every((raw,j)=>{
+          if (profile.aliases.includes(raw) || row.packagingCodes.includes(raw.toUpperCase())) return true;
+          if (row.gas==='100% Ar' && ['ar','argon','100%ar','100ar'].includes(raw)) return true;
+          if (raw==='dc+') return row.polarity==='DCEP';
+          return size(raw,normalize(raw),parts[j+1],parts[j-1]);
+        });
+      });
+      calculate();
+      return sections.some(section=>!section.hidden);
+    }});
+  }
+
+  function matchesStickRow(row,names,tokens) {
+    const size=electrodeSizeMatcher(row,row.polarities,'');
+    const positions=row.positions||[];
+    const words=tokens.join(' ').replace(/horizontal fillet/g,'hf').replace(/vertical up(hill)?/g,'vup');
+    const filters={flat:'Flat',hf:'Horizontal fillet',horizontalfillet:'Horizontal fillet',
+      vup:'Vertical up',verticalup:'Vertical up',verticaluphill:'Vertical up',oh:'Overhead',overhead:'Overhead'};
+    const parts=words.split(' ');
+    const polarities=new Set(parts.filter(t=>['dc+','dc-','dcep','dcen','ac'].includes(t))
+      .map(t=>t==='dc+'?'dcep':t==='dc-'?'dcen':t));
+    if (polarities.size>1) return false;
+    return parts.every((raw,i)=>{
+      const token=normalize(raw);
+      if (filters[token]) return positions.includes(filters[token]);
+      if (['smaw','stick','rod','electrode','nogas'].includes(token)) return true;
+      if (raw==='no' && parts[i+1]==='gas' || raw==='gas' && parts[i-1]==='no') return true;
+      if (raw==='dc+' || raw==='dc-') return row.polarities.includes(raw==='dc+'?'DCEP':'DCEN');
+      if (names.includes(token) && (!/^\d+$/.test(token) || raw===token) && !['in','mm','"'].includes(parts[i+1])) return true;
+      return size(raw,token,parts[i+1],parts[i-1]);
+    });
+  }
+
+  async function addStickEvidence(records,profile) {
+    const found=records.filter(r=>r?.id===profile.id);
+    if (found.length!==1 || !globalThis.crypto?.subtle) return;
+    const parent=found[0], r=profile.extension ? parent.additionalDiameterEvidence : parent;
+    if (!r || r.product!==profile.product || parent.verificationStatus!=='independently validated' ||
+        ['manufacturer','process','classification','product'].some(k=>parent[k]!==r[k])) return;
+    const bytes=new TextEncoder().encode(JSON.stringify(r));
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if (Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest) return;
+    const {context,notes,links,rows}=profile.build(r);
+    const panel=element('details','');
+    panel.dataset.recordId=profile.id;
+    panel.append(element('summary',r.product+' · '+r.classification+' · '+r.manufacturer),
+      element('p','SMAW · No external gas · '+context));
+    const sections=rows.map(row=>{
+      const section=element('section','');
+      section.append(element('strong',stickSizes.get(row.diameterIn)+' in · '+row.nominalDiameterMm+
+        ' mm nominal · '+row.label),element('div',row.value));
+      for (const line of row.detail) section.append(element('div',line));
+      if (row.lows) {
+        const math=element('details','');
+        math.append(element('summary','Check the average'));
+        appendAverageCalculation(math,row.lows,row.highs,'A');
+        section.append(math);
+      }
+      panel.append(section,element('br',''));
+      return section;
+    });
+    for (const note of notes) panel.append(element('p',note));
+    panel.append(element('p','Reference only. No verified travel speed or voltage/current settings for your joint. Follow the approved WPS and product limits. No equipment or draft changes.'));
+    for (const [label,url] of links) {
+      const link=sourceLink(url);
+      link.textContent=label;
+      panel.append(link,element('br',''));
+    }
+    results.append(panel);
+    entries.push({panel,matches:()=>true,updateRows(tokens){
+      sections.forEach((section,i)=>{
+        section.hidden=!matchesStickRow(rows[i],profile.names,tokens);
+        section.nextElementSibling.hidden=section.hidden;
+      });
+      return sections.some(section=>!section.hidden);
+    }});
+  }
+
   function filter() {
     const rawTokens = search.value.trim().toLowerCase().split(/\s+/).filter(token => normalize(token));
     const tokens = rawTokens.map(normalize);
@@ -1664,7 +1957,7 @@ const consumableIndex = (() => {
   });
   search.addEventListener('input', filter);
   filter();
-  settingsRecords.then(records => {
+  settingsRecords.then(async records => {
     if (!records) {
       results.before(element('p', 'Electrode data unavailable. Reconnect and reload to refresh the register.'));
       return;
@@ -1713,6 +2006,11 @@ const consumableIndex = (() => {
         addReviewedPairedPoints(record);
       }
     }
+    await Promise.all([
+      ...tandemProfiles.map(profile=>addTandemTest(records,profile)),
+      ...stickEvidence.map(profile=>addStickEvidence(records,profile)),
+      ...wirePointProfiles.map(profile=>addWirePoints(records,profile))
+    ]);
     filter();
   });
   return {showStickRange};

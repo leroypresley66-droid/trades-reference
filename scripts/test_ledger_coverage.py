@@ -47,6 +47,11 @@ class CoverageTest(unittest.TestCase):
             self.assertEqual(ledger.classify('2026-11-01T01:00' + offset)[1], '2026-11-01T01')
         self.assertEqual(ledger.summarize([], '2026-11-01T23')['expected'], 161)
 
+    def test_mixed_schema_preserves_ids_without_implied_state_transition(self):
+        row = ledger.normalize(comment(42, 'TRADES-EVENT-v1 {"handoff_ids":["old-live","shared"],"states":["staged","not-live"],"next_action":"reconcile"}'))
+        self.assertEqual(row['events'][0], {'handoff_ids':['old-live','shared'], 'states':['staged','not-live'], 'next_action':'reconcile'})
+        self.assertNotIn('state', row['events'][0])
+
     def test_compact_events_never_change_coverage_or_log_body(self):
         body = ('private\nTRADES-EVENT-v1 {"id":"p1","state":"live","data":"private"}\n'
                 '<!-- TRADES-EVENT-v1 {"mode":"RECOVERY","items":[{"id":"p2"}]} -->\n'

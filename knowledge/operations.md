@@ -2,6 +2,10 @@
 
 This operational file consolidates current instructions; knowledge/README.md remains the research submission gate; knowledge/punchlist.md is the priority and historical evidence register; knowledge/research-sources.md is the candidate source directory. Completed historical release handoffs are evidence, not recurring work. Integration owns these control files. Do not change schedule, domain ownership, weekly audit or unrelated tasks.
 
+## Owner override — December 30, 2026
+
+All 23 existing Chicago windows are recovery-only. Complete already merged release gates and urgent record-protection/safety work first, then the existing P8-002b central tracker before other unmerged work. No new handoff IDs or research intake. Reconcile and release existing work without bypassing checks; target four verified discharges per day, not a guaranteed rate. Stay locked until exact Q=H=0, all release gates and explicitly approved preserved retirements are accounted for, and owner confirms restart. The historical pilot allocations below are inactive under this override. [Owner decision](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8239028324).
+
 ## Dispatch and bounded execution
 
 Make the first call to GitHub. Resolve main, read this protocol, the research README, relevant punchlist entries and assigned files, open PRs, Actions and recent issue #20 entries. Retry a transient connector failure once and record each error and actual attempt. Preserve evidence of blocked access. Inspection alone earns no productivity credit.

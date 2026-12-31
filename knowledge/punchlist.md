@@ -1,25 +1,92 @@
 # Trades Reference Assistant master punch list
 
 <!-- P8-002b current begin -->
-## P8-002b · Reviewed snapshot 2026-12-29T20:50:18-06:00 · RECOVERY
+## P8-002b · Reviewed snapshot 2026-12-30T21:28:00-06:00 · RECOVERY
 
-Open PRs 4 · unresolved ≥14 · PR deficit 0 · handoff deficit ≥10 · target 0–4 each.
+Open PRs 1 · unresolved ≥14 · PR deficit 0 · handoff deficit ≥10 · target 0–4 each.
 
 Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
 
+Repository-backed pending: 14 at this snapshot. Reviewed 546 ledger comments, 272 branches and 251 PRs. Full ledger pagination complete; legacy unstructured arrival-disposition and historical release proof review not complete. The repository-backed 14 is exact at this cut; global H remains a lower bound. No historical weekly arrival/discharge rate is inferred.
+
+**Recovery only.** No new intake until verified zero backlog and owner confirmation. Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.
+
 | Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |
 |---|---:|---:|---:|---:|---:|---:|
-| all | 4 | ≥14 | 0 | 1 | 0 | 0 |
-| b31 | 0 | ≥1 | 0 | 0 | 0 | 0 |
-| codes | 2 | ≥3 | 0 | 0 | 0 | 0 |
-| consumables | 0 | ≥4 | 0 | 1 | 0 | 0 |
-| controls | 0 | ≥0 | 0 | 0 | 0 | 0 |
-| fabrication | 1 | ≥2 | 0 | 0 | 0 | 0 |
-| procedures | 1 | ≥3 | 0 | 0 | 0 | 0 |
-| settings | 0 | ≥1 | 0 | 0 | 0 | 0 |
+| all | 1 | ≥14 | 0 | 1 | 0 | 0 |
+| b31 | 0 | ≥0 | 0 | 0 | 0 | 0 |
+| codes | 1 | ≥4 | 0 | 0 | 0 | 0 |
+| consumables | 0 | ≥2 | 0 | 1 | 0 | 0 |
+| controls | 0 | ≥1 | 0 | 0 | 0 | 0 |
+| fabrication | 0 | ≥2 | 0 | 0 | 0 | 0 |
+| procedures | 0 | ≥2 | 0 | 0 | 0 | 0 |
+| settings | 0 | ≥3 | 0 | 0 | 0 | 0 |
 
 State counts describe recorded evidence only. Missing readiness dates remain unknown. A reference release and a verified app capability are tracked separately. [Review next actions](release-queue.md).
 <!-- P8-002b current end -->
+
+## December 30 · P8-U-02 · Find a field tool by task
+
+**v2.220 / cache 2220 reconciled candidate** · Owner-requested manual integration, handoff `field-access-20261230`. Start without a job. Try `7018 rod 1/8 DCEP`, `stud chart`, `fishmouth`, `cut length` and `rolling offset` offline. Check the exact consumable and conditions in the index. A search hit supplies navigation only. Keep unsupported sizes unmatched.
+
+- Six direct Home shortcuts above job administration, six pipe task groups, linked Home and Tools search, favorite stars and return to results. Existing calculation inputs, records, approval boundaries and independent Codes and Formulas routes retained.
+- #252 follow-up for experienced apprentices and journeymen. Keep first-year access simple. Test “What size wrench for a 4 inch flange?” alongside `4" 150` and `4" 600`. Use the same offline chart. Show Classes 150, 300 and 600 for size alone. Verify markings and the actual heavy hex nut. Reject unsupported sizes and classes without retaining a previous answer.
+- Home and Tools recover common one-edit tool typos such as `rollling ofset`. Keep numbers, consumable searches and settings unchanged. Route pipe weight and welding duration questions to the existing tools without filling in assumed inputs.
+- Acceptance in `tests/field-access.spec.cjs` covers narrow layouts, offline return, favorite persistence, note preservation and rejected diameter. Require exact-head review and CI, then main push, deployed files and offline checks. Physical phone acceptance pending.
+- Reconciled with main 19645f56 after #253 tandem SAW shipped (v2.219); preserve its settings, tests and release history. Require fresh CI on the reconciled head.
+- Intake in RECOVERY with two unrelated Codes PRs (#222, #237) and ≥12 unresolved handoffs. Preserve existing holds, the staged tracker and domain priorities. No scheduler change.
+
+## December 30 · P2-S-12 · Tandem SAW travel time
+
+**v2.219 / cache 2219 candidate** · [Existing Hyundai handoff](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8223426794) `hyundai-s900sp-a2-4mm-x70-tandem-rev03`. Welding Settings → Find wire or electrodes → search `S-900SP A-2 4 mm`. At the two published speeds, how long does an equal-length seam on each side take?
+
+- Use the [Rev. 03 report, p. 7](https://www.hyundaiwelding.com/data/file/consumables/ttr/S-900SPXM-12K.pdf#page=7) and [15th edition catalog, printed p. 173](https://www.hyundaiwelding.com/data/file/download/product/Catalogue%20%28English%2015th%20Edition%29_eng.pdf#page=174). Both rendered tables checked. X70 15.9 mm, two poles per pass. Preserve the inside 800 A and outside 780 A AC trail values and earlier extraction history. Distinct test points only. No inferred AC power, WFS, position, rotary, duty or equipment settings.
+- For 1100 mm each side, 100 and 110 cm/min give 66 + 60 = 126 s. Test both units offline, reject incorrect pairs, changed evidence and invalid lengths, retain existing inputs and notes. Use `tests/tandem-travel.spec.cjs`. Original register commit c6aa4f0924b4c19ccabb91a2e9d1ab32c612763b, settings blob 16888110faa302940bf7f16776f0fa3350f9ce13.
+- RECOVERY · Reuse the staged branch. Review independently with exact-head CI before release. Coordinate with #252 (v2.218), reconcile version, cache, index and control files if main moves. Verify push CI, deployed files and offline workflows. Separate Washington Alloy conflict stays held. SuperGlaze 5356 shipped in #251 per [delivery evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8217084256).
+
+## December 30 · P2-S-12 · Lincoln SuperGlaze 5356
+
+**v2.217 / cache 2217 candidate.** In Welding Settings → Find wire or electrodes, search `ER5356 3/64 DCEP argon`. For this exact product, which paired feed, voltage and approximate current did Lincoln publish, and how much wire feeds in 45 seconds?
+
+- [Dec 29 reinspection](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8199925609) · `lincoln-superglaze5356-364-argon-web-20261213` · f22b70cd055f2a8391622da6b9dec141163ad254 / 7384ecab9acb92387bf95d82b0a098e7e6fcbd52. Reconciled only the review into main 5616266c, retaining later stick records, historical C8.100 evidence, conflicts and prior holds. No change to stored user data.
+- Independent review reproduced all five rows via the [US family table](https://qacd10.lincolnelectric.com/en/Products/superglaze5356_gmaw?sku=ED038327), undated, Typical Operating Procedures. [C8.05.4 issue 01/26](https://ch-delivery.lincolnelectric.com/api/public/content/2a5d66499318413a94843856c716e8f9?v=b39d2c57) p. 1 confirms classification, package sizes and general gas scope. The PDF supplies no operating points. One web publication across SKU copies.
+- Only `-web-row1` through `-web-row3` qualify for documentary display. GMAW, pure argon, DCEP, 30–50 CFH, 0.5–0.625 in CTWD. At 45 s, .035, 3/64 and 1/16 in feed 577.5, 375 and 270 in respectively. Reject .045, wrong package, gas, polarity, position and thickness. The 3/32 and 1/8 in high-flow rows require manufacturer clarification. ED038327 (.072) has no point. No automatic settings, averaging, deposition, travel, duty, rotary or qualification inference.
+- P8-002b · RECOVERY. Intake Q 2, known H ≥10. One existing handoff, no matching PR. Separate [Hyundai tandem SAW](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8214419660) needs rendered-source confirmation of inside trail current. See #20 for exact CI, offline and delivery status.
+
+## December 30 · P2-W-07 · Personal welding record protection
+
+**v2.216 / cache 2216 candidate · [#193](https://github.com/leroypresley66-droid/trades-reference/pull/193).** In Welding Procedures, open **Personal WPS, PQR and welder qualification records**. Search Home for `personal WPQ`. Use a separate linked-record backup for device transfer. Store that file securely. These records stay local and remain distinct from Quick WPS drafts and the [staged shared document library](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8205210923).
+
+- Reconcile `linked-welding-records` from `c643b0861bd1724d5d37625628c632c2c3072c73` with `33b14c9570cf409f326082b78ec9cc6a58798259`. Preserve WPS, PQR, WPQ and WOPQ layouts, exact revision links and printable saved snapshots. User-entered review evidence never confers qualification. Each new revision starts as a draft. Verify edition, authority and supporting reports separately.
+- Regression reproduced inherited approval, unsubstantiated imports and an oversized save that failed the collection reader. Validate the proposed collection before writing. Reject invalid evidence, dangling or incompatible links and conflicting IDs. Keep the original collection on rejection. Local offline `tests/welding-records.spec.cjs` passed four scenarios on each browser profile, including restore into an empty collection, pinned PQR history, private export separation and prior data retention.
+- Format references only · ASME Section IX suggested forms QW-482, QW-483 and QW-484A/B, AWS D17.1/D17.1M:2010-AMD1 figures 5.13, 5.14 and 5.1. No automatic edition, qualification range, signed attachment, WPDS coverage or cross-standard validation. Original links require a connection.
+- P8-002b · RECOVERY. Intake Q 3, H ≥10. Hold #222 and #237 for Codes and retain the separate library and tracker candidates. [v2.215 verified live](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8211368692). See [#20](https://github.com/leroypresley66-droid/trades-reference/issues/20) for exact-head, push and deployed offline checks before crediting delivery.
+
+## December 29 · P3-F-05 · NPS 4 flange drilling and clocking
+
+**v2.215 / cache 2215 candidate.** Search Home for **bolt circle**, open **Flange stud & wrench chart**, then **NPS 4 bolt circle & clocking**. The offline training guide compares forged weld necks in Classes 150 and 300, independent of stud selection. Check opposite edges on holes 1 and 5. The two examples recover 7.50 and 7.88 in. The clocking sketch shows why matching diameters alone cannot establish alignment. No class inference, fit decision, tolerance, drilling template or change to job records.
+
+- [#247](https://github.com/leroypresley66-droid/trades-reference/pull/247) · `flange-nps4-class150-300-opposed-hole-bcd` includes the [clocking addendum](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8186473005). Preserve all 20 existing records from `88a1a0f28bec7a0a2a0ab984a96beb364b1ab3b1` and the complete proposed register `9b0a83c3b3aa603e22e50b7670b4b1136349d455` from `7e0e9258141aba9a6ed1107ecc9024263ddd152b`. Reconcile with main `5282a577971ce0634cd0880f68741fc6a48757ab` after 13 intervening commits.
+- Rechecked Texas Flange and Coastal Flange, both class sheets, NPS 4 rows on PDF page 1. The nominal patterns differ by 0.38 in BCD. Mazzei FRF01522AA00-SUB Rev A sheets 1–2 provide a separate four-hole orientation example only. External originals require a connection. Verify search, diagrams, limits and existing records in `tests/flange-pattern.spec.cjs`.
+- P8-002b · RECOVERY. Intake Q 4, H ≥11. Reuse the sole fabrication PR. Hold the [insulation shield](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8205628646) for separate support review. No changes to #193, #222 or #237. Previous [v2.214 release](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8210405936) verified live. Require fresh PR and push checks, published bytes and offline evidence in [#20](https://github.com/leroypresley66-droid/trades-reference/issues/20) before counting this delivery.
+
+## December 29 · P2-S-12 · Stick electrode current by size and position
+
+**v2.214 / cache 2214 release candidate.** From Welding Settings choose **Find wire or electrodes**. Search `Stick E9016 5/32`, `Pipemaster 70 5/32 DCEP` or `Atom Arc 3/32`. The offline index compares published current. The three cards do not infer a WPS, job fit, voltage pair, travel speed, duty or rotary rate. No settings or procedure imports. External publications need a connection.
+
+- [Hobart](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8179073022) · `hobart-pipemaster70-e7010-p1-smaw-210420` · `8eb2589f6d088af2595f5844ccaae794db32db68` / `85639daf4111e7277333d119191911ff8bb05220`. Three DCEP sizes. Sheet 210420 pp 1–2 and catalogs July 2009 p 3, October 2018 p 3 and 2025 p 67 agree. Last catalog checked as original PDF text only. For 5/32 in, 320/4 to 760/4 gives 80–190 A. Keep optimum 160 A separate from the 140 A deposition test. No inferred downhill adjustment or metric classification alias.
+- [ESAB](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8191591324) · `esab-atomarc7018-125-smaw-20161026-web-additional-diameters` · `955317ad93588affc56d0b1516b7c81716f09721` / `a45809da109f52f61f554bc3bfae767366aa3875`. Extend the existing parent once. Compare 3/32 and 5/32 in. October 2016 p 1 and undated US web Deposition Data disagree by 10 A on the smaller upper endpoint. Unmatched length and test conditions preclude averaging or polarity-specific results.
+- [Hyundai](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8198304635) · `hyundai-s9016g-e9016g-smaw-catalog202602` · `4028390afd44cc844573cb03b1d3b3a4a925294c` / `56cb335e8a6810ec86793e1bbe03a4d6c89da649`. Product sheet p 2 and February 2026 catalog printed p 71 count once. Nine intervals in five sizes. Distinguish horizontal fillet from groove. Reject downhill, DCEN and 15/64 in overhead.
+
+P8-002b · RECOVERY. At intake Q 4, H ≥14. No consumables PR to reuse. One release for three existing staged handoffs. No new research handoff. Keep SuperGlaze 5356 separate until its source and conditions are reproducible. All 51 prior settings records retained from `5244611183e1db8b06e3547d484408bc995afc3a`. Reconciled settings `61fa40a51512a3cba86f668f26c4007fd9b91acb`. Verify `tests/stick-current.spec.cjs`, both workflows and live offline behavior before discharge. [Ledger](https://github.com/leroypresley66-droid/trades-reference/issues/20) carries final gate evidence. Previous [v2.213 release](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8209038017) verified live.
+
+## December 29 · B31.3-2020 reader correction · P6-C-07
+
+**v2.213 / cache 2213 candidate.** In Codes → Piping → ASME B31, keep the historical scan accessible and warn before opening it. Search for `B31.3 errata`, a notice number or an affected paragraph. The two verified omissions concern impact testing (323.2.2(f), printed 50 / scan 77) and high-pressure design (K304.1.2, Eq. 34b, printed 128 / scan 155). Four more notice entries have unknown incorporation. Use controlled corrected text and document the job disposition. The offline checklist links to external sources. It neither supplies an amended standard nor decides adoption or qualification.
+
+[Research and source limits](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8207122870) · [ASME index](https://cstools.asme.org/csconnect/CommitteePages.cfm?Committee=N10020400&CommitteeErrata=yes) · `asme-b313-2020-reader-errata-integrity-20261229` from `fe3318893612360a3cfb1a51d20ea006fb5aa683`, base `f7e512f8fe3aec362ca772e7e9ab56e9ad236f9d`. Codes blob `5b25bf23083367945f4212f6595e56ff108620f0` → `13b0d4f2928a03a74af9df078139303d214cd1ad`. All 23 existing records and backlog preserved. Rechecked 554-leaf base identity, six original notices (48 leaves), exact dates and the two affected pages. The worked sign check in the register is correct. For x = 0.1 the positive result is 0.1051709181, correcting a transcription in the earlier comment. This is a dimensionless check only.
+
+General integration owns the accuracy exception at four open PRs. No existing PR serves this correction. Keep #222, #237 and the staged NYC fuel-gas checklist separate. Verify `tests/b31-pdf-links.spec.cjs` on both projects, including local record preservation and rejection of unrelated editions, and complete both exact PR and push workflows plus deployed-byte and offline checks. See [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) for final disposition. Preserve [the separate operations candidate](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8208110432) when refreshing this history.
 
 ## December 29 13:00 · Historical SSC WPS/PQR linked evidence · P2-W-08 / P2-W-03 / P8-002b
 
@@ -1230,9 +1297,9 @@ Approved expansion supplements existing roadmap; all new deliverables pending un
 | P2-S-14 | Settings | pending | Manufacturer-specific consumable storage, SAW flux, tungsten selection and preparation; current product corroboration |
 | P2-A-06 | Integration | pending | Shared forward/inverse solver for heat, rotation, wire, deposition and time; independently solvable partial outputs, blank != zero, overdetermined conflict tests; no unsupported empirical inverse |
 | P2-A-07 | Integration | pending | Joint volume, filler/gas usage and cost, pass-specific production plans, machine/feeder/positioner profiles, measured versus estimated comparison |
-| P2-W-07 | Procedures | pending | Distinct linked WPS/PQR/WPQ/WPDS records; CWB eight-block completeness, ASME/AWS/CSA code-specific rules separate, current editions, authorization and evidence |
+| P2-W-07 | Procedures | partial · personal records #193 | Distinct linked WPS/PQR/WPQ/WPDS records; CWB eight-block completeness, ASME/AWS/CSA code-specific rules separate, current editions, authorization and evidence |
 | P2-W-08 | Procedures | pending | Multiprocess deposited thickness, joint drawings/pass diagrams, thermal and toughness requirements, actual test results, continuity; never infer qualification from samples |
-| P2-W-09 | Integration | pending | Linked records, revisions, exports/print, portable IDs and backward-compatible backups; preserve draft provenance on transfer |
+| P2-W-09 | Integration | partial · linked export #193 | Linked records, revisions, exports/print, portable IDs and backward-compatible backups; preserve draft provenance on transfer |
 | P4-F-10 | Fabrication | pending | User-supplied Navy chapter original diagrams first; resolve miter and Y discrepancies independently; printable scaled saddle/lateral/reducer/miter templates with kerf and test dimensions |
 | P3-F-09 | Fabrication | pending | Flange/layout/fit-up tool selection using Mathey Dearman, Flange Wizard and Contour; do not infer pressure rating or alignment tolerance from tool catalog |
 | P8-U-08 | Integration | v2.186 live · #180 search follow-up | Stable tool keys, favorite migration and eight sections. See December 21 review and issue #20 for CI, deployment and device evidence. |
@@ -1394,3 +1461,8 @@ Existing #200 only. Fresh main8edc217 preserves B-12 merged/public proof and all
 ## Prior #204 regression provenance · December 19
 
 Head d2dc7b5 failed both browser projects because Calculate lost calcAction. Corrected source head 82b00339 restored that class without changing existing assertions or paired data. The corrected head passed both prior CI checks. This integration rebases the same four app/test blobs on current main and finalizes current controls before new full CI.
+
+
+## Historical submission · P2-W-07 / P2-W-09 linked welding records candidate
+
+User-approved original forms add WPS, PQR, WPQ and WOPQ with ASME Section IX default, optional AWS D1.1/D17.1 and other standards, explicit edition, actual variables, qualified limits and evidence references. Revisions and supporting record IDs are retained. Qualification status is user-recorded, with reviewer/evidence required for approval status. No qualification ranges are inferred. Separate mergeable JSON backup and printable HTML support offline transport. Existing generic WPS records stay available. No embedded test-report attachment storage or automatic code validation is delivered. Two offline desktop/Android-emulation tests passed. Candidate v2.177 awaits exact-head CI and release review, including version reconciliation with other open candidates.
