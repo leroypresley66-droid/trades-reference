@@ -133,7 +133,7 @@ test('legacy favorites open shop tools without aliasing the fillet throat or pip
   await fav.getByRole('button',{name:/^Torque/}).click();
   await page.locator('#motorHP').fill('100');
   await page.locator('#motorRPM').fill('1000');
-  await page.locator('[data-tool-key=shop-torque] button').click();
+  await page.locator('[data-tool-key=shop-torque]').getByRole('button',{name:'Calculate',exact:true}).click();
   await expect(page.locator('#torqueResult')).toHaveText('525.200');
   await page.locator('#fieldNav [data-screen=dashboard]').click();
   await page.locator('#fieldSearch').fill('pipe weight per foot');

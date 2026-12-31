@@ -1,5 +1,16 @@
 # Release evidence and next reviews · December 19, 2026
 
+## December 30 · P8-U-02 · Find a field tool by task
+
+**v2.220 / cache 2220 reconciled candidate** · Owner-requested manual integration, handoff `field-access-20261230`. Start without a job. Try `7018 rod 1/8 DCEP`, `stud chart`, `fishmouth`, `cut length` and `rolling offset` offline. Check the exact consumable and conditions in the index. A search hit supplies navigation only. Keep unsupported sizes unmatched.
+
+- Six direct Home shortcuts above job administration, six pipe task groups, linked Home and Tools search, favorite stars and return to results. Existing calculation inputs, records, approval boundaries and independent Codes and Formulas routes retained.
+- #252 follow-up for experienced apprentices and journeymen. Keep first-year access simple. Test “What size wrench for a 4 inch flange?” alongside `4" 150` and `4" 600`. Use the same offline chart. Show Classes 150, 300 and 600 for size alone. Verify markings and the actual heavy hex nut. Reject unsupported sizes and classes without retaining a previous answer.
+- Home and Tools recover common one-edit tool typos such as `rollling ofset`. Keep numbers, consumable searches and settings unchanged. Route pipe weight and welding duration questions to the existing tools without filling in assumed inputs.
+- Acceptance in `tests/field-access.spec.cjs` covers narrow layouts, offline return, favorite persistence, note preservation and rejected diameter. Require exact-head review and CI, then main push, deployed files and offline checks. Physical phone acceptance pending.
+- Reconciled with main 19645f56 after #253 tandem SAW shipped (v2.219); preserve its settings, tests and release history. Require fresh CI on the reconciled head.
+- Intake in RECOVERY with two unrelated Codes PRs (#222, #237) and ≥12 unresolved handoffs. Preserve existing holds, the staged tracker and domain priorities. No scheduler change.
+
 ## December 30 · P2-S-12 · Tandem SAW travel time
 
 **v2.219 / cache 2219 candidate** · [Existing Hyundai handoff](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8223426794) `hyundai-s900sp-a2-4mm-x70-tandem-rev03`. Welding Settings → Find wire or electrodes → search `S-900SP A-2 4 mm`. At the two published speeds, how long does an equal-length seam on each side take?

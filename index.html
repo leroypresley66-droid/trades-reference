@@ -172,20 +172,64 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 #linkedWeldingRecords .grid>* {min-width:0}
 #linkedWeldingRecords [role=status] {font-weight:600}
 </style>
+<style>
+header{padding:13px clamp(14px,4vw,40px);border-bottom:3px solid #14b8a6}
+header h1{margin:0 0 4px;font-size:clamp(1.2rem,4vw,1.6rem);line-height:1.25}
+#dashboard .card{margin:0 0 12px}
+#dashboard h2,#dashboard h3{margin:0 0 10px;font-size:1.05rem}
+#dashboard .field-shortcuts+h3,#personalTools h3:not(:first-child){margin-top:16px}
+.finderLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#fieldSearch,#toolDirectorySearch{font:inherit;font-size:1rem;min-height:50px;border:2px solid #0f766e}
+#fieldMatches:empty,#directoryResults:empty,#homeJobStatus:empty{display:none}
+#quickAccess .field-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+#quickAccess button{background:#115e59;color:white;border:1px solid #115e59;line-height:1.25;font-weight:650;font-family:inherit}
+#quickAccess button:hover,#quickAccess button:focus-visible{background:#134e4a}
+#dashboard button,#directoryResults button,.toolPin,#returnToResults{min-height:48px}
+.field-entry button:first-child{min-width:0;overflow-wrap:anywhere;font:inherit}
+.toolPin{float:right;margin:2px 0 6px 8px}
+.field-entry button:last-child,.toolPin{min-width:48px;font-size:1.2rem}
+.field-entry button[aria-pressed=true],.toolPin[aria-pressed=true]{background:#fef3c7;color:#713f12}
+#homeJobCard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+#homeJobCard h2,#homeJobActions,#homeJobStatus{grid-column:1/-1;margin:0}
+#homeJob{min-width:0}
+#homeJobNew{padding-inline:8px}
+#pipe .taskGroup,#welding .taskGroup{font-size:1.1rem;border-left:4px solid #0d9488;padding-left:10px;margin:20px 0 10px}
+.taskLinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:6px;margin-bottom:10px}
+.taskLinks button{font:inherit;font-size:.95rem;min-height:48px;font-weight:650}
+#pipe>nav[aria-label="Elbow layout calculators"]{gap:6px;margin:0}
+#pipe>nav a{padding:10px 6px;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
+#pipe>.card,#welding>.card{scroll-margin-top:10px}
+#pipe>details.card>summary,#welding>details.card>summary{line-height:1.35}
+#fieldNav:has(#returnToResults:not([hidden])){grid-template-columns:repeat(4,minmax(0,140px))}
+#fieldNav button{padding-inline:3px}
+#fieldNav #returnToResults{background:#115e59;color:white}
+body[data-field-theme=contrast] #quickAccess button,body[data-field-theme=contrast] #returnToResults{background:black;color:white}
+@media(max-width:620px){
+ main{padding:10px 10px calc(80px + env(safe-area-inset-bottom))}
+ #dashboard .card{padding:12px;margin-bottom:9px}
+ #quickAccess .field-shortcuts,.taskLinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #quickAccess button{padding:8px;font-size:.97rem}
+ #pipe>details.card>summary h2,#welding>details.card>summary h2{font-size:1.04rem}
+}
+@media print{#returnToResults,.toolPin,.taskLinks{display:none!important}}
+</style>
 </head>
 <body>
 <header>
   <h1>Trades Reference Assistant</h1>
-  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.219</span></div>
+  <div class="small" style="color:#d4d4d8">Welding • Pipefitting • Fabrication | <span id="appVersion">v2.220</span></div>
 </header>
 <main>
+
 <nav id="fieldNav" aria-label="Main navigation">
+<button type="button" id="returnToResults" hidden aria-label="Back to results">← Results</button>
 <button type="button" data-screen="dashboard" aria-current="page">Home</button>
 <button type="button" data-screen="toolDirectory">Tools</button>
 <button type="button" data-screen="notes">Records</button>
 </nav>
 <section id="toolDirectory" class="hidden"><h2>Tools</h2>
-<div class="toolSearchRow"><label>Find tools<input id="toolDirectorySearch" type="search" placeholder="Try wire, WPS, cut length or B31" aria-controls="tabs" autocomplete="off"></label><button id="toolDirectoryClear" type="button">Clear search</button></div>
+<div class="toolSearchRow"><label>Find tools<input id="toolDirectorySearch" type="search" placeholder="Try wire, WPS, cut length or B31" aria-controls="tabs directoryResults" autocomplete="off"></label><button id="toolDirectoryClear" type="button">Clear search</button></div>
+<div id="directoryResults" class="field-list" aria-live="polite"></div>
 <p id="toolDirectoryCount" class="small" role="status"></p>
 <nav id="tabs" aria-label="Trade and reference tools">
 <button hidden data-tab="dashboard">Home</button>
@@ -201,7 +245,19 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </nav><p id="toolDirectoryEmpty" hidden>No matching section. Try wire, spool, WPS or codes.</p></section>
 
 <section id="dashboard">
-<div class="card" id="homeJobCard">
+<div class="card" id="fieldFinder"><h2>Find a field tool</h2><label class="finderLabel" for="fieldSearch">Search tools and references</label><input id="fieldSearch" type="search" placeholder="4&quot; 600, rolling offset, 7018…" autocomplete="off" enterkeyhint="search" aria-controls="fieldMatches"><div id="fieldCodeMatch" hidden></div><div id="fieldMatches" class="field-list" aria-live="polite"></div></div>
+<div id="fieldShortcuts">
+<div class="card" id="quickAccess"><h2>Quick access</h2><div class="field-shortcuts">
+<button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button>
+<button type="button" data-field-tab="welding" data-field-heading="Wire &amp; Electrode Index">Wire &amp; rods</button>
+<button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Cut length</button>
+<button type="button" data-field-tab="pipe" data-field-heading="Rolling offset">Rolling offset</button>
+<button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button>
+<button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button>
+</div></div>
+<div id="resumePanel" class="card" hidden>
+<h2 id="resumeLabel"></h2><button type="button" id="resumeTask" aria-describedby="resumeLabel">Resume last task</button><button type="button" id="forgetTask">Clear draft</button>
+</div><div class="card" id="homeJobCard">
 <h2><label for="homeJob">Active job</label></h2>
 <select id="homeJob"></select> <button type="button" id="homeJobNew">New job folder</button>
 <div id="homeJobActions" hidden>
@@ -209,13 +265,11 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <label id="homeLogLabel" hidden>Weld log<select id="homeLog"></select></label>
 <button type="button" id="homeNextPass">Log next pass</button>
 </div><p role="status" id="homeJobStatus" class="small"></p></div>
-<button type="button" class="credHome" data-open-credentials>Licenses &amp; Certifications</button><div id="resumePanel" class="card" hidden>
-<h2 id="resumeLabel"></h2><button type="button" id="resumeTask" aria-describedby="resumeLabel">Resume last task</button><button type="button" id="forgetTask">Clear draft</button>
-</div><div class="card" id="fieldFinder"><h2>Find a field tool</h2><label for="fieldSearch">Search tools and references</label><input id="fieldSearch" type="search" placeholder="e.g. flange, offset, TIG" autocomplete="off"><div id="fieldCodeMatch" hidden></div><div id="fieldMatches" class="field-list" aria-live="polite"></div><h3>Favorites</h3><div id="fieldFavorites" class="field-list"></div><h3>Recently opened</h3><div id="fieldRecent" class="field-list"></div></div>
-<div class="card" id="fieldShortcuts"><h2>Field tools</h2>
+
+<div class="card" id="personalTools"><h3>Favorites</h3><div id="fieldFavorites" class="field-list"></div><h3>Recently opened</h3><div id="fieldRecent" class="field-list"></div></div>
+
+<div class="card"><h2>More tools</h2>
 <h3>Welding</h3><div class="field-shortcuts">
-<button type="button" data-field-tab="welding" data-field-heading="Welding Settings Calculator">Weld settings</button>
-<button type="button" data-field-tab="welding" data-field-heading="Wire &amp; Electrode Index">Wire &amp; electrodes</button>
 <button type="button" data-field-tab="procedures" data-field-heading="Quick WPS draft">Procedures</button>
 <button type="button" data-field-tab="welding" data-field-heading="Continuous welding time">Duty cycle</button>
 <button type="button" data-field-tab="automation" data-field-heading="Rotary speed and pass">Weld automation</button>
@@ -223,26 +277,23 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 </div>
 <h3>Pipefitting &amp; fabrication</h3><div class="field-shortcuts">
 <button type="button" data-field-tab="pipe" data-field-heading="Spool cut lists">Spool cut lists</button>
-<button type="button" data-field-tab="pipe" data-field-heading="Fitting takeoff and cut length">Fitting takeoffs</button>
-<button type="button" data-field-tab="pipe" data-field-heading="Rolling offset">Rolling offset</button>
 <button type="button" data-field-tab="pipe" data-field-heading="Pipe ordinates">Pipe ordinates</button>
 <button type="button" data-field-tab="pipe" data-field-heading="Pipe weight per foot">Pipe weights</button>
 <button type="button" data-field-tab="materials" data-field-heading="Material Calculators">Material calculators</button>
-<button type="button" data-field-tab="pipe" data-field-heading="Flange stud">Stud &amp; wrench</button>
 <button type="button" data-field-tab="pipe" data-field-heading="Threaded (screwed)">Threaded fittings</button>
 <button type="button" data-field-tab="pipe" data-field-heading="Buttweld reducer">Reducers</button>
 <button type="button" data-field-tab="pipe" data-field-heading="Valve installation length">Valve lengths</button>
 <button type="button" data-field-tab="pipe" data-field-heading="Surface speed">Shop calculations</button>
 </div>
 <h3>Reference &amp; records</h3><div class="field-shortcuts">
-<button type="button" data-field-tab="formulas" data-field-heading="Formulas &amp; Reference">Formulas</button>
 <button type="button" data-field-tab="codes" data-field-heading="Code lookup">Technical codes</button>
 <button type="button" data-field-tab="records" data-field-heading="Welding Setting Record">Welding records</button>
 <button type="button" data-field-tab="notes" data-field-heading="Saved Reference Notes">Notes</button>
 </div>
 <p class="small">Calculators work offline after caching. External documents need internet access.</p></div>
-<div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
-<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.219</p></div><div class="card">
+</div>
+<button type="button" class="credHome" data-open-credentials>Licenses &amp; Certifications</button><div class="card"><h2>Calculation history</h2><label><input type="checkbox" id="fieldHistoryEnabled" checked> Save calculation results on this device</label><button type="button" id="fieldHistoryClear">Clear history</button><button type="button" id="fieldHistoryExport">Export history JSON</button><div id="fieldHistory" aria-live="polite"></div></div>
+<div class="card"><h2>Field preferences</h2><label>Display<select id="fieldTheme"><option value="light">Light</option><option value="contrast">Outdoor contrast</option><option value="dark">Dark</option></select></label><label><input type="checkbox" id="fieldRemember" checked> Remember welding selections on this device</label><button id="fieldClear" type="button">Clear remembered welding selections</button><button id="fieldUpdate" type="button">Check for app update</button><p id="fieldStatus" class="small" aria-live="polite">Installed page v2.220</p></div><div class="card">
 <h3>Safety / verification rule</h3>
 <p class="warn">Calculated values and suggested welding parameters are starting/reference values only. Production welding must follow the applicable WPS, qualified procedures, project specifications, equipment/manufacturer limits, and governing code. Code requirements should be verified against the current official edition.</p>
 </div>
@@ -483,7 +534,9 @@ body[data-field-theme=contrast] #fieldNav button[aria-current=page]{background:w
 <p><strong>Transverse reference only:</strong> 2.406 − 2.375 = 0.031 in nominal diametral difference; half is 0.0155 in nominal radial difference. Neither establishes actual fit or the axial tip-to-shoulder clearance.</p>
 <p><strong>Worked hypothetical axial example:</strong> B = 8 in, assumed depth 0.63 in at each end, illustrative clearances A = 1/16 in and B = 3/32 in (not prescribed gaps). Insertions are 0.5675 in and 0.53625 in. Tip separation = 8 − 0.5675 − 0.53625 = <strong>6.89625 in</strong> exact arithmetic, nearest 1/16 tape reading <strong>6 7/8 in</strong>. For a collinear 24 in outer cut-tip span with no other components or allowances, combined cuts = 17.10375 in. Individual cuts held: valve station unknown.</p>
 <ul><li>Confirm the exact valve identity and controlled order drawing; measure actual bore, pipe OD and socket depth at each end.</li><li>Obtain approved axial clearances independently; keep radial/diametral fit separate. Do not substitute these nominal differences for weld gaps.</li><li>Hold production dimensions and individual cuts until actual end measurements, valve station, tolerances, allowances, approved job instructions and fit are verified.</li></ul>
-<p class="small">No qualification, material/service approval, tolerance or minimum gap established. A separate adjacent Class 1500 flanged value (14.50 in vs 268 mm; 14.50 in converts to 368.3 mm) conflicts and is excluded. <a href="https://velan.com/wp-content/uploads/2024/09/VEL-CRYO-2001a.pdf#page=20">Velan original catalog, p. 19</a> · <a href="https://www.wheatland.com/wp-content/uploads/2017/12/SureThread-Flyer.pdf#page=2">Wheatland nominal OD corroboration, p. 2</a> · <a href="https://www.nist.gov/pml/owm/si-units-length">NIST exact length conversion</a>. Links require connectivity; card works offline.</p></details></details><details class="card" data-tool-key="pipe:3"><summary><h2>Buttweld reducer takeoff — ASME B16.9</h2></summary><label>Large end NPS<select id="stdReducerLarge" onchange="standardReducerSizes()"><option>1</option><option>1-1/4</option><option>3/4</option><option>4</option><option>5</option><option>18</option><option>20</option><option>22</option><option>24</option></select></label><label>Small end NPS<select id="stdReducerSmall" onchange="standardReducer()"></select></label><div id="stdReducerResult"></div><p class="small">Concentric or eccentric, full weld-end to weld-end length. Only source-inspected combinations are listed. <a href="https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Reducer-Dimension.pdf">B16.9-2024 Table 6.1-11</a>; <a href="https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b16.09.2007.pdf#page=23">B16.9-2007 Table 11</a>.</p></details><details class="card fieldCalc" id="threadCard" data-tool-key="pipe:4"><summary><h2>Threaded (screwed) pipe fittings — NPT</h2></summary><label>Catalog basis<select id="threadCatalog" onchange="threadReference()"><option value="ward">Ward malleable iron Class 300</option><option value="manual">Other fitting / manual override</option></select></label><p class="small">Automatic published takeout currently covers Ward 45° female elbows. Other styles require verified dimensions. <a href="https://irp.cdn-website.com/3ea28d8d/files/uploaded/Ward%20Domestic%20Product%20Catalog%20US%202023_4th%20Edition_05312023_interactive-2643405a.pdf#page=13">Ward catalog 4th edition p.13</a>.</p><div class="grid"><label>Pipe NPS<select id="threadNps" onchange="threadReference()"><option>1/8</option><option>1/4</option><option>3/8</option><option>1/2</option><option>3/4</option><option>1</option><option>1-1/4</option><option>1-1/2</option><option>2</option><option>2-1/2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>First fitting<select id="threadA" onchange="threadReference()"><option>90° elbow</option><option>45° elbow</option><option>Tee run</option><option>Tee branch</option><option>Coupling</option><option>Union</option><option>Threaded flange</option><option>Valve</option><option>Other</option></select></label><label>Second fitting<select id="threadB" onchange="threadReference()"><option>90° elbow</option><option>45° elbow</option><option>Tee run</option><option>Tee branch</option><option>Coupling</option><option>Union</option><option>Threaded flange</option><option>Valve</option><option>Other</option></select></label><label>First center/reference to fitting face (in)<input id="threadFaceA" type="text" data-tape></label><label>Second center/reference to fitting face (in)<input id="threadFaceB" type="text" data-tape></label><label>First engagement (catalog equivalent or measured, in)<input id="threadEngA" type="text" data-tape></label><label>Second engagement (catalog equivalent or measured, in)<input id="threadEngB" type="text" data-tape></label><label>Reference-to-reference distance (optional, in)<input id="threadDistance" type="text" data-tape></label></div><div id="threadRef"></div><button class="calcAction" onclick="threadCalc()">Calculate threaded takeoffs</button><div id="threadResult" class="calcReadout" aria-live="polite"></div><p class="small">Takeoff = reference-to-face dimension minus actual assembled thread engagement. Use measured or manufacturer dimensions for the exact fitting class and material. NPT hand-tight reference is not final wrench-tight engagement. Do not use this calculator to specify tightening torque or turns. ASME B1.20.1 thread reference values; verify against governing edition.</p></details><details class="card" data-tool-key="pipe:5" data-search-terms="flange drilling bolt circle BCD clocking straddle two hole weld neck"><summary><h2>Flange stud &amp; wrench chart</h2></summary><label>ASME B16.5 pressure class<select id="flangeClass" onchange="flangeChart()"><option>150</option><option>300</option><option>600</option></select></label><div id="flangeChartResult"></div><p class="small">All dimensions in inches. Heavy hex nuts (ASME B18.2.2), not regular hex. Verify flange marking and actual nut across flats. Stud length and torque not specified.</p><details><summary>Sources</summary><a href="https://www.flanges.io/flange-dimensions/tools/bolt-chart">Flange stud diameters</a><br><a href="https://www.cyclonebolt.com/bolt-size-chart/">Heavy hex wrench dimensions</a></details>
+<p class="small">No qualification, material/service approval, tolerance or minimum gap established. A separate adjacent Class 1500 flanged value (14.50 in vs 268 mm; 14.50 in converts to 368.3 mm) conflicts and is excluded. <a href="https://velan.com/wp-content/uploads/2024/09/VEL-CRYO-2001a.pdf#page=20">Velan original catalog, p. 19</a> · <a href="https://www.wheatland.com/wp-content/uploads/2017/12/SureThread-Flyer.pdf#page=2">Wheatland nominal OD corroboration, p. 2</a> · <a href="https://www.nist.gov/pml/owm/si-units-length">NIST exact length conversion</a>. Links require connectivity; card works offline.</p></details></details><details class="card" data-tool-key="pipe:3"><summary><h2>Buttweld reducer takeoff — ASME B16.9</h2></summary><label>Large end NPS<select id="stdReducerLarge" onchange="standardReducerSizes()"><option>1</option><option>1-1/4</option><option>3/4</option><option>4</option><option>5</option><option>18</option><option>20</option><option>22</option><option>24</option></select></label><label>Small end NPS<select id="stdReducerSmall" onchange="standardReducer()"></select></label><div id="stdReducerResult"></div><p class="small">Concentric or eccentric, full weld-end to weld-end length. Only source-inspected combinations are listed. <a href="https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Reducer-Dimension.pdf">B16.9-2024 Table 6.1-11</a>; <a href="https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b16.09.2007.pdf#page=23">B16.9-2007 Table 11</a>.</p></details><details class="card fieldCalc" id="threadCard" data-tool-key="pipe:4"><summary><h2>Threaded (screwed) pipe fittings — NPT</h2></summary><label>Catalog basis<select id="threadCatalog" onchange="threadReference()"><option value="ward">Ward malleable iron Class 300</option><option value="manual">Other fitting / manual override</option></select></label><p class="small">Automatic published takeout currently covers Ward 45° female elbows. Other styles require verified dimensions. <a href="https://irp.cdn-website.com/3ea28d8d/files/uploaded/Ward%20Domestic%20Product%20Catalog%20US%202023_4th%20Edition_05312023_interactive-2643405a.pdf#page=13">Ward catalog 4th edition p.13</a>.</p><div class="grid"><label>Pipe NPS<select id="threadNps" onchange="threadReference()"><option>1/8</option><option>1/4</option><option>3/8</option><option>1/2</option><option>3/4</option><option>1</option><option>1-1/4</option><option>1-1/2</option><option>2</option><option>2-1/2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>First fitting<select id="threadA" onchange="threadReference()"><option>90° elbow</option><option>45° elbow</option><option>Tee run</option><option>Tee branch</option><option>Coupling</option><option>Union</option><option>Threaded flange</option><option>Valve</option><option>Other</option></select></label><label>Second fitting<select id="threadB" onchange="threadReference()"><option>90° elbow</option><option>45° elbow</option><option>Tee run</option><option>Tee branch</option><option>Coupling</option><option>Union</option><option>Threaded flange</option><option>Valve</option><option>Other</option></select></label><label>First center/reference to fitting face (in)<input id="threadFaceA" type="text" data-tape></label><label>Second center/reference to fitting face (in)<input id="threadFaceB" type="text" data-tape></label><label>First engagement (catalog equivalent or measured, in)<input id="threadEngA" type="text" data-tape></label><label>Second engagement (catalog equivalent or measured, in)<input id="threadEngB" type="text" data-tape></label><label>Reference-to-reference distance (optional, in)<input id="threadDistance" type="text" data-tape></label></div><div id="threadRef"></div><button class="calcAction" onclick="threadCalc()">Calculate threaded takeoffs</button><div id="threadResult" class="calcReadout" aria-live="polite"></div><p class="small">Takeoff = reference-to-face dimension minus actual assembled thread engagement. Use measured or manufacturer dimensions for the exact fitting class and material. NPT hand-tight reference is not final wrench-tight engagement. Do not use this calculator to specify tightening torque or turns. ASME B1.20.1 thread reference values; verify against governing edition.</p></details><details class="card" data-tool-key="pipe:5" data-search-terms="flange drilling bolt circle BCD clocking straddle two hole weld neck"><summary><h2>Flange stud &amp; wrench chart</h2></summary><div class="grid"><label>Pipe size (NPS, in)<select id="flangeSize" onchange="flangeChart()"><option value="">All sizes</option></select></label>
+<label>ASME B16.5 class<select id="flangeClass" onchange="flangeChart()"><option>150</option><option>300</option><option>600</option><option value="all">Compare classes</option></select></label></div>
+<div id="flangeChartResult" aria-live="polite"></div><p class="small">All dimensions in inches. Heavy hex nuts (ASME B18.2.2), not regular hex. Verify flange marking and actual nut across flats. Stud length and torque not specified.</p><details><summary>Sources</summary><a href="https://www.flanges.io/flange-dimensions/tools/bolt-chart">Flange stud diameters</a><br><a href="https://www.cyclonebolt.com/bolt-size-chart/">Heavy hex wrench dimensions</a></details>
 <details id="flangePatternGuide">
 <summary><strong>NPS 4 bolt circle &amp; clocking · Class 150 vs 300</strong></summary>
 <p><strong>Training only · forged weld neck.</strong> Both patterns have eight holes. Check the bolt circle and the orientation separately. This comparison stays fixed when you change the stud chart. Class 600 is outside its scope.</p>
@@ -1220,6 +1273,7 @@ Coastal Flange · <a href="https://catalog.coastalflange.com/Asset/150-WN.pdf#pa
 <button type="submit" id="jobSubmit">Save</button> <button type="button" id="jobCancel">Cancel</button>
 </form></dialog>
 
+<script src="./field-access.js"></script>
 <script>
 
 function filterFormulaCards(){
@@ -1535,7 +1589,38 @@ function boreArea(id){return Math.PI*id*id/4;}
 function pipeMetalArea(od,wall){return Math.PI*wall*(od-wall);}
 const freshWaterLbPerCubicInch=62.4/1728;
 function pipeWeight(){try{const i=pipeSizes.indexOf($('weightNps').value),d=pipeOD[i],sch=$('weightSch').value,t=sch==='Custom wall'?layoutLength($('weightWall')):pipeWalls[sch][i],rho=Number($('weightMat').value==='custom'?$('weightCustomDensity').value:$('weightMat').value),l=Number($('weightLength').value);if(!(t>0&&t<d/2&&l>0&&rho>0&&Number.isFinite(rho)))throw Error('Enter valid wall and length.');const w=12*pipeMetalArea(d,t)*rho;pipeTable('weightResult',['Measurement','Value'],[['OD',d+' in'],['Wall',t+' in'],['ID',(d-2*t).toFixed(3)+' in'],['Weight per foot',w.toFixed(2)+' lb/ft'],['Total weight',(w*l).toFixed(2)+' lb']]);}catch(e){$('weightResult').textContent=e.message;}}
-function flangeChart(){const sizes=["1/2","3/4","1","1-1/4","1-1/2","2","2-1/2","3","3-1/2","4","5","6","8","10","12","14","16","18","20"],ds=["1/2","5/8","3/4","7/8","1","1-1/8","1-1/4","1-3/8","1-1/2","1-5/8"],wr=["7/8","1-1/16","1-1/4","1-7/16","1-5/8","1-13/16","2","2-3/16","2-3/8","2-9/16"],data={"150":[0,0,0,0,0,1,1,1,1,1,2,2,2,3,3,4,4,5,5],"300":[0,1,1,1,2,1,2,2,2,2,2,2,3,4,5,5,6,6,6],"600":[0,1,1,1,2,1,2,2,2,3,4,4,5,6,6,7,8,9,9]};pipeTable('flangeChartResult',['NPS','Stud diameter','Wrench (AF)'],data[$('flangeClass').value].map((d,i)=>[sizes[i],ds[d],wr[d]]));}
+function flangeChart(filter){
+ const sizes=["1/2","3/4","1","1-1/4","1-1/2","2","2-1/2","3","3-1/2","4","5","6","8","10","12","14","16","18","20"],ds=["1/2","5/8","3/4","7/8","1","1-1/8","1-1/4","1-3/8","1-1/2","1-5/8"],wr=["7/8","1-1/16","1-1/4","1-7/16","1-5/8","1-13/16","2","2-3/16","2-3/8","2-9/16"],data={"150":[0,0,0,0,0,1,1,1,1,1,2,2,2,3,3,4,4,5,5],"300":[0,1,1,1,2,1,2,2,2,2,2,2,3,4,5,5,6,6,6],"600":[0,1,1,1,2,1,2,2,2,3,4,4,5,6,6,7,8,9,9]};
+ const size=$('flangeSize'), pressure=$('flangeClass'), out=$('flangeChartResult');
+ if(size.options.length===1)for(const n of sizes)size.add(new Option(n,n));
+ if(filter){
+  size.value=filter.size;
+  pressure.value=filter.pressure;
+ }
+ const i=sizes.indexOf(size.value);
+ const compare=pressure.value==='all';
+ if(filter && (size.selectedIndex<0 || pressure.selectedIndex<0)){
+  size.value='';
+  pressure.value='all';
+  out.textContent='No exact match. Check the marked size and class. This chart covers Classes 150, 300 and 600 only.';
+  return;
+ }
+ if(compare && i<0){
+  out.textContent='Select a pipe size to compare classes, or choose a class to see all sizes.';
+  return;
+ }
+ if(i<0){
+  pipeTable('flangeChartResult',['NPS','Stud diameter','Wrench (AF)'],data[pressure.value].map((d,j)=>[sizes[j],ds[d],wr[d]]));
+  return;
+ }
+ const classes=compare?Object.keys(data):[pressure.value];
+ const table=pipeTable('flangeChartResult',['Class','Stud diameter (in)','Heavy hex wrench (in)'],classes.map(key=>{
+  const d=data[key][i];
+  return [key,ds[d],wr[d]];
+ }));
+ table.createCaption().textContent='NPS '+size.value+' · Check the class stamped on the flange';
+}
+
 const threadSizes=["1/8","1/4","3/8","1/2","3/4","1","1-1/4","1-1/2","2","2-1/2","3","4","5","6"],threadTPI=[27,18,18,14,14,11.5,11.5,11.5,11.5,8,8,8,8,8],threadL1=[0.1615,0.2278,0.24,0.32,0.339,0.4,0.42,0.42,0.436,0.682,0.766,0.844,0.937,1.012];
 const ward45={"1":[1.31,0.62],"2":[2,1.24],"3":[2.5,1.3],"4":[2.82,1.52],"1/4":[0.81,0.4],"3/8":[0.88,0.47],"1/2":[1,0.46],"3/4":[1.13,0.58],"1-1/4":[1.5,0.79],"1-1/2":[1.69,0.96],"2-1/2":[2.25,1.12]};
 function threadReference(){for(const side of ['A','B']){const row=$('threadCatalog').value==='ward'&&$('thread'+side).value==='45° elbow'?ward45[$('threadNps').value]:null;$('threadFace'+side).value=row?row[0]:'';$('threadEng'+side).value=row?(row[0]-row[1]).toFixed(3):'';}const i=threadSizes.indexOf($('threadNps').value);pipeTable('threadRef',['NPT reference','Value'],[['Threads per inch',threadTPI[i]],['Hand-tight gauge length L1 (in)',threadL1[i].toFixed(4)],['Ward Class 300 45° elbow published takeout', $('threadCatalog').value==='ward'&&ward45[$('threadNps').value]?ordinateFraction(ward45[$('threadNps').value][1],16)+' in ('+ward45[$('threadNps').value][1]+' in)':'Not listed']]);$('threadResult').replaceChildren();}
@@ -2134,9 +2219,10 @@ function put(key, value) {
   replaceStoredRecords(localStorage, entries);
 }
 function showFieldScreen(id) {
+  $('returnToResults').hidden=true;
   document.querySelectorAll('main>section').forEach(section => section.classList.toggle('hidden', section.id !== id));
   const primary = id === 'dashboard' ? 'dashboard' : ['notes','records'].includes(id) ? 'notes' : 'toolDirectory';
-  document.querySelectorAll('#fieldNav button').forEach(button => {
+  document.querySelectorAll('#fieldNav [data-screen]').forEach(button => {
     if (button.dataset.screen === primary) button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   });
@@ -2144,7 +2230,7 @@ function showFieldScreen(id) {
   render();
   window.scrollTo(0,0);
 }
-document.querySelectorAll('#fieldNav button').forEach(button => button.onclick = () => showFieldScreen(button.dataset.screen));
+document.querySelectorAll('#fieldNav [data-screen]').forEach(button => button.onclick = () => showFieldScreen(button.dataset.screen));
 document.querySelectorAll('#tabs button').forEach(button => button.onclick = () => showFieldScreen(button.dataset.tab));
 function filterToolDirectory(){
   const terms=$('toolDirectorySearch').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -2159,7 +2245,7 @@ function filterToolDirectory(){
   $('toolDirectoryEmpty').hidden=count!==0;
 }
 $('toolDirectorySearch').addEventListener('input',filterToolDirectory);
-$('toolDirectoryClear').onclick=()=>{$('toolDirectorySearch').value='';filterToolDirectory();$('toolDirectorySearch').focus();};
+$('toolDirectoryClear').onclick=()=>{$('toolDirectorySearch').value='';$('toolDirectorySearch').dispatchEvent(new Event('input'));$('toolDirectorySearch').focus();};
 filterToolDirectory();
 function saveWeld(){let x=get("welds");x.push({date:new Date().toLocaleString(),process:$("wproc").value,material:$("wmat").value,thickness:$("wthick").value,position:$("wpos").value,amps:$("wamp").value,voltage:$("wvolt").value,notes:$("wnotes").value});put("welds",x);render()}
 function saveCode(){let x=get("codes");x.push({date:new Date().toLocaleString(),org:$("org").value,code:$("code").value,edition:$("edition").value,section:$("section").value,url:$("url").value,notes:$("cnotes").value});put("codes",x);render()}
@@ -2676,8 +2762,93 @@ function initFieldFinder(){
  const moved = new Map([['mechanical:0','shop-surface-speed'],['mechanical:1','shop-torque'],['mechanical:2','shop-shaft-power']]);
  for(const key of ['favorites','recent']) state[key]=[...new Set(state[key].map(id=>moved.get(id)||id))];
  const byId=id=>tools.find(t=>t.id===id);
- function open(t){if(t.sec===formulaSection&&get('formulaSearch').value){get('formulaSearch').value='';filterFormulaCards();}showFieldScreen(t.sec.id);if(t.card.tagName==='DETAILS')t.card.open=true;for(let p=t.card.parentElement;p&&p!==t.sec;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;t.card.scrollIntoView({block:'start'});state.recent=[t.id,...state.recent.filter(x=>x!==t.id)].slice(0,8);save();draw();}
- function list(id,items,empty){const el=get(id);el.replaceChildren();if(!items.length){const p=document.createElement('p');p.className='small';p.textContent=empty;el.append(p);return;}for(const t of items){const row=document.createElement('div');row.className='field-entry';const b=document.createElement('button');b.type='button';b.textContent=t.title+' · '+t.tab;b.onclick=()=>open(t);const star=document.createElement('button');star.type='button';const active=state.favorites.includes(t.id);star.textContent=active?'★':'☆';star.setAttribute('aria-label',(active?'Remove favorite: ':'Add favorite: ')+t.title);star.setAttribute('aria-pressed',String(active));star.onclick=()=>{state.favorites=active?state.favorites.filter(x=>x!==t.id):[...state.favorites,t.id];save();draw();};row.append(b,star);el.append(row);}}
+ const ranked=fieldAccess(tools,byId);
+ const pins=new Map();
+ function starFor(t,button=document.createElement('button')){
+  const active=state.favorites.includes(t.id);
+  button.type='button';
+  button.textContent=active?'★':'☆';
+  button.setAttribute('aria-label',(active?'Remove favorite: ':'Add favorite: ')+t.title);
+  button.setAttribute('aria-pressed',String(active));
+  button.onclick=()=>{
+   state.favorites=active?state.favorites.filter(x=>x!==t.id):[...state.favorites,t.id];
+   save();
+   draw();
+   if(pins.has(t.id))starFor(t,pins.get(t.id));
+  };
+  return button;
+ }
+ function open(t,origin){
+  if(t.sec===formulaSection&&get('formulaSearch').value){get('formulaSearch').value='';filterFormulaCards();}
+  showFieldScreen(t.sec.id);
+  if(t.card.tagName==='DETAILS')t.card.open=true;
+  for(let p=t.card.parentElement;p&&p!==t.sec;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+  if(t.flange)flangeChart(t.flange);
+  if(t.query){
+   const search=get('consumableQuery');
+   search.value=t.query;
+   search.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  if(origin){
+   const back=get('returnToResults');
+   back.hidden=false;
+   back.onclick=()=>{
+    showFieldScreen(origin==='fieldMatches'?'dashboard':'toolDirectory');
+    const prior=Array.from(get(origin).querySelectorAll('[data-return-tool]')).find(b=>b.dataset.returnTool===t.id);
+    if(prior){prior.focus({preventScroll:true});prior.scrollIntoView({block:'center'});}
+   };
+  }
+  t.card.scrollIntoView({block:'start'});
+  state.recent=[t.id,...state.recent.filter(x=>x!==t.id)].slice(0,8);
+  save();draw();
+ }
+ function list(id,items,empty){
+  const el=get(id);el.replaceChildren();
+  if(!items.length){
+   if(empty){const p=document.createElement('p');p.className='small';p.textContent=empty;el.append(p);}
+   return;
+  }
+  const search=id==='fieldMatches'||id==='directoryResults';
+  for(const t of items){
+   const row=document.createElement('div');row.className='field-entry';
+   const b=document.createElement('button');b.type='button';
+   b.textContent=t.title+' · '+(t.flange?t.flange.label:t.query?'Search for '+t.query:t.tab);
+   if(search)b.dataset.returnTool=t.id;
+   b.onclick=()=>open(t,search?id:null);
+   row.append(b,starFor(t));el.append(row);
+  }
+ }
+ for(const t of tools){
+  if(!t.card.matches('details.card,details.formulaEntry'))continue;
+  const summary=t.card.querySelector(':scope > summary');
+  if(!summary)continue;
+  const pin=starFor(t);
+  pin.className='toolPin';
+  pin.title='Favorite this tool';
+  pins.set(t.id,pin);
+  // Keep the rotary planner directly under its heading.
+  const planner=t.card.querySelector(':scope > #travelPlanner');
+  (planner || summary).after(pin);
+ }
+ for(const b of get('fieldShortcuts').querySelectorAll('[data-field-tab]')){
+  const t=tools.find(t=>t.sec.id===b.dataset.fieldTab&&t.title.startsWith(b.dataset.fieldHeading));
+  if(t)b.onclick=()=>open(t);
+ }
+ function directory(){
+  const matches=ranked(get('toolDirectorySearch').value).slice(0,5);
+  list('directoryResults',matches,'');
+  const count=get('tabs').querySelectorAll('[data-menu-terms]:not([hidden])').length;
+  get('toolDirectoryEmpty').hidden=matches.length>0||count>0;
+  get('toolDirectoryCount').hidden=!count&&!!matches.length;
+ }
+ get('toolDirectorySearch').addEventListener('input',directory);
+ for(const [field,results] of [['fieldSearch','fieldMatches'],['toolDirectorySearch','directoryResults']]){
+  get(field).addEventListener('keydown',event=>{
+   if(event.key!=='Enter'||event.isComposing)return;
+   const first=get(results).querySelector('[data-return-tool]');
+   if(first){event.preventDefault();first.click();}
+  });
+ }
  const materials=get('materialTools');
  for (const [name,keys] of [
   ['Weight by shape',['formulas:4']], ['Pipe and contents',['pipe-capacity-filled-weight','formulas:5']],
@@ -2713,12 +2884,20 @@ function initFieldFinder(){
   list(id,items,'');
  }
  function draw(){formulaList('formulaFavorites',state.favorites.map(byId).filter(inFormulas));formulaList('formulaRecent',state.recent.map(byId).filter(inFormulas));
-  const q=get('fieldSearch').value.trim().toLowerCase().split(/\s+/).filter(Boolean);list('fieldMatches',q.length?tools.filter(t=>q.every(w=>t.search.includes(w))).sort((a,b)=>Number(q.every(w=>b.title.toLowerCase().includes(w)))-Number(q.every(w=>a.title.toLowerCase().includes(w)))).slice(0,25):[],'Type to find a calculator or reference.');list('fieldFavorites',state.favorites.map(byId).filter(Boolean),'No favorites yet. Use the star next to a search result.');list('fieldRecent',state.recent.map(byId).filter(Boolean),'No recent tools yet.');}
+  findHome();
+  directory();
+  list('fieldFavorites',state.favorites.map(byId).filter(Boolean),'Tap ☆ on a tool to keep it here.');
+  list('fieldRecent',state.recent.map(byId).filter(Boolean),'No recent tools yet.');
+ }
+ function findHome(){
+  const raw=get('fieldSearch').value.trim();
+  list('fieldMatches',ranked(raw).slice(0,25),raw?'No tool found. Try a shorter name, like stud, rod or offset.':'');
+ }
  function history(){const el=get('fieldHistory');el.replaceChildren();for(const r of state.history.slice(0,20)){if(!r||typeof r.result!=='string')continue;const d=document.createElement('details');d.className='field-history-item';const h=document.createElement('summary');h.textContent=String(r.title)+' · '+new Date(r.time).toLocaleString();const pre=document.createElement('pre');pre.textContent=r.result;const note=document.createElement('p');note.className='small';note.textContent='Saved output only; recheck inputs and governing references before reuse.';d.append(h,pre,note);el.append(d);}if(!el.children.length)el.textContent='No saved calculations.';}
- get('fieldSearch').addEventListener('input',draw);get('fieldHistoryEnabled').checked=state.enabled;get('fieldHistoryEnabled').onchange=e=>{state.enabled=e.target.checked;save();};get('fieldHistoryClear').onclick=()=>{if(confirm('Clear saved calculation history?')){state.history=[];save();history();}};get('fieldHistoryExport').onclick=()=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify(state.history,null,2)],{type:'application/json'}));a.href=u;a.download='trades-calculation-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+ get('fieldSearch').addEventListener('input',findHome);get('fieldHistoryEnabled').checked=state.enabled;get('fieldHistoryEnabled').onchange=e=>{state.enabled=e.target.checked;save();};get('fieldHistoryClear').onclick=()=>{if(confirm('Clear saved calculation history?')){state.history=[];save();history();}};get('fieldHistoryExport').onclick=()=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify(state.history,null,2)],{type:'application/json'}));a.href=u;a.download='trades-calculation-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
  const outputIds=['recResult','heatResult','dutyResult','planResult','rotaryResult','wireResult','threadResult','ordResult','fitResult','weightResult','fillResult','straightResult','cutResult','circResult','offsetResult','surfaceResult','torqueResult','hpResult','genericThroat','arc'];
  const lengths=new Set(['straightResult','cutResult','circResult']);
- document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('#formulaWorkflows,#formulaFavorites,#formulaRecent'))return;const card=b.closest('.formulaEntry,.card');if(!card||card.closest('#dashboard'))return;const t=tools.find(t=>t.card===card);if(t){state.recent=[t.id,...state.recent.filter(x=>x!==t.id)].slice(0,8);save();draw();}
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('.toolPin,#formulaWorkflows,#formulaFavorites,#formulaRecent'))return;const card=b.closest('.formulaEntry,.card');if(!card||card.closest('#dashboard'))return;const t=tools.find(t=>t.card===card);if(t){state.recent=[t.id,...state.recent.filter(x=>x!==t.id)].slice(0,8);save();draw();}
  if(!/calculate|generate ordinates|show speed chart/i.test(b.textContent))return;
  const outputs=outputIds.map(get).filter(x=>x&&card.contains(x)&&(x.id!=='planResult'||b.getAttribute('onclick')==='planAutomation()'));setTimeout(()=>{for(const out of outputs){const raw=out.innerText.trim();if(!raw||raw==='—')continue;if(lengths.has(out.id)&&/^\d+(\.\d+)?$/.test(raw)){const old=get(out.id+'Fraction');if(old)old.remove();const note=document.createElement('div');note.id=out.id+'Fraction';note.className='field-fraction';note.textContent='Nearest 1/16 in: '+ordinateFraction(Number(raw))+' in';out.after(note);}if(!state.enabled)continue;const result=(out.id==='heatResult'?(raw+' '+get('arcResultUnit').textContent+' '+get('arcEnergyDetail').textContent).trim():raw).slice(0,12000);state.history.unshift({title:t?t.title:b.textContent.trim(),time:new Date().toISOString(),result});}state.history=state.history.slice(0,40);save();history();},0);});
  draw();history();
