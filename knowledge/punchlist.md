@@ -1,13 +1,13 @@
 # Trades Reference Assistant master punch list
 
 <!-- P8-002b current begin -->
-## P8-002b · Reviewed snapshot 2026-12-31T11:12:40-06:00 · RECOVERY
+## P8-002b · Reviewed snapshot 2026-12-31T13:06:14-06:00 · RECOVERY
 
 Open PRs 1 · unresolved ≥52 · PR deficit 0 · handoff deficit ≥48 · target 0–4 each.
 
 Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
 
-Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; flagged-record reviews/holds: 7; ledger-only: 1; historical consumer reviews/holds: 27. Indexed 559 ledger comments, 273 branches and 257 PRs. Full #20 pagination 559, all 273 branches, 257 PRs; 235/235 merge SHAs in 1036 pinned ancestry. All 257 PR changed-file lists and 227 first-parent merge comparisons; 121 register-path scopes linked to existing lineage (not exact net). 194 exact merge text locators, 41 recovered push locator PRs (34 groups/68 jobs); 45 structured events/46 IDs. 326/330 register comparisons; two malformed stored blobs/four direct gaps, restoration endpoints linked to already counted IDs. 120 distinct record identities, 113 current, seven owner-approved #208 removals preserved. 14 repo-backed pending + 3 register holds + 7 flagged + 1 ledger-only + 27 historical residuals = H floor 52. 178 merged PR scopes still lack explicit handoff disposition. 61 register-only scopes screened, ten mapped to seven existing IDs; no fresh arrival or discharge. Exact H, A7/R7, eligibility, measured net rate and ETA remain unknown.
+Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; flagged-record reviews/holds: 7; ledger-only: 1; historical consumer reviews/holds: 27. Indexed 561 ledger comments, 273 branches and 258 PRs. Full #20 pagination 561, 273 branches and 258 PRs; 236/236 merge SHAs in 1038 pinned ancestry. All 258 PR file lists, 228 first-parent comparisons; 121 register-path scopes. 195 exact merge text locators, 41 recovered push locator PRs (34 groups/68 jobs); 47 structured events/51 IDs. 326/330 register comparisons, four direct malformed lineage gaps. 120 record identities, 113 current; seven owner-approved #208 removals preserved. Nine historical merged PR scopes now dispositioned as previously owner-retired (six exact archived-record scopes, three retired app consumers); seven closed preservation proofs (one exact #93→#97 alias, six owner-retired unique record branches). 169 merged PR scopes still lack explicit handoff disposition; other control/app scopes and prior closures remain under review. 14 repo-backed pending + 3 register holds + 7 flagged + 1 ledger-only + 27 historical residuals = H floor 52. No newly counted release or retirement. Exact H, A7/R7, eligibility, daily net rate and ETA remain unknown.
 
 **Recovery only.** No new intake until verified zero backlog and owner confirmation. Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.
 
