@@ -1,24 +1,24 @@
 # Trades Reference Assistant master punch list
 
 <!-- P8-002b current begin -->
-## P8-002b · Reviewed snapshot 2026-12-30T21:28:00-06:00 · RECOVERY
+## P8-002b · Reviewed snapshot 2026-12-30T22:05:54-06:00 · RECOVERY
 
-Open PRs 1 · unresolved ≥14 · PR deficit 0 · handoff deficit ≥10 · target 0–4 each.
+Open PRs 2 · unresolved ≥18 · PR deficit 0 · handoff deficit ≥14 · target 0–4 each.
 
 Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
 
-Repository-backed pending: 14 at this snapshot. Reviewed 546 ledger comments, 272 branches and 251 PRs. Full ledger pagination complete; legacy unstructured arrival-disposition and historical release proof review not complete. The repository-backed 14 is exact at this cut; global H remains a lower bound. No historical weekly arrival/discharge rate is inferred.
+Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; ledger-only: 1. Indexed 547 ledger comments, 272 branches and 252 PRs. Full pagination indexed, 229/229 historical merge SHAs in current main history; 188 have an exact full merge-SHA locator in #20 or main control files; 41 do not. Link presence is NOT live-proof. 14 branch/PR-backed items + 3 explicit existing main register source holds + 1 ledger-only example = known floor 18; generic backlog and flagged record statuses retained for crosswalk. Historical arrival/disposition, unique preservation and release-proof review remain incomplete; exact global H, measured weekly/daily rates and ETA unknown.
 
 **Recovery only.** No new intake until verified zero backlog and owner confirmation. Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.
 
 | Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |
 |---|---:|---:|---:|---:|---:|---:|
-| all | 1 | ≥14 | 0 | 1 | 0 | 0 |
+| all | 2 | ≥18 | 0 | 4 | 0 | 0 |
 | b31 | 0 | ≥0 | 0 | 0 | 0 | 0 |
-| codes | 1 | ≥4 | 0 | 0 | 0 | 0 |
-| consumables | 0 | ≥2 | 0 | 1 | 0 | 0 |
-| controls | 0 | ≥1 | 0 | 0 | 0 | 0 |
-| fabrication | 0 | ≥2 | 0 | 0 | 0 | 0 |
+| codes | 1 | ≥6 | 0 | 2 | 0 | 0 |
+| consumables | 0 | ≥3 | 0 | 2 | 0 | 0 |
+| controls | 1 | ≥1 | 0 | 0 | 0 | 0 |
+| fabrication | 0 | ≥3 | 0 | 0 | 0 | 0 |
 | procedures | 0 | ≥2 | 0 | 0 | 0 | 0 |
 | settings | 0 | ≥3 | 0 | 0 | 0 | 0 |
 

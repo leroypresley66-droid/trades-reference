@@ -80,7 +80,49 @@ class InventoryTest(unittest.TestCase):
             tr.report(doc)
         doc['inventoryComplete'] = False
         doc['inventoryAudit']['branchOnly'] = []
-        with self.assertRaisesRegex(ValueError, 'unaccounted'):
+        with self.assertRaisesRegex(ValueError, 'repo-backed total mismatch|unaccounted'):
+            tr.report(doc)
+
+    def test_explicit_register_and_ledger_holds_partition_pending(self):
+        reg = item('reg', state='blocked', blocker='Source access', path='knowledge/settings.json', blob='b'*40)
+        led = item('123', source=PROOF)
+        doc = snapshot(item(), reg, led, complete=False)
+        audit = dict(repositoryBackedInventoryComplete=True, repositoryBackedPending=1,
+            historicalLedgerReviewComplete=False, openPullRequests=[],
+            branchOnly=[dict(branch='research/test', disposition='pending', id='one')],
+            closedUnmerged=[], closedUnmergedPullRequests=0,
+            mainRegisterBacklog=[dict(id='reg', path=reg['path'], blob=reg['blob'], source=PROOF, countedAsHandoff=True)],
+            mainRegisterHoldsPending=1, ledgerOnly=[dict(id='123', comment=123, source=PROOF)], ledgerOnlyPending=1)
+        doc['inventoryAudit'] = audit
+        self.assertEqual(tr.report(doc)['scopes']['all']['h'], 3)
+        audit['ledgerOnly'] = []
+        with self.assertRaisesRegex(ValueError, 'ledger-only'):
+            tr.report(doc)
+        audit['ledgerOnly'] = [dict(id='one', comment=123, source=PROOF)]
+        with self.assertRaisesRegex(ValueError, 'overlapping'):
+            tr.report(doc)
+        audit['ledgerOnly'] = [dict(id='123', comment=123, source=PROOF)]
+        audit['mainRegisterBacklog'][0]['blob'] = 'c'*40
+        with self.assertRaisesRegex(ValueError, 'register hold'):
+            tr.report(doc)
+
+    def test_historical_locator_index_cannot_omit_comments_or_merges(self):
+        doc = snapshot(item(), complete=False)
+        doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True, repositoryBackedPending=1,
+            historicalLedgerReviewComplete=False, openPullRequests=[], branchOnly=[dict(branch='x', disposition='pending', id='one')],
+            closedUnmerged=[], closedUnmergedPullRequests=0, commentsFetched=2, lastLedgerComment=124,
+            mergedPullRequests=1, mergedCommitsInMainHistory=1, mainHistoryHead=doc['main'],
+            historicalProofIndex=dict(commentCandidates=[[123, [3]], [124, []]],
+                noAutomaticPRCandidateReviewed=[dict(comment=124, disposition='manual')],
+                mergedPRs=[dict(pr=3, merge='c'*40, inMain=True, exactLedgerComments=[123], exactControlFiles=[])],
+                missingExactMergeLocator=[]))
+        self.assertEqual(tr.report(doc)['scopes']['all']['h'], 1)
+        idx = doc['inventoryAudit']['historicalProofIndex']
+        idx['commentCandidates'].pop()
+        with self.assertRaisesRegex(ValueError, 'coverage mismatch'):
+            tr.report(doc)
+        idx['commentCandidates'].append([124, []]); idx['mergedPRs'][0]['inMain'] = False
+        with self.assertRaisesRegex(ValueError, 'invalid merged PR'):
             tr.report(doc)
 
     def test_unknowns_and_incomplete_week(self):
@@ -170,8 +212,19 @@ class ReportTest(unittest.TestCase):
                            released('four'), prs=[4], complete=False)
         change = tr.movement(prior, current)
         self.assertEqual(change, dict(qBefore=1, opened=[4], closed=[3], qAfter=1,
-                                     hBefore=2, new=['four', 'three'], discharged=['four', 'one'],
+                                     hBefore=2, new=['four', 'three'], discovered=[], discoveredPending=[], discharged=['four', 'one'],
                                      hAfter=2, complete=False))
+
+    def test_rediscovered_history_not_new_arrivals_or_discharge(self):
+        prior = snapshot(item(), complete=False)
+        current = snapshot(item(), item('old-hold', discoveredExisting=True),
+                           released('old-live', discoveredExisting=True), complete=False)
+        result = tr.movement(prior, current)
+        self.assertEqual(result['new'], [])
+        self.assertEqual(result['discovered'], ['old-hold', 'old-live'])
+        self.assertEqual(result['discoveredPending'], ['old-hold'])
+        self.assertEqual(result['discharged'], [])
+        self.assertEqual(result['hBefore'] + len(result['new']) + len(result['discoveredPending']) - len(result['discharged']), result['hAfter'])
 
     def test_no_removal_reopening_or_identity_drift(self):
         old = item(recordId='rec', path='knowledge/settings.json')

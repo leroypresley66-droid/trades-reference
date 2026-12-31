@@ -1,19 +1,19 @@
 # Release evidence and next reviews · December 19, 2026
 
 <!-- P8-002b current begin -->
-## P8-002b · Reviewed snapshot 2026-12-30T21:28:00-06:00 · RECOVERY
+## P8-002b · Reviewed snapshot 2026-12-30T22:05:54-06:00 · RECOVERY
 
-Open PRs 1 · unresolved ≥14 · PR deficit 0 · handoff deficit ≥10 · target 0–4 each.
+Open PRs 2 · unresolved ≥18 · PR deficit 0 · handoff deficit ≥14 · target 0–4 each.
 
 Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
 
-Repository-backed pending: 14 at this snapshot. Reviewed 546 ledger comments, 272 branches and 251 PRs. Full ledger pagination complete; legacy unstructured arrival-disposition and historical release proof review not complete. The repository-backed 14 is exact at this cut; global H remains a lower bound. No historical weekly arrival/discharge rate is inferred.
+Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; ledger-only: 1. Indexed 547 ledger comments, 272 branches and 252 PRs. Full pagination indexed, 229/229 historical merge SHAs in current main history; 188 have an exact full merge-SHA locator in #20 or main control files; 41 do not. Link presence is NOT live-proof. 14 branch/PR-backed items + 3 explicit existing main register source holds + 1 ledger-only example = known floor 18; generic backlog and flagged record statuses retained for crosswalk. Historical arrival/disposition, unique preservation and release-proof review remain incomplete; exact global H, measured weekly/daily rates and ETA unknown.
 
 **Recovery only.** No new intake until verified zero backlog and owner confirmation. Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.
 
 | Work item | Stage | Owner | Next action |
 |---|---|---|---|
-| [Central tracker reconciliation](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8208110432) | staged | General integration | Highest recovery priority: release this candidate through CI; finish historical ledger-only coverage and recompute measured ETA. |
+| [Central tracker reconciliation](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8208110432) | review | General integration | Reconcile historical arrival/disposition proof and retained source holds; verify candidate CI, push and publication, then finish inventory before discharge. |
 | [FP-24 bridge welding code and edition intake](https://github.com/leroypresley66-droid/trades-reference/pull/237) | review | General integration | Reconcile fresh main after #222; independently review source and exact current-head CI, retain qualification hold. |
 | [NYC fuel gas distribution test evidence checklist](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8201622055) | staged | General integration | Check the local adoption and test evidence with the original sources. Keep project-specific limits open. |
 | [Historical stainless Power MIG 350MP Power Mode thickness chart](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8202907204) | staged | Welding Settings integration | Recheck the source for advanced reference. Keep mode-specific trim separate from general guidance and unresolved data out of settings. |
@@ -27,6 +27,10 @@ Repository-backed pending: 14 at this snapshot. Reviewed 546 ledger comments, 27
 | [Lincoln Outershield 71 Elite .045 source-paired points](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8234626721) | staged | Consumables integration | Independent review and fresh-main reconciliation; preserve applicability holds. |
 | [Oklahoma 2024 IFGC adoption and text conflict](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8235989777) | staged | Codes integration | Independent review and fresh-main reconciliation; preserve applicability holds. |
 | [Miller XMT 350 single-phase duty evidence](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-8237492161) | staged | Settings integration | Independent review and fresh-main reconciliation; preserve applicability holds. |
+| [API 1104 exact edition and amendment access](https://github.com/leroypresley66-droid/trades-reference/blob/e166c8b5ec8782e5ff87ef7e5d9134ac032b798f/knowledge/codes.json) | blocked | Codes integration | Verify exact 21st edition and all incorporated amendments via authorized access; do not label any as verified full text. |
+| [API/ASME qualification transfer evidence gap](https://github.com/leroypresley66-droid/trades-reference/blob/e166c8b5ec8782e5ff87ef7e5d9134ac032b798f/knowledge/codes.json) | blocked | Codes integration | Compare authorized edition-specific API and ASME text before any transfer guidance; default to no automatic equivalence. |
+| [CORE-BRIGHT WFS, polarity and measurement-identity hold](https://github.com/leroypresley66-droid/trades-reference/blob/e166c8b5ec8782e5ff87ef7e5d9134ac032b798f/knowledge/settings.json) | blocked | Consumables integration | Obtain ESAB clarification of WFS and polarity and explicit measurement definitions. Do not auto-map groups.ctwd strings or promote a guessed endpoint. Integration may display held evidence, not equipment recommendations. |
+| [Weldbend NPS 4 90° LR elbow cut-length training check (ledger-only)](https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7547956212) | review | Fabrication integration | Compare the exact published NPS 4 LR takeout and 48 in two-elbow worked example against later fitting/spool releases and current app offline. Preserve original linked evidence and job fit-up limits; do not count as delivered without proof. |
 <!-- P8-002b current end -->
 
 ## December 30 · P8-U-02 · Find a field tool by task

@@ -56,6 +56,7 @@ def validate(doc):
         key = item['id']
         check(re.fullmatch(r'[A-Za-z0-9._-]+', key) and key not in ids, 'bad or duplicate ID')
         ids.add(key)
+        check(type(item.get('discoveredExisting', False)) is bool, f'{key}: invalid discovery flag')
         check(item['stream'] in STREAMS and item['state'] in STATES, f'{key}: bad scope/state')
         check(all(isinstance(item.get(k), str) and item[k].strip()
                   for k in ('roadmap', 'title', 'owner', 'next', 'source')), f'{key}: missing context')
@@ -120,17 +121,58 @@ def validate(doc):
         check(not doc['inventoryComplete'] or audit['historicalLedgerReviewComplete'] is True,
               'historical ledger gap cannot be certified complete')
         if audit['repositoryBackedInventoryComplete']:
-            check(audit['repositoryBackedPending'] == len(pending), 'repo-backed total mismatch')
             check(numbers(audit['openPullRequests']) == opened, 'audit PR mismatch')
             branch_rows = audit['branchOnly']
             check(len({b['branch'] for b in branch_rows}) == len(branch_rows), 'duplicate branch')
             active = [b['id'] for b in branch_rows if b['disposition'] == 'pending']
             check(len(active) == len(set(active)), 'duplicate active branch handoff')
             pr_ids = {r['id'] for r in doc['handoffs'] if opened & set(r['prs'])}
-            check(set(active) | pr_ids == pending and not set(active) & pr_ids,
-                  'unaccounted repository-backed work')
+            branch_ids = set(active)
+            repo_ids = branch_ids | pr_ids
+            check(audit['repositoryBackedPending'] == len(repo_ids) and not branch_ids & pr_ids,
+                  'repo-backed total mismatch or overlap')
+            by_id = {r['id']: r for r in doc['handoffs']}
+            register_rows = audit.get('mainRegisterBacklog', [])
+            register_ids = [r['id'] for r in register_rows if r['countedAsHandoff']]
+            check(len({r['id'] for r in register_rows}) == len(register_rows), 'duplicate register backlog ID')
+            check(audit.get('mainRegisterHoldsPending', 0) == len(register_ids), 'main-register hold count mismatch')
+            for r in register_rows:
+                check(type(r['countedAsHandoff']) is bool and sha(r['blob']) and proof(r['source']) and r['path'],
+                      'unverified main register locator')
+                if r['countedAsHandoff']:
+                    item = by_id.get(r['id'], {})
+                    check(item.get('path') == r['path'] and item.get('blob') == r['blob'] and
+                          item.get('state') in ('blocked', 'review'), 'unaccounted register hold')
+            ledger_rows = audit.get('ledgerOnly', [])
+            ledger_ids = [r['id'] for r in ledger_rows]
+            check(len(set(ledger_ids)) == len(ledger_ids) and audit.get('ledgerOnlyPending', 0) == len(ledger_ids),
+                  'duplicate or missing ledger-only handoff')
+            for r in ledger_rows:
+                item = by_id.get(r['id'], {})
+                check(type(r['comment']) is int and r['comment'] > 0 and proof(r['source']) and
+                      item.get('source') == r['source'], 'unaccounted ledger-only evidence')
+            partitions = [repo_ids, set(register_ids), set(ledger_ids)]
+            check(sum(map(len, partitions)) == len(set().union(*partitions)) and set().union(*partitions) == pending,
+                  'unaccounted or overlapping pending handoff')
             check(len(numbers([r['pr'] for r in audit['closedUnmerged']])) ==
                   audit['closedUnmergedPullRequests'], 'closed PR accounting mismatch')
+        index = audit.get('historicalProofIndex')
+        if index:
+            comments = index['commentCandidates']
+            comment_ids = numbers([row[0] for row in comments])
+            check(len(comment_ids) == audit['commentsFetched'] and max(comment_ids) == audit['lastLedgerComment'],
+                  'historical comment-index coverage mismatch')
+            unmatched = {row[0] for row in comments if not row[1]}
+            reviewed = numbers([row['comment'] for row in index['noAutomaticPRCandidateReviewed']])
+            check(unmatched == reviewed, 'unmatched comment review gap')
+            merged = index['mergedPRs']
+            check(len(numbers([r['pr'] for r in merged])) == audit['mergedPullRequests'], 'merged PR coverage mismatch')
+            check(all(sha(r['merge']) and r['inMain'] is True and set(r['exactLedgerComments']) <= comment_ids for r in merged),
+                  'invalid merged PR locator')
+            missing = {r['pr'] for r in merged if not (r['exactLedgerComments'] or r['exactControlFiles'])}
+            check(missing == numbers(index['missingExactMergeLocator']), 'missing merge locator count mismatch')
+            check(audit['mergedCommitsInMainHistory'] == len(merged) and audit['mainHistoryHead'] == doc['main'],
+                  'historical ancestry snapshot mismatch')
     check(type(doc.get('recoveryOnly', False)) is bool, 'invalid recovery lock')
     return now
 
@@ -203,9 +245,15 @@ def movement(prior, current):
             check(after[key]['state'] == row['state'], f'{key}: changed discharge')
     prev_prs, next_prs = set(prior['openPRs']), set(current['openPRs'])
     added = after.keys() - before.keys()
+    # A pre-existing ledger or register hold discovered during reconciliation
+    # is an inventory correction, not work admitted this period. Historical
+    # live rows rediscovered are not new discharges either.
+    discovered = {key for key in added if after[key].get('discoveredExisting')}
+    arrivals = added - discovered
     return dict(qBefore=len(prev_prs), opened=sorted(next_prs-prev_prs), closed=sorted(prev_prs-next_prs),
-                qAfter=len(next_prs), hBefore=len(old), new=sorted(added),
-                discharged=sorted((old | added) - new), hAfter=len(new),
+                qAfter=len(next_prs), hBefore=len(old), new=sorted(arrivals),
+                discovered=sorted(discovered), discoveredPending=sorted(discovered & new),
+                discharged=sorted((old | arrivals) - new), hAfter=len(new),
                 complete=prior['inventoryComplete'] and current['inventoryComplete'])
 
 
@@ -225,8 +273,9 @@ def panels(doc):
               'and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).']
     audit = doc.get('inventoryAudit')
     if audit:
-        common += ['', f"Repository-backed pending: {audit['repositoryBackedPending']} at this snapshot. "
-                   f"Reviewed {audit['commentsFetched']} ledger comments, {audit['branchesFetched']} branches "
+        common += ['', f"Branch/PR-backed pending: {audit['repositoryBackedPending']} at this snapshot. "
+                   f"Existing main-register holds: {audit.get('mainRegisterHoldsPending', 0)}; ledger-only: {audit.get('ledgerOnlyPending', 0)}. "
+                   f"Indexed {audit['commentsFetched']} ledger comments, {audit['branchesFetched']} branches "
                    f"and {audit['pullRequestsFetched']} PRs. {audit['coverageGap']}"]
     if doc.get('recoveryOnly'):
         common += ['', '**Recovery only.** No new intake until verified zero backlog and owner confirmation. '
