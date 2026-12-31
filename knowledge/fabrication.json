@@ -7541,9 +7541,9 @@
       "fieldQuestion": "Can total water-filled pipe weight be divided equally among hangers when spans or valve locations differ?",
       "sourceUrl": "https://www.eaton.com/content/dam/eaton/products/support-systems/pipe-hangers/pipe-straps/pipe-hanger-and-supports-ca310001en.pdf#page=323",
       "edition": "Eaton B-Line series Pipe Hangers & Supports, CA310001EN, October 2019, PH-20",
-      "section": "Printed p. 319, Schedule 40 Steel Pipe Data, NPS 4 row and footnotes. Publication/date on final back cover. PDF page anchor 323 follows search indexing, visual page mapping unconfirmed.",
+      "section": "Printed p. 319, Schedule 40 Steel Pipe Data, NPS 4 row and footnotes, CA310001EN October 2019 PH-20; colophon confirmed. In the Pace Supply original catalog copies physical page 322 of 357, with colophon p.357; in the Ferguson original catalog copy physical page 321 of 356, with colophon p.356. Next leaf is Schedule 80 in all three. Publisher URL anchor 323 was search-derived and direct publisher PDF remained inaccessible; do not assume physical numbering matches another copy.",
       "accessedOn": "2026-12-13",
-      "verifiedOn": "2026-12-19",
+      "verifiedOn": "2026-12-31",
       "verificationStatus": "source-checked",
       "applicability": "Original training arithmetic using a nominal NPS 4 Schedule 40 steel water-filled line and an explicitly simply supported static model. Record is for load bookkeeping. Project span, support selection and structural reactions need the actual design.",
       "units": {
@@ -7601,9 +7601,9 @@
         "Keep manufacturer span/rod references alongside their publication and limits. Obtain the job support layout and assembly capacities before selecting hardware.",
         "Retain input/source units, the assumed model, both reactions, force and moment checks, and any unconfirmed load or attachment detail."
       ],
-      "readiness": "Integration reference review: physical sample locator corrected toPDF7/15140-7; training equilibrium checks verified. Historical catalog page/weights remain held; calculatorEligiblefalse. No support sizing, hardware selection, actual load or new app consumer cleared.",
+      "readiness": "Historical PH-20 page-access and edition blocker resolved for the exact historical NPS 4 Schedule 40 row through actual manufacturer catalog pages and colophons hosted by distributors. Training/reference evidence submitted for review; historical page is not a current job requirement. calculatorEligible remains false: no new app consumer, hardware/spacing/rod selection, model-specific actual load, structural/assembly capacity or production approval cleared. Pending independent integration and all release gates; unresolved field/application scope retained.",
       "calculatorEligible": false,
-      "limitations": "No pipe-spool drawing was supplied for this support example. Lengths and point load are synthetic. No catalog images, drawings or tables reproduced. Link to originals, whose reuse permission is not established. Missing full PDF access prevents claiming a verified edition reader. The catalog span and rod row do not establish local adoption, anchor capacity, beam strength, allowable stress, deflection, seismic loads or thermal movement. Continuous-pipe reactions require a suitable structural model.",
+      "limitations": "No controlling job support layout, bearing stations, approved load/assembly capacities or design model supplied. Lengths and point loads are synthetic. Historical PH-20 exact page and colophon recovered via distributor-hosted original copies; not every catalog page audited, not a current-edition statement or complete authorized in-app reader. No catalog images or tables reproduced; link only (reuse rights not established). Catalog span/rod reference cannot establish governing code, local adoption, actual bearing span, allowable assembly load, anchor/beam strength, deflection, seismic or thermal effects. Continuous-pipe reactions need an appropriate structural model. Separately rounded imperial and metric catalog values are retained, not averaged or treated as exact conversions.",
       "workedTests": [
         {
           "input": "Training single 12 ft span, q = 16.3 lbf/ft. Total gravity load.",
@@ -8824,6 +8824,450 @@
           "historicalCheckBoundary": "Original60bounds+15retainedscript assertions replayed successfully. Two old documentary page-change illustrations do not verify an actual locator and their7-to8source claim is superseded. Active physical PDF checks establish7.",
           "currentChecks": "73current reaction/span/drawing/datum checks plus4physical PDF checks=77. Two superseded documentary illustrations retained only as history."
         }
+      },
+      "sourceReview20261231": {
+        "roadmapId": "P3-F-08",
+        "verifiedOn": "2026-12-31",
+        "stableHandoffId": "eaton-ph20-nps4-water-filled-support-load-201910",
+        "scope": "Existing #163 residual only, no new intake or identity; source-access sub-blocker independently resolved without awaiting the already dispatched inquiry. Not a discharge or proof of a new app consumer.",
+        "priorActiveFields": {
+          "section": "Printed p. 319, Schedule 40 Steel Pipe Data, NPS 4 row and footnotes. Publication/date on final back cover. PDF page anchor 323 follows search indexing, visual page mapping unconfirmed.",
+          "verifiedOn": "2026-12-19",
+          "readiness": "Integration reference review: physical sample locator corrected toPDF7/15140-7; training equilibrium checks verified. Historical catalog page/weights remain held; calculatorEligiblefalse. No support sizing, hardware selection, actual load or new app consumer cleared.",
+          "limitations": "No pipe-spool drawing was supplied for this support example. Lengths and point load are synthetic. No catalog images, drawings or tables reproduced. Link to originals, whose reuse permission is not established. Missing full PDF access prevents claiming a verified edition reader. The catalog span and rod row do not establish local adoption, anchor capacity, beam strength, allowable stress, deflection, seismic loads or thermal movement. Continuous-pipe reactions require a suitable structural model."
+        },
+        "originalSources": [
+          {
+            "sourceUrl": "https://s3-us-west-1.amazonaws.com/demo.pacesupply.com/DAMRoot/Original/115/EATON_b3050_2x4zn_Catalog.pdf#page=322",
+            "host": "Pace Supply",
+            "publisher": "Eaton",
+            "edition": "CA310001EN, October 2019, 10M (PH-20)",
+            "pages": 357,
+            "physicalPage": 322,
+            "printedPage": 319,
+            "colophonPhysicalPage": 357,
+            "sha256": "0402393798f9eb8395670efecf62f03dd3d57a3e54badd8d808521fac1077b79",
+            "method": "Full PDF downloaded; page 322 and back cover 357 rendered and visually inspected. Text extraction clips threaded-rod fraction; actual rendered row shows 5/8-11. Adjacent physical p323 is Schedule 80."
+          },
+          {
+            "sourceUrl": "https://s3-us-west-1.amazonaws.com/demo.pacesupply.com/DAMRoot/Original/10/BLNJH2_PipeHangersAndSupportsCatalog.pdf#page=322",
+            "host": "Pace Supply",
+            "publisher": "Eaton",
+            "edition": "CA310001EN, October 2019, 10M (PH-20)",
+            "pages": 357,
+            "physicalPage": 322,
+            "printedPage": 319,
+            "colophonPhysicalPage": 357,
+            "sha256": "b7c32e2052b3bb3c2710e138023418208739c0ed0b4384817734af8d26b81483",
+            "method": "Full PDF downloaded; actual physical p322 and colophon p357 text parsed. Adjacent p323 verified Schedule 80. Duplicate publication, not additional independent authority."
+          },
+          {
+            "sourceUrl": "https://fergusonprod.a.bigcontent.io/v1/static/1260021_0ff80e4e-5a8e-4401-95ba-a488c5b6c1a5_specification#page=321",
+            "host": "Ferguson",
+            "publisher": "Eaton",
+            "edition": "CA310001EN, October 2019, 10M (PH-20)",
+            "pages": 356,
+            "physicalPage": 321,
+            "printedPage": 319,
+            "colophonPhysicalPage": 356,
+            "sha256": "a1f3ab368ae05c1bdd6eeace546e26abac9297fb4c67febd032401706d8298ce",
+            "method": "Full PDF downloaded; actual p321 and colophon p356 rendered and visually inspected; p322 verified Schedule 80. Same Eaton publication, different physical-page mapping."
+          },
+          {
+            "sourceUrl": "https://media.distributordatasolutions.com/csv_eaton/2020q2/documents/64735df8e0f38e8d2fbc836f1d488b44f9669be1.pdf#page=110",
+            "host": "Distributor Data Solutions",
+            "publisher": "Eaton",
+            "edition": "CA312001EN, November 2019, FPS-20 fire protection catalog",
+            "pages": 132,
+            "physicalPage": 110,
+            "printedPage": 108,
+            "colophonPhysicalPage": 132,
+            "sha256": "3dbd01e9fa3fe4c78ac2efec02df93d2f58bed5854a63465a7cb6d834000f460",
+            "method": "Full PDF downloaded; physical page 110 and back cover 132 rendered and viewed. Same publisher distinct historical catalog corroborates NPS4 row, not a substitute for PH-20 or an independent design authority."
+          }
+        ],
+        "sourceApplicability": "Actual PH-20 NPS 4 steel Schedule 40 row and footnote agree with existing sourceFacts. OD 4.500 in, wall .237 in, empty 10.8 lb/ft, filled 16.3 lb/ft and independently printed 24.2 kg/m, historical span/rod references 14 ft and 5/8-11. Table bases cited there are ASTM A53-86 and MSS SP-69 Tables 3–4, not independently established current requirements. Footnote discusses local-code conditions and extra fixture loads; nominal row is not a selection or approval rule. Do not mix the independently rounded source columns.",
+        "accessAttempts": "Direct Eaton catalogue opening and page capture failed; direct original publisher download returned HTTP 403. Search-index text recovered but not counted as visual access. Original publisher document recovered via distributor-hosted copies above; no access-control bypass. Original Eaton PH-16 2016 accessible indexed text only; direct HTTP 403, screenshot unavailable. Separate Eaton FPS-20 source only corroboration; same publication copies counted as one lineage. Direct official publication URL retained for provenance.",
+        "independentChecks": {
+          "method": "Executable Python fractions static equilibrium and PDF locator/hash/text checks; independent moment-first derivation. Fixed an initial incorrect test assumption that the next FPS-20 leaf was Schedule 80; actual next leaf is ductile iron. The Schedule 80 wrong-page guard applies only to PH-20 copies. Final count below; no app test claim from this script.",
+          "count": 61,
+          "passed": 61,
+          "results": [
+            {
+              "name": "eaton16-ph20-0.pdf SHA256",
+              "expected": "0402393798f9eb8395670efecf62f03dd3d57a3e54badd8d808521fac1077b79",
+              "actual": "0402393798f9eb8395670efecf62f03dd3d57a3e54badd8d808521fac1077b79",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-0.pdf physical pages",
+              "expected": "357",
+              "actual": "357",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-0.pdf page subject",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-0.pdf printed page",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-0.pdf edition and date",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-0.pdf NPS4 row",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-0.pdf historical basis/density",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-0.pdf local-code and fittings caveat",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-0.pdf next physical leaf wrong schedule",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf SHA256",
+              "expected": "b7c32e2052b3bb3c2710e138023418208739c0ed0b4384817734af8d26b81483",
+              "actual": "b7c32e2052b3bb3c2710e138023418208739c0ed0b4384817734af8d26b81483",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf physical pages",
+              "expected": "357",
+              "actual": "357",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf page subject",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf printed page",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf edition and date",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf NPS4 row",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf NPS4 rod string",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf historical basis/density",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf local-code and fittings caveat",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-1.pdf next physical leaf wrong schedule",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf SHA256",
+              "expected": "a1f3ab368ae05c1bdd6eeace546e26abac9297fb4c67febd032401706d8298ce",
+              "actual": "a1f3ab368ae05c1bdd6eeace546e26abac9297fb4c67febd032401706d8298ce",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf physical pages",
+              "expected": "356",
+              "actual": "356",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf page subject",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf printed page",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf edition and date",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf NPS4 row",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf NPS4 rod string",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf historical basis/density",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf local-code and fittings caveat",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-ph20-3.pdf next physical leaf wrong schedule",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-src3.pdf SHA256",
+              "expected": "3dbd01e9fa3fe4c78ac2efec02df93d2f58bed5854a63465a7cb6d834000f460",
+              "actual": "3dbd01e9fa3fe4c78ac2efec02df93d2f58bed5854a63465a7cb6d834000f460",
+              "passed": true
+            },
+            {
+              "name": "eaton16-src3.pdf physical pages",
+              "expected": "132",
+              "actual": "132",
+              "passed": true
+            },
+            {
+              "name": "eaton16-src3.pdf page subject",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-src3.pdf printed page",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-src3.pdf edition and date",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-src3.pdf NPS4 row",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-src3.pdf NPS4 rod string",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-src3.pdf historical basis/density",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "eaton16-src3.pdf local-code and fittings caveat",
+              "expected": "True",
+              "actual": "True",
+              "passed": true
+            },
+            {
+              "name": "nominal bore in",
+              "expected": "2013/500",
+              "actual": "2013/500",
+              "passed": true
+            },
+            {
+              "name": "filled rounded to 0.1 lb/ft",
+              "expected": "16.3",
+              "actual": "16.3",
+              "passed": true
+            },
+            {
+              "name": "uniform span loads",
+              "expected": "(Fraction(489, 5), Fraction(489, 5))",
+              "actual": "(Fraction(489, 5), Fraction(489, 5))",
+              "passed": true
+            },
+            {
+              "name": "left point-load reaction lbf",
+              "expected": "2467/15",
+              "actual": "2467/15",
+              "passed": true
+            },
+            {
+              "name": "right point-load reaction lbf",
+              "expected": "1967/15",
+              "actual": "1967/15",
+              "passed": true
+            },
+            {
+              "name": "force balance lbf",
+              "expected": "1478/5",
+              "actual": "1478/5",
+              "passed": true
+            },
+            {
+              "name": "moment balance about left bearing lbf*ft",
+              "expected": "7868/5",
+              "actual": "7868/5",
+              "passed": true
+            },
+            {
+              "name": "moment balance about right bearing lbf*ft",
+              "expected": "9868/5",
+              "actual": "9868/5",
+              "passed": true
+            },
+            {
+              "name": "left bearing point load",
+              "expected": "(Fraction(989, 5), Fraction(489, 5))",
+              "actual": "(Fraction(989, 5), Fraction(489, 5))",
+              "passed": true
+            },
+            {
+              "name": "right bearing point load",
+              "expected": "(Fraction(489, 5), Fraction(989, 5))",
+              "actual": "(Fraction(489, 5), Fraction(989, 5))",
+              "passed": true
+            },
+            {
+              "name": "adjacent independent 12 and 10 ft half spans",
+              "expected": "1793/10",
+              "actual": "1793/10",
+              "passed": true
+            },
+            {
+              "name": "wrong equal-split left deficit",
+              "expected": "50/3",
+              "actual": "50/3",
+              "passed": true
+            },
+            {
+              "name": "reject continuous",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "reject unknown",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "reject missing load",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "reject missing location",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "reject zero-span",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "reject negative-q",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "reject negative-P",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "reject out-of-span",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "reject negative-a",
+              "expected": "None",
+              "actual": "None",
+              "passed": true
+            },
+            {
+              "name": "consistent SI uniform lbf→N (rounded 6 places)",
+              "expected": "435.036074",
+              "actual": "435.036074",
+              "passed": true
+            },
+            {
+              "name": "printed separately rounded columns are not exact equivalents",
+              "expected": "24.3",
+              "actual": "24.3",
+              "passed": true
+            }
+          ],
+          "waterContributionLbFt": 5.517331936121412,
+          "unroundedFilledLbFt": 16.317331936121413,
+          "convertedRoundedImperialKgM": 24.257072280183728,
+          "unitBoundary": "16.3 lb/ft converts to 24.25707 kg/m, which rounds to 24.3, not separately published 24.2 kg/m. Preserve distinct rounded columns; no inferred manufacturer error or correction."
+        },
+        "remainingHold": "Actual project support/assembly data and model applicability remain unresolved. Existing training envelope examples and provenance stay intact. No numeric spacing/rod hardware consumer. No new application, save/restore, or offline coverage proved in this source task. Exact-head independent review, full CI, deployment and consumer acceptance/rejection tests required before any eligible release; original stable ID not discharged.",
+        "nextAction": "Integration: check the source pages and publication identity independently against this exact candidate, validate both directions/current-main combination and both actual PR CI logs. Release only the source correction if appropriate; keep residual original application/model/consumer scope open. A supplier reply may clarify current publication status, not required for historical page verification. No job qualification or support selection inferred.",
+        "reuse": "Historical source factual extract and original calculations only; link to the original documents, no catalog pages/images or tables redistributed."
       }
     },
     {
