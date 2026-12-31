@@ -197,6 +197,44 @@ def validate(doc):
                   'invalid merged PR locator')
             missing = {r['pr'] for r in merged if not (r['exactLedgerComments'] or r['exactControlFiles'])}
             check(missing == numbers(index['missingExactMergeLocator']), 'missing merge locator count mismatch')
+            if 'recoveredPushGroups' in index:
+                merge_by_pr = {r['pr']: r['merge'] for r in merged}
+                covered, groups, runs_seen, jobs_seen = set(), set(), set(), set()
+                for group in index['recoveredPushGroups']:
+                    commit = group['merge']
+                    prs = numbers(group['prs'])
+                    check(sha(commit) and commit not in groups and prs and not covered & prs and
+                          all(merge_by_pr.get(pr) == commit for pr in prs),
+                          'invalid historical push group or duplicate PR scope')
+                    groups.add(commit)
+                    covered.update(prs)
+                    runs = group['runs']
+                    check(len(runs) == 2 and {r['name'] for r in runs} ==
+                          {'Reference validation', 'Field app tests'}, 'missing paired historical push proof')
+                    for run in runs:
+                        run_id = run['run']
+                        check(type(run_id) is int and run_id > 0 and run_id not in runs_seen and
+                              run['conclusion'] == 'success' and run['jobs'],
+                              'invalid historical push run')
+                        runs_seen.add(run_id)
+                        for job in run['jobs']:
+                            job_id = job['job']
+                            check(type(job_id) is int and job_id > 0 and job_id not in jobs_seen and
+                                  job['conclusion'] == 'success' and job['checkoutSha'] == commit and
+                                  any(commit in line for line in job['checkout']) and
+                                  isinstance(job['counts'], list) and bool(job['counts']) and
+                                  type(job['bytes']) is int and job['bytes'] > 0,
+                                  'invalid historical push job proof')
+                            jobs_seen.add(job_id)
+                check(missing - covered == numbers(index['unrecoveredPushLocatorPRs']),
+                      'unrecovered historical push locator count mismatch')
+                if 'historicalPRScope' in index:
+                    scopes = index['historicalPRScope']
+                    check(numbers([r['pr'] for r in scopes]) == covered and
+                          all(r['merge'] == merge_by_pr[r['pr']] and sha(r['head']) and sha(r['base']) and
+                              isinstance(r['paths'], list) and bool(r['paths']) and
+                              len(r['paths']) == len(set(r['paths'])) for r in scopes),
+                          'historical PR scope mismatch')
             check(audit['mergedCommitsInMainHistory'] == len(merged) and audit['mainHistoryHead'] == doc['main'],
                   'historical ancestry snapshot mismatch')
     check(type(doc.get('recoveryOnly', False)) is bool, 'invalid recovery lock')

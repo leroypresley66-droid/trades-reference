@@ -165,6 +165,41 @@ class InventoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'invalid merged PR'):
             tr.report(doc)
 
+    def test_historical_push_recovery_is_exact_and_not_release_credit(self):
+        doc = snapshot(item(), complete=False)
+        doc['inventoryAudit'] = dict(repositoryBackedInventoryComplete=True, repositoryBackedPending=1,
+            historicalLedgerReviewComplete=False, openPullRequests=[],
+            branchOnly=[dict(branch='x', disposition='pending', id='one')],
+            closedUnmerged=[], closedUnmergedPullRequests=0, commentsFetched=1, lastLedgerComment=123,
+            mergedPullRequests=1, mergedCommitsInMainHistory=1, mainHistoryHead=doc['main'],
+            historicalProofIndex=dict(commentCandidates=[[123, [3]]], noAutomaticPRCandidateReviewed=[],
+                mergedPRs=[dict(pr=3, merge='c'*40, inMain=True, exactLedgerComments=[], exactControlFiles=[])],
+                missingExactMergeLocator=[3], unrecoveredPushLocatorPRs=[],
+                historicalPRScope=[dict(pr=3, merge='c'*40, head='d'*40, base='e'*40, paths=['knowledge/codes.json'])],
+                recoveredPushGroups=[dict(merge='c'*40, prs=[3], runs=[
+                    dict(run=11+i, name=name, conclusion='success', jobs=[
+                        dict(job=21+i, name=name, conclusion='success', checkoutSha='c'*40,
+                             checkout=['checkout '+'c'*40], counts=['passed'], bytes=100)])
+                    for i,name in enumerate(('Reference validation', 'Field app tests'))])]))
+        self.assertEqual(tr.report(doc)['scopes']['all']['h'], 1)
+        idx = doc['inventoryAudit']['historicalProofIndex']
+        group = idx['recoveredPushGroups'][0]
+        group['runs'][0]['jobs'][0]['checkoutSha'] = 'd'*40
+        with self.assertRaisesRegex(ValueError, 'invalid historical push job'):
+            tr.report(doc)
+        group['runs'][0]['jobs'][0]['checkoutSha'] = 'c'*40
+        idx['recoveredPushGroups'].append(group)
+        with self.assertRaisesRegex(ValueError, 'duplicate PR scope'):
+            tr.report(doc)
+        idx['recoveredPushGroups'].pop()
+        group['runs'][0]['conclusion'] = 'failure'
+        with self.assertRaisesRegex(ValueError, 'invalid historical push run'):
+            tr.report(doc)
+        group['runs'][0]['conclusion'] = 'success'
+        idx['recoveredPushGroups'].clear()
+        with self.assertRaisesRegex(ValueError, 'unrecovered historical push locator'):
+            tr.report(doc)
+
     def test_unknowns_and_incomplete_week(self):
         for incomplete in ('inventory', 'week', 'arrival'):
             doc = snapshot(item())

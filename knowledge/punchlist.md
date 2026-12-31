@@ -1,22 +1,22 @@
 # Trades Reference Assistant master punch list
 
 <!-- P8-002b current begin -->
-## P8-002b · Reviewed snapshot 2026-12-31T01:10:05-06:00 · RECOVERY
+## P8-002b · Reviewed snapshot 2026-12-31T05:09:13-06:00 · RECOVERY
 
-Open PRs 1 · unresolved ≥24 · PR deficit 0 · handoff deficit ≥20 · target 0–4 each.
+Open PRs 1 · unresolved ≥23 · PR deficit 0 · handoff deficit ≥19 · target 0–4 each.
 
 Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
 
-Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; flagged-record reviews/holds: 6; ledger-only: 1. Indexed 549 ledger comments, 272 branches and 252 PRs. Full pagination indexed, 230/230 merge SHAs in pinned main ancestry (1025 commits); 189 exact SHA locators, 41 missing. 14 repo-backed pending (including published tracker with unfinished reconciliation), 3 prior register holds, 6 rediscovered flagged-record holds/reviews, 1 ledger-only = known floor 24. Ten flagged records crosswalked; two retain unknown historical disposition/scope; three umbrella crosswalks incomplete. 22 actual historical push logs across nine related merges and 7/7 current public bytes rechecked. Locator/ancestry does not establish complete historical release proof. Exact global H, complete arrivals/dispositions, unique preservation, measured net rate and ETA remain unknown.
+Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; flagged-record reviews/holds: 5; ledger-only: 1. Indexed 553 ledger comments, 273 branches and 254 PRs. Full pagination indexed, 232/232 merge SHAs in pinned main ancestry (1030 commits); 191 exact ledger/control SHA locators, 41 missing exact text locators. Actual successful paired push CI logs recovered for 41 historical PRs covering 34 distinct merge commits (68 workflow/job logs); 0 missing push-locator PRs within that subset. Twenty original base/head/merge register path comparisons establish 23 exact-at-merge record occurrences (15 distinct IDs), including shared batch aliases; 14 exact current occurrences, 7 changed, 2 absent occurrences of the same owner-retired HVAC record. Historical unique arrival/disposition, original review, deployment, consumer and preservation gates are not established solely by these proofs. 14 repo-backed pending (including tracker), 3 prior register holds, 5 flagged-record holds/reviews, 1 ledger-only = known floor 23. Two flagged dispositions/scope unknown and three umbrellas incompletely crosswalked. #256 FRONTIARC verified release incorporated once, not a new discharge. Exact global H, complete arrivals/dispositions, measured daily net rate and ETA remain unknown.
 
 **Recovery only.** No new intake until verified zero backlog and owner confirmation. Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.
 
 | Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |
 |---|---:|---:|---:|---:|---:|---:|
-| all | 1 | ≥24 | 0 | 7 | 0 | 0 |
+| all | 1 | ≥23 | 0 | 7 | 0 | 0 |
 | b31 | 0 | ≥0 | 0 | 0 | 0 | 0 |
 | codes | 1 | ≥6 | 0 | 2 | 0 | 0 |
-| consumables | 0 | ≥8 | 0 | 4 | 0 | 0 |
+| consumables | 0 | ≥7 | 0 | 4 | 0 | 0 |
 | controls | 0 | ≥1 | 0 | 0 | 0 | 0 |
 | fabrication | 0 | ≥3 | 0 | 0 | 0 | 0 |
 | procedures | 0 | ≥2 | 0 | 0 | 0 | 0 |
