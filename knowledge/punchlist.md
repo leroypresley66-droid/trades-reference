@@ -1,5 +1,30 @@
 # Trades Reference Assistant master punch list
 
+<!-- P8-002b current begin -->
+## P8-002b · Reviewed snapshot 2026-12-30T22:05:54-06:00 · RECOVERY
+
+Open PRs 2 · unresolved ≥18 · PR deficit 0 · handoff deficit ≥14 · target 0–4 each.
+
+Recheck [issue #20](https://github.com/leroypresley66-droid/trades-reference/issues/20) and GitHub before acting. [Reviewed inventory](handoffs.json) · [rules](operations.md).
+
+Branch/PR-backed pending: 14 at this snapshot. Existing main-register holds: 3; ledger-only: 1. Indexed 547 ledger comments, 272 branches and 252 PRs. Full pagination indexed, 229/229 historical merge SHAs in current main history; 188 have an exact full merge-SHA locator in #20 or main control files; 41 do not. Link presence is NOT live-proof. 14 branch/PR-backed items + 3 explicit existing main register source holds + 1 ledger-only example = known floor 18; generic backlog and flagged record statuses retained for crosswalk. Historical arrival/disposition, unique preservation and release-proof review remain incomplete; exact global H, measured weekly/daily rates and ETA unknown.
+
+**Recovery only.** No new intake until verified zero backlog and owner confirmation. Four verified discharges/day is a target; an exact completion forecast requires complete inventory and measured net discharges.
+
+| Stream | Open PRs | Unresolved | Ready | Blocked | CI | Merged pending proof |
+|---|---:|---:|---:|---:|---:|---:|
+| all | 2 | ≥18 | 0 | 4 | 0 | 0 |
+| b31 | 0 | ≥0 | 0 | 0 | 0 | 0 |
+| codes | 1 | ≥6 | 0 | 2 | 0 | 0 |
+| consumables | 0 | ≥3 | 0 | 2 | 0 | 0 |
+| controls | 1 | ≥1 | 0 | 0 | 0 | 0 |
+| fabrication | 0 | ≥3 | 0 | 0 | 0 | 0 |
+| procedures | 0 | ≥2 | 0 | 0 | 0 | 0 |
+| settings | 0 | ≥3 | 0 | 0 | 0 | 0 |
+
+State counts describe recorded evidence only. Missing readiness dates remain unknown. A reference release and a verified app capability are tracked separately. [Review next actions](release-queue.md).
+<!-- P8-002b current end -->
+
 ## December 30 · P8-U-02 · Find a field tool by task
 
 **v2.220 / cache 2220 reconciled candidate** · Owner-requested manual integration, handoff `field-access-20261230`. Start without a job. Try `7018 rod 1/8 DCEP`, `stud chart`, `fishmouth`, `cut length` and `rolling offset` offline. Check the exact consumable and conditions in the index. A search hit supplies navigation only. Keep unsupported sizes unmatched.

@@ -112,3 +112,95 @@ class GuardsTest(unittest.TestCase):
             self.assertEqual(proof['proposedBlob'], rc.blob(data))
             self.assertEqual(json.loads(data)['records'], json.loads(source)['records'] + [new])
             self.assertEqual(Path('knowledge/codes.json').read_bytes(), source)
+
+
+class StagedTest(unittest.TestCase):
+    def setUp(self):
+        self.main, self.parent, self.head = 'b'*40, 'c'*40, 'a'*40
+        self.path = 'knowledge/codes.json'
+        self.old = doc(a).encode()
+        self.new = doc(a, b).encode()
+        self.item = dict(id='b', head=self.head, parent=self.parent, blob=rc.blob(self.new))
+        self.plan = dict(main=self.main, question='Field question', domain='codes', items=[self.item])
+        self.file = dict(filename=self.path, status='modified', sha=self.item['blob'])
+        self.diff = dict(merge_base_commit={'sha': self.parent}, ahead_by=1, files=[self.file])
+        self.commit = dict(sha=self.head, parents=[{'sha': self.parent}], files=[self.file])
+
+    def resolve(self, diff=None, commit=None, item=None, new=None):
+        answers = {
+            f'compare/{self.main}...{self.head}': diff or self.diff,
+            f'commits/{self.head}': commit or self.commit,
+            f'{self.parent}/{self.path}': self.old, f'{self.head}/{self.path}': new or self.new,
+        }
+        with patch('reconcile.get', side_effect=lambda path, raw=False: answers[path]):
+            return rc.candidate(self.main, self.path, item or self.item)
+
+    def test_pinned_commit_and_independent_append_on_main(self):
+        info, row = self.resolve()
+        self.assertEqual(info['mergeBase'], self.parent)
+        self.assertEqual(info['headBlob'], self.item['blob'])
+        rc.check_staged_base('codes', doc(a, c), row[1])
+        result = rc.combine('codes', doc(a, c), [row])
+        self.assertEqual(json.loads(result)['records'], [a, c, b])
+
+    def test_reject_stack_wrong_base_or_merge_commit(self):
+        for diff in (dict(self.diff, ahead_by=2), dict(self.diff, merge_base_commit={'sha': 'e'*40})):
+            with self.assertRaisesRegex(ValueError, 'merge base'):
+                self.resolve(diff=diff)
+        for commit in (dict(self.commit, parents=[]), dict(self.commit, sha='f'*40),
+                       dict(self.commit, parents=[{'sha': self.main}]),
+                       dict(self.commit, parents=[{'sha': self.parent}, {'sha': self.main}])):
+            with self.assertRaisesRegex(ValueError, 'wrong staged'):
+                self.resolve(commit=commit)
+
+    def test_reject_different_original_delta_or_blob(self):
+        for files in ([], [self.file, self.file], [dict(self.file, status='renamed')],
+                      [dict(self.file, sha='d'*40)], [dict(self.file, filename='index.html')]):
+            with self.assertRaises(ValueError):
+                self.resolve(commit=dict(self.commit, files=files))
+        with self.assertRaisesRegex(ValueError, 'staged blob'):
+            self.resolve(item=dict(self.item, blob='d'*40))
+        with self.assertRaisesRegex(ValueError, 'head blob'):
+            self.resolve(new=doc(a, c).encode())
+
+    def test_reject_changed_staged_context(self):
+        for current in (doc(), doc(c, a), doc(dict(a, edit=True)), doc(a, backlog=['changed'])):
+            with self.assertRaisesRegex(ValueError, 'reconcile manually'):
+                rc.check_staged_base('codes', current, doc(a))
+
+    @patch('reconcile.get')
+    def test_bad_inputs_fail_before_network(self, get):
+        for extra in (dict(head=self.head, id='c', pr=2), dict(head='2'*40, id='b', pr=2),
+                      dict(self.item, head='2'*40, id='c', pr=1), dict(head='2'*40, id='c'),
+                      dict(self.item, head='2'*40, id='c', blob='abc')):
+            with self.assertRaises(ValueError):
+                rc.prepare(dict(self.plan, items=[self.item, extra]))
+        with self.assertRaisesRegex(ValueError, 'missing review'):
+            rc.prepare(self.plan, Path('unused'))
+        get.assert_not_called()
+
+    @patch('reconcile.get')
+    def test_mixed_intake_refresh_only_mutable_pr(self, get):
+        plan = dict(self.plan, items=[self.item, dict(pr=2, head='f'*40, id='c')])
+        get.side_effect = [{'commit': {'sha': self.main, 'commit': {'tree': {'sha': '1'*40}}}},
+                           dict(state='open', draft=False, base={'ref': 'main'},
+                                head={'sha': 'f'*40}, changed_files=1)]
+        with patch('reconcile.subprocess.check_output', return_value='1'*40):
+            self.assertEqual(rc.check_refs(plan), {2: 1})
+        self.assertEqual([call.args[0] for call in get.call_args_list], ['branches/main', 'pulls/2'])
+
+    @patch('reconcile.candidate')
+    @patch('reconcile.check_refs', return_value={})
+    def test_full_staged_preflight_does_not_clear_release(self, refs, candidate):
+        source = Path(self.path).read_text()
+        proposed = json.loads(source)
+        new = dict(proposed['records'][0], id='b', section='synthetic addition')
+        proposed['records'].append(new)
+        after = json.dumps(proposed)
+        candidate.return_value = (dict(self.item, commitsAhead=1), ('b', source, after))
+        result = rc.prepare(self.plan)
+        self.assertEqual(result['items'][0]['intake'], 'staged')
+        self.assertIs(result['releaseCleared'], False)
+        self.assertIs(result['exported'], False)
+        self.assertEqual(refs.call_count, 2)
+        self.assertEqual(Path(self.path).read_text(), source)
