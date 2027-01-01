@@ -15389,6 +15389,83 @@
         "testMethod": "Python independent direct PDF text extraction against visually inspected drawing and prior nominal values; closed-form chord vs nearest Cartesian set centroid distances, top-pair elevations/chord/inverse angle, unit conversion, exact geometry eligibility holds. See appended workedTests. No app outputs or offline test run during research.",
         "readiness": "Research verified for integration field-card review only, not released; no app, controls or user-record changes; use alongside existing P3-F-05 chart without a cross-class fit determination."
       }
+    },
+    {
+      "id": "7547956212",
+      "roadmapId": "P3-F-02 / P3-F-07",
+      "title": "Weldbend NPS 4 STD long-radius 90-degree elbow cut-length training reference",
+      "sourceUrl": "https://api.ferguson.com/dar-step-service/Query?ASSET_ID=1495631&PRODUCT_ID=12872&USE_TYPE=SPECIFICATION#page=1",
+      "section": "Printed p. 26, upper STD table, NPS 4 row, center-to-end C; one-page original distributor-hosted extract.",
+      "edition": "Weldbend Corporation catalog, copyright 2010",
+      "accessedOn": "2026-12-31",
+      "verifiedOn": "2026-12-31",
+      "verificationStatus": "independently validated",
+      "applicability": "Historical manufacturer nominal dimension for the NPS 4 STD long-radius 90-degree butt-weld elbow only. The source names ASTM A234 WPB and ASME B16.9 but no controlling job edition is established. The training span is measured centerline intersection to centerline intersection with two aligned matching elbows, both takeoffs along the straight pipe axis, and a separately assumed 1/8 in root gap at each weld.",
+      "units": {
+        "source": "in",
+        "takeoffIn": 6,
+        "takeoffMm": 152.4,
+        "gapEachIn": 0.125,
+        "spanIn": 48
+      },
+      "sourceFacts": {
+        "nominalSize": "NPS 4",
+        "schedule": "STD (40 on this row)",
+        "type": "90-degree long-radius butt-weld elbow",
+        "dimension": "C, center to end",
+        "centerToEndIn": 6,
+        "sourceSHA256": "e9e3d419de72e650e18cb55e23faa75ce875cdbcafdcc071388752d02a3fe3c2",
+        "sourceBytes": 150398,
+        "originalLedger": "https://github.com/leroypresley66-droid/trades-reference/issues/20#issuecomment-7547956212",
+        "corroboration": "https://texasflange.com/butt-weld-fittings/elbow-long-radius/"
+      },
+      "formula": "Straight cut = reference-to-reference span minus effective takeoff A minus effective takeoff B minus additional joint gaps, counted once.",
+      "limitations": "Nominal training reference only, not an identification of the installed part or permission to cut. Match actual product, measure the actual center-to-end distance and verify bevel, tolerance, WPS gaps, datum and job drawing. No normative B16.9 edition or tolerance table checked; no other sizes or fitting series, no automatic adjustment, and no production acceptance inferred.",
+      "tests": [
+        {
+          "name": "Nominal center-to-end inches",
+          "expected": 6.0,
+          "actual": 6.0,
+          "passed": true
+        },
+        {
+          "name": "Center-to-end mm",
+          "expected": 152.4,
+          "actual": 152.4,
+          "passed": true
+        },
+        {
+          "name": "Two-elbow cut inches",
+          "expected": 35.75,
+          "actual": 35.75,
+          "passed": true
+        },
+        {
+          "name": "Two-elbow cut mm",
+          "expected": 908.05,
+          "actual": 908.05,
+          "passed": true
+        },
+        {
+          "name": "Reverse center-to-center inches",
+          "expected": 48.0,
+          "actual": 48.0,
+          "passed": true
+        },
+        {
+          "name": "Reverse center-to-center mm",
+          "expected": 1219.2,
+          "actual": 1219.2,
+          "passed": true
+        },
+        {
+          "name": "No positive cut at 12.25 in",
+          "expected": 0.0,
+          "actual": 0.0,
+          "passed": true
+        }
+      ],
+      "readiness": "Independent original source and exact arithmetic checked. Existing generic fitting lookup agrees; inline source-linked worked reference is scoped to NPS 4 with at least one LR 90 selected. It does not alter generic defaults or imply manufacturer identity. Browser CI and publication remain required."
     }
   ],
   "backlog": []
