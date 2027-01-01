@@ -5,7 +5,7 @@ const selector='#consumableResults [data-record-id="'+id+'"]';
 test('offline tandem travel counts each side once and preserves both poles',async({page,context})=>{
   await page.setViewportSize({width:360,height:800});
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('59 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('60 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   await page.evaluate(()=>localStorage.setItem('notes',JSON.stringify([{text:'Existing shop note'}])));
   const saved=()=>page.evaluate(()=>['notes','jobFolders','welds','procedures'].map(k=>localStorage.getItem(k)));
@@ -71,7 +71,7 @@ for(const change of ['inside current','swapped poles','duplicate']){
       await route.fulfill({response,json:doc});
     });
     await page.goto('/index.html');
-    await expect(page.locator('#consumableCount')).toHaveText('58 matching charts');
+    await expect(page.locator('#consumableCount')).toHaveText('59 matching charts');
     await expect(page.locator(selector)).toHaveCount(0);
   });
 }
