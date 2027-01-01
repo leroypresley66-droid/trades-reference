@@ -72,8 +72,8 @@ test('saved offset calculation reopens unchanged offline with full precision and
  for(const width of [360,390,412]){await page.setViewportSize({width,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
 });
 test('handoff retains end deductions in existing spool workflow without moving the formulas tool',async({page,context})=>{
- await start(page,context);await set(page,values);await calc(page);await page.locator('#ocToFittings').click();
- await expect(page.locator('#pipe')).toBeVisible();await expect(page.locator('#fitEndMode')).toHaveValue('ends');
+ await start(page,context);await set(page,{...values,ocPrecision:'64'});await calc(page);await page.locator('#ocToFittings').click();
+ await expect(page.locator('#pipe')).toBeVisible();await expect(page.locator('#fitEndMode')).toHaveValue('ends');await expect(page.locator('#fitTapeStep')).toHaveValue('64');
  await expect(page.locator('#fitEndGapA')).toHaveValue('0.125');await expect(page.locator('#fitEndGapB')).toHaveValue('0.25');
  expect(Number(await page.locator('#fitResult table').getAttribute('data-cut-length'))).toBe(19.625);
  await expect(page.locator('#fitCard').getByRole('button',{name:'Add to spool cut list',exact:true})).toBeVisible();
