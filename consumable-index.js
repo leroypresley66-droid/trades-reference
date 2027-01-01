@@ -202,6 +202,70 @@ const consumableIndex = (() => {
     limits:'No procedure point for .072 in. The 3/32 and 1/8 in rows exceed the sheet’s general gas flow and lack matching packaging. Both are held. Do not substitute .045 in for 3/64 in or use the separate historical 208 A fillet example.'
   }];
 
+  // Hash-bound, read-only grouped deposition test evidence. This profile deliberately
+  // does not enter wireCharts, recommendation, paired settings, or reverse lookup.
+  const depositionProfiles = [{
+    id:'esab-ds7100ultra-ca-co2-deposition',
+    digest:'6e60c3344623931734155e0038e8ec9c2aecf3a42e75e84a077b290b5304608c',
+    manufacturer:'ESAB',
+    sizes:[[.035,.9],[.045,1.2],[.052,1.4],[.0625,1.6]],
+    aliases:['ESAB','Dual','Shield','DualShield','7100','Ultra','7100Ultra','FCAW-G','FCAW',
+      'flux','cored','wire','mild','carbon','steel','deposition','E71T-1','E71T-9',
+      'E71T-1C','E71T-9C','CO2','100%CO2'],
+    corroborationLabel:'ESAB fact sheet · 237-en_US-FactSheet_Main-01 · 10/26/16 · p. 2'
+  }];
+
+  async function addDepositionReference(records,profile) {
+    const found=records.filter(r=>r?.id===profile.id);
+    if(found.length!==1 || !globalThis.crypto?.subtle)return;
+    const record=found[0];
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(record))));
+    if(Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest)return;
+    const panel=element('details','');
+    panel.dataset.recordId=record.id;
+    panel.append(element('summary',profile.manufacturer+' '+record.product+' · '+record.gas+' · Deposition data'),
+      element('p',record.process+' · '+record.classification.join(' / ')+' · '+record.polarity+' · Mild steel; grade not stated.'),
+      element('p','Published deposition test points for 100% CO2 only, not recommended operating ranges or a production WPS. The Canadian web table and dated 2016 fact sheet agree for these 16 rows; same manufacturer, not independent field trials.'));
+    const groups=record.groups.map((group,i)=>{
+      const section=element('section','');
+      section.dataset.diameter=group.diameter;
+      section.append(element('h4',group.diameter+' · '+profile.sizes[i][1]+' mm nominal'));
+      const table=element('table','');
+      table.className='quick-settings';
+      const header=table.createTHead().insertRow();
+      ['A','V','IPM','Eff. %','lb/h'].forEach(label=>header.append(element('th',label)));
+      const body=table.createTBody();
+      group.points.forEach((values,j)=>{
+        const tr=body.insertRow();
+        tr.dataset.sourceRowId=record.id+':'+group.diameter+':'+(j+1);
+        values.forEach(value=>tr.insertCell().textContent=value);
+      });
+      section.append(table);panel.append(section);
+      return section;
+    });
+    const source=sourceLink(record.sourceUrl);
+    source.textContent='ESAB Canada · Specifications / Deposition Data · undated';
+    const dated=sourceLink(record.corroboration);
+    dated.textContent=profile.corroborationLabel;
+    panel.append(element('p','Efficiency is published deposition efficiency, not arc-energy or heat-input efficiency. Nominal metric labels are manufacturer size designations, not calculated inch conversions.'),
+      element('p','Machine, grade, thickness, joint, test position, transfer, CTWD, travel speed and gas flow are unreported. No C25 substitution, averaged settings, interpolation, duty, rotary or automatic equipment settings. Earlier gas-unbound ESO voltage conflict remains held.'),
+      element('p','Compare a single row only; confirm the applicable WPS and equipment rating. Offline reference; original documents need a connection.'),source,element('br',''),dated);
+    results.append(panel);
+    const terms=[...profile.aliases,...record.classification].map(normalize);
+    entries.push({panel,matches:()=>true,updateRows(tokens){
+      // Preserve conditions and reject conflicting or unknown inputs; do not
+      // treat arbitrary gas percentages or positions as product aliases.
+      const parts=tokens.join(' ').replace(/\b100\s*%?\s*co[2₂]\b/g,'100%co2').split(' ').filter(Boolean);
+      groups.forEach((group,i)=>{
+        const size=electrodeSizeMatcher({diameterIn:profile.sizes[i][0],nominalDiameterMm:profile.sizes[i][1]},[record.polarity],terms,record.classification);
+        group.hidden=!parts.every((raw,j)=>raw==='dc+' ||
+          (raw==='7100' && !['in','mm','"'].includes(parts[j+1])) ||
+          size(raw,normalize(raw),parts[j+1],parts[j-1]));
+      });
+      return groups.some(group=>!group.hidden);
+    }});
+  }
+
   // Each pass has a single travel speed shared by its simultaneous electrodes.
   // Bind the review to the complete record, including pole order and source conflicts.
   const tandemProfiles = [{
@@ -2013,7 +2077,8 @@ const consumableIndex = (() => {
     await Promise.all([
       ...tandemProfiles.map(profile=>addTandemTest(records,profile)),
       ...stickEvidence.map(profile=>addStickEvidence(records,profile)),
-      ...wirePointProfiles.map(profile=>addWirePoints(records,profile))
+      ...wirePointProfiles.map(profile=>addWirePoints(records,profile)),
+      ...depositionProfiles.map(profile=>addDepositionReference(records,profile))
     ]);
     filter();
   });
