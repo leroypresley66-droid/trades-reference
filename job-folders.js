@@ -58,6 +58,7 @@ function jobInputLabel(field) {
 }
 
 const formulaReopen = {
+  offsetCutCard:()=>offsetCutCalculate(),
   scaleSpeedCard:()=>$('scaleSpeedForm').requestSubmit(),
   pipeFillCard:()=>pipeFill.calculate(),
   rollingCard:()=>offset(),
@@ -250,7 +251,7 @@ const jobFolderPicker = (() => {
     }
   };
 
-  for (const [cardId, resultId] of [['wrapLayoutCard','wrapResult'], ['scaleSpeedCard','scaleSpeedResult'], ['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['pipeFillCard','fillResult'], ['weldSettingsCard','recResult']]) {
+  for (const [cardId, resultId] of [['offsetCutCard','offsetCutResult'], ['wrapLayoutCard','wrapResult'], ['scaleSpeedCard','scaleSpeedResult'], ['threadCard','threadResult'], ['rollingCard','offsetResult'], ['offset45Card','offset45Result'], ['offsetLayoutCard','offsetLayoutResult'], ['trimElbowCard','trimElbowResult'], ['miterCard','miterResult'], ['fitCard','fitResult'], ['pipeFillCard','fillResult'], ['weldSettingsCard','recResult']]) {
     const card = $(cardId), result = $(resultId);
     const weld = cardId === 'weldSettingsCard';
     const save = document.createElement('button'), message = document.createElement('span');
@@ -312,3 +313,4 @@ const jobFolderPicker = (() => {
   renderJobFolders();
   return {open};
 })();
+
