@@ -107,6 +107,6 @@ test('reviewed SMAW cards reject modified endpoint, provenance and duplicated ev
     await route.fulfill({response,json:doc});
   });
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('57 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('59 matching charts');
   await expect(page.locator('#consumableResults > details > summary').filter({hasText:/Pipemaster 70|Atom Arc 7018|S-9016.G/})).toHaveCount(0);
 });
