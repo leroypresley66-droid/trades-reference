@@ -2,7 +2,7 @@ const {test,expect}=require('@playwright/test');
 
 async function openIndex(page,context) {
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('60 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   await page.evaluate(()=>localStorage.setItem('notes',JSON.stringify([{text:'retain test note'}])));
   await context.setOffline(true);
@@ -12,7 +12,7 @@ async function openIndex(page,context) {
   await page.locator('#weldSettingsCard > summary').click();
   await page.locator('#industrialThickness').selectOption('3/8 in');
   await page.locator('#browseConsumables').click();
-  await expect(page.locator('#consumableCount')).toHaveText('60 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
   const query=page.locator('#consumableQuery');
   const panel=page.locator('#consumableResults > details:visible');
   return {
