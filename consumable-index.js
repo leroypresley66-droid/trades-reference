@@ -266,6 +266,73 @@ const consumableIndex = (() => {
     }});
   }
 
+  // Two separately reviewed, hash-bound documentary scopes from one dated sheet.
+  // These bands are not paired operating points and never enter calculator lookup.
+  const gasRangeProfiles = [
+    {id:'esab-ds7100ultra-2016-045-gas-ranges',
+      digest:'2154457f91cd8ac6ff1c5298150349584d06aeb1dcab0a230f653329354829ab',
+      diameterIn:.045,nominalDiameterMm:1.2,label:'.045 in',
+      metricWfs:[[381,660],[660,965],[965,1321]],metricTtw:[[9.5,12.7],[12.7,19],[19,25.4]],
+      inchTtw:['3/8–1/2','1/2–3/4','3/4–1']},
+    {id:'esab-ds7100ultra-2016-1over16-gas-ranges',
+      digest:'fab631bb488eedc018a66a141410a73e2bb687e196d6e1a310be1d22ec896480',
+      diameterIn:1/16,nominalDiameterMm:1.6,label:'1/16 in',
+      metricWfs:[[279,508],[508,762],[762,1067]],metricTtw:[[16,19],[19,25.4],[25.4,31.75]],
+      inchTtw:['5/8–3/4','3/4–1','1–1.25']}
+  ];
+
+  async function addGasRangeReference(records,profile) {
+    const found=records.filter(r=>r?.id===profile.id);
+    if(found.length!==1 || !globalThis.crypto?.subtle)return;
+    const record=found[0];
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(record))));
+    if(Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!==profile.digest)return;
+    const panel=element('details','');
+    panel.dataset.recordId=record.id;
+    panel.append(element('summary','ESAB Dual Shield 7100 Ultra · '+profile.label+' · Gas-specific ranges'),
+      element('p','FCAW-G · mild steel, exact grade unknown · '+profile.nominalDiameterMm+' mm manufacturer nominal size · DCEP (publisher product specifications).'),
+      element('p','Separate recommended bands from ESAB 237-en_US_FactSheet_Main-01, 10/26/16. Each row contains independent intervals, not paired settings. Shared endpoints retain both bands. No averaging across gas, interpolation or automatic setting.'));
+    const groups=record.groups.map((group,i)=>{
+      const gas=i===0?'100% CO2':'75% Ar / 25% CO2 (C25)';
+      const suffix=i===0?'C':'M';
+      const classes=['E71T-1'+suffix,'E71T-9'+suffix,'E71T-1'+suffix+'-DH8','E71T-9'+suffix+'-DH8'];
+      const section=element('section','');section.dataset.gas=i===0?'CO2':'C25';
+      section.append(element('h4',gas+' · '+classes.slice(2).join(' / ')));
+      const table=element('table','');table.className='quick-settings';
+      const head=table.createTHead().insertRow();
+      ['Band','A','V','WFS (IPM / cm/min)','TTW (in / mm)'].forEach(s=>head.append(element('th',s)));
+      const body=table.createTBody();
+      group.ranges.forEach((row,j)=>{
+        const tr=body.insertRow();tr.dataset.sourceRowId=record.id+':'+section.dataset.gas+':'+(j+1);
+        [String(j+1),row[0].join('–'),row[1].join('–'),row[2].join('–')+' / '+profile.metricWfs[j].join('–'),
+          profile.inchTtw[j]+' / '+profile.metricTtw[j].join('–')].forEach(v=>tr.insertCell().textContent=v);
+      });
+      const link=sourceLink(record.sourceUrl+'#page='+(i+2));link.textContent='2016 ESAB sheet · PDF p. '+(i+2);
+      section.append(table,link);panel.append(section);
+      return {section,classes};
+    });
+    const source=sourceLink(typeof record.corroboration==='string'?record.corroboration:record.corroboration[0].url);
+    source.textContent='ESAB product specifications · polarity';
+    panel.append(element('p','TTW is tip-to-work, not bare-wire CTWD. Printed metric labels are retained separately; rounding can differ from exact conversions. One dated publication; the current web table repeats gas groups, so it is not used to assign gas or to average ranges.'),
+      element('p','Position, joint, thickness, machine, gas flow, travel speed and measured current are unreported. No deposition inference, rotary/duty estimate, WPS import or equipment setting. Confirm the applicable WPS and manufacturer limits.'),source);
+    results.append(panel);
+    const baseTerms=['ESAB','Dual','Shield','DualShield','7100','Ultra','7100Ultra','FCAW-G','FCAW','flux','cored','wire','mild','carbon','steel','ranges','range','TTW','E71T-1','E71T-9','71T1','71T9'].map(normalize);
+    entries.push({panel,matches:()=>true,updateRows(tokens){
+      const parts=tokens.join(' ').replace(/\b75\s*%?\s*ar\s*[-/]?\s*25\s*%?\s*co[2₂]\b/g,'c25')
+        .replace(/\b100\s*%?\s*co[2₂]\b/g,'co2').replace(/\b75\s*\/\s*25\b/g,'c25').split(' ').filter(Boolean);
+      // A gas qualifier or a gas-specific class must match the same section.
+      // Reject conflicting size, gas, polarity, or unknown conditions.
+      groups.forEach(({section,classes},i)=>{
+        const terms=[...baseTerms,...classes.map(normalize),i===0?'co2':'c25'];
+        const match=electrodeSizeMatcher(profile,['DCEP'],terms,classes);
+        section.hidden=!parts.every((raw,j)=> raw==='dc+' ||
+          (raw==='7100' && !['in','mm','"'].includes(parts[j+1])) ||
+          match(raw,normalize(raw),parts[j+1],parts[j-1]));
+      });
+      return groups.some(({section})=>!section.hidden);
+    }});
+  }
+
   // Each pass has a single travel speed shared by its simultaneous electrodes.
   // Bind the review to the complete record, including pole order and source conflicts.
   const tandemProfiles = [{
@@ -2078,7 +2145,8 @@ const consumableIndex = (() => {
       ...tandemProfiles.map(profile=>addTandemTest(records,profile)),
       ...stickEvidence.map(profile=>addStickEvidence(records,profile)),
       ...wirePointProfiles.map(profile=>addWirePoints(records,profile)),
-      ...depositionProfiles.map(profile=>addDepositionReference(records,profile))
+      ...depositionProfiles.map(profile=>addDepositionReference(records,profile)),
+      ...gasRangeProfiles.map(profile=>addGasRangeReference(records,profile))
     ]);
     filter();
   });

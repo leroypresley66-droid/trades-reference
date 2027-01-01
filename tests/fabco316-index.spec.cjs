@@ -20,7 +20,7 @@ test('FabCO 316LT1 published pairs searchable offline with position-specific row
   test.setTimeout(90000);
   await page.setViewportSize({width:360,height:800});
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('60 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   await page.evaluate(()=>localStorage.setItem('notes',JSON.stringify([{text:'Preserve prior weld notes'}])));
   await open(page);
@@ -99,7 +99,7 @@ test('FabCO Settings shares reviewed position-filtered pairs offline; no inferre
   test.setTimeout(150000);
   await page.setViewportSize({width:360,height:800});
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('60 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   await page.evaluate(()=>localStorage.setItem('notes',JSON.stringify([{text:'Preserve earlier job notes'}])));
   await open(page);await chooseSettings(page);
@@ -191,7 +191,7 @@ for(const [label,mutate] of Object.entries(mutations)) test('FabCO index rejects
     await route.fulfill({response,json:doc});
   });
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('59 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('61 matching charts');
   await open(page);
   await query(page).fill('FabCO 316LT1');
   await expect(visible(page)).toHaveCount(0);

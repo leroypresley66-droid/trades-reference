@@ -19,7 +19,7 @@ test('ESAB exact CO2 deposition source rows offline, no settings or record mutat
   await page.setViewportSize({width:360,height:800});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('60 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const notes=[{text:'Synthetic saved welding note'}];await page.evaluate(n=>localStorage.setItem('notes',JSON.stringify(n)),notes);
   await browse(page);
@@ -82,9 +82,9 @@ for(const mutation of ['source','tuple','gas','polarity','class','diameter','lim
       if(mutation==='missing')doc.records=doc.records.filter(x=>x.id!==id);
       await route.fulfill({response,json:doc});
     });
-    await page.goto('/index.html');await expect(page.locator('#consumableCount')).toHaveText('59 matching charts');
+    await page.goto('/index.html');await expect(page.locator('#consumableCount')).toHaveText('61 matching charts');
     await browse(page);await page.locator('#consumableQuery').fill(queryBase+' CO2');
     await expect(cardOf(page)).toHaveCount(0);
-    await expect(page.locator('#consumableCount')).toContainText('No matching charts');
+    await expect(page.locator('#consumableCount')).toHaveText('2 matching charts');
     expect(errors).toEqual([]);
   });
