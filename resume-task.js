@@ -7,6 +7,7 @@ const calculatorTasks = (() => {
   const key = 'tradesLastTaskV1';
   // Parent selectors precede the fields whose options, labels or units they control.
   const tools = {
+    offsetCutCard: ['ocUnit','ocMode','ocFitting','ocNps','ocRise','ocRoll','ocRun','ocAngle','ocTakeA','ocTakeB','ocGapA','ocGapB','ocPrecision','ocSource'],
     threadCard: ['threadCatalog','threadNps','threadA','threadB','threadFaceA','threadFaceB','threadEngA','threadEngB','threadDistance'],
     rollingCard: ['rollUnit','angle','rollSeries','rollSize','rise','roll','rollSide','rollA','rollB','rollGap'],
     offset45Card: ['offset45Mode','offset45Unit','offset45Series','offset45Size','offset45Distance','offset45A','offset45B','offset45Gap'],
@@ -93,7 +94,7 @@ const calculatorTasks = (() => {
 
   function restore(cardId, valueFor, jointOpen, folderId, takeoutBasis) {
     const card = $(cardId);
-    if (cardId === 'pipeFillCard' && $('formulaSearch').value) {
+    if (['pipeFillCard','offsetCutCard'].includes(cardId) && $('formulaSearch').value) {
       $('formulaSearch').value = '';
       filterFormulaCards();
     }
@@ -155,3 +156,4 @@ const calculatorTasks = (() => {
   return {cardIds:Object.keys(tools), capture, valid, restore, remember,
     sourceFolder:card => sourceFolders.get(card)};
 })();
+
