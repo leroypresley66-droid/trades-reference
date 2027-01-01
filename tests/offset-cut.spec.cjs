@@ -81,6 +81,14 @@ test('handoff retains end deductions in existing spool workflow without moving t
 });
 test('offline lesson has working complete assessment and persists separate practice results',async({page,context})=>{
  await start(page,context);await page.locator('#offsetCutCard a').click();await expect(page).toHaveTitle(/field and QC practice/);
+ // Independently compute the lesson's displayed worked result, not just the quiz key.
+ const cut=36-2.5-3-1/8-3/16;
+ expect(cut).toBe(30.1875);
+ const mm=(cut*25.4).toFixed(4);
+ await expect(page.locator('tr').filter({hasText:'Finished cut'})).toContainText(cut+' = 30 3/16');
+ await expect(page.getByText('Substitution: L =',{exact:false})).toContainText('= '+cut+' in. SI check: '+cut+' × 25.4 = '+mm+' mm.');
+ await expect(page.getByText('OC-01 closes:',{exact:false})).toContainText(cut+' + 2.5 + 3 + 0.125 + 0.1875 = 36 in.');
+
  await expect(page.locator('fieldset')).toHaveCount(10);await expect(page.locator('input[type=radio]')).toHaveCount(40);
  await page.getByRole('button',{name:'Check practice answers'}).click();await expect(page.locator('#practiceResult')).toContainText('pending');
  const keys=[1,3,0,2,1,3,0,2,1,3];for(const [i,k]of keys.entries())await page.locator('input[name=q'+i+'][value="'+k+'"]').check();
