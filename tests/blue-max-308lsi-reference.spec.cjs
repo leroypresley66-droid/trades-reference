@@ -25,7 +25,7 @@ test('Blue Max exact axial spray source rows offline and held conditions',async(
   await p.setViewportSize({width:360,height:800});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto('/index.html');
-  await expect(p.locator('#consumableCount')).toHaveText('63 matching charts');
+  await expect(p.locator('#consumableCount')).toHaveText('64 matching charts');
   await expect.poll(()=>p.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const notes=[{text:'Existing synthetic welder note'}]; await p.evaluate(v=>localStorage.setItem('notes',JSON.stringify(v)),notes);
   await browse(p); await setup(p);
@@ -79,7 +79,7 @@ for(const mutation of ['source','point','gas','deposition','duplicate','missing'
     if(mutation==='missing')doc.records=doc.records.filter(x=>x.id!==id);
     await route.fulfill({response,json:doc});
   });
-  await p.goto('/index.html');await expect(p.locator('#consumableCount')).toHaveText('62 matching charts');
+  await p.goto('/index.html');await expect(p.locator('#consumableCount')).toHaveText('63 matching charts');
   await browse(p);await query(p).fill(base);await expect(card(p)).toHaveCount(0);
   await setup(p);await calc(p);await expect(result(p)).toContainText('publication unavailable');
   await expect(result(p).locator('table')).toHaveCount(0);

@@ -333,6 +333,99 @@ const consumableIndex = (() => {
     }});
   }
 
+  // Existing CK Form 116 handoff: tungsten is an electrode reference, not filler,
+  // and the separate explicit condition check never writes Settings or WPS inputs.
+  const ckId='ck-form116-202312-332-ac-tungsten-balance';
+  const ckHash='c2085dfc5a0c12920c7c3a1820b690c05a2a44ccfd451186bd2c670c76a92d10';
+  let ckPanel=null;
+
+  function ckExactCurrent(raw,unit,low,high) {
+    // Compare decimal strings exactly. Never round a converted current to a
+    // boundary or silently accept a different numeric unit.
+    const s=raw.trim();
+    if (!['A','kA'].includes(unit) || s.length>64 || !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)) return null;
+    const [whole,frac='']=s.split('.');
+    const scale=10n**BigInt(frac.length);
+    const n=BigInt((whole||'0')+frac)*(unit==='kA'?1000n:1n);
+    return n>=BigInt(low)*scale && n<=BigInt(high)*scale;
+  }
+  async function addCkReference(records) {
+    const found=records.filter(r=>r?.id===ckId);
+    if(found.length!==1 || !globalThis.crypto?.subtle)return;
+    const record=found[0], digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(record))));
+    if(Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')!==ckHash)return;
+    const dc=record.dcPolarityReview20261225;
+    const rows=record.operatingRanges.map(r=>({...r,polarity:'AC'})).concat({
+      id:dc.id,family:dc.family,polarity:dc.polarity,waveform:'Not applicable (DCEN)',currentA:dc.currentA
+    });
+    const products=new Map(record.identification.products.map(p=>[p.family,p]));
+    const panel=addEntry('CK Worldwide · 3/32 in GTAW tungsten current reference',
+      'Form 116 · December 2023 · p. 8 · selected grouped-family rows only. Argon; nominal 3/32 in; #8 cup (1/2 in inside diameter).',
+      '', ['Family (catalog identification)','Polarity','Source waveform','Typical current (A)'],
+      rows.map(r=>[r.family+' · '+products.get(r.family).aws,r.polarity,r.waveform,r.currentA.join('–')]),record.sourceUrl);
+    ckPanel=panel;panel.dataset.recordId=record.id;
+    panel.querySelector('a').textContent='Form 116 · December 2023 · p. 8';
+    const catalog=sourceLink(record.identification.sourceUrl);catalog.textContent='Form 3010 · tungsten identification · p. 22';
+    panel.append(catalog,element('p','Catalog identifies 2% ceriated EWCe-2 / WC20 (gray; T3327GC2, T3327GC2-3) and 0.8% zirconiated EWZr-8 / WZ8 (white; T3327GZ, T3327GZ-3). The current guide groups families, not individually rated part numbers. The catalog is not a second current publication.'),
+      element('p','Exact 3/32 in = 2.38125 mm. Form 116 p. 8 prints 2.3 mm, p. 6 and the catalog print 2.4 mm. No metric-only selection. One publication per condition, unpaired current ranges only; no averaged or inferred DCEP, voltage, gas flow, position, tip geometry, pulse, travel, frequency, equipment or duty information. Other families are outside this selected subset, not prohibited.'),
+      element('p','Waveform labels are source descriptions, not machine balance dial settings. This is arithmetic membership of a typical reference interval, not an equipment limit or job/WPS authorization. Verify procedure and equipment independently. Source documents require a connection.'));
+    const tableRows=[...panel.querySelectorAll('tbody tr')];
+    tableRows.forEach((tr,i)=>tr.dataset.sourceRowId=rows[i].id);
+    const entry=entries.at(-1), common=['ck','worldwide','ckworldwide','gtaw','tig','tungsten','reference','current','argon','ar','3/32','in','cup','#8'];
+    const matches=(row,raw)=>{
+      if(common.includes(raw))return true;
+      const product=products.get(row.family);
+      if([row.family,product.aws,product.iso,product.tenPack,product.threePack].some(x=>normalize(x)===normalize(raw)))return true;
+      if(raw===row.polarity.toLowerCase())return true;
+      return row.polarity==='AC' && ((raw==='70%penetration'&&row.waveform==='70% penetration')||(raw==='50/50balanced'&&row.waveform==='50/50 balanced'));
+    };
+    entry.matches=()=>true;
+    entry.updateRows=tokens=>{
+      const parts=tokens.join(' ').replace(/\b70%\s+penetration\b/g,'70%penetration').replace(/50\/50\s+balanced\b/g,'50/50balanced').split(' ').filter(Boolean);
+      tableRows.forEach((tr,i)=>tr.hidden=!parts.every(raw=>matches(rows[i],raw)));
+      return tableRows.some(tr=>!tr.hidden);
+    };
+
+    const check=element('section','');check.dataset.ckConditionCheck='true';
+    check.append(element('h4','Check an exact reference condition'),element('p','Choose the actual conditions below; no job or machine values are copied. Unknown or different conditions do not match.'));
+    const grid=element('div','');grid.className='grid';check.append(grid);
+    const controls={};
+    function choice(key,label,options){
+      const wrap=element('label',label), select=element('select','');select.dataset.ckField=key;
+      for(const [value,title] of [['','Select / unknown'],...options]){const option=element('option',title);option.value=value;select.append(option);}
+      wrap.append(select);grid.append(wrap);controls[key]=select;
+    }
+    choice('manufacturer','Manufacturer',[['CK Worldwide','CK Worldwide'],['Other','Other']]);
+    choice('source','Current publication',[['form116','Form 116 Dec 2023 p. 8'],['form3010','Form 3010 identification only'],['Other','Other']]);
+    choice('process','Process',[['GTAW','GTAW'],['GMAW','GMAW'],['SAW','SAW']]);
+    choice('family','Tungsten family',[['ceriated','Ceriated'],['zirconiated','Zirconiated'],['lanthanated','Lanthanated'],['Other','Other']]);
+    choice('size','Nominal size',[['3/32','3/32 in'],['1/8','1/8 in'],['2.3mm','2.3 mm only'],['2.4mm','2.4 mm only']]);
+    choice('cup','Cup bore',[['8','#8 (1/2 in)'],['6','#6 (3/8 in)'],['Other','Other']]);
+    choice('gas','Shielding gas',[['Argon','Argon'],['Helium','Helium'],['Other','Other or blend']]);
+    choice('polarity','Polarity',[['AC','AC'],['DCEN','DCEN'],['DCEP','DCEP']]);
+    choice('waveform','Waveform (source label)',[['70% penetration','70% penetration'],['50/50 balanced','50/50 balanced'],['Not applicable (DCEN)','Not applicable (DCEN)'],['dial70','Machine dial 70 / convention unknown']]);
+    const currentWrap=element('label','Entered current'),current=element('input','');current.type='text';current.inputMode='decimal';current.dataset.ckField='current';currentWrap.append(current);grid.append(currentWrap);
+    choice('unit','Current unit',[['A','A'],['kA','kA'],['Other','Other']]);controls.unit.value='A';
+    const out=element('div','');out.dataset.ckResult='true';out.setAttribute('role','status');out.setAttribute('aria-live','polite');check.append(out);panel.append(check);
+    const read=k=>controls[k].value;
+    function update(){
+      delete out.dataset.sourceRowId;
+      const matched=read('manufacturer')==='CK Worldwide'&&read('source')==='form116'&&read('process')==='GTAW'&&read('size')==='3/32'&&read('cup')==='8'&&read('gas')==='Argon'
+        ?rows.find(r=>r.family===read('family')&&r.polarity===read('polarity')&&r.waveform===read('waveform')):null;
+      if(!matched){out.dataset.status='unmatched';out.textContent='No matching reviewed source condition. Confirm every field.';return;}
+      const inside=ckExactCurrent(current.value,read('unit'),...matched.currentA);
+      if(inside===null){out.dataset.status='invalid-current';out.textContent='Enter a nonnegative finite decimal current in A or kA.';return;}
+      out.dataset.status=inside?'inside-reference':'outside-reference';out.dataset.sourceRowId=matched.id;
+      out.textContent=(inside?'Inside':'Outside')+' reference: '+current.value.trim()+' '+read('unit')+'; '+matched.currentA.join('–')+' A. Arithmetic only; not a setting or qualification.';
+    }
+    check.addEventListener('input',update);check.addEventListener('change',update);update();
+  }
+  $('browseCkTungsten').addEventListener('click',()=>{
+    $('consumableIndex').open=true;search.value='CK tungsten';filter();
+    if(ckPanel){ckPanel.open=true;ckPanel.scrollIntoView({block:'start'});}
+    else {search.focus();$('consumableIndex').scrollIntoView({block:'start'});}
+  });
+
   // Existing Blue Max 308LSi scope: only the independently checked axial-spray
   // rows. Hold short-circuit gas discrepancies and all deposition guidance.
   const blueMaxId='lincoln-blue-max-mig-308lsi-gmaw-202310';
@@ -2225,7 +2318,8 @@ const consumableIndex = (() => {
       ...wirePointProfiles.map(profile=>addWirePoints(records,profile)),
       ...depositionProfiles.map(profile=>addDepositionReference(records,profile)),
       ...gasRangeProfiles.map(profile=>addGasRangeReference(records,profile)),
-      addBlueMaxReference(records)
+      addBlueMaxReference(records),
+      addCkReference(records)
     ]);
     filter();
   });
