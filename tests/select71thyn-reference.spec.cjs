@@ -13,7 +13,7 @@ async function open(p){
 test('HYN exact FCAW-G cross-reference, position groups and saved inputs offline',async({page:p,context})=>{
  test.setTimeout(120000);
  await p.setViewportSize({width:360,height:800});
- await p.goto('/index.html'); await expect(p.locator('#consumableCount')).toHaveText('63 matching charts');
+ await p.goto('/index.html'); await expect(p.locator('#consumableCount')).toHaveText('64 matching charts');
  await expect.poll(()=>p.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
  await p.evaluate(()=>localStorage.setItem('notes',JSON.stringify([{text:'Existing spool note'}])));
  await open(p); await p.locator('#industrialThickness').selectOption('3/8 in');
@@ -68,7 +68,7 @@ for(const bad of ['position','tuple','source','flow','mode','historic','classifi
     if(bad==='classification')r.additionalPublishedClassifications=[];
     await route.fulfill({response,json:doc});
   });
-  await p.goto('/index.html');await expect(p.locator('#consumableCount')).toHaveText('62 matching charts');
+  await p.goto('/index.html');await expect(p.locator('#consumableCount')).toHaveText('63 matching charts');
   await open(p);await query(p).fill('71T-HYN');await expect(card(p)).toHaveCount(0);
  });
 }

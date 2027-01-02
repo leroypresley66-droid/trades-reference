@@ -15,7 +15,7 @@ async function browse(page){
 test('KOBELCO SAW exact pair and two distinct runs, same offline index and manual energy reference',async({page,context})=>{
   await page.setViewportSize({width:360,height:800});
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('63 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('64 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   await page.evaluate(()=>localStorage.setItem('notes',JSON.stringify([{text:'Existing spool 14 3/8 in'}])));
   const saved=()=>page.evaluate(()=>Object.fromEntries(['notes','jobFolders','welds','procedures'].map(k=>[k,localStorage.getItem(k)])));
@@ -85,7 +85,7 @@ for(const mutation of ['source','diameter','flux','polarity','tuple','ctwd','cal
       await route.fulfill({response,json:doc});
     });
     await page.goto('/index.html');
-    await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
+    await expect(page.locator('#consumableCount')).toHaveText('63 matching charts');
     await browse(page);
     await query(page).fill('US-29 AF-490E');
     await expect(indexCard(page)).toHaveCount(0);
