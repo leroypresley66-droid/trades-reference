@@ -4,7 +4,7 @@ const selector='#consumableResults [data-record-id="'+id+'"]';
 
 test('SuperGlaze 5356 offline lookup and wire fed stay tied to the same size and conditions',async({page,context})=>{
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('63 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   await page.evaluate(()=>localStorage.setItem('notes',JSON.stringify([{text:'Synthetic weld sample'}])));
   const saved=()=>page.evaluate(()=>['notes','jobFolders','welds','procedures'].map(k=>localStorage.getItem(k)));
@@ -66,6 +66,6 @@ test('SuperGlaze rejects changed evidence even under the same source ID',async({
     await route.fulfill({response,json:doc});
   });
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('61 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
   await expect(page.locator(selector)).toHaveCount(0);
 });

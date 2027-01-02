@@ -333,6 +333,83 @@ const consumableIndex = (() => {
     }});
   }
 
+  // Existing Blue Max 308LSi scope: only the independently checked axial-spray
+  // rows. Hold short-circuit gas discrepancies and all deposition guidance.
+  const blueMaxId='lincoln-blue-max-mig-308lsi-gmaw-202310';
+  const blueMaxSizes=[['.035',.035,0.9,'1/2 in'],['.045',.045,1.1,'1/2 in'],['1/16',1/16,1.6,'3/4 in']];
+  const blueMaxSections=new Map();
+  function blueMaxSection(record,profile,size) {
+    const section=element('section','');
+    section.dataset.profileId=profile.id;
+    section.append(element('h4',size[0]+' in · '+size[2]+' mm manufacturer nominal · CTWD '+size[3]),
+      element('p','Axial spray · 98% Ar / 2% O2 · DCEP. Typical published points; current is approximate. No row-specific position, joint, pass, thickness or gas flow is published.'));
+    const table=element('table','');table.className='quick-settings';
+    const header=table.createTHead().insertRow();
+    ['Wire IPM','Approx. A','V','Source deposition status'].forEach(x=>header.append(element('th',x)));
+    profile.points.forEach(point=>{
+      const tr=(table.tBodies[0]||table.createTBody()).insertRow();
+      tr.dataset.sourceRowId=point.id;
+      [point.wfs,point.approxAmps,point.volts,point.publishedDeposition.unitConflict?'Unit conflict — held':'Rounding-compatible — reference only'].forEach(x=>tr.insertCell().textContent=x);
+    });
+    section.append(table);
+    return section;
+  }
+  function blueMaxNotes(record) {
+    const notes=[
+      element('p','The two dated publications repeat the same operating rows, not independent weld trials. No ranges manufactured from single-voltage points and no interpolation.'),
+      element('p','Short-circuit guidance held: the 2020 sheet product gas lists oxygen but its operating table and 2023 catalog list carbon dioxide in the helium blend. All 13 short-circuit rows and ten calculated voltage ranges remain held.'),
+      element('p','Across all 27 source rows, 19 deposition unit pairs conflict under the printed-rounding check. No deposition calculation or travel, rotary or duty inference. Exact printed values and conflicts remain in the register; this card does not select a controlling unit.'),
+      element('p','All positions is a product listing, not a demonstrated row condition. No qualification, thickness-specific advice, automatic setting or WPS import. Confirm the actual applicable WPS and equipment. Source documents require a connection.')
+    ];
+    for(const pub of record.publications){
+      const link=sourceLink(pub.sourceUrl);link.textContent=pub.edition+' · '+pub.section;const line=element('p','');line.append(link);notes.push(line);
+    }
+    return notes;
+  }
+  async function addBlueMaxReference(records) {
+    const found=records.filter(r=>r?.id===blueMaxId);
+    if(found.length!==1 || !globalThis.crypto?.subtle)return;
+    const record=found[0];
+    const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(record))));
+    if(Array.from(hash,n=>n.toString(16).padStart(2,'0')).join('')!=='13b0765799546bf59bac7a7694c397cdbba9a24b5abae14fcb0b7a4b6d0fbc74')return;
+    const panel=element('details','');panel.dataset.recordId=record.id;
+    panel.append(element('summary','Lincoln Electric Blue Max MIG 308LSi · Axial spray evidence'),
+      element('p','AWS A5.9 ER308Si / ER308LSi · GMAW · 304/304L stainless product reference.'));
+    const groups=blueMaxSizes.map((size,i)=>{
+      const section=blueMaxSection(record,record.profiles[i+2],size);
+      const view=element('section','');view.dataset.recordId=record.id;view.dataset.publishedPaired='true';
+      view.append(element('strong','Lincoln Electric Blue Max MIG 308LSi · read-only axial-spray reference'),
+        section.cloneNode(true),...blueMaxNotes(record));
+      blueMaxSections.set(size[0],view);
+      panel.append(section);
+      return {size,section};
+    });
+    panel.append(...blueMaxNotes(record));results.append(panel);
+    const terms=['lincoln','electric','blue','max','bluemax','mig','gmaw','308lsi','308si','er308lsi','er308si','stainless','steel','304','304l','axial','spray','wire','reference','evidence','98ar2o2'].map(normalize);
+    entries.push({panel,matches:()=>true,updateRows(tokens){
+      const parts=tokens.join(' ').replace(/\b98\s*%?\s*ar\s*[-/]?\s*2\s*%?\s*o[2₂]\b/g,'98ar2o2').split(' ').filter(Boolean);
+      groups.forEach(({size,section})=>{
+        const match=electrodeSizeMatcher({diameterIn:size[1],nominalDiameterMm:size[2]},['DCEP'],terms,record.classification);
+        section.hidden=!parts.every((raw,j)=>raw==='dc+'||match(raw,normalize(raw),parts[j+1],parts[j-1]));
+      });
+      return groups.some(({section})=>!section.hidden);
+    }});
+  }
+  function showBlueMaxReference(wire,process,material) {
+    if(!wire.endsWith(' · Blue Max MIG 308LSi'))return false;
+    const out=$('recResult'),size=blueMaxSizes.find(x=>wire==='ER308LSi '+x[0]+' in · Blue Max MIG 308LSi');
+    if(!size || process!=='GMAW spray'||material!=='Stainless steel 304/304L'||
+      $('indGas').value!=='98% Ar / 2% O2'||$('indPol').value!=='DCEP'||
+      $('indCTWD').value!==size[3]||$('indTableUse').value!=='reference'||
+      $('indTableFlow').value!==''||!['Flat','Horizontal'].includes($('indPos').value)){
+      out.textContent='No matching reviewed Blue Max MIG 308LSi reference. For documentary axial spray only select the exact size, 304/304L, 98% Ar / 2% O2, DCEP, specified CTWD ('+(size?.[3]||'unknown')+'), Flat or Horizontal comparison context, Published table reference and no gas-flow override. Row position is unverified. Short circuit and pulse guidance are held.';return true;
+    }
+    const ref=blueMaxSections.get(size[0]);
+    if(ref)out.replaceChildren(ref.cloneNode(true));
+    else out.textContent='Reviewed Blue Max MIG 308LSi publication unavailable. Reconnect and reload the settings register.';
+    return true;
+  }
+
   // Each pass has a single travel speed shared by its simultaneous electrodes.
   // Bind the review to the complete record, including pole order and source conflicts.
   const tandemProfiles = [{
@@ -1994,6 +2071,7 @@ const consumableIndex = (() => {
     const process = $('industrialProcess').value;
     const material = $('industrialMaterial').value;
     const wire = $('indWire').value;
+    if (showBlueMaxReference(wire, process, material)) return true;
     if (showRodReference(wire, process, material)) return true;
     if (showIntervalReference(wire, process, material)) return true;
     if (showTtwReference(wire, process, material)) return true;
@@ -2146,7 +2224,8 @@ const consumableIndex = (() => {
       ...stickEvidence.map(profile=>addStickEvidence(records,profile)),
       ...wirePointProfiles.map(profile=>addWirePoints(records,profile)),
       ...depositionProfiles.map(profile=>addDepositionReference(records,profile)),
-      ...gasRangeProfiles.map(profile=>addGasRangeReference(records,profile))
+      ...gasRangeProfiles.map(profile=>addGasRangeReference(records,profile)),
+      addBlueMaxReference(records)
     ]);
     filter();
   });

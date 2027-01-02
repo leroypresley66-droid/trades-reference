@@ -17,7 +17,7 @@ test('Tech-Rod offline current ranges match one product, nominal size and polari
   test.setTimeout(180000);
   await page.setViewportSize({width:360,height:800});
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('63 matching charts');
   const notes=[{text:'Existing stainless work note'}];
   await page.evaluate(n=>localStorage.setItem('notes',JSON.stringify(n)),notes);
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
@@ -78,11 +78,11 @@ test('Tech-Rod Settings uses both exact index publications offline, rejects mism
   test.setTimeout(180000);
   await page.setViewportSize({width:360,height:800});
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('63 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const notes=[{text:'Existing stainless spool note'}];await page.evaluate(v=>localStorage.setItem('notes',JSON.stringify(v)),notes);
   await context.setOffline(true);await page.reload();
-  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('63 matching charts');
   const out=page.locator('#recResult');
   for(const [i,grade] of ['308','316'].entries()){
     await openSettings(page,grade);
@@ -131,7 +131,7 @@ test('Tech-Rod Settings uses both exact index publications offline, rejects mism
   expect(await page.evaluate(()=>pgData.Root)).toEqual({amps:'123',basis:'Prior approved pass'});
   await expect(page.locator('#pg_status')).toContainText('Existing pass retained');
   await page.reload();
-  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('63 matching charts');
   for(const [key,value] of [['indWire','E316L-16 3/16 in'],['indPol','AC'],['indPos','Overhead'],['industrialThickness','3/8 in'],['indTableUse','reference']])
     await expect(page.locator('#'+key)).toHaveValue(value);
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('notes')))).toEqual(notes);
@@ -157,7 +157,7 @@ for(const mutation of ['source','catalogRow','duplicatePublication','polarity','
       await route.fulfill({response,json:doc});
     });
     await page.goto('/index.html');
-    await expect(page.locator('#consumableCount')).toHaveText('61 matching charts');
+    await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
     await openIndex(page);
     await page.locator('#consumableQuery').fill('E316L-16 1/8 DCEP');
     await expect(page.locator('[data-record-id="'+ids[1]+'"]')).toHaveCount(0);

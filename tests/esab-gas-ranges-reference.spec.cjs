@@ -25,7 +25,7 @@ test('ESAB separate size/gas intervals, exact source, offline, no automatic sele
   await page.setViewportSize({width:360,height:800});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/index.html');
-  await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
+  await expect(page.locator('#consumableCount')).toHaveText('63 matching charts');
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
   const notes=[{text:'Synthetic preserved job note'}];await page.evaluate(v=>localStorage.setItem('notes',JSON.stringify(v)),notes);
   await browse(page);
@@ -85,7 +85,7 @@ for(const [i,id] of ids.entries())for(const mutation of ['source','range','gas',
       if(mutation==='missing')doc.records=doc.records.filter(x=>x.id!==id);
       await route.fulfill({response,json:doc});
     });
-    await page.goto('/index.html');await expect(page.locator('#consumableCount')).toHaveText('61 matching charts');
+    await page.goto('/index.html');await expect(page.locator('#consumableCount')).toHaveText('62 matching charts');
     await browse(page);await page.locator('#consumableQuery').fill(base);
     await expect(card(page,i)).toHaveCount(0);await expect(card(page,1-i)).toBeVisible();
     await expect(page.locator('details[data-record-id="esab-ds7100ultra-ca-co2-deposition"]')).toBeVisible();
