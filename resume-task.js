@@ -7,6 +7,7 @@ const calculatorTasks = (() => {
   const key = 'tradesLastTaskV1';
   // Parent selectors precede the fields whose options, labels or units they control.
   const tools = {
+    brayValveCard: ['brSeries', 'brNps', 'brMode', 'brIdentity', 'brEvidence', 'brOutputUnit', 'brALo', 'brAHi', 'brAUnit', 'brBLo', 'brBHi', 'brBUnit', 'brKLo', 'brKHi', 'brKUnit', 'brSpan', 'brSpanUnit', 'brBody', 'brBodyUnit', 'brEndA', 'brEndAUnit', 'brEndB', 'brEndBUnit', 'brDatums', 'brLineSpan', 'brLineSpanUnit', 'brLineK', 'brLineKUnit', 'brShift', 'brShiftUnit'],
     offsetCutCard: ['ocUnit','ocMode','ocFitting','ocNps','ocRise','ocRoll','ocRun','ocAngle','ocTakeA','ocTakeB','ocGapA','ocGapB','ocPrecision','ocSource'],
     threadCard: ['threadCatalog','threadNps','threadA','threadB','threadFaceA','threadFaceB','threadEngA','threadEngB','threadDistance'],
     rollingCard: ['rollUnit','angle','rollSeries','rollSize','rise','roll','rollSide','rollA','rollB','rollGap'],
@@ -94,7 +95,7 @@ const calculatorTasks = (() => {
 
   function restore(cardId, valueFor, jointOpen, folderId, takeoutBasis) {
     const card = $(cardId);
-    if (['pipeFillCard','offsetCutCard'].includes(cardId) && $('formulaSearch').value) {
+    if (['pipeFillCard','offsetCutCard','brayValveCard'].includes(cardId) && $('formulaSearch').value) {
       $('formulaSearch').value = '';
       filterFormulaCards();
     }
